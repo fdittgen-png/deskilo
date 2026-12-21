@@ -10800,20 +10800,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La qualité du client n\'a pas été enregistrée.';
 
   @override
-  String get customerContactAdd => 'Nouveau contact';
-
-  @override
   String get customerContactEditTitle => 'Modifier le contact';
-
-  @override
-  String get customerContactEmail => 'E-mail';
 
   @override
   String get customerContactEmailInvalid =>
       'Saisissez une adresse e-mail ou laissez le champ vide.';
-
-  @override
-  String get customerContactErase => 'Effacer';
 
   @override
   String customerContactEraseAsk(String name) {
@@ -10824,16 +10815,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerContactFunction => 'Fonction';
 
   @override
-  String get customerContactName => 'Nom';
-
-  @override
   String get customerContactNameRequired => 'Donnez un nom au contact.';
-
-  @override
-  String get customerContactNote => 'Note';
-
-  @override
-  String get customerContactPhone => 'Téléphone';
 
   @override
   String get customerContactPreferred => 'Contact préféré';
@@ -10842,13 +10824,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerContactPreferredMark => 'Préféré';
 
   @override
-  String get customerContactRestore => 'Rétablir';
-
-  @override
   String get customerContactRetire => 'Retirer';
-
-  @override
-  String get customerContactRetiredMark => 'Retiré';
 
   @override
   String get customerContactSaveFailed =>
@@ -10864,9 +10840,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Aucun contact pour l\'instant.';
-
-  @override
-  String get customerContactsTitle => 'Contacts';
 
   @override
   String get customerLinksColumnAsked => 'Demandé le';
@@ -31214,7 +31187,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'le contact, qui a un nom et est un contact de ce client ou une personne saisie';
 
   @override
-  String get orderContactField => 'Contact';
+  String get orderContactField => 'Interlocuteur';
 
   @override
   String orderContactFromCard(String name) {
@@ -31232,9 +31205,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderContactName => 'Nom du contact';
-
-  @override
-  String get orderContactNone => 'Personne';
 
   @override
   String get orderContactPhone => 'Téléphone du contact';

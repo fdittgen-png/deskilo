@@ -36,7 +36,7 @@ Future<bool> askCustomerContactErase(BuildContext context, String name) async {
   final sure = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(l10n.customerContactErase),
+      title: Text(l10n.editorToolErase),
       content: Text(l10n.customerContactEraseAsk(name)),
       actions: [
         TextButton(
@@ -47,7 +47,7 @@ Future<bool> askCustomerContactErase(BuildContext context, String name) async {
         FilledButton(
           key: const ValueKey('customer-contact-erase-confirm'),
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.customerContactErase),
+          child: Text(l10n.editorToolErase),
         ),
       ],
     ),
@@ -92,7 +92,7 @@ class CustomerContactsSection extends ConsumerWidget {
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
-        title: contact == null ? l10n.customerContactAdd : l10n.customerContactEditTitle,
+        title: contact == null ? l10n.supplierContactAdd : l10n.customerContactEditTitle,
         submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('customer-contact-save'),
         onDispose: fields.dispose,
@@ -126,7 +126,7 @@ class CustomerContactsSection extends ConsumerWidget {
             key: const ValueKey('customer-contact-name'),
             controller: fields['contactName'],
             fieldKey: 'contactName',
-            label: l10n.customerContactName,
+            label: l10n.supplierContactName,
             autofocus: true,
           ),
           const FormGap(),
@@ -141,7 +141,7 @@ class CustomerContactsSection extends ConsumerWidget {
             key: const ValueKey('customer-contact-email'),
             controller: fields['contactEmail'],
             fieldKey: 'contactEmail',
-            label: l10n.customerContactEmail,
+            label: l10n.supplierContactEmail,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
           ),
@@ -150,7 +150,7 @@ class CustomerContactsSection extends ConsumerWidget {
             key: const ValueKey('customer-contact-phone'),
             controller: fields['contactPhone'],
             fieldKey: 'contactPhone',
-            label: l10n.customerContactPhone,
+            label: l10n.billingCustomerPhone,
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumber],
           ),
@@ -159,7 +159,7 @@ class CustomerContactsSection extends ConsumerWidget {
             key: const ValueKey('customer-contact-note'),
             controller: fields['contactNote'],
             fieldKey: 'contactNote',
-            label: l10n.customerContactNote,
+            label: l10n.supplierContactNote,
           ),
           // a retired contact is offered for nothing new, so it is never made the preferred one
           if (!(contact?.retired ?? false))
@@ -198,7 +198,7 @@ class CustomerContactsSection extends ConsumerWidget {
         c.email,
         c.phone,
         if (c.preferred) l10n.customerContactPreferredMark,
-        if (c.retired) l10n.customerContactRetiredMark,
+        if (c.retired) l10n.supplierContactRetiredMark,
       ].where((p) => p.isNotEmpty).join(' · ')),
       onTap: canManage ? () => _edit(context, ref, c) : null,
       trailing: canManage
@@ -213,12 +213,12 @@ class CustomerContactsSection extends ConsumerWidget {
                         .setRetired(workspaceId, c.id, retired: !c.retired);
                     if (context.mounted) _done(context, ref, problem);
                   },
-                  child: Text(c.retired ? l10n.customerContactRestore : l10n.customerContactRetire),
+                  child: Text(c.retired ? l10n.sessionRestore : l10n.customerContactRetire),
                 ),
                 TextButton(
                   key: ValueKey('customer-contact-erase-${c.id}'),
                   onPressed: () => _erase(context, ref, c),
-                  child: Text(l10n.customerContactErase),
+                  child: Text(l10n.editorToolErase),
                 ),
               ],
             )
@@ -235,7 +235,7 @@ class CustomerContactsSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(l10n.customerContactsTitle, style: theme.textTheme.titleSmall),
+        Text(l10n.suppliersContacts, style: theme.textTheme.titleSmall),
         const FormGap.small(),
         AsyncReadBody<List<CustomerContact>>.part(
           value: ref.watch(customerContactsProvider(_key)),
@@ -255,7 +255,7 @@ class CustomerContactsSection extends ConsumerWidget {
               key: const ValueKey('customer-contact-add'),
               onPressed: () => _edit(context, ref, null),
               icon: const Icon(Icons.add),
-              label: Text(l10n.customerContactAdd),
+              label: Text(l10n.supplierContactAdd),
             ),
           ),
       ],

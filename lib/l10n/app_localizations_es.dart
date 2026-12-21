@@ -10744,20 +10744,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'La condición del cliente no se ha guardado.';
 
   @override
-  String get customerContactAdd => 'Nuevo contacto';
-
-  @override
   String get customerContactEditTitle => 'Editar el contacto';
-
-  @override
-  String get customerContactEmail => 'Correo electrónico';
 
   @override
   String get customerContactEmailInvalid =>
       'Introduzca una dirección de correo o déjelo vacío.';
-
-  @override
-  String get customerContactErase => 'Borrar';
 
   @override
   String customerContactEraseAsk(String name) {
@@ -10768,16 +10759,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get customerContactFunction => 'Cargo';
 
   @override
-  String get customerContactName => 'Nombre';
-
-  @override
   String get customerContactNameRequired => 'Dé un nombre al contacto.';
-
-  @override
-  String get customerContactNote => 'Nota';
-
-  @override
-  String get customerContactPhone => 'Teléfono';
 
   @override
   String get customerContactPreferred => 'Contacto preferido';
@@ -10786,13 +10768,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get customerContactPreferredMark => 'Preferido';
 
   @override
-  String get customerContactRestore => 'Recuperar';
-
-  @override
   String get customerContactRetire => 'Retirar';
-
-  @override
-  String get customerContactRetiredMark => 'Retirado';
 
   @override
   String get customerContactSaveFailed =>
@@ -10808,9 +10784,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Aún no hay ningún contacto.';
-
-  @override
-  String get customerContactsTitle => 'Contactos';
 
   @override
   String get customerLinksColumnAsked => 'Solicitado el';
@@ -31082,9 +31055,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderContactName => 'Nombre del contacto';
-
-  @override
-  String get orderContactNone => 'Nadie';
 
   @override
   String get orderContactPhone => 'Teléfono del contacto';

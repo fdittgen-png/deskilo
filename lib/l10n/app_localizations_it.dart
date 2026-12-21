@@ -10755,20 +10755,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'La qualità del cliente non è stata salvata.';
 
   @override
-  String get customerContactAdd => 'Nuovo contatto';
-
-  @override
   String get customerContactEditTitle => 'Modifica il contatto';
-
-  @override
-  String get customerContactEmail => 'E-mail';
 
   @override
   String get customerContactEmailInvalid =>
       'Inserisci un indirizzo e-mail o lascia il campo vuoto.';
-
-  @override
-  String get customerContactErase => 'Cancella';
 
   @override
   String customerContactEraseAsk(String name) {
@@ -10779,16 +10770,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerContactFunction => 'Funzione';
 
   @override
-  String get customerContactName => 'Nome';
-
-  @override
   String get customerContactNameRequired => 'Dai un nome al contatto.';
-
-  @override
-  String get customerContactNote => 'Nota';
-
-  @override
-  String get customerContactPhone => 'Telefono';
 
   @override
   String get customerContactPreferred => 'Contatto preferito';
@@ -10797,13 +10779,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerContactPreferredMark => 'Preferito';
 
   @override
-  String get customerContactRestore => 'Ripristina';
-
-  @override
   String get customerContactRetire => 'Ritira';
-
-  @override
-  String get customerContactRetiredMark => 'Ritirato';
 
   @override
   String get customerContactSaveFailed =>
@@ -10819,9 +10795,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Ancora nessun contatto.';
-
-  @override
-  String get customerContactsTitle => 'Contatti';
 
   @override
   String get customerLinksColumnAsked => 'Richiesto il';
@@ -31143,9 +31116,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderContactName => 'Nome del referente';
-
-  @override
-  String get orderContactNone => 'Nessuno';
 
   @override
   String get orderContactPhone => 'Telefono del referente';

@@ -97,11 +97,14 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
     return _typed;
   }
 
+  /// Shows or hides the fields of a person typed.
+  void _setTyping(bool typing) => setState(() => _typing = typing);
+
   /// Hands the header on with the person the choice [value] names.
   void _choose(String value, List<OrderContactSuggestion> suggestions) {
     final header = widget.header;
     if (value == _none) {
-      setState(() => _typing = false);
+      _setTyping(false);
       widget.onChanged(header.withContact(null));
       return;
     }
@@ -111,7 +114,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
       _name.text = current?.name ?? '';
       _email.text = current?.email ?? '';
       _phone.text = current?.phone ?? '';
-      setState(() => _typing = true);
+      _setTyping(true);
       widget.onChanged(header.withContact(_typedContact));
       return;
     }
@@ -120,7 +123,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
         if (s.contactId == value || _card(i) == value) s,
     ].firstOrNull; // empty-ok: a choice no longer suggested leaves the order as it was
     if (chosen == null) return;
-    setState(() => _typing = false);
+    _setTyping(false);
     widget.onChanged(header.withContact(chosen.toOrderContact()));
   }
 
@@ -144,7 +147,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
     ref
       ..invalidate(orderContactSuggestionsProvider((workspaceId: widget.workspaceId, subjectId: subjectId)))
       ..invalidate(customerContactsProvider((workspaceId: widget.workspaceId, subjectId: subjectId)));
-    setState(() => _typing = false);
+    _setTyping(false);
     widget.onChanged(
       widget.header.withContact(
         OrderContact(contactId: saved.id, name: saved.name, email: saved.email, phone: saved.phone),
@@ -170,7 +173,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
     final contact = widget.header.contact;
     final value = _choiceOf(contact, suggestions);
     final items = [
-      (_none, l10n.orderContactNone),
+      (_none, l10n.visibilityNobody),
       for (final (i, s) in suggestions.indexed) (s.contactId ?? _card(i), _label(l10n, s)),
       // a contact the order names that is no longer suggested (retired since) stays shown as the order names it
       if (contact?.contactId case final id? when !suggestions.any((s) => s.contactId == id)) (id, contact!.name),

@@ -10782,20 +10782,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kundeneigenschaft wurde nicht gespeichert.';
 
   @override
-  String get customerContactAdd => 'Neuer Kontakt';
-
-  @override
   String get customerContactEditTitle => 'Kontakt bearbeiten';
-
-  @override
-  String get customerContactEmail => 'E-Mail';
 
   @override
   String get customerContactEmailInvalid =>
       'Geben Sie eine E-Mail-Adresse ein oder lassen Sie das Feld leer.';
-
-  @override
-  String get customerContactErase => 'Löschen';
 
   @override
   String customerContactEraseAsk(String name) {
@@ -10806,17 +10797,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerContactFunction => 'Funktion';
 
   @override
-  String get customerContactName => 'Name';
-
-  @override
   String get customerContactNameRequired =>
       'Geben Sie dem Kontakt einen Namen.';
-
-  @override
-  String get customerContactNote => 'Notiz';
-
-  @override
-  String get customerContactPhone => 'Telefon';
 
   @override
   String get customerContactPreferred => 'Bevorzugter Kontakt';
@@ -10825,13 +10807,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerContactPreferredMark => 'Bevorzugt';
 
   @override
-  String get customerContactRestore => 'Zurückholen';
-
-  @override
   String get customerContactRetire => 'Stilllegen';
-
-  @override
-  String get customerContactRetiredMark => 'Stillgelegt';
 
   @override
   String get customerContactSaveFailed =>
@@ -10847,9 +10823,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Noch kein Kontakt.';
-
-  @override
-  String get customerContactsTitle => 'Kontakte';
 
   @override
   String get customerLinksColumnAsked => 'Angefragt am';
@@ -31185,9 +31158,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderContactName => 'Name des Ansprechpartners';
-
-  @override
-  String get orderContactNone => 'Niemand';
 
   @override
   String get orderContactPhone => 'Telefon des Ansprechpartners';

@@ -10684,20 +10684,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer capacity was not saved.';
 
   @override
-  String get customerContactAdd => 'New contact';
-
-  @override
   String get customerContactEditTitle => 'Edit the contact';
-
-  @override
-  String get customerContactEmail => 'E-mail';
 
   @override
   String get customerContactEmailInvalid =>
       'Enter an e-mail address, or leave it empty.';
-
-  @override
-  String get customerContactErase => 'Erase';
 
   @override
   String customerContactEraseAsk(String name) {
@@ -10708,16 +10699,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerContactFunction => 'Function';
 
   @override
-  String get customerContactName => 'Name';
-
-  @override
   String get customerContactNameRequired => 'Give the contact a name.';
-
-  @override
-  String get customerContactNote => 'Note';
-
-  @override
-  String get customerContactPhone => 'Phone';
 
   @override
   String get customerContactPreferred => 'Preferred contact';
@@ -10726,13 +10708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerContactPreferredMark => 'Preferred';
 
   @override
-  String get customerContactRestore => 'Bring back';
-
-  @override
   String get customerContactRetire => 'Retire';
-
-  @override
-  String get customerContactRetiredMark => 'Retired';
 
   @override
   String get customerContactSaveFailed =>
@@ -10748,9 +10724,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'No contact yet.';
-
-  @override
-  String get customerContactsTitle => 'Contacts';
 
   @override
   String get customerLinksColumnAsked => 'Asked on';
@@ -30876,9 +30849,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderContactName => 'Contact\'s name';
-
-  @override
-  String get orderContactNone => 'Nobody';
 
   @override
   String get orderContactPhone => 'Contact\'s phone';

@@ -16598,35 +16598,17 @@ abstract class AppLocalizations {
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
 
-  /// the button of a customer's contacts section that adds a person known at that customer
-  ///
-  /// In en, this message translates to:
-  /// **'New contact'**
-  String get customerContactAdd;
-
   /// the title of the sheet that changes a contact of a customer
   ///
   /// In en, this message translates to:
   /// **'Edit the contact'**
   String get customerContactEditTitle;
 
-  /// the label of a customer contact's e-mail field
-  ///
-  /// In en, this message translates to:
-  /// **'E-mail'**
-  String get customerContactEmail;
-
   /// said when a contact's e-mail is not an address
   ///
   /// In en, this message translates to:
   /// **'Enter an e-mail address, or leave it empty.'**
   String get customerContactEmailInvalid;
-
-  /// the action that erases a contact: the person's data is removed from the customer
-  ///
-  /// In en, this message translates to:
-  /// **'Erase'**
-  String get customerContactErase;
 
   /// the question asked before a contact is erased
   ///
@@ -16640,29 +16622,11 @@ abstract class AppLocalizations {
   /// **'Function'**
   String get customerContactFunction;
 
-  /// the label of a customer contact's name field
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get customerContactName;
-
   /// said when a contact was saved without a name
   ///
   /// In en, this message translates to:
   /// **'Give the contact a name.'**
   String get customerContactNameRequired;
-
-  /// the label of a customer contact's note field, a short free text
-  ///
-  /// In en, this message translates to:
-  /// **'Note'**
-  String get customerContactNote;
-
-  /// the label of a customer contact's phone field
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get customerContactPhone;
 
   /// the switch that makes this contact the one a new order of the customer suggests first; a customer has one
   ///
@@ -16676,23 +16640,11 @@ abstract class AppLocalizations {
   /// **'Preferred'**
   String get customerContactPreferredMark;
 
-  /// the action that brings a retired contact back into use
-  ///
-  /// In en, this message translates to:
-  /// **'Bring back'**
-  String get customerContactRestore;
-
   /// the action that retires a contact: it is kept and stays on the orders that name it, but is no longer suggested
   ///
   /// In en, this message translates to:
   /// **'Retire'**
   String get customerContactRetire;
-
-  /// the mark beside a retired contact: kept, still named by its orders, no longer suggested
-  ///
-  /// In en, this message translates to:
-  /// **'Retired'**
-  String get customerContactRetiredMark;
 
   /// said when a contact could not be saved, retired or erased for another reason
   ///
@@ -16717,12 +16669,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contact yet.'**
   String get customerContactsNone;
-
-  /// the title of the section of a customer's record that lists the persons the business knows at that customer
-  ///
-  /// In en, this message translates to:
-  /// **'Contacts'**
-  String get customerContactsTitle;
 
   /// #4795 the customer links table: the day it was asked
   ///
@@ -48854,12 +48800,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact\'s name'**
   String get orderContactName;
-
-  /// the choice of the order's contact field that names nobody
-  ///
-  /// In en, this message translates to:
-  /// **'Nobody'**
-  String get orderContactNone;
 
   /// the label of the phone of a person typed as the order's contact
   ///

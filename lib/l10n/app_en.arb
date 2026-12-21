@@ -14187,25 +14187,13 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
-  "customerContactAdd": "New contact",
-  "@customerContactAdd": {
-    "description": "the button of a customer's contacts section that adds a person known at that customer"
-  },
   "customerContactEditTitle": "Edit the contact",
   "@customerContactEditTitle": {
     "description": "the title of the sheet that changes a contact of a customer"
   },
-  "customerContactEmail": "E-mail",
-  "@customerContactEmail": {
-    "description": "the label of a customer contact's e-mail field"
-  },
   "customerContactEmailInvalid": "Enter an e-mail address, or leave it empty.",
   "@customerContactEmailInvalid": {
     "description": "said when a contact's e-mail is not an address"
-  },
-  "customerContactErase": "Erase",
-  "@customerContactErase": {
-    "description": "the action that erases a contact: the person's data is removed from the customer"
   },
   "customerContactEraseAsk": "Erase {name}? Their name, e-mail and phone are removed from this customer. An order that named them keeps its own copy.",
   "@customerContactEraseAsk": {
@@ -14220,21 +14208,9 @@
   "@customerContactFunction": {
     "description": "the label of the field that says what the contact does at the customer, such as Buyer or Accountant"
   },
-  "customerContactName": "Name",
-  "@customerContactName": {
-    "description": "the label of a customer contact's name field"
-  },
   "customerContactNameRequired": "Give the contact a name.",
   "@customerContactNameRequired": {
     "description": "said when a contact was saved without a name"
-  },
-  "customerContactNote": "Note",
-  "@customerContactNote": {
-    "description": "the label of a customer contact's note field, a short free text"
-  },
-  "customerContactPhone": "Phone",
-  "@customerContactPhone": {
-    "description": "the label of a customer contact's phone field"
   },
   "customerContactPreferred": "Preferred contact",
   "@customerContactPreferred": {
@@ -14244,17 +14220,9 @@
   "@customerContactPreferredMark": {
     "description": "the mark beside a customer's preferred contact in its list"
   },
-  "customerContactRestore": "Bring back",
-  "@customerContactRestore": {
-    "description": "the action that brings a retired contact back into use"
-  },
   "customerContactRetire": "Retire",
   "@customerContactRetire": {
     "description": "the action that retires a contact: it is kept and stays on the orders that name it, but is no longer suggested"
-  },
-  "customerContactRetiredMark": "Retired",
-  "@customerContactRetiredMark": {
-    "description": "the mark beside a retired contact: kept, still named by its orders, no longer suggested"
   },
   "customerContactSaveFailed": "The contact was not saved. Try again.",
   "@customerContactSaveFailed": {
@@ -14271,10 +14239,6 @@
   "customerContactsNone": "No contact yet.",
   "@customerContactsNone": {
     "description": "said in a customer's contacts section when the customer has no contact"
-  },
-  "customerContactsTitle": "Contacts",
-  "@customerContactsTitle": {
-    "description": "the title of the section of a customer's record that lists the persons the business knows at that customer"
   },
   "customerLinksColumnAsked": "Asked on",
   "@customerLinksColumnAsked": {
@@ -40847,10 +40811,6 @@
   "orderContactName": "Contact's name",
   "@orderContactName": {
     "description": "the label of the name of a person typed as the order's contact"
-  },
-  "orderContactNone": "Nobody",
-  "@orderContactNone": {
-    "description": "the choice of the order's contact field that names nobody"
   },
   "orderContactPhone": "Contact's phone",
   "@orderContactPhone": {
