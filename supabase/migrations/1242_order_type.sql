@@ -255,7 +255,7 @@ $o$,
   v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);
   return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version);
 $n$);
-  if v_def is null then raise exception '1241: save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a return order is checked again: another one may have been confirmed since this draft was saved
@@ -266,7 +266,7 @@ $n$);
     perform public.customer_order_return_check(p_workspace_id, v_o, v_rev.lines);
   end if;
   v_dry := public.customer_quote_dry_run($n$);
-  if v_def is null then raise exception '1241: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -282,12 +282,12 @@ $o$,
     'project_title', (select p.title from public.freelance_projects p
                        where p.workspace_id = o.workspace_id and p.id = o.project_id),
 $n$);
-  if v_def is null then raise exception '1241: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   -- a return order delivers nothing, so it is never listed as having goods to deliver
   v_def := pg_temp.anchor_replace(v_def,
     $o$    'goods_to_deliver', o.status in ('confirmed', 'invoiced') and exists ($o$,
     $n$    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists ($n$);
-  if v_def is null then raise exception '1241: customer_order_json goods anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: customer_order_json goods anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -301,7 +301,7 @@ $o$,
     end if;
     -- #4623 SO4: a confirmed or invoiced order delivers the lines of its revision in force
 $n$);
-  if v_def is null then raise exception '1241: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -314,7 +314,7 @@ $o$,
   end if;
   if exists (select 1 from public.customer_order_invoicings i where i.order_id = v_o.id) then
 $n$);
-  if v_def is null then raise exception '1241: prepare_order_invoice_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: prepare_order_invoice_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -327,7 +327,7 @@ $o$,
   end if;
   select * into v_done from public.customer_order_invoicings i where i.order_id = v_o.id;
 $n$);
-  if v_def is null then raise exception '1241: invoice_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1242: invoice_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -379,4 +379,4 @@ grant execute on function public.customer_orders_v1(uuid, text, boolean, text) t
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1241);
+select public.set_deskilo_schema_version(1242);

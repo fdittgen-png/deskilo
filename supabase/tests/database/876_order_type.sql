@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Every order says what kind it is (1241): a sales order, a return order, a project order or a retail order. An order
+-- Every order says what kind it is (1242): a sales order, a return order, a project order or a retail order. An order
 -- written before the kind existed, a new order saved without one and an order made from a quote are sales orders. The
 -- kind is sent as the header keys order_type, returns_order_id and project_id, and kept in the order's own columns,
 -- never in the revision's header. It may change while the order was never confirmed and is fixed from the first

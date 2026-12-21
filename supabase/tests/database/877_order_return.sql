@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A return order (1241) is a document in this round: it names a confirmed or invoiced order of the same customer, and
+-- A return order (1242) is a document in this round: it names a confirmed or invoiced order of the same customer, and
 -- its lines take back only lines of that order's revision in force, each no more than was delivered of it less what
 -- the other return orders of that order still hold (a cancelled return order holds nothing). It is confirmed, printed
 -- and cancelled as any order; goods never leave on it and it is never invoiced (DKQ11). Rolled back.
