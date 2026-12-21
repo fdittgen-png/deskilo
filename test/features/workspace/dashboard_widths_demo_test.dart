@@ -15,6 +15,7 @@ import 'package:deskilo/core/theme/app_spacing.dart';
 import 'package:deskilo/core/ui/adaptive/page_measure.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/core/ui/kit/dashboard_grid.dart';
+import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
@@ -64,6 +65,13 @@ Future<(DemoJourney, ProviderContainer)> _start(
   final container = ProviderScope.containerOf(
     tester.element(find.byType(DeskiloApp)),
   );
+  // The Demo's stock, once opened, sells and credits goods for the month. On
+  // a desk the menu's count of What needs you reads the stock at the first
+  // page; the stock is opened here at every width, so every width shows the
+  // same Demo.
+  final workspace = await container.read(currentWorkspaceProvider.future);
+  await container.read(stockLowProvider(workspace!.id).future);
+  await tester.pumpAndSettle();
   return (journey, container);
 }
 
@@ -176,14 +184,13 @@ double _gridWidth(double window, double padding) {
 /// On the overview, the figures the server's own rule leaves unknown in the
 /// Demo's month (said "Not available", never 0), each with that rule's
 /// reason: no confirmed book values tile the month (`kpi_costs_summary`,
-/// 0532), or a share of nothing (no invoice of the month to share among
-/// customers; #4819: the month's bills carry their supplier's date and an order of the month was delivered), or
-/// (#4819: the head is single-currency; its foreign-bill example is Zurich's).
+/// 0532), or (#4819: the head is single-currency; its foreign-bill example
+/// is Zurich's). The customers' concentration is known: the goods the opened
+/// stock sells in the month are an invoice to share among customers.
 /// They are answers, not failures: the analysis page shows each as a figure.
 const _overviewUnknown = {
   'assets.book_depreciation': 'book_coverage_incomplete',
   'finance.contribution_after_depreciation': 'book_coverage_incomplete',
-  'customers.concentration': 'nothing_to_share',
   // #5285 -- the Demo has a savings account beside the current account, and
   // a bank figure is per account: the overview says it is not one number.
   'cash.bank_inflows': 'several_accounts',
