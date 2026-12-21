@@ -269,4 +269,4 @@ grant execute on function public.session_notice_choices_v1(uuid) to authenticate
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1253);
+select public.set_deskilo_schema_version(1254);

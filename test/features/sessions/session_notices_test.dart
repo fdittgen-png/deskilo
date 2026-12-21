@@ -197,6 +197,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(_switchOn(tester, 'session_booked'), isTrue);
     expect(_switchOn(tester, 'session_reminder'), isTrue);
+    // someone who does not teach is not offered what is told about the sessions one teaches
+    expect(_key('session-notice-session_booked_late'), findsNothing);
     await tester.tap(_key('session-notice-session_reminder'));
     await tester.pumpAndSettle();
     expect(port.writes, [(SessionNoticeKind.reminder, false)]);
@@ -294,21 +296,17 @@ void main() {
     final port = InMemorySessionNoticeChoices(teaches: true);
     await _pump(tester, port: port);
     await tester.tap(_key('session-notices-open'));
-    await tester.pumpAndSettle();
+    // the dialog's opening, then the choices read from memory
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     for (final raw in const ['session_booked_late', 'session_cancelled_late', 'session_below_minimum']) {
       expect(_switchOn(tester, raw), isTrue, reason: raw);
     }
     await tester.tap(_key('session-notice-session_cancelled_late'));
-    await tester.pumpAndSettle();
+    // the in-memory save answers at once: two frames rebuild the switch from the read that follows it
+    await tester.pump();
+    await tester.pump();
     expect(port.writes, [(SessionNoticeKind.cancelledLate, false)]);
     expect(_switchOn(tester, 'session_cancelled_late'), isFalse);
-  });
-
-  testWidgets('someone who does not teach is not offered them', (tester) async {
-    await _pump(tester, port: InMemorySessionNoticeChoices());
-    await tester.tap(_key('session-notices-open'));
-    await tester.pumpAndSettle();
-    expect(_key('session-notice-session_reminder'), findsOneWidget);
-    expect(_key('session-notice-session_booked_late'), findsNothing);
   });
 }
