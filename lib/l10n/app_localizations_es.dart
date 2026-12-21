@@ -15319,10 +15319,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'Su sesión se ha cancelado: hay menos reservas que su número mínimo';
+
+  @override
   String get eventSessionBooked => 'Su plaza en esta sesión está reservada';
 
   @override
+  String get eventSessionBookedLate =>
+      'Alguien ha reservado una plaza en su sesión después del plazo de cancelación: ver sus participantes';
+
+  @override
   String get eventSessionCalledOff => 'Una sesión que reservó se ha cancelado';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Alguien ha cancelado su plaza en su sesión después del plazo de cancelación: ver sus participantes';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15510,10 +15522,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventTypeServiceCharge => 'Servicio';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Muy pocas reservas';
+
+  @override
   String get eventTypeSessionBooked => 'Sesión reservada';
 
   @override
+  String get eventTypeSessionBookedLate => 'Reserva de última hora';
+
+  @override
   String get eventTypeSessionCalledOff => 'Sesión cancelada';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Cancelación de última hora';
 
   @override
   String get eventTypeSessionLateCheckIn => 'Registro tardío en una clase';
@@ -17416,6 +17437,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo numera cada diario sus documentos — prefijo, año o mes, dígitos, reinicio del contador — en una sola pantalla para todas las series. Los números se asignan en la base de datos, sin huecos, esté activado o no; activado, el propietario cambia el formato para lo que venga.';
 
   @override
+  String get featureOneTimeCustomersDesc =>
+      'Un pedido para alguien a quien atiende una sola vez: introduce el nombre y la dirección del cliente en el propio pedido. El pedido crea el cliente, que se entrega y factura como cualquier otro y queda fuera de la lista de clientes hasta que lo conserve.';
+
+  @override
+  String get featureOneTimeCustomersTitle => 'Clientes ocasionales';
+
+  @override
   String get featureOnlinePayments => 'Pagos en línea';
 
   @override
@@ -17778,7 +17806,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio.';
+      'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio. Quien imparte una sesión recibe un aviso cuando alguien reserva o cancela después del plazo de cancelación, y cuando se cancela por falta de reservas.';
 
   @override
   String get featureSessionNoticesTitle => 'Avisos de sesión';
@@ -31629,6 +31657,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'No puede hacer esto con los pedidos de esta empresa.';
 
   @override
+  String get orderOneTimeCustomer => 'Cliente ocasional';
+
+  @override
+  String get orderOneTimeCustomerHelper =>
+      'Introduzca el cliente en el pedido. Queda fuera de la lista de clientes hasta que lo conserve.';
+
+  @override
+  String get orderOneTimeFact =>
+      'el cliente ocasional, que necesita un nombre o una empresa';
+
+  @override
+  String get orderOneTimeKeep => 'Conservar como cliente';
+
+  @override
+  String get orderOneTimeKeepFailed =>
+      'No se pudo conservar el cliente. Vuelva a intentarlo.';
+
+  @override
+  String get orderOneTimeKept => 'El cliente ya está en la lista de clientes.';
+
+  @override
   String orderOrderedOnLine(String date) {
     return 'Pedido el $date';
   }
@@ -42228,7 +42277,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'Una de mis sesiones se cancela por falta de reservas';
+
+  @override
   String get sessionNoticeBooked => 'Cuando se confirma una reserva';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Alguien reserva una de mis sesiones con poca antelación';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Alguien cancela una plaza en una de mis sesiones con poca antelación';
 
   @override
   String get sessionNoticeReminder =>

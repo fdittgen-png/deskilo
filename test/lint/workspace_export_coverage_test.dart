@@ -598,6 +598,17 @@ void main() {
     }
   });
 
+  // A customer met once is a customer: a mark on its member row and the same billing party, no table of its own, so
+  // the export and the erasure that carry every customer carry it too.
+  test('a one-time customer is exported as any customer', () {
+    final sql = File('supabase/migrations/1253_one_time_customer.sql').readAsStringSync().toLowerCase();
+    expect(RegExp(r'\bcreate table\b').hasMatch(sql), isFalse, reason: 'a one-time customer has no table of its own');
+    expect(sql, contains('alter table public.members add column if not exists one_time boolean'));
+    final tables = {for (final s in workspaceExportSources) s.table};
+    expect(tables, containsAll(['members', 'billing_parties']));
+    expect(replaySchema()['members']!.columns, contains('one_time'));
+  });
+
   test('the column replay sees what the export needs (#2859)', () {
     final schema = replaySchema();
     for (final source in workspaceExportSources) {
@@ -726,6 +737,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // a customer's usual payment method belongs to its billing identity, which the Users sheet does not carry yet
     // (its capacity and e-invoice address are open alike in the baseline); it travels when that identity does
     'default_payment_method',
+    // whether a billing customer was made by an order for one sale: a mark of that billing identity, which travels with
+    // it like the usual payment method above; the customer's row and party are exported as any customer's
+    'one_time',
   },
   'services': {
     // #4293 — the place an item belongs at: this installation's own place row. The places of a

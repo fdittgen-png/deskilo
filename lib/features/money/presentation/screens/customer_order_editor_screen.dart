@@ -33,6 +33,7 @@ import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../orders/order_header_fields.dart';
+import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
@@ -66,6 +67,9 @@ class _OrderForm extends ChangeNotifier {
 
   /// Whether the order's kind is fixed: it is once the order was confirmed.
   bool typeFixed = false;
+
+  /// A customer met once, entered on the order in place of one chosen from the list.
+  final oneTime = OrderOneTimeCustomer();
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -93,13 +97,19 @@ class _OrderForm extends ChangeNotifier {
     if (doc.numberStep case final step?) doc.startNumbering(step);
   }
 
-  /// The draft as the server takes it, or null before a customer is chosen; [namesTerms] while the business keeps
-  /// payment-term profiles (#4712).
+  /// The draft as the server takes it, or null before a customer is chosen or while the one-time customer entered
+  /// breaks a rule of the customer form (its problems are then shown under its fields); [namesTerms] while the
+  /// business keeps payment-term profiles (#4712).
   OrderDraftInput? input(BuildContext context, {required bool namesTerms}) {
     final subject = doc.subject;
-    if (subject == null) return null;
+    final party = oneTime.on ? oneTime.check(context.l10n) : null;
+    if (oneTime.on && party == null) return null;
+    if (subject == null && party == null) return null;
     return OrderDraftInput(
       subjectId: subject,
+      oneTimeParty: party,
+      // only the save that makes the customer needs its request: later ones name the order
+      requestId: party != null && orderId == null ? oneTime.requestIdFor(party) : null,
       orderedOn: doc.startDate,
       requestedOn: doc.endDate,
       buyerReference: doc.referenceText,
@@ -113,6 +123,7 @@ class _OrderForm extends ChangeNotifier {
   @override
   void dispose() {
     doc.dispose();
+    oneTime.dispose();
     super.dispose();
   }
 }
@@ -142,7 +153,11 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     }
     _form.doc.sortByNumber();
     final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
-    if (input == null) return false;
+    if (input == null) {
+      // the one-time customer's problems stand under its fields; the first is said beside the actions too
+      _form.said = _form.oneTime.errors.values.firstOrNull;
+      return false;
+    }
     final commands = ref.read(customerOrderCommandProvider);
     final outcome = await commands.saveDraft(
       workspaceId,
@@ -160,6 +175,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.orderId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        // a one-time customer is the order's from its first save: later saves name it
+        _form.doc.subject ??= read?.subjectId;
+        if (input.oneTimeParty != null) ref.invalidate(billingCustomersProvider(workspaceId));
         // the page's close now leads to the order it made
         if (mounted) setState(() {});
         ref.invalidate(customerOrdersProvider(workspaceId));
@@ -265,7 +283,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
   /// answered. Neither is offered before the order has a customer.
   Widget _actions(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
-    final off = _form.busy || _form.doc.subject == null;
+    final off = _form.busy || (_form.doc.subject == null && !_form.oneTime.on);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -300,10 +318,19 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   Widget _fields(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
-    // empty-ok: no customer list means nothing to choose and the form says so
-    final customers = ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
+    // empty-ok: no customer list means nothing to choose and the form says so; the one-time customers are read too, so
+    // the order's own is named, but none is offered
+    final customers = ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
     final today = ref.watch(businessDayProvider);
     final doc = _form.doc;
+    final oneTime = _form.oneTime;
+    final own = customers.where((c) => c.subjectId == doc.subject).firstOrNull;
+    // a draft of a one-time customer never confirmed opens on its form, as it was entered
+    if (own != null && own.oneTime && !_form.typeFixed) oneTime.takeFrom(own);
+    // the switch is offered while the order has no customer of the list: before its first save, or for its own
+    // one-time customer until the first confirmation
+    final offersOneTime = MoneyViewData.gates(ref).oneTimeCustomersOn && !_form.typeFixed &&
+        (_form.orderId == null || (own?.oneTime ?? false));
     // The long task's column holds the form; at the desk the summary stands beside it, below that after the fields.
     return ListView(
       padding: AppSpacing.mdAll,
@@ -323,11 +350,31 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             notesLabel: l10n.quoteFieldNotes,
             noCustomers: l10n.orderNoCustomers,
           ),
-          // #4642 -- an archived customer is offered for nothing new; the order's own stays named
+          // #4642 -- an archived customer is offered for nothing new, nor is a one-time one; the order's own stays named
           customers: [
             for (final c in customers)
-              if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
+              if ((!c.archived && !c.oneTime) || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
           ],
+          customerLead: offersOneTime && _form.orderId == null
+              ? OrderOneTimeCustomerSwitch(
+                  key: const ValueKey('order-one-time-customer'),
+                  value: oneTime.on,
+                  onChanged: _form.busy
+                      ? null
+                      : (on) => _form
+                          ..oneTime.on = on
+                          ..oneTime.touched = true
+                          ..changed(),
+                )
+              : null,
+          customerOverride: offersOneTime && oneTime.on
+              ? OrderOneTimeCustomerFields(
+                  key: const ValueKey('order-one-time-form'),
+                  state: oneTime,
+                  locked: _form.busy,
+                  onChanged: _form.changed,
+                )
+              : null,
           startShown: doc.startOn(today),
           endShown: doc.endDate,
           locked: _form.busy,
@@ -344,9 +391,15 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             orderId: _form.orderId,
             typeFixed: _form.typeFixed,
           ),
-          onChanged: (header) => _form
-            ..header = header
-            ..changed(),
+          onChanged: (header) {
+            // a retail sale opens on the one-time customer's form, while nobody chose otherwise
+            if (offersOneTime && header.type == OrderType.retail && !oneTime.touched && doc.subject == null) {
+              oneTime.on = true;
+            }
+            _form
+              ..header = header
+              ..changed();
+          },
         ),
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
       ],

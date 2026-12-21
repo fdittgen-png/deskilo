@@ -2,7 +2,8 @@
 //
 // #3639 (studio S10) -- the notices a person gets about the sessions they book, from Classes: being told a booking is
 // confirmed, and a reminder before the start, each a switch saved at once. A place held for them and a class called off
-// are always told. Shown only while the business sends session notices.
+// are always told. Whoever teaches also finds a switch for each thing told about their own sessions, as the server
+// offers them. Shown only while the business sends session notices.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -48,6 +49,9 @@ String _kindLabel(AppLocalizations l10n, SessionNoticeKind kind) =>
     switch (kind) {
       SessionNoticeKind.booked => l10n.sessionNoticeBooked,
       SessionNoticeKind.reminder => l10n.sessionNoticeReminder,
+      SessionNoticeKind.bookedLate => l10n.sessionNoticeBookedLate,
+      SessionNoticeKind.cancelledLate => l10n.sessionNoticeCancelledLate,
+      SessionNoticeKind.belowMinimum => l10n.sessionNoticeBelowMinimum,
       SessionNoticeKind.unknown => '',
     };
 

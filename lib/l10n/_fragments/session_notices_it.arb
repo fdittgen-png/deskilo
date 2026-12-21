@@ -1,6 +1,6 @@
 {
   "featureSessionNoticesTitle": "Avvisi di sessione",
-  "featureSessionNoticesDesc": "Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria.",
+  "featureSessionNoticesDesc": "Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria. Chi tiene una sessione viene avvisato quando qualcuno prenota o annulla dopo il termine di annullamento, e quando viene annullata per poche prenotazioni.",
   "settingLabelSessionsReminderLeadMinutes": "Corsi: ricordare a chi ha prenotato",
   "settingHintSessionsReminderLeadMinutes": "Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.",
   "eventTypeSessionBooked": "Sessione prenotata",

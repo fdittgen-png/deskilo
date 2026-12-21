@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.billing_customers_v1(p_workspace uuid)
+CREATE OR REPLACE FUNCTION public.billing_customers_v1(p_workspace uuid, p_include_one_time boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -15,9 +15,12 @@ begin
                      || jsonb_build_object('status', m.status, 'capacity', m.customer_capacity,
                                            'customer_only', m.status = 'customer',
                                            'payment_method', m.default_payment_method,
-                                           'archived', b.archived_at is not null)
+                                           'archived', b.archived_at is not null,
+                                           'one_time', m.one_time)
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id
-     where b.workspace_id = p_workspace), '[]'::jsonb);
+     where b.workspace_id = p_workspace
+       -- a customer met once is not one to choose again until the seller keeps it
+       and (coalesce(p_include_one_time, false) or not m.one_time)), '[]'::jsonb);
 end
 $function$

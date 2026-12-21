@@ -3,7 +3,7 @@
   "@featureSessionNoticesTitle": {
     "description": "#3639 the feature: what a person who booked a session is told"
   },
-  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.",
+  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.",
   "@featureSessionNoticesDesc": {
     "description": "#3639 what the feature does"
   },

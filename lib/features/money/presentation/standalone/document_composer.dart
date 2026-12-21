@@ -140,6 +140,8 @@ class DocumentComposer extends ConsumerWidget {
     required this.onChanged,
     this.pieces = false,
     this.onReferenceChanged,
+    this.customerLead,
+    this.customerOverride,
   });
 
   final String workspaceId;
@@ -162,6 +164,12 @@ class DocumentComposer extends ConsumerWidget {
 
   /// Called when the reference or order is typed, for a screen that must know (an invoice's preview goes stale).
   final VoidCallback? onReferenceChanged;
+
+  /// Shown above the customer, for a screen that offers another way to name it (an order's one-time customer switch).
+  final Widget? customerLead;
+
+  /// Shown in place of the customer picker, full width, for a customer entered on the document itself.
+  final Widget? customerOverride;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -233,7 +241,15 @@ class DocumentComposer extends ConsumerWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               section(Icons.business_outlined, l.invoicingColCustomer),
               const FormGap(),
-              if (terms.isEmpty) customer else FieldPair(first: customer, second: payment),
+              if (customerLead case final lead?) ...[lead, const FormGap.small()],
+              // a customer entered on the document takes the whole width; its payment terms follow it
+              if (customerOverride case final entered?) ...[
+                entered,
+                if (terms.isNotEmpty) ...[const FormGap(), payment],
+              ] else if (terms.isEmpty)
+                customer
+              else
+                FieldPair(first: customer, second: payment),
               const FormGap(),
               _dates(),
               const FormGap(),

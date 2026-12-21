@@ -102,6 +102,12 @@ class BillingCustomerCommands {
         what: 'billing customer payment method not saved',
       );
 
+  /// Makes the one-time customer [subjectId] a regular one, listed and offered as any customer.
+  Future<CommandOutcome<void>> keepOneTime(String workspaceId, String subjectId) => runCommand(
+    () => _repository.keepOneTime(workspaceId, subjectId),
+    what: 'one-time customer not kept',
+  );
+
   /// Checks [draft] first (nothing is sent for one that breaks a rule), then
   /// runs [send]: done with the customer's subject, refused with its
   /// [BillingCustomerRefusal] or [BillingDraftInvalid] as the cause, or not

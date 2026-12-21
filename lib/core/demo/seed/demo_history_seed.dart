@@ -335,19 +335,21 @@ void seedDemoHistoryDecisions(FakeEventRepository events, DateTime now) {
 // #3639 -- what the Demo's person was told about the classes they hold, as the server tells it once each: their place in
 // Yoga flow is booked, and a place in Pilates came to them from the waiting list. Each entry names the session and its
 // times (the Demo's own classes, on the business's clock) and opens Classes on it.
+/// The account entry of [type] about [session] starting at [start], told to [member] [daysAgo] days before [now].
 WorkspaceEvent _sessionTold(
   EventType type,
   String session,
   DateTime start,
   int daysAgo,
-  DateTime now,
-) => WorkspaceEvent(
+  DateTime now, {
+  String member = 'member-1',
+}) => WorkspaceEvent(
   id: 'demo-session-notice-$session',
   workspaceId: 'ws-1',
   type: type,
   action: EventAction.created,
-  actorMemberId: 'member-1',
-  subjectMemberId: 'member-1',
+  actorMemberId: member,
+  subjectMemberId: member,
   payload: {
     'notice_id': 'demo-notice-$session',
     'session_id': 'demo-session-$session',
@@ -380,6 +382,24 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
         now,
       ),
     );
+}
+
+// What the Demo's teacher of Yoga flow (Chiara, who also asks for a substitute below) was told: Ada cancelled her place
+// in tomorrow's class after its cancellation deadline -- the late cancellation among Ada's own bookings of the Demo.
+// The entry opens that session's people.
+/// Adds the teacher's notice of a late cancellation to the Demo's [events].
+void seedDemoPractitionerNotices(FakeEventRepository events, DateTime now) {
+  final day = demoDateOf(now);
+  events.events.add(
+    _sessionTold(
+      EventType.sessionCancelledLate,
+      'yoga-1',
+      demoAt(day.year, day.month, day.day + 1, 9),
+      0,
+      now,
+      member: 'member-3',
+    ),
+  );
 }
 
 // #5255 -- a practitioner's request for a substitute waits for those who plan sessions: Chiara asks for one for her

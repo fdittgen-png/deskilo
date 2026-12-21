@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3639 (studio S10) -- which session notices a person gets. Being told it is booked and a reminder before the start are
-// the person's choice (yes until they say no); a place held for them and a session called off are always told. The
-// server reads the same choice just before it sends (session_notice_drop_reason), so a choice turned off after a
-// notice was queued still holds.
+// the person's choice (yes until they say no); a place held for them and a session called off are always told. Whoever
+// teaches also chooses what they are told about their own sessions: a place taken or cancelled at short notice, a
+// session called off for too few people; the server offers those three only to them. The server reads the same choice
+// just before it sends (session_notice_drop_reason), so a choice turned off after a notice was queued still holds.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show JsonReader, JsonShapeException;
 
@@ -12,12 +13,24 @@ enum SessionNoticeKind {
   booked('session_booked'),
   reminder('session_reminder'),
 
+  /// Offered to whoever teaches: somebody took a place in one of their sessions after its cancellation deadline.
+  bookedLate('session_booked_late', teaching: true),
+
+  /// Offered to whoever teaches: somebody cancelled their place in one of their sessions after that deadline.
+  cancelledLate('session_cancelled_late', teaching: true),
+
+  /// Offered to whoever teaches: one of their sessions was called off because too few people booked.
+  belowMinimum('session_below_minimum', teaching: true),
+
   /// A kind this app does not know: kept by its word, never shown or written.
   unknown('');
 
-  const SessionNoticeKind(this.wire);
+  const SessionNoticeKind(this.wire, {this.teaching = false});
 
   final String wire;
+
+  /// Whether the kind is about the sessions a person teaches, and so offered only to whoever teaches.
+  final bool teaching;
 
   static SessionNoticeKind fromWire(String? raw) {
     for (final k in values) {

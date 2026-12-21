@@ -1,0 +1,11 @@
+{
+  "eventTypeSessionBookedLate": "Reserva de última hora",
+  "eventTypeSessionCancelledLate": "Cancelación de última hora",
+  "eventTypeSessionBelowMinimum": "Muy pocas reservas",
+  "eventSessionBookedLate": "Alguien ha reservado una plaza en su sesión después del plazo de cancelación: ver sus participantes",
+  "eventSessionCancelledLate": "Alguien ha cancelado su plaza en su sesión después del plazo de cancelación: ver sus participantes",
+  "eventSessionBelowMinimum": "Su sesión se ha cancelado: hay menos reservas que su número mínimo",
+  "sessionNoticeBookedLate": "Alguien reserva una de mis sesiones con poca antelación",
+  "sessionNoticeCancelledLate": "Alguien cancela una plaza en una de mis sesiones con poca antelación",
+  "sessionNoticeBelowMinimum": "Una de mis sesiones se cancela por falta de reservas"
+}

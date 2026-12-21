@@ -15396,11 +15396,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'Votre séance est annulée : moins d’inscrits que son nombre minimum';
+
+  @override
   String get eventSessionBooked => 'Votre place à cette séance est réservée';
+
+  @override
+  String get eventSessionBookedLate =>
+      'Quelqu’un a réservé une place dans votre séance après sa limite d’annulation : voir ses participants';
 
   @override
   String get eventSessionCalledOff =>
       'Une séance que vous avez réservée est annulée';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Quelqu’un a annulé sa place dans votre séance après sa limite d’annulation : voir ses participants';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15594,10 +15606,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventTypeServiceCharge => 'Service';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Trop peu d’inscrits';
+
+  @override
   String get eventTypeSessionBooked => 'Séance réservée';
 
   @override
+  String get eventTypeSessionBookedLate => 'Réservation de dernière minute';
+
+  @override
   String get eventTypeSessionCalledOff => 'Séance annulée';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Annulation de dernière minute';
 
   @override
   String get eventTypeSessionLateCheckIn => 'Pointage tardif à un cours';
@@ -17508,6 +17529,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comment chaque journal numérote ses documents — préfixe, année ou mois, nombre de chiffres, remise à zéro — sur un seul écran pour toutes les séries. Les numéros sont attribués dans la base, sans trou, que ce soit activé ou non ; activé, le propriétaire change le format pour la suite.';
 
   @override
+  String get featureOneTimeCustomersDesc =>
+      'Une commande pour une personne vue une seule fois : vous saisissez le nom et l\'adresse du client sur la commande elle-même. La commande crée le client, qui est livré et facturé comme tout autre et reste hors de la liste des clients tant que vous ne le gardez pas.';
+
+  @override
+  String get featureOneTimeCustomersTitle => 'Clients occasionnels';
+
+  @override
   String get featureOnlinePayments => 'Paiements en ligne';
 
   @override
@@ -17871,7 +17899,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel.';
+      'Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel. Qui anime une séance est averti quand quelqu’un réserve ou annule après sa limite d’annulation, et quand elle est annulée faute d’inscrits.';
 
   @override
   String get featureSessionNoticesTitle => 'Avis de séance';
@@ -31784,6 +31812,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
 
   @override
+  String get orderOneTimeCustomer => 'Client occasionnel';
+
+  @override
+  String get orderOneTimeCustomerHelper =>
+      'Saisissez le client sur la commande. Il reste hors de la liste des clients tant que vous ne le gardez pas.';
+
+  @override
+  String get orderOneTimeFact =>
+      'le client occasionnel, qui a besoin d\'un nom ou d\'une société';
+
+  @override
+  String get orderOneTimeKeep => 'Garder comme client';
+
+  @override
+  String get orderOneTimeKeepFailed =>
+      'Le client n\'a pas pu être gardé. Réessayez.';
+
+  @override
+  String get orderOneTimeKept =>
+      'Le client figure maintenant dans la liste des clients.';
+
+  @override
   String orderOrderedOnLine(String date) {
     return 'Commandée le $date';
   }
@@ -42420,7 +42470,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'Une de mes séances est annulée faute d’inscrits';
+
+  @override
   String get sessionNoticeBooked => 'Quand une réservation est confirmée';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Quelqu’un réserve une de mes séances au dernier moment';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Quelqu’un annule sa place dans une de mes séances au dernier moment';
 
   @override
   String get sessionNoticeReminder => 'Un rappel avant le début de la séance';

@@ -34,6 +34,8 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
         ..quoteInvoiced = quotes.convertedByOrder
+        // a customer met once is made, edited and let go among the space's own customers
+        ..oneTimeCustomers = fixture.stores.at(key).billingCustomers
         // a new order takes its customer's usual method, as the space's customers keep it
         ..usualMethodOf = (workspaceId, subjectId) => fixture.stores
             .at(key)

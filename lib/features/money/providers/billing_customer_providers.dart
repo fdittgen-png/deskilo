@@ -41,6 +41,20 @@ final billingCustomersProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
+/// The billing customers of one workspace with its one-time customers too:
+/// what names an order's customer (its list, its page, its print, its editor)
+/// reads this, since an order of a customer met once names a customer no
+/// picker offers. A choice of customer reads [billingCustomersProvider].
+final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
+    .family<List<BillingParty>, String>(
+      (ref, workspaceId) {
+        // read again whenever the customer list is: whoever changes a customer refreshes that list
+        ref.watch(billingCustomersProvider(workspaceId));
+        return ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true);
+      },
+      retry: (_, _) => null,
+    );
+
 /// #4164 B2 -- the billing-access grants (the seller's invitation, the
 /// account's preview and acceptance).
 final billingAccessRepositoryProvider = Provider<BillingAccessRepository>(
