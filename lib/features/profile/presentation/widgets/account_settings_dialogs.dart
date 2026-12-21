@@ -178,6 +178,7 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
             // 0069 — what the e-invoice needs beyond the street: the
             // country, and the VAT id of a member who invoices as a
             // business.
+            const FormGap(),
             // An address names any country of the postal list; a stored
             // country the list does not offer is shown and saved unchanged.
             ValueListenableBuilder<String?>(
