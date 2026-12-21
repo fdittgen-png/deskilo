@@ -6159,6 +6159,7 @@ routine public.session_deposit_remainder(p_deposit uuid) -> uuid | function | de
 routine public.session_deposits_follow_settlement(p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:739aab27f3bb
 routine public.session_deposits_on_capture() -> trigger | function | definer | volatile | exec:service_role | body:87471caafe89
 routine public.session_deposits_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:a1bb73039f0f
+routine public.session_desk_customers_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:75d5ea1b7066
 routine public.session_entitlement_covers(p_workspace_id uuid, p_member_id uuid, p_session_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a93f443ad745
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:9fa3504abc54

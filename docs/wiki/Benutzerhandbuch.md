@@ -5158,6 +5158,26 @@ Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eig
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
 
+<!-- anchor: user.sessions.customers -->
+### Kunden
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bis wann, ihr letzter Besuch, ihre späten Absagen und ihr Nichterscheinen.
+
+**Schritte**
+
+1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.
+2. Geben Sie einen Teil eines Namens in den Filter ein, um jemanden zu finden, oder tippen Sie auf **Besitzt etwas**, um nur die zu behalten, die gerade eine Karte oder eine Mitgliedschaft besitzen.
+3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
+
+**Gut zu wissen**
+
+- Mitarbeitende mit **Reservierungen anderer verwalten** oder **Services & Pakete verwalten** sehen alle Kunden: Eine Person erscheint, sobald sie für einen Termin gebucht ist oder etwas besitzt. Unter **Besitzt** zeigt eine Karte die übrigen Termine, eine pausierte den Tag, an dem die Pause endet, und eine verkaufte, noch nicht bezahlte sagt es.
+- Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
+- Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
+- Die Tabelle ändert nichts: Eine Karte wird dort verkauft, verschenkt oder pausiert, wo das heute geschieht.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
 
