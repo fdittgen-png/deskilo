@@ -7,8 +7,10 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookForClient;
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
+import '../../features/sessions/presentation/session_customers_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
@@ -102,6 +104,14 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     builder: (context, state) => SessionRosterDayScreen(
       initialDay: plannerDayOf(state.uri.queryParameters[_dayParam]),
     ),
+  ),
+  // the studio's customers: the desk reads every one, a practitioner their own (the server scopes the read)
+  GoRoute(
+    path: Routes.sessionCustomers,
+    redirect: env.guard(
+      RouteAccess(features: const [WorkspaceFeature.sessions], when: (c) => mayReadDeskCustomers(c.permissions)),
+    ),
+    builder: (context, state) => const SessionCustomersScreen(),
   ),
   GoRoute(
     path: Routes.sessionRosterOne,

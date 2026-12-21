@@ -4909,6 +4909,25 @@ Un profesional reserva una cita para un cliente desde el teléfono, en sus propi
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
 
+### Clientes
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y hasta cuándo, su última visita, sus cancelaciones tardías y sus ausencias.
+
+**Pasos**
+
+1. Abra **Clientes** desde el menú, en el grupo del estudio.
+2. Escriba parte de un nombre en el filtro para encontrar a alguien, o toque **Tiene algo** para quedarse con quienes tienen un bono o una membresía ahora.
+3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
+
+**Conviene saber**
+
+- El personal con **Gestionar reservas de otros** o **Gestionar servicios y paquetes** ve a todos los clientes: una persona aparece en cuanto está reservada en una sesión o tiene algo. En **Tiene**, un bono muestra las sesiones restantes, uno congelado el día en que termina la congelación, y uno vendido y aún no pagado lo indica.
+- Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
+- La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
+- La tabla no cambia nada: un bono se vende, se regala o se congela donde se hace hoy.
+
 ### Registros de privacidad
 
 **Público:** Propietario · Administrador/a con el permiso

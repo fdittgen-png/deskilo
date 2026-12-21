@@ -15509,6 +15509,91 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomersChipHolding": "Holding something",
+  "@deskCustomersChipHolding": {
+    "description": "the studio's customers table: the chip that keeps the customers holding a pass or a membership"
+  },
+  "deskCustomersColHolds": "Holds",
+  "@deskCustomersColHolds": {
+    "description": "the studio's customers table: the column of what the customer holds now (passes, memberships)"
+  },
+  "deskCustomersColLate": "Late cancellations",
+  "@deskCustomersColLate": {
+    "description": "the studio's customers table: how often the customer cancelled after the deadline"
+  },
+  "deskCustomersColName": "Name",
+  "@deskCustomersColName": {
+    "description": "the studio's customers table: the name column"
+  },
+  "deskCustomersColNoShows": "No-shows",
+  "@deskCustomersColNoShows": {
+    "description": "the studio's customers table: how often the customer did not come"
+  },
+  "deskCustomersColUntil": "Until",
+  "@deskCustomersColUntil": {
+    "description": "the studio's customers table: the last valid day of what the customer holds that ends first"
+  },
+  "deskCustomersColVisit": "Last visit",
+  "@deskCustomersColVisit": {
+    "description": "the studio's customers table: the last session the customer came to"
+  },
+  "deskCustomersEmpty": "No clients yet. A person appears here once booked into a session or holding a pass.",
+  "@deskCustomersEmpty": {
+    "description": "the studio's customers table: the empty table"
+  },
+  "deskCustomersFrozenUntil": "{name}: frozen until {date}",
+  "@deskCustomersFrozenUntil": {
+    "description": "the studio's customers table: a pass frozen today and the last day of its freeze",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCustomersIntro": "The people who come to your sessions: what they hold and until when, their last visit, their late cancellations and their no-shows.",
+  "@deskCustomersIntro": {
+    "description": "the studio's customers table: the sentence above the table for the desk"
+  },
+  "deskCustomersNeverCame": "Not yet",
+  "@deskCustomersNeverCame": {
+    "description": "the studio's customers table: the customer never came to a session"
+  },
+  "deskCustomersNothingHeld": "Nothing held",
+  "@deskCustomersNothingHeld": {
+    "description": "the studio's customers table: the customer holds no pass or membership now"
+  },
+  "deskCustomersOwnIntro": "Your own clients: the people who came to your sessions or whom you booked, with their last visit with you.",
+  "@deskCustomersOwnIntro": {
+    "description": "the studio's customers table: the sentence above the table for a practitioner"
+  },
+  "deskCustomersPending": "{name}: awaiting payment",
+  "@deskCustomersPending": {
+    "description": "the studio's customers table: a pass sold, waiting for its payment to settle",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCustomersSessionsLeft": "{name}: {left, plural, one{1 session left} other{{left} sessions left}}",
+  "@deskCustomersSessionsLeft": {
+    "description": "the studio's customers table: a pass and the sessions left on it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "deskCustomersTitle": "Clients",
+  "@deskCustomersTitle": {
+    "description": "the studio's customers table: the page title and its menu entry"
+  },
   "deskDetail": "Whole desk",
   "@deskDetail": {
     "description": "Detail-sheet line naming a whole-desk reservation"

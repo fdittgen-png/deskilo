@@ -243,6 +243,7 @@
   "user.members.client-records": "Die Kundenakte eines Kunden führen",
   "user.sessions.roster": "Teilnehmerliste",
   "user.sessions.book-for-client": "Für einen Kunden buchen",
+  "user.sessions.customers": "Kunden",
   "user.workspace.settings.privacy-records": "Datenschutzverzeichnisse",
   "user.workspace.settings.units": "Maßeinheiten",
   "user.workspace.settings.devices": "Geräte",

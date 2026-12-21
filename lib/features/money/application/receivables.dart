@@ -396,3 +396,17 @@ class Tally {
 
 /// One customer the month still has to invoice, and how much.
 typedef ToInvoice = ({String customerId, String currency, int amountMinor});
+
+/// What each customer still owes, per currency, from the invoices as receivables: the open and the part-paid ones,
+/// keyed by customer id, never added across currencies. Empty while they are not read ([rows] null). The members' and
+/// the studio's customers' tables show the same figure through this one read.
+Map<String, Map<String, int>> openByCustomer(List<Receivable>? rows) {
+  final open = <String, Map<String, int>>{};
+  for (final r in rows ?? const <Receivable>[]) {
+    if (r.openMinor <= 0) continue;
+    if (r.stage != ReceivableStage.open && r.stage != ReceivableStage.partlyPaid) continue;
+    final byCurrency = open[r.customerId] ??= {};
+    byCurrency[r.currency] = (byCurrency[r.currency] ?? 0) + r.openMinor;
+  }
+  return open;
+}
