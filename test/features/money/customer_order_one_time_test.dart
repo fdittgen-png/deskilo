@@ -134,18 +134,12 @@ void main() {
     expect(setup.orders.calls, isNot(contains('saveDraft')));
 
     await _type(tester, 'billing-customer-last-name', 'Martin');
-    await tester.enterText(
-      find.descendant(of: find.byKey(const ValueKey('order-one-time-fields')), matching: find.byType(TextField)).at(8),
-      'not-an-address',
-    );
+    await _type(tester, 'billing-customer-email', 'not-an-address');
     await _tap(tester, 'order-save-draft');
     expect(find.text(_en.billingCustomerEmailInvalid), findsWidgets);
     expect(setup.orders.calls, isNot(contains('saveDraft')));
 
-    await tester.enterText(
-      find.descendant(of: find.byKey(const ValueKey('order-one-time-fields')), matching: find.byType(TextField)).at(8),
-      'jeanne@example.test',
-    );
+    await _type(tester, 'billing-customer-email', 'jeanne@example.test');
     await _type(tester, 'billing-customer-city', 'Sète');
     await _tap(tester, 'order-save-draft');
     expect(setup.orders.calls, contains('saveDraft'));

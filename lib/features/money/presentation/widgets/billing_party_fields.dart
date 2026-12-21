@@ -212,6 +212,7 @@ class BillingPartyFields {
     FieldPair(
       labels: (l10n.billingCustomerEmail, l10n.billingCustomerPhone),
       first: AppTextField(
+        key: const ValueKey('billing-customer-email'),
         controller: fields['email'],
         fieldKey: 'email',
         label: l10n.billingCustomerEmail,
