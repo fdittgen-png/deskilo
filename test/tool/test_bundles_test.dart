@@ -224,6 +224,9 @@ void main() {
     expect(source, contains('tearDownAll(() => _putBack(file));'));
     expect(source, contains('WorkspaceTime.reset();'));
     expect(source, contains('SharedPreferencesStorePlatform.instance = _prefsAtStart;'));
+    // a time-zone database left smaller than the complete one is named and loaded complete again
+    expect(source, contains('..._timeZonesLeft(),'));
+    expect(source, contains("import 'package:timezone/data/latest_all.dart' as tzdata;"));
     final configured = bundleSource(_bundle, [
       _a,
     ], config: 'test/flutter_test_config.dart');

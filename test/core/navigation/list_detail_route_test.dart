@@ -136,8 +136,14 @@ Future<void> _frames(WidgetTester tester) async {
 String _at(GoRouter r) => r.routeInformationProvider.value.uri.path;
 
 void main() {
-  // As the app's router sets it: a push and a replace change the address.
-  GoRouter.optionURLReflectsImperativeAPIs = true;
+  // As the app's router sets it: a push and a replace change the address. Set before each test, not while the tests
+  // are declared: in a shared bundle an earlier file's tearDownAll puts the process-wide option back between the
+  // declaration and the run, and the address would never show the opened record.
+  setUp(() {
+    final before = GoRouter.optionURLReflectsImperativeAPIs;
+    GoRouter.optionURLReflectsImperativeAPIs = true;
+    addTearDown(() => GoRouter.optionURLReflectsImperativeAPIs = before);
+  });
   const desk = Size(1440, 900);
   const phone = Size(390, 844);
 
