@@ -38250,6 +38250,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nadie decide su propia solicitud: otra persona del equipo la decide.';
 
   @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'El motivo puede tener como máximo $max caracteres.',
+      one: 'El motivo puede tener como máximo $max carácter.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionRequestReused =>
       'Esta solicitud ya se envió para otra cosa. Empiece de nuevo.';
 
@@ -42350,6 +42361,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionHoursWeekly => 'Horario semanal';
 
   @override
+  String sessionJoinModeFollows(String mode) {
+    return 'Como lo fija su servicio ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Forma de participar: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Forma de participar en esta sesión';
+
+  @override
   String get sessionNameRequired => 'Dale un nombre.';
 
   @override
@@ -42804,6 +42828,103 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Bonos y membresías';
+
+  @override
+  String get sessionRequestAccept => 'Aceptar';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person tiene su plaza';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person está en la lista de espera';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Pedir unirse';
+
+  @override
+  String get sessionRequestDecline => 'Rechazar';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'La persona lo lee con la respuesta.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Rechazar la solicitud';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Rechazar la solicitud de $person';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return 'La solicitud de $person se ha rechazado';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Mantenerla';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Caduca el $when si no se responde';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Mensaje (opcional)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Como máximo $max caracteres, los lee quien decide.',
+      one: 'Como máximo $max carácter, lo lee quien decide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Bajo solicitud';
+
+  @override
+  String get sessionRequestSend => 'Enviar la solicitud';
+
+  @override
+  String get sessionRequestSent =>
+      'Su solicitud se ha enviado: el estudio la responderá';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'El estudio acepta o rechaza su solicitud. Mientras espera no reserva ninguna plaza: su plaza solo se reserva cuando se acepta.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Pedir unirse a $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'Esperando al estudio';
+
+  @override
+  String get sessionRequestWithdraw => 'Retirar';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: el estudio ya no verá su solicitud.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => '¿Retirar su solicitud?';
+
+  @override
+  String get sessionRequestWithdrawn => 'Su solicitud se ha retirado';
+
+  @override
+  String get sessionRequestsTitle => 'Solicitudes para unirse';
 
   @override
   String get sessionResourceChanged =>

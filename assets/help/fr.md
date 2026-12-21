@@ -4776,6 +4776,29 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
 
+### Demander à participer à un cours
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Certains cours se rejoignent sur demande : vous demandez, et le studio accepte ou refuse.
+
+**Étapes**
+
+1. Ouvrez **Cours**. Un cours sur demande affiche **Sur demande** sous ses places, et son bouton est **Demander à participer**.
+2. Touchez **Demander à participer**, écrivez un **Message (facultatif)** pour la personne qui décide, puis touchez **Envoyer la demande**.
+3. Le cours affiche alors **En attente du studio**. Pour reprendre la demande, touchez **Retirer** et confirmez par **Retirer** ; **La garder** ne change rien.
+
+**Bon à savoir**
+
+- Une demande en attente ne réserve aucune place. Acceptée, votre place est réservée, les règles du cours et ce qui la paie étant vérifiés à nouveau, et vous en êtes informé. Si le cours est complet à ce moment-là, l’acceptation est refusée et la demande continue d’attendre, ou vous passez en liste d’attente, selon le réglage de l’entreprise (**Cours : accepter une demande quand c’est complet**).
+- Les demandes se clôturent 24 heures avant le début, sauf réglage contraire (**Cours : clôture des demandes avant le début**) ; une demande encore en attente expire alors.
+- Le message contient au plus 280 caractères, sauf réglage contraire (**Cours : longueur du message d’une demande**) ; à 0, aucun message n’est proposé.
+- Une demande non acceptée l’indique sur le cours, avec le motif s’il a été donné ; vous pouvez demander à nouveau.
+- Un cycle se demande une fois, pour toutes ses séances.
+- Si la réponse n’arrive pas, envoyez à nouveau : la demande n’est jamais envoyée deux fois.
+
+**Voir aussi:** [Cours](help:user.sessions.booking)
+
 ### Mes cartes et abonnements
 
 **Public:** Membre · Administrateur·rice · Propriétaire
@@ -4893,6 +4916,30 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
+
+### Demandes de participation
+
+**Public:** Administrateur·rice · Propriétaire
+
+Acceptez ou refusez les demandes de participation à un cours qui attendent une décision, et réglez comment on participe à une séance.
+
+**Étapes**
+
+1. Ouvrez **Liste d'appel**. Tant que des demandes attendent, **Demandes de participation** s’affiche au-dessus du jour : chacune nomme la personne, le cours et son heure, son message et quand elle expire. Les demandes d’une séance s’affichent aussi au-dessus de ses personnes.
+2. Touchez **Accepter** : la personne est inscrite.
+3. Ou touchez **Refuser**, écrivez un **Motif (facultatif)** que la personne lira, et touchez **Refuser la demande**.
+4. Pour régler comment on participe à une séance, ouvrez ses personnes et choisissez **Manière de participer à cette séance** : **Comme le prévoit sa prestation**, **Réserver une place** ou **Sur demande**. Le choix est enregistré aussitôt.
+
+**Bon à savoir**
+
+- Décide quiconque réserve pour tout le monde. L’intervenant de la séance décide aussi pour ses propres séances quand **Cours : qui décide d’une demande** vaut **L’équipe, et l’intervenant pour ses séances**. Personne ne décide de sa propre demande.
+- Accepter réserve la place, les règles du cours et ce qui la paie étant vérifiés à nouveau. Un cours complet refuse l’acceptation et la demande continue d’attendre, sauf si **Cours : accepter une demande quand c’est complet** met la personne en liste d’attente.
+- Un motif contient au plus 500 caractères ; un motif plus long est signalé sous le champ.
+- Quand deux personnes acceptent en même temps pour la dernière place, une acceptation passe et l’autre apprend que le cours est complet.
+- Une demande sans réponse expire à la clôture des demandes avant le début. La personne est informée de chaque décision.
+- La manière de participer d’une prestation se règle sur la prestation (**Manière de participer**), celle de l’entreprise dans **Cours : manière de participer**. Seul qui gère les prestations règle celle d’une séance.
+
+**Voir aussi:** [Liste d'appel](help:user.sessions.roster)
 
 ### Réserver pour un client
 
