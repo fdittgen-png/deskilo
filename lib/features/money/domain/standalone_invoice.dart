@@ -77,8 +77,8 @@ class StandaloneLine {
   bool get isGoods => itemId != null;
 
   /// The same line with only [description], [quantity], [unit] (code, label and UN/ECE code together), [unitPrice],
-  /// [grossPrice], [vatRateId] or the day it is wanted by ([requestedOn]) changed: the base quantity it was read with,
-  /// the supply kind and the goods it sells are kept ([withGoods] changes those).
+  /// [grossPrice] or [vatRateId] changed: the base quantity it was read with, the supply kind and the goods it sells are
+  /// kept ([withGoods] changes those).
   StandaloneLine copyWith({
     String? description,
     String? quantity,
@@ -86,7 +86,6 @@ class StandaloneLine {
     String? unitPrice,
     bool? grossPrice,
     String? Function()? vatRateId,
-    DateTime? Function()? requestedOn,
   }) => StandaloneLine(
     lineId: lineId,
     description: description ?? this.description,
@@ -104,7 +103,7 @@ class StandaloneLine {
     serviceId: serviceId,
     variantId: variantId,
     lineNo: lineNo,
-    requestedOn: requestedOn == null ? this.requestedOn : requestedOn(),
+    requestedOn: requestedOn,
   );
 
   /// The same line selling [goods] (the item, or none, and the piece tags): the supply kind follows the item, and a line
@@ -208,6 +207,27 @@ class StandaloneLine {
   );
 
   /// #4996 -- the same line under the line number [number] (null: none).
+  /// The same line wanted by [day] (null: no day of its own).
+  StandaloneLine withRequestedOn(DateTime? day) => StandaloneLine(
+    lineId: lineId,
+    description: description,
+    quantity: quantity,
+    unitCode: unitCode,
+    unitLabel: unitLabel,
+    unEceCode: unEceCode,
+    unitPrice: unitPrice,
+    grossPrice: grossPrice,
+    baseQuantity: baseQuantity,
+    supply: supply,
+    vatRateId: vatRateId,
+    itemId: itemId,
+    pieceTags: pieceTags,
+    serviceId: serviceId,
+    variantId: variantId,
+    lineNo: lineNo,
+    requestedOn: day,
+  );
+
   StandaloneLine withLineNo(String? number) => StandaloneLine(
     lineId: lineId,
     description: description,

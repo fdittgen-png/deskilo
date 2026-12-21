@@ -282,14 +282,12 @@ class _Content extends ConsumerWidget {
         ),
         if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
         // the days the seller promised to ship, set without a revision while the order is not cancelled
-        if (order.status != OrderStatus.draft) ...[
-          const SizedBox(height: AppSpacing.md),
-          OrderShipDatesCard(
-            order: order,
-            workspaceId: workspaceId,
-            canSet: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
-          ),
-        ],
+        const SizedBox(height: AppSpacing.md),
+        OrderShipDatesCard(
+          order: order,
+          workspaceId: workspaceId,
+          canSet: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+        ),
         // #4623 SO4 -- the order's goods leave on deliveries of their own
         if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
           const SizedBox(height: AppSpacing.md),

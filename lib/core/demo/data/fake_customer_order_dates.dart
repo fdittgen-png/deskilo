@@ -14,7 +14,7 @@ const demoOrderShipKey = '';
 /// [lines] as a save stores them under the order's day [wanted]: each line takes it while it is set. A line's day
 /// before [from], the order's date, is refused as the server refuses it (`line_<n>_requested_on`).
 List<StandaloneLine> demoLinesDated(List<StandaloneLine> lines, DateTime? wanted, DateTime from) {
-  final dated = [for (final l in lines) l.copyWith(requestedOn: () => wanted ?? l.requestedOn)];
+  final dated = [for (final l in lines) l.withRequestedOn(wanted ?? l.requestedOn)];
   final late = [
     for (final (i, l) in dated.indexed)
       if (l.requestedOn case final day? when day.isBefore(from)) 'line_${i + 1}_requested_on',
@@ -66,37 +66,43 @@ bool demoOrderLate(DemoOrderRow o, {required DateTime today, required bool deliv
 int demoSetShipDates(DemoOrderRow o, {required int expectedVersion, required OrderShipDatesInput input}) {
   if (o.status == OrderStatus.cancelled) throw const OrderRefusal(OrderRefusalKind.state);
   if (o.shipVersion != expectedVersion) throw const OrderRefusal(OrderRefusalKind.stale);
-  final from = o.revisions.last.orderedOn;
+  // the lines a day may name: the draft's and those of the revision in force
   final known = {
     for (final r in o.revisions)
       if (!r.confirmed || !r.superseded) ...[for (final l in r.lines) ?l.lineId],
   };
-  final bad = [
-    if (input.orderDay case final day? when day.isBefore(from)) 'ship_confirmed_on',
-    if (input.orderDay == null)
-      for (final (i, e) in input.lines.entries.indexed)
-        if (!known.contains(e.key))
-          'line_${i + 1}_line_id'
-        else if (e.value case final day? when day.isBefore(from))
-          'line_${i + 1}_ship_confirmed_on',
-  ];
+  final bad = _shipDaysRefused(input, known, o.revisions.last.orderedOn);
   if (bad.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: bad);
+  _writeShipDays(o, input, known);
+  return ++o.shipVersion;
+}
+
+/// What the server refuses in [input]: a day before [from], the order's date, or a line not among [known].
+List<String> _shipDaysRefused(OrderShipDatesInput input, Set<String> known, DateTime from) => [
+  if (input.orderDay case final day? when day.isBefore(from)) 'ship_confirmed_on',
+  for (final (i, e) in input.lines.entries.indexed)
+    if (!known.contains(e.key))
+      'line_${i + 1}_line_id'
+    else if (e.value case final day? when day.isBefore(from))
+      'line_${i + 1}_ship_confirmed_on',
+];
+
+/// Writes [input] into [o]'s ship days: the order's day on every line of [known], else each line sent set or cleared.
+void _writeShipDays(DemoOrderRow o, OrderShipDatesInput input, Set<String> known) {
   if (input.orderDay case final day?) {
-    // the order's day: every line of the order takes it
     for (final id in [demoOrderShipKey, ...known]) {
       o.shipDates[id] = day;
     }
-  } else {
-    o.shipDates.remove(demoOrderShipKey);
-    for (final e in input.lines.entries) {
-      if (e.value case final day?) {
-        o.shipDates[e.key] = day;
-      } else {
-        o.shipDates.remove(e.key);
-      }
+    return;
+  }
+  o.shipDates.remove(demoOrderShipKey);
+  for (final MapEntry(key: id, value: day) in input.lines.entries) {
+    if (day == null) {
+      o.shipDates.remove(id);
+    } else {
+      o.shipDates[id] = day;
     }
   }
-  return ++o.shipVersion;
 }
 
 /// After [o]'s revision [confirmed] is confirmed: the ship days of lines it no longer has are gone.
