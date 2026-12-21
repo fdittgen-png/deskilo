@@ -722,6 +722,11 @@ List<String> declaredNotWritten(
 
 /// Columns of an exported table left out on purpose, and why.
 const Map<String, Set<String>> _notExportedColumns = {
+  'members': {
+    // a customer's usual payment method belongs to its billing identity, which the Users sheet does not carry yet
+    // (its capacity and e-invoice address are open alike in the baseline); it travels when that identity does
+    'default_payment_method',
+  },
   'services': {
     // #4293 — the place an item belongs at: this installation's own place row. The places of a
     // configuration transfer are made again on import, so the id means nothing there; the home

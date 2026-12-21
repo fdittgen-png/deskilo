@@ -7,7 +7,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/billing_customer.dart';
-import '../domain/payment_method.dart';
 
 class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
   const SupabaseBillingCustomerRepository(this._client);
@@ -115,7 +114,7 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
         // a request id that holds another create (1099)
         DkCode.dkg30 => BillingCustomerRefusalKind.other,
-        // a method off the list, or sales orders switched off, for a customer's usual method (1244)
+        // a method off the list, or sales orders switched off, for a customer's usual method (1245)
         DkCode.dkq06 || DkCode.dkq10 => BillingCustomerRefusalKind.other,
         _ => null,
       };

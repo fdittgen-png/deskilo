@@ -3,6 +3,7 @@
 // The header store of an order revision: the fields of an order's header that
 // are keys of one object on the server rather than columns. A later field is
 // one more key here and one more key the server's cleaner knows.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'customer_order_type.dart';
@@ -19,7 +20,7 @@ class CustomerOrderHeader {
 
   /// Reads the `header` of a revision; none (a server before the header store) is the empty header.
   factory CustomerOrderHeader.fromJson(Object? raw) =>
-      raw is Map ? CustomerOrderHeader({for (final e in raw.entries) '${e.key}': e.value}) : const CustomerOrderHeader();
+      CustomerOrderHeader({...JsonReader.orEmpty(raw, context: 'order header').json});
 
   final Map<String, Object?> _values;
 

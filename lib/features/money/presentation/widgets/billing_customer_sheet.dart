@@ -19,28 +19,26 @@ import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
-import '../../domain/payment_method.dart';
 import '../payment_method_labels.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
-/// null creates one. [canSetCapacity] shows the business/person choice, which
-/// needs the right to issue invoices. [canSetPaymentMethod] shows how the
-/// customer usually pays, which only an order reads (sales orders on). Returns
-/// true when something was saved.
+/// null creates one. [may] says what else the sheet offers: `capacity` the
+/// business/person choice, which needs the right to issue invoices, and
+/// `paymentMethod` how the customer usually pays, which only an order reads
+/// (sales orders on). Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required String workspaceId,
   BillingParty? existing,
-  required bool canSetCapacity,
-  bool canSetPaymentMethod = false,
+  required ({bool capacity, bool paymentMethod}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
   final form = _BillingCustomerForm(
     existing,
-    canSetCapacity: canSetCapacity,
-    canSetPaymentMethod: canSetPaymentMethod,
+    canSetCapacity: may.capacity,
+    canSetPaymentMethod: may.paymentMethod,
     onStale: onStale,
   );
   return showAppFormSheet(

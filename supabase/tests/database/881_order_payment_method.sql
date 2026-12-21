@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order says how it will be paid (1244): the header key `payment_method`. A new order takes its customer's usual
+-- An order says how it will be paid (1245): the header key `payment_method`. A new order takes its customer's usual
 -- method unless the issuer names one (or names none); an order made from a quote takes it too. A save that sends no
 -- header keeps it, a method sent replaces it and a method sent as null takes it away. The confirmation freezes it with
 -- the header: the customer's usual method changed afterwards moves no order, and an amendment carries it. The invoice
@@ -61,7 +61,7 @@ create function pg_temp.order_of(p_answer text) returns uuid language sql immuta
   select case when p_answer like '{%' then (p_answer::jsonb ->> 'order_id')::uuid end
 $$;
 -- the method revision p_rev of order p_o states in its header, as stored; '(none)' when it states none
-create function pg_temp.method(p_o uuid, p_rev int) returns text language sql stable as $$
+create function pg_temp.method(p_o uuid, p_rev int) returns text language sql as $$
   select coalesce(header ->> 'payment_method', '(none)') from public.customer_order_revisions
    where order_id = p_o and revision = p_rev
 $$;

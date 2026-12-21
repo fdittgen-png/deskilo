@@ -4,7 +4,6 @@
 // organisations and the widget tests read this, with the server's own rules
 // (the revision check, the right, a customer only).
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/domain/payment_method.dart';
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository {
   FakeBillingCustomerRepository({this.mayManage = _always});
@@ -150,8 +149,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     _check();
     if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == subjectId);
-    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final at = _at(rows, subjectId, null);
     final current = rows[at];
     rows[at] = BillingParty(
       subjectId: current.subjectId,
@@ -164,12 +162,12 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     );
   }
 
-  /// Where [subjectId] is in [rows], at [expectedRevision]: an unknown customer (or, with [customerOnly], a member)
-  /// and an old revision are refused as the server refuses them.
-  int _at(List<BillingParty> rows, String subjectId, int expectedRevision, {bool customerOnly = false}) {
+  /// Where [subjectId] is in [rows], at [expectedRevision] (null: whichever): an unknown customer (or, with
+  /// [customerOnly], a member) and an old revision are refused as the server refuses them.
+  int _at(List<BillingParty> rows, String subjectId, int? expectedRevision, {bool customerOnly = false}) {
     final at = rows.indexWhere((p) => p.subjectId == subjectId && (!customerOnly || p.isCustomerOnly));
     if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
-    if (rows[at].revision != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
+    if (expectedRevision != null && rows[at].revision != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
     return at;
   }
 

@@ -9,7 +9,6 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/billing_customer.dart';
-import '../domain/payment_method.dart';
 
 /// What one open editor keeps across its saves: a request id per content it
 /// asked to create. The same content keeps its id, so a create sent again

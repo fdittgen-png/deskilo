@@ -143,10 +143,10 @@ select is(pg_temp.open_intent(array[pg_temp.inv('CL-A1'), pg_temp.inv('CL-A2')],
   'the same selection, in any order, is the same payment');
 select lives_ok($$select pg_temp.open_intent(null, 1234, '2026-10')$$, 'without a claim, a payment opens as before');
 select lives_ok(format('select public.record_payment(%L, %L, 1000, %L, %L, null, null, array[%L]::uuid[])',
-  current_setting('t.ws'), current_setting('t.m_a'), '', 'transfer', pg_temp.inv('CL-A4')),
+  current_setting('t.ws'), current_setting('t.m_a'), '', 'bank_transfer', pg_temp.inv('CL-A4')),
   'a declared payment of one invoice');
 select is(pg_temp.refusal(format('select public.record_payment(%L, %L, 1000, %L, %L, null, null, array[%L]::uuid[])',
-  current_setting('t.ws'), current_setting('t.m_a'), '', 'transfer', pg_temp.inv('CL-A4'))),
+  current_setting('t.ws'), current_setting('t.m_a'), '', 'bank_transfer', pg_temp.inv('CL-A4'))),
   'CL-A4 is already in a declared payment awaiting approval', 'condition 2: an invoice in a declared payment awaiting approval');
 reset role;
 select is((select payload -> 'claim' -> 0 ->> 'number' from public.events where type = 'payment' and subject_member_id = current_setting('t.m_a')::uuid and status = 'pending' and payload ? 'claim'),
@@ -285,7 +285,7 @@ select is((select l.amount_cents - public.payment_used_cents(l.id) from public.l
 select pg_temp.act('a2');
 set local role authenticated;
 select lives_ok(format('select public.record_payment(%L, %L, 1200, %L, %L, null, null, array[%L]::uuid[])',
-  current_setting('t.ws'), current_setting('t.m_a'), '', 'transfer', pg_temp.inv('CL-A6')),
+  current_setting('t.ws'), current_setting('t.m_a'), '', 'bank_transfer', pg_temp.inv('CL-A6')),
   'a declared payment of A6');
 reset role;
 select pg_temp.act('a1');
@@ -337,7 +337,7 @@ select is((select m.paid_cents from public.invoice_matches m where m.invoice_id 
 select pg_temp.act('a1');
 set local role authenticated;
 select lives_ok(format('select public.record_payment(%L, %L, 1100, %L, %L, null, null, array[%L]::uuid[])',
-  current_setting('t.ws'), current_setting('t.m_a'), '', 'transfer', pg_temp.inv('CL-A8')),
+  current_setting('t.ws'), current_setting('t.m_a'), '', 'bank_transfer', pg_temp.inv('CL-A8')),
   'the owner declares Ada''s transfer of A8');
 reset role;
 
@@ -542,7 +542,7 @@ set local role authenticated;
 select lives_ok($$select pg_temp.open_intent(array[pg_temp.inv('CL-A14'), pg_temp.inv('CL-A16')], 2500, '2027-08', '00000000-0000-4000-8000-000003556f09')$$,
   'a claim of A14 and A16');
 select lives_ok(format('select public.record_payment(%L, %L, 1900, %L, %L, null, null, array[%L]::uuid[])',
-  current_setting('t.ws'), current_setting('t.m_a'), '', 'transfer', pg_temp.inv('CL-A15')),
+  current_setting('t.ws'), current_setting('t.m_a'), '', 'bank_transfer', pg_temp.inv('CL-A15')),
   'a declared payment of A15');
 reset role;
 insert into public.book_periods (workspace_id, period_from, period_to, reason)

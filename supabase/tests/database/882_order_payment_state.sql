@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order shows the state of its payment (1244), read from the payments applied to its invoice, never from a flag of
+-- An order shows the state of its payment (1245), read from the payments applied to its invoice, never from a flag of
 -- its own: `none` while the order has no invoice, `unpaid` with what is open, `partly` with what was paid and what is
 -- open, `paid`; a payment undone takes the order back to the state before it. An issuer without the right to read the
 -- finances reads the same state, and only it: the state, the invoice, what was paid and what is open, as the invoice
@@ -117,7 +117,7 @@ select is(pg_temp.payment(1, current_setting('op.order')) ->> 'invoice_id', curr
   'the payment names the order''s invoice');
 select set_config('op.half', (current_setting('op.total')::int / 2)::text, false);
 select set_config('op.p1', pg_temp.money_in(current_setting('op.half')::int)::text, false);
-select like(pg_temp.apply(current_setting('op.p1')::uuid, current_setting('op.half')::int), '{%',
+select alike(pg_temp.apply(current_setting('op.p1')::uuid, current_setting('op.half')::int), '{%',
   'fixture: half the invoice is paid');
 select is(pg_temp.said(current_setting('op.order')),
   'partly|' || current_setting('op.half') || '|' || (current_setting('op.total')::int - current_setting('op.half')::int),
@@ -128,7 +128,7 @@ delete from public.invoice_matches where invoice_id = current_setting('op.invoic
 select is(pg_temp.said(current_setting('op.order')), 'unpaid|0|' || current_setting('op.total'),
   'the payment undone: the order is unpaid again');
 select set_config('op.p2', pg_temp.money_in(current_setting('op.total')::int)::text, false);
-select like(pg_temp.run_as(1, format($s$select public.apply_payment_to_invoices(%L, %L, %L::jsonb)::text$s$,
+select alike(pg_temp.run_as(1, format($s$select public.apply_payment_to_invoices(%L, %L, %L::jsonb)::text$s$,
   pg_temp.u(101), current_setting('op.p2'), jsonb_build_array(jsonb_build_object('invoice_id', current_setting('op.invoice'),
     'amount_cents', current_setting('op.total')::int)))), '{%', 'fixture: the whole invoice is paid');
 select is(pg_temp.said(current_setting('op.order')), 'paid|' || current_setting('op.total') || '|0',
@@ -147,7 +147,7 @@ select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.p
   'invoice_id,open_minor,paid_minor,state', 'and only the state, the invoice and the two amounts: no payment of its own');
 select is((pg_temp.run_as(2, format($s$select count(*)::text from public.invoice_matches where invoice_id = %L$s$,
   current_setting('op.invoice')))), '1', 'what the invoice list reads to that issuer: the invoice''s match');
-select like(pg_temp.payment(3, current_setting('op.order')) #>> '{}', 'ERR %', 'a coworker reads no order and no payment');
+select alike(pg_temp.payment(3, current_setting('op.order')) #>> '{}', 'ERR %', 'a coworker reads no order and no payment');
 
 select * from finish();
 rollback;

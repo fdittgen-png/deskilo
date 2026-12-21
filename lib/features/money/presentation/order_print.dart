@@ -90,15 +90,11 @@ class OrderPrint {
           'workspace_address': letterhead.address,
         },
       ),
-      for (final key in quotePaymentClauseKeys) key: mentions[key],
-      // how the order will be paid, said beside its terms
-      'payment_terms': orderTermsWithMethod(
-        mentions['payment_terms'] as String?,
-        switch (revision.header.paymentMethod) {
-          final method? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
-          null => null,
-        },
-      ),
+      // the clauses of its terms, how the order will be paid said beside them
+      ...orderClausesWithMethod(mentions, switch (revision.header.paymentMethod) {
+        final method? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
+        null => null,
+      }),
     };
     final rendered = renderLetterDoc(
       context,

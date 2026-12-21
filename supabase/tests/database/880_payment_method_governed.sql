@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- How money is paid is said from one governed list (1244): the methods the app has always sent to record_payment,
+-- How money is paid is said from one governed list (1245): the methods the app has always sent to record_payment,
 -- named once by payment_method_ids(). A recorded payment, a declared payment of standalone invoices, a customer's
 -- usual method and an order's method each take a method of that list, or none, and refuse any other word. Who may set
 -- a customer's usual method: the manager of the billing customers, in the app, while sales orders are on. Rolled back.

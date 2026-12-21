@@ -12,6 +12,9 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
 import 'payment_method.dart';
 
+// a customer's usual method is part of what a billing party answers, so its readers need no second import for it
+export 'payment_method.dart' show PaymentMethod;
+
 /// What a customer is billed under, and how to reach them.
 class BillingPartyDraft {
   const BillingPartyDraft({
