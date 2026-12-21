@@ -10555,7 +10555,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get coverageOpAccountingExport => 'Buchhaltungsexport';
+
+  @override
+  String get coverageOpArchive => 'Rechnungsarchiv';
+
+  @override
+  String get coverageOpBanking => 'Bankabgleich';
+
+  @override
   String get coverageOpCounterSale => 'Verkauf an der Kasse';
+
+  @override
+  String get coverageOpDocumentFormat => 'Rechnungsformat';
 
   @override
   String get coverageOpEinvoiceGeneration => 'E-Rechnungsdatei';
@@ -10566,6 +10578,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get coverageOpFiscalCounterSale =>
       'Verkauf an der Kasse mit Fiskalregister';
+
+  @override
+  String get coverageOpHolidays => 'Gesetzliche Feiertage';
+
+  @override
+  String get coverageOpPayments => 'Zahlungsmittel';
 
   @override
   String coverageQualified(String operation, String subject) {

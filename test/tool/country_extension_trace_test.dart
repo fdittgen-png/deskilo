@@ -221,9 +221,17 @@ void main() {
         modules: const CountryModules(),
         rows: [_row('standard', _standard)],
       );
-      expect(c.cells.values.map((v) => v.status).toSet(), {
+      // Only what a national module carries can be "catalogue only"; banking, holidays and payments are read from
+      // the catalogue's data or a source serving every country, so this bare fixture leaves them to that reading.
+      final national = CoverageOperation.values.where((op) => op.national);
+      expect(national.map((op) => c[op].status).toSet(), {
         CoverageStatus.catalogueOnly,
       });
+      final derived = CoverageOperation.values.where((op) => !op.national);
+      expect(
+        derived.map((op) => c[op].status),
+        everyElement(isNot(CoverageStatus.catalogueOnly)),
+      );
     });
 
     test('its VAT rates, data and not code, turn an unknown filing into an '

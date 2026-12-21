@@ -10463,7 +10463,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get coverageOpAccountingExport => 'Accounting export';
+
+  @override
+  String get coverageOpArchive => 'Invoice archive';
+
+  @override
+  String get coverageOpBanking => 'Bank reconciliation';
+
+  @override
   String get coverageOpCounterSale => 'Sale at the till';
+
+  @override
+  String get coverageOpDocumentFormat => 'Invoice document format';
 
   @override
   String get coverageOpEinvoiceGeneration => 'E-invoice file';
@@ -10474,6 +10486,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverageOpFiscalCounterSale =>
       'Sale at the till with a fiscal register';
+
+  @override
+  String get coverageOpHolidays => 'Public holidays';
+
+  @override
+  String get coverageOpPayments => 'Payment means';
 
   @override
   String coverageQualified(String operation, String subject) {
