@@ -11,7 +11,7 @@
 // business's classes, a place per booking up to the class's size, a waiting list behind it, a freed place going to
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
-// from the list, cancelled in time and cancelled late.
+// from the list, cancelled because the class was called off (#3639), and cancelled late.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -121,7 +121,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
   // #3639 -- the notices the Demo's person gets: every one, until they turn one off
-  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices()),
+  // the reference business sells session passes: the end of one is offered too
+  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();
@@ -170,6 +171,11 @@ class DemoSessionBooking implements SessionBookingPort {
   final DemoTable<({MySessionBooking booking, String memberId})> _bookings =
       DemoTable((b) => b.booking.id);
   final Map<String, SessionBookingAnswer> _answers = {};
+
+  /// #3639 -- the classes the business called off: no longer offered nor bookable, kept for the bookings they had. The
+  /// Barre class in four days is one, which is why the Demo person's booking of it stands cancelled and why their
+  /// account tells them so.
+  static const Set<String> calledOff = {'demo-session-barre-4'};
   final Set<String> _seeded = {};
 
   void _session(
@@ -242,6 +248,7 @@ class DemoSessionBooking implements SessionBookingPort {
     keep('pilates-3', SessionBookingState.waiting, position: 1);
     // given to them from the waiting list when someone cancelled
     keep('pilates-5', SessionBookingState.booked);
+    // cancelled when the business called the class off (see [calledOff])
     keep('barre-4', SessionBookingState.cancelled);
     keep('yoga-1', SessionBookingState.cancelled, late: true);
   }
@@ -310,7 +317,7 @@ class DemoSessionBooking implements SessionBookingPort {
     for (final s in [
       ..._sessions,
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
-      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to)) s,
+      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) s,
   ];
 
   /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
@@ -341,6 +348,7 @@ class DemoSessionBooking implements SessionBookingPort {
   }) async {
     if (_answers[requestId] case final a?) return replayed(a);
     _seed(memberId);
+    if (calledOff.contains(sessionId)) throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire);
     final s = _of(sessionId);
     final mine = _bookings
         .where(

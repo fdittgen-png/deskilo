@@ -10,6 +10,8 @@
 // Placed relative to the seeded instant, never a literal date. Today and
 // tomorrow are left to the hand-written story (demo_booking_seed.dart),
 // so the plan a visitor lands on still has a free seat.
+import 'dart:math' show max;
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -18,6 +20,7 @@ import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../settings/setting_defaults.g.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';
@@ -26,6 +29,7 @@ import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
 import 'demo_people_seed.dart';
+import 'demo_session_seed.dart' show demoSessionHoldings;
 import 'demo_space_seed.dart';
 
 /// The first day the demo's history covers.
@@ -333,8 +337,10 @@ void seedDemoHistoryDecisions(FakeEventRepository events, DateTime now) {
 }
 
 // #3639 -- what the Demo's person was told about the classes they hold, as the server tells it once each: their place in
-// Yoga flow is booked, and a place in Pilates came to them from the waiting list. Each entry names the session and its
-// times (the Demo's own classes, on the business's clock) and opens Classes on it.
+// Yoga flow is booked; a place in Pilates was held for them from the waiting list, then booked once they took it; the
+// Barre class they had booked was called off, and the class its place had taken from their ten-class card went back to
+// it (which is why the card still has seven). Each entry names the session and its times (the Demo's own classes, on the
+// business's clock) and opens Classes on it.
 /// The account entry of [type] about [session] starting at [start], told to [member] [daysAgo] days before [now].
 WorkspaceEvent _sessionTold(
   EventType type,
@@ -344,7 +350,8 @@ WorkspaceEvent _sessionTold(
   DateTime now, {
   String member = 'member-1',
 }) => WorkspaceEvent(
-  id: 'demo-session-notice-$session',
+  // one entry per notice: a session may be told of more than once, each time as another kind
+  id: 'demo-session-notice-${type.dbName}-$session',
   workspaceId: 'ws-1',
   type: type,
   action: EventAction.created,
@@ -359,6 +366,12 @@ WorkspaceEvent _sessionTold(
   status: EventStatus.applied,
   createdAt: addCalendarDays(now, -daysAgo),
 );
+
+/// A called-off session's entry that says what paid for it comes back, as the server writes it when a pass or a
+/// purchase paid for the place.
+extension on WorkspaceEvent {
+  WorkspaceEvent paidBack() => copyWith(payload: {...payload, 'paid_back': true});
+}
 
 /// Adds the session notices of the Demo's person to the Demo's [events].
 void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
@@ -375,13 +388,62 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
     )
     ..add(
       _sessionTold(
+        EventType.sessionPlaceOffered,
+        'pilates-5',
+        demoAt(day.year, day.month, day.day + 5, 18),
+        1,
+        now,
+      ),
+    )
+    ..add(
+      _sessionTold(
         EventType.sessionBooked,
         'pilates-5',
         demoAt(day.year, day.month, day.day + 5, 18),
         0,
         now,
       ),
-    );
+    )
+    ..add(
+      _sessionTold(
+        EventType.sessionCalledOff,
+        'barre-4',
+        demoAt(day.year, day.month, day.day + 4, 12, 30),
+        1,
+        now,
+      ).paidBack(),
+    )
+    ..addAll(_passEndingNotices(now));
+}
+
+/// #3639 -- what the Demo's person is told of the passes they hold, by the server's rule: each holding that ends within
+/// the default lead time and is not renewed, told on the day that window opened (today at the latest), naming the
+/// holding, its name and its last day. The entry opens what they hold.
+List<WorkspaceEvent> _passEndingNotices(DateTime now) {
+  final today = demoDateOf(now);
+  const lead = SettingDefaults.sessionsPassEndingLeadDays;
+  return [
+    for (final e in demoSessionHoldings(today).endingSoonOn(today, lead))
+      WorkspaceEvent(
+        id: 'demo-pass-notice-${e.id}',
+        workspaceId: 'ws-1',
+        type: EventType.sessionPassEnding,
+        action: EventAction.created,
+        actorMemberId: 'member-1',
+        subjectMemberId: 'member-1',
+        payload: {
+          'notice_id': 'demo-notice-${e.id}',
+          'entitlement_id': e.id,
+          'pass': e.name,
+          'valid_until': isoDay(e.validUntil!),
+        },
+        status: EventStatus.applied,
+        createdAt: addCalendarDays(
+          now,
+          -max(0, lead - calendarDaysBetween(today, e.validUntil!)),
+        ),
+      ),
+  ];
 }
 
 // What the Demo's teacher of Yoga flow (Chiara, who also asks for a substitute below) was told: Ada cancelled her place

@@ -1774,13 +1774,16 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           all.where((p) => !p.active).single.id == 'demo-product-five-old';
     },
   ),
-  // #3639 — session notices: Ada finds her bookings told in her account, each leading to its class, and turns her
-  // reminders off while she keeps being told a booking is confirmed; the teacher of Yoga flow is told of her late
-  // cancellation, which opens that class's people.
+  // #3639 — session notices: Ada finds her bookings told in her account, each leading to its class, a place held for
+  // her from the waiting list, a class called off and her five-class card ending soon, and turns her reminders off while
+  // she keeps being told a booking is confirmed; the teacher of Yoga flow is told of her late cancellation, which opens
+  // that class's people.
   WorkspaceFeature.sessionNotices: _action(
     _owner,
     'Ada reads in her account that her places in Yoga flow and in Pilates are booked, each entry naming the class and '
-        'its time; she turns her class reminders off and keeps being told when a booking is confirmed. Chiara, who '
+        'its time; she was told a place in Pilates was held for her from the waiting list, that the Barre class was '
+        'called off with its class given back to her card, and that her five-class card ends in four days, which '
+        'opens what she holds; she turns her class reminders off and keeps being told when a booking is confirmed. Chiara, who '
         'teaches Yoga flow, is told that a place in tomorrow\'s class was cancelled after its deadline, and may turn '
         'that notice off',
     (w) async {
@@ -1793,7 +1796,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           .where((e) => e.workspaceId == demoFirstSpaceId && e.type == EventType.sessionCancelledLate)
           .single;
       final teacher = await InMemorySessionNoticeChoices(teaches: true).choices(demoFirstSpaceId);
+      final mine = w.f.events.events.where((e) => e.workspaceId == demoFirstSpaceId && e.subjectMemberId == 'member-1');
+      final ending = mine.singleWhere((e) => e.type == EventType.sessionPassEnding);
+      final calledOff = mine.singleWhere((e) => e.type == EventType.sessionCalledOff);
       return told.length == 2 &&
+          mine.where((e) => e.type == EventType.sessionPlaceOffered).single.payload['session_id'] ==
+              'demo-session-pilates-5' &&
+          calledOff.payload['session_id'] == 'demo-session-barre-4' && calledOff.payload['paid_back'] == true &&
+          ending.payload['entitlement_id'] == 'demo-held-five' && eventDestination(ending) == '/sessions/held' &&
           told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
           after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false' &&
           late.subjectMemberId == 'member-3' &&

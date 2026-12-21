@@ -73,6 +73,7 @@ const Map<String, List<String>> _viewers = {
   'session_booked_late': [],
   'session_cancelled_late': [],
   'session_below_minimum': [],
+  'session_pass_ending': [],
   'session_place_offered': [],
   'session_reminder': [],
   'settlement_review': ['viewFinances'],

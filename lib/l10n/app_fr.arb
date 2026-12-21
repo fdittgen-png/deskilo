@@ -8918,6 +8918,8 @@
   "eventSessionLateCheckInLine": "{actor} signale un pointage tardif à {service}",
   "eventSessionMoved": "Une séance que vous avez réservée a été déplacée : votre place reste la vôtre",
   "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
+  "eventSessionPassEnding": "Votre {pass} prend fin le {day} : renouvelez-la dans vos cartes et abonnements",
+  "eventSessionPassEndingSoon": "Votre {pass} prend bientôt fin : renouvelez-la dans vos cartes et abonnements",
   "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
   "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
@@ -9004,6 +9006,7 @@
   "eventTypeSessionCancelledLate": "Annulation de dernière minute",
   "eventTypeSessionLateCheckIn": "Pointage tardif à un cours",
   "eventTypeSessionMoved": "Séance déplacée",
+  "eventTypeSessionPassEnding": "Carte bientôt échue",
   "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
   "eventTypeSessionReminder": "Rappel de séance",
   "eventTypeSessionSubstitute": "Remplaçant pour une séance",
@@ -24093,6 +24096,7 @@
   "sessionNoticeBooked": "Quand une réservation est confirmée",
   "sessionNoticeBookedLate": "Quelqu’un réserve une de mes séances au dernier moment",
   "sessionNoticeCancelledLate": "Quelqu’un annule sa place dans une de mes séances au dernier moment",
+  "sessionNoticePassEnding": "Ma carte arrive à échéance",
   "sessionNoticeReminder": "Un rappel avant le début de la séance",
   "sessionNoticesIntro": "Dans votre compte et par notification. Une place gardée pour vous et une séance annulée sont toujours signalées.",
   "sessionNoticesSaveFailed": "Votre choix n’a pas pu être enregistré. Réessayez.",
@@ -24778,6 +24782,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsPassEndingLeadDays": "Combien de jours avant la fin d’une carte, d’un essai ou d’un abonnement vendu pour une durée son titulaire est prévenu, dans son compte et par notification, sauf s’il l’a renouvelé. 0 ne prévient personne.",
   "settingHintSessionsReminderLeadMinutes": "Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.",
   "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
   "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
@@ -25130,6 +25135,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsPassEndingLeadDays": "Cours : prévenir qu’une carte arrive à échéance",
   "settingLabelSessionsReminderLeadMinutes": "Cours : rappeler à qui a réservé",
   "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
   "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",

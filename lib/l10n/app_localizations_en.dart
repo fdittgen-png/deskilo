@@ -15247,6 +15247,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionPaidBack => 'what paid for it comes back to you';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Your $pass ends on $day: renew it in what you hold';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Your $pass ends soon: renew it in what you hold';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'A place from the waiting list is held for you: book it to keep it';
 
@@ -15435,6 +15445,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Session moved';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Pass ends soon';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place from the waiting list';
@@ -41993,6 +42006,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone cancels a place in one of my sessions at short notice';
 
   @override
+  String get sessionNoticePassEnding => 'My pass ends soon';
+
+  @override
   String get sessionNoticeReminder => 'A reminder before the session starts';
 
   @override
@@ -43554,6 +43570,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a place offered to a waiting person who must pay first is held for them.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'How many days before a pass, a trial or a membership sold for a time ends its holder is told, in their account and by push, unless they renewed it. 0 tells nobody.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.';
 
@@ -44169,6 +44189,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Classes: a place offered is held for';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Classes: tell a holder their pass ends soon';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>

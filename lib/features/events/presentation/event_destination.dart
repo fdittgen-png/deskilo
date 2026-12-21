@@ -37,6 +37,8 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.sessionBookedLate || EventType.sessionCancelledLate || EventType.sessionBelowMinimum, _)
           when noticeSessionIdOf(event) != null =>
         Routes.sessionRosterOf(Uri.encodeComponent(noticeSessionIdOf(event)!)),
+      // A pass that ends soon opens what the person holds, where it is renewed.
+      (EventType.sessionPassEnding, _) => Routes.sessionHoldings,
       _ => null,
     };
 

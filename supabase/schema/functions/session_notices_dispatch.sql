@@ -20,6 +20,7 @@ declare
   v_dropped int := 0;
 begin
   v_answered := public.session_notice_reconcile();
+  perform public.session_pass_endings_queue(p_limit);
 
   for v_d in select * from public.session_notice_deliveries d
               where d.state = 'retry' and d.next_attempt_at <= now()
@@ -72,11 +73,13 @@ begin
               'service_id', v_s.service_id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'revision', v_n.revision,
               'offered_until', case when v_n.kind = 'session_place_offered' then v_b.offered_until end,
               'reason', case when v_n.kind = 'session_called_off' then v_s.state_reason end,
-              'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end)),
+              'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end,
+              'entitlement_id', v_n.entitlement_id, 'pass', v_n.facts ->> 'pass',
+              'valid_until', v_n.facts ->> 'valid_until')),
             'applied')
     on conflict ((payload ->> 'notice_id'))
       where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved',
-                     'session_booked_late', 'session_cancelled_late', 'session_below_minimum')
+                     'session_booked_late', 'session_cancelled_late', 'session_below_minimum', 'session_pass_ending')
       do nothing
     returning id into v_event;
     insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)
