@@ -2,7 +2,8 @@
 //
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
 // the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
-// person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why. (1075):
+// person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why, and the
+// desk's give-back of a session refused (1250). (1075):
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
@@ -27,15 +28,11 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko07 => switch (_reasonOf(details)) {
     _saleCurrency => l10n.refusalSessionSaleCurrency,
     _creditReason || _grantReason => l10n.refusalSessionSaleReason,
-    _holderRequired => l10n.refusalSessionSaleHolder,   // #4578: a pass rung up at the till without a customer
+    _holderRequired => l10n.refusalSessionSaleHolder, // #4578: a pass rung up at the till without a customer
     _wholeUnits => l10n.refusalSessionSaleWhole,
     _ => l10n.refusalSessionSaleRefused,
   },
-  DkCode.dko04 => switch (_reasonOf(details)) {
-    _freezeOverlap => l10n.refusalSessionFreezeOverlap,
-    _freezeInThePast => l10n.refusalSessionFreezePast,
-    _ => l10n.refusalSessionFreezeRefused,
-  },
+  DkCode.dko04 => _holdingWords(l10n, details),
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   // #3636 (1167): a class taken off the timetable cannot move with its people
   DkCode.dko06 => _bookedWords(l10n, details),
@@ -49,6 +46,17 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   // #4690 (shared-room guard): the room's place, or a place above or below it, is booked then
   DkCode.dko15 => l10n.refusalSessionRoomPlaceBooked,
   _ => null,
+};
+
+/// A change of what a person holds refused (1073, 1250): a freeze, or the desk's give-back of a session.
+String _holdingWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {
+  _freezeOverlap => l10n.refusalSessionFreezeOverlap,
+  _freezeInThePast => l10n.refusalSessionFreezePast,
+  _givenBack => l10n.refusalSessionGiveBackDone,
+  _revoked => l10n.refusalSessionGiveBackRevoked,
+  _upcoming => l10n.refusalSessionGiveBackUpcoming,
+  _useUnknown || _giveBackShape => l10n.refusalSessionGiveBackRefused,
+  _ => l10n.refusalSessionFreezeRefused,
 };
 
 /// What became of a booked class refused (1167): a class taken off cannot move.
@@ -67,10 +75,12 @@ String _bookingWords(AppLocalizations l10n, String? details) {
 /// or a business selling to its clients only; null for any other reason.
 String? _purchaseWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {
   SessionBookingRefusal.tooManyUnpaid => l10n.refusalSessionTooManyUnpaid(
-      _detailNumber(details, 'max') ?? SettingDefaults.sessionsClassMaxUnpaidPurchases),
+    _detailNumber(details, 'max') ?? SettingDefaults.sessionsClassMaxUnpaidPurchases,
+  ),
   SessionBookingRefusal.purchasePending => l10n.refusalSessionPurchasePending,
   SessionBookingRefusal.purchaseCooldown => l10n.refusalSessionPurchaseCooldown(
-      _detailNumber(details, 'minutes') ?? SettingDefaults.sessionsClassReholdCooldownMinutes),
+    _detailNumber(details, 'minutes') ?? SettingDefaults.sessionsClassReholdCooldownMinutes,
+  ),
   SessionBookingRefusal.guestPurchaseOff => l10n.refusalSessionGuestPurchaseOff,
   _ => null,
 };
@@ -88,9 +98,10 @@ String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? 
   SessionBookingRefusal.taken => l10n.refusalSessionAppointmentTaken,
   SessionBookingRefusal.depositUnsupported => l10n.refusalSessionDepositUnsupported,
   SessionBookingRefusal.depositTooLate => l10n.refusalSessionDepositTooLate,
-  SessionBookingRefusal.depositPending =>
-    l10n.refusalSessionDepositPending(int.tryParse(RegExp(r'"max":\s*(\d+)').firstMatch(details ?? '')?.group(1) ?? '') ??
-        SettingDefaults.sessionsAppointmentMaxUnpaidDeposits),
+  SessionBookingRefusal.depositPending => l10n.refusalSessionDepositPending(
+    int.tryParse(RegExp(r'"max":\s*(\d+)').firstMatch(details ?? '')?.group(1) ?? '') ??
+        SettingDefaults.sessionsAppointmentMaxUnpaidDeposits,
+  ),
   SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
   SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
   SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
@@ -165,6 +176,11 @@ const _consentSelfOnly = 'consent_self_only';
 // the reasons of a refused freeze 1073 raises
 const _freezeOverlap = 'overlap';
 const _freezeInThePast = 'in_the_past';
+const _givenBack = 'given_back';
+const _revoked = 'revoked';
+const _upcoming = 'upcoming';
+const _useUnknown = 'use_unknown';
+const _giveBackShape = 'give_back_shape';
 // the reasons of a refused sale or grant 1075 raises
 const _saleCurrency = 'currency';
 const _creditReason = 'credit_reason';

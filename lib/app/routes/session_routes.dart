@@ -7,6 +7,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookForClient;
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
@@ -113,7 +114,10 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(
       RouteAccess(features: const [WorkspaceFeature.sessions], when: (c) => mayReadDeskCustomers(c.permissions)),
     ),
-    builder: (context, state) => const SessionCustomersScreen(),
+    // the customer's invoices are the members' money card: the app puts it in the pane, the studio does not import it
+    builder: (context, state) => SessionCustomersScreen(
+      invoicesOf: (memberId) => MemberMoneyCard(memberId: memberId, isSelf: false),
+    ),
   ),
   GoRoute(
     path: Routes.sessionRosterOne,

@@ -84,5 +84,144 @@
   "deskCustomersEmpty": "No clients yet. A person appears here once booked into a session or holding a pass.",
   "@deskCustomersEmpty": {
     "description": "the studio's customers table: the empty table"
+  },
+  "deskCustomerTabHolds": "What they hold",
+  "@deskCustomerTabHolds": {
+    "description": "the customer's pane: the tab of what the customer holds (passes, memberships)"
+  },
+  "deskCustomerBookingsNone": "No session bookings yet.",
+  "@deskCustomerBookingsNone": {
+    "description": "the customer's pane: the bookings tab when the customer has no session booking"
+  },
+  "deskCustomerBookingUnnamed": "Session",
+  "@deskCustomerBookingUnnamed": {
+    "description": "the customer's pane: a booking whose service name could not be read"
+  },
+  "deskCustomerBookingCancelled": "Cancelled",
+  "@deskCustomerBookingCancelled": {
+    "description": "the customer's pane: a booking that was cancelled in time"
+  },
+  "deskCustomerBookingCancelledLate": "Cancelled late",
+  "@deskCustomerBookingCancelledLate": {
+    "description": "the customer's pane: a booking cancelled after the deadline"
+  },
+  "deskTaskSell": "Sell a pass",
+  "@deskTaskSell": {
+    "description": "the desk's task: sell a session pass to the customer (menu entry, title and button)"
+  },
+  "deskTaskGrant": "Grant for free",
+  "@deskTaskGrant": {
+    "description": "the desk's task: grant a session pass to the customer for free"
+  },
+  "deskTaskFreeze": "Freeze",
+  "@deskTaskFreeze": {
+    "description": "the desk's task: freeze a pass the customer holds for some dates"
+  },
+  "deskTaskGiveBack": "Give a session back",
+  "@deskTaskGiveBack": {
+    "description": "the desk's task: give back a session a pass paid for"
+  },
+  "deskTaskProduct": "Product",
+  "@deskTaskProduct": {
+    "description": "the desk's task: the field choosing the product sold or granted"
+  },
+  "deskTaskHeld": "Pass",
+  "@deskTaskHeld": {
+    "description": "the desk's task: the field choosing the pass to freeze"
+  },
+  "deskTaskSession": "Session to give back",
+  "@deskTaskSession": {
+    "description": "the desk's task: the field choosing the session to give back (the pass and the day)"
+  },
+  "deskTaskFrom": "From",
+  "@deskTaskFrom": {
+    "description": "the desk's task: the first day of a freeze"
+  },
+  "deskTaskTo": "Until",
+  "@deskTaskTo": {
+    "description": "the desk's task: the last day of a freeze"
+  },
+  "deskTaskReason": "Reason",
+  "@deskTaskReason": {
+    "description": "the desk's task: why a pass is granted or a session given back"
+  },
+  "deskTaskSellNote": "An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.",
+  "@deskTaskSellNote": {
+    "description": "the desk's task: what selling a pass does"
+  },
+  "deskTaskGiveBackNote": "The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.",
+  "@deskTaskGiveBackNote": {
+    "description": "the desk's task: what giving a session back does, and that no money moves"
+  },
+  "deskTaskProductMissing": "Please choose a product.",
+  "@deskTaskProductMissing": {
+    "description": "the desk's task: no product chosen"
+  },
+  "deskTaskReasonMissing": "Please give a reason.",
+  "@deskTaskReasonMissing": {
+    "description": "the desk's task: no reason given"
+  },
+  "deskTaskReasonTooLong": "{max, plural, one{The reason may have at most {max} character.} other{The reason may have at most {max} characters.}}",
+  "@deskTaskReasonTooLong": {
+    "description": "the desk's task: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deskTaskDatesMissing": "Please give both dates, the last one not before the first.",
+  "@deskTaskDatesMissing": {
+    "description": "the desk's task: a freeze without both dates, or ending before it starts"
+  },
+  "deskTaskDatesPast": "A freeze starts today or later.",
+  "@deskTaskDatesPast": {
+    "description": "the desk's task: a freeze that starts before today"
+  },
+  "deskTaskUseMissing": "Please choose the session to give back.",
+  "@deskTaskUseMissing": {
+    "description": "the desk's task: no session chosen to give back"
+  },
+  "deskTaskSold": "Pass sold to {name}. The invoice has been issued.",
+  "@deskTaskSold": {
+    "description": "the desk's task: a pass was sold to the customer named",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deskTaskGranted": "Pass granted to {name}.",
+  "@deskTaskGranted": {
+    "description": "the desk's task: a pass was granted to the customer named for free",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deskTaskFrozen": "The pass is frozen; its end has moved by the frozen days.",
+  "@deskTaskFrozen": {
+    "description": "the desk's task: a pass was frozen"
+  },
+  "deskTaskRestored": "Entitlement restored: the session is back on the pass. No money was refunded.",
+  "@deskTaskRestored": {
+    "description": "the desk's task: a session was given back; the entitlement is restored and no money moved"
+  },
+  "refusalSessionGiveBackDone": "This session has already been given back.",
+  "@refusalSessionGiveBackDone": {
+    "description": "a give-back refused: the session was already given back"
+  },
+  "refusalSessionGiveBackRevoked": "This pass has been revoked: no session can be given back on it.",
+  "@refusalSessionGiveBackRevoked": {
+    "description": "a give-back refused: the pass was revoked"
+  },
+  "refusalSessionGiveBackUpcoming": "This booking is still to come: please cancel it instead, which gives its session back.",
+  "@refusalSessionGiveBackUpcoming": {
+    "description": "a give-back refused: the booking is still to come and is cancelled instead"
+  },
+  "refusalSessionGiveBackRefused": "The session could not be given back.",
+  "@refusalSessionGiveBackRefused": {
+    "description": "a give-back refused for another reason"
   }
 }

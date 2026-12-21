@@ -18455,6 +18455,36 @@ abstract class AppLocalizations {
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
 
+  /// the customer's pane: a booking that was cancelled in time
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get deskCustomerBookingCancelled;
+
+  /// the customer's pane: a booking cancelled after the deadline
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get deskCustomerBookingCancelledLate;
+
+  /// the customer's pane: a booking whose service name could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get deskCustomerBookingUnnamed;
+
+  /// the customer's pane: the bookings tab when the customer has no session booking
+  ///
+  /// In en, this message translates to:
+  /// **'No session bookings yet.'**
+  String get deskCustomerBookingsNone;
+
+  /// the customer's pane: the tab of what the customer holds (passes, memberships)
+  ///
+  /// In en, this message translates to:
+  /// **'What they hold'**
+  String get deskCustomerTabHolds;
+
   /// the studio's customers table: the chip that keeps the customers holding a pass or a membership
   ///
   /// In en, this message translates to:
@@ -18574,6 +18604,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Desk reservations'**
   String get deskSupplementLabel;
+
+  /// the desk's task: a freeze without both dates, or ending before it starts
+  ///
+  /// In en, this message translates to:
+  /// **'Please give both dates, the last one not before the first.'**
+  String get deskTaskDatesMissing;
+
+  /// the desk's task: a freeze that starts before today
+  ///
+  /// In en, this message translates to:
+  /// **'A freeze starts today or later.'**
+  String get deskTaskDatesPast;
+
+  /// the desk's task: freeze a pass the customer holds for some dates
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get deskTaskFreeze;
+
+  /// the desk's task: the first day of a freeze
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get deskTaskFrom;
+
+  /// the desk's task: a pass was frozen
+  ///
+  /// In en, this message translates to:
+  /// **'The pass is frozen; its end has moved by the frozen days.'**
+  String get deskTaskFrozen;
+
+  /// the desk's task: give back a session a pass paid for
+  ///
+  /// In en, this message translates to:
+  /// **'Give a session back'**
+  String get deskTaskGiveBack;
+
+  /// the desk's task: what giving a session back does, and that no money moves
+  ///
+  /// In en, this message translates to:
+  /// **'The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.'**
+  String get deskTaskGiveBackNote;
+
+  /// the desk's task: grant a session pass to the customer for free
+  ///
+  /// In en, this message translates to:
+  /// **'Grant for free'**
+  String get deskTaskGrant;
+
+  /// the desk's task: a pass was granted to the customer named for free
+  ///
+  /// In en, this message translates to:
+  /// **'Pass granted to {name}.'**
+  String deskTaskGranted(String name);
+
+  /// the desk's task: the field choosing the pass to freeze
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get deskTaskHeld;
+
+  /// the desk's task: the field choosing the product sold or granted
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get deskTaskProduct;
+
+  /// the desk's task: no product chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a product.'**
+  String get deskTaskProductMissing;
+
+  /// the desk's task: why a pass is granted or a session given back
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get deskTaskReason;
+
+  /// the desk's task: no reason given
+  ///
+  /// In en, this message translates to:
+  /// **'Please give a reason.'**
+  String get deskTaskReasonMissing;
+
+  /// the desk's task: the reason is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The reason may have at most {max} character.} other{The reason may have at most {max} characters.}}'**
+  String deskTaskReasonTooLong(int max);
+
+  /// the desk's task: a session was given back; the entitlement is restored and no money moved
+  ///
+  /// In en, this message translates to:
+  /// **'Entitlement restored: the session is back on the pass. No money was refunded.'**
+  String get deskTaskRestored;
+
+  /// the desk's task: sell a session pass to the customer (menu entry, title and button)
+  ///
+  /// In en, this message translates to:
+  /// **'Sell a pass'**
+  String get deskTaskSell;
+
+  /// the desk's task: what selling a pass does
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.'**
+  String get deskTaskSellNote;
+
+  /// the desk's task: the field choosing the session to give back (the pass and the day)
+  ///
+  /// In en, this message translates to:
+  /// **'Session to give back'**
+  String get deskTaskSession;
+
+  /// the desk's task: a pass was sold to the customer named
+  ///
+  /// In en, this message translates to:
+  /// **'Pass sold to {name}. The invoice has been issued.'**
+  String deskTaskSold(String name);
+
+  /// the desk's task: the last day of a freeze
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get deskTaskTo;
+
+  /// the desk's task: no session chosen to give back
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the session to give back.'**
+  String get deskTaskUseMissing;
 
   /// App-bar action emptying the trace buffer and file
   ///
@@ -59218,6 +59380,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This pass cannot be frozen for these dates.'**
   String get refusalSessionFreezeRefused;
+
+  /// a give-back refused: the session was already given back
+  ///
+  /// In en, this message translates to:
+  /// **'This session has already been given back.'**
+  String get refusalSessionGiveBackDone;
+
+  /// a give-back refused for another reason
+  ///
+  /// In en, this message translates to:
+  /// **'The session could not be given back.'**
+  String get refusalSessionGiveBackRefused;
+
+  /// a give-back refused: the pass was revoked
+  ///
+  /// In en, this message translates to:
+  /// **'This pass has been revoked: no session can be given back on it.'**
+  String get refusalSessionGiveBackRevoked;
+
+  /// a give-back refused: the booking is still to come and is cancelled instead
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is still to come: please cancel it instead, which gives its session back.'**
+  String get refusalSessionGiveBackUpcoming;
 
   /// A purchase refused: the business does not sell passes to people who are not its clients.
   ///

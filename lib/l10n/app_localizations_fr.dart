@@ -12021,6 +12021,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deploymentToProd => 'Déployer en PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Annulée';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Annulée tardivement';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Séance';
+
+  @override
+  String get deskCustomerBookingsNone =>
+      'Aucune réservation de séance pour l\'instant.';
+
+  @override
+  String get deskCustomerTabHolds => 'Détient';
+
+  @override
   String get deskCustomersChipHolding => 'Détient quelque chose';
 
   @override
@@ -12094,6 +12110,90 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Réservations de table';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Veuillez indiquer les deux dates, la seconde au plus tôt le jour de la première.';
+
+  @override
+  String get deskTaskDatesPast =>
+      'Une suspension commence aujourd\'hui ou plus tard.';
+
+  @override
+  String get deskTaskFreeze => 'Suspendre';
+
+  @override
+  String get deskTaskFrom => 'Du';
+
+  @override
+  String get deskTaskFrozen =>
+      'La carte est suspendue ; sa fin est repoussée d\'autant de jours.';
+
+  @override
+  String get deskTaskGiveBack => 'Rendre une séance';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'La séance est rendue sur la carte. Aucun montant n\'est remboursé : un remboursement passe par un avoir sur la facture.';
+
+  @override
+  String get deskTaskGrant => 'Offrir';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Carte offerte à $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Carte';
+
+  @override
+  String get deskTaskProduct => 'Produit';
+
+  @override
+  String get deskTaskProductMissing => 'Veuillez choisir un produit.';
+
+  @override
+  String get deskTaskReason => 'Motif';
+
+  @override
+  String get deskTaskReasonMissing => 'Veuillez indiquer un motif.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Le motif comporte au plus $max caractères.',
+      one: 'Le motif comporte au plus $max caractère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Droit rétabli : la séance est de nouveau sur la carte. Aucun montant n\'a été remboursé.';
+
+  @override
+  String get deskTaskSell => 'Vendre une carte';
+
+  @override
+  String get deskTaskSellNote =>
+      'Une facture est émise pour le produit choisi. La carte devient active une fois la facture payée.';
+
+  @override
+  String get deskTaskSession => 'Séance à rendre';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Carte vendue à $name. La facture a été émise.';
+  }
+
+  @override
+  String get deskTaskTo => 'Au';
+
+  @override
+  String get deskTaskUseMissing => 'Veuillez choisir la séance à rendre.';
 
   @override
   String get developerClear => 'Vider le journal';
@@ -37954,6 +38054,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionFreezeRefused =>
       'Cette carte ne peut pas être gelée pour ces dates.';
+
+  @override
+  String get refusalSessionGiveBackDone => 'Cette séance a déjà été rendue.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'La séance n\'a pas pu être rendue.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'Cette carte a été retirée : aucune séance ne peut y être rendue.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'Cette réservation est à venir : veuillez plutôt l\'annuler, ce qui rend sa séance.';
 
   @override
   String get refusalSessionGuestPurchaseOff =>
