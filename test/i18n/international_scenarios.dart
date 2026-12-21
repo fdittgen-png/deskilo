@@ -111,10 +111,11 @@ final Map<String, HouseFacts Function()> demoHouses = {
   'demo:new_york': () => _fromWorkspace(demoNewYorkSpace()),
 };
 
-/// The inputs a scenario is evaluated with: the bundled reference, and the evidence and counter registry the
-/// country coverage table reads (docs/domain/COUNTRY_COVERAGE.md).
+/// The inputs a scenario is evaluated with: the bundled reference, and the evidence, country records, counter registry
+/// and server holiday rules the country coverage table reads (docs/domain/COUNTRY_COVERAGE.md), so a scenario and the
+/// table never disagree on a cell.
 class ScenarioWorld {
-  ScenarioWorld._(this.bundle, this.standings, this.counter);
+  ScenarioWorld._(this.bundle, this.standings, this.records, this.counter, this.holidays);
 
   factory ScenarioWorld.load([String root = '.']) {
     tzdata.initializeTimeZones();
@@ -124,13 +125,17 @@ class ScenarioWorld {
         origin: TaxReferenceOrigin.bundle,
       ),
       evidenceStandings(root),
+      countryRecords(root),
       counterRegistry(root),
+      serverHolidayCountries(root),
     );
   }
 
   final TaxReferenceSet bundle;
   final Map<CoverageOperation, EvidenceStanding> standings;
+  final Map<String, Map<CoverageOperation, CountryRecord>> records;
   final Map<String, Map<String, List<CounterRegistryRow>>> counter;
+  final Set<String> holidays;
 }
 
 Map<String, Object?> _map(Object? o) => (o! as Map).cast<String, Object?>();
@@ -156,7 +161,13 @@ Map<String, Object?> evaluateScenario(ScenarioWorld world, Map<String, Object?> 
   final coverage = installedCountryCoverage(
     country,
     reference,
-    evidence: CoverageEvidence(standings: world.standings, counter: world.counter[country] ?? const {}),
+    evidence: CoverageEvidence(
+      standings: world.standings,
+      records: world.records[country] ?? const {},
+      counter: world.counter[country] ?? const {},
+      serverHolidays: world.holidays.contains(country),
+      holidaySource: holidaySourceOf(country),
+    ),
   );
   final modules = installedModulesOf(country);
   final instant = DateTime.parse(_map(s['clock'])['instant']! as String);

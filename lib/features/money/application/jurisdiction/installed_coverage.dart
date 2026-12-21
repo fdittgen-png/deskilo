@@ -3,11 +3,16 @@
 // #5116 -- the coverage of a country in THIS build: the installed lists say which modules exist, the connectors which
 // national platform is reachable. Read from the registries that already exist; nothing is listed twice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show eInvoiceFormatFor;
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show CapabilityDescriptor;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/country/country_seed.g.dart';
+import '../../../../core/jurisdiction/installed_accounting_formats.dart';
+import '../../../../core/jurisdiction/installed_archives.dart';
+import '../../../../core/jurisdiction/installed_bank_statements.dart';
 import '../../../../core/jurisdiction/installed_invoice_mentions.dart';
+import '../../../../core/jurisdiction/installed_payment_slips.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../domain/counter_till.dart';
 import '../../domain/country_coverage.dart';
@@ -26,12 +31,18 @@ Set<String> get installedModuleCountries => {
   for (final p in installedInvoiceProfiles) p.descriptor.country,
 };
 
-/// The installed modules of [country].
+/// The installed modules of [country], with the catalogue data the operations no national module carries read (its
+/// banking scheme and wallets). The holiday source is the reader's to pass ([CoverageEvidence.holidaySource]). Each field comes from the installed list or catalogue field that already carries it.
 @visibleForTesting
 CountryModules installedModulesOf(String country) {
   final c = country.trim().toUpperCase();
   final writer = vatFilingOf(c)?.descriptor;
   final channel = EInvoiceProvider.nationalOf(c);
+  final catalogue = bundledCountries.where((k) => k.code == c).firstOrNull;
+  final mentions = installedInvoiceMentions.where((m) => m.descriptor.country == c).firstOrNull?.descriptor;
+  final export = accountingFormatOfCountry(c)?.descriptor;
+  final archive = archiveOf(c);
+  final slip = paymentSlipOf(c)?.descriptor;
   return CountryModules(
     installed: installedModuleCountries.contains(c),
     vatWriter: writer?.moduleId,
@@ -39,8 +50,19 @@ CountryModules installedModulesOf(String country) {
     channel: channel?.wire,
     channelFormat: channel == null ? null : eInvoiceFormatFor(provider: channel.wire, destination: 'platform').name,
     crossBorderChannel: EInvoiceProvider.offered.contains(EInvoiceProvider.peppol) ? EInvoiceProvider.peppol.wire : null,
+    bankingScheme: catalogue?.scheme.name,
+    bankStatementRules: bankLabelPrefixesOf(c).isNotEmpty,
+    invoiceMentions: mentions == null ? null : _named(mentions),
+    postalLayout: postalLayoutCountries.contains(c),
+    accountingFormat: export == null ? null : _named(export),
+    archive: archive == null ? null : _named(archive.descriptor),
+    readableHandover: archive?.readableHandover ?? false,
+    paymentMeans: [if (slip != null) _named(slip), ...?catalogue?.wallets],
   );
 }
+
+/// A module as a cell names it: its id and the format version it writes.
+String _named(CapabilityDescriptor d) => '${d.moduleId} ${d.formatVersion}';
 
 /// [country]'s coverage in this build, over [reference] resolved to the day asked.
 CountryCoverage installedCountryCoverage(

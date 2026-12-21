@@ -64,6 +64,82 @@ void main() {
     }
   });
 
+  group('a country-scoped record', () {
+    // The one dated record of the manifest, the Stripe sandbox run, given a
+    // country scope in memory: the manifest itself holds none.
+    (Map<String, Object?>, Map<String, Object?>) stripeRecord() {
+      final m = _manifest();
+      final stripe = (m['capabilities'] as List)
+          .cast<Map<String, Object?>>()
+          .firstWhere((c) => c['id'] == 'payments.stripe');
+      final record = (stripe['evidence'] as List)
+          .cast<Map<String, Object?>>()
+          .firstWhere((e) => e['scope'] == 'provider_sandbox')
+        ..addAll({
+          'country': 'FR',
+          'operation': 'payments',
+          'environment': 'sandbox',
+          'release': '2026.12.1',
+          'channel': 'alpha',
+        });
+      return (m, record);
+    }
+
+    const ref = 'docs/product/evidence/payments.stripe-sandbox-2026-09-25.md';
+
+    test('is valid with all five keys, and the projection carries them', () {
+      final (m, _) = stripeRecord();
+      expect(validate(m, ctx), isEmpty);
+      final stripe = (project(m, ctx)['capabilities'] as List)
+          .cast<Map<String, Object?>>()
+          .firstWhere((c) => c['id'] == 'payments.stripe');
+      final scoped = (stripe['evidence'] as List)
+          .cast<Map<String, Object?>>()
+          .where((e) => e['country'] == 'FR' && e['environment'] == 'sandbox');
+      expect(scoped, hasLength(1));
+    });
+
+    test('is refused when it names part of its scope', () {
+      final (m, record) = stripeRecord();
+      record.remove('channel');
+      expect(validate(m, ctx), [
+        'payments.stripe: `$ref` names country, operation, environment, '
+            'release but not channel',
+      ]);
+    });
+
+    test('is refused for a country or an operation it cannot qualify', () {
+      final (m, record) = stripeRecord();
+      record
+        ..['country'] = 'NZ'
+        ..['operation'] = 'counterSale';
+      expect(validate(m, ctx), [
+        'payments.stripe: `$ref` names `NZ`, which the catalogue does not',
+        'payments.stripe: `$ref` names `counterSale`, which is no operation '
+            'a record qualifies',
+      ]);
+    });
+
+    test('is refused as a production record below a named runtime', () {
+      final (m, record) = stripeRecord();
+      record['environment'] = 'production';
+      expect(validate(m, ctx), [
+        'payments.stripe: `$ref` is a production record below a named runtime',
+      ]);
+    });
+
+    test('is refused on a scope no dated record reaches', () {
+      final m = _manifest();
+      final booking = ((m['capabilities'] as List).first as Map)
+          .cast<String, Object?>();
+      (booking['evidence'] as List).cast<Map<String, Object?>>().first['country'] = 'FR';
+      expect(validate(m, ctx), [
+        'booking: `test/features/reservations/one_place_test.dart` is scoped '
+            'to a country but is no dated record',
+      ]);
+    });
+  });
+
   test('the validator goes red on a cited test that does not exist', () {
     final m = _manifest();
     final booking = ((m['capabilities'] as List).first as Map)
