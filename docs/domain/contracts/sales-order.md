@@ -15,6 +15,7 @@
 | Order | One request of one customer, numbered from the order series when it is created | `customer_orders.id`, its `reference` unique in the business |
 | Revision | One version of the order's content: the working draft, or a confirmed one frozen with its totals | `(order_id, revision)` |
 | Header | The header fields of a revision that are keys of one object, not columns | `customer_order_revisions.header` |
+| Kind | What kind the order is: `sales`, `return`, `project` or `retail`, with the order a return order takes goods back from and the project a project order is for | `customer_orders.order_type`, `returns_order_id`, `project_id` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -23,7 +24,9 @@
 - An order has one or more revisions; at most one of them is a working draft, and at most one confirmed revision is in
   force (the others are superseded).
 - An order is invoiced at most once, whole (`customer_order_invoicings`).
-- An order has any number of deliveries (`goods_deliveries` with `source_kind = 'order'`).
+- An order has any number of deliveries (`goods_deliveries` with `source_kind = 'order'`); a return order has none.
+- A return order names exactly one order of the same business and customer; an order has any number of return orders.
+- A project order names exactly one project of the same business (`freelance_projects`).
 
 ## States and transitions
 
@@ -45,6 +48,7 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | `invoiced` | confirm, amend or cancel | always | `invoiced` | refused (DKQ03) |
 | `cancelled` | confirm, amend, cancel, invoice or deliver | always | `cancelled` | refused (DKQ03, DKJ02) |
 | `confirmed` | confirm a revision already confirmed | always | *(unchanged)* | answers `replayed`, writes nothing |
+| `confirmed` | deliver or invoice a return order | always | `confirmed` | refused (DKQ11): a return order is a document only |
 
 ## Invariants
 
@@ -56,12 +60,22 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | A save that sends no header keeps the stored one; a header sent is merged key by key | `save_customer_order_draft_v1` |
 | A revision without a header key reads that field's default | every reader of the header |
 | The history is read, never stored | `customer_order_history_v1` reads the order's own rows |
+| Every order has a kind; one written before the kinds, made from a quote or saved without one is `sales` | the column's default |
+| The kind is sent as the header keys `order_type`, `returns_order_id`, `project_id` and kept on the order, never in the header | `customer_order_header_clean`, `customer_order_type_set` |
+| A return order, and only one, names its order; a project order, and only one, names its project | checks of `customer_orders`, `customer_order_type_set` (DKQ06) |
+| The kind is fixed from the first confirmation on, also in an amended draft | `customer_order_type_set` (DKQ03 `order_type`) |
+| A project order is written only while the project book is available (standalone invoicing on) | `customer_order_type_set` (DKQ06 `order_type`) |
+| A return order names a confirmed or invoiced order of the same customer that is no return order | `customer_order_return_check` (DKQ06 `returns_order_id`) |
+| A return line names a line of that order's revision in force and takes back no more than was delivered less what the other return orders not cancelled hold | `customer_order_return_check` at save and at confirmation (DKQ12) |
+| All kinds share the `order` number series | `save_customer_order_draft_v1` |
 
 ## Processing
 
 - The issuer (the right to issue invoices) writes an order; an assistant session writes and reads none.
 - The issuer and a finance reader read the list, the order and its history; the list answers, when asked, one count per
-  stored state over every order of the business, whatever its filter.
+  stored state over every order of the business, whatever its state filter. Filtered by kind (`p_type`), the list and
+  its counts hold the orders of that kind only.
+- The return orders of one order are checked one after the other: each check takes the returned order's row lock.
 - Each command takes the order's row lock first, so two commands on one order run one after the other.
 
 ## Evidence
@@ -70,5 +84,10 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - `supabase/tests/database/873_order_status_counts.sql`: the counts, the filter and the open change.
 - `supabase/tests/database/874_order_history.sql`: the history and who may read it.
 - `supabase/tests/database/875_order_header_store.sql`: the header store.
+- `supabase/tests/database/876_order_type.sql`: the kind, its default, when it may change, the project order and the
+  filter by kind.
+- `supabase/tests/database/877_order_return.sql`: what a return order names and takes back, and that it is never
+  delivered or invoiced.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
+- `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.

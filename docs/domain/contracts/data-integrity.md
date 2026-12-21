@@ -68,7 +68,7 @@ Not delivered, and stated so: the server side of the custom-question save still 
 
 - `test/features/money/input_vat_test.dart`: rates that could not be read are said and no expense form opens; asking again reads again; input VAT off and a readable catalogue behave as before.
 - `test/features/workspace/question_editor_test.dart`: a title-only save keeps the group, the help texts, the place and every rule; the bounds of a date survive; emptying the maximum removes that rule alone; every choice is sent as read; a choice is reworded in one language under the same key; a choice is retired, moved and added, and a new one never takes a key in use.
-- `test/features/profile/address_edit_test.dart` and `test/core/country/country_catalog_address_codes_test.dart`: a stored country the catalogue does not offer is shown and saved as it was read.
+- `test/features/profile/address_edit_test.dart`, `test/features/profile/country_lookup_inputs_test.dart` and `test/features/workspace/country_lookup_inputs_test.dart`: a stored country the lookup does not offer is shown and saved as it was read.
 - `test/core/failure/app_failure_from_test.dart` and `test/core/failure/outcome_or_throw_test.dart`: an unreadable row is `Unreadable`; a command keeps the stack of what it caught and it is thrown again with it; a fault is traced as an error, an answer as a warning.
 - `test/core/trace/guard_save_test.dart`: the guarded save and read trace a fault as an error and a coded refusal as a warning.
 - `test/core/trace/trace_reporter_test.dart`: the budget, the waiting line, one report per fault and hour, the answer read, the reporter's own lines never sent, nothing sent after it stops.

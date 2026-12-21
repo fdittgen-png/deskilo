@@ -21,6 +21,7 @@ import '../providers/bank_statement_providers.dart'
 import '../providers/billing_customer_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
+import 'orders/order_text.dart' show orderDocumentTitle;
 import 'quote_print.dart' show documentCustomerBlock;
 import 'quotes/quote_text.dart' show composerUnitQuantity;
 import 'report_actions.dart';
@@ -96,7 +97,8 @@ class OrderPrint {
       data: data,
       language: locale.language,
     );
-    final title = l10n.reportDocOrderTitle(order.reference ?? '');
+    // a sales order prints as an order confirmation; another kind is titled by its kind
+    final title = orderDocumentTitle(l10n, order);
     await runReportActions(
       context,
       ref,

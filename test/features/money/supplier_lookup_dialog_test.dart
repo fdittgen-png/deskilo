@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/country_lookup.dart';
 import '../../helpers/test_workspace_context.dart';
 
 const _add = ValueKey('supplier-add');
@@ -350,6 +351,48 @@ void main() {
         contains('VAT number validated'),
       );
       handle.dispose();
+    },
+  );
+
+  testWidgets(
+    'the country is picked in the lookup, named in the reader\'s language, '
+    'and the manual path hands its code to the form',
+    (tester) async {
+      final world = _World();
+      await tester.pumpWidget(world.app(locale: const Locale('de')));
+      await _settle(tester);
+      await _openLookup(tester);
+
+      final label = await pickInCountryLookup(tester, _country, 'Ital', 'IT');
+
+      expect(label, 'Italien · IT');
+      expect(countryLookupShown(tester, _country), 'Italien · IT');
+      await tester.tap(find.byKey(_manual));
+      await _settle(tester);
+      expect(_fieldText(tester, 'country'), 'Italien · IT');
+    },
+  );
+
+  testWidgets(
+    'a country the lookup does not list stays shown and goes back to the '
+    'form unchanged',
+    (tester) async {
+      final world = _World();
+      await tester.pumpWidget(world.app());
+      await _settle(tester);
+      await tester.tap(find.byKey(_add));
+      await _settle(tester);
+      await tester.enterText(
+        countryLookupText(const ValueKey('supplier-country')),
+        'ZZ',
+      );
+      await tester.tap(find.byKey(_findDetails));
+      await _settle(tester);
+
+      expect(countryLookupShown(tester, _country), 'ZZ');
+      await tester.tap(find.byKey(_manual));
+      await _settle(tester);
+      expect(_fieldText(tester, 'country'), 'ZZ');
     },
   );
 }

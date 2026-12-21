@@ -276,8 +276,11 @@ void main() {
     // constraint (0132) refuses anything else that reaches it.
     await tester.tap(find.byKey(const Key('workspaceSettingsCurrency')));
     await tester.pumpAndSettle();
+    // Text only: the country lookup's own field also shows "name · code".
     final offered = find.textContaining(' · ').evaluate()
-        .map((e) => (e.widget as Text).data ?? '')
+        .map((e) => e.widget)
+        .whereType<Text>()
+        .map((t) => t.data ?? '')
         .where((t) => RegExp(r'^[A-Z]{3} · ').hasMatch(t));
     expect(offered, isNotEmpty);
     expect(find.text('EU'), findsNothing);

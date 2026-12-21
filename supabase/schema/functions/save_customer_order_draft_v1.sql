@@ -73,6 +73,8 @@ begin
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;
+  -- the kind is the order's own: its keys are written on the order, never kept in the revision's header
+  v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);
   return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version);
 end;
 $function$

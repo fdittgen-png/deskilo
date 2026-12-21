@@ -31,16 +31,25 @@ Future<void> openWorkspaceSettingsGroups(WidgetTester tester, {List<String> ids 
   await tester.pump(kThemeAnimationDuration);
 }
 
-/// Picks [country] in the settings form. A country that does not offer a
-/// feature that is on asks first (#2454); [confirm] answers it.
+/// Picks [country] (its English name) in the settings form's country
+/// lookup. A country that does not offer a feature that is on asks first;
+/// [confirm] answers it.
 Future<void> pickWorkspaceCountry(
   WidgetTester tester,
   String country, {
   bool confirm = true,
 }) async {
-  await tester.tap(find.byKey(const Key('workspaceSettingsCountry')));
+  final field = find.descendant(
+    of: find.byKey(const Key('workspaceSettingsCountry')),
+    matching: find.byType(EditableText),
+  );
+  await tester.ensureVisible(field);
   await tester.pumpAndSettle();
-  await tester.tap(find.text(country).last);
+  await tester.tap(field);
+  await tester.pump();
+  await tester.enterText(field, country);
+  await tester.pumpAndSettle();
+  await tester.tap(find.textContaining('$country · ').last);
   await tester.pumpAndSettle();
   final dialog = find.byKey(
     Key(confirm ? 'country-change-confirm' : 'country-change-cancel'),

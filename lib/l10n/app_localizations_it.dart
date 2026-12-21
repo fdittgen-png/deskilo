@@ -31126,6 +31126,35 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String orderProjectLine(String title) {
+    return 'Progetto: $title';
+  }
+
+  @override
+  String get orderProjectNone =>
+      'Il registro dei progetti non contiene ancora alcun progetto.';
+
+  @override
+  String get orderReturnExceeds =>
+      'Un reso riprende solo righe dell\'ordine reso, e non più di quanto consegnato e non ancora reso.';
+
+  @override
+  String get orderReturnNotMoved =>
+      'Un ordine di reso è solo un documento: non si consegna merce su di esso e non viene fatturato.';
+
+  @override
+  String get orderReturnsField => 'Ordine reso';
+
+  @override
+  String orderReturnsLine(String reference) {
+    return 'Reso di $reference';
+  }
+
+  @override
+  String get orderReturnsNone =>
+      'Questo cliente non ha alcun ordine confermato da cui riprendere merce.';
+
+  @override
   String get orderStale =>
       'Questa bozza è cambiata da quando l\'ha aperta. La apra di nuovo per vedere quella attuale.';
 
@@ -31147,6 +31176,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderStatusOpen => 'Aperto';
+
+  @override
+  String get orderTypeAll => 'Tutti i tipi';
+
+  @override
+  String get orderTypeFactProject => 'il progetto';
+
+  @override
+  String get orderTypeFactReturns => 'l\'ordine reso';
+
+  @override
+  String get orderTypeFactType => 'il tipo di ordine';
+
+  @override
+  String get orderTypeField => 'Tipo di ordine';
+
+  @override
+  String get orderTypeFixedHelper =>
+      'Fissato da quando l\'ordine è stato confermato';
+
+  @override
+  String get orderTypeProject => 'Ordine di progetto';
+
+  @override
+  String get orderTypeRetail => 'Ordine al banco';
+
+  @override
+  String get orderTypeReturn => 'Ordine di reso';
+
+  @override
+  String get orderTypeSales => 'Ordine di vendita';
+
+  @override
+  String orderTypedTitle(String kind, String reference) {
+    return '$kind $reference';
+  }
 
   @override
   String get orderUnreached =>

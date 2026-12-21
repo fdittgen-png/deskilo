@@ -72,8 +72,6 @@
 
       "lib/features/profile/presentation/screens/new_instance_screen.dart": 22,
 
-      "lib/features/profile/presentation/screens/settings_screen.dart": 6,
-
       "lib/features/profile/presentation/widgets/backend_candidate_form.dart": 6,
 
       "lib/features/reservations/presentation/screens/reserve_screen.dart": 10,

@@ -173,4 +173,4 @@ alter table public.feature_registry_entries drop constraint if exists feature_re
 alter table public.feature_registry_entries add constraint feature_registry_entries_countries_check
   check (countries is null or (cardinality(countries) > 0 and public.country_codes_ok(countries))) not valid;
 
-select public.set_deskilo_schema_version(1245);
+select public.set_deskilo_schema_version(1244);

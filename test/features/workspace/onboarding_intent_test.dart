@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<FakeWorkspaceRepository> pump(
@@ -176,10 +177,8 @@ void main() {
     await goTo(tester, 'Where');
     await tester.enterText(
         find.byKey(const ValueKey('onboarding-currency')), 'CHF');
-    await tester.tap(find.byType(DropdownButtonFormField<String>).first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('France').last);
-    await tester.pumpAndSettle();
+    await pickInCountryLookup(
+        tester, const ValueKey('onboarding-workspace-country-label'), 'Fran', 'FR');
     expect(
         tester
             .widget<TextField>(find.descendant(of: find.descendant(

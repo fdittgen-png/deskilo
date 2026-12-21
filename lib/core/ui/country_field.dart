@@ -49,6 +49,11 @@ bool isKnownOrEmptyCountry(
   return c.isEmpty || _codes(list).contains(c);
 }
 
+/// The one input a person gives a country with: a lookup over [list], each
+/// option "France · FR" in the reader's language, the ISO code kept in
+/// [controller]. Every form that asks for a country uses it (the telephone
+/// prefix has its own field); a value already stored and absent from the
+/// list stays shown as stored, with its error, until another is picked.
 class CountryField extends StatelessWidget {
   const CountryField({
     super.key,
@@ -61,6 +66,7 @@ class CountryField extends StatelessWidget {
     this.error,
     this.enabled = true,
     this.onChanged,
+    this.onPicked,
     this.list = CountryList.operating,
   });
 
@@ -73,6 +79,11 @@ class CountryField extends StatelessWidget {
   final String? error;
   final bool enabled;
   final ValueChanged<String>? onChanged;
+
+  /// Called with the code once the person settles on a country of [list]:
+  /// see [MasterDataField.onPicked]. A form that re-defaults other fields
+  /// from the country, or asks before a change, listens here.
+  final ValueChanged<String>? onPicked;
   final CountryList list;
 
   @override
@@ -87,5 +98,6 @@ class CountryField extends StatelessWidget {
     error: error,
     enabled: enabled,
     onChanged: onChanged,
+    onPicked: onPicked,
   );
 }

@@ -18,16 +18,17 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
 
   final SupabaseClient _client;
 
-  /// Asks for the counts too, so the list and its chips are one answer of the server.
+  /// Asks for the counts too, so the list and its chips are one answer of the server; the kind filters both.
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status}) async => CustomerOrderList.fromJson(
-    await _asRefusal(
-      () => _client.rpc<Object?>(
-        'customer_orders_v1',
-        params: {'p_workspace_id': workspaceId, 'p_status': status?.name, 'p_counts': true},
-      ),
-    ),
-  );
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async =>
+      CustomerOrderList.fromJson(
+        await _asRefusal(
+          () => _client.rpc<Object?>(
+            'customer_orders_v1',
+            params: {'p_workspace_id': workspaceId, 'p_status': status?.name, 'p_counts': true, 'p_type': type?.wire},
+          ),
+        ),
+      );
 
   @override
   Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
@@ -200,8 +201,9 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The server's refusals of 1115 by code, the quotes' own: DKQ02 stale,
   /// DKQ01/DKQ03/DKQ05 the state, DKQ06 and DKI01 an incomplete order (the
-  /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed.
-  /// Anything else passes through untouched.
+  /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
+  /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
+  /// take back. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
       return await body();
@@ -216,6 +218,8 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq06 || DkCode.dki01 => OrderRefusalKind.incomplete,
         DkCode.dkq10 => OrderRefusalKind.featureOff,
         DkCode.dkn01 || DkCode.dkq07 => OrderRefusalKind.notAllowed,
+        DkCode.dkq11 => OrderRefusalKind.returnNotMoved,
+        DkCode.dkq12 => OrderRefusalKind.returnExceeds,
         _ => null,
       };
       if (kind == null) rethrow;

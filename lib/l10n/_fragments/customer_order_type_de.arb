@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "orderTypeField": "Auftragsart",
+  "orderTypeSales": "Kundenauftrag",
+  "orderTypeReturn": "Rücksendeauftrag",
+  "orderTypeProject": "Projektauftrag",
+  "orderTypeRetail": "Thekenauftrag",
+  "orderTypeAll": "Alle Arten",
+  "orderTypeFixedHelper": "Seit der Bestätigung des Auftrags festgelegt",
+  "orderTypedTitle": "{kind} {reference}",
+  "orderReturnsField": "Zurückgegebener Auftrag",
+  "orderReturnsNone": "Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.",
+  "orderReturnsLine": "Rücksendung zu {reference}",
+  "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
+  "orderProjectLine": "Projekt: {title}",
+  "orderReturnNotMoved": "Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.",
+  "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
+  "orderTypeFactType": "die Auftragsart",
+  "orderTypeFactReturns": "der zurückgegebene Auftrag",
+  "orderTypeFactProject": "das Projekt"
+}

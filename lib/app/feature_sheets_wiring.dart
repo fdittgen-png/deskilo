@@ -33,6 +33,7 @@ import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/presentation/widgets/invoice_template_sheet.dart';
 import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
+import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
@@ -44,6 +45,7 @@ import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
+import '../features/projects/providers/project_providers.dart' show projectBookProvider;
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
@@ -215,6 +217,11 @@ final List<Override> featureSheetsFromApp = [
           itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]),
           general: general,
         );
+  }),
+  // The projects a project order may name: the project book's (money never imports the projects).
+  orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {
+    final book = await ref.watch(projectBookProvider(workspaceId).future);
+    return [for (final p in book.projects) (id: p.id, title: p.title)];
   }),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
