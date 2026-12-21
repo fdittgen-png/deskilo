@@ -9576,6 +9576,7 @@ const Set<String> uiLabelKeys = {
   'assistantSetupTurnOn',
   'attentionColumnAbout',
   'attentionConfirmDocumentLanguage',
+  'attentionRenewAssistantAccess',
   'authAlreadyRegistered',
   'authConnectServer',
   'authContinueWith',

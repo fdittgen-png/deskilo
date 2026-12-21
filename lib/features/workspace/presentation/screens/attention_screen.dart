@@ -184,6 +184,7 @@ class AttentionRow extends ConsumerWidget {
   static IconData _iconOfKind(AttentionKind kind) => switch (kind) {
         AttentionKind.money => Icons.payments_outlined,
         AttentionKind.person => Icons.person_outline,
+        AttentionKind.work => Icons.inventory_2_outlined,
         AttentionKind.month => Icons.receipt_long_outlined,
         AttentionKind.instance => Icons.dns_outlined,
         AttentionKind.configuration => Icons.tune_outlined,
@@ -240,14 +241,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
         ),
       AttentionAction.setUpStep =>
         l10n.attentionSetUp(l10n.setupStepTitle(item.subject)),
-      AttentionAction.unblock => l10n.attentionUnblock(
-          item.count,
-          featureName(
-            l10n,
-            WorkspaceFeature.values.asNameMap()[item.subject] ??
-                WorkspaceFeature.values.first,
-          ),
-        ),
+      AttentionAction.unblock => _unblockTitle(l10n, item),
       AttentionAction.confirmLanguage => l10n.attentionConfirmDocumentLanguage,
       AttentionAction.reviewReversals =>
         l10n.attentionReviewReversals(item.count),
@@ -262,8 +256,34 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
       AttentionAction.fileVatReturns => l10n.attentionFileVatReturns(item.count),
       AttentionAction.reconnectAccounting =>
         l10n.attentionReconnectAccounting(item.count),
+      AttentionAction.reorderStock => l10n.attentionReorderStock(item.count),
+      AttentionAction.approveStockCounts =>
+        l10n.attentionApproveStockCounts(item.count),
+      AttentionAction.makeStockCounts =>
+        l10n.attentionMakeStockCounts(item.count),
+      AttentionAction.receiveTransfers =>
+        l10n.attentionReceiveTransfers(item.count),
+      AttentionAction.answerRightsRequests =>
+        l10n.attentionAnswerRightsRequests(item.count),
+      AttentionAction.answerLinkRequests =>
+        l10n.attentionAnswerLinkRequests(item.count),
+      AttentionAction.renewAssistantAccess =>
+        l10n.attentionRenewAssistantAccess,
       AttentionAction.retryRead => _unreadTitle(l10n, item.subject),
     };
+
+/// The sentence of a line saying how many switched-on features wait for the
+/// prerequisite [Attention.subject] names. Apart from the table above, which
+/// then stays a plain table of one sentence per action.
+String _unblockTitle(AppLocalizations l10n, Attention item) =>
+    l10n.attentionUnblock(
+      item.count,
+      featureName(
+        l10n,
+        WorkspaceFeature.values.asNameMap()[item.subject] ??
+            WorkspaceFeature.values.first,
+      ),
+    );
 
 /// The parts of money's work beyond the invoices, which name what could not
 /// be read in a sentence of their own.
@@ -276,10 +296,24 @@ const _moneyParts = {
   'accountingConnections',
 };
 
+/// The parts of the stock's, the people's and the assistant's work, which
+/// name what could not be read in a sentence of their own.
+const _workParts = {
+  'stockLow',
+  'stockCounts',
+  'stockCountTasks',
+  'stockTransfers',
+  'rightsRequests',
+  'linkRequests',
+  'assistantAccess',
+};
+
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
     _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
+        : _workParts.contains(part)
+        ? l10n.attentionUnreadWork(part)
         : l10n.attentionUnread(part);
 
 /// The sentence of an entry of the invoicing "To do": [Attention.subject]
@@ -301,9 +335,11 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
 /// Where a tap takes the person: the screen where that decision is made.
 /// Each route's own redirect handles a feature or permission that is off.
 @visibleForTesting
-String attentionRoute(Attention item) =>
-    item.route ??
-    switch (item.action) {
+String attentionRoute(Attention item) => item.route ?? _usualRoute(item.action);
+
+/// The screen where [action] is usually done, for a line that names none:
+/// a table of one address per action.
+String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.decide => '/events',
       AttentionAction.admit => '/members',
       AttentionAction.issue => '/invoicing/wizard',
@@ -319,6 +355,13 @@ String attentionRoute(Attention item) =>
       AttentionAction.matchBankLines => '/money/bank',
       AttentionAction.fileVatReturns => '/vat-declarations',
       AttentionAction.reconnectAccounting => '/money/accounting',
+      AttentionAction.reorderStock => '/stock/reorder',
+      AttentionAction.approveStockCounts => '/stock/counts',
+      AttentionAction.makeStockCounts => '/stock/cycle-counts',
+      AttentionAction.receiveTransfers => '/stock/transfers',
+      AttentionAction.answerRightsRequests => '/members/privacy',
+      AttentionAction.answerLinkRequests => '/settings/customer-links',
+      AttentionAction.renewAssistantAccess => '/assistants/connect',
       // Never opened: a tap on this row reads the part again (AttentionRow.open).
       AttentionAction.retryRead => '/attention',
     };

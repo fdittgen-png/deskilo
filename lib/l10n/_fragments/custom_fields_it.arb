@@ -121,5 +121,37 @@
   "attentionReconnectAccounting": "{count, plural, one{Accedere di nuovo a 1 collegamento contabile} other{Accedere di nuovo a {count} collegamenti contabili}}",
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
+  },
+  "attentionReorderStock": "{count, plural, one{Ordinare {count} articolo al punto di riordino} other{Ordinare {count} articoli al punto di riordino}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order"
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Approvare o respingere {count} conteggio di magazzino} other{Approvare o respingere {count} conteggi di magazzino}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval"
+  },
+  "attentionMakeStockCounts": "{count, plural, one{Fare {count} conteggio ciclico in scadenza} other{Fare {count} conteggi ciclici in scadenza}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come"
+  },
+  "attentionReceiveTransfers": "{count, plural, one{Ricevere {count} trasferimento in arrivo} other{Ricevere {count} trasferimenti in arrivo}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive"
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Rispondere a {count} richiesta sui dati personali} other{Rispondere a {count} richieste sui dati personali}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer"
+  },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confermare o rifiutare {count} collegamento chiesto da un'altra azienda} other{Confermare o rifiutare {count} collegamenti chiesti da altre aziende}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse"
+  },
+  "attentionRenewAssistantAccess": "Il Suo accesso agli assistenti termina presto: lo richieda di nuovo",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionUnreadWork": "{part, select, stockLow{Non è stato possibile leggere gli articoli da riordinare} stockCounts{Non è stato possibile leggere i conteggi da approvare} stockCountTasks{Non è stato possibile leggere i conteggi ciclici in scadenza} stockTransfers{Non è stato possibile leggere i trasferimenti in arrivo} rightsRequests{Non è stato possibile leggere le richieste sui dati personali} linkRequests{Non è stato possibile leggere le richieste di collegamento} assistantAccess{Non è stato possibile leggere il Suo accesso agli assistenti} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   }
 }
