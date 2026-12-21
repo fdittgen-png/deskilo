@@ -368,17 +368,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     requires: WorkspaceFeature.sessions,
     defaultOn: false,
   ),
-  // A class or a course one joins on request: the person sends a request, the business accepts or declines it, and an
-  // accepted request books through the ordinary booking. A request holds no place while it waits. Proposed by the studio
-  // kind; off by default elsewhere.
-  WorkspaceFeature.sessionRequests: FeatureManifestEntry(
-    feature: WorkspaceFeature.sessionRequests,
-    surface: FeatureSurface.money,
-    tier: FeatureTier.platform,
-    requires: WorkspaceFeature.sessions,
-    defaultOn: false,
-    since: 1256,
-  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

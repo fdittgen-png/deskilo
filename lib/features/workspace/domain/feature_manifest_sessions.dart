@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import 'workspace_feature.dart';
+
+/// The flags of the classes and courses added since the studio's first release, after the business's records, in
+/// display order.
+const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
+  // A class or a course one joins on request: the person sends a request, the business accepts or declines it, and an
+  // accepted request books through the ordinary booking. A request holds no place while it waits. Proposed by the studio
+  // kind; off by default elsewhere.
+  WorkspaceFeature.sessionRequests: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionRequests,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+    since: 1256,
+  ),
+};

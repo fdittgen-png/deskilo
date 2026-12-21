@@ -140,6 +140,8 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('schedule_member_share_change(uuid,integer,date,uuid)',
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
+  ('session_join_requests_v1(uuid,uuid,boolean)',
+   'the requests to join a class: the caller''s own member row, and the name of each person whose request the caller decides (whoever books for anyone, or the practitioner of their own sessions where the business lets them) or sent; a customer booked by the staff is a legitimate person to ask for'),
   ('session_room_place_clashes_v1(uuid,uuid)',
    'under manageServices: the bookings that meet a class room''s planned classes, each booked person''s name, so the owner moves the booking or the class (#4719)'),
   ('set_managed_access(uuid,jsonb)',

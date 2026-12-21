@@ -21084,7 +21084,7 @@
   "refusalSessionRequestDecided": "Questa richiesta ha già ricevuto risposta o è stata ritirata.",
   "refusalSessionRequestDirect": "Questo corso si prenota direttamente — prenoti un posto",
   "refusalSessionRequestFull": "Il corso è pieno — la sua richiesta non è stata accettata",
-  "refusalSessionRequestMessageLong": "Il messaggio può contenere al massimo {max} caratteri.",
+  "refusalSessionRequestMessageLong": "{max, plural, one{Il messaggio può contenere al massimo {max} carattere.} other{Il messaggio può contenere al massimo {max} caratteri.}}",
   "refusalSessionRequestNeeded": "Questo corso accetta richieste — invii una richiesta",
   "refusalSessionRequestOwn": "Nessuno decide la propria richiesta: la decide un’altra persona dello staff.",
   "refusalSessionRequestReused": "Questa richiesta è già stata inviata per altro. Ricominci.",
@@ -21092,7 +21092,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionRequestWaiting": "La sua richiesta è già in attesa",
-  "refusalSessionRequestsClosed": "Le richieste si chiudono {hours} ore prima dell’inizio",
+  "refusalSessionRequestsClosed": "{hours, plural, one{Le richieste si chiudono {hours} ora prima dell’inizio} other{Le richieste si chiudono {hours} ore prima dell’inizio}}",
   "refusalSessionRoomPlaceBooked": "Lo spazio della sala è prenotato in quel momento.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"

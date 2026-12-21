@@ -72,7 +72,7 @@ insert into public.session_practitioner_services (workspace_id, practitioner_id,
 values (pg_temp.u(101), pg_temp.u(501), pg_temp.u(301));
 -- 711: one place in three days; 712: six places in four days; 713: six places in five days
 insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
-select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401),
+select pg_temp.u(710 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401),
        date_trunc('hour', now()) + make_interval(days => 2 + n), date_trunc('hour', now()) + make_interval(days => 2 + n, hours => 1),
        case when n = 1 then 1 else 6 end, 'single', 'scheduled'
   from generate_series(1, 3) n;
