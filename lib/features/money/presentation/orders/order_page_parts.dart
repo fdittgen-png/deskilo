@@ -21,6 +21,7 @@ import '../../domain/customer_order.dart';
 import '../order_print.dart';
 import '../payment_method_labels.dart';
 import '../quotes/quote_text.dart';
+import '../standalone/line_facts.dart';
 import 'order_text.dart';
 
 /// Who ordered, how much it comes to once confirmed, and where it stands: the
@@ -154,6 +155,9 @@ class OrderLinesCard extends StatelessWidget {
                   quoteLineText(l10n, appFormatOf(context), line, shown.currency ?? appFormatOf(context).currencyCode),
                   style: quiet,
                 ),
+                // where the line came from, by its identity: the quote's own line number, whatever the order's is
+                if (shown.lineOrigins[line.lineId] case final origin?)
+                  LineFactsArea(facts: [orderLineOriginFact(l10n, origin, key: 'order-line-$i-from-quote')]),
               ],
             ),
           if (shown.totals == null)

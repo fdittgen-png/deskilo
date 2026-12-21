@@ -41564,6 +41564,18 @@ abstract class AppLocalizations {
   /// **'Your templates'**
   String get libraryYours;
 
+  /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
+  ///
+  /// In en, this message translates to:
+  /// **'From {quote}, line {line}'**
+  String lineFromQuote(String quote, String line);
+
+  /// #5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known
+  ///
+  /// In en, this message translates to:
+  /// **'From {quote}'**
+  String lineFromQuoteOnly(String quote);
+
   /// #4996 a save refused while a line number is refused
   ///
   /// In en, this message translates to:
@@ -41617,6 +41629,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another line of this document has this number'**
   String get lineNumberTaken;
+
+  /// #5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')
+  ///
+  /// In en, this message translates to:
+  /// **'the quotation line it came from, which cannot change'**
+  String get lineOriginKept;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///

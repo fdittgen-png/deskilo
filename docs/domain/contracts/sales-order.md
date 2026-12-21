@@ -3,7 +3,7 @@
 
 ## Baseline
 
-- Refs: #4623, #5074, #5078
+- Refs: #4623, #5074, #5077, #5078
 - A sales order is what a billing customer ordered from the business: `customer_orders` and its revisions
   `customer_order_revisions`, written only by the order commands and read through `customer_order_v1`,
   `customer_orders_v1` and `customer_order_history_v1`.
@@ -20,6 +20,7 @@
 | Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
 | Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
+| Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -32,6 +33,8 @@
 - A return order names exactly one order of the same business and customer; an order has any number of return orders.
 - A project order names exactly one project of the same business (`freelance_projects`).
 - An order names at most one contact. A customer has any number of contacts, at most one of them preferred.
+- An order is made from at most one quote (`customer_orders.origin_quote_id`), and a quote makes at most one order;
+  each line of such an order names at most one line of that quote, and a line added by hand names none.
 
 ## States and transitions
 
@@ -94,6 +97,12 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | The contact is frozen with the header at the confirmation and an amendment copies it: a contact edited, retired or erased later moves no confirmed order | `confirm_customer_order_v1`, `amend_customer_order_v1` |
 | An order is suggested the customer's contacts in use, the preferred one first; then, only for a confirmed link to another business, the persons that business's published card shows, by the name it publishes and nothing else; the linked business's member list is never read | `order_contact_suggestions_v1` |
 | The order confirmation is shared proposing the contact's e-mail first, else the customer's | the order's print |
+| Each line of an order made from a quote names the quote line it came from; only the order made from the quote writes it | `create_order_from_quote_v1` |
+| A line keeps its origin by its identity: a save that sends none keeps the stored one; a different one, or one on a line that had none, is refused; a line removed takes its link with it | `customer_order_line_origins_kept`, called by `save_customer_order_draft_v1` (DKQ06 `line_<n>_origin`) |
+| Line numbers may change freely within the numbering rules; neither a new number nor a new place touches a line's identity or origin | `document_lines_numbered`, `save_customer_order_draft_v1` |
+| An amendment copies every origin and the confirmation freezes them with the lines as entered | `amend_customer_order_v1`, `confirm_customer_order_v1` (`frozen.lines_input`) |
+| The quote an order was made from never changes | trigger `customer_orders_origin_kept` (DKQ05) |
+| The order's JSON gives each revision's line origins by line identity with the quote's number and the quote line's own number; an order made before the lines named their origin is read through the accepted revision of its quote, and no row is rewritten for it | `customer_order_line_origins`, read by `customer_order_json` |
 
 ## Processing
 
@@ -127,6 +136,10 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - `supabase/tests/database/891_order_contact_suggestions.sql`: the suggestions, their order, and the published card of
   a linked business.
 - `supabase/tests/database/892_order_contact.sql`: the contact an order names, copies, refuses and freezes.
+- `supabase/tests/database/850_order_line_origin.sql`: the origin each line of an order made from a quote names,
+  kept through renumbering and reordering, and read for an order made before.
+- `supabase/tests/database/851_order_line_origin_kept.sql`: a changed or new origin refused, a line removed, the
+  origins through amendment and confirmation, and the order's quote that never changes.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
@@ -134,5 +147,7 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   editor, and the list's totals per currency.
 - `test/features/money/customer_order_contact_test.dart`: the contacts in the customer's record, the contact picker
   of the order, Save as contact, and the address the confirmation is shared to.
+- `test/features/money/order_line_origin_test.dart`: the quote line each line names in the editor and on the order's
+  page, through a move and Renumber.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new
   order shows and takes, the payment on the order and the list, and the method in the print.

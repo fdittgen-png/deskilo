@@ -74,6 +74,8 @@ begin
   end if;
   if p_order_id is null then
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);
+    -- a new order's lines come from no quote line
+    v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, '[]'::jsonb);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
@@ -111,6 +113,8 @@ begin
       raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
     end if;
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
+    -- each line keeps the quote line it came from, by its identity, whatever its number or place
+    v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, v_rev.lines);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
