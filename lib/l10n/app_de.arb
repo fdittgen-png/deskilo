@@ -17327,6 +17327,14 @@
   "orderConfirm": "Auftrag bestätigen",
   "orderDocName": "Kundenauftrag",
   "orderEditTitle": "Auftrag bearbeiten",
+  "orderEventAmended": "Änderung {revision} begonnen",
+  "orderEventCancelled": "Storniert",
+  "orderEventConfirmed": "Revision {revision} bestätigt",
+  "orderEventCreated": "Angelegt",
+  "orderEventDelivered": "Ware geliefert",
+  "orderEventInvoiced": "In Rechnung gestellt als {number}",
+  "orderEventOther": "Geändert",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Kundenaufträge sind in diesem Unternehmen ausgeschaltet.",
   "orderFieldOrderedOn": "Bestellt am",
   "orderFieldRequestedOn": "Gewünscht bis",
@@ -17339,6 +17347,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Verlauf",
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderInvoice": "Diesen Auftrag berechnen",
   "@orderInvoice": {
@@ -17373,8 +17382,10 @@
   "orderStale": "Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.",
   "orderStateRefused": "Der Auftrag ist nicht mehr in einem Zustand, der das erlaubt. Öffnen Sie ihn erneut.",
   "orderStatusCancelled": "Storniert",
+  "orderStatusChangeOpen": "Bestätigt · Änderung offen",
   "orderStatusConfirmed": "Bestätigt",
   "orderStatusInvoiced": "In Rechnung gestellt",
+  "orderStatusOpen": "Offen",
   "orderUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen.",
   "orderWantedBy": "Gewünscht bis {date}",
   "ordersEmpty": "Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.",

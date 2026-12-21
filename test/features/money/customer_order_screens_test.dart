@@ -160,7 +160,7 @@ void main() {
     expect(find.textContaining('ORD-2026-0001'), findsOneWidget);
     expect(find.textContaining('Atelier Lumi'), findsWidgets);
     expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsOneWidget);
-    expect(find.widgetWithText(StatusChip, _en.invoicingStatusDraft), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.orderStatusOpen), findsOneWidget);
     // 12 aprons at 24.00 net, 20 % VAT: EUR 345.60, worked out when it was confirmed
     expect(find.textContaining('345'), findsWidgets);
   });
@@ -277,7 +277,7 @@ void main() {
     await _more(tester, 'order-discard');
     expect(setup.orders.calls, contains('discardDraft'));
     expect(find.text('list-page'), findsOneWidget);
-    expect(await setup.orders.orders(setup.workspaceId), hasLength(1));
+    expect((await setup.orders.orders(setup.workspaceId)).orders, hasLength(1));
   });
 
   testWidgets('the editor saves the draft at the version it read and says a stale save', (tester) async {

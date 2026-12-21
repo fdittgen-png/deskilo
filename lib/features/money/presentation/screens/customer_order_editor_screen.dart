@@ -32,6 +32,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
+import '../orders/order_header_fields.dart';
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
@@ -58,6 +59,9 @@ class _OrderForm extends ChangeNotifier {
   String? orderId;
   int? version;
   int? revision;
+
+  /// The draft's header store, as read and as its fields changed it; saved whole, so no key it held is lost.
+  CustomerOrderHeader header = const CustomerOrderHeader();
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -74,6 +78,7 @@ class _OrderForm extends ChangeNotifier {
       ..startDate = draft.orderedOn
       ..endDate = draft.requestedOn
       ..termsProfileId = draft.paymentTermProfileId;
+    header = draft.header;
     doc.reference.text = draft.buyerReference;
     doc.notes.text = draft.notes;
     version = draft.draftVersion;
@@ -96,6 +101,7 @@ class _OrderForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
+      header: header,
     );
   }
 
@@ -321,6 +327,15 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           endShown: doc.endDate,
           locked: _form.busy,
           onChanged: _form.changed,
+        ),
+        // the fields of the header store, drawn from one list: a new header field is an entry there, not a layout
+        OrderHeaderFields(
+          key: const ValueKey('order-header-fields'),
+          header: _form.header,
+          locked: _form.busy,
+          onChanged: (header) => _form
+            ..header = header
+            ..changed(),
         ),
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
       ],

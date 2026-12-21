@@ -783,7 +783,7 @@ void main() {
       await tester.tap(_inBar('quote-make-order'));
       await _settle(tester);
       expect(orders.calls, contains('fromQuote'));
-      final made = (await orders.orders(setup.workspaceId)).single;
+      final made = (await orders.orders(setup.workspaceId)).orders.single;
       expect(find.text('order-${made.id}'), findsOneWidget, reason: 'the new order opens');
       expect(made.status, OrderStatus.draft);
       expect(made.originQuoteId, 'quote-1');
@@ -792,7 +792,7 @@ void main() {
       expect(made.draft!.lines.single.lineId, isNotNull, reason: 'the accepted lines keep their identities');
       final again = await orders.fromQuote(setup.workspaceId, 'quote-1');
       expect((again.orderId, again.replayed), (made.id, true));
-      expect(await orders.orders(setup.workspaceId), hasLength(1));
+      expect((await orders.orders(setup.workspaceId)).orders, hasLength(1));
     });
 
     testWidgets('a quote with an order opens it and is no longer invoiced beside it', (tester) async {
@@ -819,10 +819,10 @@ void main() {
       await tester.tap(_inBar('quote-make-order'));
       await _settle(tester);
       expect(find.text(_en.orderUnreached), findsOneWidget);
-      expect(await orders.orders(setup.workspaceId), isEmpty);
+      expect((await orders.orders(setup.workspaceId)).orders, isEmpty);
       await tester.tap(_inBar('quote-make-order'));
       await _settle(tester);
-      expect(await orders.orders(setup.workspaceId), hasLength(1));
+      expect((await orders.orders(setup.workspaceId)).orders, hasLength(1));
     });
 
     testWidgets('with the orders off an accepted quote offers no order and is invoiced as today', (tester) async {

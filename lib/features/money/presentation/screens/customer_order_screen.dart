@@ -33,6 +33,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
@@ -68,7 +69,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     if (!mounted) return;
     ref
       ..invalidate(customerOrdersProvider(workspaceId))
-      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)));
+      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)))
+      ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: widget.orderId)));
     final l10n = context.l10n;
     setState(() {
       _busy = false;
@@ -128,7 +130,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     if (!done || !mounted) return;
     ref
       ..invalidate(customerOrdersProvider(workspaceId))
-      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)));
+      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)))
+      ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: widget.orderId)));
   }
 
   /// What the issuer does now, the main action last: a draft is edited and confirmed.
@@ -229,7 +232,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   }
 }
 
-/// The order's sections, each a card: the summary, the lines and the revisions.
+/// The order's sections, each a card: the summary, the lines, the revisions and its history.
 class _Content extends ConsumerWidget {
   const _Content({required this.order, required this.workspaceId, required this.said});
 
@@ -277,6 +280,9 @@ class _Content extends ConsumerWidget {
           ),
         ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
+        // who moved the order and when, as the server reads it from the order's rows
+        const SizedBox(height: AppSpacing.md),
+        OrderHistoryCard(workspaceId: workspaceId, orderId: order.id),
         // #4623 — the confirmation the customer receives, once the order was confirmed
         if (orderDocumentRevision(order) != null && order.status != OrderStatus.cancelled) ...[
           const SizedBox(height: AppSpacing.md),

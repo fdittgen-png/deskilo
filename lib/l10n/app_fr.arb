@@ -17327,6 +17327,14 @@
   "orderConfirm": "Confirmer la commande",
   "orderDocName": "Commande client",
   "orderEditTitle": "Modifier la commande",
+  "orderEventAmended": "Modification {revision} ouverte",
+  "orderEventCancelled": "Annulée",
+  "orderEventConfirmed": "Révision {revision} confirmée",
+  "orderEventCreated": "Créée",
+  "orderEventDelivered": "Marchandises livrées",
+  "orderEventInvoiced": "Facturée sous le n° {number}",
+  "orderEventOther": "Modifiée",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
   "orderFieldRequestedOn": "Souhaitée pour le",
@@ -17339,6 +17347,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Historique",
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
   "@orderInvoice": {
@@ -17373,8 +17382,10 @@
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
+  "orderStatusChangeOpen": "Confirmée · modification en cours",
   "orderStatusConfirmed": "Confirmée",
   "orderStatusInvoiced": "Facturée",
+  "orderStatusOpen": "Ouverte",
   "orderUnreached": "La réponse n'est pas revenue : on ne sait pas si c'est fait. Ouvrez la commande pour voir où elle en est.",
   "orderWantedBy": "Souhaitée pour le {date}",
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
