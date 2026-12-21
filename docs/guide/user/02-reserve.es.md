@@ -469,6 +469,7 @@ Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancela
 
 1. Abra la reserva: tóquela en la vista **Día** o **Semana**, en el Calendario, o toque **Detalles** en el mensaje que sigue a una reserva.
 2. Para una reserva que no ha empezado, toque **Cambiar horario** para elegir otro periodo, o **Cancelar reserva** para eliminarla.
+   Una reserva de asiento ofrece también **Cambiar de lugar**: toque un asiento libre en el plano y la reserva se traslada allí en un solo paso, con su horario. No se cancela nada, así que el lugar que tenía no se pierde por el camino.
 3. Para una reserva repetida, elija **Cancelar esta ocurrencia** o **Cancelar esta y las siguientes**.
 4. En una reserva con la que ha registrado su llegada, **Quedarse más tiempo** y **Terminar antes** aparecen cuando las reglas del espacio permiten un final posterior o anterior. El inicio no se mueve.
 5. Para una reserva ya empezada, con llegada registrada o completada, y si su espacio permite las solicitudes de eliminación, toque **Solicitar eliminación**, indique un motivo si lo desea y toque **Enviar solicitud**.

@@ -98,6 +98,19 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async =>
       _presence.updateTimes(reservationId, startsAt, endsAt);
 
+  @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) async => _presence.movePlace(
+    reservationId,
+    seatId: seatId,
+    startsAt: startsAt,
+    endsAt: endsAt,
+  );
+
   // ── the wall device (reservations/demo_reservation_kiosk.dart) ──
 
   @override

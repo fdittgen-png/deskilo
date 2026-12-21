@@ -66,7 +66,7 @@ class ReservationRefusal {
     this.limit,
     this.parentTaken = false,
   }) : kind = ReservationRefusalKind.coded,
-      blockedByOther = code == DkCode.dkk26;
+       blockedByOther = code == DkCode.dkk26;
 
   /// What the transport could not be read as: no kind, no value, no text.
   static const ReservationRefusal unknown = ReservationRefusal._(
@@ -204,7 +204,13 @@ const Set<String> _knownCodes = {
   DkCode.dkk38, // #4690 the place has no rental price for this length
   DkCode.dkk39, // #4690 the customer is archived or not a billing customer
   DkCode.dkk40, // #4690 renting spaces out is switched off
-  DkCode.dkk41, // #4690 not a place of this business, or an end before the start
+  DkCode
+      .dkk41, // #4690 not a place of this business, or an end before the start
+  DkCode.dkk43, // a booking that has started keeps its place
+  DkCode.dkk44, // a booking awaiting a decision keeps its place
+  DkCode
+      .dkk45, // a whole space that needs an approval is booked, not moved onto
+  DkCode.dkk46, // a rented booking keeps its place: its rent is priced for it
 };
 
 /// #4841 — the allowance a DKK19 refusal names in its words

@@ -22,6 +22,10 @@
 //                                   ONE transaction on the server
 //   - an end change on a running booking -> updateTimes, start untouched
 //
+// Moving:
+//   - another seat, the times kept -> movePlace, ONE transaction on the
+//                                     server (`move_reservation`)
+//
 // ## Why the conversion is not two writes any more
 //
 // It used to be `cancel(r.id)` then `createSeries(...)`. Each is
@@ -194,5 +198,25 @@ Future<Moved> changeReservationEnd(
     reservationId: reservation.id,
     start: reservation.startsAt,
     end: end,
+  );
+}
+
+/// Moves [reservation] to the seat [seatId], keeping its times, in one step
+/// on the server (`move_reservation`): the same booking, its id kept.
+///
+/// The place used to change only by booking the new one and cancelling the
+/// old: two writes, so the new place could be taken between them, and the
+/// member was left with a cancellation nobody asked for. Like the others here
+/// it does not catch: a refusal carries its code for `bookingErrorText`.
+Future<Moved> moveReservationToSeat(
+  ReservationRepository reservations,
+  Reservation reservation, {
+  required String seatId,
+}) async {
+  await reservations.movePlace(reservation.id, seatId: seatId);
+  return Moved(
+    reservationId: reservation.id,
+    start: reservation.startsAt,
+    end: reservation.endsAt,
   );
 }

@@ -10129,6 +10129,10 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
+  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place can't be changed yet.",
+  "@bookingAwaitingDecisionKeepsPlace": {
+    "description": "Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then"
+  },
   "bookingCheckedInAtUntil": "Checked in at {space} until {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -10377,6 +10381,10 @@
       }
     }
   },
+  "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
+  "@bookingRentedKeepsPlace": {
+    "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
+  },
   "bookingReservedSpaceWhen": "Reserved {space}: {when}.",
   "@bookingReservedSpaceWhen": {
     "description": "#663 - reservation confirmation naming the space",
@@ -10427,6 +10435,14 @@
   "bookingSpaceChainTaken": "This space, or a space it belongs to, is already reserved in that period.",
   "@bookingSpaceChainTaken": {
     "description": "#1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period"
+  },
+  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: book it instead of moving a booking onto it.",
+  "@bookingSpaceNeedsApprovalNotMoved": {
+    "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
+  },
+  "bookingStartedKeepsPlace": "A booking that has started keeps its place.",
+  "@bookingStartedKeepsPlace": {
+    "description": "Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place"
   },
   "bookingTooLongError": "{minutes, plural, one{Too long — a booking lasts at most {minutes} minute.} other{Too long — a booking lasts at most {minutes} minutes.}}",
   "@bookingTooLongError": {
@@ -51346,6 +51362,10 @@
   "@reservationCancelledSnack": {
     "description": "Snackbar after an own reservation was cancelled from the detail sheet"
   },
+  "reservationChangePlace": "Change place",
+  "@reservationChangePlace": {
+    "description": "Detail-sheet action on an upcoming booking: picks another place on the plan and moves the booking there in one step, its times kept"
+  },
   "reservationContextChanged": "The workspace or account changed while this was open. Nothing was sent: open it again.",
   "@reservationContextChanged": {
     "description": "#4157: shown when a confirmation (a booking, a check-in, a cancellation, a time change, a deletion request) is dropped because the installation, workspace or account changed while it was open; nothing was sent."
@@ -51394,6 +51414,22 @@
   "@reservationLimitError": {
     "description": "Booking error when the enforce_reservation_limit trigger (0044) rejects a reservation beyond the member's cap"
   },
+  "reservationMovePickHint": "Tap a free seat. The booking keeps its times.",
+  "@reservationMovePickHint": {
+    "description": "Line under the plan picker's title: what to tap, and that the times do not change"
+  },
+  "reservationMovePickTitle": "Pick the new place",
+  "@reservationMovePickTitle": {
+    "description": "Title of the plan picker that moves an upcoming booking to another seat"
+  },
+  "reservationMoveSeatTaken": "This seat is not free at that time.",
+  "@reservationMoveSeatTaken": {
+    "description": "Said when a seat that is taken, blocked or the booking's own is tapped in the plan picker"
+  },
+  "reservationMovedSnack": "Booking moved.",
+  "@reservationMovedSnack": {
+    "description": "Snackbar after an own booking was moved to another place"
+  },
   "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
   "@reservationNotUsedRequestButton": {
     "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
@@ -51414,10 +51450,6 @@
   "reservationNoteRecordedAfterEnd": "Recorded after this period had ended, so it is kept as a past visit.",
   "@reservationNoteRecordedAfterEnd": {
     "description": "Reservation details: the booking was made after its period ended"
-  },
-  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
-  "@reservationPlaceChangeNote": {
-    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
   },
   "reservationRecurring": "Recurring booking",
   "@reservationRecurring": {

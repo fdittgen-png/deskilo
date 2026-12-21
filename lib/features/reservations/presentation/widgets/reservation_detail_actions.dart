@@ -12,22 +12,23 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/act_trace.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
-import '../../../workspace/domain/booking_granularity.dart';
 import '../../application/change_reservation.dart';
 import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
+// The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
+import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows;
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
+import 'reservation_end_edges.dart';
+import 'reservation_place_picker.dart';
 import 'reservation_time_picker.dart';
 import 'series_result_dialog.dart';
 
@@ -220,7 +221,7 @@ class ReservationDetailActions {
     final l10n = context.l10n;
     final r = reservation;
     final granularity = _granularity;
-    final day = WorkspaceTime.dateOf(r.startsAt);
+    final day = bookingDayOf(r);
 
     HalfDayWindow? window;
     if (granularity == BookingGranularity.halfDay) {
@@ -321,67 +322,13 @@ class ReservationDetailActions {
   }
 
   /// The next canonical LATER end for a running booking (#574), or null
-  /// when nothing later exists: under half-day granularity a morning
-  /// grows to the day's end; grids/hours/flexible may pick any later
-  /// time; a booking already at its day's end has nowhere to grow.
-  DateTime? laterEndFor(Reservation r) {
-    final granularity = _granularity;
-    final day = WorkspaceTime.dateOf(r.startsAt);
-    final dayEnd = HalfDayWindows.fullDay(day).end;
-    if (granularity == BookingGranularity.halfDay ||
-        granularity == BookingGranularity.fullDay) {
-      return r.endsAt.isBefore(dayEnd) ? dayEnd : null;
-    }
-    // Grids, hours, flexible: anything later the same day works — the
-    // picker decides; the day's midnight bounds it.
-    final next = addCalendarDays(day, 1);
-    final midnight = WorkspaceTime.at(next.year, next.month, next.day);
-    return r.endsAt.isBefore(midnight) ? midnight : null;
-  }
+  /// when nothing later exists ([laterEndOf]).
+  DateTime? laterEndFor(Reservation r) => laterEndOf(r, _granularity);
 
-  /// The canonical EARLIER end a running booking may shrink to (#638),
-  /// or null when nothing earlier is reachable. Day-based granularity
-  /// has exactly one earlier canonical edge — the half-day boundary —
-  /// and it only counts while it still lies ahead of [now] (and after
-  /// the immovable start). Grids/hours/flexible let the picker choose:
-  /// they qualify as soon as one whole step still fits between now and
-  /// the current end.
-  DateTime? earlierEndFor(Reservation r, DateTime now) {
-    final granularity = _granularity;
-    final day = WorkspaceTime.dateOf(r.startsAt);
-    if (granularity.isDayBased) {
-      final boundary = HalfDayWindows.morning(day).end;
-      return boundary.isBefore(r.endsAt) &&
-              boundary.isAfter(now) &&
-              boundary.isAfter(r.startsAt)
-          ? boundary
-          : null;
-    }
-    // The picker decides; one grid step ahead of now is the earliest
-    // end that can still be reached.
-    final step = granularity.stepMinutes ?? 15;
-    final earliest = now.add(Duration(minutes: step));
-    return earliest.isBefore(r.endsAt) ? earliest : null;
-  }
-
-  /// One snapped instant on [day] from a clock pick — the SHARED grid
-  /// rule ([BookingGranularity.snapMinutesOfDay], #638), so extend and
-  /// shrink can never drift apart the way they had.
-  DateTime _snappedOnDay(
-    DateTime day,
-    TimeOfDay picked,
-    BookingGranularity granularity,
-  ) {
-    final minutes = granularity.snapMinutesOfDay(
-      picked.hour * 60 + picked.minute,
-    );
-    return WorkspaceTime.at(
-      day.year,
-      day.month,
-      day.day,
-    ).add(Duration(minutes: minutes.clamp(0, 24 * 60)));
-  }
-
+  /// The canonical EARLIER end a running booking may shrink to (#638), or
+  /// null when nothing earlier is reachable ([earlierEndOf]).
+  DateTime? earlierEndFor(Reservation r, DateTime now) =>
+      earlierEndOf(r, now, _granularity);
   /// #574 — extend a RUNNING booking's end within the workspace's
   /// granularity. Day-based: one confirm to the day's end (that IS the
   /// only later canonical edge). Grids/hours: a snapped time picker.
@@ -389,7 +336,7 @@ class ReservationDetailActions {
     final l10n = context.l10n;
     final r = reservation;
     final granularity = _granularity;
-    final day = WorkspaceTime.dateOf(r.startsAt);
+    final day = bookingDayOf(r);
 
     DateTime? newEnd;
     if (granularity.isDayBased) {
@@ -400,14 +347,14 @@ class ReservationDetailActions {
         initialTime: TimeOfDay.fromDateTime(appFormatOf(context).wall(r.endsAt)),
       );
       if (picked == null || !context.mounted) return;
-      newEnd = _snappedOnDay(day, picked, granularity);
+      newEnd = snappedOnDay(day, picked, granularity);
     }
     if (!newEnd.isAfter(r.endsAt)) {
       if (!context.mounted) return;
       AppSnack.info(context, l10n.reservationExtendLaterOnly);
       return;
     }
-    await _writeEnd(context, ref, newEnd, granularity);
+    await _writeEnd(context, newEnd, granularity);
   }
 
   /// #638 — free the rest of the booking: shrink a RUNNING booking's end
@@ -421,7 +368,7 @@ class ReservationDetailActions {
     final r = reservation;
     final granularity = _granularity;
     final now = ref.read(clockProvider).now();
-    final day = WorkspaceTime.dateOf(r.startsAt);
+    final day = bookingDayOf(r);
 
     DateTime newEnd;
     if (granularity.isDayBased) {
@@ -434,7 +381,7 @@ class ReservationDetailActions {
         initialTime: TimeOfDay.fromDateTime(appFormatOf(context).wall(r.endsAt)),
       );
       if (picked == null || !context.mounted) return;
-      newEnd = _snappedOnDay(day, picked, granularity);
+      newEnd = snappedOnDay(day, picked, granularity);
     }
     // Ahead of now AND before the current end — the two halves of the
     // server's own rule, refused here with the reason instead of a
@@ -444,29 +391,57 @@ class ReservationDetailActions {
       AppSnack.info(context, l10n.reservationEndEarlyAheadOnly);
       return;
     }
-    await _writeEnd(context, ref, newEnd, granularity);
+    await _writeEnd(context, newEnd, granularity);
   }
 
-  /// The one write both end changes share (#638): the start is passed
-  /// back untouched, refusals go through [bookingErrorText] like every
-  /// neighbouring action, success pops the sheet.
+  /// The one write both end changes share (#638). #1234 — "I am leaving at
+  /// a different time", never "I arrived at a different time": the command
+  /// keeps the start out of the caller's hands, which is the rule
+  /// update_reservation enforces.
   Future<void> _writeEnd(
     BuildContext context,
-    WidgetRef ref,
     DateTime newEnd,
     BookingGranularity granularity,
-  ) async {
+  ) => _write(
+    context,
+    (repo) => changeReservationEnd(repo, reservation, end: newEnd),
+    what: 'end change',
+    stepMinutes: granularity.stepMinutes,
+    done: context.l10n.reservationUpdatedSnack,
+  );
+
+  /// "Change place": the member picks a free seat on the plan
+  /// ([pickSeatToMoveTo]) and the booking moves there in one step on the
+  /// server, its times kept; nothing is cancelled and booked again.
+  Future<void> changePlace(BuildContext context, WidgetRef ref) async {
+    final seatId = await pickSeatToMoveTo(context, reservation);
+    if (seatId == null || !context.mounted) return;
+    await _write(
+      context,
+      (repo) => moveReservationToSeat(repo, reservation, seatId: seatId),
+      what: 'move',
+      done: context.l10n.reservationMovedSnack,
+    );
+  }
+
+  /// Runs one change [command] ([what] names it in the trace) on the opened
+  /// context. A refusal goes through [bookingErrorText] like every
+  /// neighbouring action ([stepMinutes] the grid it may name); success
+  /// refreshes the screens, pops the sheet and says [done].
+  Future<void> _write(
+    BuildContext context,
+    Future<Object?> Function(ReservationRepository r) command, {
+    required String what,
+    int? stepMinutes,
+    required String done,
+  }) async {
     final l10n = context.l10n;
-    final r = reservation;
     try {
-      // #1234 — "I am leaving at a different time", never "I arrived at
-      // a different time": the command keeps the start out of the
-      // caller's hands, which is the rule update_reservation enforces.
-      await _run((repo) => changeReservationEnd(repo, r, end: newEnd));
+      await _run(command);
     } on Object catch (e, st) {
       TraceLogger.instance.error(
         'reservations',
-        'reservation end change failed server=${ActTrace.serverAnswer(e)}',
+        'reservation $what failed server=${ActTrace.serverAnswer(e)}',
         error: e,
         stackTrace: st,
       );
@@ -479,7 +454,7 @@ class ReservationDetailActions {
                 l10n,
                 e,
                 l10n.reserveBookingFailed,
-                stepMinutes: granularity.stepMinutes,
+                stepMinutes: stepMinutes,
               ),
       );
       return;
@@ -489,6 +464,6 @@ class ReservationDetailActions {
     refresh();
     if (!context.mounted) return;
     _close(context);
-    AppSnack.success(context, l10n.reservationUpdatedSnack);
+    AppSnack.success(context, done);
   }
 }

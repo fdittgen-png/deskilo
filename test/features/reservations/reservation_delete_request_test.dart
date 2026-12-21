@@ -170,10 +170,9 @@ void main() {
         hasLength(1));
   });
 
-  testWidgets('#4814 an upcoming booking says its place is changed by booking anew; a past one does not',
+  testWidgets('an upcoming seat booking offers to change its place in one step; a past one does not',
       (tester) async {
-    const note = ValueKey('reservation-place-change-note');
-    const sentence = 'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.';
+    const changePlace = ValueKey('reservation-change-place');
     final past = pastReservation();
     final now = kTestNow;
     final upcoming = reservationAt(WorkspaceTime.at(now.year, now.month, now.day + 1, 9), seatId: 'seat-4')
@@ -182,16 +181,15 @@ void main() {
 
     await openSheet(tester, upcoming.startsAt);
     expect(find.byKey(const ValueKey('reservation-edit')), findsOneWidget);
-    expect(find.byKey(note), findsOneWidget);
-    expect(find.text(sentence), findsOneWidget);
-    expect(find.textContaining('Rebook'), findsNothing, reason: 'no cancel + rebook button');
-    Navigator.of(tester.element(find.byKey(note))).pop();
+    expect(find.byKey(changePlace), findsOneWidget);
+    expect(find.text('Change place'), findsOneWidget);
+    expect(find.textContaining('then cancel this booking'), findsNothing, reason: 'no cancel + rebook advice');
+    Navigator.of(tester.element(find.byKey(changePlace))).pop();
     await tester.pumpAndSettle();
 
     await openSheet(tester, past.startsAt);
     expect(find.byKey(const ValueKey('reservation-cancel')), findsOneWidget, reason: 'the owner still cancels it');
     expect(find.byKey(const ValueKey('reservation-edit')), findsNothing);
-    expect(find.byKey(note), findsNothing, reason: 'a past booking cannot be changed at all');
-    expect(find.text(sentence), findsNothing);
+    expect(find.byKey(changePlace), findsNothing, reason: 'a past booking keeps its place');
   });
 }

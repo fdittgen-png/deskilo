@@ -7713,6 +7713,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un administrateur ne peut pas attribuer un étage entier ici.';
 
   @override
+  String get bookingAwaitingDecisionKeepsPlace =>
+      'Cette réservation attend une décision, sa place ne peut donc pas encore changer.';
+
+  @override
   String bookingCheckedInAtUntil(String space, String until) {
     return 'Pointé sur $space jusqu\'à $until.';
   }
@@ -7908,6 +7912,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedKeepsPlace =>
+      'Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c\'est donc l\'entreprise qui le loue qui la modifie.';
+
+  @override
   String bookingReservedSpaceWhen(String space, String when) {
     return '$space réservé : $when.';
   }
@@ -7952,6 +7960,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookingSpaceChainTaken =>
       'Cet espace, ou un espace qui le contient, est déjà réservé sur cette période.';
+
+  @override
+  String get bookingSpaceNeedsApprovalNotMoved =>
+      'Cet espace demande une approbation : réservez-le au lieu d\'y déplacer une réservation.';
+
+  @override
+  String get bookingStartedKeepsPlace =>
+      'Une réservation commencée garde sa place.';
 
   @override
   String bookingTooLongError(int minutes) {
@@ -39560,6 +39576,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reservationCancelledSnack => 'Réservation annulée.';
 
   @override
+  String get reservationChangePlace => 'Changer de place';
+
+  @override
   String get reservationContextChanged =>
       'L\'espace de travail ou le compte a changé pendant que ceci était ouvert. Rien n\'a été envoyé : rouvrez-le.';
 
@@ -39602,6 +39621,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Limite de réservations atteinte — vous détenez déjà le maximum de réservations ouvertes.';
 
   @override
+  String get reservationMovePickHint =>
+      'Touchez une place libre. La réservation garde son horaire.';
+
+  @override
+  String get reservationMovePickTitle => 'Choisir la nouvelle place';
+
+  @override
+  String get reservationMoveSeatTaken =>
+      'Cette place n\'est pas libre à ce moment-là.';
+
+  @override
+  String get reservationMovedSnack => 'Réservation déplacée.';
+
+  @override
   String get reservationNotUsedRequestButton =>
       'Non utilisée ? Demander à la retirer de la facture';
 
@@ -39617,10 +39650,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reservationNoteRecordedAfterEnd =>
       'Enregistrée après la fin de cette période : conservée comme une visite passée.';
-
-  @override
-  String get reservationPlaceChangeNote =>
-      'La place d\'une réservation ne peut pas être modifiée. Pour une autre place, réservez-la, puis annulez cette réservation.';
 
   @override
   String get reservationRecurring => 'Réservation récurrente';

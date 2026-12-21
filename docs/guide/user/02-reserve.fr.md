@@ -469,6 +469,7 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 
 1. Ouvrez la réservation : touchez-la dans la vue **Jour** ou **Semaine**, dans le Calendrier, ou touchez **Détails** dans le message qui suit une réservation.
 2. Pour une réservation qui n'a pas commencé, touchez **Modifier l'horaire** pour choisir une autre période, ou **Annuler la réservation** pour la supprimer.
+   Une réservation de place propose aussi **Changer de place** : touchez une place libre sur le plan, et la réservation y est déplacée en une seule étape, avec son horaire. Rien n'est annulé, la place que vous aviez ne se perd donc pas en route.
 3. Pour une réservation répétée, choisissez **Annuler cette occurrence** ou **Annuler celle-ci et les suivantes**.
 4. Pour une réservation pour laquelle vous êtes pointé, **Rester plus longtemps** et **Terminer plus tôt** apparaissent lorsque les règles de l'espace autorisent une fin plus tardive ou plus précoce. Le début ne bouge pas.
 5. Pour une réservation commencée, pointée ou terminée, et si votre espace autorise les demandes de suppression, touchez **Demander la suppression**, donnez un motif si vous le souhaitez, puis touchez **Envoyer la demande**.

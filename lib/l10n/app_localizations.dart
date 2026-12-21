@@ -11939,6 +11939,12 @@ abstract class AppLocalizations {
   /// **'An admin cannot assign a whole level here.'**
   String get bookingAdminNoLevel;
 
+  /// Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is waiting for a decision, so its place can\'t be changed yet.'**
+  String get bookingAwaitingDecisionKeepsPlace;
+
   /// #663 - check-in confirmation naming the space
   ///
   /// In en, this message translates to:
@@ -12239,6 +12245,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.'**
+  String get bookingRentedKeepsPlace;
+
   /// #663 - reservation confirmation naming the space
   ///
   /// In en, this message translates to:
@@ -12280,6 +12292,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This space, or a space it belongs to, is already reserved in that period.'**
   String get bookingSpaceChainTaken;
+
+  /// Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto
+  ///
+  /// In en, this message translates to:
+  /// **'This space needs an approval: book it instead of moving a booking onto it.'**
+  String get bookingSpaceNeedsApprovalNotMoved;
+
+  /// Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place
+  ///
+  /// In en, this message translates to:
+  /// **'A booking that has started keeps its place.'**
+  String get bookingStartedKeepsPlace;
 
   /// Shown as the text in booking error text (reservations), and 1 other place. Placeholders: {minutes} (int).
   ///
@@ -62028,6 +62052,12 @@ abstract class AppLocalizations {
   /// **'Reservation cancelled.'**
   String get reservationCancelledSnack;
 
+  /// Detail-sheet action on an upcoming booking: picks another place on the plan and moves the booking there in one step, its times kept
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get reservationChangePlace;
+
   /// #4157: shown when a confirmation (a booking, a check-in, a cancellation, a time change, a deletion request) is dropped because the installation, workspace or account changed while it was open; nothing was sent.
   ///
   /// In en, this message translates to:
@@ -62100,6 +62130,30 @@ abstract class AppLocalizations {
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
 
+  /// Line under the plan picker's title: what to tap, and that the times do not change
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a free seat. The booking keeps its times.'**
+  String get reservationMovePickHint;
+
+  /// Title of the plan picker that moves an upcoming booking to another seat
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the new place'**
+  String get reservationMovePickTitle;
+
+  /// Said when a seat that is taken, blocked or the booking's own is tapped in the plan picker
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is not free at that time.'**
+  String get reservationMoveSeatTaken;
+
+  /// Snackbar after an own booking was moved to another place
+  ///
+  /// In en, this message translates to:
+  /// **'Booking moved.'**
+  String get reservationMovedSnack;
+
   /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
   ///
   /// In en, this message translates to:
@@ -62123,12 +62177,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recorded after this period had ended, so it is kept as a past visit.'**
   String get reservationNoteRecordedAfterEnd;
-
-  /// Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)
-  ///
-  /// In en, this message translates to:
-  /// **'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.'**
-  String get reservationPlaceChangeNote;
 
   /// Generic repetition label for series bookings whose pattern predates 0034
   ///

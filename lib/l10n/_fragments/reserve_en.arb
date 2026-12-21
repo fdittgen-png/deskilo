@@ -54,10 +54,6 @@
   "@reservationEditTimes": {
     "description": "Detail-sheet action opening the granularity-aware window edit (0033)"
   },
-  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
-  "@reservationPlaceChangeNote": {
-    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
-  },
   "reservationUpdatedSnack": "Reservation updated.",
   "@reservationUpdatedSnack": {
     "description": "Snackbar after an own reservation's window was edited (0033)"
@@ -346,5 +342,25 @@
         "type": "String"
       }
     }
+  },
+  "reservationChangePlace": "Change place",
+  "@reservationChangePlace": {
+    "description": "Detail-sheet action on an upcoming booking: picks another place on the plan and moves the booking there in one step, its times kept"
+  },
+  "reservationMovePickTitle": "Pick the new place",
+  "@reservationMovePickTitle": {
+    "description": "Title of the plan picker that moves an upcoming booking to another seat"
+  },
+  "reservationMovePickHint": "Tap a free seat. The booking keeps its times.",
+  "@reservationMovePickHint": {
+    "description": "Line under the plan picker's title: what to tap, and that the times do not change"
+  },
+  "reservationMoveSeatTaken": "This seat is not free at that time.",
+  "@reservationMoveSeatTaken": {
+    "description": "Said when a seat that is taken, blocked or the booking's own is tapped in the plan picker"
+  },
+  "reservationMovedSnack": "Booking moved.",
+  "@reservationMovedSnack": {
+    "description": "Snackbar after an own booking was moved to another place"
   }
 }

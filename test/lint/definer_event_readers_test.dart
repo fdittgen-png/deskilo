@@ -19,7 +19,8 @@ const _placeListFile = 'supabase/tests/database/460_definer_place_readers.sql';
 
 /// #4164 -- the readers of members, which a customer-only subject (status
 /// 'customer', no login) must not reach unless the function says why it may.
-const _memberListFile = 'supabase/tests/database/475_definer_member_readers.sql';
+const _memberListFile =
+    'supabase/tests/database/475_definer_member_readers.sql';
 
 /// The `(name, argument types)` of each `('<signature>', '<reason>')` entry
 /// of the database test's list.
@@ -106,7 +107,7 @@ void main() {
 
   test('every reasoned exception of the database test is a definer routine of the contract', () {
     final listed = listedReaders(File(_listFile).readAsStringSync());
-    expect(listed, hasLength(44)); // #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal
+    expect(listed, hasLength(45)); // #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

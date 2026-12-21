@@ -3964,6 +3964,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
+  "bookingAwaitingDecisionKeepsPlace": "Cette réservation attend une décision, sa place ne peut donc pas encore changer.",
   "bookingCheckedInAtUntil": "Pointé sur {space} jusqu'à {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4140,6 +4141,7 @@
       }
     }
   },
+  "bookingRentedKeepsPlace": "Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c'est donc l'entreprise qui le loue qui la modifie.",
   "bookingReservedSpaceWhen": "{space} réservé : {when}.",
   "@bookingReservedSpaceWhen": {
     "description": "#663 - reservation confirmation naming the space",
@@ -4177,6 +4179,8 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Vous pouvez détenir {count} réservation à la fois, et vous l’avez déjà sur cette période.} other{Vous pouvez détenir {count} réservations en même temps, et vous en avez déjà {count} sur cette période.}}",
   "bookingSpaceChainTaken": "Cet espace, ou un espace qui le contient, est déjà réservé sur cette période.",
+  "bookingSpaceNeedsApprovalNotMoved": "Cet espace demande une approbation : réservez-le au lieu d'y déplacer une réservation.",
+  "bookingStartedKeepsPlace": "Une réservation commencée garde sa place.",
   "bookingTooLongError": "{minutes, plural, one{Trop long — une réservation dure au plus {minutes} minute.} other{Trop long — une réservation dure au plus {minutes} minutes.}}",
   "@bookingTooLongError": {
     "placeholders": {
@@ -22201,6 +22205,7 @@
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
   "reservationCancelledSnack": "Réservation annulée.",
+  "reservationChangePlace": "Changer de place",
   "reservationContextChanged": "L'espace de travail ou le compte a changé pendant que ceci était ouvert. Rien n'a été envoyé : rouvrez-le.",
   "reservationDeleteReasonLabel": "Motif (facultatif)",
   "@reservationDeleteReasonLabel": {
@@ -22234,6 +22239,10 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite de réservations atteinte — vous détenez déjà le maximum de réservations ouvertes.",
+  "reservationMovePickHint": "Touchez une place libre. La réservation garde son horaire.",
+  "reservationMovePickTitle": "Choisir la nouvelle place",
+  "reservationMoveSeatTaken": "Cette place n'est pas libre à ce moment-là.",
+  "reservationMovedSnack": "Réservation déplacée.",
   "reservationNotUsedRequestButton": "Non utilisée ? Demander à la retirer de la facture",
   "reservationNoteCheckedOutAt": "Terminée : départ enregistré à {time}.",
   "@reservationNoteCheckedOutAt": {
@@ -22245,7 +22254,6 @@
   },
   "reservationNoteOverNotCheckedIn": "Cette période est terminée sans arrivée enregistrée.",
   "reservationNoteRecordedAfterEnd": "Enregistrée après la fin de cette période : conservée comme une visite passée.",
-  "reservationPlaceChangeNote": "La place d'une réservation ne peut pas être modifiée. Pour une autre place, réservez-la, puis annulez cette réservation.",
   "reservationRecurring": "Réservation récurrente",
   "reservationUnreadable": "Cette réservation existe, mais cette version de l'application ne peut pas l'afficher. Mettez l'application à jour pour la voir.",
   "reservationUpdatedSnack": "Réservation mise à jour.",
