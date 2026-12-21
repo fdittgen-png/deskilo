@@ -69,7 +69,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/settings/what-you-can-do', _reading, '/settings/what-you-can-do'),
   ('/settings/questions', _work, '/settings/questions'), // #4795 a records page
   ('/settings/units', _work, '/settings/units'), // #4795 a records page
-  ('/attention', _work, '/attention'),
+  ('/attention', _reading, '/attention'),
   ('/reservations/period', _work, '/reservations/period'),
   ('/setup', _work, '/setup'),
   ('/setup/levels', _work, '/setup/levels'),

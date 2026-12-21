@@ -2008,6 +2008,47 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get attentionKindConfiguration =>
+      'Une configuration qui ne fait pas ce qu’elle dit';
+
+  @override
+  String attentionKindHeading(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$kind · $count',
+      one: '$kind · $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionKindInstance => 'L’installation';
+
+  @override
+  String get attentionKindMoney => 'L’argent qui sort';
+
+  @override
+  String get attentionKindMonth => 'Un mois qui se clôt';
+
+  @override
+  String get attentionKindPerson => 'Une personne qui attend';
+
+  @override
+  String attentionKindSpoken(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '$count ligne',
+    );
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String get attentionKindWork => 'Le travail qui attend';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2144,6 +2185,29 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Envoyer $count relances à la main',
       one: 'Envoyer $count relance à la main',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count choses vous attendent',
+      one: '$count chose vous attend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummaryUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count parties n’ont pas pu être lues : il peut manquer quelque chose',
+      one: '$count partie n’a pas pu être lue : il peut manquer quelque chose',
     );
     return '$_temp0';
   }
@@ -32202,6 +32266,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewAllIndicators => 'Tous les indicateurs';
+
+  @override
+  String overviewAttentionAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tout ($count)',
+      one: 'Tout ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String overviewCopiedAsReport(String name) {

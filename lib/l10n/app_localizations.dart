@@ -3115,6 +3115,54 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}'**
   String attentionKeepOriginals(int count);
 
+  /// What needs you: the heading of the lines about setup that is not doing what it says
+  ///
+  /// In en, this message translates to:
+  /// **'Setup not doing what it says'**
+  String get attentionKindConfiguration;
+
+  /// What needs you: a kind's heading with its number of lines, shown on screen. {kind} is the kind's name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{kind} · {count}} other{{kind} · {count}}}'**
+  String attentionKindHeading(String kind, int count);
+
+  /// What needs you: the heading of the lines about the installation the business runs on
+  ///
+  /// In en, this message translates to:
+  /// **'The installation'**
+  String get attentionKindInstance;
+
+  /// What needs you: the heading of the lines about money that leaves (payments to confirm, reminders, refunds)
+  ///
+  /// In en, this message translates to:
+  /// **'Money that leaves'**
+  String get attentionKindMoney;
+
+  /// What needs you: the heading of the lines about a month that closes (members to invoice)
+  ///
+  /// In en, this message translates to:
+  /// **'A month that closes'**
+  String get attentionKindMonth;
+
+  /// What needs you: the heading of the lines about a person waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'A person waiting'**
+  String get attentionKindPerson;
+
+  /// What needs you: what a screen reader says for a kind's heading. {kind} is the kind's name
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, {count, plural, one{1 line} other{{count} lines}}'**
+  String attentionKindSpoken(String kind, int count);
+
+  /// What needs you: the heading of the lines about work that waits (goods to reorder, counts, transfers)
+  ///
+  /// In en, this message translates to:
+  /// **'Work that waits'**
+  String get attentionKindWork;
+
   /// What needs you: the line for cycle counts whose due day has come
   ///
   /// In en, this message translates to:
@@ -3198,6 +3246,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}'**
   String attentionShareReminders(int count);
+
+  /// What needs you: the line above the list, how many lines of work wait for the person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 thing waits for you} other{{count} things wait for you}}'**
+  String attentionSummary(int count);
+
+  /// What needs you: the line under the summary when some parts of the list could not be read, so the count may miss work
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 part could not be read, so something may be missing} other{{count} parts could not be read, so something may be missing}}'**
+  String attentionSummaryUnread(int count);
 
   /// #2332: attentionUnblock
   ///
@@ -50094,6 +50154,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All indicators'**
   String get overviewAllIndicators;
+
+  /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
+  String overviewAttentionAll(int count);
 
   /// #2583 C2 overview layout
   ///

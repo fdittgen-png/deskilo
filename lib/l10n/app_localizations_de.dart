@@ -2002,6 +2002,47 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get attentionKindConfiguration =>
+      'Einrichtung, die nicht tut, was sie sagt';
+
+  @override
+  String attentionKindHeading(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$kind · $count',
+      one: '$kind · $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionKindInstance => 'Die Installation';
+
+  @override
+  String get attentionKindMoney => 'Geld, das abfließt';
+
+  @override
+  String get attentionKindMonth => 'Ein Monat, der schließt';
+
+  @override
+  String get attentionKindPerson => 'Eine Person wartet';
+
+  @override
+  String attentionKindSpoken(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen',
+      one: '1 Zeile',
+    );
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String get attentionKindWork => 'Arbeit, die wartet';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2138,6 +2179,29 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Mahnungen von Hand versenden',
       one: '1 Mahnung von Hand versenden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sachen warten auf Sie',
+      one: '1 Sache wartet auf Sie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummaryUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Teile konnten nicht gelesen werden, es kann also etwas fehlen',
+      one: '1 Teil konnte nicht gelesen werden, es kann also etwas fehlen',
     );
     return '$_temp0';
   }
@@ -32155,6 +32219,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewAllIndicators => 'Alle Kennzahlen';
+
+  @override
+  String overviewAttentionAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle ($count)',
+      one: 'Alle ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String overviewCopiedAsReport(String name) {

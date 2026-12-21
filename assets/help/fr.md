@@ -1264,14 +1264,16 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 
 **Étapes**
 
-1. Ouvrez [Ce qui vous attend](app:/attention).
-2. Lisez les lignes dans l'ordre : chacune est une décision (par exemple une demande à confirmer ou une personne qui attend d'être admise), les retards les plus coûteux d'abord.
-3. Touchez une ligne pour la traiter.
+1. Ouvrez [Ce qui vous attend](app:/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes, et « Tout (n) » ouvre la liste entière.
+2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt** et **Une configuration qui ne fait pas ce qu’elle dit**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
+3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
 
-- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil.
-- Plusieurs décisions identiques sont regroupées en une seule ligne. Quand rien n'attend, l'écran indique **Rien ne vous attend**.
+- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans « Tout (n) ».
+- Une ligne représente un type de travail : « Admettre 2 personnes qui demandent à rejoindre » est une ligne pour deux personnes, tandis que chaque demande à confirmer est une ligne à part. Quand rien n'attend, l'écran indique **Rien ne vous attend**.
+- Vous ne voyez que le travail que vous pouvez faire : une ligne demande que sa fonctionnalité soit activée et la permission de l'écran qu'elle ouvre. Outre les demandes à confirmer et les personnes qui demandent à rejoindre, la liste rassemble l'argent (documents d'achat à décider, mouvements bancaires à rapprocher, déclarations de TVA à déposer, rapports de règlement et factures électroniques fournisseur à examiner, le « À faire » de la facturation), le stock (articles à leur seuil de commande, inventaires à approuver ou à faire, transferts à recevoir) et les personnes (demandes sur les données personnelles, liaisons demandées par d'autres entreprises).
+- Quand une partie de la liste n'a pas pu être lue, une ligne au-dessus des titres le dit (« 1 partie n’a pas pu être lue : il peut manquer quelque chose ») ; touchez la ligne de cette partie pour la relire. Le reste de la liste s'affiche quand même.
 - Il liste aussi la configuration inachevée : « À configurer : … » pour chaque domaine obligatoire de la liste de mise en place qui n'est pas prêt (seulement pour qui configure l'espace), et « … fonctionnalités activées attendent « … » » quand une fonctionnalité désactivée en retient d'autres. Un appui ouvre l'écran où cela se règle, ou **Fonctionnalités**.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events)
