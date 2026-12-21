@@ -73,5 +73,16 @@
   "ordersToDeliver": "Da consegnare",
   "@ordersToDeliver": {
     "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
-  }
+  },
+  "orderStatusOpen": "Aperto",
+  "orderStatusChangeOpen": "Confermato · modifica aperta",
+  "orderHistoryTitle": "Cronologia",
+  "orderEventCreated": "Creato",
+  "orderEventAmended": "Modifica {revision} aperta",
+  "orderEventConfirmed": "Revisione {revision} confermata",
+  "orderEventDelivered": "Merce consegnata",
+  "orderEventInvoiced": "Fatturato con il n. {number}",
+  "orderEventCancelled": "Annullato",
+  "orderEventOther": "Modificato",
+  "orderEventWhenWho": "{when} · {who}"
 }

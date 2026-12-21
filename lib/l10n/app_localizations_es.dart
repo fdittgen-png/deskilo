@@ -30887,6 +30887,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEditTitle => 'Editar el pedido';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Cambio $revision abierto';
+  }
+
+  @override
+  String get orderEventCancelled => 'Cancelado';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revisión $revision confirmada';
+  }
+
+  @override
+  String get orderEventCreated => 'Creado';
+
+  @override
+  String get orderEventDelivered => 'Mercancía entregada';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'Facturado con el n.º $number';
+  }
+
+  @override
+  String get orderEventOther => 'Modificado';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Los pedidos de clientes están desactivados en esta empresa.';
 
@@ -30900,6 +30932,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'Del presupuesto $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'Historial';
 
   @override
   String orderIncomplete(String missing) {
@@ -30960,10 +30995,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderStatusCancelled => 'Cancelado';
 
   @override
+  String get orderStatusChangeOpen => 'Confirmado · cambio abierto';
+
+  @override
   String get orderStatusConfirmed => 'Confirmado';
 
   @override
   String get orderStatusInvoiced => 'Facturado';
+
+  @override
+  String get orderStatusOpen => 'Abierto';
 
   @override
   String get orderUnreached =>
@@ -37183,6 +37224,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalSessionClosedDay => 'La empresa está cerrada ese día.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas.';
+
+  @override
   String get refusalSessionConsent =>
       'Solo el profesional puede aceptar aparecer en la página pública.';
 
@@ -41073,6 +41118,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Tiene una plaza';
+
+  @override
+  String get sessionBusinessCancelAction => 'Cancelar en nombre del negocio';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'El negocio cancela la reserva de $person. Una cancelación del negocio nunca es tardía y no le cuesta nada a la persona.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Indemnización (arras)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'El anticipo son arras: el negocio que cancela debe otro tanto. Rellenado con $amount; puede reducirlo.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Como máximo $amount, el importe de las arras.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'El anticipo de $amount se devuelve íntegramente mediante una factura rectificativa.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Un anticipo pagado se devuelve íntegramente mediante una factura rectificativa.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'La reserva de $person está cancelada.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'La reserva de $person está cancelada y la indemnización abonada.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Cancelar la reserva';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Cancelar esta reserva en nombre del negocio';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'No se ha podido leer lo que devuelve esta cancelación. Inténtelo de nuevo.';
 
   @override
   String get sessionClientChange => 'Cambiar';

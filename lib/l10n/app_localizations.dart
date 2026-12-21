@@ -48543,6 +48543,54 @@ abstract class AppLocalizations {
   /// **'Edit the order'**
   String get orderEditTitle;
 
+  /// sales orders: history, an amendment opened a new revision
+  ///
+  /// In en, this message translates to:
+  /// **'Change {revision} opened'**
+  String orderEventAmended(String revision);
+
+  /// sales orders: history, the order was cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderEventCancelled;
+
+  /// sales orders: history, a revision was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision} confirmed'**
+  String orderEventConfirmed(String revision);
+
+  /// sales orders: history, the order was created
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get orderEventCreated;
+
+  /// sales orders: history, goods of the order were delivered
+  ///
+  /// In en, this message translates to:
+  /// **'Goods delivered'**
+  String get orderEventDelivered;
+
+  /// sales orders: history, the order became the invoice with this number (number: the invoice's reference as issued, e.g. INV-2026-0042, not a quantity)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced as {number}'**
+  String orderEventInvoiced(String number);
+
+  /// sales orders: history, an event this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get orderEventOther;
+
+  /// sales orders: history, when an event happened and the person who acted
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {who}'**
+  String orderEventWhenWho(String when, String who);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -48566,6 +48614,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From quote {reference}'**
   String orderFromQuote(String reference);
+
+  /// sales orders: the card of an order listing who moved it and when
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get orderHistoryTitle;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -48651,6 +48705,12 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get orderStatusCancelled;
 
+  /// sales orders: the state of a confirmed order whose amendment is not confirmed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed · change open'**
+  String get orderStatusChangeOpen;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -48662,6 +48722,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoiced'**
   String get orderStatusInvoiced;
+
+  /// sales orders: the state of an order that was not confirmed yet (stored as draft)
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get orderStatusOpen;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -58464,6 +58530,12 @@ abstract class AppLocalizations {
   /// **'The business is closed on that day.'**
   String get refusalSessionClosedDay;
 
+  /// a compensation on arrhes refused by the server
+  ///
+  /// In en, this message translates to:
+  /// **'A compensation is given only on paid arrhes, at most their amount, by someone who issues invoices.'**
+  String get refusalSessionCompensation;
+
   /// #3630 the refusal of the session model (1065): refusalSessionConsent
   ///
   /// In en, this message translates to:
@@ -64527,6 +64599,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
+
+  /// the roster: the action that cancels a person's booking for the business
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel for the business'**
+  String get sessionBusinessCancelAction;
+
+  /// the business's cancel sheet: what cancelling for the business means
+  ///
+  /// In en, this message translates to:
+  /// **'The business cancels {person}\'s booking. A cancellation by the business is never late and costs the person nothing.'**
+  String sessionBusinessCancelBody(String person);
+
+  /// the business's cancel sheet: the label of the compensation owed on arrhes
+  ///
+  /// In en, this message translates to:
+  /// **'Compensation (arrhes)'**
+  String get sessionBusinessCancelCompensation;
+
+  /// the business's cancel sheet: why a compensation is owed and its ceiling; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit is arrhes: the business that cancels owes as much again. Prefilled with {amount}; you may lower it.'**
+  String sessionBusinessCancelCompensationHelp(String amount);
+
+  /// the business's cancel sheet: a compensation above the arrhes is refused; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'At most {amount}, the amount of the arrhes.'**
+  String sessionBusinessCancelCompensationOver(String amount);
+
+  /// the business's cancel sheet: the paid deposit, with its amount, is returned; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit of {amount} is returned in full by a credit note.'**
+  String sessionBusinessCancelDepositReturned(String amount);
+
+  /// the business's cancel sheet: a paid deposit whose amount the caller may not see is returned
+  ///
+  /// In en, this message translates to:
+  /// **'A paid deposit is returned in full by a credit note.'**
+  String get sessionBusinessCancelDepositReturnedAny;
+
+  /// the roster: the business cancelled the person's booking
+  ///
+  /// In en, this message translates to:
+  /// **'{person}\'s booking is cancelled.'**
+  String sessionBusinessCancelDone(String person);
+
+  /// the roster: the business cancelled the booking and issued the compensation
+  ///
+  /// In en, this message translates to:
+  /// **'{person}\'s booking is cancelled and the compensation is credited.'**
+  String sessionBusinessCancelDoneCompensated(String person);
+
+  /// the business's cancel sheet: the button that cancels
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the booking'**
+  String get sessionBusinessCancelSubmit;
+
+  /// the business's cancel sheet: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking for the business'**
+  String get sessionBusinessCancelTitle;
+
+  /// the business's cancel sheet: what it offers could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'What this cancellation returns could not be read. Please try again.'**
+  String get sessionBusinessCancelUnreadable;
 
   /// #3635 #4356 the client picker: choose another client
   ///

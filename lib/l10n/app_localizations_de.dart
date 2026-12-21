@@ -30987,6 +30987,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderEditTitle => 'Auftrag bearbeiten';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Änderung $revision begonnen';
+  }
+
+  @override
+  String get orderEventCancelled => 'Storniert';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revision $revision bestätigt';
+  }
+
+  @override
+  String get orderEventCreated => 'Angelegt';
+
+  @override
+  String get orderEventDelivered => 'Ware geliefert';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'In Rechnung gestellt als $number';
+  }
+
+  @override
+  String get orderEventOther => 'Geändert';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Kundenaufträge sind in diesem Unternehmen ausgeschaltet.';
 
@@ -31000,6 +31032,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'Verlauf';
 
   @override
   String orderIncomplete(String missing) {
@@ -31060,10 +31095,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderStatusCancelled => 'Storniert';
 
   @override
+  String get orderStatusChangeOpen => 'Bestätigt · Änderung offen';
+
+  @override
   String get orderStatusConfirmed => 'Bestätigt';
 
   @override
   String get orderStatusInvoiced => 'In Rechnung gestellt';
+
+  @override
+  String get orderStatusOpen => 'Offen';
 
   @override
   String get orderUnreached =>
@@ -37298,6 +37339,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Unternehmen ist an diesem Tag geschlossen.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.';
+
+  @override
   String get refusalSessionConsent =>
       'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
 
@@ -41202,6 +41247,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Sie haben einen Platz';
+
+  @override
+  String get sessionBusinessCancelAction => 'Im Namen des Betriebs stornieren';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'Der Betrieb storniert die Buchung von $person. Eine Stornierung durch den Betrieb ist nie verspätet und kostet die Person nichts.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Entschädigung (Arrhes)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'Die Anzahlung sind Arrhes: Der Betrieb, der storniert, schuldet denselben Betrag noch einmal. Vorausgefüllt mit $amount; Sie können ihn verringern.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Höchstens $amount, der Betrag der Arrhes.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'Die Anzahlung von $amount wird mit einer Gutschrift vollständig erstattet.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Eine bezahlte Anzahlung wird mit einer Gutschrift vollständig erstattet.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'Die Buchung von $person ist storniert.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'Die Buchung von $person ist storniert und die Entschädigung gutgeschrieben.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Buchung stornieren';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Diese Buchung im Namen des Betriebs stornieren';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.';
 
   @override
   String get sessionClientChange => 'Ändern';

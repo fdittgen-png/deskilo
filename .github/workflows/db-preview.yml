@@ -132,13 +132,16 @@ jobs:
           done
           exit $rc
 
-      # The two committed files as the replay built them, each under the
-      # header it has today: copy them over the committed ones.
+      # The committed files as the replay built them, each under the header it
+      # has today: copy them over the committed ones. The function snapshot
+      # travels too: a files=true run reports its drift as "to commit", so the
+      # lane needs the replay's files to copy, not a hand-made version.
       - name: The files to commit
         if: always()
         run: |
           mkdir -p preview
           if [ -s report/contract.txt ]; then cp report/contract.txt preview/contract.txt; fi
+          if [ -d report/functions ]; then cp -R report/functions preview/functions; fi
           if [ -s replay-policies.txt ]; then
             { grep -E '^[[:space:]]*#' assets/instance/policies.txt; cat replay-policies.txt; } > preview/policies.txt
           fi

@@ -40599,6 +40599,61 @@
   "@orderEditTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderEventAmended": "Change {revision} opened",
+  "@orderEventAmended": {
+    "description": "sales orders: history, an amendment opened a new revision",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCancelled": "Cancelled",
+  "@orderEventCancelled": {
+    "description": "sales orders: history, the order was cancelled"
+  },
+  "orderEventConfirmed": "Revision {revision} confirmed",
+  "@orderEventConfirmed": {
+    "description": "sales orders: history, a revision was confirmed",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCreated": "Created",
+  "@orderEventCreated": {
+    "description": "sales orders: history, the order was created"
+  },
+  "orderEventDelivered": "Goods delivered",
+  "@orderEventDelivered": {
+    "description": "sales orders: history, goods of the order were delivered"
+  },
+  "orderEventInvoiced": "Invoiced as {number}",
+  "@orderEventInvoiced": {
+    "description": "sales orders: history, the order became the invoice with this number (number: the invoice's reference as issued, e.g. INV-2026-0042, not a quantity)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventOther": "Changed",
+  "@orderEventOther": {
+    "description": "sales orders: history, an event this version of the app does not know"
+  },
+  "orderEventWhenWho": "{when} · {who}",
+  "@orderEventWhenWho": {
+    "description": "sales orders: history, when an event happened and the person who acted",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "orderFeatureOff": "Sales orders are switched off in this business.",
   "@orderFeatureOff": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -40619,6 +40674,10 @@
         "type": "String"
       }
     }
+  },
+  "orderHistoryTitle": "History",
+  "@orderHistoryTitle": {
+    "description": "sales orders: the card of an order listing who moved it and when"
   },
   "orderIncomplete": "The order is not complete yet: {missing}.",
   "@orderIncomplete": {
@@ -40696,6 +40755,10 @@
   "@orderStatusCancelled": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderStatusChangeOpen": "Confirmed · change open",
+  "@orderStatusChangeOpen": {
+    "description": "sales orders: the state of a confirmed order whose amendment is not confirmed yet"
+  },
   "orderStatusConfirmed": "Confirmed",
   "@orderStatusConfirmed": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -40703,6 +40766,10 @@
   "orderStatusInvoiced": "Invoiced",
   "@orderStatusInvoiced": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStatusOpen": "Open",
+  "@orderStatusOpen": {
+    "description": "sales orders: the state of an order that was not confirmed yet (stored as draft)"
   },
   "orderUnreached": "The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.",
   "@orderUnreached": {
@@ -48694,6 +48761,10 @@
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
   },
+  "refusalSessionCompensation": "A compensation is given only on paid arrhes, at most their amount, by someone who issues invoices.",
+  "@refusalSessionCompensation": {
+    "description": "a compensation on arrhes refused by the server"
+  },
   "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
   "@refusalSessionConsent": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
@@ -53426,6 +53497,84 @@
   "sessionBookingYouAreIn": "You have a place",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
+  },
+  "sessionBusinessCancelAction": "Cancel for the business",
+  "@sessionBusinessCancelAction": {
+    "description": "the roster: the action that cancels a person's booking for the business"
+  },
+  "sessionBusinessCancelBody": "The business cancels {person}'s booking. A cancellation by the business is never late and costs the person nothing.",
+  "@sessionBusinessCancelBody": {
+    "description": "the business's cancel sheet: what cancelling for the business means",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelCompensation": "Compensation (arrhes)",
+  "@sessionBusinessCancelCompensation": {
+    "description": "the business's cancel sheet: the label of the compensation owed on arrhes"
+  },
+  "sessionBusinessCancelCompensationHelp": "The deposit is arrhes: the business that cancels owes as much again. Prefilled with {amount}; you may lower it.",
+  "@sessionBusinessCancelCompensationHelp": {
+    "description": "the business's cancel sheet: why a compensation is owed and its ceiling; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelCompensationOver": "At most {amount}, the amount of the arrhes.",
+  "@sessionBusinessCancelCompensationOver": {
+    "description": "the business's cancel sheet: a compensation above the arrhes is refused; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelDepositReturned": "The deposit of {amount} is returned in full by a credit note.",
+  "@sessionBusinessCancelDepositReturned": {
+    "description": "the business's cancel sheet: the paid deposit, with its amount, is returned; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelDepositReturnedAny": "A paid deposit is returned in full by a credit note.",
+  "@sessionBusinessCancelDepositReturnedAny": {
+    "description": "the business's cancel sheet: a paid deposit whose amount the caller may not see is returned"
+  },
+  "sessionBusinessCancelDone": "{person}'s booking is cancelled.",
+  "@sessionBusinessCancelDone": {
+    "description": "the roster: the business cancelled the person's booking",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelDoneCompensated": "{person}'s booking is cancelled and the compensation is credited.",
+  "@sessionBusinessCancelDoneCompensated": {
+    "description": "the roster: the business cancelled the booking and issued the compensation",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBusinessCancelSubmit": "Cancel the booking",
+  "@sessionBusinessCancelSubmit": {
+    "description": "the business's cancel sheet: the button that cancels"
+  },
+  "sessionBusinessCancelTitle": "Cancel this booking for the business",
+  "@sessionBusinessCancelTitle": {
+    "description": "the business's cancel sheet: its title"
+  },
+  "sessionBusinessCancelUnreadable": "What this cancellation returns could not be read. Please try again.",
+  "@sessionBusinessCancelUnreadable": {
+    "description": "the business's cancel sheet: what it offers could not be read"
   },
   "sessionClientChange": "Change",
   "@sessionClientChange": {

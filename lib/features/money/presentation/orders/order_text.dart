@@ -12,8 +12,10 @@ import '../../domain/customer_order.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
-String _statusLabel(AppLocalizations l10n, OrderStatus s) => switch (s) {
-  OrderStatus.draft => l10n.invoicingStatusDraft,
+/// How a stored state is said: the server's `draft` is an order still open (it
+/// keeps its stored word in checks, exports and frozen rows).
+String orderStatusLabel(AppLocalizations l10n, OrderStatus s) => switch (s) {
+  OrderStatus.draft => l10n.orderStatusOpen,
   OrderStatus.confirmed => l10n.orderStatusConfirmed,
   OrderStatus.invoiced => l10n.orderStatusInvoiced,
   OrderStatus.cancelled => l10n.orderStatusCancelled,
@@ -30,9 +32,28 @@ StatusTone _statusTone(OrderStatus s) => statusToneOf(switch (s) {
   OrderStatus.cancelled => InvoiceStatusKind.cancelled,
 });
 
-/// The state of [o] as the list and the order's own page say it.
-StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) =>
-    StatusChip(key: key, label: _statusLabel(l10n, o.status), tone: _statusTone(o.status));
+/// The state of [o] as the list and the order's own page say it: a confirmed
+/// order whose amendment is open says so, its confirmed revision still holding.
+StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) => StatusChip(
+  key: key,
+  label: o.hasOpenChange && o.status == OrderStatus.confirmed ? l10n.orderStatusChangeOpen : orderStatusLabel(l10n, o.status),
+  tone: _statusTone(o.status),
+);
+
+/// What one event of an order's history says happened; an event this app does
+/// not know is said generically.
+String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
+  OrderEventKind.created => l10n.orderEventCreated,
+  OrderEventKind.amended => l10n.orderEventAmended('${e.revision ?? ''}'),
+  OrderEventKind.confirmed => l10n.orderEventConfirmed('${e.revision ?? ''}'),
+  OrderEventKind.delivered => l10n.orderEventDelivered,
+  OrderEventKind.invoiced => switch (e.invoiceNumber) {
+    final number? => l10n.orderEventInvoiced(number),
+    null => l10n.orderStatusInvoiced,
+  },
+  OrderEventKind.cancelled => l10n.orderEventCancelled,
+  OrderEventKind.unknown => l10n.orderEventOther,
+};
 
 /// What to say for a refusal of the server; nothing was written.
 String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (refusal.kind) {

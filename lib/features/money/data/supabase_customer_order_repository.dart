@@ -18,13 +18,28 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
 
   final SupabaseClient _client;
 
+  /// Asks for the counts too, so the list and its chips are one answer of the server.
   @override
-  Future<List<CustomerOrder>> orders(String workspaceId) async {
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status}) async => CustomerOrderList.fromJson(
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'customer_orders_v1',
+        params: {'p_workspace_id': workspaceId, 'p_status': status?.name, 'p_counts': true},
+      ),
+    ),
+  );
+
+  @override
+  Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
     final rows = await _asRefusal(
-      () => _client.rpc<Object?>('customer_orders_v1', params: {'p_workspace_id': workspaceId}),
+      () => _client.rpc<Object?>(
+        'customer_order_history_v1',
+        params: {'p_workspace_id': workspaceId, 'p_order_id': orderId},
+      ),
     );
-    if (rows is! List) return const [];
-    return [for (final row in rows) CustomerOrder.fromJson(row)];
+    // an answer that is no list is a shape the app does not read: said as a failure, never as "nothing happened"
+    if (rows is! List) throw FormatException('customer_order_history_v1 answered no list: $rows');
+    return [for (final row in rows) OrderEvent.fromJson(row)];
   }
 
   @override
@@ -58,6 +73,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_buyer_reference': input.buyerReference,
           'p_notes': input.notes,
           'p_lines': [for (final l in input.lines) l.toWire()],
+          'p_header': input.header?.toWire(),
         },
       ),
       ),

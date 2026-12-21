@@ -203,11 +203,17 @@ class RecordChip<T> {
     required this.id,
     required this.label,
     required this.keeps,
+    this.total,
   });
 
   final String id;
   final String label;
   final bool Function(T row) keeps;
+
+  /// How many records the chip holds as their source counted them (a server
+  /// that answers its counts with its rows); shown while nothing is typed. Null:
+  /// the table counts the rows it holds.
+  final int? total;
 }
 
 /// An amount a row adds to the totals.
@@ -292,7 +298,8 @@ Map<String, int> chipCounts<T>(
     for (final r in rows)
       if (needle.isEmpty || foldForSearch(searchText(r)).contains(needle)) r,
   ];
-  return {for (final c in chips) c.id: matching.where(c.keeps).length};
+  // a source's own count holds for the whole list; typed text narrows the rows, which are counted then
+  return {for (final c in chips) c.id: (needle.isEmpty ? c.total : null) ?? matching.where(c.keeps).length};
 }
 
 /// [selected] kept to the keys still among [present]: a row that left the

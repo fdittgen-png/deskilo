@@ -15,6 +15,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show minorToText
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 
 import '../../codes/dk_code.dart';
+import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart' show demoSessionRefusal;
@@ -136,11 +137,14 @@ class DemoAppointmentDeposits {
   }) async {
     final commands = _money.standaloneInvoiceCommands;
     final today = demoDateOf(_money.clock());
+    final business = commands.business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
     final saved = await commands.saveDraft(
       workspaceId: workspaceId,
       draft: StandaloneDraft(subjectMemberId: memberId, serviceDate: today, dueOn: today, lines: [
         StandaloneLine(
-          description: 'Acompte : ${service.name}',
+          // named as the business's country names a deposit, in its language, as the server names it
+          description: depositLineLabel(service.name, language: business?.defaultLocale ?? '',
+              arrhes: demoTaxReference().depositIsArrhes(business?.countryCode ?? '')),
           quantity: '1',
           unitCode: lineUnitPiece,
           unitLabel: 'pc',
