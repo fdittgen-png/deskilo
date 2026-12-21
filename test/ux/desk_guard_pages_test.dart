@@ -6,7 +6,7 @@
 // dark, to build/sheets/<module>/ (docs/testing/desk-guards.md). The walk
 // itself is test/ux/desk_walk_kit.dart; the first list of
 // test/ux/walked_routes.dart runs in parts (desk_guard_parts.dart): this file
-// walks the first half of the modules the money and settings parts leave,
+// walks the first slice of the modules the money and settings parts leave,
 // the desk_guard_more_pages_* files walk the second list, and the checks that
 // hold for every list are here.
 import 'package:deskilo/app/route_classes.dart';
