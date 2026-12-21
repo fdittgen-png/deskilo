@@ -42,13 +42,15 @@ Map<String, Object?> _setupLevelCatalogue() => {
   'presets': _presetsJson(),
 };
 
-/// #3704 -- the additions, each with its process, the level it needs and its features by stored key.
+/// #3704 -- the additions, each with its process, the level it needs, the feature that stands in for that level (only
+/// where one does) and its features by stored key.
 List<Object?> _additionsJson() => [
   for (final a in setupAdditions)
     {
       'addition': a.id,
       'process': a.process.name,
       'needs': a.needs,
+      if (a.orFeature case final f?) 'or_feature': f.dbKey,
       'features': [
         for (final f in WorkspaceFeature.values)
           if (a.features.contains(f)) f.dbKey,

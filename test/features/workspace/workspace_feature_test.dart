@@ -16,6 +16,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// a login surface. Shipping any of those ON would make the choice for
 /// them silently.
 const Set<WorkspaceFeature> defaultOffFeatures = {
+  // the wall-tablet terminal: off until a business chooses it, as the server resolves an unchosen one.
+  WorkspaceFeature.kioskMode,
   // #4690 — renting out an office or a level to a billing customer: asked for.
   WorkspaceFeature.spaceRental,
   // #4623 — the sales orders: asked for.
@@ -270,6 +272,7 @@ void main() {
       'adminLevelAssign': true,
       'adminInvoicing': true,
       'autoCheckInOut': true,
+      'kioskMode': true,
       'badgeSignIn': true,
       'managedProfileAccess': true,
       'numberSequences': true,

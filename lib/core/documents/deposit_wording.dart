@@ -3,7 +3,8 @@
 // The words an appointment's deposit is named by on its document, as the server writes them (deposit_document_label,
 // 1237): the business's language chooses the words, its country whether the deposit is arrhes. France says Arrhes;
 // elsewhere each language keeps its ordinary word for a deposit. The remainder invoice of an appointment that took
-// place names its deposit invoice in the same language (remainder_line_label, 1196).
+// place names its deposit invoice in the same language (remainder_line_label, 1196), and the cancellation indemnity
+// kept in place of a deposit is worded and exempted as the server words it (indemnity_line_label, indemnity_vat_reason).
 
 /// The deposit word of each language, by its two-letter code; English is the fallback.
 const _ordinary = {'fr': 'Acompte : ', 'de': 'Anzahlung: ', 'es': 'Anticipo: ', 'it': 'Acconto: '};
@@ -39,3 +40,38 @@ String remainderLineLabel(String service, String number, {required String langua
       _remainder[code.length < 2 ? 'en' : code.substring(0, 2)] ?? ('Balance: ', ' (deposit invoice no. ');
   return '$head${service.trim()}$middle${number.trim()})';
 }
+
+/// The indemnity line of each language, before the service, as the server writes it (indemnity_line_label); English
+/// is the fallback.
+const _indemnity = {
+  'fr': "Indemnité d'annulation : ",
+  'de': 'Stornoentschädigung: ',
+  'es': 'Indemnización por cancelación: ',
+  'it': 'Indennizzo di cancellazione: ',
+};
+
+/// The reason an indemnity carries no VAT, in each language, as the server writes it (indemnity_vat_reason); English
+/// is the fallback.
+const _outsideVat = {
+  'fr': "Hors champ d'application de la TVA",
+  'de': 'Nicht steuerbar (außerhalb des Anwendungsbereichs der Umsatzsteuer)',
+  'es': 'No sujeto al IVA',
+  'it': 'Fuori campo IVA',
+};
+
+/// The two-letter key of [language] the tables above are read by: `en` when it is empty.
+String _keyOf(String language) {
+  final code = language.trim().toLowerCase();
+  return code.length < 2 ? 'en' : code.substring(0, 2);
+}
+
+/// The line of the cancellation indemnity a business keeps in place of [service]'s deposit, in [language] (as
+/// [depositLineLabel] reads it): "Indemnité d'annulation : Massage". Used by the Demo, which issues the indemnity
+/// itself, so that its document reads as the server's does.
+String indemnityLineLabel(String service, {required String language}) =>
+    '${_indemnity[_keyOf(language)] ?? 'Cancellation indemnity: '}${service.trim()}';
+
+/// Why the cancellation indemnity carries no VAT, in [language]: an indemnity for a service not performed pays for no
+/// supply, so it is outside the scope of VAT ("Hors champ d'application de la TVA").
+String indemnityVatReason({required String language}) =>
+    _outsideVat[_keyOf(language)] ?? 'Outside the scope of VAT';

@@ -3,10 +3,19 @@
 // What becomes of a paid deposit of the Demo's appointments, as the server decides it (1196, 1238). The appointment
 // took place (the person attended and it has ended): the price frozen at booking less the deposit is invoiced as one
 // line of the service, naming the deposit invoice, so the deposit and the remainder add up to the price. Cancelled
-// after the free cancellation, or not attended: the deposit is treated as the business chose in its settings (kept as
-// invoiced) and returned by a credit note while nothing is chosen. Cancelled in time: returned by a credit note.
-// Either way a cancelled appointment gives its time back. Said once per deposit, when the appointments are next read.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show creditableLines;
+// after the free cancellation, or not attended: the deposit is treated as the business chose in its settings: kept as
+// invoiced; or credited in full and replaced by a cancellation indemnity outside the scope of VAT; or returned by a
+// credit note, as it is while nothing is chosen. Cancelled in time: returned by a credit note. Either way a cancelled
+// appointment gives its time back. Said once per deposit, when the appointments are next read.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
+    show
+        CommercialAmounts,
+        CommercialLineV1,
+        CommercialUnitPrice,
+        Invoice,
+        InvoiceVatTotal,
+        creditableLines,
+        parseCommercialDecimal;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show minorToText;
 
 import '../../documents/deposit_wording.dart';
@@ -26,8 +35,10 @@ typedef DemoDeposit = ({String workspaceId, String sessionId, String bookingId, 
     String number, int amount, DepositAsked service});
 
 /// What became of a paid deposit: `applied` (the remainder invoiced, [remainderInvoiceId] null when nothing was left),
-/// `kept_invoiced`, or `returned` ([creditNoteId] the credit note of the deposit invoice).
-typedef DemoDepositOutcome = ({String treatment, String? remainderInvoiceId, String? creditNoteId});
+/// `kept_invoiced`, `indemnity` ([creditNoteId] the credit note of the deposit invoice, [indemnityInvoiceId] the
+/// cancellation indemnity issued in its place), or `returned` ([creditNoteId] the credit note of the deposit invoice).
+typedef DemoDepositOutcome = ({String treatment, String? remainderInvoiceId, String? creditNoteId,
+    String? indemnityInvoiceId});
 
 /// The setting that holds the owner's choice of treatment for a kept deposit ('' : not chosen yet).
 const demoKeptDepositKey = 'sessions.kept_deposit_treatment';
@@ -91,7 +102,8 @@ class DemoDepositOutcomes {
       // by the booking's wire state, as the server's triggers read it
       switch (booking.state.wire) {
         case 'attended' when ended:
-          outcome = (treatment: 'applied', remainderInvoiceId: await _remainder(d, item.startsAt), creditNoteId: null);
+          outcome = (treatment: 'applied', remainderInvoiceId: await _remainder(d, item.startsAt), creditNoteId: null,
+              indemnityInvoiceId: null);
         case 'no_show' when ended:
           outcome = await _conclude(d, kept: SettingDefaults.sessionsNoShowCost != 'nothing');
         case 'cancelled':
@@ -107,15 +119,28 @@ class DemoDepositOutcomes {
     }
   }
 
-  /// The deposit [d] of an appointment that did not take place: kept by the owner's treatment where [kept], else
-  /// returned by a credit note of the whole deposit invoice.
+  /// The deposit [d] of an appointment that did not take place: kept by the owner's treatment where [kept] (as
+  /// invoiced, or credited and replaced by a cancellation indemnity), else returned by a credit note of the whole
+  /// deposit invoice.
   Future<DemoDepositOutcome> _conclude(DemoDeposit d, {required bool kept}) async {
     final chosen = kept ? await keptTreatment(d.workspaceId) : '';
-    // the Demo's businesses have no rate outside the scope of VAT to issue an indemnity on: the deposit chosen to be
-    // kept that way stays with the business as invoiced, which is what the person pays either way
-    if (chosen == 'kept_invoiced' || chosen == 'indemnity') {
-      return (treatment: 'kept_invoiced', remainderInvoiceId: null, creditNoteId: null);
+    // a Demo business without a rate outside the scope of VAT (only the French ones have it) cannot issue the
+    // indemnity: the deposit stays with it as invoiced, which is what the person pays either way
+    final outside = _money.vatRates.any((r) => r.active && r.category == 'O' && !r.outsideBase);
+    if (chosen == 'kept_invoiced' || (chosen == 'indemnity' && !outside)) {
+      return (treatment: 'kept_invoiced', remainderInvoiceId: null, creditNoteId: null, indemnityInvoiceId: null);
     }
+    final credit = await _creditWhole(d);
+    if (chosen == 'indemnity') {
+      return (treatment: 'indemnity', remainderInvoiceId: null, creditNoteId: credit,
+          indemnityInvoiceId: _indemnity(d));
+    }
+    return (treatment: 'returned', remainderInvoiceId: null, creditNoteId: credit, indemnityInvoiceId: null);
+  }
+
+  /// The credit note of the whole deposit invoice of [d], once under the deposit's request; null when the invoice is
+  /// not found.
+  Future<String?> _creditWhole(DemoDeposit d) async {
     final invoice = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
     final credit = invoice == null
         ? null
@@ -127,7 +152,70 @@ class DemoDepositOutcomes {
               for (final c in creditableLines(invoice, _money.invoices)) (lineId: c.lineId, quantity: c.left.text),
             ],
           );
-    return (treatment: 'returned', remainderInvoiceId: null, creditNoteId: credit?.invoiceId);
+    return credit?.invoiceId;
+  }
+
+  /// The cancellation indemnity kept in place of [d]'s deposit, as the server issues it (session_deposit_indemnity_issue):
+  /// the deposit invoice's line, renamed, at the deposit's amount, outside the scope of VAT (0 %, category O) with the
+  /// reason in the business's language, for the deposit invoice's person and parties, numbered from the invoice series
+  /// and due today. Answers its id; null when the deposit invoice is not found.
+  String? _indemnity(DemoDeposit d) {
+    final deposit = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
+    if (deposit == null || deposit.lines.isEmpty) return null;
+    final language = _money.standaloneInvoiceCommands.business?.workspaces
+            .where((w) => w.id == d.workspaceId)
+            .firstOrNull
+            ?.defaultLocale ??
+        '';
+    final line = deposit.lines.first;
+    final facts = line.commercial is CommercialLineV1 ? line.commercial! as CommercialLineV1 : null;
+    final Invoice indemnity = deposit.copyWith(
+      id: 'inv-${_money.nextInvoiceId++}',
+      number: demoDrawNumber(_money, 'invoice'),
+      issuedAt: _money.clock(),
+      lines: [
+        line.copyWith(
+          label: indemnityLineLabel(d.service.name, language: language),
+          amountCents: d.amount,
+          vatPercent: 0,
+          vatCategory: 'O',
+          // the deposit's frozen wording would print over the new label
+          text: null,
+          commercial: facts == null
+              ? null
+              : CommercialLineV1(
+                  lineId: 'indemnity-${d.bookingId}',
+                  quantity: facts.quantity,
+                  unit: facts.unit,
+                  unitPrice: CommercialUnitPrice(
+                    amount: parseCommercialDecimal(minorToText(d.amount, deposit.currency)).value!,
+                    currency: facts.unitPrice.currency,
+                    gross: true,
+                    baseQuantity: facts.unitPrice.baseQuantity,
+                  ),
+                  supply: facts.supply,
+                  amounts: CommercialAmounts(currency: facts.amounts.currency, netMinor: d.amount, taxMinor: 0,
+                      grossMinor: d.amount, rule: facts.amounts.rule),
+                  source: facts.source,
+                  itemId: facts.itemId,
+                  variantId: facts.variantId,
+                  dimensions: facts.dimensions,
+                  taxFacts: {...facts.taxFacts, 'category': 'O', 'vat_percent': 0},
+                  discount: facts.discount,
+                ),
+        ),
+      ],
+      totalCents: d.amount,
+      vatTotals: [
+        InvoiceVatTotal(percent: 0, category: 'O', grossCents: d.amount, netCents: d.amount, vatCents: 0,
+            exemptionReason: indemnityVatReason(language: language)),
+      ],
+      lineTracks: const {},
+      creditOfInvoiceId: null,
+      dueOn: demoDateOf(_money.clock()),
+    );
+    _money.invoices.insert(0, indemnity);
+    return indemnity.id;
   }
 
   /// The remainder of [d]'s appointment, held on [startsAt]: the frozen price less the deposit, one line of the
