@@ -2978,6 +2978,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 switched-on feature waits for “{feature}”} other{{count} switched-on features wait for “{feature}”}}'**
   String attentionUnblock(int count, String feature);
 
+  /// What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month\'s invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}'**
+  String attentionUnread(String part);
+
   /// #2326: attentionWaitingSince
   ///
   /// In en, this message translates to:

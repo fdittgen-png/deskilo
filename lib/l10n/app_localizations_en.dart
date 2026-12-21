@@ -1834,6 +1834,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionUnread(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'events': 'Your decisions could not be read',
+      'members': 'The people asking to join could not be read',
+      'invoicing': 'The month\'s invoicing could not be read',
+      'reversals': 'The reversed payments could not be read',
+      'features': 'The features held back could not be read',
+      'setup': 'The setup still to do could not be read',
+      'language': 'The document language could not be read',
+      'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String attentionWaitingSince(String date) {
     return 'Waiting since $date';
   }

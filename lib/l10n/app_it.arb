@@ -779,6 +779,15 @@
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
   },
+  "attentionUnread": "{part, select, events{Non è stato possibile leggere le Sue decisioni} members{Non è stato possibile leggere le richieste di adesione} invoicing{Non è stato possibile leggere la fatturazione del mese} reversals{Non è stato possibile leggere i pagamenti stornati} features{Non è stato possibile leggere le funzioni in attesa} setup{Non è stato possibile leggere la configurazione da completare} language{Non è stato possibile leggere la lingua dei documenti} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "@attentionUnread": {
+    "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "attentionWaitingSince": "In attesa dal {date}",
   "@attentionWaitingSince": {
     "description": "#2326: attentionWaitingSince"
