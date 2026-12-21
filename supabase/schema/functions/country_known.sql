@@ -8,7 +8,8 @@ CREATE OR REPLACE FUNCTION public.country_known(p_code text, p_list text)
 AS $function$
 begin
   if p_list is null or p_list not in ('operating', 'postal') then
-    raise exception 'unknown country list %', p_list using errcode = '22023';
+    perform public.refuse('DKX08', jsonb_build_object('field', 'list', 'reason', 'list_unknown'),
+      format('%s is not a country list', coalesce(p_list, 'null')));
   end if;
   -- the same rows the app's two lists are read from: no second country table
   return public.country_code_ok(p_code, false)
