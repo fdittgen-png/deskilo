@@ -15,7 +15,7 @@ import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/presentation/orders/order_header_fields.dart';
 import 'package:deskilo/features/money/presentation/report_actions.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
-import 'package:deskilo/features/money/presentation/widgets/customer_contacts_section.dart';
+import 'package:deskilo/features/money/presentation/widgets/customer_contact_erase_dialog.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_contact_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';

@@ -15,11 +15,11 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/customer_contact_commands.dart';
 import '../../domain/customer_contact.dart';
 import '../../providers/customer_contact_providers.dart';
+import 'customer_contact_erase_dialog.dart';
 
 /// What a refusal of a contact says.
 String customerContactProblemText(AppLocalizations l10n, CustomerContactProblem problem) => switch (problem) {
@@ -29,31 +29,6 @@ String customerContactProblemText(AppLocalizations l10n, CustomerContactProblem 
   CustomerContactProblem.stale => l10n.customerContactStale,
   CustomerContactProblem.failed => l10n.customerContactSaveFailed,
 };
-
-/// Asks whether the contact [name] is to be erased; true only when the person confirms.
-Future<bool> askCustomerContactErase(BuildContext context, String name) async {
-  final l10n = context.l10n;
-  final sure = await showAppDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.editorToolErase),
-      content: Text(l10n.customerContactEraseAsk(name)),
-      actions: [
-        TextButton(
-          key: const ValueKey('customer-contact-erase-keep'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('customer-contact-erase-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.editorToolErase),
-        ),
-      ],
-    ),
-  );
-  return sure ?? false;
-}
 
 /// The contacts of the customer [subjectId] of [workspaceId]; with [canManage] the doors to add, change, retire and
 /// erase them.
