@@ -30,6 +30,7 @@ final _now = DateTime.utc(2026, 9, 19, 12);
 const _subjectOf = {
   AttentionKind.money: 'service_charge',
   AttentionKind.person: 'member_join',
+  AttentionKind.work: 'quota',
   AttentionKind.month: 'expense',
   AttentionKind.instance: 'payment',
   AttentionKind.configuration: 'reservation',
@@ -125,9 +126,9 @@ void main() {
     // assertion that says so out loud.
     expect(
       AttentionKind.values.map((k) => k.name),
-      ['money', 'person', 'month', 'instance', 'configuration'],
-      reason: 'five kinds, each of them something somebody must decide '
-          'or act on. A sixth for "information" is the change this test '
+      ['money', 'person', 'work', 'month', 'instance', 'configuration'],
+      reason: 'six kinds, each of them something somebody must decide '
+          'or act on. A seventh for "information" is the change this test '
           'exists to make somebody argue for',
     );
   });
@@ -176,6 +177,46 @@ void main() {
         reason: 'camelCase is an enum name: $text',
       );
     }
+  });
+
+  testWidgets('the stock, people and assistant lines read as sentences, '
+      'and so does a part of them not read', (tester) async {
+    Attention line(AttentionKind kind, AttentionAction action, int count) =>
+        Attention(
+          kind: kind,
+          subject: action.name,
+          action: action,
+          count: count,
+        );
+    await _pump(tester, [
+      line(AttentionKind.work, AttentionAction.reorderStock, 2),
+      line(AttentionKind.work, AttentionAction.approveStockCounts, 1),
+      line(AttentionKind.work, AttentionAction.makeStockCounts, 3),
+      line(AttentionKind.work, AttentionAction.receiveTransfers, 2),
+      line(AttentionKind.person, AttentionAction.answerRightsRequests, 1),
+      line(AttentionKind.person, AttentionAction.answerLinkRequests, 2),
+      line(AttentionKind.configuration, AttentionAction.renewAssistantAccess, 1),
+      const Attention.unread('stockTransfers'),
+    ]);
+    final texts = tester
+        .widgetList<Text>(
+          find.descendant(of: find.byType(ListTile), matching: find.byType(Text)),
+        )
+        .map((t) => t.data!)
+        .toList();
+    expect(
+      texts,
+      containsAll([
+        'Order 2 items at their reorder point',
+        'Approve or reject 1 stock count',
+        'Make 3 cycle counts that are due',
+        'Receive 2 transfers on their way',
+        'Answer 1 personal data request',
+        'Confirm or refuse 2 links other businesses asked for',
+        'Your assistant access ends soon: ask for it again',
+        'The transfers on their way could not be read',
+      ]),
+    );
   });
 
   test('every event type has a label of its own', () {

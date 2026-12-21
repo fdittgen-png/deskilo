@@ -801,9 +801,21 @@
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
   },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confermare o rifiutare {count} collegamento chiesto da un'altra azienda} other{Confermare o rifiutare {count} collegamenti chiesti da altre aziende}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse"
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Rispondere a {count} richiesta sui dati personali} other{Rispondere a {count} richieste sui dati personali}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer"
+  },
   "attentionApprovePurchases": "{count, plural, one{Decidere su 1 documento d’acquisto} other{Decidere su {count} documenti d’acquisto}}",
   "@attentionApprovePurchases": {
     "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Approvare o respingere {count} conteggio di magazzino} other{Approvare o respingere {count} conteggi di magazzino}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval"
   },
   "attentionColumnAbout": "Oggetto",
   "@attentionColumnAbout": {
@@ -838,6 +850,10 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionMakeStockCounts": "{count, plural, one{Fare {count} conteggio ciclico in scadenza} other{Fare {count} conteggi ciclici in scadenza}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come"
+  },
   "attentionMatchBankLines": "{count, plural, one{Abbinare 1 movimento bancario} other{Abbinare {count} movimenti bancari}}",
   "@attentionMatchBankLines": {
     "description": "What needs you: the line for bank statement movements still waiting for a person"
@@ -850,6 +866,10 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionReceiveTransfers": "{count, plural, one{Ricevere {count} trasferimento in arrivo} other{Ricevere {count} trasferimenti in arrivo}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive"
+  },
   "attentionReconnectAccounting": "{count, plural, one{Accedere di nuovo a 1 collegamento contabile} other{Accedere di nuovo a {count} collegamenti contabili}}",
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
@@ -857,6 +877,14 @@
   "attentionRejectedEInvoices": "{count, plural, one{Correggere 1 fattura elettronica respinta} other{Correggere {count} fatture elettroniche respinte}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionRenewAssistantAccess": "Il Suo accesso agli assistenti termina presto: lo richieda di nuovo",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionReorderStock": "{count, plural, one{Ordinare {count} articolo al punto di riordino} other{Ordinare {count} articoli al punto di riordino}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order"
   },
   "attentionReviewEInvoices": "{count, plural, one{Abbinare o respingere 1 fattura elettronica del fornitore} other{Abbinare o respingere {count} fatture elettroniche del fornitore}}",
   "@attentionReviewEInvoices": {
@@ -891,6 +919,10 @@
   "attentionUnreadMoney": "{part, select, purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
+  },
+  "attentionUnreadWork": "{part, select, stockLow{Non è stato possibile leggere gli articoli da riordinare} stockCounts{Non è stato possibile leggere i conteggi da approvare} stockCountTasks{Non è stato possibile leggere i conteggi ciclici in scadenza} stockTransfers{Non è stato possibile leggere i trasferimenti in arrivo} rightsRequests{Non è stato possibile leggere le richieste sui dati personali} linkRequests{Non è stato possibile leggere le richieste di collegamento} assistantAccess{Non è stato possibile leggere il Suo accesso agli assistenti} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
   "attentionWaitingSince": "In attesa dal {date}",
   "@attentionWaitingSince": {

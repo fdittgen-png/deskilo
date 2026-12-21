@@ -1833,12 +1833,47 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Confirmer ou refuser $count liaisons demandées par d’autres entreprises',
+      one:
+          'Confirmer ou refuser $count liaison demandée par une autre entreprise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Répondre à $count demandes sur les données personnelles',
+      one: 'Répondre à $count demande sur les données personnelles',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Décider de $count documents d’achat',
       one: 'Décider de $count document d’achat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approuver ou rejeter $count inventaires',
+      one: 'Approuver ou rejeter $count inventaire',
     );
     return '$_temp0';
   }
@@ -1922,6 +1957,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faire $count comptages tournants arrivés à échéance',
+      one: 'Faire $count comptage tournant arrivé à échéance',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1955,6 +2001,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Réceptionner $count transferts en route',
+      one: 'Réceptionner $count transfert en route',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1972,6 +2029,21 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Corriger $count factures électroniques rejetées',
       one: 'Corriger $count facture électronique rejetée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Votre accès aux assistants prend bientôt fin : demandez-le à nouveau';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Commander $count articles à leur seuil de réapprovisionnement',
+      one: 'Commander $count article à son seuil de réapprovisionnement',
     );
     return '$_temp0';
   }
@@ -2063,6 +2135,22 @@ class AppLocalizationsFr extends AppLocalizations {
           'Les mouvements bancaires à rapprocher n’ont pas pu être lus',
       'vatReturns': 'Les déclarations de TVA n’ont pas pu être lues',
       'accountingConnections': 'Les liaisons comptables n’ont pas pu être lues',
+      'other': 'Une partie de cette liste n’a pas pu être lue',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'Les articles à commander n’ont pas pu être lus',
+      'stockCounts': 'Les inventaires à approuver n’ont pas pu être lus',
+      'stockCountTasks': 'Les comptages tournants dus n’ont pas pu être lus',
+      'stockTransfers': 'Les transferts en route n’ont pas pu être lus',
+      'rightsRequests':
+          'Les demandes sur les données personnelles n’ont pas pu être lues',
+      'linkRequests': 'Les demandes de liaison n’ont pas pu être lues',
+      'assistantAccess': 'Votre accès aux assistants n’a pas pu être lu',
       'other': 'Une partie de cette liste n’a pas pu être lue',
     });
     return '$_temp0';

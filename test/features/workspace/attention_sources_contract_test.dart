@@ -13,24 +13,38 @@ import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/features/auth/domain/database_capabilities.dart';
+import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/mcp/domain/mcp_access_status.dart';
+import 'package:deskilo/features/mcp/domain/mcp_context.dart';
+import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_target.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
+import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
+import 'package:deskilo/features/profile/application/privacy_admin.dart';
+import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
+import 'package:deskilo/features/stock/domain/stock_operations.dart';
+import 'package:deskilo/features/stock/domain/stock_reorder.dart';
+import 'package:deskilo/features/stock/domain/stock_reversals.dart';
+import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -394,7 +408,228 @@ final _fixtures = <String, _Fixture>{
       ),
     ],
   ),
+  'stockLow': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      stockLowProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            StockLowRow(
+              pointId: 'point-$i',
+              itemId: 'item-$i',
+              itemName: 'Item $i',
+              unit: 'pcs',
+              siteId: 'site-1',
+              siteCode: 'A',
+              onHand: ExactQuantity.parse('1'),
+              reorderPoint: ExactQuantity.parse('5'),
+              since: _since(i),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'stockCounts': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      stockCountsProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, state) in [
+            for (var i = 0; i < n; i++) StockCountState.recorded,
+            // Decided already: not waiting.
+            StockCountState.applied,
+            StockCountState.rejected,
+          ].indexed)
+            StockCountRow(
+              countId: 'count-$i',
+              itemId: 'item-$i',
+              locationId: 'place-1',
+              observed: ExactQuantity.parse('4'),
+              baseline: ExactQuantity.parse('5'),
+              state: state,
+              stale: false,
+              authorMemberId: 'member-1',
+            ),
+        ],
+      ),
+    ],
+  ),
+  'stockCountTasks': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      stockCountTasksProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++) _countTask('task-$i', daysAgo: i + 1),
+          // Not yet due, and done already: neither waits.
+          _countTask('task-later', daysAgo: -30),
+          _countTask(
+            'task-done',
+            daysAgo: 9,
+            state: CountTaskState.complete,
+          ),
+        ],
+      ),
+    ],
+  ),
+  'stockTransfers': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      openTransfersProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            StockTransfer(
+              id: 'transfer-$i',
+              fromLocationId: 'place-1',
+              fromCode: 'A',
+              toLocationId: 'place-2',
+              toCode: 'B',
+              status: i.isEven ? 'loaded' : 'partly_received',
+              loadedAt: _since(i),
+              revision: 1,
+              lines: const [],
+            ),
+        ],
+      ),
+    ],
+  ),
+  'rightsRequests': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      workspaceRightsRequestsProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, status) in [
+            for (var i = 0; i < n; i++)
+              if (i.isEven) 'received' else 'extended',
+            // Answered: not waiting, though it is the oldest.
+            'completed',
+          ].indexed)
+            RightsRequest(
+              id: 'request-$i',
+              workspaceId: 'ws-1',
+              memberId: 'member-$i',
+              kind: 'access',
+              status: status,
+              receivedAt: status == 'completed' ? _since(20) : _since(i),
+              dueOn: _now.add(Duration(days: 30 - i)),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'linkRequests': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      // The things waiting are split over the two lists of the page, and
+      // each list holds one already confirmed.
+      askedBillingPartyLinksProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, state) in [
+            for (var i = 0; i < n; i += 2) BillingPartyLinkState.requested,
+            BillingPartyLinkState.confirmed,
+          ].indexed)
+            AskedBillingPartyLink(
+              id: 'customer-link-$i',
+              seller: 'Seller',
+              customer: 'Customer $i',
+              state: state,
+              requestedAt: state == BillingPartyLinkState.requested
+                  ? _since(2 * i)
+                  : _since(20),
+            ),
+        ],
+      ),
+      askedPartyLinksProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, state) in [
+            for (var i = 1; i < n; i += 2) BillingPartyLinkState.requested,
+            BillingPartyLinkState.confirmed,
+          ].indexed)
+            AskedPartyLink(
+              id: 'party-link-$i',
+              kind: PartyLinkKind.teacher,
+              host: 'Host',
+              subject: 'Teacher $i',
+              state: state,
+              requestedAt: state == BillingPartyLinkState.requested
+                  ? _since(2 * i + 1)
+                  : _since(20),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'assistantAccess': _Fixture(_Shape.single, aged: false, (n) {
+    const scope = McpContextRef(
+      installationId: 'install-1',
+      account: 'user-1',
+      workspaceId: 'ws-1',
+    );
+    return [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      currentMcpContextProvider.overrideWith((ref) async => scope),
+      mcpAccessStatusProvider.overrideWith(
+        (ref, context) async => McpAccessStatus(
+          context: context,
+          identity: McpIdentityState.verified,
+          eligibility: McpEligibilityState.approved,
+          exposure: McpExposureState.exposed,
+          role: McpRoleState.allowed,
+          consent: McpConsentState.current,
+          backend: McpBackendState.available,
+        ),
+      ),
+      // Ending within the warning days when it waits, far ahead when not.
+      myDatabaseCapabilitiesProvider.overrideWith(
+        (ref) async => DatabaseCapabilities(
+          eligibility: McpEligibility.eligible,
+          eligibleUntil: kTestNow.add(Duration(days: n > 0 ? 5 : 90)),
+        ),
+      ),
+    ];
+  }),
 };
+
+/// An open cycle count task due [daysAgo] days before today (a negative
+/// number: due later), on the day of the tests' clock.
+CountTaskSummary _countTask(
+  String id, {
+  required int daysAgo,
+  CountTaskState state = CountTaskState.open,
+}) {
+  final today = kTestNow;
+  final due = DateTime(today.year, today.month, today.day - daysAgo);
+  return CountTaskSummary(
+    taskId: id,
+    planId: 'plan-1',
+    planName: 'Weekly',
+    dueOn: due.toIso8601String().substring(0, 10),
+    state: state,
+    lines: 4,
+    pending: 4,
+  );
+}
 
 /// Every source the app registers, as the test helpers wire them.
 List<AttentionSource> _registered() {
@@ -603,6 +838,75 @@ void main() {
       });
     });
   }
+
+  test('a late check-in to decide is said as a decision, with no source of '
+      'its own', () async {
+    final events = _registered().firstWhere((s) => s.id == 'events');
+    final lines = await _linesOf(
+      events,
+      [
+        ...standardTestOverrides(
+          workspace: FakeWorkspaceRepository.withWorkspace(),
+        ),
+        myPendingEventsProvider.overrideWith(
+          (ref) async => [
+            WorkspaceEvent(
+              id: 'late-1',
+              workspaceId: 'ws-1',
+              type: EventType.sessionLateCheckIn,
+              action: EventAction.created,
+              actorMemberId: 'member-1',
+              subjectMemberId: 'member-1',
+              payload: const {},
+              status: EventStatus.pending,
+              createdAt: _since(0),
+            ),
+          ],
+        ),
+      ],
+      features: _everything,
+      held: _allRights,
+    );
+    expect(lines, hasLength(1));
+    expect(lines.single.action, AttentionAction.decide);
+    expect(lines.single.subject, EventType.sessionLateCheckIn.dbName);
+  });
+
+  test('one cycle count due opens that task, and the line is due on its '
+      'day', () async {
+    final tasks = _registered().firstWhere((s) => s.id == 'stockCountTasks');
+    final lines = await _linesOf(
+      tasks,
+      [
+        ...standardTestOverrides(
+          workspace: FakeWorkspaceRepository.withWorkspace(),
+        ),
+        stockCountTasksProvider.overrideWith(
+          (ref, id) async => [_countTask('task-1', daysAgo: 2)],
+        ),
+      ],
+      features: _everything,
+      held: _allRights,
+    );
+    final today = kTestNow;
+    expect(lines.single.route, '/stock/cycle-counts/task-1');
+    expect(
+      lines.single.dueOn,
+      DateTime(today.year, today.month, today.day - 2),
+    );
+  });
+
+  test('the personal data requests are due on the earliest answer owed', () async {
+    final requests = _registered().firstWhere((s) => s.id == 'rightsRequests');
+    final lines = await _linesOf(
+      requests,
+      _fixtures['rightsRequests']!.scope(3),
+      features: _everything,
+      held: _allRights,
+    );
+    // Request 2 is owed soonest: 30 - 2 days from now.
+    expect(lines.single.dueOn, _now.add(const Duration(days: 28)));
+  });
 }
 
 /// Opens [route] in the app for a member holding the everyday permissions

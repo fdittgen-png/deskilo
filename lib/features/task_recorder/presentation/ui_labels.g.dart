@@ -8762,6 +8762,7 @@ Map<String, _Getter> _part16() => {
   'appChannelAndroidPlay': (l) => l.appChannelAndroidPlay,
   'appointmentAnyone': (l) => l.appointmentAnyone,
   'assistantSetupActorYou': (l) => l.assistantSetupActorYou,
+  'attentionRenewAssistantAccess': (l) => l.attentionRenewAssistantAccess,
   'availabilityGranularity60': (l) => l.availabilityGranularity60,
   'availabilityLastOpenDay': (l) => l.availabilityLastOpenDay,
   'availabilityOutcomeIndicative': (l) => l.availabilityOutcomeIndicative,

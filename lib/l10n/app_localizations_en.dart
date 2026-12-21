@@ -1811,12 +1811,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirm or refuse $count links other businesses asked for',
+      one: 'Confirm or refuse 1 link another business asked for',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Answer $count personal data requests',
+      one: 'Answer 1 personal data request',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Decide on $count purchase documents',
       one: 'Decide on 1 purchase document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approve or reject $count stock counts',
+      one: 'Approve or reject 1 stock count',
     );
     return '$_temp0';
   }
@@ -1900,6 +1933,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Make $count cycle counts that are due',
+      one: 'Make 1 cycle count that is due',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1933,6 +1977,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Receive $count transfers on their way',
+      one: 'Receive 1 transfer on its way',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1950,6 +2005,21 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Correct $count rejected e-invoices',
       one: 'Correct 1 rejected e-invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Your assistant access ends soon: ask for it again';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Order $count items at their reorder point',
+      one: 'Order 1 item at its reorder point',
     );
     return '$_temp0';
   }
@@ -2039,6 +2109,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'bankLines': 'The bank movements to match could not be read',
       'vatReturns': 'The VAT returns could not be read',
       'accountingConnections': 'The accounting connections could not be read',
+      'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'The goods to reorder could not be read',
+      'stockCounts': 'The stock counts to approve could not be read',
+      'stockCountTasks': 'The cycle counts due could not be read',
+      'stockTransfers': 'The transfers on their way could not be read',
+      'rightsRequests': 'The personal data requests could not be read',
+      'linkRequests': 'The link requests could not be read',
+      'assistantAccess': 'Your assistant access could not be read',
       'other': 'A part of this list could not be read',
     });
     return '$_temp0';

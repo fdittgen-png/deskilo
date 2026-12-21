@@ -1827,12 +1827,47 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Verknüpfungen bestätigen oder ablehnen, die andere Unternehmen angefragt haben',
+      one:
+          '$count Verknüpfung bestätigen oder ablehnen, die ein anderes Unternehmen angefragt hat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen zu personenbezogenen Daten beantworten',
+      one: '$count Anfrage zu personenbezogenen Daten beantworten',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Über $count Einkaufsbelege entscheiden',
       one: 'Über 1 Einkaufsbeleg entscheiden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bestandszählungen genehmigen oder ablehnen',
+      one: '$count Bestandszählung genehmigen oder ablehnen',
     );
     return '$_temp0';
   }
@@ -1916,6 +1951,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fällige Stichtagszählungen durchführen',
+      one: '$count fällige Stichtagszählung durchführen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1949,6 +1995,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Umlagerungen unterwegs annehmen',
+      one: '$count Umlagerung unterwegs annehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1966,6 +2023,21 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count abgelehnte E-Rechnungen korrigieren',
       one: '1 abgelehnte E-Rechnung korrigieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Ihr Assistentenzugang endet bald: beantragen Sie ihn erneut';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel am Meldebestand bestellen',
+      one: '$count Artikel am Meldebestand bestellen',
     );
     return '$_temp0';
   }
@@ -2059,6 +2131,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'vatReturns': 'Die Umsatzsteuererklärungen konnten nicht gelesen werden',
       'accountingConnections':
           'Die Buchhaltungsverbindungen konnten nicht gelesen werden',
+      'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'Die nachzubestellenden Artikel konnten nicht gelesen werden',
+      'stockCounts':
+          'Die zu genehmigenden Zählungen konnten nicht gelesen werden',
+      'stockCountTasks':
+          'Die fälligen Stichtagszählungen konnten nicht gelesen werden',
+      'stockTransfers':
+          'Die Umlagerungen unterwegs konnten nicht gelesen werden',
+      'rightsRequests': 'Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden',
+      'linkRequests': 'Die Verknüpfungsanfragen konnten nicht gelesen werden',
+      'assistantAccess': 'Ihr Assistentenzugang konnte nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
     });
     return '$_temp0';

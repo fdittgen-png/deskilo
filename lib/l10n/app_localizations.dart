@@ -2971,11 +2971,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Admit 1 person asking to join} other{Admit {count} people asking to join}}'**
   String attentionAdmit(int count);
 
+  /// What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm or refuse 1 link another business asked for} other{Confirm or refuse {count} links other businesses asked for}}'**
+  String attentionAnswerLinkRequests(int count);
+
+  /// What needs you: the line for data-subject requests (access, erasure...) the business has to answer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Answer 1 personal data request} other{Answer {count} personal data requests}}'**
+  String attentionAnswerRightsRequests(int count);
+
   /// What needs you: the line for purchase documents waiting for my approval
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Decide on 1 purchase document} other{Decide on {count} purchase documents}}'**
   String attentionApprovePurchases(int count);
+
+  /// What needs you: the line for stock counts recorded and waiting for approval
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}'**
+  String attentionApproveStockCounts(int count);
 
   /// Column of what a pending decision is about and since when (#4795)
   ///
@@ -3031,6 +3049,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}'**
   String attentionKeepOriginals(int count);
 
+  /// What needs you: the line for cycle counts whose due day has come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}'**
+  String attentionMakeStockCounts(int count);
+
   /// What needs you: the line for bank statement movements still waiting for a person
   ///
   /// In en, this message translates to:
@@ -3049,6 +3073,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Pay out 1 refund} other{Pay out {count} refunds}}'**
   String attentionPayOutRefunds(int count);
 
+  /// What needs you: the line for stock transfers on their way, to receive
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Receive 1 transfer on its way} other{Receive {count} transfers on their way}}'**
+  String attentionReceiveTransfers(int count);
+
   /// What needs you: the line for accounting connections that need signing in again
   ///
   /// In en, this message translates to:
@@ -3060,6 +3090,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}'**
   String attentionRejectedEInvoices(int count);
+
+  /// What needs you: the line saying my approved assistant access ends soon and should be asked for again
+  ///
+  /// In en, this message translates to:
+  /// **'Your assistant access ends soon: ask for it again'**
+  String get attentionRenewAssistantAccess;
+
+  /// What needs you: the line for goods at or below their reorder point, to order
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Order 1 item at its reorder point} other{Order {count} items at their reorder point}}'**
+  String attentionReorderStock(int count);
 
   /// What needs you: the line for supplier e-invoices received, to match or reject
   ///
@@ -3108,6 +3150,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
+
+  /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
+  String attentionUnreadWork(String part);
 
   /// #2326: attentionWaitingSince
   ///

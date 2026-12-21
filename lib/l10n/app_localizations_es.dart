@@ -1826,12 +1826,45 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmar o rechazar $count vínculos que pidieron otras empresas',
+      one: 'Confirmar o rechazar $count vínculo que pidió otra empresa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Responder a $count solicitudes sobre datos personales',
+      one: 'Responder a $count solicitud sobre datos personales',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Decidir sobre $count documentos de compra',
       one: 'Decidir sobre 1 documento de compra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aprobar o rechazar $count recuentos de existencias',
+      one: 'Aprobar o rechazar $count recuento de existencias',
     );
     return '$_temp0';
   }
@@ -1915,6 +1948,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hacer $count recuentos cíclicos pendientes',
+      one: 'Hacer $count recuento cíclico pendiente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1948,6 +1992,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recibir $count traspasos en camino',
+      one: 'Recibir $count traspaso en camino',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1965,6 +2020,21 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Corregir $count facturas electrónicas rechazadas',
       one: 'Corregir 1 factura electrónica rechazada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Su acceso a los asistentes termina pronto: vuelva a solicitarlo';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pedir $count artículos en su punto de pedido',
+      one: 'Pedir $count artículo en su punto de pedido',
     );
     return '$_temp0';
   }
@@ -2057,6 +2127,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'vatReturns': 'No se han podido leer las declaraciones de IVA',
       'accountingConnections': 'No se han podido leer las conexiones contables',
       'other': 'No se ha podido leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'No se pudieron leer los artículos que pedir',
+      'stockCounts': 'No se pudieron leer los recuentos que aprobar',
+      'stockCountTasks':
+          'No se pudieron leer los recuentos cíclicos pendientes',
+      'stockTransfers': 'No se pudieron leer los traspasos en camino',
+      'rightsRequests':
+          'No se pudieron leer las solicitudes sobre datos personales',
+      'linkRequests': 'No se pudieron leer las solicitudes de vínculo',
+      'assistantAccess': 'No se pudo leer su acceso a los asistentes',
+      'other': 'No se pudo leer una parte de esta lista',
     });
     return '$_temp0';
   }
