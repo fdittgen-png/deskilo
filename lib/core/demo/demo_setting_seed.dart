@@ -47,4 +47,13 @@ const List<SettingVersion> demoSettingSeed = [
     value: 'studio',
     validFrom: 'v1',
   ),
+  // The reference business, whose massage asks a deposit, keeps a deposit forfeited on a late cancellation or a
+  // missed appointment as invoiced: the owner's choice, so the Demo shows a kept deposit.
+  SettingVersion(
+    scope: SettingScope.workspace,
+    workspaceId: demoFirstSpaceId,
+    key: 'sessions.kept_deposit_treatment',
+    value: 'kept_invoiced',
+    validFrom: 'v1',
+  ),
 ];
