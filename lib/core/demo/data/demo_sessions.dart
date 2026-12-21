@@ -28,11 +28,10 @@ import 'demo_session_clients.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
-/// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
-List<Override> demoSessionOverrides(
-  DemoMoney Function(Ref ref) money,
-  String? Function(Ref ref) zone,
-) => [
+/// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
+/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen).
+List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
+    Future<String> Function(Ref ref, String workspaceId) keptTreatment) => [
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
@@ -54,8 +53,8 @@ List<Override> demoSessionOverrides(
   sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
   sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
-  appointmentPortProvider.overrideWith(
-      (ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),
+  appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref),
+      money(ref).clock))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
       returning: demoReturningClients(money(ref).clock(), SessionClient.new))),

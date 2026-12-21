@@ -6,8 +6,9 @@
 // already holds as many unpaid deposits as the business allows. Booked, the time is held for the hold's length and the
 // deposit invoiced as one standalone line; paid in full, the appointment is booked; still unpaid when the hold ends,
 // the invoice is credited in full, the booking cancelled and the time free again. Settled or lapsed when the
-// appointments are next read, as the server's job and its settlement trigger do. The booking itself is the caller's
-// ([DemoAppointments]): it is told when a booking is held, paid or lapsed.
+// appointments are next read, as the server's job and its settlement trigger do; what becomes of a paid deposit
+// afterwards is [DemoDepositOutcomes]'. The booking itself is the caller's ([DemoAppointments]): its state is written in
+// the book of sessions, and the caller is told when an appointment's time is freed.
 import 'dart:convert' show jsonEncode;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show creditableLines;
@@ -18,14 +19,14 @@ import '../../codes/dk_code.dart';
 import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../data/demo_money.dart';
-import '../data/demo_sessions.dart' show demoSessionRefusal;
+import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
+import 'demo_deposit_outcomes.dart';
 import 'demo_session_facts.dart' show demoNextFreeCount;
 
-/// What a service asks as a deposit: its price, its own share (null: the business's), its name and VAT rate.
-typedef DepositAsked = ({String id, String name, int price, int? percent, String? vatRateId});
+export 'demo_deposit_outcomes.dart' show DemoDepositOutcome, DepositAsked;
 
 /// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults
 /// filled in.
@@ -75,19 +76,28 @@ enum DemoDepositRefusal {
   final String wire;
 }
 
-/// A Demo appointment held while its deposit is paid.
-typedef _Hold = ({String workspaceId, String sessionId, String bookingId, String memberId, String invoiceId,
-    DateTime until});
+/// A Demo appointment held while its deposit is paid: its deposit, and until when it is held.
+typedef _Hold = ({DemoDeposit deposit, DateTime until});
 
+/// The deposits of the Demo's appointments, from the hold to what becomes of them; [DemoAppointments] asks for one on
+/// booking, moves it with its appointment and has it followed whenever the appointments are read.
 class DemoAppointmentDeposits {
-  DemoAppointmentDeposits(this._money, {required this.held, required this.paid, required this.lapsed});
+  /// Over [_money]'s invoices and [book]'s bookings; [restate] writes a booking's state (by its wire word: `held`,
+  /// `booked`, `cancelled`) in the book; [freed] gives an appointment's session time back once its hold lapsed or it
+  /// was cancelled.
+  DemoAppointmentDeposits(this._money, DemoSessionBooking book, {required this.restate, required this.freed})
+      : outcomes = DemoDepositOutcomes(_money, book, freed: freed);
 
   final DemoMoney _money;
 
-  /// The booking [bookingId] is held, then paid (booked), or lapsed (cancelled, its session's time freed).
-  final void Function(String bookingId) held;
-  final void Function(String bookingId) paid;
-  final void Function(String bookingId, String sessionId) lapsed;
+  /// Writes the state named by its wire word on a booking of the book.
+  final void Function(String bookingId, String wire) restate;
+
+  /// Called with the session of an appointment whose time is free again.
+  final void Function(String sessionId) freed;
+
+  /// What becomes of each deposit once it is paid.
+  final DemoDepositOutcomes outcomes;
   final List<_Hold> _holds = [];
 
   /// How many unpaid deposits a person may hold at a time.
@@ -117,7 +127,7 @@ class DemoAppointmentDeposits {
     }
     final deadline = startsAt.subtract(const Duration(hours: SettingDefaults.sessionsCancelDeadlineHours));
     if (_holdEnd().isAfter(deadline)) return (amount: amount, refusal: DemoDepositRefusal.tooLate);
-    if (_holds.where((h) => h.memberId == memberId).length >= maxUnpaid) {
+    if (_holds.where((h) => h.deposit.memberId == memberId).length >= maxUnpaid) {
       return (amount: amount, refusal: DemoDepositRefusal.pending);
     }
     return (amount: amount, refusal: null);
@@ -159,49 +169,60 @@ class DemoAppointmentDeposits {
     final issued = await commands.issue(
         workspaceId: workspaceId, draftId: saved.draftId, revision: saved.revision, requestId: 'deposit-$bookingId');
     final until = _holdEnd();
-    held(bookingId);
-    _holds.add((workspaceId: workspaceId, sessionId: sessionId, bookingId: bookingId, memberId: memberId,
-        invoiceId: issued.invoiceId, until: until));
+    restate(bookingId, 'held');
+    _holds.add((deposit: (workspaceId: workspaceId, sessionId: sessionId, bookingId: bookingId, memberId: memberId,
+        invoiceId: issued.invoiceId, number: issued.number ?? '', amount: amount, service: service), until: until));
     return (until: until, invoiceId: issued.invoiceId, number: issued.number ?? '', amount: amount,
         currency: commands.currency);
   }
 
-  /// #3637 -- the hold of [bookingId], moved with its appointment to [sessionId] and [newBookingId]: the same invoice,
-  /// held until the same moment; null when the deposit is paid (nothing is held) or none was asked.
+  /// #3637 -- the deposit of [bookingId], moved with its appointment to [sessionId] and [newBookingId]: unpaid, the same
+  /// invoice held until the same moment, which is answered; paid, it waits for the new appointment as it did for the
+  /// old one, and null is answered (nothing is held), as it is when none was asked.
   DateTime? moved(String bookingId, {required String sessionId, required String newBookingId}) {
-    final h = _holds.where((h) => h.bookingId == bookingId).firstOrNull;
-    if (h == null) return null;
+    final h = _holds.where((h) => h.deposit.bookingId == bookingId).firstOrNull;
+    if (h == null) {
+      outcomes.moved(bookingId, sessionId: sessionId, newBookingId: newBookingId);
+      return null;
+    }
+    final d = h.deposit;
     _holds
       ..remove(h)
-      ..add((workspaceId: h.workspaceId, sessionId: sessionId, bookingId: newBookingId, memberId: h.memberId,
-          invoiceId: h.invoiceId, until: h.until));
-    held(newBookingId);
+      ..add((deposit: (workspaceId: d.workspaceId, sessionId: sessionId, bookingId: newBookingId,
+          memberId: d.memberId, invoiceId: d.invoiceId, number: d.number, amount: d.amount, service: d.service),
+          until: h.until));
+    restate(newBookingId, 'held');
     return h.until;
   }
 
-  /// Each held appointment whose deposit invoice is paid in full is booked; each whose hold ended unpaid is credited,
-  /// cancelled and freed.
+  /// Each held appointment whose deposit invoice is paid in full is booked and its deposit handed to [outcomes]; each
+  /// whose hold ended unpaid is credited, cancelled and freed. Then each paid deposit whose appointment is over or
+  /// cancelled is concluded.
   Future<void> follow() async {
     for (final h in [..._holds]) {
-      final match = _money.invoiceMatchesStore[h.invoiceId];
-      final invoice = _money.invoices.where((i) => i.id == h.invoiceId).firstOrNull;
+      final d = h.deposit;
+      final match = _money.invoiceMatchesStore[d.invoiceId];
+      final invoice = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
       if (invoice != null && match != null && match.status == 'confirmed' && match.paidCents >= invoice.totalCents) {
-        paid(h.bookingId);
+        restate(d.bookingId, 'booked');
         _holds.remove(h);
+        outcomes.paid(d);
       } else if (!_money.clock().isBefore(h.until)) {
         if (invoice != null) {
           await _money.standaloneInvoiceCommands.issueCreditNote(
-            workspaceId: h.workspaceId,
-            invoiceId: h.invoiceId,
-            requestId: 'deposit-lapse-${h.bookingId}',
+            workspaceId: d.workspaceId,
+            invoiceId: d.invoiceId,
+            requestId: 'deposit-lapse-${d.bookingId}',
             lines: [
               for (final c in creditableLines(invoice, _money.invoices)) (lineId: c.lineId, quantity: c.left.text),
             ],
           );
         }
-        lapsed(h.bookingId, h.sessionId);
+        restate(d.bookingId, 'cancelled');
+        freed(d.sessionId);
         _holds.remove(h);
       }
     }
+    await outcomes.follow();
   }
 }
