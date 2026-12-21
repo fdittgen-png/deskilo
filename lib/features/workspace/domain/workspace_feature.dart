@@ -476,8 +476,7 @@ enum WorkspaceFeature {
 const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest, ...shellFeatureManifest, ...recordsFeatureManifest};
 
 /// #2566 — a flag nobody has chosen is what a NEW workspace stores for it: a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
-bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>
-    entry.tier == FeatureTier.core && entry.defaultOn;
+bool _unchosenFeatureIsOn(FeatureManifestEntry entry) => entry.tier == FeatureTier.core && entry.defaultOn;
 
 /// #2566 — the platform flags registered on by default (what an absent key used to resolve to); the demo and the server choice state them.
 Map<String, bool> get platformFeaturesOnByDefault => {
