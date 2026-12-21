@@ -22617,6 +22617,14 @@
   "@featureNumberSequencesDesc": {
     "description": "#925 number sequences: featureNumberSequencesDesc"
   },
+  "featureOneTimeCustomersDesc": "An order for someone met once: you enter the customer's name and address on the order itself. The order makes the customer, who is delivered and invoiced like any other and stays out of the customer list until you keep them.",
+  "@featureOneTimeCustomersDesc": {
+    "description": "what the feature switch for one-time customers does, on the features page"
+  },
+  "featureOneTimeCustomersTitle": "One-time customers",
+  "@featureOneTimeCustomersTitle": {
+    "description": "the name of the feature switch: orders for customers met once, entered on the order itself"
+  },
   "featureOnlinePayments": "Online payments",
   "@featureOnlinePayments": {
     "description": "Feature switch: members pay their bill through a payment provider (0043)"
@@ -41182,6 +41190,30 @@
   "orderNotAllowedAction": "You may not do this with orders in this business.",
   "@orderNotAllowedAction": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderOneTimeCustomer": "One-time customer",
+  "@orderOneTimeCustomer": {
+    "description": "the switch of the order editor that replaces the customer picker by the customer's name and address, and the line on an order's page whose customer was made by the order"
+  },
+  "orderOneTimeCustomerHelper": "Enter the customer on the order. They stay out of the customer list until you keep them.",
+  "@orderOneTimeCustomerHelper": {
+    "description": "under the one-time customer switch of the order editor: what it does"
+  },
+  "orderOneTimeFact": "the one-time customer, who needs a name or a company",
+  "@orderOneTimeFact": {
+    "description": "a fact the server names when an order is refused: the one-time customer entered on it, which needs a name or a company"
+  },
+  "orderOneTimeKeep": "Keep as a customer",
+  "@orderOneTimeKeep": {
+    "description": "the button on an order's page that makes its one-time customer a regular customer of the list"
+  },
+  "orderOneTimeKeepFailed": "The customer could not be kept. Try again.",
+  "@orderOneTimeKeepFailed": {
+    "description": "said on an order's page when keeping its one-time customer did not work"
+  },
+  "orderOneTimeKept": "The customer is now in the customer list.",
+  "@orderOneTimeKept": {
+    "description": "said on an order's page once its one-time customer was kept"
   },
   "orderOrderedOnLine": "Ordered on {date}",
   "@orderOrderedOnLine": {

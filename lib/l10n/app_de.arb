@@ -9860,6 +9860,8 @@
   "@featureNumberSequencesDesc": {
     "description": "#925 number sequences: featureNumberSequencesDesc"
   },
+  "featureOneTimeCustomersDesc": "Ein Auftrag für jemanden, den Sie nur einmal treffen: Sie geben Namen und Adresse des Kunden direkt im Auftrag ein. Der Auftrag legt den Kunden an, der wie jeder andere beliefert und abgerechnet wird und nicht in der Kundenliste erscheint, bis Sie ihn behalten.",
+  "featureOneTimeCustomersTitle": "Einmalkunden",
   "featureOnlinePayments": "Online-Zahlungen",
   "featureOnlinePaymentsDesc": "Mitglieder zahlen ihre Rechnung online (PayPal). Erfordert die Einrichtung des Zahlungsanbieters auf dem Server.",
   "featureOptInAlsoOn": "{count, plural, one{Wird ebenfalls eingeschaltet, weil benötigt: {features}} other{Werden ebenfalls eingeschaltet, weil benötigt ({count}): {features}}}",
@@ -17564,6 +17566,12 @@
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
+  "orderOneTimeCustomer": "Einmalkunde",
+  "orderOneTimeCustomerHelper": "Geben Sie den Kunden im Auftrag ein. Er erscheint nicht in der Kundenliste, bis Sie ihn behalten.",
+  "orderOneTimeFact": "den Einmalkunden, der einen Namen oder eine Firma braucht",
+  "orderOneTimeKeep": "Als Kunden behalten",
+  "orderOneTimeKeepFailed": "Der Kunde konnte nicht behalten werden. Versuchen Sie es erneut.",
+  "orderOneTimeKept": "Der Kunde steht jetzt in der Kundenliste.",
   "orderOrderedOnLine": "Bestellt am {date}",
   "orderPageTitle": "Auftrag {number}",
   "orderPaymentMethodFact": "die Zahlungsart, die eine der Zahlungsarten der Liste ist",

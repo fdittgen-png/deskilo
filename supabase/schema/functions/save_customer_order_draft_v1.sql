@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb, p_one_time_party jsonb DEFAULT NULL::jsonb, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -14,8 +14,48 @@ declare
   v_header jsonb;
   v_on date;
   v_chk text[];
+  v_party jsonb := nullif(p_one_time_party, 'null'::jsonb);
+  v_made jsonb;
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
+  if v_party is not null then
+    if public.feature_effective(p_workspace_id, 'oneTimeCustomers') is not true then
+      raise exception 'one-time customers are not switched on in this business' using errcode = 'DKQ10';
+    end if;
+    if jsonb_typeof(v_party) <> 'object' then
+      raise exception 'a one-time customer is a party of named fields' using errcode = 'DKQ06', detail = 'one_time_party';
+    end if;
+    if p_order_id is null then
+      if p_subject is not null then
+        raise exception 'an order names a customer or a one-time customer, not both' using errcode = 'DKQ06',
+          detail = 'one_time_party';
+      end if;
+      -- the save's request id makes the customer once: a retry after a lost answer finds the same row; the order is
+      -- then the customer's as though it had been named
+      v_made := public.billing_customer_create_once(p_workspace_id, v_party, p_request_id);
+      p_subject := (v_made ->> 'id')::uuid;
+      update public.members set one_time = true
+       where id = p_subject and workspace_id = p_workspace_id and status = 'customer' and not one_time
+         and not coalesce((v_made ->> 'replayed')::boolean, false);
+      -- the request already made its order: that order is the answer, as it was the first time
+      select * into v_o from public.customer_orders where workspace_id = p_workspace_id and subject_member_id = p_subject;
+      if v_o.id is not null then
+        select * into v_rev from public.customer_order_revisions r
+         where r.order_id = v_o.id order by r.revision desc limit 1;
+        return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
+                                  'replayed', true);
+      end if;
+    elsif p_subject is null then
+      -- a later save of the draft may send the party alone: the order names its customer
+      select o.subject_member_id into p_subject from public.customer_orders o
+       where o.id = p_order_id and o.workspace_id = p_workspace_id;
+    end if;
+  elsif p_order_id is null and exists (select 1 from public.members m
+                                        where m.id = p_subject and m.workspace_id = p_workspace_id and m.one_time) then
+    -- a customer met once has its one order until the seller keeps it
+    raise exception 'a one-time customer is named by its own order only' using errcode = 'DKQ03',
+      detail = 'one_time_customer';
+  end if;
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
   v_header := public.customer_order_header_clean(p_workspace_id, p_header);
@@ -73,6 +113,20 @@ begin
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
+    end if;
+    if v_party is not null then
+      -- the party is the order's to edit only while its customer is one-time and the order was never confirmed: from
+      -- the first confirmation on, the customer's own rules apply
+      if v_o.status <> 'draft' or not exists (select 1 from public.members m where m.id = p_subject and m.one_time) then
+        raise exception 'this order may no longer change its customer''s party' using errcode = 'DKQ03',
+          detail = 'one_time_customer';
+      end if;
+      perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
+      -- a billing customer has a name or a company, edited as when it was made
+      if exists (select 1 from public.billing_parties b
+                  where b.member_id = p_subject and b.company = '' and b.first_name = '' and b.last_name = '') then
+        raise exception 'a billing customer needs a name or a company' using errcode = 'DKU03';
+      end if;
     end if;
     update public.customer_order_revisions set
       ordered_on = v_on, requested_on = p_requested_on,

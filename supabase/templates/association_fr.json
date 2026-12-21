@@ -178,6 +178,7 @@
         "nfcSeatTags": false,
         "notificationGrouping": false,
         "numberSequences": false,
+        "oneTimeCustomers": false,
         "onlinePayments": false,
         "organisation": true,
         "parking": false,

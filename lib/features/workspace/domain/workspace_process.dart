@@ -261,6 +261,8 @@ const workspaceProcesses = <WorkspaceProcess>[
             WorkspaceFeature.customerQuotes,
             // #4623 — between the offer and the invoice: what the customer ordered.
             WorkspaceFeature.salesOrders,
+            // an order for a customer met once, who is made by the order and kept out of the list
+            WorkspaceFeature.oneTimeCustomers,
             // #4178 — after the offer and the invoice: the work that is delivered.
             WorkspaceFeature.serviceFulfilment,
     ]),

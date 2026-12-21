@@ -1,0 +1,11 @@
+{
+  "@@locale": "fr",
+  "featureOneTimeCustomersTitle": "Clients occasionnels",
+  "featureOneTimeCustomersDesc": "Une commande pour une personne vue une seule fois : vous saisissez le nom et l'adresse du client sur la commande elle-même. La commande crée le client, qui est livré et facturé comme tout autre et reste hors de la liste des clients tant que vous ne le gardez pas.",
+  "orderOneTimeCustomer": "Client occasionnel",
+  "orderOneTimeCustomerHelper": "Saisissez le client sur la commande. Il reste hors de la liste des clients tant que vous ne le gardez pas.",
+  "orderOneTimeKeep": "Garder comme client",
+  "orderOneTimeKept": "Le client figure maintenant dans la liste des clients.",
+  "orderOneTimeKeepFailed": "Le client n'a pas pu être gardé. Réessayez.",
+  "orderOneTimeFact": "le client occasionnel, qui a besoin d'un nom ou d'une société"
+}

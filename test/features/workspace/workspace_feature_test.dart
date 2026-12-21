@@ -26,6 +26,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.performanceTraces,
   // #4182 — the client records of a business's customers: asked for.
   WorkspaceFeature.clientRecords,
+  // An order for a customer met once: asked for, under the sales orders.
+  WorkspaceFeature.oneTimeCustomers,
   // #2833 — the person's search of the businesses' availability: the installation's, asked for.
   WorkspaceFeature.availabilitySearch,
   WorkspaceFeature.publicListings,
@@ -361,6 +363,7 @@ void main() {
       'useCatalogue': true, // #4718
       'performanceTraces': true, // #4731
       'clientRecords': true, // #4182
+      'oneTimeCustomers': true,
       'availabilitySearch': true, // #2833
       'goodsDelivery': true,
       'standaloneInvoicing': true,

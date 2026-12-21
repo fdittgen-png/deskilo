@@ -48,6 +48,8 @@ const _switches = <WorkspaceFeature>{
   // #4623 — sales orders: their screens are where an order is taken,
   // confirmed and amended, in the money area; the switch sets nothing up.
   WorkspaceFeature.salesOrders,
+  // One-time customers: the order's editor is where one is entered; the switch sets nothing up.
+  WorkspaceFeature.oneTimeCustomers,
   // #4178 — service fulfilment: its screens are where an engagement is opened
   // and followed, in the money area; the switch sets nothing up.
   WorkspaceFeature.serviceFulfilment,

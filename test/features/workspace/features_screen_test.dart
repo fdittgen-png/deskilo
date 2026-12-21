@@ -133,7 +133,8 @@ void main() {
     // #3639 — sessionNotices: what a person who booked a session is told is asked for.
     // #3637 — sessionAppointments: the appointments in a practitioner's free time are asked for.
     // #4182 — clientRecords: keeping client records is asked for.
-    expect(onCount, featureManifest.length - 105);
+    // oneTimeCustomers: an order for a customer met once is asked for.
+    expect(onCount, featureManifest.length - 106);
   });
 
   testWidgets(

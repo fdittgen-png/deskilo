@@ -2106,6 +2106,12 @@
       "capabilities": []
     },
     {
+      "key": "oneTimeCustomers",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "onlinePayments",
       "maturity": "beta",
       "lifecycle": "active",

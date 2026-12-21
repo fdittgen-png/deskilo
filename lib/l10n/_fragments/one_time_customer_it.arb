@@ -1,0 +1,11 @@
+{
+  "@@locale": "it",
+  "featureOneTimeCustomersTitle": "Clienti occasionali",
+  "featureOneTimeCustomersDesc": "Un ordine per qualcuno incontrato una sola volta: inserisci nome e indirizzo del cliente nell'ordine stesso. L'ordine crea il cliente, che viene consegnato e fatturato come ogni altro e resta fuori dall'elenco clienti finché non lo tieni.",
+  "orderOneTimeCustomer": "Cliente occasionale",
+  "orderOneTimeCustomerHelper": "Inserisci il cliente nell'ordine. Resta fuori dall'elenco clienti finché non lo tieni.",
+  "orderOneTimeKeep": "Tieni come cliente",
+  "orderOneTimeKept": "Il cliente ora è nell'elenco clienti.",
+  "orderOneTimeKeepFailed": "Non è stato possibile tenere il cliente. Riprova.",
+  "orderOneTimeFact": "il cliente occasionale, che ha bisogno di un nome o di un'azienda"
+}

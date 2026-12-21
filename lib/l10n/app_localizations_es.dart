@@ -17182,6 +17182,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo numera cada diario sus documentos — prefijo, año o mes, dígitos, reinicio del contador — en una sola pantalla para todas las series. Los números se asignan en la base de datos, sin huecos, esté activado o no; activado, el propietario cambia el formato para lo que venga.';
 
   @override
+  String get featureOneTimeCustomersDesc =>
+      'Un pedido para alguien a quien atiende una sola vez: introduce el nombre y la dirección del cliente en el propio pedido. El pedido crea el cliente, que se entrega y factura como cualquier otro y queda fuera de la lista de clientes hasta que lo conserve.';
+
+  @override
+  String get featureOneTimeCustomersTitle => 'Clientes ocasionales';
+
+  @override
   String get featureOnlinePayments => 'Pagos en línea';
 
   @override
@@ -31393,6 +31400,27 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'No puede hacer esto con los pedidos de esta empresa.';
+
+  @override
+  String get orderOneTimeCustomer => 'Cliente ocasional';
+
+  @override
+  String get orderOneTimeCustomerHelper =>
+      'Introduzca el cliente en el pedido. Queda fuera de la lista de clientes hasta que lo conserve.';
+
+  @override
+  String get orderOneTimeFact =>
+      'el cliente ocasional, que necesita un nombre o una empresa';
+
+  @override
+  String get orderOneTimeKeep => 'Conservar como cliente';
+
+  @override
+  String get orderOneTimeKeepFailed =>
+      'No se pudo conservar el cliente. Vuelva a intentarlo.';
+
+  @override
+  String get orderOneTimeKept => 'El cliente ya está en la lista de clientes.';
 
   @override
   String orderOrderedOnLine(String date) {

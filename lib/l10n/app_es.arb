@@ -9860,6 +9860,8 @@
   "@featureNumberSequencesDesc": {
     "description": "#925 number sequences: featureNumberSequencesDesc"
   },
+  "featureOneTimeCustomersDesc": "Un pedido para alguien a quien atiende una sola vez: introduce el nombre y la dirección del cliente en el propio pedido. El pedido crea el cliente, que se entrega y factura como cualquier otro y queda fuera de la lista de clientes hasta que lo conserve.",
+  "featureOneTimeCustomersTitle": "Clientes ocasionales",
   "featureOnlinePayments": "Pagos en línea",
   "featureOnlinePaymentsDesc": "Permite a los miembros pagar su factura en línea (PayPal). Requiere configurar el proveedor de pago en el servidor.",
   "featureOptInAlsoOn": "{count, plural, one{También se activa, porque es necesario: {features}} other{También se activan, porque son necesarios ({count}): {features}}}",
@@ -17564,6 +17566,12 @@
   "orderNoCustomers": "Añada primero un cliente facturado: un pedido se toma de uno de ellos.",
   "orderNoInvoiceYet": "Un pedido confirmado no es una factura: no se debe ni se contabiliza nada hasta facturarlo.",
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
+  "orderOneTimeCustomer": "Cliente ocasional",
+  "orderOneTimeCustomerHelper": "Introduzca el cliente en el pedido. Queda fuera de la lista de clientes hasta que lo conserve.",
+  "orderOneTimeFact": "el cliente ocasional, que necesita un nombre o una empresa",
+  "orderOneTimeKeep": "Conservar como cliente",
+  "orderOneTimeKeepFailed": "No se pudo conservar el cliente. Vuelva a intentarlo.",
+  "orderOneTimeKept": "El cliente ya está en la lista de clientes.",
   "orderOrderedOnLine": "Pedido el {date}",
   "orderPageTitle": "Pedido {number}",
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",

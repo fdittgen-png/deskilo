@@ -18,7 +18,11 @@ begin
    where r.order_id = v_o.id and r.status = 'draft' order by r.revision desc limit 1;
   if v_rev.id is null then raise exception 'there is no draft to discard' using errcode = 'DKQ03'; end if;
   delete from public.customer_order_revisions where id = v_rev.id;
-  if v_o.status = 'draft' then delete from public.customer_orders where id = v_o.id; end if;
+  if v_o.status = 'draft' then
+    delete from public.customer_orders where id = v_o.id;
+    -- the customer the order made for one sale has nothing left to be the customer of
+    perform public.one_time_customer_release(p_workspace_id, v_o.subject_member_id);
+  end if;
   return jsonb_build_object('order_id', v_o.id, 'discarded', true);
 end
 $function$
