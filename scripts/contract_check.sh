@@ -93,6 +93,15 @@ AUDIT_MIN_LINES=100 \
 
 fail() { printf '%s\n' "::error::$*" >&2; exit 1; }
 
+# The readable body of every public function, one file per name (scripts/function_snapshot.py), written from the
+# replay into $OUT/functions/ (the run's artifact) and compared with the committed supabase/schema/functions/ further down.
+# Written before either comparison: a migration that changes the contract usually changes functions too, and the contract
+# failure below exits, so writing the snapshot after it left the artifact without the functions the lane has to copy.
+SNAPSHOT=supabase/schema/functions
+"${PSQL_BIN:-psql}" "$DB_URL" -v ON_ERROR_STOP=1 -At -c "$(python3 "$HERE/function_snapshot.py" sql)" > "$OUT/functions.json" \
+  || fail "the function bodies were not read from the replay"
+python3 "$HERE/function_snapshot.py" write "$OUT/functions.json" "$OUT/functions" || fail "the function snapshot was not written"
+
 if [ ! -s "$COMMITTED" ] || ! grep -qv '^#' "$COMMITTED"; then
   fail "$COMMITTED is empty — download this run's quality-database artifact and commit report/contract.txt as $COMMITTED"
 fi
@@ -102,13 +111,8 @@ if ! diff -u <(grep -v '^#' "$COMMITTED") <(grep -v '^#' "$OUT/contract.txt"); t
 fi
 echo "contract: committed file equals the replay"
 
-# #4397 (part 2) -- the readable body of every public function, one file per name (scripts/function_snapshot.py), written from the
-# replay into $OUT/functions/ (the run's artifact) and compared with the committed supabase/schema/functions/. Until a first set is
-# committed the run records it and says so; from then on a migration that changes a function commits its file in the same change.
-SNAPSHOT=supabase/schema/functions
-"${PSQL_BIN:-psql}" "$DB_URL" -v ON_ERROR_STOP=1 -At -c "$(python3 "$HERE/function_snapshot.py" sql)" > "$OUT/functions.json" \
-  || fail "the function bodies were not read from the replay"
-python3 "$HERE/function_snapshot.py" write "$OUT/functions.json" "$OUT/functions" || fail "the function snapshot was not written"
+# The function snapshot written above, compared with the committed one. Until a first set is committed the run records it and
+# says so; from then on a migration that changes a function commits its file in the same change.
 if [ -d "$SNAPSHOT" ]; then
   if ! diff -ru "$SNAPSHOT" "$OUT/functions" > "$OUT/functions.diff"; then
     head -200 "$OUT/functions.diff"
