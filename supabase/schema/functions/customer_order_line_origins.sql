@@ -9,7 +9,7 @@ AS $function$
   with lines as (
     select e ->> 'line_id' as line_id, nullif(e -> 'origin', 'null'::jsonb) as origin
       from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
-     where jsonb_typeof(e) = 'object' and e ? 'line_id'
+     where jsonb_typeof(e) = 'object' and e ->> 'line_id' is not null
   ), accepted as (
     select r.quote_id, r.revision, r.lines
       from public.customer_quote_decisions d
