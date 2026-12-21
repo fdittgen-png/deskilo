@@ -59945,6 +59945,12 @@ abstract class AppLocalizations {
   /// **'Nobody decides their own request: another person of the team decides it.'**
   String get refusalSessionRequestOwn;
 
+  /// a decline refused: the reason is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The reason may hold at most {max} character.} other{The reason may hold at most {max} characters.}}'**
+  String refusalSessionRequestReasonLong(int max);
+
   /// #3632 a session booking refused
   ///
   /// In en, this message translates to:
@@ -66345,6 +66351,24 @@ abstract class AppLocalizations {
   /// **'Weekly hours'**
   String get sessionHoursWeekly;
 
+  /// choice of a session's way to join: follow its service (and the business)
+  ///
+  /// In en, this message translates to:
+  /// **'As its service sets it ({mode})'**
+  String sessionJoinModeFollows(String mode);
+
+  /// a session's way to join was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Way to join: {mode}'**
+  String sessionJoinModeSaved(String mode);
+
+  /// label of a session's own way to join
+  ///
+  /// In en, this message translates to:
+  /// **'Way to join this class'**
+  String get sessionJoinModeSession;
+
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
   /// In en, this message translates to:
@@ -66997,6 +67021,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passes and memberships'**
   String get sessionProductsTitle;
+
+  /// accept a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get sessionRequestAccept;
+
+  /// a request was accepted and the place booked
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is booked'**
+  String sessionRequestAcceptedBooked(String person);
+
+  /// a request was accepted onto the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is on the waiting list'**
+  String sessionRequestAcceptedWaiting(String person);
+
+  /// the act of a class joined on request: send a request
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get sessionRequestAsk;
+
+  /// decline a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get sessionRequestDecline;
+
+  /// helper of the reason of a decline
+  ///
+  /// In en, this message translates to:
+  /// **'The person reads it with the answer.'**
+  String get sessionRequestDeclineReasonHelp;
+
+  /// submit of the sheet that declines a request
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request'**
+  String get sessionRequestDeclineSubmit;
+
+  /// title of the sheet that declines a request
+  ///
+  /// In en, this message translates to:
+  /// **'Decline {person}’s request'**
+  String sessionRequestDeclineTitle(String person);
+
+  /// a request was declined
+  ///
+  /// In en, this message translates to:
+  /// **'{person}’s request was declined'**
+  String sessionRequestDeclinedDone(String person);
+
+  /// keep a request instead of withdrawing it
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get sessionRequestKeep;
+
+  /// when a waiting request lapses
+  ///
+  /// In en, this message translates to:
+  /// **'Lapses {when} unless answered'**
+  String sessionRequestLapses(String when);
+
+  /// label of the message sent with a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get sessionRequestMessage;
+
+  /// helper of the message of a request: its longest length
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most {max} character, read by whoever decides.} other{At most {max} characters, read by whoever decides.}}'**
+  String sessionRequestMessageHelp(int max);
+
+  /// a line of a class: one joins it by sending a request
+  ///
+  /// In en, this message translates to:
+  /// **'Joined on request'**
+  String get sessionRequestOnRequest;
+
+  /// submit of the sheet that sends a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get sessionRequestSend;
+
+  /// a request to join a class was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent: the studio will answer it'**
+  String get sessionRequestSent;
+
+  /// what sending a request to join a class does
+  ///
+  /// In en, this message translates to:
+  /// **'The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.'**
+  String get sessionRequestSheetBody;
+
+  /// title of the sheet that sends a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join {service}'**
+  String sessionRequestSheetTitle(String service);
+
+  /// where a class stands for the person: their request waits for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the studio'**
+  String get sessionRequestWaiting;
+
+  /// the act of a class whose request waits: withdraw the request
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get sessionRequestWithdraw;
+
+  /// body of the question before a request is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'{target}: the studio will no longer see your request.'**
+  String sessionRequestWithdrawBody(String target);
+
+  /// title of the question before a request is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request?'**
+  String get sessionRequestWithdrawTitle;
+
+  /// a request to join a class was withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was withdrawn'**
+  String get sessionRequestWithdrawn;
+
+  /// title of the list of requests to join a class waiting for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to join'**
+  String get sessionRequestsTitle;
 
   /// #4801 a room or practitioner changed by someone else since it was opened
   ///
