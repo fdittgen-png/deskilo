@@ -36,7 +36,8 @@ class DemoPurchaseDocuments {
     );
   }
 
-  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
+  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. The
+  /// caller has already refused a supplier bill from an actor without the right (`demoRefuseDraftKind`). A
   /// draft naming a document is first refused as the server refuses an edit (`demoRefuseDraftEdit`: an unknown
   /// purchase, another member's receipt, a supplier bill when the actor [mayCapture] none, a change of kind, a
   /// document no longer a draft, a stale revision); a new draft sent with a revision is refused as stale

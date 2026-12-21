@@ -156,9 +156,14 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   final invoiceQueries = ref.watch(invoiceQueriesProvider);
   final moves = ref.watch(creditMoveCommandsProvider);
   final accounts = ref.watch(memberAccountQueriesProvider);
-  final invoices = await ref.watch(invoicesProvider.future);
+  // Every dependency is registered before the first await: a read that
+  // registers one after it fails for good when the business changes while
+  // it waits (its ref is gone), and nothing reads it again.
+  final invoicesRead = ref.watch(invoicesProvider.future);
   // A match writes junction rows: it refreshes this answer.
-  await ref.watch(invoiceMatchesProvider.future);
+  final matchesRead = ref.watch(invoiceMatchesProvider.future);
+  final invoices = await invoicesRead;
+  await matchesRead;
   final use = await readPaymentUse(
     invoices: invoiceQueries,
     moves: moves,

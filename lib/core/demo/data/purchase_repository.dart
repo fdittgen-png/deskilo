@@ -323,12 +323,20 @@ class FakePurchaseRepository extends DemoPurchaseBook
     PurchaseBillCategoryChange change,
   ) async => _documents.setCategory(requestId, change, offered: await offeredCategories(workspaceId));
 
+  /// Saves [draft] under [requestId] and returns its id, refused in the order of `save_purchase_draft_v1`: a lost
+  /// reply retried answers the same; a supplier bill or credit note from someone without the right to capture bills
+  /// is refused next (`demoRefuseDraftKind`), whether it is new or names a document; then a debit another live bill
+  /// names (DKB01); then what `DemoPurchaseDocuments.save` refuses for an edit, a new draft and its category.
   @override
   Future<String> saveDraft(
     String workspaceId,
     String requestId,
     PurchaseDraft draft,
   ) async {
+    final mayCapture = mayCaptureBills?.call(workspaceId) ?? true;
+    // the server answers a replay first, then reads the right from the draft's own kind before anything else, the
+    // debit a new bill names included
+    if (!requests.containsKey(requestId)) demoRefuseDraftKind(draft, mayCapture: mayCapture);
     // #5201 -- a debit is named by one live bill at a time, as the server's index keeps it.
     final line = draft is PurchaseBillDraft && draft.purchaseId == null ? draft.sourceBankLineId : null;
     if (line != null && !requests.containsKey(requestId) && sourceLines.entries.any((e) => e.value == line &&
@@ -340,7 +348,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
       requestId,
       draft,
       offered: await offeredCategories(workspaceId),
-      mayCapture: mayCaptureBills?.call(workspaceId) ?? true,
+      mayCapture: mayCapture,
     );
     if (added && line != null) sourceLines[id] = line;
     if (saved == null) return id;

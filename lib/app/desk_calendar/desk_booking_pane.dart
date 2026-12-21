@@ -241,6 +241,14 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           l10n.reservationEditTimes,
           actions.editTimes,
         ),
+      // never by cancel + rebook: the booking moves in one step, its id kept
+      if (offered.movable)
+        button(
+          'desk-pane-change-place',
+          Icons.edit_location_alt_outlined,
+          l10n.reservationChangePlace,
+          actions.changePlace,
+        ),
       // #4814 -- cancelled also once started, by whoever decides such requests
       if (offered.cancellable)
         button(
@@ -284,8 +292,6 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           runSpacing: AppSpacing.sm,
           children: row,
         ),
-        // #4814 -- a place is never moved by cancel + rebook (#4972): where the time is changed, the pane says so
-        if (offered.editable) const ReservationPlaceChangeNote(key: ValueKey('desk-pane-place-change-note')),
         const SizedBox(height: AppSpacing.md),
       ],
     ];

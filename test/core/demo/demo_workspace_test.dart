@@ -174,12 +174,18 @@ void main() {
     }
 
     await settle();
-    // The visitor records: a supplier bill, a supplier, a reopened book
-    // period and a matched bank line.
-    final billId = await scope.read(purchaseRepositoryProvider).saveDraft(
+    // The visitor records: a receipt, a supplier, a reopened book period
+    // and a matched bank line. A receipt, not a supplier bill: no space is
+    // picked here, so no right to capture bills is known, and the Demo
+    // refuses a bill without it as the server does.
+    final purchaseId = await scope.read(purchaseRepositoryProvider).saveDraft(
       'ws-1',
       'req-3865',
-      const PurchaseBillDraft(grossCents: 4242, reference: 'SWITCH-3865'),
+      const PurchaseReceiptDraft(
+        category: '',
+        reference: 'SWITCH-3865',
+        lines: [PurchaseLineDraft(grossCents: 4242)],
+      ),
     );
     final supplierId = await scope
         .read(supplierRepositoryProvider)
@@ -232,7 +238,7 @@ void main() {
     Future<void> expectKept() async {
       final purchases =
           await scope.read(purchaseRepositoryProvider).fetchPurchases('ws-1');
-      expect(purchases.map((p) => p.id), contains(billId));
+      expect(purchases.map((p) => p.id), contains(purchaseId));
       final suppliers =
           await scope.read(supplierRepositoryProvider).fetchSuppliers('ws-1');
       expect(suppliers.map((s) => s.id), contains(supplierId));
@@ -269,7 +275,7 @@ void main() {
     expect(
       (await scope.read(purchaseRepositoryProvider).fetchPurchases('ws-1'))
           .map((p) => p.id),
-      isNot(contains(billId)),
+      isNot(contains(purchaseId)),
     );
     expect(
       (await scope.read(supplierRepositoryProvider).fetchSuppliers('ws-1'))
