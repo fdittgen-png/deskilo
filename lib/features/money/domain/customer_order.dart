@@ -333,23 +333,29 @@ class OrderDraftInput {
   final String notes;
 }
 
-/// A saved or amended draft: its order, revision and the version to edit next.
+/// A saved or amended draft: its order, revision, the version to edit next and the currency the server kept.
 @immutable
 class OrderSaved {
-  const OrderSaved({required this.orderId, required this.revision, required this.version});
+  const OrderSaved({required this.orderId, required this.revision, required this.version, this.currency});
 
+  /// Reads the answer of a save or an amendment; an older server names no currency.
   factory OrderSaved.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'customer order draft');
     return OrderSaved(
       orderId: r.string('order_id'),
       revision: r.integer('revision'),
       version: r.integer('version'),
+      currency: r.stringOrNull(CustomerOrderHeader.currencyKey),
     );
   }
 
   final String orderId;
   final int revision;
   final int version;
+
+  /// The currency the draft is in after the save, by its code: a draft never confirmed takes the business's, whatever
+  /// was sent. Null: the server did not say.
+  final String? currency;
 }
 
 /// A confirmed revision: its reference (taken from the order series at the first confirmation).
