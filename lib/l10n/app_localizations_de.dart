@@ -31192,9 +31192,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get orderPaymentColumn => 'Zahlung';
-
-  @override
   String get orderPaymentMethodFact =>
       'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
 

@@ -31242,9 +31242,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get orderPaymentColumn => 'Paiement';
-
-  @override
   String get orderPaymentMethodFact =>
       'le moyen de paiement, qui est l\'un des moyens de la liste';
 

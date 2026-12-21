@@ -15848,7 +15848,6 @@ const Set<String> uiLabelKeys = {
   'orderNoCustomers',
   'orderNoInvoiceYet',
   'orderNotAllowedAction',
-  'orderPaymentColumn',
   'orderPaymentMethodFact',
   'orderPaymentMethodField',
   'orderPaymentMethodFromCustomer',

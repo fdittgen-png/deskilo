@@ -6,7 +6,6 @@
   "orderPaymentMethodLine": "Metodo di pagamento: {method}",
   "orderPaymentMethodFact": "il metodo di pagamento, che è uno dei metodi dell'elenco",
   "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
-  "orderPaymentColumn": "Pagamento",
   "billingCustomerPaymentMethod": "Metodo di pagamento abituale",
   "billingCustomerPaymentMethodHelper": "Un nuovo ordine di questo cliente prende questo metodo.",
   "billingCustomerPaymentMethodNotSaved": "Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate."

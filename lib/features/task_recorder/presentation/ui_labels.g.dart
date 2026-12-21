@@ -9536,7 +9536,6 @@ Map<String, _Getter> _part17() => {
   'numberSequenceJournalVatDeclaration': (l) => l.numberSequenceJournalVatDeclaration,
   'onboardingShapePair': (l) => l.onboardingShapePair,
   'onboardingStepWhere': (l) => l.onboardingStepWhere,
-  'orderPaymentColumn': (l) => l.orderPaymentColumn,
   'orderReturnNotMoved': (l) => l.orderReturnNotMoved,
   'orderTypeFactType': (l) => l.orderTypeFactType,
   'organisationNone': (l) => l.organisationNone,

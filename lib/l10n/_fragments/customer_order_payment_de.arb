@@ -6,7 +6,6 @@
   "orderPaymentMethodLine": "Zahlungsart: {method}",
   "orderPaymentMethodFact": "die Zahlungsart, die eine der Zahlungsarten der Liste ist",
   "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
-  "orderPaymentColumn": "Zahlung",
   "billingCustomerPaymentMethod": "Übliche Zahlungsart",
   "billingCustomerPaymentMethodHelper": "Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.",
   "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen."

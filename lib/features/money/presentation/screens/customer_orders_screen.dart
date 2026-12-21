@@ -250,7 +250,7 @@ class _OrdersTable extends StatelessWidget {
         // whether the order's invoice was paid, read from the invoice; empty before there is one
         RecordColumn(
           id: 'payment',
-          label: l10n.orderPaymentColumn,
+          label: l10n.invoicePageMorePayment,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.payment.state.index,

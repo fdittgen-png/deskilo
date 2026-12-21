@@ -30886,9 +30886,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get orderPaymentColumn => 'Payment';
-
-  @override
   String get orderPaymentMethodFact =>
       'the payment method, which is one of the methods of the list';
 

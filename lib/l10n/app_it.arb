@@ -17426,7 +17426,6 @@
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",
   "orderOrderedOnLine": "Ordinato il {date}",
   "orderPageTitle": "Ordine {number}",
-  "orderPaymentColumn": "Pagamento",
   "orderPaymentMethodFact": "il metodo di pagamento, che è uno dei metodi dell'elenco",
   "orderPaymentMethodField": "Metodo di pagamento",
   "orderPaymentMethodFromCustomer": "Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.",

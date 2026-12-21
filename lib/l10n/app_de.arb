@@ -17426,7 +17426,6 @@
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
   "orderOrderedOnLine": "Bestellt am {date}",
   "orderPageTitle": "Auftrag {number}",
-  "orderPaymentColumn": "Zahlung",
   "orderPaymentMethodFact": "die Zahlungsart, die eine der Zahlungsarten der Liste ist",
   "orderPaymentMethodField": "Zahlungsart",
   "orderPaymentMethodFromCustomer": "Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.",

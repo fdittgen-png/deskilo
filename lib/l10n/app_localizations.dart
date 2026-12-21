@@ -48861,12 +48861,6 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
-  /// the column of the orders table that says whether the order's invoice was paid
-  ///
-  /// In en, this message translates to:
-  /// **'Payment'**
-  String get orderPaymentColumn;
-
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
   /// In en, this message translates to:
@@ -48897,7 +48891,7 @@ abstract class AppLocalizations {
   /// **'None'**
   String get orderPaymentMethodNone;
 
-  /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open
+  /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**

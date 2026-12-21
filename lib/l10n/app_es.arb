@@ -17426,7 +17426,6 @@
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
   "orderOrderedOnLine": "Pedido el {date}",
   "orderPageTitle": "Pedido {number}",
-  "orderPaymentColumn": "Pago",
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
   "orderPaymentMethodField": "Forma de pago",
   "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
