@@ -26906,6 +26906,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'Aus Angebot $quote, Position $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'Aus Angebot $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Zuerst die Positionsnummern korrigieren';
 
   @override
@@ -26939,6 +26949,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lineNumberTaken =>
       'Eine andere Position dieses Dokuments hat diese Nummer';
+
+  @override
+  String get lineOriginKept =>
+      'die Angebotsposition, aus der sie stammt und die sich nicht ändern kann';
 
   @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';

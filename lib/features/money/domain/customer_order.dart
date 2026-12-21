@@ -17,6 +17,7 @@ import 'customer_order_status.dart';
 import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
+import 'order_line_origin.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
@@ -29,6 +30,8 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+// the quote line each order line came from
+export 'order_line_origin.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
@@ -73,6 +76,7 @@ class OrderRevision {
     this.paymentTermProfileId,
     this.header = const CustomerOrderHeader(),
     this.currency,
+    this.lineOrigins = const {},
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -105,6 +109,7 @@ class OrderRevision {
       header: CustomerOrderHeader.fromJson(r.raw('header')),
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
+      lineOrigins: lineOriginsOf(r),
     );
   }
 
@@ -144,6 +149,10 @@ class OrderRevision {
   /// The currency every price of the revision is in, as the server states it (a server before that: its totals'
   /// currency); null: none is said, and the reader takes the business's.
   final String? currency;
+
+  /// The quote line each line came from, by the line's identity (a confirmed revision's too); empty for an order not
+  /// made from a quote.
+  final Map<String, OrderLineOrigin> lineOrigins;
 }
 
 /// An order with its revisions.

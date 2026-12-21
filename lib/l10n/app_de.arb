@@ -15657,6 +15657,27 @@
   "libraryVisibilityPublic": "Alle (die Bibliothek)",
   "libraryVisibilityShared": "Von mir eingeladene Personen",
   "libraryYours": "Ihre Vorlagen",
+  "lineFromQuote": "Aus Angebot {quote}, Position {line}",
+  "@lineFromQuote": {
+    "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "lineFromQuoteOnly": "Aus Angebot {quote}",
+  "@lineFromQuoteOnly": {
+    "description": "#5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known",
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
   "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -15707,6 +15728,10 @@
   "lineNumberTaken": "Eine andere Position dieses Dokuments hat diese Nummer",
   "@lineNumberTaken": {
     "description": "#4996 refusal: another line holds the same number by value"
+  },
+  "lineOriginKept": "die Angebotsposition, aus der sie stammt und die sich nicht ändern kann",
+  "@lineOriginKept": {
+    "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
   "lineUnitAddConversion": "Umrechnung hinzufügen…",
   "@lineUnitAddConversion": {

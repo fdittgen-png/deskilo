@@ -12,6 +12,8 @@ typedef DemoOrderOfQuote = ({String id, String? reference, String status});
 typedef DemoQuoteForOrder = ({
   String subjectId,
   String? reference,
+  // the accepted revision the lines are taken from: each order line names it as its origin
+  int revision,
   List<StandaloneLine> lines,
   String customerReference,
   String notes,

@@ -26633,6 +26633,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryYours => 'Your templates';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'From $quote, line $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'From $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Correct the line numbers first';
 
   @override
@@ -26665,6 +26675,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lineNumberTaken => 'Another line of this document has this number';
+
+  @override
+  String get lineOriginKept =>
+      'the quotation line it came from, which cannot change';
 
   @override
   String get lineUnitAddConversion => 'Add a conversion…';
