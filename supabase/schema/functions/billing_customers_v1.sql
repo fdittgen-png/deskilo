@@ -14,6 +14,7 @@ begin
     select jsonb_agg(public.billing_party_json(b)
                      || jsonb_build_object('status', m.status, 'capacity', m.customer_capacity,
                                            'customer_only', m.status = 'customer',
+                                           'payment_method', m.default_payment_method,
                                            'archived', b.archived_at is not null)
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id

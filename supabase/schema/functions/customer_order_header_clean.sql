@@ -36,9 +36,17 @@ begin
           or not exists (select 1 from public.currency_reference c where c.code = p_header ->> 'currency')) then
     raise exception 'an order is in a currency of the reference' using errcode = 'DKQ06', detail = 'currency';
   end if;
+  -- a word of the governed list; no method is said as null, never as an empty word, so a stored method is always one
+  -- a payment could be recorded by
+  if coalesce(p_header -> 'payment_method', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'payment_method') <> 'string'
+          or not ((p_header ->> 'payment_method') = any (public.payment_method_ids()))) then
+    raise exception 'an order is paid by a method of the list' using errcode = 'DKQ06', detail = 'payment_method';
+  end if;
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
-  for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency') loop
+  for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
+                                                 - 'payment_method') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return p_header - 'order_type' - 'returns_order_id' - 'project_id';
