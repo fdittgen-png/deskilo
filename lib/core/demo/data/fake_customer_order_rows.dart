@@ -6,7 +6,8 @@
 // header and kept on the order, a return order names a confirmed or invoiced
 // order of the same customer and a project order its project, and the kind is
 // fixed from the first confirmation on. The Demo does not count what a return
-// order takes back against what was delivered: the server does.
+// order takes back against what was delivered: the server does. An order is
+// read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
 import 'demo_orders_domain.dart';
@@ -31,6 +32,25 @@ class DemoOrderRow {
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
   String? draft;
   String digest = '';
+
+  /// What was paid on the order's invoice, in minor units: the Demo follows no payment of an invoice, so only a seed
+  /// sets it.
+  int paidMinor = 0;
+
+  /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
+  /// ([paidMinor], never above the total) and what is still open of the total of the revision in force.
+  Map<String, Object?> get paymentJson {
+    final i = invoice;
+    if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0};
+    final total = revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
+    final paid = paidMinor.clamp(0, total);
+    return {
+      'state': paid >= total ? 'paid' : (paid == 0 ? 'unpaid' : 'partly'),
+      'invoice_id': i.id,
+      'paid_minor': paid,
+      'open_minor': total - paid,
+    };
+  }
 }
 
 /// One revision of a Demo order: the working draft or a confirmed one.
@@ -51,6 +71,14 @@ class DemoOrderRevision {
 
   /// The header fields, as the server's header store keeps them.
   Map<String, Object?> header = {};
+
+  /// A new order's first revision takes [usual], its customer's usual method, as the server writes it: unless its
+  /// first save [named] the method, as a method or as none.
+  void takeUsualMethod(String? usual, {required bool named}) {
+    if (!named && usual != null) {
+      header[CustomerOrderHeader.paymentMethodKey] = usual;
+    }
+  }
 
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];
@@ -127,3 +155,55 @@ class DemoOrderKind {
   @override
   int get hashCode => Object.hash(type, returnsOrderId, projectId);
 }
+
+/// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
+/// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
+/// [referenceOf] gives another order's number (what a return order names).
+CustomerOrder demoOrderView(
+  DemoOrderRow o, {
+  required String currency,
+  required bool delivered,
+  required String? Function(String id) referenceOf,
+}) => CustomerOrder.fromJson({
+  'order_id': o.id,
+  'subject_id': o.subjectId,
+  'reference': o.reference,
+  'status': o.status.name,
+  'origin_quote_id': o.quoteId,
+  'origin_quote_reference': o.quoteReference,
+  'cancel_reason': o.cancelReason,
+  ...o.kind.toJson(referenceOf),
+  'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
+  // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only); a
+  // return order delivers nothing
+  'goods_to_deliver': o.kind.type != OrderType.returnOrder && o.status != OrderStatus.cancelled &&
+      !delivered &&
+      o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
+  // as the server reads it from the invoice: the Demo's orders follow no payment of their invoice
+  'payment': o.paymentJson,
+  'invoicing': switch (o.invoice) {
+    final i? => {'invoice_id': i.id, 'number': i.number},
+    null => null,
+  },
+  'revisions': [
+    for (final r in o.revisions)
+      {
+        'revision': r.revision,
+        'status': r.confirmed ? 'confirmed' : 'draft',
+        'draft_version': r.version,
+        'ordered_on': _demoDay(r.orderedOn),
+        'requested_on': r.requestedOn == null ? null : _demoDay(r.requestedOn!),
+        'buyer_reference': r.buyerReference,
+        'notes': r.notes,
+        'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toWire()],
+        'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': r.currencyOr(currency)} : null,
+        'currency': r.currencyOr(currency),
+        'superseded': r.superseded,
+        'payment_term_profile_id': r.termsProfileId,
+        'header': r.header,
+      },
+  ],
+});
+
+/// A day as the server writes it in the order's JSON.
+String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);

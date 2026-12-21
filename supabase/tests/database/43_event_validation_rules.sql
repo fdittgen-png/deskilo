@@ -376,7 +376,7 @@ select is(pg_temp.money('f1'), 'confirmed/1/4200', 'and posts nothing more');
 select pg_temp.act_as('00000000-0000-4000-8000-000000014541');
 select set_config('deskilo.ev.f2',
   public.record_payment(pg_temp.id('ws'), pg_temp.id('subject'), 1300,
-                        'transfer', 'transfer', null, '2026-09')::text, false);
+                        'transfer', 'bank_transfer', null, '2026-09')::text, false);
 select pg_temp.act_as('00000000-0000-4000-8000-000000014542');
 select public.respond_to_event(pg_temp.id('f2'), true);
 
@@ -422,7 +422,7 @@ select pg_temp.patch('v_required := greatest(1, v_policy.required_count);', 'v_r
 select pg_temp.act_as('00000000-0000-4000-8000-000000014541');
 select set_config('deskilo.ev.f3',
   public.record_payment(pg_temp.id('ws'), pg_temp.id('subject'), 5000,
-                        'cheque', 'cheque', null, '2026-09')::text, false);
+                        'cheque', 'other', null, '2026-09')::text, false);
 select pg_temp.act_as('00000000-0000-4000-8000-000000014543');
 select public.respond_to_event(pg_temp.id('f3'), true);
 

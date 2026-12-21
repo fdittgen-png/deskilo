@@ -81,10 +81,10 @@ vh=$(inv 2031-05 full); vi=$(inv 2031-06 full)
 as_payer="select set_config('request.jwt.claims', '{\"sub\":\"$payer\",\"role\":\"authenticated\"}', true); set local role authenticated;"
 online() { echo "$as_payer select 'opened' from public.open_payment_intent('$ws', '$member', 'stripe', '${2:-2031-02}', 1500, 'EUR', null, array['$1']::uuid[]);"; }
 online2() { echo "$as_payer select 'opened' from public.open_payment_intent('$ws', '$member', 'stripe', '2031-03', 3000, 'EUR', null, array['$1', '$2']::uuid[]);"; }
-declared() { echo "$as_payer select 'declared' from public.record_payment('$ws', '$member', 1500, '', 'transfer', null, null, array['$1']::uuid[]);"; }
+declared() { echo "$as_payer select 'declared' from public.record_payment('$ws', '$member', 1500, '', 'bank_transfer', null, null, array['$1']::uuid[]);"; }
 as_owner="select set_config('request.jwt.claims', '{\"sub\":\"$owner\",\"role\":\"authenticated\"}', true); set local role authenticated;"
 # #4140 — a declared payment of one invoice, committed: its event's id
-declaration() { q "$as_payer select public.record_payment('$ws', '$member', 1500, '', 'transfer', null, null, array['$1']::uuid[])" | tail -1; }
+declaration() { q "$as_payer select public.record_payment('$ws', '$member', 1500, '', 'bank_transfer', null, null, array['$1']::uuid[])" | tail -1; }
 confirm() { echo "$as_owner select 'confirmed' from public.respond_to_event('$1', true);"; }
 take_back() { echo "$as_payer select 'withdrawn' from public.withdraw_payment_declaration('$1');"; }
 # the payment flow's hand-over (service_role only)

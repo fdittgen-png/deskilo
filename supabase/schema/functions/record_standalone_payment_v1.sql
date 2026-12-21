@@ -65,6 +65,10 @@ begin
     end if;
     return v_first.id;
   end if;
+  -- the method is a word of the governed list, or none, as record_payment's
+  if coalesce(p_method, '') <> '' and not (p_method = any (public.payment_method_ids())) then
+    perform public.refuse('DKC17', jsonb_build_object('reason', 'method_unknown'), 'unknown payment method');
+  end if;
   if v_paid_on > v_today then
     perform public.refuse('DKC17', jsonb_build_object('reason', 'paid_on_future'), 'payment date is in the future');
   end if;

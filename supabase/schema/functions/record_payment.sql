@@ -28,8 +28,9 @@ begin
        or public.has_permission(p_workspace_id, 'issueInvoices')) then
     raise exception 'only admins record payments for others' using errcode = 'P0001';
   end if;
-  -- Free-form-but-bounded method tag; the app sends one of the
-  -- PaymentMethod enum wire names ('' = not specified, old clients).
+  -- The method is a word of the governed list (payment_method_ids, the app's PaymentMethod words); '' or none: not
+  -- said (an older app's). The length is checked first, as it always was; the list after a repeated request, which
+  -- answers the declaration it made.
   if p_method is not null and length(p_method) > 32 then raise exception 'method too long' using errcode = 'P0001'; end if;
   -- A request id names one confirmation: a repeat after a lost answer is the first declaration,
   -- answered before any other rule reads the invoices it names.
@@ -49,6 +50,9 @@ begin
       end if;
       return v_first.id;
     end if;
+  end if;
+  if coalesce(p_method, '') <> '' and not (p_method = any (public.payment_method_ids())) then
+    raise exception 'unknown payment method' using errcode = 'P0001';
   end if;
   -- #3556 — a claim is of one month: the payment's period is theirs.
   if p_invoice_ids is not null then

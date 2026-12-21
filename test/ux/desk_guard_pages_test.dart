@@ -6,9 +6,9 @@
 // dark, to build/sheets/<module>/ (docs/testing/desk-guards.md). The walk
 // itself is test/ux/desk_walk_kit.dart; the first list of
 // test/ux/walked_routes.dart runs in parts (desk_guard_parts.dart): this file
-// walks the modules the money and settings parts leave,
-// desk_guard_more_pages_test.dart walks the second list (#4077), and the
-// checks that hold for every list are here.
+// walks the first half of the modules the money and settings parts leave,
+// the desk_guard_more_pages_* files walk the second list, and the checks that
+// hold for every list are here.
 import 'package:deskilo/app/route_classes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,15 +40,23 @@ void main() {
     }
   });
 
-  test('the parts of the first list walk each of its pages once', () {
+  test('the parts of each list walk each of its pages once', () {
     final walked = [for (final part in DeskGuardPart.values) ...part.pages];
     expect(walked, unorderedEquals(deskWalkPages));
     for (final part in DeskGuardPart.values) {
       expect(part.pages, isNotEmpty, reason: part.name);
     }
+    final more = [
+      for (var slice = 0; slice < deskWalkMoreParts; slice++)
+        deskWalkSlice(deskWalkMorePages, slice, deskWalkMoreParts),
+    ];
+    expect([for (final part in more) ...part], deskWalkMorePages);
+    for (final part in more) {
+      expect(part, isNotEmpty);
+    }
   });
 
-  runDeskGuardPart(DeskGuardPart.rest);
+  runDeskGuardPart(DeskGuardPart.rest1);
 
   // #4076 -- the same pages, seen by an administrator and by a plain member:
   // every page the router opens for that persona is rendered as that persona

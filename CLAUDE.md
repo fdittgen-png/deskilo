@@ -8,11 +8,10 @@ identity form, one-branch-at-a-time). This file indexes the skills and execution
 
 | Skill | Use it when |
 |---|---|
-| `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → PR → merge master once |
-| `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at push time, prove on dev, apply, predict the contract |
+| `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → push refs/ready (lint-preview run id in the READY note); the merge queue trains it and autopilot batches it |
+| `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at the atomic READY push, sql_check, lane db-preview with files=true, copy contract, policies and functions byte-exact |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not the code |
 | `deskilo-reports` | anything printed: kinds, placeholders, layouts, the CLI, the letter standard |
-| `deskilo-ci-release` | after the push: required checks, watchers, auto-merge, the release train, the web publish |
 | `deskilo-forms` | any form: the scaffold (sheet, dialog, wizard, screen), the form kit, domain-first validation, the form checklist and ratchets |
 | `deskilo-documentation` | the guides, the help anchors, the screenshot pipeline: anything under `docs/wiki`, `assets/help` or a help symbol |
 | `project-evolution-playbook` | the project-agnostic method, for OTHER repos only |

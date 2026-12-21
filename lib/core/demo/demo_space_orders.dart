@@ -33,7 +33,16 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
-        ..quoteInvoiced = quotes.convertedByOrder;
+        ..quoteInvoiced = quotes.convertedByOrder
+        // a new order takes its customer's usual method, as the space's customers keep it
+        ..usualMethodOf = (workspaceId, subjectId) => fixture.stores
+            .at(key)
+            .billingCustomers
+            .of(workspaceId)
+            .where((c) => c.subjectId == subjectId)
+            .firstOrNull // empty-ok: a customer the space does not keep has no usual method
+            ?.paymentMethod
+            ?.wireName;
       quotes.orderOf = orders.orderOfQuote;
       if (key != DemoSpaceKey.home) return orders;
       final today = DateTime(now.year, now.month, now.day);

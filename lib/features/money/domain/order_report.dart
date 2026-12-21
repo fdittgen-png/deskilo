@@ -9,6 +9,8 @@
 // print as a quote's do.
 library;
 
+import 'package:meta/meta.dart';
+
 import 'customer_order.dart';
 import 'quote_report.dart';
 
@@ -52,3 +54,19 @@ Map<String, Object?> orderReportData(
     for (final key in quotePaymentClauseKeys) key: '',
   };
 }
+
+/// The payment clauses an order confirmation prints, from the [clauses] of its terms ([quotePaymentClauseKeys]): the
+/// same, with the sentence [method] that says how the order will be paid after the payment terms, in one paragraph;
+/// either may be empty. The method is no clause of the terms, so it is said after them and never changes their wording.
+Map<String, Object?> orderClausesWithMethod(Map<String, Object?> clauses, String? method) => {
+  for (final key in quotePaymentClauseKeys) key: clauses[key],
+  _termsKey: orderTermsWithMethod(clauses[_termsKey] as String?, method),
+};
+
+/// The clause of the payment terms, which the method follows.
+const _termsKey = 'payment_terms';
+
+/// The payment terms [terms] followed by the sentence [method], either of them possibly empty.
+@visibleForTesting
+String orderTermsWithMethod(String? terms, String? method) =>
+    [?terms?.trim(), ?method?.trim()].where((part) => part.isNotEmpty).join(' ');
