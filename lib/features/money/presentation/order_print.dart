@@ -51,7 +51,8 @@ class OrderPrint {
     if (revision == null) return;
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
     final customers = await ref.read(
-      billingCustomersProvider(workspaceId).future,
+      // the order may be of a customer met once, whom the customer list leaves out
+      billingCustomersWithOneTimeProvider(workspaceId).future,
     );
     if (!context.mounted) return;
     // A customer has no language here: the order is written in the business's document language and its country's

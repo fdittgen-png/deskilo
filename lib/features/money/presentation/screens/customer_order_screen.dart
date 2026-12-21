@@ -35,6 +35,7 @@ import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
+import '../orders/order_one_time_customer.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
@@ -255,7 +256,8 @@ class _Content extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the order
+      // the order may be of a customer met once, whom the customer list leaves out
+      ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the order
     );
     final shown = order.shown;
     return ListView(
@@ -271,6 +273,12 @@ class _Content extends ConsumerWidget {
             ),
           ),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
+        // a customer met once is said, and may be kept in the customer list
+        OrderOneTimeCustomerCard(
+          workspaceId: workspaceId,
+          subjectId: order.subjectId,
+          mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
+        ),
         if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
         // #4623 SO4 -- the order's goods leave on deliveries of their own
         if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[

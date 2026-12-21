@@ -75,6 +75,9 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_notes': input.notes,
           'p_lines': [for (final l in input.lines) l.toWire()],
           'p_header': input.header?.toWire(),
+          // a customer met once: sent only then, so every other save stays the call an older server answers
+          if (input.oneTimeParty case final party?) 'p_one_time_party': party.toWire(),
+          if (input.oneTimeParty != null) 'p_request_id': input.requestId,
         },
       ),
       ),
@@ -203,7 +206,8 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// DKQ01/DKQ03/DKQ05 the state, DKQ06 and DKI01 an incomplete order (the
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
   /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
-  /// take back. Anything else passes through untouched.
+  /// take back; DKU03 a customer met once without a name or a company, said as
+  /// [oneTimePartyFact]. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
       return await body();
@@ -216,6 +220,8 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq08 => OrderRefusalKind.needsReview,
         DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => OrderRefusalKind.state,
         DkCode.dkq06 || DkCode.dki01 => OrderRefusalKind.incomplete,
+        // the customer met once that the order makes needs a name or a company, as every customer does
+        DkCode.dku03 => OrderRefusalKind.incomplete,
         DkCode.dkq10 => OrderRefusalKind.featureOff,
         DkCode.dkn01 || DkCode.dkq07 => OrderRefusalKind.notAllowed,
         DkCode.dkq11 => OrderRefusalKind.returnNotMoved,
@@ -223,7 +229,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         _ => null,
       };
       if (kind == null) rethrow;
-      final detail = failure.details ?? '';
+      final detail = failure.code == DkCode.dku03 ? oneTimePartyFact : failure.details ?? '';
       Error.throwWithStackTrace(OrderRefusal(kind, missing: detail.isEmpty ? const [] : detail.split(',')), st);
     }
   }

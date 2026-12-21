@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
+import 'billing_customer.dart' show BillingPartyDraft;
 import 'customer_order_header.dart';
 import 'customer_order_payment.dart';
 import 'customer_order_status.dart';
@@ -279,9 +280,19 @@ class OrderDraftInput {
     this.notes = '',
     this.terms,
     this.header,
+    this.oneTimeParty,
+    this.requestId,
   });
 
-  final String subjectId;
+  /// The customer who ordered; null only for a new order of a customer met once, whom [oneTimeParty] makes.
+  final String? subjectId;
+
+  /// The party of a customer met once, entered on the order in place of a customer: the first save makes that
+  /// customer, a later save of a draft never confirmed edits it. Null: the order names [subjectId].
+  final BillingPartyDraft? oneTimeParty;
+
+  /// The request the save is, so a save that makes a customer and loses its answer makes it once when sent again.
+  final String? requestId;
   final List<StandaloneLine> lines;
 
   /// The header fields to save; null keeps the header the draft holds.
@@ -385,6 +396,10 @@ enum OrderRefusalKind {
   /// returned yet.
   returnExceeds,
 }
+
+/// The fact the server names when the party of a customer met once is refused: it is no object, it is sent beside a
+/// customer, or it has neither a name nor a company.
+const oneTimePartyFact = 'one_time_party';
 
 class OrderRefusal implements TypedRefusal {
   const OrderRefusal(this.kind, {this.missing = const []});

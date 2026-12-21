@@ -14,16 +14,26 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
   final SupabaseClient _client;
 
   @override
-  Future<List<BillingParty>> fetch(String workspaceId) async {
+  Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false}) async {
     final rows = await _asRefusal(
       () => _client.rpc<Object?>(
         'billing_customers_v1',
-        params: {'p_workspace': workspaceId},
+        // the option is sent only when asked, so the call stays the one an older server answers
+        params: {'p_workspace': workspaceId, if (includeOneTime) 'p_include_one_time': true},
       ),
     );
     if (rows is! List) return const [];
     return [for (final row in rows) BillingParty.fromJson(row)];
   }
+
+  /// Keeps the one-time customer [subjectId] as a regular one (1251).
+  @override
+  Future<void> keepOneTime(String workspaceId, String subjectId) => _asRefusal(
+    () => _client.rpc<Object?>(
+      'keep_one_time_customer_v1',
+      params: {'p_workspace': workspaceId, 'p_member_id': subjectId},
+    ),
+  );
 
   @override
   Future<String> create(

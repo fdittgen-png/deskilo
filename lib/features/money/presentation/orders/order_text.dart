@@ -101,8 +101,8 @@ String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch 
   final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
 };
 
-/// What the server names as missing about an order's kind, its currency, its method or its contact, worded; null for
-/// any other fact.
+/// What the server names as missing about an order's kind, its currency, its method, its contact or its one-time
+/// customer, worded; null for any other fact.
 String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   OrderTypeKeys.type => l10n.orderTypeFactType,
   OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,
@@ -111,6 +111,8 @@ String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   CustomerOrderHeader.paymentMethodKey => l10n.orderPaymentMethodFact,
   // the contact's shape, or a contact that is another customer's
   CustomerOrderHeader.contactKey || _contactIdKey => l10n.orderContactFact,
+  // the customer met once the order carries
+  oneTimePartyFact => l10n.orderOneTimeFact,
   _ => null,
 };
 
