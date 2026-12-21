@@ -26867,6 +26867,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryYours => 'Vos modèles';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'Du devis $quote, ligne $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'Du devis $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Corrigez d\'abord les numéros de ligne';
 
   @override
@@ -26900,6 +26910,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get lineNumberTaken =>
       'Une autre ligne de ce document porte ce numéro';
+
+  @override
+  String get lineOriginKept =>
+      'la ligne du devis dont elle provient, qui ne peut pas changer';
 
   @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';

@@ -11731,6 +11731,7 @@ Map<String, _Getter> _part21() => {
   'legendProfileTitle': (l) => l.legendProfileTitle,
   'levelReorderStale': (l) => l.levelReorderStale,
   'librarySave': (l) => l.librarySave,
+  'lineOriginKept': (l) => l.lineOriginKept,
   'masterDataTills': (l) => l.masterDataTills,
   'mcpConnectWorkspaceSelected': (l) => l.mcpConnectWorkspaceSelected,
   'mcpConsentNoWorkspace': (l) => l.mcpConsentNoWorkspace,

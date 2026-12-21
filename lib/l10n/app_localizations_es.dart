@@ -26739,6 +26739,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'Del presupuesto $quote, línea $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'Del presupuesto $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Corrija primero los números de línea';
 
   @override
@@ -26772,6 +26782,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lineNumberTaken =>
       'Otra línea de este documento tiene este número';
+
+  @override
+  String get lineOriginKept =>
+      'la línea del presupuesto de la que procede, que no puede cambiar';
 
   @override
   String get lineUnitAddConversion => 'Añadir una conversión…';

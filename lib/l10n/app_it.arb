@@ -15644,6 +15644,27 @@
   "libraryVisibilityPublic": "Tutti (la biblioteca)",
   "libraryVisibilityShared": "Le persone che invito",
   "libraryYours": "I suoi modelli",
+  "lineFromQuote": "Dal preventivo {quote}, riga {line}",
+  "@lineFromQuote": {
+    "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "lineFromQuoteOnly": "Dal preventivo {quote}",
+  "@lineFromQuoteOnly": {
+    "description": "#5077 a fact of an order line: the quotation it came from, when that quotation's line number is not known",
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
   "lineNumberFix": "Correggi prima i numeri di riga",
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
@@ -15694,6 +15715,10 @@
   "lineNumberTaken": "Un'altra riga di questo documento ha questo numero",
   "@lineNumberTaken": {
     "description": "#4996 refusal: another line holds the same number by value"
+  },
+  "lineOriginKept": "la riga del preventivo da cui proviene, che non può cambiare",
+  "@lineOriginKept": {
+    "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
   "lineUnitAddConversion": "Aggiungi una conversione…",
   "@lineUnitAddConversion": {

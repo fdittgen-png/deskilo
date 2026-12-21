@@ -23,6 +23,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import 'document_terms_field.dart';
+import 'line_facts.dart';
 import 'numbered_lines.dart';
 import 'standalone_line_form.dart';
 
@@ -142,6 +143,7 @@ class DocumentComposer extends ConsumerWidget {
     this.onReferenceChanged,
     this.customerLead,
     this.customerOverride,
+    this.lineFacts,
   });
 
   final String workspaceId;
@@ -170,6 +172,9 @@ class DocumentComposer extends ConsumerWidget {
 
   /// Shown in place of the customer picker, full width, for a customer entered on the document itself.
   final Widget? customerOverride;
+
+  /// The facts the screen knows of each line (an order line's quote...), shown in the line's facts area; null: none.
+  final LineFactsOf<StandaloneLineForm>? lineFacts;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -277,8 +282,12 @@ class DocumentComposer extends ConsumerWidget {
         section(Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
         for (final (i, line) in draft.lines.indexed) ...[
-          // #4996 -- a quotation's or an order's line shows its number and moves up and down
-          if (draft.numberStep != null) LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged),
+          // #4996 -- a quotation's or an order's line shows its number and moves up and down, its facts beside them
+          if (draft.numberStep != null)
+            LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged,
+                facts: lineFacts?.call(line) ?? const [])
+          else if (lineFacts?.call(line) case final facts? when facts.isNotEmpty)
+            LineFactsArea(key: ValueKey('$p-line-$i-facts'), facts: facts),
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,

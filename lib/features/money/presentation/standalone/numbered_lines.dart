@@ -13,6 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/standalone_invoice.dart';
 import 'document_composer.dart';
+import 'line_facts.dart';
 import 'standalone_line_form.dart';
 
 /// Why a typed number is refused, in words.
@@ -132,7 +133,7 @@ extension NumberedLines on CommercialDocumentDraft {
   }
 }
 
-/// The number of line [index] and its move up and down controls.
+/// The number of line [index], its move up and down controls and, trailing, the facts of the line.
 class LineNumberBar extends StatelessWidget {
   const LineNumberBar({
     super.key,
@@ -141,6 +142,7 @@ class LineNumberBar extends StatelessWidget {
     required this.index,
     required this.enabled,
     required this.onChanged,
+    this.facts = const [],
   });
 
   final String keyPrefix;
@@ -148,6 +150,9 @@ class LineNumberBar extends StatelessWidget {
   final int index;
   final bool enabled;
   final VoidCallback onChanged;
+
+  /// What the screen knows of the line (where it comes from...), shown after the controls.
+  final List<LineFact> facts;
 
   @override
   Widget build(BuildContext context) {
@@ -193,6 +198,16 @@ class LineNumberBar extends StatelessWidget {
                 : null,
             icon: const Icon(Icons.arrow_downward),
           ),
+          if (facts.isNotEmpty) ...[
+            const SizedBox(width: AppSpacing.sm),
+            // beside the controls, level with the number field's text
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.md),
+                child: LineFactsArea(key: ValueKey('$keyPrefix-line-$index-facts'), facts: facts),
+              ),
+            ),
+          ],
         ],
       ),
     );

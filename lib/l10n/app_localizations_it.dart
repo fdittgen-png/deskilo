@@ -26784,6 +26784,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get libraryYours => 'I suoi modelli';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'Dal preventivo $quote, riga $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'Dal preventivo $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Correggi prima i numeri di riga';
 
   @override
@@ -26817,6 +26827,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get lineNumberTaken =>
       'Un\'altra riga di questo documento ha questo numero';
+
+  @override
+  String get lineOriginKept =>
+      'la riga del preventivo da cui proviene, che non può cambiare';
 
   @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';

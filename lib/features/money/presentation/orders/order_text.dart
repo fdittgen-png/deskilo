@@ -12,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/customer_order.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
+import '../standalone/line_facts.dart';
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
 /// How a stored state is said: the server's `draft` is an order still open (it
@@ -140,3 +141,18 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,
   OrderRefusalKind.returnExceeds => l10n.orderReturnExceeds,
 };
+
+/// The fact of an order line made from a quote: the quote's number and the quote line's own number, which stay
+/// whatever number the order line takes; [key] is the one a test finds it by.
+LineFact orderLineOriginFact(AppLocalizations l10n, OrderLineOrigin origin, {required String key}) {
+  // a quote has its number from its creation on; one from before numbers at creation is named without it
+  final quote = origin.quoteReference ?? '-';
+  return LineFact(
+    key: key,
+    icon: Icons.request_quote_outlined,
+    text: switch (origin.quoteLineNo) {
+      final no? => l10n.lineFromQuote(quote, no),
+      null => l10n.lineFromQuoteOnly(quote),
+    },
+  );
+}

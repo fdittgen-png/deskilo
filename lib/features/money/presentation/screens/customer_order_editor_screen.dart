@@ -25,6 +25,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/line_numbering.dart';
@@ -37,7 +38,9 @@ import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/line_facts.dart';
 import '../standalone/numbered_lines.dart';
+import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
@@ -70,6 +73,10 @@ class _OrderForm extends ChangeNotifier {
 
   /// A customer met once, entered on the order in place of one chosen from the list.
   final oneTime = OrderOneTimeCustomer();
+
+  /// The quote line each line came from, by the line's identity, as the server last answered; the server keeps them
+  /// on every save, so the editor only shows them.
+  Map<String, OrderLineOrigin> origins = const {};
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -92,6 +99,7 @@ class _OrderForm extends ChangeNotifier {
     doc.notes.text = draft.notes;
     version = draft.draftVersion;
     revision = draft.revision;
+    origins = draft.lineOrigins;
     doc.replaceLines(draft.lines);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
@@ -175,6 +183,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.orderId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        // a removed line took its link with it; the others keep theirs
+        _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         // a one-time customer is the order's from its first save: later saves name it
         _form.doc.subject ??= read?.subjectId;
         if (input.oneTimeParty != null) ref.invalidate(billingCustomersProvider(workspaceId));
@@ -379,6 +389,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           endShown: doc.endDate,
           locked: _form.busy,
           onChanged: _form.changed,
+          lineFacts: (line) => _lineFacts(l10n, line),
         ),
         // the fields of the header store, drawn from one list: a new header field is an entry there, not a layout
         OrderHeaderFields(
@@ -405,4 +416,11 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       ],
     );
   }
+
+  /// What the editor knows of [line]: the quote line it came from, matched by the line's identity, so a line keeps
+  /// naming it however it is renumbered or moved.
+  List<LineFact> _lineFacts(AppLocalizations l10n, StandaloneLineForm line) => [
+    if (_form.origins[line.lineId] case final origin?)
+      orderLineOriginFact(l10n, origin, key: 'order-line-${_form.doc.lines.indexOf(line)}-from-quote'),
+  ];
 }
