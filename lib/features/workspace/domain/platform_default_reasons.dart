@@ -83,9 +83,6 @@ const Map<WorkspaceFeature, String> platformDefaultReasons = {
   WorkspaceFeature.coOwner:
       'The owner explicitly appoints a successor; the server succession '
       'safeguard remains on even when this appointment UI is off (#341).',
-  WorkspaceFeature.kioskMode:
-      'The owner explicitly designates a kiosk account; enabling the '
-      'feature does not configure a device (#341).',
   WorkspaceFeature.kioskEnrolment:
       'Badge sign-in works only on the devices a business enrolled as '
       'kiosks unless it allows any device; a business that already issued '

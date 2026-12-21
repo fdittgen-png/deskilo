@@ -5926,6 +5926,18 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerContactEditTitle": "Kontakt bearbeiten",
+  "customerContactEmailInvalid": "Geben Sie eine E-Mail-Adresse ein oder lassen Sie das Feld leer.",
+  "customerContactEraseAsk": "{name} löschen? Name, E-Mail und Telefon werden bei diesem Kunden entfernt. Ein Auftrag, der die Person nennt, behält seine eigene Kopie.",
+  "customerContactFunction": "Funktion",
+  "customerContactNameRequired": "Geben Sie dem Kontakt einen Namen.",
+  "customerContactPreferred": "Bevorzugter Kontakt",
+  "customerContactPreferredMark": "Bevorzugt",
+  "customerContactRetire": "Stilllegen",
+  "customerContactSaveFailed": "Der Kontakt wurde nicht gespeichert. Bitte erneut versuchen.",
+  "customerContactStale": "Jemand hat diesen Kontakt inzwischen geändert. Er wurde neu gelesen: Bitte erneut versuchen.",
+  "customerContactTooLong": "Funktion, Telefon oder Notiz ist zu lang.",
+  "customerContactsNone": "Noch kein Kontakt.",
   "customerLinksColumnAsked": "Angefragt am",
   "customerLinksColumnCode": "Verknüpfungscode",
   "customerLinksColumnRequest": "Anfrage",
@@ -17485,6 +17497,17 @@
   "orderCancelReason": "Warum wird er storniert? (optional)",
   "orderCancelledBecause": "Storniert: {reason}",
   "orderConfirm": "Auftrag bestätigen",
+  "orderContactEmail": "E-Mail des Ansprechpartners",
+  "orderContactFact": "den Ansprechpartner, der einen Namen hat und ein Kontakt dieses Kunden oder eine eingegebene Person ist",
+  "orderContactField": "Ansprechpartner",
+  "orderContactFromCard": "{name} · veröffentlichte Karte",
+  "orderContactHelper": "Vorgeschlagen: die Kontakte des Kunden, dann die Personen auf der veröffentlichten Karte des Unternehmens, das der Kunde ist.",
+  "orderContactLine": "Ansprechpartner: {contact}",
+  "orderContactName": "Name des Ansprechpartners",
+  "orderContactPhone": "Telefon des Ansprechpartners",
+  "orderContactSaveAs": "Als Kontakt speichern",
+  "orderContactSavedAs": "{name} ist jetzt ein Kontakt dieses Kunden.",
+  "orderContactTyped": "Andere Person",
   "orderCurrencyFact": "die Währung, die die des Unternehmens ist und die bleibt, in der der Auftrag bestätigt wurde",
   "orderCurrencyField": "Währung",
   "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
@@ -22202,6 +22225,7 @@
   "@reportSectionPrices": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "reportShareTo": "Für {address}",
   "reportSpaceCodesFooter": "Eine Karte, die nicht mehr zu ihrem Bereich passt, führt jeden in die Irre, der sie scannt — drucken Sie den Bogen nach dem Verschieben oder Umbenennen neu.",
   "@reportSpaceCodesFooter": {
     "description": "#671 - report document text (reportSpaceCodesFooter)"

@@ -5926,6 +5926,18 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerContactEditTitle": "Modifier le contact",
+  "customerContactEmailInvalid": "Saisissez une adresse e-mail ou laissez le champ vide.",
+  "customerContactEraseAsk": "Effacer {name} ? Son nom, son e-mail et son téléphone sont retirés de ce client. Une commande qui le nommait garde sa propre copie.",
+  "customerContactFunction": "Fonction",
+  "customerContactNameRequired": "Donnez un nom au contact.",
+  "customerContactPreferred": "Contact préféré",
+  "customerContactPreferredMark": "Préféré",
+  "customerContactRetire": "Retirer",
+  "customerContactSaveFailed": "Le contact n'a pas été enregistré. Réessayez.",
+  "customerContactStale": "Quelqu'un a modifié ce contact entre-temps. Il a été relu : réessayez.",
+  "customerContactTooLong": "La fonction, le téléphone ou la note est trop long.",
+  "customerContactsNone": "Aucun contact pour l'instant.",
   "customerLinksColumnAsked": "Demandé le",
   "customerLinksColumnCode": "Code de liaison",
   "customerLinksColumnRequest": "Demande",
@@ -17485,6 +17497,17 @@
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
   "orderCancelledBecause": "Annulée : {reason}",
   "orderConfirm": "Confirmer la commande",
+  "orderContactEmail": "E-mail du contact",
+  "orderContactFact": "le contact, qui a un nom et est un contact de ce client ou une personne saisie",
+  "orderContactField": "Interlocuteur",
+  "orderContactFromCard": "{name} · carte publiée",
+  "orderContactHelper": "Suggérés : les contacts du client, puis les personnes de la carte publiée de l'entreprise qu'est le client.",
+  "orderContactLine": "Contact : {contact}",
+  "orderContactName": "Nom du contact",
+  "orderContactPhone": "Téléphone du contact",
+  "orderContactSaveAs": "Enregistrer comme contact",
+  "orderContactSavedAs": "{name} est désormais un contact de ce client.",
+  "orderContactTyped": "Autre personne",
   "orderCurrencyFact": "la devise, qui est celle de l'entreprise et reste celle dans laquelle la commande a été confirmée",
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
@@ -22202,6 +22225,7 @@
   "@reportSectionPrices": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "reportShareTo": "Pour {address}",
   "reportSpaceCodesFooter": "Une carte qui ne correspond plus à son espace trompe celui qui la scanne : réimprimez la planche après avoir déplacé ou renommé un espace.",
   "@reportSpaceCodesFooter": {
     "description": "#671 - report document text (reportSpaceCodesFooter)"

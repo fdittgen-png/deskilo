@@ -94,16 +94,18 @@ _additionsInto(
 }
 
 /// The parents outside [a] its features need that [after] leaves off, and the features of the level of its process
-/// that [a] needs (and of the levels below it) that [after] leaves off. Returns them in that order; empty when the
-/// addition can be applied.
+/// that [a] needs (and of the levels below it) that [after] leaves off, unless [after] keeps its
+/// [SetupAddition.orFeature] on. Returns them in that order; empty when the addition can be applied.
 List<WorkspaceFeature> _missingParents(
   SetupAddition a,
   Set<WorkspaceFeature> after, {
   String? country,
 }) {
   // the server refuses an addition whose process stays below the level it needs (a gap), whatever the feature
-  // parents say: the door tablet's terminal is a root, yet the addition still needs bookings at "simple"
-  final levels = setupLevels[a.process] ?? const <SetupLevel>[];
+  // parents say, unless the feature standing in for that level stays on: the door tablet needs bookings at "simple"
+  // or sessions on, as setup_levels_plan says
+  final standsIn = a.orFeature != null && after.contains(a.orFeature);
+  final levels = standsIn ? const <SetupLevel>[] : setupLevels[a.process] ?? const <SetupLevel>[];
   final upTo = levels.indexWhere((l) => l.id == a.needs);
   return {
     for (final f in a.features)

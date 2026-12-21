@@ -9,7 +9,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'demo_session_seed.dart'
-    show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
+    show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionRosters, demoSessionTimetable;
 
 /// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
 /// class keeps that date as it was, and the planner names it after Publish (1131).
@@ -87,4 +87,12 @@ const demoDoorRevokedBadge = 'revoked-badge';
 String? demoDoorHolder(String badgeToken) => switch (badgeToken) {
   demoDoorUnknownBadge || demoDoorRevokedBadge => null,
   _ => 'demo-roster-member-jade',
+};
+
+/// The names of the people on the Demo's rosters, by their roster member id. The Demo's member names carry them, so the
+/// wall tablet's door greets the person it checks in by name, as the roster names them.
+Map<String, String> get demoRosterMemberNames => {
+  // who is on a roster does not depend on the day, only when its classes are: any day reads the same people
+  for (final s in demoSessionRosters(DateTime(2000)).sessions)
+    for (final p in s.places) p.memberId: p.person,
 };

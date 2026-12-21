@@ -5926,6 +5926,18 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerContactEditTitle": "Modifica il contatto",
+  "customerContactEmailInvalid": "Inserisci un indirizzo e-mail o lascia il campo vuoto.",
+  "customerContactEraseAsk": "Cancellare {name}? Nome, e-mail e telefono vengono rimossi da questo cliente. Un ordine che lo nominava conserva la propria copia.",
+  "customerContactFunction": "Funzione",
+  "customerContactNameRequired": "Dai un nome al contatto.",
+  "customerContactPreferred": "Contatto preferito",
+  "customerContactPreferredMark": "Preferito",
+  "customerContactRetire": "Ritira",
+  "customerContactSaveFailed": "Il contatto non è stato salvato. Riprova.",
+  "customerContactStale": "Qualcuno ha modificato questo contatto nel frattempo. È stato riletto: riprova.",
+  "customerContactTooLong": "La funzione, il telefono o la nota è troppo lungo.",
+  "customerContactsNone": "Ancora nessun contatto.",
   "customerLinksColumnAsked": "Richiesto il",
   "customerLinksColumnCode": "Codice",
   "customerLinksColumnRequest": "Richiesta",
@@ -17485,6 +17497,17 @@
   "orderCancelReason": "Perché viene annullato? (facoltativo)",
   "orderCancelledBecause": "Annullato: {reason}",
   "orderConfirm": "Conferma l'ordine",
+  "orderContactEmail": "E-mail del referente",
+  "orderContactFact": "il referente, che ha un nome ed è un contatto di questo cliente o una persona inserita",
+  "orderContactField": "Referente",
+  "orderContactFromCard": "{name} · scheda pubblicata",
+  "orderContactHelper": "Suggeriti: i contatti del cliente, poi le persone della scheda pubblicata dell'azienda che è il cliente.",
+  "orderContactLine": "Referente: {contact}",
+  "orderContactName": "Nome del referente",
+  "orderContactPhone": "Telefono del referente",
+  "orderContactSaveAs": "Salva come contatto",
+  "orderContactSavedAs": "{name} è ora un contatto di questo cliente.",
+  "orderContactTyped": "Altra persona",
   "orderCurrencyFact": "la valuta, che è quella dell'azienda e resta quella in cui l'ordine è stato confermato",
   "orderCurrencyField": "Valuta",
   "orderCurrencyHelper": "Tutti i prezzi dell'ordine sono in questa valuta. È fissata una volta confermato l'ordine.",
@@ -22202,6 +22225,7 @@
   "@reportSectionPrices": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "reportShareTo": "Per {address}",
   "reportSpaceCodesFooter": "Una scheda che non corrisponde più al suo spazio inganna chi la scansiona: ristampi il foglio dopo aver spostato o rinominato uno spazio.",
   "@reportSpaceCodesFooter": {
     "description": "#671 - report document text (reportSpaceCodesFooter)"

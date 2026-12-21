@@ -41,7 +41,9 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
   FakeWorkspaceRepository({super.workspaces});
 
   /// One seeded workspace; [featureFlags] seeds its feature overrides
-  /// (#146) over the platform features that ship on (#2566).
+  /// (#146) over the platform features that ship on (#2566), and over a
+  /// terminal this business has turned on: the terminal is off until chosen,
+  /// and the shared fixture is a business with a wall tablet.
   FakeWorkspaceRepository.withWorkspace({
     Map<String, dynamic> featureFlags = const {},
   }) : super(
@@ -54,7 +56,7 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
              currencyCode: 'EUR',
              timezone: 'Europe/Berlin',
              inviteCode: 'GOODCODE22',
-             featureFlags: {...platformFeaturesOnByDefault, ...featureFlags},
+             featureFlags: {...platformFeaturesOnByDefault, WorkspaceFeature.kioskMode.dbKey: true, ...featureFlags},
              // #917 — the shared fixture is a PRODUCTION workspace, so the
              // development strip does not steal a row from every layout
              // assertion in the suite. The strip has its own tests

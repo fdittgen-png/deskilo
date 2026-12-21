@@ -80,6 +80,15 @@ class OrderSummaryCard extends StatelessWidget {
                 key: const ValueKey('order-payment-method'),
                 style: quiet,
               ),
+            // the person to talk to at the customer, as the revision shown copied them
+            if (shown.header.contact case final contact?)
+              Text(
+                l10n.orderContactLine(
+                  [contact.name, contact.email, contact.phone].where((p) => p.isNotEmpty).join(' · '),
+                ),
+                key: const ValueKey('order-contact'),
+                style: quiet,
+              ),
           ],
           // #4623 SO2 -- the quote it was made from, one tap away
           if ((order.originQuoteId, order.originQuoteReference) case (final quoteId?, final reference?))

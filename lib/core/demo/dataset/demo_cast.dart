@@ -9,6 +9,7 @@ import '../data/fixture_clock.dart';
 import '../data/profile_repository.dart';
 import '../data/workspace_repository.dart';
 import '../seed/demo_rights_seed.dart';
+import '../seed/demo_session_facts.dart' show demoRosterMemberNames;
 import 'demo_dataset_domain.dart';
 
 /// The cast. Ids are stable so a story can be told about them in tests
@@ -203,6 +204,8 @@ void _seedDemoPeopleAs(FakeWorkspaceRepository workspaces, DemoPerson me) {
     ..addEntries([
       for (final person in demoMemberships)
         MapEntry(person.memberId, person.name),
+      // the studio's roster people are named too: the door tablet greets the one it checks in by this name
+      ...demoRosterMemberNames.entries,
     ]);
   workspaces.memberEmails
     ..clear()

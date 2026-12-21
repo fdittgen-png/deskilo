@@ -10970,6 +10970,48 @@ class AppLocalizationsIt extends AppLocalizations {
       'La qualità del cliente non è stata salvata.';
 
   @override
+  String get customerContactEditTitle => 'Modifica il contatto';
+
+  @override
+  String get customerContactEmailInvalid =>
+      'Inserisci un indirizzo e-mail o lascia il campo vuoto.';
+
+  @override
+  String customerContactEraseAsk(String name) {
+    return 'Cancellare $name? Nome, e-mail e telefono vengono rimossi da questo cliente. Un ordine che lo nominava conserva la propria copia.';
+  }
+
+  @override
+  String get customerContactFunction => 'Funzione';
+
+  @override
+  String get customerContactNameRequired => 'Dai un nome al contatto.';
+
+  @override
+  String get customerContactPreferred => 'Contatto preferito';
+
+  @override
+  String get customerContactPreferredMark => 'Preferito';
+
+  @override
+  String get customerContactRetire => 'Ritira';
+
+  @override
+  String get customerContactSaveFailed =>
+      'Il contatto non è stato salvato. Riprova.';
+
+  @override
+  String get customerContactStale =>
+      'Qualcuno ha modificato questo contatto nel frattempo. È stato riletto: riprova.';
+
+  @override
+  String get customerContactTooLong =>
+      'La funzione, il telefono o la nota è troppo lungo.';
+
+  @override
+  String get customerContactsNone => 'Ancora nessun contatto.';
+
+  @override
   String get customerLinksColumnAsked => 'Richiesto il';
 
   @override
@@ -31264,6 +31306,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderConfirm => 'Conferma l\'ordine';
 
   @override
+  String get orderContactEmail => 'E-mail del referente';
+
+  @override
+  String get orderContactFact =>
+      'il referente, che ha un nome ed è un contatto di questo cliente o una persona inserita';
+
+  @override
+  String get orderContactField => 'Referente';
+
+  @override
+  String orderContactFromCard(String name) {
+    return '$name · scheda pubblicata';
+  }
+
+  @override
+  String get orderContactHelper =>
+      'Suggeriti: i contatti del cliente, poi le persone della scheda pubblicata dell\'azienda che è il cliente.';
+
+  @override
+  String orderContactLine(String contact) {
+    return 'Referente: $contact';
+  }
+
+  @override
+  String get orderContactName => 'Nome del referente';
+
+  @override
+  String get orderContactPhone => 'Telefono del referente';
+
+  @override
+  String get orderContactSaveAs => 'Salva come contatto';
+
+  @override
+  String orderContactSavedAs(String name) {
+    return '$name è ora un contatto di questo cliente.';
+  }
+
+  @override
+  String get orderContactTyped => 'Altra persona';
+
+  @override
   String get orderCurrencyFact =>
       'la valuta, che è quella dell\'azienda e resta quella in cui l\'ordine è stato confermato';
 
@@ -39574,6 +39657,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportSectionPrices => 'Prezzi';
+
+  @override
+  String reportShareTo(String address) {
+    return 'Per $address';
+  }
 
   @override
   String get reportSpaceCodesFooter =>

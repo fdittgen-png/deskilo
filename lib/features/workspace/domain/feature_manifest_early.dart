@@ -109,11 +109,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> earlyFeatureManifest = {
   // the terminal serves places, sessions or both, and a single parent cannot
   // say "places or sessions". Which surface it shows is kioskTerminalOf's
   // answer; a tablet with neither shows that nothing is set up.
+  // Off by default, as the server resolves a business that never chose it:
+  // without places it no longer hangs under place booking, so a default of
+  // on would show a terminal the server keeps off.
   WorkspaceFeature.kioskMode:
       FeatureManifestEntry(
       feature: WorkspaceFeature.kioskMode,
       surface: FeatureSurface.kiosk,
       tier: FeatureTier.platform,
+      defaultOn: false,
     ),
   // RFID/NFC badges are kiosk credentials — no kiosk, no tap path.
   WorkspaceFeature.nfcBadges: FeatureManifestEntry(
