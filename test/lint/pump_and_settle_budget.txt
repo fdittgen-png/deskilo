@@ -65,6 +65,7 @@
 # review {"path":"test/features/workspace/workspace_xml_import_screen_test.dart","before":14,"after":15,"invariant":"#5145 a restore file that is not UTF-8, picked as well as dropped, is refused before any preview: the pick settles once before the refusal is read","cost":"one settle, under 1 s locally"}
 # review {"path":"test/features/money/bank/bank_line_ends_test.dart","before":0,"after":14,"invariant":"#5136 4a a line taken as a customer's payment and taken back, a bill paid from a line and reversed, and the two dialogs of a waiting payment: each tap opens a dialog or sends a decision that settles before it is read","cost":"four widget tests in about 3 s locally"}
 # review {"path":"test/features/money/bank/bank_line_closes_test.dart","before":0,"after":18,"invariant":"#5136 4b a payout's arrival and its reopening, a movement set aside with the note \"other\" asks for, a refusal after another line took the payout, and the two dialogs alone: each tap opens a dialog, a menu or sends a decision that settles before it is read","cost":"six widget tests in about 4 s locally"}
+# review {"path":"test/features/reservations/bound_confirmation_switch_test.dart","before":33,"after":37,"invariant":"the detail change-place action is driven to its plan picker, the context is switched (or not), and the seat tap settles on the stale refusal with no write on either installation, on the one move, or on the own seat refused in words with the picker still open","cost":"three further widget tests, about two seconds in all; each settle waits for the picker sheet or its closing"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -172,7 +173,7 @@
 10 test/features/profile/status_text_edit_test.dart
 13 test/features/profile/whatsapp_edit_test.dart
 12 test/features/reservations/booking_gate_test.dart
-33 test/features/reservations/bound_confirmation_switch_test.dart
+37 test/features/reservations/bound_confirmation_switch_test.dart
 13 test/features/reservations/calendar_file_button_test.dart
 13 test/features/reservations/checkin_rides_reservation_test.dart
 15 test/features/reservations/getting_started_card_test.dart

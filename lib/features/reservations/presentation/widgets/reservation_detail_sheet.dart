@@ -12,28 +12,25 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../../plan/domain/seat_context.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../plan/providers/seat_context_providers.dart';
-import '../../../task_recorder/domain/action_registry.dart'
-    show RecorderActions;
-import '../../../task_recorder/presentation/recorder_seam.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/bound_reservation.dart';
 import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
 import '../../providers/reservation_providers.dart';
+// The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
+import '../seat_tap/seat_tap_features.dart';
 import 'booking_range_text.dart';
 import 'calendar_file_button.dart';
+import 'own_booking_offers.dart';
 import 'reservation_deletion_dialog.dart';
 import 'reservation_detail_actions.dart';
 import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
+export 'own_booking_offers.dart' show OwnBookingOffers, ownBookingOffers;
 export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 
 /// #4157 — the reservation commands of the workspace context on screen now,
@@ -290,8 +287,16 @@ class _ReservationDetailSheetState
                   ),
                 ],
               ),
-              // #4814 -- a place is never moved by cancel + rebook (#4972): where the time is changed, the sheet says so
-              if (offered.editable) const ReservationPlaceChangeNote(key: ValueKey('reservation-place-change-note')),
+              // never by cancel + rebook: the booking moves in one step, its id kept
+              if (offered.movable) ...[
+                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton.icon(
+                  key: const ValueKey('reservation-change-place'),
+                  icon: const Icon(Icons.edit_location_alt_outlined),
+                  onPressed: () => actions.changePlace(context, ref),
+                  label: Text(l10n.reservationChangePlace),
+                ),
+              ],
             ],
             if (offered.extendable) ...[
               const SizedBox(height: AppSpacing.sm),
@@ -395,45 +400,6 @@ ReservationDetailActions reservationActionsOf(
   inPane: inPane,
   onRefused: onRefused,
 );
-
-/// What a booking's own member may do with it now.
-typedef OwnBookingOffers = ({
-  bool editable,
-  bool cancellable,
-  bool extendable,
-  bool endEarlyable,
-  bool deletionRequestable,
-});
-
-/// #3843 — the one rule for what [r]'s own member ([mine]) may do with it,
-/// read by the booking's sheet and by the desk calendar's pane. The actions
-/// belong to the owner of a still-upcoming booking; a PAST or already
-/// CHECKED-IN one is never deleted directly (#492) — deleting it becomes a
-/// REQUEST an owner/admin validates. #574 — a RUNNING booking may still grow
-/// to a later canonical edge; #638 — and may SHRINK to an earlier one ahead
-/// of now.
-OwnBookingOffers ownBookingOffers(
-  WidgetRef ref,
-  Reservation r,
-  ReservationDetailActions actions, {
-  required bool mine,
-}) {
-  final now = ref.read(clockProvider).now();
-  // #2328 — the same rule the plan's "your seat" sheet reads.
-  final removal = ownBookingRemovalOf(ref, r);
-  final running =
-      mine &&
-      r.status == ReservationStatus.checkedIn &&
-      r.endsAt.isAfter(now);
-  return (
-    // #4814 -- edited only while still to come; cancelled also when started, by whoever decides such requests
-    editable: mine && removal == OwnBookingRemoval.cancel && r.startsAt.isAfter(now),
-    cancellable: mine && removal == OwnBookingRemoval.cancel,
-    extendable: running && actions.laterEndFor(r) != null,
-    endEarlyable: running && actions.earlierEndFor(r, now) != null,
-    deletionRequestable: mine && removal == OwnBookingRemoval.requestDeletion,
-  );
-}
 
 // #2328 — removing MY booking, shared with the plan's "your seat" sheet
 // so both offer the same action for the same state and file the same

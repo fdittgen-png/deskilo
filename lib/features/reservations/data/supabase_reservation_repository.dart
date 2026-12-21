@@ -353,6 +353,31 @@ class SupabaseReservationRepository implements ReservationRepository {
   }
 
   @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) async {
+    // One id for every attempt of this move: a retry after a dropped connection is answered by the move the first
+    // attempt made, never made twice.
+    final requestId = newRequestId();
+    await asReservationRefusal(
+      () => retryTransient(
+        'move_reservation',
+        () => _client.rpc<void>('move_reservation', params: {
+          'p_reservation_id': reservationId,
+          'p_request_id': requestId,
+          'p_seat_id': seatId,
+          'p_starts_at': startsAt?.toUtc().toIso8601String(),
+          'p_ends_at': endsAt?.toUtc().toIso8601String(),
+        }),
+      ),
+    );
+    await _bust();
+  }
+
+  @override
   Future<SeriesResult> createSeries({
     required String workspaceId,
     String? seatId,

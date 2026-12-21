@@ -91,7 +91,6 @@ The how-to behind each rule lives in `.claude/skills/`. Each skill points to the
 | `deskilo-supabase-migration` | you touch a migration, RPC, policy or pgTAP file |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not your code |
 | `deskilo-reports` | you change anything that is printed |
-| `deskilo-ci-release` | your PR is open, a check is red, or you deploy |
 | `deskilo-documentation` | you touch the guides, help anchors or screenshots |
 | `deskilo-forms` | you build or change a form |
 | `project-evolution-playbook` | you apply this method to another repository |

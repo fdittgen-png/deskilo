@@ -251,7 +251,51 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
       AttentionAction.confirmLanguage => l10n.attentionConfirmDocumentLanguage,
       AttentionAction.reviewReversals =>
         l10n.attentionReviewReversals(item.count),
-      AttentionAction.retryRead => l10n.attentionUnread(item.subject),
+      AttentionAction.invoicingTodo => _invoicingTodoTitle(l10n, item),
+      AttentionAction.approvePurchases =>
+        l10n.attentionApprovePurchases(item.count),
+      AttentionAction.reviewSettlements =>
+        l10n.attentionReviewSettlements(item.count),
+      AttentionAction.reviewEInvoices =>
+        l10n.attentionReviewEInvoices(item.count),
+      AttentionAction.matchBankLines => l10n.attentionMatchBankLines(item.count),
+      AttentionAction.fileVatReturns => l10n.attentionFileVatReturns(item.count),
+      AttentionAction.reconnectAccounting =>
+        l10n.attentionReconnectAccounting(item.count),
+      AttentionAction.retryRead => _unreadTitle(l10n, item.subject),
+    };
+
+/// The parts of money's work beyond the invoices, which name what could not
+/// be read in a sentence of their own.
+const _moneyParts = {
+  'purchaseApprovals',
+  'settlementReviews',
+  'eInvoiceInbox',
+  'bankLines',
+  'vatReturns',
+  'accountingConnections',
+};
+
+/// The sentence of a row saying that [part] could not be read.
+String _unreadTitle(AppLocalizations l10n, String part) =>
+    _moneyParts.contains(part)
+        ? l10n.attentionUnreadMoney(part)
+        : l10n.attentionUnread(part);
+
+/// The sentence of an entry of the invoicing "To do": [Attention.subject]
+/// names the entry by its kind, so the workspace needs no word of money's.
+String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
+    switch (item.subject) {
+      'shareReminders' => l10n.attentionShareReminders(item.count),
+      'confirmPayments' => l10n.attentionConfirmPayments(item.count),
+      'matchPayments' => l10n.attentionMatchPayments(item.count),
+      'payOutRefunds' => l10n.attentionPayOutRefunds(item.count),
+      'rejectedEInvoices' => l10n.attentionRejectedEInvoices(item.count),
+      'issueDrafts' => l10n.attentionIssueDrafts(item.count),
+      'keepOriginals' => l10n.attentionKeepOriginals(item.count),
+      'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
+      // A kind this build does not word still names where it is done.
+      _ => l10n.featureInvoicing,
     };
 
 /// Where a tap takes the person: the screen where that decision is made.
@@ -268,6 +312,13 @@ String attentionRoute(Attention item) =>
       AttentionAction.unblock => '/features',
       AttentionAction.confirmLanguage => '/workspace-settings',
       AttentionAction.reviewReversals => '/money/payments',
+      AttentionAction.invoicingTodo => '/invoices',
+      AttentionAction.approvePurchases => '/money/purchases/approvals',
+      AttentionAction.reviewSettlements => '/payment-config',
+      AttentionAction.reviewEInvoices => '/einvoice-config',
+      AttentionAction.matchBankLines => '/money/bank',
+      AttentionAction.fileVatReturns => '/vat-declarations',
+      AttentionAction.reconnectAccounting => '/money/accounting',
       // Never opened: a tap on this row reads the part again (AttentionRow.open).
       AttentionAction.retryRead => '/attention',
     };

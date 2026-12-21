@@ -15,7 +15,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The codes 0739 issues (DKK14 and DKK24 are not issued), DKK37 that 1105 issues (#4690: the place holds a class), and
-/// DKK38 to DKK41 that 1110 issues (#4690: renting a space out).
+/// DKK38 to DKK41 that 1110 issues (#4690: renting a space out), and DKK43 to DKK46 that a move of a booking issues
+/// (move_reservation: a started booking, a pending decision, a whole space that needs an approval, a rented booking).
 final _codes = [
   for (var i = 1; i <= 36; i++)
     if (i != 14 && i != 24) 'DKK${i.toString().padLeft(2, '0')}',
@@ -24,6 +25,10 @@ final _codes = [
   DkCode.dkk39,
   DkCode.dkk40,
   DkCode.dkk41,
+  DkCode.dkk43,
+  DkCode.dkk44,
+  DkCode.dkk45,
+  DkCode.dkk46,
 ];
 
 const _languages = ['en', 'fr', 'de', 'es', 'it'];
@@ -98,17 +103,29 @@ void main() {
 
   test('a value the server names reaches the words', () {
     final en = lookupAppLocalizations(const Locale('en'));
-    expect(_words(en, DkCode.dkk08, '{"days" : 45}'), en.bookingHorizonError(45));
+    expect(
+      _words(en, DkCode.dkk08, '{"days" : 45}'),
+      en.bookingHorizonError(45),
+    );
     expect(
       _words(en, DkCode.dkk09, '{"minutes" : 30}'),
       en.bookingTooShortError(30),
     );
     expect(_words(en, DkCode.dkk06, '{"minutes" : 20}'), en.planSlotError(20));
-    expect(_words(en, DkCode.dkk34, '{"days" : 120}'), en.bookingSeriesTooLong(120));
+    expect(
+      _words(en, DkCode.dkk34, '{"days" : 120}'),
+      en.bookingSeriesTooLong(120),
+    );
     // A detail already decoded reads the same.
-    expect(_words(en, DkCode.dkk10, {'minutes': 240}), en.bookingTooLongError(240));
+    expect(
+      _words(en, DkCode.dkk10, {'minutes': 240}),
+      en.bookingTooLongError(240),
+    );
     // No DETAIL, or one that is not JSON: the screen's own grid, else 15.
-    expect(_words(en, DkCode.dkk06, null, stepMinutes: 30), en.planSlotError(30));
+    expect(
+      _words(en, DkCode.dkk06, null, stepMinutes: 30),
+      en.planSlotError(30),
+    );
     expect(_words(en, DkCode.dkk06, 'not json'), en.planSlotError(15));
   });
 
@@ -145,7 +162,10 @@ void main() {
     });
 
     test('a whole number written as a double keeps its meaning', () {
-      expect(_words(en, DkCode.dkk06, '{"minutes": 45.0}'), en.planSlotError(45));
+      expect(
+        _words(en, DkCode.dkk06, '{"minutes": 45.0}'),
+        en.planSlotError(45),
+      );
       expect(_words(en, DkCode.dkk06, {'minutes': 45.0}), en.planSlotError(45));
       // ... and a fraction is not a duration.
       expect(
@@ -168,7 +188,10 @@ void main() {
         ['minutes'],
       ]) {
         expect(
-          () => ReservationRefusal.fromServer(code: DkCode.dkk06, details: details),
+          () => ReservationRefusal.fromServer(
+            code: DkCode.dkk06,
+            details: details,
+          ),
           returnsNormally,
           reason: '$details',
         );
@@ -245,7 +268,10 @@ void main() {
   test('another reservation blocks: by its code or its words, never the '
       'member\'s own', () {
     expect(isBlockedByOtherError(_refused('x', code: DkCode.dkk26)), isTrue);
-    expect(isBlockedByOtherError(_refused('x', code: PgCode.exclusionViolation)), isTrue);
+    expect(
+      isBlockedByOtherError(_refused('x', code: PgCode.exclusionViolation)),
+      isTrue,
+    );
     expect(isBlockedByOtherError(_refused('seat already reserved')), isTrue);
     expect(
       isBlockedByOtherError(

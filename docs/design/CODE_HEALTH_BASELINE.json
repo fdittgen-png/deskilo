@@ -207,15 +207,15 @@
 
       "reservations -> calendar": 1,
 
-      "reservations -> events": 6,
+      "reservations -> events": 5,
 
-      "reservations -> plan": 87,
+      "reservations -> plan": 84,
 
       "reservations -> profile": 1,
 
-      "reservations -> task_recorder": 9,
+      "reservations -> task_recorder": 7,
 
-      "reservations -> workspace": 78,
+      "reservations -> workspace": 72,
 
       "task_recorder -> workspace": 6,
 

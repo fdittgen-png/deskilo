@@ -201,6 +201,16 @@ List<SettlementAllocation> demoReversed(
 /// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
 PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
 
+/// Refuses a [draft] whose own kind is a supplier bill or credit note when the actor [mayCapture] none, as
+/// `save_purchase_draft_v1` does with its bare raise (P0001) before it looks for the document the draft names: a new
+/// draft and an edit alike, so a member without the right neither creates a bill nor learns which ids exist. A member
+/// receipt passes; whether the document it edits is a bill is asked later, by `demoRefuseDraftEdit`.
+void demoRefuseDraftKind(PurchaseDraft draft, {required bool mayCapture}) {
+  if (draft.kind != PurchaseKind.memberReceipt && !mayCapture) {
+    throw demoRefused(PgCode.raiseException, 'not allowed to capture supplier bills');
+  }
+}
+
 /// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
 /// edit, in its order and with its bare raises (P0001, no detail): an unknown purchase, a member receipt [submitter]
 /// did not save when [actor] is someone else, a supplier bill or credit note when the actor [mayCapture] none, a change

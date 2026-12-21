@@ -15,8 +15,22 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/money/domain/accounting_connection.dart';
+import 'package:deskilo/features/money/domain/accounting_target.dart';
+import 'package:deskilo/features/money/domain/bank/bank_records.dart';
+import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
+import 'package:deskilo/features/money/domain/settlement_fetch.dart';
+import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
+import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
+    show bankStatementsProvider;
+import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
+import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -28,6 +42,7 @@ import 'package:deskilo/features/workspace/providers/attention_sources.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -222,6 +237,162 @@ final _fixtures = <String, _Fixture>{
             ),
         ]),
     ),
+  ),
+  'purchaseApprovals': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      purchaseApprovalPageProvider.overrideWith(
+        (ref, key) async =>
+            PurchaseApprovalPage(rows: const [], count: n, version: 'v$n'),
+      ),
+    ],
+  ),
+  'settlementReviews': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      settlementReviewListProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            SettlementReview(
+              id: 'review-$i',
+              settlementId: 'st_$i',
+              reason: SettlementReviewReason.amountChanged,
+            ),
+          // Handled already: not waiting.
+          SettlementReview(
+            id: 'review-done',
+            settlementId: 'st_done',
+            reason: SettlementReviewReason.costsChanged,
+            handledAt: _now,
+          ),
+        ],
+      ),
+    ],
+  ),
+  'eInvoiceInbox': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      eInvoiceInboxProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, status) in [
+            for (var i = 0; i < n; i++) InboxStatus.received,
+            InboxStatus.matched,
+            InboxStatus.rejected,
+          ].indexed)
+            InboxDocument(
+              id: 'inbox-$i',
+              number: 'S-$i',
+              issueDate: '2026-12-01',
+              currency: 'EUR',
+              supplierName: 'Supplier $i',
+              grossCents: 1200,
+              status: status,
+            ),
+        ],
+      ),
+    ],
+  ),
+  'bankLines': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      bankStatementsProvider.overrideWith(
+        (ref, id) async => [
+          // n movements waiting, over two statements, and one statement
+          // whose movements are all done.
+          for (final (i, open) in [n - n ~/ 2, n ~/ 2, 0].indexed)
+            StoredBankStatement(
+              id: 'statement-$i',
+              format: BankFileFormat.values.first,
+              account: 'CH00',
+              currency: 'EUR',
+              from: DateTime(2026, 10 + i),
+              to: DateTime(2026, 10 + i, 28),
+              lineCount: 10,
+              openCount: open,
+            ),
+        ],
+      ),
+    ],
+  ),
+  'vatReturns': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      myMemberProvider.overrideWith(
+        (ref) async => const Member(
+          id: 'owner',
+          workspaceId: 'ws-1',
+          userId: 'user-owner',
+          isAdmin: true,
+          isOwner: true,
+          status: MemberStatus.active,
+        ),
+      ),
+      vatDeclarationsProvider.overrideWith(
+        (ref) async => [
+          for (final (i, status) in [
+            for (var i = 0; i < n; i++) 'prepared',
+            'filed',
+          ].indexed)
+            VatDeclaration(
+              id: 'vat-$i',
+              workspaceId: 'ws-1',
+              periodStart: DateTime(2026, 1 + 3 * i),
+              periodEnd: DateTime(2026, 4 + 3 * i, 0),
+              status: status,
+              lines: const [],
+              totalNetCents: 0,
+              totalVatCents: 0,
+              currency: 'EUR',
+              invoiceCount: 0,
+              // The filed one is the oldest: its age is not a wait.
+              createdAt: status == 'filed' ? _since(9) : _since(i),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'accountingConnections': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      accountingConnectionsProvider.overrideWith(
+        (ref, id) async => [
+          for (final (i, status) in [
+            for (var i = 0; i < n; i++) ConnectionStatus.expired,
+            ConnectionStatus.connected,
+          ].indexed)
+            AccountingConnection(
+              id: 'connection-$i',
+              issuerSiteId: 'site-1',
+              targetId: 'target-$i',
+              authKind: AccountingAuthKind.oauth2,
+              status: status,
+            ),
+        ],
+      ),
+    ],
   ),
 };
 

@@ -9,7 +9,6 @@
   "monthFreeCount": "{free}/{total}",
   "reservationRecurring": "Réservation récurrente",
   "reservationEditTimes": "Modifier l'horaire",
-  "reservationPlaceChangeNote": "La place d'une réservation ne peut pas être modifiée. Pour une autre place, réservez-la, puis annulez cette réservation.",
   "reservationUpdatedSnack": "Réservation mise à jour.",
   "reservationCancelledSnack": "Réservation annulée.",
   "bookingMoreOptions": "Plus d'options",
@@ -168,5 +167,10 @@
   "reserveLegendSheetTitle": "Ce que signifient les couleurs",
   "reservationContextChanged": "L'espace de travail ou le compte a changé pendant que ceci était ouvert. Rien n'a été envoyé : rouvrez-le.",
   "planFreeStretch": "Libre de {from} à {to}",
-  "planReserveFreeStretch": "Réserver le créneau libre, de {from} à {to}"
+  "planReserveFreeStretch": "Réserver le créneau libre, de {from} à {to}",
+  "reservationChangePlace": "Changer de place",
+  "reservationMovePickTitle": "Choisir la nouvelle place",
+  "reservationMovePickHint": "Touchez une place libre. La réservation garde son horaire.",
+  "reservationMoveSeatTaken": "Cette place n'est pas libre à ce moment-là.",
+  "reservationMovedSnack": "Réservation déplacée."
 }

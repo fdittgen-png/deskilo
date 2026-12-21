@@ -7,21 +7,16 @@ import '../../../../core/places/place_class_span.dart';
 import '../../../../core/settings/directory_windows.dart';
 import '../../../../core/theme/seat_state_colors.dart' show SeatState;
 import '../../../../core/time/clock.dart';
-import '../../../plan/domain/floor_plan.dart';
-import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
-import '../../../plan/domain/seat.dart';
 import '../../../plan/presentation/seat_occupancy.dart';
 import '../../../plan/presentation/widgets/plan_canvas.dart';
 import '../../../plan/presentation/widgets/seat_photos.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../profile/domain/profile.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation.dart';
 import '../../domain/space_code.dart';
 import '../../providers/reservation_providers.dart' show placeClassSpansProvider;
+// The plan's and the workspace's types and providers, through the seat actions' one door to the other features.
+import '../seat_tap/seat_tap_features.dart';
 import '../space_subjects.dart';
 import 'space_scan.dart';
 
