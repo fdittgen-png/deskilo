@@ -1,24 +1,23 @@
 ---
 name: deskilo-supabase-migration
-description: Writing, numbering, proving and applying a DesKilo Supabase migration, RPC, policy or pgTAP file — the number taken at push time, the file shape (SPDX, risk line, system columns, revokes, version marker), the rolled-back harness/pgTAP probe on the dev project before apply_migration, APPLIED.sha256, the predicted contract digest, the instance bundle, the SQL-side registries (event types, permission catalog, feature registry), anchored patches with pg_temp.anchor_replace. Trigger whenever a change adds or edits anything under supabase/migrations or supabase/tests/database, or changes an RPC, policy, trigger or table.
+description: Writing, numbering and proving a DesKilo Supabase migration, RPC, policy or pgTAP file — the number claimed only in the atomic READY push (refs/mig/N with refs/ready, lowest free N), the file shape (SPDX, risk line, system columns, revokes, version marker), sql_check.sh, the lane db-preview with files=true whose contract, policies and function snapshots are copied byte-exact, the instance bundle, the SQL-side registries (event types, permission catalog, feature registry), anchored patches with pg_temp.anchor_replace. Trigger whenever a change adds or edits anything under supabase/migrations or supabase/tests/database, or changes an RPC, policy, trigger or table.
 ---
 # Supabase migrations in DesKilo
 
 Binding rules: AGENT_RULES "Every migration ends with its version", "System
 columns on every table", "A grant row never proves access", and the pgTAP traps
-under "Testing rules". The generic harness shape (one transaction, impersonation,
-per-case subtransactions, results in the aborting RAISE) is the user-level
-`supabase-live-rpc-testing` skill; this one is DesKilo's ritual.
+under "Testing rules".
 
 **Essentials**
-1. Number = master's latest + 1 **at push time**; never push into a gap; first merge keeps it.
-2. Prove on the dev project first (rolled-back harness or pgTAP probe, red first), then
-   `apply_migration` with the exact file text — all BEFORE the first push.
-3. `dart run tool/record_applied_migrations.dart` → commit `supabase/APPLIED.sha256`; an applied file never changes again.
-4. Predict `assets/instance/contract.txt` and the function snapshots in one step with `tool/migration_predict.sh`; on exit 2, and for every new pgTAP file, run the database preview on the pushed branch BEFORE the pull request opens (§4).
-5. `dart run tool/build_instance.dart`; check `bundle.json` names every migration.
+1. The number is claimed only at READY: one `git push --atomic` of `refs/mig/N`, `refs/migby/N/<branch>` and
+   `refs/ready/<branch>`, N the lowest free number (§1).
+2. No SQL on the hosted dev project, ever. Run `~/.claude/lane-tools/sql_check.sh`, then prove the item with a lane
+   db-preview using `-f files=true` (§3).
+3. Copy `contract.txt`, `policies.txt` and `report/functions/` byte-exact from that run's artifact (§4).
+4. `dart run tool/build_instance.dart`; check `bundle.json` names every migration. `after_merge.sh` applies merged
+   migrations; an agent never applies one.
 
-Idioms, pgTAP probe mechanics and incidents: [reference.md](reference.md).
+Idioms and incidents: [reference.md](reference.md).
 
 **Effect on apps (ADR 0053, #3728).** Before the file is final: a function keeps its
 meaning for a caller that does not send a new parameter (default reproduces the old
@@ -29,24 +28,16 @@ nothing). From the next migration the line after `-- risk:` is
 `-- apps: additive | needs app at least N | breaks apps below N`, required from 0898 by
 `test/lint/consumer_contract_test.dart` (an `additive` file drops and renames nothing and changes no function's parameters without defaults; the drop-and-recreate below is judged by the new list; `breaks apps below N` raises `deskilo_app_floor()` to N in the same file). The
 database job proves every released app's calls and columns are still served
-(`scripts/consumer_contract_check.sh`); say in the PR text and the ready line, in one sentence, what an app of the
+(`scripts/consumer_contract_check.sh`); say in the READY note, in one sentence, what an app of the
 last release does after the change. Rules: AGENT_RULES, "Every migration ends with its version".
 
 ## 1. The number
-- Dev project `zwzbynivewivvjmripeb` (never the tankstellen project). Files are
-  `supabase/migrations/NNNN_name.sql`; pgTAP files `supabase/tests/database/NN_name.sql`.
-- Claim the number you intend in `.agent-work/<issue>.json`
-  before writing the file — a courtesy, never a reason to leave a gap. pgTAP
-  files take the next free number the same way.
-- At PUSH time take master's latest + 1. A gap fails the upgrade check ("pending N,
-  want N+1") and costs a merge plus another full run. If another open PR holds the
-  same number, push anyway: whoever merges first keeps it; the other renames inside
-  the merge-master commit it needs anyway — file name, `set_deskilo_schema_version(N)`,
-  `requiredSchemaVersion` (`lib/core/instance/schema_compatibility.dart`), then
-  `record_applied_migrations` and `build_instance`.
-- `set_deskilo_schema_version` is monotonic (`greatest`): after renumbering a file
-  already applied to dev DOWN, set `public.deskilo_schema_version` directly on dev
-  and say so in the handoff.
+- Files are `supabase/migrations/NNNN_name.sql`; pgTAP files `supabase/tests/database/NN_name.sql`.
+- Work under a provisional number. At READY, N is the lowest free number: above the int tip's latest migration and
+  every `refs/mig/*` on origin. Re-check the int tip immediately before the push, rename the file, its
+  `set_deskilo_schema_version(N)` and `requiredSchemaVersion` (`lib/core/instance/schema_compatibility.dart`), run
+  `build_instance`, then push `refs/mig/N`, `refs/migby/N/<branch>` and `refs/ready/<branch>` in ONE
+  `git push --atomic` with create-only leases. Never a `refs/mig` in a wip push; never force.
 
 ## 2. The file
 - Line 1 `-- SPDX-License-Identifier: AGPL-3.0-or-later`; line 2
@@ -66,7 +57,7 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   first, or calls become ambiguous between two overloads.
 - A long function you do not own is patched at an asserted anchor with
   `pg_temp.anchor_replace(def, old, new)` (0227/0230; returns NULL on a miss —
-  raise then). The harness must EXECUTE every branch the patch touches (reference.md).
+  raise then). The pgTAP file must EXECUTE every branch the patch touches (reference.md).
 - An applied file is never rewritten: a later fix is a new migration.
 - A file that changes a master's shape and carries its rows has a kept upgrade fixture: a pgTAP file with
   the old shape's rows (a word typed twice, a blank, a value no record matches), the file's own upgrade text
@@ -75,77 +66,29 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - LAST statement: `select public.set_deskilo_schema_version(NNNN);` (lint
   `migration_version_marker_test`).
 
-## 3. Prove, apply, record — on dev, before the first push
-1. **Red first.** Run the migration + its assertions as ONE rolled-back
-   `execute_sql`: either a `do $harness$ … raise exception 'HARNESS_RESULTS %' …`
-   block (impersonate with `perform set_config('request.jwt.claims',
-   json_build_object('sub', uid, 'role','authenticated')::text, true)`; pick
-   fixtures by name (`workspaces.name ilike 'COWORKONTI%'`), never by id; negative paths in nested
-   `begin … exception when others then v_err := sqlerrm; end;`), or the pgTAP
-   file itself through the probe loop (reference.md "pgTAP probe"). Before the
-   migration the new behaviour's rows fail; after it, `failed=0`.
-2. `apply_migration` with the SAME text (pre-authorised on the dev project). A
-   migration stacked on an unmerged one: apply the earlier one to dev first, so
-   the probe stays small (an app requiring N accepts a server at N+1).
-3. Verify: a `select` proving columns/functions/triggers exist, and
-   `md5(prosrc)` against the file's `$fn$` bodies (a chunked md5 finds WHERE they
-   differ; comment drift is harmless, logic drift is not).
-4. `dart run tool/record_applied_migrations.dart` → commit `supabase/APPLIED.sha256`.
-   Then `scripts/migration_drift.sh <project-ref>` (#4552): does the project's migration ledger
-   (`supabase_migrations.schema_migrations`) agree with the files? One line when it does; else each
-   file, its first differing statement and the routines it defines. Whitespace, comments and the
-   version marker never count. A difference only in a body's comments is listed apart.
-   A file applied by a query (`supabase db query --file`, the post-merge apply) writes no ledger
-   entry: the ledger ends where that began, and every file after it is checked against
-   `supabase/APPLIED.sha256` instead. So the apply step always ends with `record_applied_migrations`.
-5. After an RPC change, run the rolled-back live harness against the applied
-   function too — the fake answers what the test says, the database what the text means.
+## 3. Prove — in CI, never on dev
+1. Desk-check the file, then `~/.claude/lane-tools/sql_check.sh`; a finding means no preview yet.
+2. Push the branch to the lane's db branch and dispatch
+   `gh workflow run db-preview.yml --ref <lane db branch> -f files=true`: the replay from empty, the policies, the
+   contract, the function snapshots and `supabase test db` in one job. One run queued per branch at a time.
+3. Red first: the new pgTAP file fails without the migration; with it, the run is green.
 
 ## 4. Contract digest and generated files
-- `quality · database` is a REQUIRED check: a stale `assets/instance/contract.txt`
-  holds the PR open. Before the first push, ONE command (#4563):
-  `tool/migration_predict.sh [--also name,name] [supabase/migrations/NNNN_x.sql]`. In one rolled-back
-  transaction on dev it applies the branch's migrations above dev's version and writes both the contract
-  lines and the function snapshots (below). It owns every routine the migrations create, drop, patch by
-  anchor or change with `alter function` (volatility, security, search_path: the line and its body digest),
-  and every constraint and trigger of a table they create or change, and every contract line that differs
-  before and after them in that transaction (a constraint rewritten by dynamic SQL). A line read after an anchored patch
-  is dev's text, which can drift from the replay: the preview's comparison stays the proof.
-  Never contract_predict's raw query or function_snapshot_predict alone: `contract_predict.dart sql` reads dev as it
-  stands, so a restated function gets dev's old body digest and a new one has no line (#4573).
-- **Share line** (#4397 part 4, #4563): a restatement longer than 80 lines carries `-- restates NNNN: K of N lines
-  change` directly above it. `tool/migration_predict.sh` ends by printing that exact line for each long restatement of the
-  branch (`dart run tool/migration_share.dart` prints it alone), counted as `migration_review_classes_test` counts it:
-  N the lines of the definition in the migration, K those not in the newest earlier definition. Paste it as printed,
-  number included (the newest earlier migration defining the function whole, never a later anchored patch), before
-  lane_ready. K counts body lines only, so it is the same whether the earlier definition is a migration of the branch
-  or the snapshot at the merge base.
-- **Exit 2** names what it cannot predict (the old `contract_predict.dart sql|apply`, or
-  `--applied` with a patch loop naming its routines in data). Then the replay answers, BEFORE the pull request opens (#3751): push the
-  branch, `gh workflow run db-preview.yml --ref <branch>` (the replay from empty, the
-  policies, the contract and `supabase test db`: one job, about 8 minutes), and when
-  its verdict names a file, `gh run download <run> -n database-preview` and commit its
-  `contract.txt` / `policies.txt` — the replay's text, never the hosted project's.
-  A full Quality run is not the way to learn a contract line: it costs 25 minutes
-  and a second run.
-- The preview is also the only place before the pull request where `pg_prove` reads
+- `quality · database` fails on a stale `assets/instance/contract.txt`, `assets/instance/policies.txt` or a function
+  snapshot. Take them from the green `-f files=true` preview: `gh run download <run> -n database-preview`, then copy
+  `contract.txt`, `policies.txt` and `report/functions/` (over `supabase/schema/functions/`) byte-exact, in one commit.
+  The replay's text, never the hosted project's.
+- **Share line**: a whole restatement longer than 80 lines carries `-- restates NNNN: K of N lines change` directly
+  above it; `dart run tool/migration_share.dart` prints it, counted as `migration_review_classes_test` counts it.
+- The preview is also the only place before READY where `pg_prove` reads
   a pgTAP file: it counts the plan, and a top-level `select` that prints `ok` (a
   setup call returning text) is read as a test. Run setup calls in a `do` block.
-- **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public function, and
-  the database job fails when a migration changes a function without its file. `tool/migration_predict.sh` writes
-  them with the contract lines (as `tool/function_snapshot_predict.sh` alone does). It reads dev's schema version,
-  puts every migration of the branch above it first (and names them), refuses when dev is at a number this branch lacks
-  (merge the int branch), applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
-  and removes the file of one they drop. `--also` names a function patched another way (an anchored `execute`): its dev text
-  may differ from the replay, so take the job's `report/functions/<name>.sql` if the diff says so. Commit the changed files.
-  It also finds what a migration patches by anchor (`pg_get_functiondef('public.<name>…`) or changes with `alter function`.
-- **A long restatement states its share** (#4397 part 4, from 1048): a whole restatement whose new body is longer than 80
-  lines carries `-- restates NNNN: K of N lines change` above it -- K the lines that differ from the newest earlier
-  definition (an earlier migration of the branch that restates it, else the snapshot at the merge base with
-  origin/master), N the lines of the new body. The predict prints the line; migration_review_classes_test checks it.
-- `docs/database/dictionary.json` drift only WARNS on a PR (#2089);
+- **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public
+  function a migration creates or restates; the database job fails without it. The preview's `report/functions/` has
+  them; a dropped function's file is removed.
+- `docs/database/dictionary.json` drift only WARNS on a train (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
-- After merging master into a migration branch, run `dart run tool/build_instance.dart`
+- After a rebase onto the int tip, run `dart run tool/build_instance.dart`
   yourself (preflight did not) and check `bundle.json` names every migration.
 - An MCP catalogue change: the latest migration defining `mcp_operation_catalogue()`
   carries `renderMcpCatalogueSql` verbatim (`mcp_contract_test`).
