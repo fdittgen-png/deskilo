@@ -40,8 +40,8 @@ select ok((select bool_and(ord > lag_ord) from (select ord, lag(ord) over (order
 select is((select string_agg(required_permission || ':' || table_name, ' ' order by required_permission, table_name)
              from public.export_tables where required_permission is not null),
   'administerClientRecords:client_record_holds '
-  || 'managePurchases:session_practitioner_engagement_suppliers manageServices:session_bookings manageServices:session_change_sets manageServices:session_enrolments manageServices:session_entitlement_freezes manageServices:session_join_requests '
-  || 'manageServices:session_entitlement_uses manageServices:session_entitlements manageServices:session_notes manageServices:session_notice_attempts manageServices:session_notice_choices '
+  || 'managePurchases:session_practitioner_engagement_suppliers manageServices:session_bookings manageServices:session_change_sets manageServices:session_enrolments manageServices:session_entitlement_freezes '
+  || 'manageServices:session_entitlement_uses manageServices:session_entitlements manageServices:session_join_requests manageServices:session_notes manageServices:session_notice_attempts manageServices:session_notice_choices '
   || 'manageServices:session_notice_deliveries manageServices:session_notices manageServices:session_practitioner_engagements manageServices:session_practitioners '
   || 'manageServices:session_requests manageServices:session_rule_versions '
   || 'manageServices:session_subscription_changes manageServices:session_subscription_periods manageServices:session_subscriptions '

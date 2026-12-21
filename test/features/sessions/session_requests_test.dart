@@ -13,7 +13,8 @@ import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-/// The line of an event of [type] with [payload], decided by Ana.
+/// The line of an event of [type] with [payload] about Bea: the person's own notice names her as its actor, the staff's
+/// audit entry names Ana, who decided.
 String _line(AppLocalizations l10n, EventType type, Map<String, dynamic> payload) => eventLine(
   l10n,
   WorkspaceEvent(
@@ -21,7 +22,7 @@ String _line(AppLocalizations l10n, EventType type, Map<String, dynamic> payload
     workspaceId: 'ws',
     type: type,
     action: EventAction.created,
-    actorMemberId: 'ana',
+    actorMemberId: type == EventType.sessionJoinRequest ? 'ana' : 'bea',
     subjectMemberId: 'bea',
     payload: payload,
     status: EventStatus.applied,
@@ -75,11 +76,11 @@ void main() {
 
   test('the staff read who decided, or that the request lapsed', () {
     expect(_line(l10n, EventType.sessionJoinRequest, {'state': 'accepted', 'service': 'Yoga'}),
-        'Ana accepted a request to join Yoga');
+        'Ana accepted a request to join Yoga for Bea');
     expect(_line(l10n, EventType.sessionJoinRequest, {'state': 'declined', 'service': 'Yoga'}),
-        'Ana declined a request to join Yoga');
+        'Ana declined a request to join Yoga for Bea');
     expect(_line(l10n, EventType.sessionJoinRequest, {'state': 'lapsed', 'service': 'Yoga'}),
-        'A request to join Yoga lapsed unanswered');
+        'A request to join Yoga lapsed unanswered for Bea');
   });
 
   test('the three types are read from the wire', () {
