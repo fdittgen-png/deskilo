@@ -2146,7 +2146,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'Ada confirms the draft order of Hanna Weiss and it takes the next order number',
     (w) async {
       final orders = demoCustomerOrders(w.f, DemoSpaceKey.home);
-      final all = await orders.orders(demoFirstSpaceId);
+      final all = (await orders.orders(demoFirstSpaceId)).orders;
       final draft = all.firstWhere((o) => o.status == OrderStatus.draft);
       final rev = draft.draft!;
       final done = await orders.confirm(demoFirstSpaceId, draft.id, revision: rev.revision, version: rev.draftVersion);

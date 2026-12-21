@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart' show TtfParser;
 
+import '../../../../core/files/pdf_glyph_gap_notice.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/invoice_report.dart';
@@ -73,17 +74,7 @@ class _PreviewGlyphGapNoticeState extends State<PreviewGlyphGapNotice> {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                context.l10n.reportPreviewGlyphGap(
-                  // A combining mark alone has nothing to sit on and would
-                  // be invisible, so it is shown on a dotted circle.
-                  gaps
-                      .map(
-                        (rune) =>
-                            '${_isMark(rune) ? '\u25CC' : ''}'
-                            '${String.fromCharCode(rune)} (${codePointLabel(rune)})',
-                      )
-                      .join(', '),
-                ),
+                context.l10n.reportPreviewGlyphGap(glyphGapList(gaps)),
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: scheme.error),
               ),
@@ -93,12 +84,4 @@ class _PreviewGlyphGapNoticeState extends State<PreviewGlyphGapNotice> {
       );
     },
   );
-
-  /// Whether [rune] lies in one of the combining-mark blocks, the marks
-  /// that need a base to be seen.
-  static bool _isMark(int rune) =>
-      (rune >= 0x0300 && rune <= 0x036F) ||
-      (rune >= 0x1AB0 && rune <= 0x1AFF) ||
-      (rune >= 0x1DC0 && rune <= 0x1DFF) ||
-      (rune >= 0x20D0 && rune <= 0x20FF);
 }

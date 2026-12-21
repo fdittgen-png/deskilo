@@ -68,4 +68,5 @@ A `rate_component` value is `stored` from its start, `in force` on the days its 
 - `supabase/tests/database/914_regional_rate_component_precedence.sql`: two subdivisions of one country refused, the same abbreviation in another country, the same split, a version of the same key, an effective-date change, a country with no override.
 - `test/features/money/regional_rate_component_precedence_test.dart`: the form refuses what the server refuses with the same words, the preview's reading order, the server's refusal read back.
 - `supabase/tests/database/806_dated_tax_rules.sql`: the split read on the tax point across two adjacent versions.
-- Not yet tested here: the rule identifiers frozen in the legal snapshot (#5295).
+- `supabase/tests/database/810_legal_snapshot_names_tax_rules.sql`: an issued invoice's legal snapshot names the gate row and the component row it read, with their days, and a later refresh changes none of it.
+- `supabase/tests/database/870_credit_note_names_tax_rules.sql`: a credit note names the component rows in force on the tax point of the invoice it corrects, and no gate; after a refresh, the next credit note names the new row.

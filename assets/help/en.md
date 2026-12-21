@@ -3302,6 +3302,8 @@ Choose **New order**, pick the customer, set **Ordered on** and, when the custom
 
 A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted.
 
+**Where it stands.** The list and the order say where each order stands: **Open** (not confirmed yet), **Confirmed**, **Invoiced** or **Cancelled**. A confirmed order whose amendment is not confirmed yet reads **Confirmed · change open**: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when.
+
 An order is no invoice: nothing is owed, booked or paid by it, and it takes no invoice number. Who issues invoices takes and confirms orders; who reads the finances sees them.
 
 **From a quote.** When the customer accepted a quote, open it and choose **Create the order**: the order is written as a draft for the same customer, with the accepted lines, the customer's purchase order as its reference and the quote's notes. Check it and confirm it as any order. The order shows **From quote** and the quote's number, one tap from the quote; the quote now offers **Open the order** instead of **Invoice this quote**, because it is invoiced from its order, never beside it. A quote has one order at most: asking again, or a second person asking, opens the same order. If the order is cancelled, the quote can be invoiced directly again. With sales orders switched off, an accepted quote is invoiced as before.
@@ -4900,6 +4902,25 @@ A practitioner books an appointment for a client from the phone, in their own fr
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
+
+### Clients
+
+**Audience:** Member · Administrator · Owner
+
+The people who come to your sessions, as a table: what each holds and until when, their last visit, their late cancellations and their no-shows.
+
+**Steps**
+
+1. Open **Clients** from the menu, in the studio's group.
+2. Type part of a name in the filter to find someone, or tap **Holding something** to keep those who hold a pass or a membership now.
+3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
+
+**Good to know**
+
+- Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
+- A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
+- The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
+- The table changes nothing: a pass is sold, granted or frozen where it is today.
 
 ### Privacy records
 

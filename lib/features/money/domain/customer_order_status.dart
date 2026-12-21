@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Where the orders of a business stand, as the server reads them: how many
+// orders each stored state holds, and the story of one order (who moved it and
+// when). The server keeps the stored words (`draft` stays `draft`); only the
+// screens choose how to say them. Nothing here decides a state.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
+
+import 'customer_order.dart';
+
+/// How many orders of the business each stored state holds, over every order
+/// whatever the list is filtered by. The order list's chips say these numbers.
+@immutable
+class OrderCounts {
+  const OrderCounts({required this.draft, required this.confirmed, required this.invoiced, required this.cancelled});
+
+  /// Reads the `counts` object `customer_orders_v1` answers; a state it does not name counts none.
+  factory OrderCounts.fromJson(JsonReader r) => OrderCounts(
+    draft: r.intOrNull('draft') ?? 0,
+    confirmed: r.intOrNull('confirmed') ?? 0,
+    invoiced: r.intOrNull('invoiced') ?? 0,
+    cancelled: r.intOrNull('cancelled') ?? 0,
+  );
+
+  /// Counts the orders whose states are [statuses], one entry per order (the Demo's list).
+  factory OrderCounts.tally(Iterable<OrderStatus> statuses) {
+    int count(OrderStatus s) => statuses.where((x) => x == s).length;
+    return OrderCounts(
+      draft: count(OrderStatus.draft),
+      confirmed: count(OrderStatus.confirmed),
+      invoiced: count(OrderStatus.invoiced),
+      cancelled: count(OrderStatus.cancelled),
+    );
+  }
+
+  final int draft;
+  final int confirmed;
+  final int invoiced;
+  final int cancelled;
+
+  /// The number of orders in [status].
+  int of(OrderStatus status) => switch (status) {
+    OrderStatus.draft => draft,
+    OrderStatus.confirmed => confirmed,
+    OrderStatus.invoiced => invoiced,
+    OrderStatus.cancelled => cancelled,
+  };
+}
+
+/// The orders the list shows and the count of each state, read in one answer
+/// so the chips and the rows never come from two different moments.
+@immutable
+class CustomerOrderList {
+  const CustomerOrderList({required this.orders, this.counts});
+
+  /// Reads the answer of `customer_orders_v1` asked with its counts. An array
+  /// (a server that answers without them) still gives the orders; the counts
+  /// are then null, and the chips say no number rather than a wrong one.
+  factory CustomerOrderList.fromJson(Object? raw) {
+    if (raw is List) return CustomerOrderList(orders: [for (final row in raw) CustomerOrder.fromJson(row)]);
+    final r = JsonReader.of(raw, context: 'customer_orders_v1');
+    return CustomerOrderList(
+      orders: [for (final row in r.list('orders')) CustomerOrder.fromJson(row)],
+      counts: switch (r.objectOrNull('counts')) {
+        final c? => OrderCounts.fromJson(c),
+        null => null,
+      },
+    );
+  }
+
+  final List<CustomerOrder> orders;
+
+  /// Null when the server gave no counts.
+  final OrderCounts? counts;
+}
+
+/// What happened to an order, as `customer_order_history_v1` names it. A word
+/// this app does not know yet is [unknown]: it is shown generically and never
+/// read as one of the others.
+enum OrderEventKind {
+  created,
+  amended,
+  confirmed,
+  delivered,
+  invoiced,
+  cancelled,
+  unknown;
+
+  /// The kind the server's [wire] word names, [unknown] for any other.
+  static OrderEventKind of(String wire) {
+    for (final k in values) {
+      if (k != unknown && k.name == wire) return k;
+    }
+    return unknown;
+  }
+}
+
+/// One step of an order's story: what happened, when, and the member who did it.
+@immutable
+class OrderEvent {
+  const OrderEvent({
+    required this.kind,
+    required this.at,
+    this.memberId,
+    this.actor,
+    this.revision,
+    this.reason,
+    this.invoiceNumber,
+  });
+
+  /// Reads one event of the history; the keys an event does not carry stay null.
+  factory OrderEvent.fromJson(Object? raw) {
+    final r = JsonReader.of(raw, context: 'customer order event');
+    return OrderEvent(
+      kind: OrderEventKind.of(r.string('kind')),
+      at: r.dateTime('at'),
+      memberId: r.stringOrNull('member_id'),
+      actor: r.stringOrNull('actor'),
+      revision: r.intOrNull('revision'),
+      reason: r.stringOrNull('reason'),
+      invoiceNumber: r.stringOrNull('invoice_number'),
+    );
+  }
+
+  final OrderEventKind kind;
+  final DateTime at;
+
+  /// The member who acted; null when the row that says it names nobody of the business.
+  final String? memberId;
+
+  /// That member's name, as the server read it; null when it knows none.
+  final String? actor;
+
+  /// The revision a creation, an amendment or a confirmation is about.
+  final int? revision;
+
+  /// Why a cancelled order was cancelled.
+  final String? reason;
+
+  /// The number of the invoice the order became.
+  final String? invoiceNumber;
+}

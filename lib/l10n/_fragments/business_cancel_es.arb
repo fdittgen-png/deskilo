@@ -1,0 +1,16 @@
+{
+  "@@locale": "es",
+  "sessionBusinessCancelAction": "Cancelar en nombre del negocio",
+  "sessionBusinessCancelTitle": "Cancelar esta reserva en nombre del negocio",
+  "sessionBusinessCancelBody": "El negocio cancela la reserva de {person}. Una cancelación del negocio nunca es tardía y no le cuesta nada a la persona.",
+  "sessionBusinessCancelDepositReturned": "El anticipo de {amount} se devuelve íntegramente mediante una factura rectificativa.",
+  "sessionBusinessCancelDepositReturnedAny": "Un anticipo pagado se devuelve íntegramente mediante una factura rectificativa.",
+  "sessionBusinessCancelCompensation": "Indemnización (arras)",
+  "sessionBusinessCancelCompensationHelp": "El anticipo son arras: el negocio que cancela debe otro tanto. Rellenado con {amount}; puede reducirlo.",
+  "sessionBusinessCancelCompensationOver": "Como máximo {amount}, el importe de las arras.",
+  "sessionBusinessCancelSubmit": "Cancelar la reserva",
+  "sessionBusinessCancelDone": "La reserva de {person} está cancelada.",
+  "sessionBusinessCancelDoneCompensated": "La reserva de {person} está cancelada y la indemnización abonada.",
+  "sessionBusinessCancelUnreadable": "No se ha podido leer lo que devuelve esta cancelación. Inténtelo de nuevo.",
+  "refusalSessionCompensation": "Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas."
+}

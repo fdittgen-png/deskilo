@@ -5553,9 +5553,25 @@
       }
     }
   },
+  "coverageOpAccountingExport": "Export comptable",
+  "@coverageOpAccountingExport": {
+    "description": "The operation name in a country coverage notice: the export to the accountant"
+  },
+  "coverageOpArchive": "Archivage des factures",
+  "@coverageOpArchive": {
+    "description": "The operation name in a country coverage notice: keeping invoices for the legal period"
+  },
+  "coverageOpBanking": "Rapprochement bancaire",
+  "@coverageOpBanking": {
+    "description": "The operation name in a country coverage notice: bank reconciliation"
+  },
   "coverageOpCounterSale": "Vente en caisse",
   "@coverageOpCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpDocumentFormat": "Format de la facture",
+  "@coverageOpDocumentFormat": {
+    "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
   "coverageOpEinvoiceGeneration": "Fichier de facture électronique",
   "@coverageOpEinvoiceGeneration": {
@@ -5568,6 +5584,14 @@
   "coverageOpFiscalCounterSale": "Vente en caisse avec registre fiscal",
   "@coverageOpFiscalCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageOpHolidays": "Jours fériés",
+  "@coverageOpHolidays": {
+    "description": "The operation name in a country coverage notice: importing the public holidays"
+  },
+  "coverageOpPayments": "Moyens de paiement",
+  "@coverageOpPayments": {
+    "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
   "coverageQualified": "{operation} : qualifié. Il suit {subject}, et son acceptation est enregistrée.",
   "@coverageQualified": {
@@ -6640,6 +6664,22 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomersChipHolding": "Détient quelque chose",
+  "deskCustomersColHolds": "Détient",
+  "deskCustomersColLate": "Annulations tardives",
+  "deskCustomersColName": "Nom",
+  "deskCustomersColNoShows": "Absences",
+  "deskCustomersColUntil": "Jusqu'au",
+  "deskCustomersColVisit": "Dernière visite",
+  "deskCustomersEmpty": "Aucun client pour l'instant. Une personne apparaît ici dès qu'elle est inscrite à une séance ou détient une carte.",
+  "deskCustomersFrozenUntil": "{name} : suspendu jusqu'au {date}",
+  "deskCustomersIntro": "Les personnes qui viennent à vos séances : ce qu'elles détiennent et jusqu'à quand, leur dernière visite, leurs annulations tardives et leurs absences.",
+  "deskCustomersNeverCame": "Pas encore",
+  "deskCustomersNothingHeld": "Rien en cours",
+  "deskCustomersOwnIntro": "Vos propres clients : les personnes venues à vos séances ou que vous avez réservées, avec leur dernière visite avec vous.",
+  "deskCustomersPending": "{name} : paiement en attente",
+  "deskCustomersSessionsLeft": "{name} : {left, plural, one{{left} séance restante} other{{left} séances restantes}}",
+  "deskCustomersTitle": "Clientèle",
   "deskDetail": "Table entière",
   "deskNavCollapse": "Réduire le menu",
   "deskNavExpand": "Élargir le menu",
@@ -17327,6 +17367,14 @@
   "orderConfirm": "Confirmer la commande",
   "orderDocName": "Commande client",
   "orderEditTitle": "Modifier la commande",
+  "orderEventAmended": "Modification {revision} ouverte",
+  "orderEventCancelled": "Annulée",
+  "orderEventConfirmed": "Révision {revision} confirmée",
+  "orderEventCreated": "Créée",
+  "orderEventDelivered": "Marchandises livrées",
+  "orderEventInvoiced": "Facturée sous le n° {number}",
+  "orderEventOther": "Modifiée",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
   "orderFieldRequestedOn": "Souhaitée pour le",
@@ -17339,6 +17387,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Historique",
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
   "@orderInvoice": {
@@ -17373,8 +17422,10 @@
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
+  "orderStatusChangeOpen": "Confirmée · modification en cours",
   "orderStatusConfirmed": "Confirmée",
   "orderStatusInvoiced": "Facturée",
+  "orderStatusOpen": "Ouverte",
   "orderUnreached": "La réponse n'est pas revenue : on ne sait pas si c'est fait. Ouvrez la commande pour voir où elle en est.",
   "orderWantedBy": "Souhaitée pour le {date}",
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
@@ -20576,6 +20627,7 @@
   },
   "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
+  "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
   "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
@@ -23500,6 +23552,18 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionBusinessCancelAction": "Annuler au nom de l'établissement",
+  "sessionBusinessCancelBody": "L'établissement annule la réservation de {person}. Une annulation par l'établissement n'est jamais tardive et ne coûte rien à la personne.",
+  "sessionBusinessCancelCompensation": "Indemnité (arrhes)",
+  "sessionBusinessCancelCompensationHelp": "Le versement est constitué d'arrhes : l'établissement qui annule en doit autant en plus. Prérempli avec {amount} ; vous pouvez le réduire.",
+  "sessionBusinessCancelCompensationOver": "Au plus {amount}, le montant des arrhes.",
+  "sessionBusinessCancelDepositReturned": "Le versement de {amount} est rendu en totalité par un avoir.",
+  "sessionBusinessCancelDepositReturnedAny": "Un versement payé est rendu en totalité par un avoir.",
+  "sessionBusinessCancelDone": "La réservation de {person} est annulée.",
+  "sessionBusinessCancelDoneCompensated": "La réservation de {person} est annulée et l'indemnité est créditée.",
+  "sessionBusinessCancelSubmit": "Annuler la réservation",
+  "sessionBusinessCancelTitle": "Annuler cette réservation au nom de l'établissement",
+  "sessionBusinessCancelUnreadable": "Ce que rend cette annulation n'a pas pu être lu. Veuillez réessayer.",
   "sessionClientChange": "Changer",
   "sessionClientChosen": "Client : {name}",
   "sessionClientLastWithMe": "Dernière séance avec vous : {date}",

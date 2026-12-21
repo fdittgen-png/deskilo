@@ -20,7 +20,7 @@ import 'walked_routes.dart';
 
 /// #3619 — how many workspace routes the guards above hold; it only rises
 /// (the follow-up guards the rest, the most used modules first).
-const _guardedWorkspaceRoutes = 116; // #5136: the bank statements page
+const _guardedWorkspaceRoutes = 117; // the studio's customers
 
 void main() {
   test('the guarded workspace routes only rise', () {

@@ -10,11 +10,14 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
+import 'customer_order_status.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
+// where orders stand: the counts of the list and the story of one order
+export 'customer_order_status.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
@@ -23,7 +26,8 @@ export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 /// `requested_on`).
 const orderLongestWaitDays = 366;
 
-/// Where an order stands. An order that was confirmed is never deleted.
+/// Where an order stands, by the word the server stores. An order that was
+/// confirmed is never deleted. The screens say [draft] as "Open".
 enum OrderStatus {
   draft,
   confirmed,
@@ -36,6 +40,25 @@ enum OrderStatus {
     }
     return null;
   }
+}
+
+/// The header store of an order revision: the fields of the order's header
+/// that are keys of one object on the server rather than columns of their own.
+/// It keeps every key it read, also one this app does not know yet, so an edit
+/// sends back what it did not touch. A confirmed revision's header is frozen
+/// with it; a key a revision does not carry reads as that field's default.
+@immutable
+class CustomerOrderHeader {
+  const CustomerOrderHeader([this._values = const {}]);
+
+  /// Reads the `header` of a revision; none (a server before the header store) is the empty header.
+  factory CustomerOrderHeader.fromJson(Object? raw) =>
+      raw is Map ? CustomerOrderHeader({for (final e in raw.entries) '${e.key}': e.value}) : const CustomerOrderHeader();
+
+  final Map<String, Object?> _values;
+
+  /// The header as `save_customer_order_draft_v1` takes it as `p_header`: every key held.
+  Map<String, Object?> toWire() => {..._values};
 }
 
 /// One revision of an order: the working draft (editable at its version) or a
@@ -56,6 +79,7 @@ class OrderRevision {
     this.amounts = const [],
     this.frozen = const [],
     this.paymentTermProfileId,
+    this.header = const CustomerOrderHeader(),
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -85,6 +109,7 @@ class OrderRevision {
       superseded: r.isTrue('superseded'),
       frozen: frozen,
       paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
+      header: CustomerOrderHeader.fromJson(r.raw('header')),
     );
   }
 
@@ -117,6 +142,9 @@ class OrderRevision {
 
   /// #4712 -- the payment-term profile the revision names; null: the customer's.
   final String? paymentTermProfileId;
+
+  /// The revision's header fields; a confirmed revision's are frozen with it.
+  final CustomerOrderHeader header;
 }
 
 /// An order with its revisions.
@@ -133,6 +161,7 @@ class CustomerOrder {
     this.cancelReason = '',
     this.invoice,
     this.goodsToDeliver = false,
+    this.hasOpenChange = false,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -151,6 +180,7 @@ class CustomerOrder {
       originQuoteReference: r.stringOrNull('origin_quote_reference'),
       cancelReason: r.stringOr('cancel_reason'),
       goodsToDeliver: r.isTrue('goods_to_deliver'),
+      hasOpenChange: r.isTrue('has_open_change'),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -183,6 +213,10 @@ class CustomerOrder {
   /// #4623 SO4 -- goods of the order are left to deliver (the server counts the deliveries of its whole chain).
   final bool goodsToDeliver;
 
+  /// A confirmed order whose amendment is open: the confirmed revision still
+  /// holds, the change waits to be confirmed or discarded (the server says so).
+  final bool hasOpenChange;
+
   /// The revision an edit works on: the open draft, else none.
   OrderRevision? get draft => revisions.where((r) => !r.confirmed).lastOrNull;
 
@@ -207,10 +241,14 @@ class OrderDraftInput {
     this.buyerReference = '',
     this.notes = '',
     this.terms,
+    this.header,
   });
 
   final String subjectId;
   final List<StandaloneLine> lines;
+
+  /// The header fields to save; null keeps the header the draft holds.
+  final CustomerOrderHeader? header;
 
   /// #4712 -- the terms the order names; null: none is named (the business keeps no profiles).
   final DocumentTerms? terms;
@@ -318,7 +356,13 @@ class OrderRefusal implements TypedRefusal {
 
 /// The server's reads and writes of sales orders.
 abstract interface class CustomerOrderRepository {
-  Future<List<CustomerOrder>> orders(String workspaceId);
+  /// The orders of the business, newest first, only those in [status] when it
+  /// is given, with the count of every state over all of them.
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status});
+
+  /// Who moved [orderId] and when, oldest first, as the server reads it from
+  /// the order's own rows.
+  Future<List<OrderEvent>> history(String workspaceId, String orderId);
 
   Future<CustomerOrder> orderById(String workspaceId, String orderId);
 

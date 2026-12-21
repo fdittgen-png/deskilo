@@ -12,9 +12,13 @@
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'fake_customer_order_seams.dart';
+import 'fake_customer_order_story.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quotes_domain.dart' show StandaloneDraft, StandaloneInvoiceCommands;
+
+export 'fake_customer_order_seams.dart';
 
 /// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
 typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
@@ -26,7 +30,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     this.currency = 'EUR',
     required this._clock,
     this.drawNumber,
-  });
+  }) : _story = DemoOrderStory(_clock);
 
   /// #4996 -- the next number of the space's series (`demoDrawNumber`); unset, the repository counts its own.
   final String Function(String journal)? drawNumber;
@@ -40,6 +44,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   final int vatPercent;
   final String currency;
   final DateTime Function() _clock;
+
+  /// Who moved each order and when, noted by every command below.
+  final DemoOrderStory _story;
 
   final Map<String, DemoTable<_Order>> _byWorkspace = {};
   int _next = 1;
@@ -67,7 +74,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   final Set<String> _delivered = {};
 
   /// Marks the goods of [orderId] as all delivered.
-  void markDelivered(String orderId) => _delivered.add(orderId);
+  void markDelivered(String orderId) {
+    _delivered.add(orderId);
+    _story.note(orderId, OrderEventKind.delivered);
+  }
 
   /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
   List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>
@@ -111,6 +121,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference = _newReference(orderedOn)
       ..revisions.add(_Rev(1, orderedOn, _withIds(lines)));
     _of(workspaceId).add(o);
+    _story.note(o.id, OrderEventKind.created, revision: 1);
   }
 
   /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
@@ -136,6 +147,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference = _newReference(orderedOn)
       ..status = OrderStatus.confirmed;
     _of(workspaceId).add(o);
+    _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
   }
 
   /// The last order of [workspaceId], seeded and then cancelled with [reason].
@@ -163,6 +175,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'origin_quote_id': o.quoteId,
     'origin_quote_reference': o.quoteReference,
     'cancel_reason': o.cancelReason,
+    'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
     // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only)
     'goods_to_deliver': o.status != OrderStatus.cancelled && !_delivered.contains(o.id) &&
         o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
@@ -184,14 +197,25 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': currency} : null,
           'superseded': r.superseded,
           'payment_term_profile_id': r.termsProfileId,
+          'header': r.header,
         },
     ],
   });
 
   @override
-  Future<List<CustomerOrder>> orders(String workspaceId) async {
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status}) async {
     _check('orders');
-    return [for (final o in _of(workspaceId).reversed) _view(o)];
+    final all = _of(workspaceId).reversed;
+    return CustomerOrderList(
+      orders: [for (final o in all) if (status == null || o.status == status) _view(o)],
+      counts: OrderCounts.tally([for (final o in all) o.status]),
+    );
+  }
+
+  @override
+  Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
+    _check('history');
+    return [for (final e in _story.of(_find(workspaceId, orderId).id)) OrderEvent.fromJson(e)];
   }
 
   @override
@@ -234,8 +258,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..notes = input.notes
       ..lines = _withIds(input.lines);
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
+    // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
+    if (input.header case final header?) {
+      rev.header = {...rev.header, ...header.toWire()}..removeWhere((_, v) => v == null);
+    }
     if (orderId == null) {
       _of(workspaceId).add(o);
+      _story.note(o.id, OrderEventKind.created, revision: 1);
     } else {
       rev.version++;
     }
@@ -270,6 +299,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o
       ..reference ??= _newReference(rev.orderedOn)
       ..status = OrderStatus.confirmed;
+    _story.note(o.id, OrderEventKind.confirmed, revision: revision);
     return OrderConfirmed(orderId: o.id, reference: o.reference!, revision: revision, replayed: false);
   }
 
@@ -285,8 +315,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = last.requestedOn
       ..buyerReference = last.buyerReference
       ..notes = last.notes
-      ..termsProfileId = last.termsProfileId;
+      ..termsProfileId = last.termsProfileId
+      ..header = {...last.header};
     o.revisions.add(next);
+    _story.note(o.id, OrderEventKind.amended, revision: next.revision);
     return OrderSaved(orderId: o.id, revision: next.revision, version: next.version);
   }
 
@@ -303,6 +335,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..revisions.removeWhere((r) => !r.confirmed)
       ..status = OrderStatus.cancelled
       ..cancelReason = reason;
+    _story.note(o.id, OrderEventKind.cancelled, reason: reason);
   }
 
   @override
@@ -335,6 +368,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference = _newReference(on) // #4996 numbered when it is created
       ..revisions.add(rev);
     _of(workspaceId).add(o);
+    _story.note(o.id, OrderEventKind.created, revision: 1);
     return o;
   }
 
@@ -392,6 +426,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o
       ..invoice = made
       ..status = OrderStatus.invoiced;
+    _story.note(o.id, OrderEventKind.invoiced, invoiceNumber: made.number);
     if (o.quoteId case final quoteId?) quoteInvoiced(workspaceId, quoteId, made);
     return QuoteConverted(invoiceId: made.id, number: made.number, replayed: false);
   }
@@ -418,21 +453,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _makeFromQuote(workspaceId, quoteId, on);
     _freeze(o.revisions.single);
     o.status = OrderStatus.confirmed;
+    _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }
 }
-
-/// #4623 SO2 -- the order of a quote as the quote names it: its id, its number and its state.
-typedef DemoOrderOfQuote = ({String id, String? reference, String status});
-
-/// #4623 SO2 -- what an order takes from its accepted quote.
-typedef DemoQuoteForOrder = ({
-  String subjectId,
-  String? reference,
-  List<StandaloneLine> lines,
-  String customerReference,
-  String notes,
-  String? termsProfileId,
-});
 
 class _Order {
   _Order(this.id, this.subjectId);
@@ -466,6 +489,9 @@ class _Rev {
   bool superseded = false;
   int totalCents = 0;
   String? termsProfileId;
+
+  /// The header fields, as the server's header store keeps them.
+  Map<String, Object?> header = {};
 
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];

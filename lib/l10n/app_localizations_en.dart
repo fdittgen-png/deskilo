@@ -10463,7 +10463,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get coverageOpAccountingExport => 'Accounting export';
+
+  @override
+  String get coverageOpArchive => 'Invoice archive';
+
+  @override
+  String get coverageOpBanking => 'Bank reconciliation';
+
+  @override
   String get coverageOpCounterSale => 'Sale at the till';
+
+  @override
+  String get coverageOpDocumentFormat => 'Invoice document format';
 
   @override
   String get coverageOpEinvoiceGeneration => 'E-invoice file';
@@ -10474,6 +10486,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverageOpFiscalCounterSale =>
       'Sale at the till with a fiscal register';
+
+  @override
+  String get coverageOpHolidays => 'Public holidays';
+
+  @override
+  String get coverageOpPayments => 'Payment means';
 
   @override
   String coverageQualified(String operation, String subject) {
@@ -11594,6 +11612,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Deploy to PROD…';
+
+  @override
+  String get deskCustomersChipHolding => 'Holding something';
+
+  @override
+  String get deskCustomersColHolds => 'Holds';
+
+  @override
+  String get deskCustomersColLate => 'Late cancellations';
+
+  @override
+  String get deskCustomersColName => 'Name';
+
+  @override
+  String get deskCustomersColNoShows => 'No-shows';
+
+  @override
+  String get deskCustomersColUntil => 'Until';
+
+  @override
+  String get deskCustomersColVisit => 'Last visit';
+
+  @override
+  String get deskCustomersEmpty =>
+      'No clients yet. A person appears here once booked into a session or holding a pass.';
+
+  @override
+  String deskCustomersFrozenUntil(String name, String date) {
+    return '$name: frozen until $date';
+  }
+
+  @override
+  String get deskCustomersIntro =>
+      'The people who come to your sessions: what they hold and until when, their last visit, their late cancellations and their no-shows.';
+
+  @override
+  String get deskCustomersNeverCame => 'Not yet';
+
+  @override
+  String get deskCustomersNothingHeld => 'Nothing held';
+
+  @override
+  String get deskCustomersOwnIntro =>
+      'Your own clients: the people who came to your sessions or whom you booked, with their last visit with you.';
+
+  @override
+  String deskCustomersPending(String name) {
+    return '$name: awaiting payment';
+  }
+
+  @override
+  String deskCustomersSessionsLeft(String name, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left sessions left',
+      one: '1 session left',
+    );
+    return '$name: $_temp0';
+  }
+
+  @override
+  String get deskCustomersTitle => 'Clients';
 
   @override
   String get deskDetail => 'Whole desk';
@@ -30681,6 +30762,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderEditTitle => 'Edit the order';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Change $revision opened';
+  }
+
+  @override
+  String get orderEventCancelled => 'Cancelled';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revision $revision confirmed';
+  }
+
+  @override
+  String get orderEventCreated => 'Created';
+
+  @override
+  String get orderEventDelivered => 'Goods delivered';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'Invoiced as $number';
+  }
+
+  @override
+  String get orderEventOther => 'Changed';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Sales orders are switched off in this business.';
 
@@ -30694,6 +30807,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'From quote $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'History';
 
   @override
   String orderIncomplete(String missing) {
@@ -30754,10 +30870,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatusCancelled => 'Cancelled';
 
   @override
+  String get orderStatusChangeOpen => 'Confirmed · change open';
+
+  @override
   String get orderStatusConfirmed => 'Confirmed';
 
   @override
   String get orderStatusInvoiced => 'Invoiced';
+
+  @override
+  String get orderStatusOpen => 'Open';
 
   @override
   String get orderUnreached =>
@@ -36921,6 +37043,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
+  String get refusalSessionCompensation =>
+      'A compensation is given only on paid arrhes, at most their amount, by someone who issues invoices.';
+
+  @override
   String get refusalSessionConsent =>
       'Only the practitioner can agree to appear on the public page.';
 
@@ -40779,6 +40905,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'You have a place';
+
+  @override
+  String get sessionBusinessCancelAction => 'Cancel for the business';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'The business cancels $person\'s booking. A cancellation by the business is never late and costs the person nothing.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Compensation (arrhes)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'The deposit is arrhes: the business that cancels owes as much again. Prefilled with $amount; you may lower it.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'At most $amount, the amount of the arrhes.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'The deposit of $amount is returned in full by a credit note.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'A paid deposit is returned in full by a credit note.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return '$person\'s booking is cancelled.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return '$person\'s booking is cancelled and the compensation is credited.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Cancel the booking';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Cancel this booking for the business';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'What this cancellation returns could not be read. Please try again.';
 
   @override
   String get sessionClientChange => 'Change';

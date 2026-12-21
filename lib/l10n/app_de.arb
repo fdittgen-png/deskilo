@@ -5553,9 +5553,25 @@
       }
     }
   },
+  "coverageOpAccountingExport": "Buchhaltungsexport",
+  "@coverageOpAccountingExport": {
+    "description": "The operation name in a country coverage notice: the export to the accountant"
+  },
+  "coverageOpArchive": "Rechnungsarchiv",
+  "@coverageOpArchive": {
+    "description": "The operation name in a country coverage notice: keeping invoices for the legal period"
+  },
+  "coverageOpBanking": "Bankabgleich",
+  "@coverageOpBanking": {
+    "description": "The operation name in a country coverage notice: bank reconciliation"
+  },
   "coverageOpCounterSale": "Verkauf an der Kasse",
   "@coverageOpCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpDocumentFormat": "Rechnungsformat",
+  "@coverageOpDocumentFormat": {
+    "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
   "coverageOpEinvoiceGeneration": "E-Rechnungsdatei",
   "@coverageOpEinvoiceGeneration": {
@@ -5568,6 +5584,14 @@
   "coverageOpFiscalCounterSale": "Verkauf an der Kasse mit Fiskalregister",
   "@coverageOpFiscalCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageOpHolidays": "Gesetzliche Feiertage",
+  "@coverageOpHolidays": {
+    "description": "The operation name in a country coverage notice: importing the public holidays"
+  },
+  "coverageOpPayments": "Zahlungsmittel",
+  "@coverageOpPayments": {
+    "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
   "coverageQualified": "{operation}: qualifiziert. Es folgt {subject}, und seine Annahme ist erfasst.",
   "@coverageQualified": {
@@ -6640,6 +6664,22 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomersChipHolding": "Besitzt etwas",
+  "deskCustomersColHolds": "Besitzt",
+  "deskCustomersColLate": "Späte Absagen",
+  "deskCustomersColName": "Kundenname",
+  "deskCustomersColNoShows": "Nicht erschienen",
+  "deskCustomersColUntil": "Bis",
+  "deskCustomersColVisit": "Letzter Besuch",
+  "deskCustomersEmpty": "Noch keine Kunden. Eine Person erscheint hier, sobald sie für einen Termin gebucht ist oder eine Karte besitzt.",
+  "deskCustomersFrozenUntil": "{name}: pausiert bis {date}",
+  "deskCustomersIntro": "Die Personen, die zu Ihren Terminen kommen: was sie besitzen und bis wann, ihr letzter Besuch, ihre späten Absagen und ihr Nichterscheinen.",
+  "deskCustomersNeverCame": "Noch nicht",
+  "deskCustomersNothingHeld": "Nichts im Bestand",
+  "deskCustomersOwnIntro": "Ihre eigenen Kunden: die Personen, die zu Ihren Terminen kamen oder die Sie gebucht haben, mit ihrem letzten Besuch bei Ihnen.",
+  "deskCustomersPending": "{name}: Zahlung ausstehend",
+  "deskCustomersSessionsLeft": "{name}: {left, plural, one{1 Termin übrig} other{{left} Termine übrig}}",
+  "deskCustomersTitle": "Kunden",
   "deskDetail": "Ganzer Tisch",
   "deskNavCollapse": "Menü schmaler",
   "deskNavExpand": "Menü breiter",
@@ -17327,6 +17367,14 @@
   "orderConfirm": "Auftrag bestätigen",
   "orderDocName": "Kundenauftrag",
   "orderEditTitle": "Auftrag bearbeiten",
+  "orderEventAmended": "Änderung {revision} begonnen",
+  "orderEventCancelled": "Storniert",
+  "orderEventConfirmed": "Revision {revision} bestätigt",
+  "orderEventCreated": "Angelegt",
+  "orderEventDelivered": "Ware geliefert",
+  "orderEventInvoiced": "In Rechnung gestellt als {number}",
+  "orderEventOther": "Geändert",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Kundenaufträge sind in diesem Unternehmen ausgeschaltet.",
   "orderFieldOrderedOn": "Bestellt am",
   "orderFieldRequestedOn": "Gewünscht bis",
@@ -17339,6 +17387,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Verlauf",
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderInvoice": "Diesen Auftrag berechnen",
   "@orderInvoice": {
@@ -17373,8 +17422,10 @@
   "orderStale": "Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.",
   "orderStateRefused": "Der Auftrag ist nicht mehr in einem Zustand, der das erlaubt. Öffnen Sie ihn erneut.",
   "orderStatusCancelled": "Storniert",
+  "orderStatusChangeOpen": "Bestätigt · Änderung offen",
   "orderStatusConfirmed": "Bestätigt",
   "orderStatusInvoiced": "In Rechnung gestellt",
+  "orderStatusOpen": "Offen",
   "orderUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen.",
   "orderWantedBy": "Gewünscht bis {date}",
   "ordersEmpty": "Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.",
@@ -20576,6 +20627,7 @@
   },
   "refusalSessionClientName": "Ein neuer Kunde braucht einen Namen.",
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
+  "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
   "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
@@ -23500,6 +23552,18 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionBusinessCancelAction": "Im Namen des Betriebs stornieren",
+  "sessionBusinessCancelBody": "Der Betrieb storniert die Buchung von {person}. Eine Stornierung durch den Betrieb ist nie verspätet und kostet die Person nichts.",
+  "sessionBusinessCancelCompensation": "Entschädigung (Arrhes)",
+  "sessionBusinessCancelCompensationHelp": "Die Anzahlung sind Arrhes: Der Betrieb, der storniert, schuldet denselben Betrag noch einmal. Vorausgefüllt mit {amount}; Sie können ihn verringern.",
+  "sessionBusinessCancelCompensationOver": "Höchstens {amount}, der Betrag der Arrhes.",
+  "sessionBusinessCancelDepositReturned": "Die Anzahlung von {amount} wird mit einer Gutschrift vollständig erstattet.",
+  "sessionBusinessCancelDepositReturnedAny": "Eine bezahlte Anzahlung wird mit einer Gutschrift vollständig erstattet.",
+  "sessionBusinessCancelDone": "Die Buchung von {person} ist storniert.",
+  "sessionBusinessCancelDoneCompensated": "Die Buchung von {person} ist storniert und die Entschädigung gutgeschrieben.",
+  "sessionBusinessCancelSubmit": "Buchung stornieren",
+  "sessionBusinessCancelTitle": "Diese Buchung im Namen des Betriebs stornieren",
+  "sessionBusinessCancelUnreadable": "Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.",
   "sessionClientChange": "Ändern",
   "sessionClientChosen": "Kunde: {name}",
   "sessionClientLastWithMe": "Zuletzt bei Ihnen: {date}",

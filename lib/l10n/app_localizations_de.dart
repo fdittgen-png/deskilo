@@ -10555,7 +10555,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get coverageOpAccountingExport => 'Buchhaltungsexport';
+
+  @override
+  String get coverageOpArchive => 'Rechnungsarchiv';
+
+  @override
+  String get coverageOpBanking => 'Bankabgleich';
+
+  @override
   String get coverageOpCounterSale => 'Verkauf an der Kasse';
+
+  @override
+  String get coverageOpDocumentFormat => 'Rechnungsformat';
 
   @override
   String get coverageOpEinvoiceGeneration => 'E-Rechnungsdatei';
@@ -10566,6 +10578,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get coverageOpFiscalCounterSale =>
       'Verkauf an der Kasse mit Fiskalregister';
+
+  @override
+  String get coverageOpHolidays => 'Gesetzliche Feiertage';
+
+  @override
+  String get coverageOpPayments => 'Zahlungsmittel';
 
   @override
   String coverageQualified(String operation, String subject) {
@@ -11696,6 +11714,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'In die PROD ausrollen…';
+
+  @override
+  String get deskCustomersChipHolding => 'Besitzt etwas';
+
+  @override
+  String get deskCustomersColHolds => 'Besitzt';
+
+  @override
+  String get deskCustomersColLate => 'Späte Absagen';
+
+  @override
+  String get deskCustomersColName => 'Kundenname';
+
+  @override
+  String get deskCustomersColNoShows => 'Nicht erschienen';
+
+  @override
+  String get deskCustomersColUntil => 'Bis';
+
+  @override
+  String get deskCustomersColVisit => 'Letzter Besuch';
+
+  @override
+  String get deskCustomersEmpty =>
+      'Noch keine Kunden. Eine Person erscheint hier, sobald sie für einen Termin gebucht ist oder eine Karte besitzt.';
+
+  @override
+  String deskCustomersFrozenUntil(String name, String date) {
+    return '$name: pausiert bis $date';
+  }
+
+  @override
+  String get deskCustomersIntro =>
+      'Die Personen, die zu Ihren Terminen kommen: was sie besitzen und bis wann, ihr letzter Besuch, ihre späten Absagen und ihr Nichterscheinen.';
+
+  @override
+  String get deskCustomersNeverCame => 'Noch nicht';
+
+  @override
+  String get deskCustomersNothingHeld => 'Nichts im Bestand';
+
+  @override
+  String get deskCustomersOwnIntro =>
+      'Ihre eigenen Kunden: die Personen, die zu Ihren Terminen kamen oder die Sie gebucht haben, mit ihrem letzten Besuch bei Ihnen.';
+
+  @override
+  String deskCustomersPending(String name) {
+    return '$name: Zahlung ausstehend';
+  }
+
+  @override
+  String deskCustomersSessionsLeft(String name, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left Termine übrig',
+      one: '1 Termin übrig',
+    );
+    return '$name: $_temp0';
+  }
+
+  @override
+  String get deskCustomersTitle => 'Kunden';
 
   @override
   String get deskDetail => 'Ganzer Tisch';
@@ -30987,6 +31068,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderEditTitle => 'Auftrag bearbeiten';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Änderung $revision begonnen';
+  }
+
+  @override
+  String get orderEventCancelled => 'Storniert';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revision $revision bestätigt';
+  }
+
+  @override
+  String get orderEventCreated => 'Angelegt';
+
+  @override
+  String get orderEventDelivered => 'Ware geliefert';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'In Rechnung gestellt als $number';
+  }
+
+  @override
+  String get orderEventOther => 'Geändert';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Kundenaufträge sind in diesem Unternehmen ausgeschaltet.';
 
@@ -31000,6 +31113,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'Verlauf';
 
   @override
   String orderIncomplete(String missing) {
@@ -31060,10 +31176,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderStatusCancelled => 'Storniert';
 
   @override
+  String get orderStatusChangeOpen => 'Bestätigt · Änderung offen';
+
+  @override
   String get orderStatusConfirmed => 'Bestätigt';
 
   @override
   String get orderStatusInvoiced => 'In Rechnung gestellt';
+
+  @override
+  String get orderStatusOpen => 'Offen';
 
   @override
   String get orderUnreached =>
@@ -37298,6 +37420,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Unternehmen ist an diesem Tag geschlossen.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.';
+
+  @override
   String get refusalSessionConsent =>
       'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
 
@@ -41202,6 +41328,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Sie haben einen Platz';
+
+  @override
+  String get sessionBusinessCancelAction => 'Im Namen des Betriebs stornieren';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'Der Betrieb storniert die Buchung von $person. Eine Stornierung durch den Betrieb ist nie verspätet und kostet die Person nichts.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Entschädigung (Arrhes)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'Die Anzahlung sind Arrhes: Der Betrieb, der storniert, schuldet denselben Betrag noch einmal. Vorausgefüllt mit $amount; Sie können ihn verringern.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Höchstens $amount, der Betrag der Arrhes.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'Die Anzahlung von $amount wird mit einer Gutschrift vollständig erstattet.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Eine bezahlte Anzahlung wird mit einer Gutschrift vollständig erstattet.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'Die Buchung von $person ist storniert.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'Die Buchung von $person ist storniert und die Entschädigung gutgeschrieben.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Buchung stornieren';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Diese Buchung im Namen des Betriebs stornieren';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.';
 
   @override
   String get sessionClientChange => 'Ändern';

@@ -3302,6 +3302,8 @@ Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chie
 
 Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato.
 
+**A che punto è.** L'elenco e l'ordine dicono a che punto è ogni ordine: **Aperto** (non ancora confermato), **Confermato**, **Fatturato** o **Annullato**. Un ordine confermato la cui modifica non è ancora confermata mostra **Confermato · modifica aperta**: la sua revisione confermata vale finché la modifica non viene confermata o scartata. I filtri sopra l'elenco scelgono per stato e dicono quanti ordini comprende ciascuno. Nell'ordine, **Cronologia** dice chi lo ha creato, ha aperto ogni modifica, confermato ogni revisione, consegnato, fatturato o annullato, e quando.
+
 Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e non prende alcun numero di fattura. Chi emette fatture prende e conferma gli ordini; chi legge le finanze li vede.
 
 **Da un preventivo.** Quando il cliente ha accettato un preventivo, lo apra e scelga **Creare l'ordine**: l'ordine viene scritto come bozza per lo stesso cliente, con le righe accettate, l'ordine d'acquisto del cliente come riferimento e le note del preventivo. Lo controlli e lo confermi come ogni ordine. L'ordine mostra **Dal preventivo** e il numero del preventivo, a un tocco dal preventivo; il preventivo offre allora **Aprire l'ordine** invece di **Fatturare questo preventivo**, perché viene fatturato dal suo ordine, mai accanto. Un preventivo ha al massimo un ordine: richiederlo, anche da parte di una seconda persona, apre lo stesso ordine. Se l'ordine viene annullato, il preventivo può di nuovo essere fatturato direttamente. Senza gli ordini dei clienti, un preventivo accettato viene fatturato come prima.
@@ -4900,6 +4902,25 @@ Un professionista prenota dal telefono un appuntamento per un cliente nei propri
 - Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
+
+### Clienti
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna possiede e fino a quando, la sua ultima visita, le sue cancellazioni tardive e le assenze.
+
+**Passaggi**
+
+1. Apra **Clienti** dal menu, nel gruppo dello studio.
+2. Scriva parte di un nome nel filtro per trovare qualcuno, oppure tocchi **Possiede qualcosa** per tenere chi possiede ora un carnet o un abbonamento.
+3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
+
+**Da sapere**
+
+- Il personale con **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** vede tutti i clienti: una persona compare appena è prenotata a una sessione o possiede qualcosa. In **Possiede**, un carnet mostra le sessioni rimaste, uno sospeso il giorno in cui finisce la sospensione, e uno venduto e non ancora pagato lo dice.
+- Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
+- La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
+- La tabella non cambia nulla: un carnet si vende, si regala o si sospende dove lo si fa oggi.
 
 ### Registri della privacy
 

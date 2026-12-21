@@ -16,6 +16,10 @@
 // record is `unverified`, never a pass. Pure dart:io, no live backend.
 import 'dart:io';
 
+import 'package:deskilo/core/country/country_seed.g.dart';
+import 'package:deskilo/features/money/domain/country_coverage.dart'
+    show CoverageOperation;
+
 import '../quality_rows/rows.dart' show parseManifest;
 
 const manifestPath = 'docs/product/capabilities.json';
@@ -43,7 +47,20 @@ const _capabilityKeys = {
 };
 const _evidenceKeys = {
   'scope', 'ref', 'sha', 'date', 'outcome', 'fingerprint', 'private', //
+  ...countryScopeKeys,
 };
+
+/// The keys that scope a record to one country's operation, all or none:
+/// the country (a catalogue code), the coverage operation it proves
+/// (`CoverageOperation.name`), the environment it ran in, and the release
+/// and release channel it was taken on.
+const countryScopeKeys = [
+  'country', 'operation', 'environment', 'release', 'channel', //
+];
+
+/// Where a country-scoped record ran. Only `production` can qualify a
+/// country; a `sandbox` record stays test only, whatever it passed.
+const environments = ['sandbox', 'production'];
 
 /// What a public projection must never carry: keys, tokens, addresses,
 /// connection strings and links that are not this repository.
@@ -191,7 +208,12 @@ List<String> validate(Map<String, Object?> manifest, Context ctx) {
               !ctx.read(ref).toLowerCase().contains(provider.toLowerCase()))) {
         bad('`$ref` says nothing about `$provider` and cannot validate it');
       }
-      if (!isRecorded(scope)) continue;
+      if (!isRecorded(scope)) {
+        if (countryScopeKeys.any(e.containsKey)) {
+          bad('`$ref` is scoped to a country but is no dated record');
+        }
+        continue;
+      }
       if (!RegExp(r'^[0-9a-f]{7,40}$').hasMatch('${e['sha']}')) {
         bad('`$ref` needs the tested sha');
       }
@@ -205,6 +227,9 @@ List<String> validate(Map<String, Object?> manifest, Context ctx) {
         bad('`$ref` needs the component fingerprint it was taken against');
       }
       if (!ctx.read(ref).contains(id)) bad('`$ref` does not name $id');
+      for (final p in _countryScopeProblems(e.cast<String, Object?>(), ref)) {
+        bad(p);
+      }
     }
     for (final s in _publicStrings(c)) {
       for (final canary in _canaries) {
@@ -213,6 +238,34 @@ List<String> validate(Map<String, Object?> manifest, Context ctx) {
     }
   }
   return problems;
+}
+
+/// Why a record's country scope is malformed; empty when it carries none
+/// or a whole one. A production record must reach a named runtime or an
+/// operator pilot: a sandbox scope proves nothing about production.
+List<String> _countryScopeProblems(Map<String, Object?> e, String ref) {
+  final present = countryScopeKeys.where(e.containsKey).toList();
+  if (present.isEmpty) return const [];
+  if (present.length < countryScopeKeys.length) {
+    final missing = countryScopeKeys.where((k) => !e.containsKey(k));
+    return ['`$ref` names ${present.join(', ')} but not ${missing.join(', ')}'];
+  }
+  final country = e['country'], operation = e['operation'];
+  final environment = e['environment'];
+  return [
+    if (!bundledCountries.any((c) => c.code == country))
+      '`$ref` names `$country`, which the catalogue does not',
+    if (!CoverageOperation.values
+        .any((o) => o.recordable && o.name == operation))
+      '`$ref` names `$operation`, which is no operation a record qualifies',
+    if (!environments.contains(environment))
+      '`$ref` environment must be one of $environments',
+    if (environment == 'production' && scopes.indexOf('${e['scope']}') < 3)
+      '`$ref` is a production record below a named runtime',
+    for (final k in ['release', 'channel'])
+      if (e[k] is! String || (e[k] as String).trim().isEmpty)
+        '`$ref` $k must be a non-empty string',
+  ];
 }
 
 /// Every string a projection could print — the `private` block excluded.

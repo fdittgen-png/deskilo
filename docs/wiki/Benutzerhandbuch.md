@@ -3454,6 +3454,8 @@ Wählen Sie **Neuer Auftrag**, den Kunden, **Bestellt am** und, wenn der Kunde e
 
 Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht.
 
+**Wo er steht.** Die Liste und der Auftrag sagen, wo jeder Auftrag steht: **Offen** (noch nicht bestätigt), **Bestätigt**, **In Rechnung gestellt** oder **Storniert**. Ein bestätigter Auftrag, dessen Änderung noch nicht bestätigt ist, zeigt **Bestätigt · Änderung offen**: seine bestätigte Revision gilt, bis die Änderung bestätigt oder verworfen ist. Die Filter über der Liste wählen nach Stand und sagen, wie viele Aufträge jeder umfasst. Im Auftrag sagt **Verlauf**, wer ihn angelegt, jede Änderung begonnen, jede Revision bestätigt, geliefert, in Rechnung gestellt oder storniert hat, und wann.
+
 Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder bezahlt, und er erhält keine Rechnungsnummer. Wer Rechnungen ausstellt, nimmt Aufträge auf und bestätigt sie; wer die Finanzen liest, sieht sie.
 
 **Aus einem Angebot.** Hat der Kunde ein Angebot angenommen, öffnen Sie es und wählen Sie **Auftrag anlegen**: Der Auftrag wird als Entwurf für denselben Kunden geschrieben, mit den angenommenen Positionen, der Bestellnummer des Kunden als Referenz und den Notizen des Angebots. Prüfen und bestätigen Sie ihn wie jeden Auftrag. Der Auftrag zeigt **Aus Angebot** und die Nummer des Angebots, einen Tipp vom Angebot entfernt; das Angebot bietet dann **Auftrag öffnen** statt **Dieses Angebot berechnen**, denn es wird über seinen Auftrag berechnet, nie daneben. Ein Angebot hat höchstens einen Auftrag: Erneutes Anfragen, auch durch eine zweite Person, öffnet denselben Auftrag. Wird der Auftrag storniert, kann das Angebot wieder direkt berechnet werden. Ohne Kundenaufträge wird ein angenommenes Angebot wie bisher berechnet.
@@ -5151,6 +5153,26 @@ Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eig
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
+
+<!-- anchor: user.sessions.customers -->
+### Kunden
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bis wann, ihr letzter Besuch, ihre späten Absagen und ihr Nichterscheinen.
+
+**Schritte**
+
+1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.
+2. Geben Sie einen Teil eines Namens in den Filter ein, um jemanden zu finden, oder tippen Sie auf **Besitzt etwas**, um nur die zu behalten, die gerade eine Karte oder eine Mitgliedschaft besitzen.
+3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
+
+**Gut zu wissen**
+
+- Mitarbeitende mit **Reservierungen anderer verwalten** oder **Services & Pakete verwalten** sehen alle Kunden: Eine Person erscheint, sobald sie für einen Termin gebucht ist oder etwas besitzt. Unter **Besitzt** zeigt eine Karte die übrigen Termine, eine pausierte den Tag, an dem die Pause endet, und eine verkaufte, noch nicht bezahlte sagt es.
+- Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
+- Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
+- Die Tabelle ändert nichts: Eine Karte wird dort verkauft, verschenkt oder pausiert, wo das heute geschieht.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse

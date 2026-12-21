@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../data/server_error.dart';
+import '../files/pdf_glyph_gap_notice.dart';
 import 'trace_logger.dart';
 
 /// Builds the app's file-backed [TraceLogger]: entries persist to
@@ -41,25 +42,29 @@ void installGlobalTraceHooks(TraceLogger logger) {
     previous?.call(details);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    logger.error(
-      'platform',
-      error.toString(),
-      error: error,
-      stackTrace: stack,
-    );
+    logger.error('platform', error.toString(), error: error, stackTrace: stack);
     return false;
   };
 }
 
 /// Routes the PDF package's report of an undrawable character to [logger] as
-/// a warning in the `documents` area. A character no embedded font can draw
-/// is left out of the PDF; without this the omission would be silent. The
-/// entry names the code point only, because the words around it may be a
-/// person's name. Called by [installGlobalTraceHooks]; public for its test.
+/// a warning in the `documents` area, and to [notices] so the person who made
+/// the PDF is told (`PdfGlyphGapNoticeHost`). A character no embedded font can
+/// draw is left out of the PDF; without this the omission would be silent.
+/// The entry names the code point only, because the words around it may be a
+/// person's name. [notices] defaults to the app's holder. Called by
+/// [installGlobalTraceHooks]; public for its tests.
 @visibleForTesting
-void installPdfGlyphGapTrace(TraceLogger logger) {
-  PdfGlyphGaps.onGap = (rune) => logger.warn(
-    'documents',
-    'a PDF left out ${codePointLabel(rune)}: no embedded font has its glyph',
-  );
+void installPdfGlyphGapTrace(
+  TraceLogger logger, {
+  PdfGlyphGapNotices? notices,
+}) {
+  final holder = notices ?? pdfGlyphGapNotices;
+  PdfGlyphGaps.onGap = (rune) {
+    logger.warn(
+      'documents',
+      'a PDF left out ${codePointLabel(rune)}: no embedded font has its glyph',
+    );
+    holder.add(rune);
+  };
 }

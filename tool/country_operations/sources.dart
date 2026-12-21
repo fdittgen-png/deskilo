@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:deskilo/core/country/country_seed.g.dart';
 import 'package:deskilo/features/money/application/jurisdiction/installed_coverage.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart' show CounterOperation;
+import 'package:deskilo/features/workspace/domain/holiday_import.dart' show holidaySourceListsRegions;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../capability_evidence/evidence.dart';
@@ -45,6 +46,56 @@ Map<CoverageOperation, EvidenceStanding> evidenceStandings(String root) {
       },
   };
 }
+
+/// The best record per country and operation among the dated records that name a country. A passing production
+/// record whose component has not moved is [EvidenceStanding.production]; a production record whose component moved
+/// on is stale; a sandbox record, or one that did not pass, stays gated: it never lifts a country above test only.
+Map<String, Map<CoverageOperation, CountryRecord>> countryRecords(String root) {
+  final manifest = (jsonDecode(File('$root/$manifestPath').readAsStringSync()) as Map).cast<String, Object?>();
+  return countryRecordsOf(project(manifest, Context.load(root)));
+}
+
+/// [countryRecords] over a projection already made, so a test can hand it records the manifest does not hold.
+Map<String, Map<CoverageOperation, CountryRecord>> countryRecordsOf(Map<String, Object?> projection) {
+  final out = <String, Map<CoverageOperation, CountryRecord>>{};
+  int rank(EvidenceStanding s) => const [EvidenceStanding.gated, EvidenceStanding.stale, EvidenceStanding.production].indexOf(s);
+  for (final c in (projection['capabilities'] as List).cast<Map<String, Object?>>()) {
+    for (final e in (c['evidence'] as List).cast<Map<String, Object?>>()) {
+      if (e['country'] case final String country) {
+        final production = e['environment'] == 'production';
+        final standing = switch (e['standing']) {
+          'recorded' when production => EvidenceStanding.production,
+          'stale' when production => EvidenceStanding.stale,
+          _ => EvidenceStanding.gated,
+        };
+        final op = CoverageOperation.values.byName(e['operation']! as String);
+        final byOp = out.putIfAbsent(country, () => {});
+        if (byOp[op] case final old? when rank(old.standing) >= rank(standing)) continue;
+        byOp[op] = (standing: standing, release: e['release']! as String, channel: e['channel']! as String);
+      }
+    }
+  }
+  return out;
+}
+
+/// The countries the server's `public_holidays(country, year)` has rules for, read from the last migration that
+/// defines it: each rule is one `upper(p_country) = 'XX'` branch.
+Set<String> serverHolidayCountries(String root) {
+  final definer = RegExp(r'create or replace function public\.public_holidays\(');
+  final files = Directory('$root/supabase/migrations').listSync().whereType<File>().where((f) => f.path.endsWith('.sql'))
+      .where((f) => definer.hasMatch(f.readAsStringSync())).toList()..sort((a, b) => a.path.compareTo(b.path));
+  if (files.isEmpty) throw StateError('no migration defines public.public_holidays');
+  return {
+    for (final m in RegExp(r"upper\(p_country\) = '([A-Z]{2})'").allMatches(files.last.readAsStringSync())) m.group(1)!,
+  };
+}
+
+/// The open-data holiday source's measured coverage of [country] as a cell names it; null where it was not measured.
+String? holidaySourceOf(String country) => switch (holidaySourceListsRegions(country)) {
+  null => null,
+  true => 'regional',
+  false => 'national only',
+};
 
 final _statement = RegExp(r'(insert into|update) public\.counter_country_operations\b(.*?);\s*$', dotAll: true, multiLine: true);
 final _literal = RegExp(r"'((?:[^']|'')*)'|(\bnull\b|\btrue\b|\bfalse\b)");
@@ -109,13 +160,21 @@ Map<String, Map<String, List<CounterRegistryRow>>> counterRegistry(String root) 
 List<CountryCoverage> catalogueCoverage(String root) {
   final reference = currentReference(root);
   final evidence = evidenceStandings(root);
+  final records = countryRecords(root);
   final counter = counterRegistry(root);
+  final holidays = serverHolidayCountries(root);
   return [
     for (final c in bundledCountries)
       installedCountryCoverage(
         c.code,
         reference,
-        evidence: CoverageEvidence(standings: evidence, counter: counter[c.code] ?? const {}),
+        evidence: CoverageEvidence(
+          standings: evidence,
+          records: records[c.code] ?? const {},
+          counter: counter[c.code] ?? const {},
+          serverHolidays: holidays.contains(c.code),
+          holidaySource: holidaySourceOf(c.code),
+        ),
       ),
   ];
 }
@@ -138,6 +197,21 @@ String _reference(ReferenceConfirmation r) => switch (r) {
   ReferenceConfirmation.all => 'all',
 };
 
+/// The column heading of [op].
+String _heading(CoverageOperation op) => switch (op) {
+  CoverageOperation.vatFiling => 'VAT filing',
+  CoverageOperation.einvoiceGeneration => 'e-invoice generation',
+  CoverageOperation.einvoiceTransmission => 'e-invoice transmission',
+  CoverageOperation.counterSale => 'counter, no register obligation',
+  CoverageOperation.fiscalCounterSale => 'counter, register required',
+  CoverageOperation.banking => 'banking',
+  CoverageOperation.documentFormat => 'document format',
+  CoverageOperation.accountingExport => 'accounting export',
+  CoverageOperation.archive => 'archive',
+  CoverageOperation.holidays => 'public holidays',
+  CoverageOperation.payments => 'payment means',
+};
+
 /// The table: one row per catalogue country, one column per operation, and the reference column.
 String coverageTable(List<CountryCoverage> rows) {
   String cell(CoverageCell c) => c.detail.isEmpty ? _status(c.status) : '${_status(c.status)} (`${c.detail}`)';
@@ -148,9 +222,8 @@ String coverageTable(List<CountryCoverage> rows) {
     }
   }
   return [
-    '| country | VAT filing | e-invoice generation | e-invoice transmission | counter, no register obligation '
-        '| counter, register required | reference confirmed |',
-    '|---|---|---|---|---|---|---|',
+    '| country | ${[for (final op in CoverageOperation.values) _heading(op)].join(' | ')} | reference confirmed |',
+    '|---|${'---|' * CoverageOperation.values.length}---|',
     for (final r in rows)
       '| ${r.country} | ${[for (final op in CoverageOperation.values) cell(r[op])].join(' | ')} | ${_reference(r.reference)} |',
     '',

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/demo/demo_entry.dart';
 import '../core/demo/demo_loader.dart';
 import '../core/demo/presentation/demo_environment.dart';
+import '../core/files/pdf_glyph_gap_notice.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
@@ -141,7 +142,7 @@ class DeskiloApp extends ConsumerWidget {
             child: LayerChrome(
               router: router,
               animations: animations,
-              child: ClosedPageNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
+              child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
                 builder: (context) => Consumer(
                   builder: (context, ref, _) {
@@ -196,7 +197,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                   },
                 ),
-              )))),
+              ))))),
             ),
             ),
           ),

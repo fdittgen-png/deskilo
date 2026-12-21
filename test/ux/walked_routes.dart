@@ -278,6 +278,9 @@ const List<DeskWalkPage> deskWalkMorePages = [
   ('/task-workbench', PageKind.task, 'account', 'task-workbench'),
   // #3637 -- booking an appointment in a practitioner's free time
   ('/sessions/appointment', PageKind.task, 'sessions', 'appointment'),
+  // the studio's customers, walked as the appointment page is: the walk's workspace keeps no classes, so it lands where
+  // the router sends it
+  ('/sessions/customers', PageKind.task, 'sessions', 'customers'),
 ];
 
 /// Every page the walk renders.

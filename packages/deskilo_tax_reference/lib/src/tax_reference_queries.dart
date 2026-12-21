@@ -14,6 +14,10 @@ import 'tax_reference.dart';
 /// #3637 -- the key of the issuing gate that says whether an appointment's deposit is invoiced in a country.
 const _depositGateKey = 'appointment_deposit';
 
+/// The key of the issuing gate that says an appointment's deposit is arrhes in a country: named Arrhes on the document,
+/// lost by the person who cancels, returned with as much again by the business that cancels.
+const _arrhesGateKey = 'appointment_deposit_arrhes';
+
 /// #3637 -- the issuing gates that name the treatment a country suggests for a paid deposit kept on a late
 /// cancellation or a no-show, by the treatment's wire name.
 const _keptDepositGateKeys = {
@@ -194,6 +198,12 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// such row asks no deposit (the server refuses one, `deposit_unsupported`).
   bool depositInvoiceSupported(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
       .any((r) => r.key == _depositGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether an appointment's deposit is arrhes in [country]: its own issuing gate keyed `appointment_deposit_arrhes`
+  /// says so (France). The deposit line then reads "Arrhes", and the business that cancels is offered a compensation
+  /// equal to the deposit; elsewhere the deposit keeps its ordinary name and is only returned.
+  bool depositIsArrhes(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+      .any((r) => r.key == _arrhesGateKey && (r.value as IssuingGateValue).supported);
 
   /// #3637 -- the treatment [country] suggests for a paid appointment deposit kept on a late cancellation or a no-show:
   /// `kept_invoiced` or `indemnity` where an issuing gate in force names it, `returned` everywhere else. Only a

@@ -3454,6 +3454,8 @@ Elija **Nuevo pedido**, el cliente, **Pedido el** y, si el cliente pidió un dí
 
 Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra revisión para editar y confirmar, **Descartar el borrador** abandona una revisión que ya no quiere (un pedido nunca confirmado desaparece con ella) y **Cancelar el pedido** retira un pedido confirmado, con el motivo que indique. Un pedido confirmado nunca se borra.
 
+**Dónde está.** La lista y el pedido dicen dónde está cada pedido: **Abierto** (aún sin confirmar), **Confirmado**, **Facturado** o **Cancelado**. Un pedido confirmado cuyo cambio aún no está confirmado muestra **Confirmado · cambio abierto**: su revisión confirmada sigue vigente hasta que el cambio se confirme o se descarte. Los filtros sobre la lista eligen por estado y dicen cuántos pedidos tiene cada uno. En el pedido, **Historial** indica quién lo creó, abrió cada cambio, confirmó cada revisión, lo entregó, lo facturó o lo canceló, y cuándo.
+
 Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no toma número de factura. Quien emite facturas toma y confirma pedidos; quien lee las finanzas los ve.
 
 **A partir de un presupuesto.** Cuando el cliente aceptó un presupuesto, ábralo y elija **Crear el pedido**: el pedido se escribe como borrador para el mismo cliente, con las líneas aceptadas, la orden de compra del cliente como referencia y las notas del presupuesto. Revíselo y confírmelo como cualquier pedido. El pedido muestra **Del presupuesto** y el número del presupuesto, a un toque del presupuesto; el presupuesto ofrece entonces **Abrir el pedido** en lugar de **Facturar este presupuesto**, porque se factura desde su pedido, nunca al lado. Un presupuesto tiene como mucho un pedido: volver a pedirlo, o que lo pida una segunda persona, abre el mismo pedido. Si el pedido se anula, el presupuesto puede volver a facturarse directamente. Sin los pedidos de clientes, un presupuesto aceptado se factura como antes.
@@ -5151,6 +5153,26 @@ Un profesional reserva una cita para un cliente desde el teléfono, en sus propi
 - Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
+
+<!-- anchor: user.sessions.customers -->
+### Clientes
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y hasta cuándo, su última visita, sus cancelaciones tardías y sus ausencias.
+
+**Pasos**
+
+1. Abra **Clientes** desde el menú, en el grupo del estudio.
+2. Escriba parte de un nombre en el filtro para encontrar a alguien, o toque **Tiene algo** para quedarse con quienes tienen un bono o una membresía ahora.
+3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
+
+**Conviene saber**
+
+- El personal con **Gestionar reservas de otros** o **Gestionar servicios y paquetes** ve a todos los clientes: una persona aparece en cuanto está reservada en una sesión o tiene algo. En **Tiene**, un bono muestra las sesiones restantes, uno congelado el día en que termina la congelación, y uno vendido y aún no pagado lo indica.
+- Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
+- La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
+- La tabla no cambia nada: un bono se vende, se regala o se congela donde se hace hoy.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
