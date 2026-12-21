@@ -9,6 +9,8 @@ import 'package:deskilo/core/demo/demo_purchasing_overrides.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -24,7 +26,13 @@ void main() {
   late PurchaseRepository purchases;
 
   setUp(() {
-    container = ProviderContainer(overrides: demoPurchasingOverrides(seedDemoPurchasing(DateTime(2026, 11, 2))));
+    container = ProviderContainer(
+      overrides: [
+        ...demoPurchasingOverrides(seedDemoPurchasing(DateTime(2026, 11, 2))),
+        // the Demo edits a bill only for who holds the bills right, as the server does
+        myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases}),
+      ],
+    );
     purchases = container.read(purchaseRepositoryProvider);
   });
   tearDown(() => container.dispose());
