@@ -20,6 +20,8 @@
 // rather than by implication. Behind a Platform flag that is OFF by
 // default, nothing changes for anybody until an owner asks for it, and
 // the question stays open.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -83,9 +85,9 @@ class AttentionScreen extends ConsumerWidget {
               key: listKey,
               tableId: 'attention',
               rows: list,
-              keyOf: (item) => '${list.indexOf(item)}',
+              keyOf: (item) => _rowKey(item.id),
               searchText: (item) => _attentionTitle(l10n, item),
-              onOpen: (item) => context.push(attentionRoute(item)),
+              onOpen: (item) => AttentionRow.open(context, ref, item),
               empty: const SizedBox.shrink(),
               columns: [
                 RecordColumn(
@@ -131,13 +133,17 @@ class AttentionScreen extends ConsumerWidget {
   }
 }
 
+/// The records table's key of a line, from its stable identity: a row keeps
+/// its key when the lines above it come and go.
+String _rowKey(AttentionId id) => '${id.source}/${id.kind}/${id.record}';
+
 /// One line: the decision as a sentence in the reader's language, and
 /// since when (#2326 — the provider's keys are never printed).
 ///
 /// The line IS the button — the design forbids a detail page between a
 /// person and the decision — so a tap opens the screen where it is made.
 /// #2583 — the overview shows the same lines.
-class AttentionRow extends StatelessWidget {
+class AttentionRow extends ConsumerWidget {
   const AttentionRow({super.key, required this.item, this.inTable = false});
 
   final Attention item;
@@ -146,22 +152,36 @@ class AttentionRow extends StatelessWidget {
   final bool inTable;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     // English only where no localization is installed (a bare test app).
     final l10n = context.l10n;
     return ListTile(
       key: inTable ? null : const ValueKey('attention-chevron-right'),
       contentPadding: inTable ? null : EdgeInsets.zero,
-      leading: Icon(_iconFor(item.kind)),
+      leading: Icon(_iconFor(item)),
       title: Text(_attentionTitle(l10n, item), style: theme.textTheme.bodyLarge),
-      subtitle: AttentionAbout(item: item),
+      subtitle: AttentionAbout.saysAnything(item) ? AttentionAbout(item: item) : null,
       trailing: inTable ? null : const Icon(Icons.chevron_right),
-      onTap: inTable ? null : () => context.push(attentionRoute(item)),
+      onTap: inTable ? null : () => AttentionRow.open(context, ref, item),
     );
   }
 
-  static IconData _iconFor(AttentionKind kind) => switch (kind) {
+  /// What a tap on [item] does: opens the screen where its decision is made,
+  /// or, for a part of the list that could not be read, reads that part
+  /// again. The row's own tap and the desk table's open both call it.
+  static void open(BuildContext context, WidgetRef ref, Attention item) {
+    if (item.action == AttentionAction.retryRead) {
+      retryAttention(ref, item);
+      return;
+    }
+    unawaited(context.push(attentionRoute(item)));
+  }
+
+  static IconData _iconFor(Attention item) =>
+      item.action == AttentionAction.retryRead ? Icons.sync_problem_outlined : _iconOfKind(item.kind);
+
+  static IconData _iconOfKind(AttentionKind kind) => switch (kind) {
         AttentionKind.money => Icons.payments_outlined,
         AttentionKind.person => Icons.person_outline,
         AttentionKind.month => Icons.receipt_long_outlined,
@@ -170,20 +190,31 @@ class AttentionRow extends StatelessWidget {
       };
 }
 
-/// What a decision is about and since when: who, how much, which day.
+/// What a decision is about and since when: who, how much, which day. A
+/// line whose age is not known says no "waiting since"; a part that could
+/// not be read says how to read it again. Under each row of the list and of
+/// the Overview.
 class AttentionAbout extends ConsumerWidget {
   const AttentionAbout({super.key, required this.item});
 
   final Attention item;
 
+  /// Whether [item] has anything to say under its title, so a row without
+  /// it draws no empty line.
+  static bool saysAnything(Attention item) =>
+      item.action == AttentionAction.retryRead || item.about != null || item.waitingSince != null;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final since = appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(item.waitingSince));
+    if (item.action == AttentionAction.retryRead) return Text(l10n.commonRetry);
+    final format = appFormatOf(context);
     // #4825 -- a decision names its subject: who, how much, which day.
     final about = item.about;
-    final waiting = l10n.attentionWaitingSince(since);
-    final format = appFormatOf(context);
+    final waiting = switch (item.waitingSince) {
+      final since? => l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since))),
+      null => '',
+    };
     final subtitle = about == null
         ? waiting
         : [
@@ -220,6 +251,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
       AttentionAction.confirmLanguage => l10n.attentionConfirmDocumentLanguage,
       AttentionAction.reviewReversals =>
         l10n.attentionReviewReversals(item.count),
+      AttentionAction.retryRead => l10n.attentionUnread(item.subject),
     };
 
 /// Where a tap takes the person: the screen where that decision is made.
@@ -236,4 +268,6 @@ String attentionRoute(Attention item) =>
       AttentionAction.unblock => '/features',
       AttentionAction.confirmLanguage => '/workspace-settings',
       AttentionAction.reviewReversals => '/money/payments',
+      // Never opened: a tap on this row reads the part again (AttentionRow.open).
+      AttentionAction.retryRead => '/attention',
     };

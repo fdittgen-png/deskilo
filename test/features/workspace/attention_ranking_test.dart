@@ -25,8 +25,7 @@ Attention _item(AttentionKind kind, {int daysWaiting = 0, int count = 1}) =>
     );
 
 void main() {
-  test('money that leaves comes before a person waiting, and so on down',
-      () {
+  test('money that leaves comes before a person waiting, and so on down', () {
     // Deliberately handed in backwards: if the sort did nothing, this
     // test would pass on the input order, which is the mistake worth
     // not making.
@@ -47,7 +46,8 @@ void main() {
         AttentionKind.instance,
         AttentionKind.configuration,
       ],
-      reason: 'by what the delay costs: cash, then somebody blocked on '
+      reason:
+          'by what the delay costs: cash, then somebody blocked on '
           'an answer, then a month that closes, then the instance, then '
           'configuration that is not doing what it says',
     );
@@ -61,9 +61,10 @@ void main() {
     ]);
 
     expect(
-      ranked.map((a) => _now.difference(a.waitingSince).inDays),
+      ranked.map((a) => _now.difference(a.waitingSince!).inDays),
       [3, 1, 0],
-      reason: 'a request that has waited three days outranks one that '
+      reason:
+          'a request that has waited three days outranks one that '
           'arrived this morning — and "since when" is the only part of '
           'the ranking a reader can check for themselves',
     );
@@ -76,9 +77,13 @@ void main() {
       _item(AttentionKind.money),
     ]);
 
-    expect(ranked.first.kind, AttentionKind.money,
-        reason: 'never by recency — that is what the document says and '
-            'it is the easy thing to get wrong');
+    expect(
+      ranked.first.kind,
+      AttentionKind.money,
+      reason:
+          'never by recency — that is what the document says and '
+          'it is the easy thing to get wrong',
+    );
   });
 
   test('the order is stable, so equal lines do not shuffle', () {
@@ -88,9 +93,13 @@ void main() {
       _item(AttentionKind.money, count: 3),
     ]);
 
-    expect(ranked.map((a) => a.count), [1, 2, 3],
-        reason: 'a list that reorders itself between builds is a list '
-            'nobody can learn');
+    expect(
+      ranked.map((a) => a.count),
+      [1, 2, 3],
+      reason:
+          'a list that reorders itself between builds is a list '
+          'nobody can learn',
+    );
   });
 
   test('one line stands for its whole decision', () {
@@ -107,5 +116,49 @@ void main() {
     expect(AttentionKind.values, hasLength(5));
     expect(AttentionKind.values.first, AttentionKind.money);
     expect(AttentionKind.values.last, AttentionKind.configuration);
+  });
+
+  test('within a rank a line past its due day comes first, then by due day, '
+      'then the oldest wait', () {
+    Attention due(String subject, {int? inDays, int daysWaiting = 0}) =>
+        Attention(
+          kind: AttentionKind.person,
+          subject: subject,
+          action: AttentionAction.decide,
+          waitingSince: _now.subtract(Duration(days: daysWaiting)),
+          dueOn: inDays == null ? null : _now.add(Duration(days: inDays)),
+        );
+    final ranked = rankAttention([
+      due('no due day, waited long', daysWaiting: 9),
+      due('due in a week', inDays: 7),
+      due('past due', inDays: -2),
+      due('due tomorrow', inDays: 1),
+    ]);
+    expect(ranked.map((a) => a.subject), [
+      'past due',
+      'due tomorrow',
+      'due in a week',
+      'no due day, waited long',
+    ]);
+  });
+
+  test('a line whose age is not known comes after those whose age is', () {
+    final ranked = rankAttention([
+      const Attention(
+        kind: AttentionKind.configuration,
+        subject: 'unknown',
+        action: AttentionAction.unblock,
+      ),
+      _item(AttentionKind.configuration, daysWaiting: 1),
+    ]);
+    expect(ranked.map((a) => a.subject), ['configuration', 'unknown']);
+  });
+
+  test('a part that could not be read heads the list', () {
+    final ranked = rankAttention([
+      _item(AttentionKind.money),
+      const Attention.unread('members'),
+    ]);
+    expect(ranked.first.action, AttentionAction.retryRead);
   });
 }
