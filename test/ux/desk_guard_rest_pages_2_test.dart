@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The desk walk on the second half of the first list's modules that the
-// money and settings parts leave (desk_guard_parts.dart); the first half is
-// in desk_guard_pages_test.dart.
+// The desk walk on slice 2 of 7 of the first list's other pages
+// (desk_guard_parts.dart).
 import 'desk_guard_parts.dart';
 
-void main() => runDeskGuardPart(DeskGuardPart.rest2);
+void main() => runDeskGuardSlice(DeskGuardList.rest, 1);
