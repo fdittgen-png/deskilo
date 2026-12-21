@@ -119,7 +119,9 @@ class _MasterDataFieldState extends State<MasterDataField> {
 
   /// The code last reported to [MasterDataField.onPicked], or written into
   /// the controller by the form; a pick of the same code is not reported.
-  late String _settled = widget.controller.text;
+  // Assigned in initState, not lazily: a lazy first read inside [_settle]
+  // would see the code just written and report nothing.
+  late String _settled;
 
   /// True while this field writes the controller itself, so [_codeChanged]
   /// can tell the person's edit from the form's.
@@ -131,6 +133,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
   @override
   void initState() {
     super.initState();
+    _settled = widget.controller.text;
     widget.controller.addListener(_codeChanged);
     _focus.addListener(_focusChanged);
   }
@@ -219,6 +222,11 @@ class _MasterDataFieldState extends State<MasterDataField> {
         TaskSession.maybeOf(context)?.markChanged();
         _write(o.code);
         widget.onChanged?.call(o.code);
+        // A form that listens for a settled pick may answer it with a
+        // dialog; focus coming back from it would open the list of the
+        // option just picked again, over the fields below. The pick is
+        // done, so the field lets the focus go first.
+        if (widget.onPicked != null) _focus.unfocus();
         _settle(o.code);
         setState(() {});
       },

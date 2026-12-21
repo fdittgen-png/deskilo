@@ -107,14 +107,41 @@ Set<String> _countryControllers(String code) => {
       "${bag.group(1)}['${key.group(1)}']",
 };
 
+/// The expression a widget call hands [controller] under, as a pattern:
+/// the controller itself, or the same name without its leading underscore
+/// (a state passing `_country` on to its view's `country` parameter).
+String _handedAs(String controller) {
+  if (controller.contains('[')) return RegExp.escape(controller);
+  final bare = RegExp.escape(controller.replaceFirst(RegExp('^_'), ''));
+  return '_?$bare';
+}
+
 /// Whether [controller] is handed to the country lookup or to the phone
 /// field's country somewhere in [code].
 bool _handedToCountryInput(String code, String controller) {
-  final name = RegExp.escape(controller);
+  final name = _handedAs(controller);
   final asLookup = RegExp('\\bcontroller:\\s*$name(?![\\w\\[])');
   final asPhone = RegExp('\\bcountry:\\s*$name(?![\\w\\[])');
   return _calls(code, 'CountryField').any(asLookup.hasMatch) ||
       _calls(code, 'PhoneField').any(asPhone.hasMatch);
+}
+
+/// Whether the public field [controller] of a class is handed through an
+/// instance of it (`form.country`) to the country lookup or the phone field
+/// in one of [codes]: a screen's form object owns the controller, a tile of
+/// the screen shows it.
+bool _handedThroughInstance(Iterable<String> codes, String controller) {
+  if (controller.startsWith('_') || controller.contains('[')) return false;
+  final name = RegExp.escape(controller);
+  final asLookup = RegExp(
+    '\\bcontroller:\\s*\\w+(?:\\.\\w+)*\\.$name(?![\\w\\[])',
+  );
+  final asPhone = RegExp('\\bcountry:\\s*\\w+(?:\\.\\w+)*\\.$name(?![\\w\\[])');
+  return codes.any(
+    (code) =>
+        _calls(code, 'CountryField').any(asLookup.hasMatch) ||
+        _calls(code, 'PhoneField').any(asPhone.hasMatch),
+  );
 }
 
 void main() {
@@ -149,6 +176,7 @@ void main() {
       for (final s in sources)
         for (final c in _countryControllers(s.code))
           if (!_handedToCountryInput(s.code, c) &&
+              !_handedThroughInstance(sources.map((o) => o.code), c) &&
               !_handedThroughHelper.containsKey('${s.path}: $c'))
             '${s.path}: $c',
     ];
@@ -199,6 +227,26 @@ void main() {
         '_phoneCountry',
       ),
       isTrue,
+    );
+    expect(
+      _handedToCountryInput(
+        'CountryField(controller: countryText)',
+        '_countryText',
+      ),
+      isTrue,
+    );
+    expect(
+      _handedThroughInstance([
+        'CountryField(controller: form.country)',
+      ], 'country'),
+      isTrue,
+    );
+    expect(
+      _handedThroughInstance([
+        'CountryField(controller: form.country)',
+      ], '_country'),
+      isFalse,
+      reason: 'a private controller is handed in its own library only',
     );
   });
 }
