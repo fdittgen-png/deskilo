@@ -146,6 +146,13 @@ const Map<String, String> _notExported = {
           'export_my_data call is theirs; a rights request is answered by the '
           'space (record_rights_request) from the workspace records export, '
           'which carries the order tables (1115)',
+  'customer_contacts':
+      'the persons a business knows at one of its billing customers, keyed by '
+          'that customer\'s subject. Neither the customer nor the person has an '
+          'account here, so no export_my_data call is theirs; a rights request is '
+          'answered by the space (record_rights_request) from the workspace records '
+          'export, which carries this table (1249), and the space erases a person '
+          'with customer_contact_erase_v1',
   'billing_parties':
       '#4164 A1 — the billed name, address, tax identifiers and contact the '
           'business holds for a customer it invoices. A customer-only subject '

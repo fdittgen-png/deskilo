@@ -32,6 +32,10 @@ Future<void> runReportActions(
   /// (non-engine) PDFs — the sheet then offers save and share only.
   InvoiceReport? Function()? render,
   String logMessage = 'report pdf failed',
+
+  /// The address the document is meant for, said under the share action so it is the one written to first (an order
+  /// confirmation's contact); null says none.
+  String? shareTo,
 }) async {
   final l10n = context.l10n;
   final choice = await showAppSheet<_ReportOutput>(
@@ -57,6 +61,7 @@ Future<void> runReportActions(
             key: ValueKey('$keyPrefix-share'),
             leading: const Icon(Icons.share_outlined),
             title: Text(l10n.invoiceTemplateShare),
+            subtitle: shareTo == null ? null : Text(l10n.reportShareTo(shareTo), key: ValueKey('$keyPrefix-share-to')),
             onTap: () => Navigator.of(sheetContext).pop(_ReportOutput.share),
           ),
           const SizedBox(height: AppSpacing.sm),

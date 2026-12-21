@@ -11,7 +11,8 @@
 // The second is the order's currency: shown, not chosen, since an order is in
 // the business's currency and keeps the one it was confirmed in. The third is
 // how the order will be paid: a method of the app's list, or none; a new order
-// the issuer leaves it on takes the customer's usual method on the server.
+// the issuer leaves it on takes the customer's usual method on the server. The
+// fourth is the person to talk to at the customer (order_contact_field.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,6 +26,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../payment_method_labels.dart';
 import '../screens/money_view_data.dart';
+import 'order_contact_field.dart';
 import 'order_text.dart';
 
 /// What a header field may need beside the header: the business, the customer
@@ -48,7 +50,12 @@ abstract interface class _OrderHeaderField {
 
 /// The header fields the editor offers, in the order it draws them; a field is
 /// a class of this file implementing [_OrderHeaderField].
-const List<_OrderHeaderField> _fields = [_OrderTypeField(), _OrderCurrencyField(), _OrderPaymentMethodField()];
+const List<_OrderHeaderField> _fields = [
+  _OrderTypeField(),
+  _OrderCurrencyField(),
+  _OrderPaymentMethodField(),
+  _OrderContactField(),
+];
 
 /// The header store's fields of the draft being edited, one under the other.
 class OrderHeaderFields extends StatelessWidget {
@@ -244,6 +251,30 @@ class _OrderPaymentMethodInput extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The person the order names to talk to at its customer: one of the persons suggested for that customer, a person
+/// typed, or nobody. A draft may change it whenever it is edited; a confirmed revision keeps the copy it was
+/// confirmed with.
+class _OrderContactField implements _OrderHeaderField {
+  const _OrderContactField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) => OrderContactInput(
+    // a new customer is a new list of persons: the field starts again from what the header names
+    key: ValueKey('order-contact-of-${scope.subjectId}'),
+    workspaceId: scope.workspaceId,
+    subjectId: scope.subjectId,
+    header: header,
+    onChanged: onChanged,
+    locked: locked,
+  );
 }
 
 /// The order a return order takes goods back from: a confirmed or invoiced

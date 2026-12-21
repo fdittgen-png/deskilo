@@ -16598,6 +16598,132 @@ abstract class AppLocalizations {
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
 
+  /// the button of a customer's contacts section that adds a person known at that customer
+  ///
+  /// In en, this message translates to:
+  /// **'New contact'**
+  String get customerContactAdd;
+
+  /// the title of the sheet that changes a contact of a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the contact'**
+  String get customerContactEditTitle;
+
+  /// the label of a customer contact's e-mail field
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get customerContactEmail;
+
+  /// said when a contact's e-mail is not an address
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an e-mail address, or leave it empty.'**
+  String get customerContactEmailInvalid;
+
+  /// the action that erases a contact: the person's data is removed from the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get customerContactErase;
+
+  /// the question asked before a contact is erased
+  ///
+  /// In en, this message translates to:
+  /// **'Erase {name}? Their name, e-mail and phone are removed from this customer. An order that named them keeps its own copy.'**
+  String customerContactEraseAsk(String name);
+
+  /// the label of the field that says what the contact does at the customer, such as Buyer or Accountant
+  ///
+  /// In en, this message translates to:
+  /// **'Function'**
+  String get customerContactFunction;
+
+  /// the label of a customer contact's name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get customerContactName;
+
+  /// said when a contact was saved without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Give the contact a name.'**
+  String get customerContactNameRequired;
+
+  /// the label of a customer contact's note field, a short free text
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get customerContactNote;
+
+  /// the label of a customer contact's phone field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get customerContactPhone;
+
+  /// the switch that makes this contact the one a new order of the customer suggests first; a customer has one
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred contact'**
+  String get customerContactPreferred;
+
+  /// the mark beside a customer's preferred contact in its list
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred'**
+  String get customerContactPreferredMark;
+
+  /// the action that brings a retired contact back into use
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get customerContactRestore;
+
+  /// the action that retires a contact: it is kept and stays on the orders that name it, but is no longer suggested
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get customerContactRetire;
+
+  /// the mark beside a retired contact: kept, still named by its orders, no longer suggested
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get customerContactRetiredMark;
+
+  /// said when a contact could not be saved, retired or erased for another reason
+  ///
+  /// In en, this message translates to:
+  /// **'The contact was not saved. Try again.'**
+  String get customerContactSaveFailed;
+
+  /// said when a contact was changed by someone else since it was opened
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this contact meanwhile. It was read again: try again.'**
+  String get customerContactStale;
+
+  /// said when a contact's function (60 characters), phone (40) or note (200) is too long
+  ///
+  /// In en, this message translates to:
+  /// **'The function, the phone or the note is too long.'**
+  String get customerContactTooLong;
+
+  /// said in a customer's contacts section when the customer has no contact
+  ///
+  /// In en, this message translates to:
+  /// **'No contact yet.'**
+  String get customerContactsNone;
+
+  /// the title of the section of a customer's record that lists the persons the business knows at that customer
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get customerContactsTitle;
+
   /// #4795 the customer links table: the day it was asked
   ///
   /// In en, this message translates to:
@@ -48687,6 +48813,78 @@ abstract class AppLocalizations {
   /// **'Confirm the order'**
   String get orderConfirm;
 
+  /// the label of the e-mail of a person typed as the order's contact
+  ///
+  /// In en, this message translates to:
+  /// **'Contact\'s e-mail'**
+  String get orderContactEmail;
+
+  /// what an order refused for its contact lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the contact, which has a name and is one of this customer\'s contacts or a person typed'**
+  String get orderContactFact;
+
+  /// the label of the order editor's field that names the person to talk to at the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get orderContactField;
+
+  /// a person the order's contact field suggests from the published card of the business the customer is linked to
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · published card'**
+  String orderContactFromCard(String name);
+
+  /// under the order's contact field: where its suggestions come from
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: the customer\'s contacts, then the persons on the published card of the business the customer is.'**
+  String get orderContactHelper;
+
+  /// on an order's page: the person to talk to at the customer, such as Contact: Ines Garnier · ines@example.com
+  ///
+  /// In en, this message translates to:
+  /// **'Contact: {contact}'**
+  String orderContactLine(String contact);
+
+  /// the label of the name of a person typed as the order's contact
+  ///
+  /// In en, this message translates to:
+  /// **'Contact\'s name'**
+  String get orderContactName;
+
+  /// the choice of the order's contact field that names nobody
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get orderContactNone;
+
+  /// the label of the phone of a person typed as the order's contact
+  ///
+  /// In en, this message translates to:
+  /// **'Contact\'s phone'**
+  String get orderContactPhone;
+
+  /// the button that keeps a person typed on the order as a contact of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Save as contact'**
+  String get orderContactSaveAs;
+
+  /// said once a person typed on an order was saved as a contact of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now a contact of this customer.'**
+  String orderContactSavedAs(String name);
+
+  /// the choice of the order's contact field that lets the issuer type a person who is not among the suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Another person'**
+  String get orderContactTyped;
+
   /// what an order refused for its currency lacks, inside the sentence that says the order is not complete
   ///
   /// In en, this message translates to:
@@ -61853,6 +62051,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prices'**
   String get reportSectionPrices;
+
+  /// under the share action of a printed document: the address the document is meant for, such as the order's contact's e-mail
+  ///
+  /// In en, this message translates to:
+  /// **'For {address}'**
+  String reportShareTo(String address);
 
   /// #671 - report document text (reportSpaceCodesFooter)
   ///

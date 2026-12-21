@@ -10782,6 +10782,76 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kundeneigenschaft wurde nicht gespeichert.';
 
   @override
+  String get customerContactAdd => 'Neuer Kontakt';
+
+  @override
+  String get customerContactEditTitle => 'Kontakt bearbeiten';
+
+  @override
+  String get customerContactEmail => 'E-Mail';
+
+  @override
+  String get customerContactEmailInvalid =>
+      'Geben Sie eine E-Mail-Adresse ein oder lassen Sie das Feld leer.';
+
+  @override
+  String get customerContactErase => 'Löschen';
+
+  @override
+  String customerContactEraseAsk(String name) {
+    return '$name löschen? Name, E-Mail und Telefon werden bei diesem Kunden entfernt. Ein Auftrag, der die Person nennt, behält seine eigene Kopie.';
+  }
+
+  @override
+  String get customerContactFunction => 'Funktion';
+
+  @override
+  String get customerContactName => 'Name';
+
+  @override
+  String get customerContactNameRequired =>
+      'Geben Sie dem Kontakt einen Namen.';
+
+  @override
+  String get customerContactNote => 'Notiz';
+
+  @override
+  String get customerContactPhone => 'Telefon';
+
+  @override
+  String get customerContactPreferred => 'Bevorzugter Kontakt';
+
+  @override
+  String get customerContactPreferredMark => 'Bevorzugt';
+
+  @override
+  String get customerContactRestore => 'Zurückholen';
+
+  @override
+  String get customerContactRetire => 'Stilllegen';
+
+  @override
+  String get customerContactRetiredMark => 'Stillgelegt';
+
+  @override
+  String get customerContactSaveFailed =>
+      'Der Kontakt wurde nicht gespeichert. Bitte erneut versuchen.';
+
+  @override
+  String get customerContactStale =>
+      'Jemand hat diesen Kontakt inzwischen geändert. Er wurde neu gelesen: Bitte erneut versuchen.';
+
+  @override
+  String get customerContactTooLong =>
+      'Funktion, Telefon oder Notiz ist zu lang.';
+
+  @override
+  String get customerContactsNone => 'Noch kein Kontakt.';
+
+  @override
+  String get customerContactsTitle => 'Kontakte';
+
+  @override
   String get customerLinksColumnAsked => 'Angefragt am';
 
   @override
@@ -31090,6 +31160,50 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String get orderContactEmail => 'E-Mail des Ansprechpartners';
+
+  @override
+  String get orderContactFact =>
+      'den Ansprechpartner, der einen Namen hat und ein Kontakt dieses Kunden oder eine eingegebene Person ist';
+
+  @override
+  String get orderContactField => 'Ansprechpartner';
+
+  @override
+  String orderContactFromCard(String name) {
+    return '$name · veröffentlichte Karte';
+  }
+
+  @override
+  String get orderContactHelper =>
+      'Vorgeschlagen: die Kontakte des Kunden, dann die Personen auf der veröffentlichten Karte des Unternehmens, das der Kunde ist.';
+
+  @override
+  String orderContactLine(String contact) {
+    return 'Ansprechpartner: $contact';
+  }
+
+  @override
+  String get orderContactName => 'Name des Ansprechpartners';
+
+  @override
+  String get orderContactNone => 'Niemand';
+
+  @override
+  String get orderContactPhone => 'Telefon des Ansprechpartners';
+
+  @override
+  String get orderContactSaveAs => 'Als Kontakt speichern';
+
+  @override
+  String orderContactSavedAs(String name) {
+    return '$name ist jetzt ein Kontakt dieses Kunden.';
+  }
+
+  @override
+  String get orderContactTyped => 'Andere Person';
+
+  @override
   String get orderCurrencyFact =>
       'die Währung, die die des Unternehmens ist und die bleibt, in der der Auftrag bestätigt wurde';
 
@@ -39421,6 +39535,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportSectionPrices => 'Preise';
+
+  @override
+  String reportShareTo(String address) {
+    return 'Für $address';
+  }
 
   @override
   String get reportSpaceCodesFooter =>

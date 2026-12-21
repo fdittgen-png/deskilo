@@ -8,7 +8,6 @@
 // contact. The order confirmation is shared to the contact's address first.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/features/money/application/customer_contact_commands.dart';
-import 'package:deskilo/features/money/data/in_memory_customer_contact_repository.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_contact.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
@@ -24,6 +23,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -49,8 +49,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 /// The overrides of a business with sales orders [on] where the person manages the customers and issues invoices.
 List<Override> _overrides(InMemoryCustomerContacts contacts, FakeBillingCustomerRepository customers, {bool on = true}) => [
-  ...standardTestOverrides(),
-  customerContactRepositoryProvider.overrideWithValue(contacts),
+  ...standardTestOverrides(customerContacts: contacts),
   billingCustomerRepositoryProvider.overrideWithValue(customers),
   myPermissionsProvider.overrideWithValue(const {
     WorkspacePermission.issueInvoices,

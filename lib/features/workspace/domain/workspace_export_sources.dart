@@ -390,6 +390,8 @@ const List<ExportSource> workspaceExportSources = [
   // #4623 — the sales orders and their revisions (a confirmed one as it was frozen).
   ExportSource.everyColumn('customer_orders'), ExportSource.everyColumn('customer_order_revisions'),
   ExportSource.everyColumn('customer_order_invoicings'), // #4623 SO3 — the one invoice each order became
+  // the persons a business knows at its customers, retired ones included: the business's own record of them
+  ExportSource.everyColumn('customer_contacts'),
   ExportSource.everyColumn('freelance_projects'), ExportSource.everyColumn('project_entries'), // #5004 projects, entries
   ExportSource.everyColumn('client_record_holds'), // #4182 the client records' holds, for their administrator
   // #4178 — the engagements of the services ordered, their steps and the invoice

@@ -10,6 +10,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
+import '../../features/money/providers/customer_contact_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
@@ -95,6 +96,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.billingCustomers)),
     ),
+    // the persons known at the customers: one store, keyed by the space, empty until the visitor adds one
+    customerContactRepositoryProvider.overrideWith((ref) => InMemoryCustomerContacts()),
     // #4164 B2 — the grants are the account's: one set, whichever space is open.
     billingAccessRepositoryProvider.overrideWith((ref) => stores.home.billingAccess),
     // #4168 — the links are between businesses: one set, whichever space is open.

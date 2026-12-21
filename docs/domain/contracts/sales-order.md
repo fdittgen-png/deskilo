@@ -19,6 +19,7 @@
 | Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
 | Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
 | Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
+| Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -30,6 +31,7 @@
 - An order has any number of deliveries (`goods_deliveries` with `source_kind = 'order'`); a return order has none.
 - A return order names exactly one order of the same business and customer; an order has any number of return orders.
 - A project order names exactly one project of the same business (`freelance_projects`).
+- An order names at most one contact. A customer has any number of contacts, at most one of them preferred.
 
 ## States and transitions
 
@@ -85,6 +87,13 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | The customer's usual method is set by whoever may manage billing customers, for a customer of the business, while sales orders are on | `set_customer_payment_method_v1` (DKN01, DKU02, DKU04, DKQ10, DKQ06) |
 | The order stores no payment and no "paid" flag: it reads the state of its invoice's payment, counting only confirmed matches; a reversed match is no payment; a remainder written off leaves nothing open | `customer_order_payment`, read by `customer_order_json` |
 | Nothing is carried to the invoice: the invoice draft and the invoice have no method, and the e-invoice states its own payment means | `prepare_order_invoice_v1`, the e-invoice writers |
+| A contact of a customer has a name of 1 to 120 characters, a function of at most 60, an e-mail that is an address or nothing, a phone of at most 40 and a note of at most 200; a customer has at most one preferred contact, never a retired one | `customer_contact_save_v1` (DKQ06 with the field), the checks and the partial unique index of `customer_contacts` |
+| A contact is written only by whoever manages the billing customers, in the app, while sales orders are on, at the revision the editor read; it is read by whoever reads the billing customers | `customer_contacts_write_guard` (DKN01, DKU02, DKQ10), DKQ02, the table's read policy |
+| A retired contact is kept and stays on the orders that name it, but is suggested for nothing new; an erased one is deleted, and the orders keep their own copy | `customer_contact_retire_v1`, `customer_contact_erase_v1` |
+| An order's contact names one of its customer's contacts, copied as it stands at the save, or a person typed without an id; a contact of another customer is refused; an id the business no longer holds is kept as typed | `customer_order_header_clean` (DKQ06 `contact`), `customer_order_contact_set` (DKQ06 `contact_id`) |
+| The contact is frozen with the header at the confirmation and an amendment copies it: a contact edited, retired or erased later moves no confirmed order | `confirm_customer_order_v1`, `amend_customer_order_v1` |
+| An order is suggested the customer's contacts in use, the preferred one first; then, only for a confirmed link to another business, the persons that business's published card shows, by the name it publishes and nothing else; the linked business's member list is never read | `order_contact_suggestions_v1` |
+| The order confirmation is shared proposing the contact's e-mail first, else the customer's | the order's print |
 
 ## Processing
 
@@ -113,10 +122,17 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   that nothing is carried to the invoice.
 - `supabase/tests/database/882_order_payment_state.sql`: the payment read from the invoice through its states, a
   reversal, and who may read it.
+- `supabase/tests/database/890_customer_contacts.sql`: a customer's contacts saved, preferred, retired and erased,
+  who may, and that another business reads and writes none.
+- `supabase/tests/database/891_order_contact_suggestions.sql`: the suggestions, their order, and the published card of
+  a linked business.
+- `supabase/tests/database/892_order_contact.sql`: the contact an order names, copies, refuses and freezes.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
 - `test/features/money/customer_order_currency_test.dart`: the currency read, shown on the list, the order and the
   editor, and the list's totals per currency.
+- `test/features/money/customer_order_contact_test.dart`: the contacts in the customer's record, the contact picker
+  of the order, Save as contact, and the address the confirmation is shared to.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new
   order shows and takes, the payment on the order and the list, and the method in the print.

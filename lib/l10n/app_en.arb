@@ -14187,6 +14187,95 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerContactAdd": "New contact",
+  "@customerContactAdd": {
+    "description": "the button of a customer's contacts section that adds a person known at that customer"
+  },
+  "customerContactEditTitle": "Edit the contact",
+  "@customerContactEditTitle": {
+    "description": "the title of the sheet that changes a contact of a customer"
+  },
+  "customerContactEmail": "E-mail",
+  "@customerContactEmail": {
+    "description": "the label of a customer contact's e-mail field"
+  },
+  "customerContactEmailInvalid": "Enter an e-mail address, or leave it empty.",
+  "@customerContactEmailInvalid": {
+    "description": "said when a contact's e-mail is not an address"
+  },
+  "customerContactErase": "Erase",
+  "@customerContactErase": {
+    "description": "the action that erases a contact: the person's data is removed from the customer"
+  },
+  "customerContactEraseAsk": "Erase {name}? Their name, e-mail and phone are removed from this customer. An order that named them keeps its own copy.",
+  "@customerContactEraseAsk": {
+    "description": "the question asked before a contact is erased",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerContactFunction": "Function",
+  "@customerContactFunction": {
+    "description": "the label of the field that says what the contact does at the customer, such as Buyer or Accountant"
+  },
+  "customerContactName": "Name",
+  "@customerContactName": {
+    "description": "the label of a customer contact's name field"
+  },
+  "customerContactNameRequired": "Give the contact a name.",
+  "@customerContactNameRequired": {
+    "description": "said when a contact was saved without a name"
+  },
+  "customerContactNote": "Note",
+  "@customerContactNote": {
+    "description": "the label of a customer contact's note field, a short free text"
+  },
+  "customerContactPhone": "Phone",
+  "@customerContactPhone": {
+    "description": "the label of a customer contact's phone field"
+  },
+  "customerContactPreferred": "Preferred contact",
+  "@customerContactPreferred": {
+    "description": "the switch that makes this contact the one a new order of the customer suggests first; a customer has one"
+  },
+  "customerContactPreferredMark": "Preferred",
+  "@customerContactPreferredMark": {
+    "description": "the mark beside a customer's preferred contact in its list"
+  },
+  "customerContactRestore": "Bring back",
+  "@customerContactRestore": {
+    "description": "the action that brings a retired contact back into use"
+  },
+  "customerContactRetire": "Retire",
+  "@customerContactRetire": {
+    "description": "the action that retires a contact: it is kept and stays on the orders that name it, but is no longer suggested"
+  },
+  "customerContactRetiredMark": "Retired",
+  "@customerContactRetiredMark": {
+    "description": "the mark beside a retired contact: kept, still named by its orders, no longer suggested"
+  },
+  "customerContactSaveFailed": "The contact was not saved. Try again.",
+  "@customerContactSaveFailed": {
+    "description": "said when a contact could not be saved, retired or erased for another reason"
+  },
+  "customerContactStale": "Someone changed this contact meanwhile. It was read again: try again.",
+  "@customerContactStale": {
+    "description": "said when a contact was changed by someone else since it was opened"
+  },
+  "customerContactTooLong": "The function, the phone or the note is too long.",
+  "@customerContactTooLong": {
+    "description": "said when a contact's function (60 characters), phone (40) or note (200) is too long"
+  },
+  "customerContactsNone": "No contact yet.",
+  "@customerContactsNone": {
+    "description": "said in a customer's contacts section when the customer has no contact"
+  },
+  "customerContactsTitle": "Contacts",
+  "@customerContactsTitle": {
+    "description": "the title of the section of a customer's record that lists the persons the business knows at that customer"
+  },
   "customerLinksColumnAsked": "Asked on",
   "@customerLinksColumnAsked": {
     "description": "#4795 the customer links table: the day it was asked"
@@ -40721,6 +40810,69 @@
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderContactEmail": "Contact's e-mail",
+  "@orderContactEmail": {
+    "description": "the label of the e-mail of a person typed as the order's contact"
+  },
+  "orderContactFact": "the contact, which has a name and is one of this customer's contacts or a person typed",
+  "@orderContactFact": {
+    "description": "what an order refused for its contact lacks, inside the sentence that says the order is not complete"
+  },
+  "orderContactField": "Contact",
+  "@orderContactField": {
+    "description": "the label of the order editor's field that names the person to talk to at the customer"
+  },
+  "orderContactFromCard": "{name} · published card",
+  "@orderContactFromCard": {
+    "description": "a person the order's contact field suggests from the published card of the business the customer is linked to",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderContactHelper": "Suggested: the customer's contacts, then the persons on the published card of the business the customer is.",
+  "@orderContactHelper": {
+    "description": "under the order's contact field: where its suggestions come from"
+  },
+  "orderContactLine": "Contact: {contact}",
+  "@orderContactLine": {
+    "description": "on an order's page: the person to talk to at the customer, such as Contact: Ines Garnier · ines@example.com",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "orderContactName": "Contact's name",
+  "@orderContactName": {
+    "description": "the label of the name of a person typed as the order's contact"
+  },
+  "orderContactNone": "Nobody",
+  "@orderContactNone": {
+    "description": "the choice of the order's contact field that names nobody"
+  },
+  "orderContactPhone": "Contact's phone",
+  "@orderContactPhone": {
+    "description": "the label of the phone of a person typed as the order's contact"
+  },
+  "orderContactSaveAs": "Save as contact",
+  "@orderContactSaveAs": {
+    "description": "the button that keeps a person typed on the order as a contact of the customer"
+  },
+  "orderContactSavedAs": "{name} is now a contact of this customer.",
+  "@orderContactSavedAs": {
+    "description": "said once a person typed on an order was saved as a contact of the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderContactTyped": "Another person",
+  "@orderContactTyped": {
+    "description": "the choice of the order's contact field that lets the issuer type a person who is not among the suggestions"
+  },
   "orderCurrencyFact": "the currency, which is the business's and stays the one the order was confirmed in",
   "@orderCurrencyFact": {
     "description": "what an order refused for its currency lacks, inside the sentence that says the order is not complete"
@@ -51234,6 +51386,15 @@
   "reportSectionPrices": "Prices",
   "@reportSectionPrices": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
+  },
+  "reportShareTo": "For {address}",
+  "@reportShareTo": {
+    "description": "under the share action of a printed document: the address the document is meant for, such as the order's contact's e-mail",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
   },
   "reportSpaceCodesFooter": "A card that no longer matches its space misleads whoever scans it — reprint the sheet after moving or renaming a space.",
   "@reportSpaceCodesFooter": {

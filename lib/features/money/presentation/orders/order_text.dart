@@ -101,15 +101,21 @@ String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch 
   final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
 };
 
-/// What the server names as missing about an order's kind, its currency or its method, worded; null for any other fact.
+/// What the server names as missing about an order's kind, its currency, its method or its contact, worded; null for
+/// any other fact.
 String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   OrderTypeKeys.type => l10n.orderTypeFactType,
   OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,
   OrderTypeKeys.project => l10n.orderTypeFactProject,
   CustomerOrderHeader.currencyKey => l10n.orderCurrencyFact,
   CustomerOrderHeader.paymentMethodKey => l10n.orderPaymentMethodFact,
+  // the contact's shape, or a contact that is another customer's
+  CustomerOrderHeader.contactKey || _contactIdKey => l10n.orderContactFact,
   _ => null,
 };
+
+/// The field the server names when an order's contact is a contact of another customer.
+const _contactIdKey = 'contact_id';
 
 /// What an incomplete order lacks, worded: the facts of its kind by their own
 /// words, every other fact as any sales document says it.
