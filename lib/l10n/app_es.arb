@@ -958,6 +958,14 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionKindConfiguration": "Configuración que no hace lo que dice",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindInstance": "La instalación",
+  "attentionKindMoney": "Dinero que sale",
+  "attentionKindMonth": "Un mes que se cierra",
+  "attentionKindPerson": "Una persona que espera",
+  "attentionKindSpoken": "{kind}, {count, plural, one{1 línea} other{{count} líneas}}",
+  "attentionKindWork": "Trabajo que espera",
   "attentionMakeStockCounts": "{count, plural, one{Hacer {count} recuento cíclico pendiente} other{Hacer {count} recuentos cíclicos pendientes}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1011,6 +1019,8 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionSummary": "{count, plural, one{1 cosa le espera} other{{count} cosas le esperan}}",
+  "attentionSummaryUnread": "{count, plural, one{No se pudo leer 1 parte: puede faltar algo} other{No se pudieron leer {count} partes: puede faltar algo}}",
   "attentionUnblock": "{count, plural, one{1 función activada espera «{feature}»} other{{count} funciones activadas esperan «{feature}»}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -17874,6 +17884,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Todos los indicadores",
+  "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
   "overviewCopiedAsReport": "Guardado como el informe «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",

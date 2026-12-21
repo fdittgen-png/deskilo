@@ -2611,6 +2611,54 @@
       }
     }
   },
+  "attentionKindConfiguration": "Setup not doing what it says",
+  "@attentionKindConfiguration": {
+    "description": "What needs you: the heading of the lines about setup that is not doing what it says"
+  },
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "@attentionKindHeading": {
+    "description": "What needs you: a kind's heading with its number of lines, shown on screen. {kind} is the kind's name",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionKindInstance": "The installation",
+  "@attentionKindInstance": {
+    "description": "What needs you: the heading of the lines about the installation the business runs on"
+  },
+  "attentionKindMoney": "Money that leaves",
+  "@attentionKindMoney": {
+    "description": "What needs you: the heading of the lines about money that leaves (payments to confirm, reminders, refunds)"
+  },
+  "attentionKindMonth": "A month that closes",
+  "@attentionKindMonth": {
+    "description": "What needs you: the heading of the lines about a month that closes (members to invoice)"
+  },
+  "attentionKindPerson": "A person waiting",
+  "@attentionKindPerson": {
+    "description": "What needs you: the heading of the lines about a person waiting for an answer"
+  },
+  "attentionKindSpoken": "{kind}, {count, plural, one{1 line} other{{count} lines}}",
+  "@attentionKindSpoken": {
+    "description": "What needs you: what a screen reader says for a kind's heading. {kind} is the kind's name",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionKindWork": "Work that waits",
+  "@attentionKindWork": {
+    "description": "What needs you: the heading of the lines about work that waits (goods to reorder, counts, transfers)"
+  },
   "attentionMakeStockCounts": "{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come",
@@ -2726,6 +2774,24 @@
   "attentionShareReminders": "{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSummary": "{count, plural, one{1 thing waits for you} other{{count} things wait for you}}",
+  "@attentionSummary": {
+    "description": "What needs you: the line above the list, how many lines of work wait for the person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSummaryUnread": "{count, plural, one{1 part could not be read, so something may be missing} other{{count} parts could not be read, so something may be missing}}",
+  "@attentionSummaryUnread": {
+    "description": "What needs you: the line under the summary when some parts of the list could not be read, so the count may miss work",
     "placeholders": {
       "count": {
         "type": "int"
@@ -42078,6 +42144,15 @@
   "overviewAllIndicators": "All indicators",
   "@overviewAllIndicators": {
     "description": "#2583 the workspace overview"
+  },
+  "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
+  "@overviewAttentionAll": {
+    "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "overviewCopiedAsReport": "Saved as the report “{name}”.",
   "@overviewCopiedAsReport": {

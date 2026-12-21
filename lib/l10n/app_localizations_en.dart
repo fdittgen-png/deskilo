@@ -1983,6 +1983,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get attentionKindConfiguration => 'Setup not doing what it says';
+
+  @override
+  String attentionKindHeading(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$kind · $count',
+      one: '$kind · $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionKindInstance => 'The installation';
+
+  @override
+  String get attentionKindMoney => 'Money that leaves';
+
+  @override
+  String get attentionKindMonth => 'A month that closes';
+
+  @override
+  String get attentionKindPerson => 'A person waiting';
+
+  @override
+  String attentionKindSpoken(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String get attentionKindWork => 'Work that waits';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2119,6 +2159,28 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Share $count reminders by hand',
       one: 'Share 1 reminder by hand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things wait for you',
+      one: '1 thing waits for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummaryUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts could not be read, so something may be missing',
+      one: '1 part could not be read, so something may be missing',
     );
     return '$_temp0';
   }
@@ -31847,6 +31909,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewAllIndicators => 'All indicators';
+
+  @override
+  String overviewAttentionAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All ($count)',
+      one: 'All ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String overviewCopiedAsReport(String name) {
