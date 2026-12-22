@@ -4,6 +4,29 @@ These rules are version-controlled so a fresh clone sees them. They mirror the s
 
 **Project skills** (`.claude/skills/`, indexed in `CLAUDE.md`) carry the how-to behind each rule: `deskilo-ship-feature`, `deskilo-supabase-migration`, `deskilo-widget-test-gotchas`, `deskilo-reports`, `deskilo-documentation`, and the project-agnostic `project-evolution-playbook`. A rule lives here once; a skill points to it instead of restating it.
 
+## What you change, what to read
+
+Read the first row and the row of your change, not the whole file.
+
+| What you change | Read |
+|---|---|
+| Any branch | [HARD RULES](#hard-rules) · [Coding rules](#coding-rules) · [Testing rules](#testing-rules) · [Before a push: the fast gates; the full suite runs in CI](#before-a-push-the-fast-gates-the-full-suite-runs-in-ci-1447-2121) · [Decide, commit, never park](#decide-commit-never-park-owner-2026-10-25) |
+| A feature flag | [Feature management (lifetime rule, #502)](#feature-management-lifetime-rule-502) · [One feature branch at a time — the registries are append-at-one-spot](#one-feature-branch-at-a-time--the-registries-are-append-at-one-spot) · [The Features screen's process overview has no feature flag](#the-features-screens-process-overview-has-no-feature-flag-1327) · [The development mark has no feature flag](#the-development-mark-has-no-feature-flag-917) |
+| A migration, function or policy | [Every migration ends with its version](#every-migration-ends-with-its-version-1312--no-exceptions) · [System columns on every table](#system-columns-on-every-table-992--no-exceptions) · [A grant row never proves access](#a-grant-row-never-proves-access-1120) · [Generated files must merge cleanly](#generated-files-must-merge-cleanly-2121) |
+| A form or an input | [The configurator — every parameter has its point](#the-configurator--every-parameter-has-its-point-4792) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) · [The identity form is ONE form](#the-identity-form-is-one-form-886887) |
+| A printed document | [Printed reports: the window-envelope contract](#printed-reports-the-window-envelope-contract-873874--no-exceptions) · [US Letter has its own convention](#us-letter-has-its-own-convention-3981) · [The edges belong to the design](#the-edges-belong-to-the-design-902) · [Positioned report layouts — the CLI is the tester](#positioned-report-layouts-875--the-cli-is-the-tester) |
+| A page or a route | [Feature management (lifetime rule, #502)](#feature-management-lifetime-rule-502) · [The trailing chevron means one thing](#the-trailing-chevron-means-one-thing-1182) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) |
+| A configurable value | [No hardcoded values — every configurable value has a UI point](#no-hardcoded-values--every-configurable-value-has-a-ui-point-2476) · [The configurator — every parameter has its point](#the-configurator--every-parameter-has-its-point-4792) · [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) |
+| A permission or a validation domain | [Validation domains grow in FOUR places](#validation-domains-grow-in-four-places-767769) · [A grant row never proves access](#a-grant-row-never-proves-access-1120) · [One feature branch at a time — the registries are append-at-one-spot](#one-feature-branch-at-a-time--the-registries-are-append-at-one-spot) |
+| Master data | [Master data lives on the Master data page](#master-data-lives-on-the-master-data-page-4485) · [No hardcoded values — every configurable value has a UI point](#no-hardcoded-values--every-configurable-value-has-a-ui-point-2476) |
+| Help, guides, pictures | [Every parameter carries a help symbol](#every-parameter-carries-a-help-symbol-763) · [Guides & illustrations](#guides--illustrations-765) · [Never write a count of this repository down](#never-write-a-count-of-this-repository-down-1334) |
+| A read of money or of stored data | [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) · [A grant row never proves access](#a-grant-row-never-proves-access-1120) · [Coding rules](#coding-rules) |
+| A cache or anything kept on the device | [The cache belongs to one person on one server](#the-cache-belongs-to-one-person-on-one-server-1124) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) |
+| The look of navigation: lists, rows, chevrons | [The trailing chevron means one thing](#the-trailing-chevron-means-one-thing-1182) · [Code health: measure, never regress](#code-health-measure-never-regress-2491) |
+| Joining, conversations, servers, houses | [Joining by invitation has no feature flag](#joining-by-invitation-has-no-feature-flag-1652) · [A person's own conversations have no feature flag; a space's do](#a-persons-own-conversations-have-no-feature-flag-a-spaces-do-1824) · [Connecting another server with your identity has no feature flag](#connecting-another-server-with-your-identity-has-no-feature-flag-1834) · [Seeing an organisation's houses has no feature flag; managing one does](#seeing-an-organisations-houses-has-no-feature-flag-managing-one-does-4006) |
+| An assistant tool | [Agent tooling (MCP)](#agent-tooling-mcp) · [Data integrity: a read, an edit and a failure mean one thing each](#data-integrity-a-read-an-edit-and-a-failure-mean-one-thing-each-4489) |
+| Before a merge or a closure | [Before a merge: evidence, not claims](#before-a-merge-evidence-not-claims-3717) · [Ready, Done and closure](#ready-done-and-closure) · [Git rules](#git-rules) |
+
 ## HARD RULES
 
 0. **No work stays unpushed (owner, 24 Nov 2026 — repeated, never to be ignored again).** Commit after every coherent step and push your branch after every few commits (at most 30 minutes of work, and always before you stop, hand off, wait or run a long suite). A branch with no PR starts no CI, so a push costs nothing. Twice a restart nearly destroyed hours of unpushed work (23 Nov: #4367 app half, #4184, #4185, #4162, #3732 and more lived only in local worktrees). A machine job (`~/.claude/hooks/rescue-push.sh`, every 10 minutes) pushes committed work and snapshots uncommitted work to `rescue/<branch>`; it is the safety net, not the rule: a READY whose branch was saved by the net instead of by its owner is a process failure the lead records.
@@ -131,8 +154,8 @@ dart run tool/preflight.dart --list   # which generators AND which tests (the li
 ```
 
 Programme selection (the next outcomes, slots and bounded exceptions) lives only in
-[#3542](https://github.com/fdittgen-png/deskilo/issues/3542) (v2; v1's #2596 and
-#1447 are closed). Read the selected issue, its later
+[#3542](https://github.com/fdittgen-png/deskilo/issues/3542) and
+nowhere else. Read the selected issue, its later
 corrections and the current claims; priorities are not copied into source.
 
 The PR's Tests section carries one receipt line:

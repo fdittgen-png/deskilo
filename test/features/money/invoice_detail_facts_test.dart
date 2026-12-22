@@ -5,9 +5,11 @@
 // trail sections apply.
 import 'package:deskilo/features/money/application/invoice_detail_facts.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
+import 'package:deskilo/features/money/domain/invoice_tax_rules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/frozen_tax_rules.dart';
 import '../../helpers/test_clock.dart';
 
 Invoice _invoice({
@@ -48,7 +50,76 @@ InvoiceMatch _match(String status) => InvoiceMatch(
   matchedAt: kTestNow,
 );
 
+/// The sentences naming [taxRules], its days written as in the snapshot.
+List<String> _taxRules(Object? taxRules, {String? creditOf}) => taxRuleLinesOf(
+  const ReportStrings(),
+  taxRuledInvoice(taxRules, creditOf: creditOf),
+  day: (day) => day.toIso8601String().substring(0, 10),
+);
+
+/// A French gate, and [rows] read on the tax point.
+Map<String, Object?> _french(Object? rows, {String on = '2026-11-30'}) => {
+  'gate': {'on': '2026-12-04', 'rule': taxRuleRow('FR', 'gate', '2026-09-01')},
+  'components': {'on': on, 'rules': rows},
+};
+
+const _gate = 'Invoicing rules for FR, version from 2026-09-01, read on 2026-12-04';
+const _twenty = 'Rate 20% for FR, version from 2014-01-01, read on 2026-11-30';
+
 void main() {
+  group('the tax rules a document froze', () {
+    test('a gate and two components give three sentences', () {
+      final rows = [
+        taxRuleRow('FR', '20', '2014-01-01', percent: 20),
+        taxRuleRow('FR', '5.5', '2014-01-01', percent: 5.5),
+      ];
+      expect(_taxRules(_french(rows)), [
+        _gate,
+        _twenty,
+        'Rate 5.5% for FR, version from 2014-01-01, read on 2026-11-30',
+      ]);
+    });
+
+    test('a credit note has no gate, and its day is that of the corrected invoice', () {
+      expect(_taxRules(creditTaxRules, creditOf: 'invoice-1'), [
+        'Rate 14.975% for CA, version from 2026-03-01, read on 2026-07-31, the tax point of the corrected invoice',
+      ]);
+    });
+
+    test('a version that has ended since is named the same way', () {
+      final ended = taxRuleRow('FR', '20', '2014-01-01', percent: 20, to: '2026-12-31');
+      expect(_taxRules(_french([ended])), [_gate, _twenty]);
+    });
+
+    test('a rule in its first version claims no day the law began', () {
+      expect(_taxRules(invoiceTaxRules).first, 'Invoicing rules for CA, first version, read on 2026-08-04');
+    });
+
+    test('no key, or nothing readable under it, gives none', () {
+      for (final odd in <Object?>[null, 'x', 7, const <Object?>[], const <Object?, Object?>{}, const {'gate': 'x', 'components': 3}]) {
+        expect(_taxRules(odd), isEmpty, reason: '$odd');
+      }
+      expect(taxRulesOf(null), isEmpty);
+    });
+
+    test('a null rule or an unknown field leaves the rest readable', () {
+      expect(_taxRules({..._french(null), 'gate': {'on': '2026-12-04', 'rule': null}}), isEmpty);
+      expect(_taxRules(_french('x')), [_gate]);
+      expect(_taxRules(_french([taxRuleRow('FR', '20', '2014-01-01', percent: 20)], on: '2026-02-30')), [_gate]);
+      expect(
+        _taxRules(_french([
+          null,
+          'x',
+          taxRuleRow('FR', 'no rate', '2014-01-01'),
+          taxRuleRow(' ', 'no country', '2014-01-01', percent: 5),
+          taxRuleRow('FR', 'no day', 'soon', percent: 5),
+          {...taxRuleRow('fr', '20', '2014-01-01'), 'percent': '20', 'unknown': true},
+        ])),
+        [_gate, _twenty],
+      );
+    });
+  });
+
   test('billed to: the client and the address lines, empty parts dropped', () {
     expect(
       InvoiceDetailFacts.of(

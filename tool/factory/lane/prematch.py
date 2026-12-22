@@ -24,15 +24,15 @@ txt = {f: open(f, encoding='utf-8', errors='replace').read() for f in files}
 changed = subprocess.run(['git', 'diff', INT, '--name-only', '--diff-filter=AMRD', '--'], capture_output=True, text=True).stdout.split()
 def naming(s): return {t for t, x in txt.items() if s in x}
 def adds_row_gesture(path):
-    diff = subprocess.run(['git', 'diff', INT, '--', path], capture_output=True, text=True).stdout
+    diff = subprocess.run(['git', 'diff', '--text', INT, '--', path], capture_output=True, text=True).stdout
     return any(l.startswith('+') and not l.startswith('+++') and re.search(r'\b(onLongPress|onDismissed|Dismissible)\b', l) for l in diff.splitlines())
 
 def adds(path, pattern):
-    diff = subprocess.run(['git', 'diff', INT, '--', path], capture_output=True, text=True).stdout
+    diff = subprocess.run(['git', 'diff', '--text', INT, '--', path], capture_output=True, text=True).stdout
     return any(l.startswith('+') and not l.startswith('+++') and re.search(pattern, l) for l in diff.splitlines())
 
 def imports_changed(path):
-    diff = subprocess.run(['git', 'diff', INT, '--', path], capture_output=True, text=True).stdout
+    diff = subprocess.run(['git', 'diff', '--text', INT, '--', path], capture_output=True, text=True).stdout
     return any(l[:1] in '+-' and not l.startswith(('+++', '---')) and l[1:].lstrip().startswith(('import ', 'export ')) for l in diff.splitlines())
 sel = set()
 for f in changed:

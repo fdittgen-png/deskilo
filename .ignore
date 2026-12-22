@@ -1,0 +1,14 @@
+# Read by ripgrep and the tools built on it, not by git: a search shows what people write, not what a generator wrote.
+# The whole tree, generated files included: rg --no-ignore
+assets/instance/bundle.json
+assets/help/*.md
+docs/database/dictionary.html
+docs/database/dictionary.json
+docs/product/capabilities.release.json
+lib/features/task_recorder/domain/ui_vocabulary.g.dart
+lib/features/task_recorder/presentation/ui_labels.g.dart
+lib/l10n/app_*.arb
+lib/l10n/app_localizations*.dart
+test/fixtures/surface_manifest.json
+web/api/**
+web/guide/**
