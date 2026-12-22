@@ -144,7 +144,7 @@ final class EventDecisionsProvider
   }
 }
 
-String _$eventDecisionsHash() => r'e27e0294cf113803cea1f35182a50dae0f5ae097';
+String _$eventDecisionsHash() => r'c4e320690d8a57c1484cc3b5b1bc51f2d8be5747';
 
 /// #841 — the ordered decision trail of ONE event, by id, for the
 /// document that raised it. The feed only carries the newest hundred

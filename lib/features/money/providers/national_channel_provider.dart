@@ -9,6 +9,7 @@ import 'money_workspace_seam.dart';
 
 /// The issuers of the current business; empty while there is none.
 final businessNationalChannelsProvider = FutureProvider.autoDispose<List<NationalChannelIssuer>>((ref) async {
+  final transmissions = ref.watch(eInvoiceTransmissionsProvider);
   final workspaceId = await currentWorkspaceId(ref);
-  return workspaceId == null ? const [] : ref.watch(eInvoiceTransmissionsProvider).fetchNationalChannels(workspaceId);
+  return workspaceId == null ? const [] : transmissions.fetchNationalChannels(workspaceId);
 });

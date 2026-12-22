@@ -152,7 +152,7 @@ final class BookingPoliciesProvider
   }
 }
 
-String _$bookingPoliciesHash() => r'73f7923614acb715a775201f1da94ab344d08742';
+String _$bookingPoliciesHash() => r'6dd87417c6163049de670091e454912f2010737c';
 
 /// #1294 — how a newly joining member starts, as the active workspace
 /// says. The product defaults (100 %, blocked) while nothing is
@@ -204,7 +204,7 @@ final class NewMemberDefaultsProvider
   }
 }
 
-String _$newMemberDefaultsHash() => r'229ab7d7757ea191407d63746e7c4bf0453a1c1f';
+String _$newMemberDefaultsHash() => r'4bd2ce92a66274a1a7f7d035db1dced6fff4a053';
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]
 /// while no workspace is selected or the keys are absent.

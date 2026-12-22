@@ -51,11 +51,10 @@ Future<List<ServiceItem>> services(Ref ref) async {
 /// Every service incl. deactivated ones — the owner's catalog editor (#123).
 @riverpod
 Future<List<ServiceItem>> allServices(Ref ref) async {
+  final terms = ref.watch(commercialTermsProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  return ref
-      .watch(commercialTermsProvider)
-      .fetchServices(workspaceId, includeInactive: true);
+  return terms.fetchServices(workspaceId, includeInactive: true);
 }
 
 /// Active day packages of the current workspace — the member buy sheet
@@ -73,11 +72,10 @@ Future<List<Package>> packages(Ref ref) async {
 /// Every package incl. deactivated ones — the owner's package editor.
 @riverpod
 Future<List<Package>> allPackages(Ref ref) async {
+  final terms = ref.watch(commercialTermsProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  return ref
-      .watch(commercialTermsProvider)
-      .fetchPackages(workspaceId, includeInactive: true);
+  return terms.fetchPackages(workspaceId, includeInactive: true);
 }
 
 /// The workspace's VAT rates (0072). Member-readable: the rate is on the

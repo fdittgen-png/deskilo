@@ -11,11 +11,12 @@ part 'expense_repartition_providers.g.dart';
 /// #828 — the workspace's distributions, newest first.
 @riverpod
 Future<List<ExpenseRepartition>> expenseRepartitions(Ref ref) async {
+  final repository = ref.watch(expenseRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
   return traced(
     'money',
     'expense repartitions',
-    () => ref.read(expenseRepositoryProvider).fetchExpenseRepartitions(workspaceId),
+    () => repository.fetchExpenseRepartitions(workspaceId),
   );
 }

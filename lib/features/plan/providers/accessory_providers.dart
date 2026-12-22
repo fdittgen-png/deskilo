@@ -38,9 +38,8 @@ Future<List<Accessory>> accessories(
 /// fetch feeds the seat editor #168 and the booking display #169).
 @riverpod
 Future<Map<String, Set<String>>> seatAccessories(Ref ref) async {
+  final repository = ref.watch(accessoryRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const {};
-  return ref
-      .watch(accessoryRepositoryProvider)
-      .fetchSeatAccessories(workspaceId);
+  return repository.fetchSeatAccessories(workspaceId);
 }

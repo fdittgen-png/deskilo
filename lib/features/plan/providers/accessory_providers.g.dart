@@ -198,4 +198,4 @@ final class SeatAccessoriesProvider
   }
 }
 
-String _$seatAccessoriesHash() => r'abff9ac73197d5081dc80e00871343ff7a5f28b0';
+String _$seatAccessoriesHash() => r'b8e2acf8274a81599e4dea03811d598bb87ca106';

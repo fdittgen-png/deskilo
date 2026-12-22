@@ -153,7 +153,7 @@ final class ReportImagesProvider
   }
 }
 
-String _$reportImagesHash() => r'7b56c28303e5a4044be2860d84da81ae084a4960';
+String _$reportImagesHash() => r'99596205dd0b792cdc2f25e485299c1debdfcb3f';
 
 /// One library image's bytes, cached per name (#488).
 
@@ -571,7 +571,7 @@ final class EInvoiceStatusProvider
   }
 }
 
-String _$eInvoiceStatusHash() => r'd86a0707030e348687f7ac2718d3ee489850c774';
+String _$eInvoiceStatusHash() => r'7b3f94655892d969a70a4c4f6d45f6ef000b43d0';
 
 /// invoiceId → its latest transmission (0071), for the detail sheet's
 /// "sent on / accepted by" line.

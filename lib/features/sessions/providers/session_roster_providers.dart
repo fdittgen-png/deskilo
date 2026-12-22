@@ -108,11 +108,12 @@ Future<void> _deliverQueued(Ref ref, String workspaceId) async {
   }
 }
 
-/// #4691 -- midnight of the business date [day] plus [days], on the business's own clock (the context's calendar; the
-/// device's while it is read).
-Future<DateTime> _midnight(Ref ref, DateTime day, int days) async {
+/// #4691 -- the midnights on the business's own clock (the context's calendar; the device's while there is none), each of
+/// a business date plus a number of days.
+Future<DateTime Function(DateTime day, int days)> _midnights(Ref ref) async {
   final calendar = await ref.watch(workspaceContextProvider.selectAsync((c) => c?.calendar));
-  return calendar?.at(day.year, day.month, day.day + days) ?? DateTime(day.year, day.month, day.day + days);
+  return (DateTime day, int days) =>
+      calendar?.at(day.year, day.month, day.day + days) ?? DateTime(day.year, day.month, day.day + days);
 }
 
 /// The sessions of [day] (a business date), from its midnight to the next: [mine] only those of the caller's
@@ -122,28 +123,23 @@ final rosterDayProvider = FutureProvider.autoDispose
       List<RosterDaySession>,
       ({String workspaceId, DateTime day, bool mine})
     >(
-      (ref, key) async => ref
-          .watch(sessionRosterPortProvider)
-          .day(
-            key.workspaceId,
-            from: await _midnight(ref, key.day, 0),
-            to: await _midnight(ref, key.day, 1),
-            mine: key.mine,
-          ),
+      (ref, key) async {
+        final port = ref.watch(sessionRosterPortProvider);
+        final midnight = await _midnights(ref);
+        return port.day(key.workspaceId, from: midnight(key.day, 0), to: midnight(key.day, 1), mine: key.mine);
+      },
     );
 
 /// #4691 -- whether the caller gives classes of their own: any of theirs from six days before [today] (a business date)
 /// to a week after it, inside the fortnight the server answers. Someone who gives none opens the roster on all of them.
 final rosterTeachesProvider = FutureProvider.autoDispose
     .family<bool, ({String workspaceId, DateTime today})>(
-      (ref, key) async => (await ref
-              .watch(sessionRosterPortProvider)
-              .day(
-                key.workspaceId,
-                from: await _midnight(ref, key.today, -6),
-                to: await _midnight(ref, key.today, 7),
-              ))
-          .isNotEmpty,
+      (ref, key) async {
+        final port = ref.watch(sessionRosterPortProvider);
+        final midnight = await _midnights(ref);
+        final sessions = await port.day(key.workspaceId, from: midnight(key.today, -6), to: midnight(key.today, 7));
+        return sessions.isNotEmpty;
+      },
     );
 
 /// The people of one session.

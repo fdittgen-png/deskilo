@@ -74,9 +74,10 @@ Future<List<WorkspaceEvent>> events(Ref ref) async {
 @riverpod
 Future<Map<String, List<EventDecision>>> eventDecisions(Ref ref) async {
   final repository = ref.watch(eventRepositoryProvider);
+  final eventsAnswer = ref.watch(eventsProvider.future)..ignore();
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const {};
-  final all = await ref.watch(eventsProvider.future);
+  final all = await eventsAnswer;
   if (all.isEmpty) return const {};
   return repository.fetchDecisions(workspaceId, [for (final e in all) e.id]);
 }

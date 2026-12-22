@@ -56,7 +56,7 @@ final class WorkspaceDocumentsProvider
 }
 
 String _$workspaceDocumentsHash() =>
-    r'cd039607849eb7946bb9b9f7600e7633e7dd7fec';
+    r'8515a20bbafff3d6bb7354b38dbb50d1326f4834';
 
 /// #945 — the workspace's sites, default first.
 

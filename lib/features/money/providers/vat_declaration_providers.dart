@@ -23,11 +23,10 @@ part 'vat_declaration_providers.g.dart';
 /// file so money_providers.dart stays at its file_length snapshot.
 @riverpod
 Future<List<VatDeclaration>> vatDeclarations(Ref ref) async {
+  final repository = ref.watch(taxReportingRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  return ref
-      .watch(taxReportingRepositoryProvider)
-      .fetchVatDeclarations(workspaceId);
+  return repository.fetchVatDeclarations(workspaceId);
 }
 
 /// #2357 — saving the filing file of a return, for the space as it is.

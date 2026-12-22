@@ -42,8 +42,7 @@ void main() {
 
   setUp(() async {
     _answers.clear();
-    container = ProviderContainer.test();
-    container.listen(_list, (_, _) {}, onError: (_, _) {});
+    container = ProviderContainer.test()..listen(_list, (_, _) {}, onError: (_, _) {});
     expect(read().settled, isNull, reason: 'nothing was read yet');
     await answer(['a']);
     expect(read().settled, ['a']);

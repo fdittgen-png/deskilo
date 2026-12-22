@@ -425,7 +425,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     // #4649 -- loading, a failed read with Try again, and no business are three pictures, never one spinner
-    final standIn = readsStandIn(ref, [currentWorkspaceProvider], settled: true);
+    // Only what the fields are filled from has to be the open business's own:
+    // once filled, an edit of its row read again must not take the form away.
+    final standIn = readsStandIn(ref, [currentWorkspaceProvider], settled: !_loaded);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     if (standIn != null || workspace == null) {
       return Scaffold(

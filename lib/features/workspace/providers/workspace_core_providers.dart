@@ -302,13 +302,13 @@ Future<bool> devMode(Ref ref) => currentWorkspacePart(ref, (w) => w?.devMode ?? 
 /// wasted RPC) — and the server enforces the same gate regardless.
 @riverpod
 Future<Map<String, String>> memberEmails(Ref ref) async {
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final meAnswer = ref.watch(myMemberProvider.future)..ignore();
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const {};
-  final me = await ref.watch(myMemberProvider.future);
+  final me = await meAnswer;
   if (!(me?.canAdminister ?? false)) return const {};
-  final emails = await ref
-      .watch(workspaceRepositoryProvider)
-      .fetchMemberEmails(workspaceId);
+  final emails = await repository.fetchMemberEmails(workspaceId);
   // #970 — demo mode blurs these addresses wherever they are printed.
   return emails;
 }

@@ -18,9 +18,10 @@ part 'workspace_directory_providers.g.dart';
 /// The document library (#500) — RLS trims rows to the caller's role.
 @riverpod
 Future<List<WorkspaceDocument>> workspaceDocuments(Ref ref) async {
+  final repository = ref.watch(workspaceRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  return ref.read(workspaceRepositoryProvider).fetchDocuments(workspaceId);
+  return repository.fetchDocuments(workspaceId);
 }
 
 /// #945 — the workspace's sites, default first.

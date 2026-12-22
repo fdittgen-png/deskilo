@@ -189,7 +189,7 @@ final class AllServicesProvider
   }
 }
 
-String _$allServicesHash() => r'376897a2be8fbc5d1bfedc20ac82c30ab531420b';
+String _$allServicesHash() => r'09e979135b7ed4b2ca224d70417d8fb6ff27ec6b';
 
 /// Active day packages of the current workspace — the member buy sheet
 /// (migration 0042).
@@ -280,7 +280,7 @@ final class AllPackagesProvider
   }
 }
 
-String _$allPackagesHash() => r'c5254832861e38e23c58bbd8b394a060961de177';
+String _$allPackagesHash() => r'61399448ee000c935e64a04095659dca3b986bf9';
 
 /// The workspace's VAT rates (0072). Member-readable: the rate is on the
 /// bill and on every invoice, so it is not owner-only data.

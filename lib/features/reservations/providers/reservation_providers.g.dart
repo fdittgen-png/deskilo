@@ -285,7 +285,7 @@ final class ReservationsForDayProvider
 }
 
 String _$reservationsForDayHash() =>
-    r'25a0233bb075e8ee22ef63542b41f7b6a1ca0f7e';
+    r'0510a8c80160d617919ebb190681a16de16f3a08';
 
 /// Reservations of the active workspace intersecting the given LOCAL day
 /// (keyed 'yyyy-MM-dd'). Local, not UTC: the user thinks in wall-clock
@@ -364,7 +364,7 @@ final class MyUpcomingReservationsProvider
 }
 
 String _$myUpcomingReservationsHash() =>
-    r'4c8ef9ae4ee4ee6f067834c4a27738436148e63b';
+    r'a7001f9c17ddd7a5579dc685545dd37568175af2';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):
@@ -435,7 +435,7 @@ final class ReservationsForMonthProvider
 }
 
 String _$reservationsForMonthHash() =>
-    r'a45241194a96ebe78aaebe74e09454d37722c873';
+    r'67f2c8d36790928cbf9eed1e7517e00f3aa23822';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):

@@ -40,11 +40,10 @@ Future<BookingGranularity> bookingGranularity(Ref ref) async {
 /// while no workspace is selected or the keys are absent.
 @riverpod
 Future<BookingPolicies> bookingPolicies(Ref ref) async {
+  final repository = ref.watch(workspaceRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const BookingPolicies();
-  return ref
-      .watch(workspaceRepositoryProvider)
-      .fetchBookingPolicies(workspaceId);
+  return repository.fetchBookingPolicies(workspaceId);
 }
 
 /// #1294 — how a newly joining member starts, as the active workspace
@@ -52,11 +51,10 @@ Future<BookingPolicies> bookingPolicies(Ref ref) async {
 /// configured, which is what the server applies too.
 @riverpod
 Future<NewMemberDefaults> newMemberDefaults(Ref ref) async {
+  final repository = ref.watch(workspaceRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const NewMemberDefaults();
-  return ref
-      .watch(workspaceRepositoryProvider)
-      .fetchNewMemberDefaults(workspaceId);
+  return repository.fetchNewMemberDefaults(workspaceId);
 }
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]

@@ -44,11 +44,10 @@ Future<InvoicePdfTemplate> invoicePdfTemplate(Ref ref) async {
 /// can reference with `![name]`.
 @riverpod
 Future<List<String>> reportImages(Ref ref) async {
+  final repository = ref.watch(reportTemplateRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  return ref
-      .read(reportTemplateRepositoryProvider)
-      .listReportImages(workspaceId);
+  return repository.listReportImages(workspaceId);
 }
 
 /// One library image's bytes, cached per name (#488).
@@ -146,13 +145,12 @@ Future<EInvoiceGatewayConfig> eInvoiceGateway(Ref ref) async {
 /// fields plus the NAMES of the secrets that are set.
 @riverpod
 Future<EInvoiceProviderStatus> eInvoiceStatus(Ref ref) async {
+  final transmissions = ref.watch(eInvoiceTransmissionsProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) {
     return const EInvoiceProviderStatus(configured: false);
   }
-  return ref
-      .read(eInvoiceTransmissionsProvider)
-      .fetchEInvoiceStatus(workspaceId);
+  return transmissions.fetchEInvoiceStatus(workspaceId);
 }
 
 /// invoiceId → its latest transmission (0071), for the detail sheet's

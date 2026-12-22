@@ -42,12 +42,12 @@ Future<InvoiceOriginal?> invoiceOriginal(
 @riverpod
 Future<List<Invoice>> invoicesWithoutOriginal(Ref ref) async {
   if (!ref.watch(mayIssueInvoicesProvider)) return const [];
+  final originals = ref.watch(invoiceOriginalRepositoryProvider);
+  final invoicesAnswer = ref.watch(invoicesProvider.future)..ignore();
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
-  final invoices = await ref.watch(invoicesProvider.future);
-  final kept = await ref
-      .watch(invoiceOriginalRepositoryProvider)
-      .keptIn(workspaceId);
+  final invoices = await invoicesAnswer;
+  final kept = await originals.keptIn(workspaceId);
   return [
     for (final i in invoices)
       if (i.keepsOriginal && !kept.contains(i.id)) i,

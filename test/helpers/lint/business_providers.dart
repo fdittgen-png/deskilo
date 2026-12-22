@@ -3,14 +3,10 @@
 // Which providers of the app follow the business that is open, read from the
 // source: the guard of a change of business and the count of raw values in
 // the pages both start from this list, so a new provider is on it at once.
-import 'dart:io';
+import '../../lint/lint_sources.dart';
 
 /// The two providers that say which business is open.
 const businessRoots = {'activeWorkspaceIdProvider', 'currentWorkspaceProvider'};
-
-/// The one way a provider asks for the id alone; a call of it is a dependency
-/// on the business like a watch of the business itself.
-const _idHelper = 'currentWorkspaceId';
 
 /// One provider as its source declares it.
 class DeclaredProvider {
@@ -46,11 +42,8 @@ class DeclaredProvider {
 /// replaces repositories, never what the app reads from them.
 Map<String, DeclaredProvider> businessProviders({String root = 'lib'}) {
   final sources = <String, String>{
-    for (final f in Directory(root).listSync(recursive: true).whereType<File>())
-      if (f.path.endsWith('.dart') &&
-          !f.path.endsWith('.g.dart') &&
-          !f.path.contains('/core/demo/'))
-        f.path: _withoutComments(f.readAsStringSync()),
+    for (final f in handWrittenDartFiles(root))
+      if (!f.path.contains('/core/demo/')) f.path: _withoutComments(f.readAsStringSync()),
   };
   return followersOf(sources);
 }
@@ -66,7 +59,7 @@ Map<String, DeclaredProvider> followersOf(Map<String, String> sources) {
     helpers.addAll(_refHelpers(path, text));
   });
 
-  final follows = {...businessRoots, _idHelper};
+  final follows = {...businessRoots};
   // Until nothing is added: a provider may follow through several others.
   for (var before = -1; before != follows.length;) {
     before = follows.length;
@@ -75,7 +68,11 @@ Map<String, DeclaredProvider> followersOf(Map<String, String> sources) {
     }
     helpers.forEach((name, reads) {
       final file = name.split('#').first;
-      if (reads.any((r) => _follows(follows, r, file))) follows.add(name);
+      if (!reads.any((r) => _follows(follows, r, file))) return;
+      follows.add(name);
+      // Called from another file, as currentWorkspaceId, by its bare name.
+      final bare = name.split('#').last;
+      if (!bare.startsWith('_')) follows.add(bare);
     });
   }
   return {

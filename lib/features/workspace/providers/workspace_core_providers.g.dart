@@ -878,7 +878,7 @@ final class MemberEmailsProvider
   }
 }
 
-String _$memberEmailsHash() => r'1774b1115a8253d30835efbf3ccd3a9c9f4dc551';
+String _$memberEmailsHash() => r'b955b7b035d930f664290c67bea332404bce3c51';
 
 /// The signed-in user's membership (roles!) in the active workspace.
 
