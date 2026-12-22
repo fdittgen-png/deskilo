@@ -65,17 +65,18 @@ GoRouter router(Ref ref) {
   late final GoRouter router;
   // #1650 — a refresh re-asks the redirect about where the person IS
   // (entry_resumption.dart says why the reported location is not that).
-  void reask() => reaskRedirect(router);
-  // What the redirects read is worked out from several providers. Asked while
-  // one of them tells its change, the others still hold the answer of before:
-  // these ask once, when the round of changes is over.
+  //
+  // Never asked while a provider tells its change: the redirects read answers
+  // worked out from several providers, some of which still hold what was before.
+  // Read then, they are built from it and built again in the same round, which
+  // Riverpod refuses. So every change is asked about once, after the round.
   var asking = false;
-  void reaskSettled() {
+  void reask() {
     if (asking) return;
     asking = true;
     scheduleMicrotask(() {
       asking = false;
-      if (ref.mounted) reask();
+      if (ref.mounted) reaskRedirect(router);
     });
   }
 
@@ -87,11 +88,11 @@ GoRouter router(Ref ref) {
     // list itself did not change.
     // The set the redirects read, not the read it comes from: a listener of
     // that one is told while the set still holds the features of before.
-    ..listen(enabledFeaturesSyncProvider, (_, _) => reaskSettled())
+    ..listen(enabledFeaturesSyncProvider, (_, _) => reask())
     // The role matrix and the twin live on the business's row, whose edit
     // does not read the membership below again.
-    ..listen(myPermissionsProvider, (_, _) => reaskSettled())
-    ..listen(currentWorkspaceProvider.select((w) => w.value?.pairId), (_, _) => reaskSettled())
+    ..listen(myPermissionsProvider, (_, _) => reask())
+    ..listen(currentWorkspaceProvider.select((w) => w.value?.pairId), (_, _) => reask())
     // Kiosk lock (0043): the active membership decides whether the app is
     // a wall tablet — re-evaluate when it resolves or changes.
     ..listen(myMemberProvider, (_, _) => reask())
