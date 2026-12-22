@@ -131,7 +131,7 @@ void main() {
           supplierRepositoryProvider.overrideWithValue(FakeSupplierRepository()),
           testReadyWorkspaceContext(),
         ],
-        child: const SingleChildScrollView(child: SuppliersView(workspaceId: 'ws', lookupOn: false)),
+        child: const SingleChildScrollView(child: SuppliersView(workspaceId: 'ws')),
       ),
     );
     await tester.tap(_keyed('supplier-add'));

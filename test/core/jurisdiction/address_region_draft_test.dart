@@ -7,8 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('the region comes back with its own country and goes with no other', () {
-    final address = AddressRegionDraft(country: 'IT', region: 'CA');
-    address.settle('US');
+    final address = AddressRegionDraft(country: 'IT', region: 'CA')..settle('US');
     expect(address.region, '', reason: 'CA is California there, and was Cagliari');
     address.choose('ny');
     expect(address.region, 'NY');
@@ -38,8 +37,9 @@ void main() {
   });
 
   test('a refusal is about the country and the region it was said of', () {
-    final address = AddressRegionDraft(country: 'IT')..problem = 'missing';
-    address.settle('IT');
+    final address = AddressRegionDraft(country: 'IT')
+      ..problem = 'missing'
+      ..settle('IT');
     expect(address.problem, 'missing');
     address.settle('FR');
     expect(address.problem, isNull);

@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/country/country_catalog.dart';
-import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/ui/country_field.dart';
 
 /// The country of the business being created. The wizard keeps the chosen
