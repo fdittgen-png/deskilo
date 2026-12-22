@@ -56,7 +56,11 @@ List<FunctionDef> functionDefs(String sql) {
       i++;
     }
     if (depth != 0) continue;
-    final args = text.substring(start, i - 1);
+    // A comment behind a parameter belongs to no parameter: left in, it would
+    // be read as the name of the next one.
+    final args = text
+        .substring(start, i - 1)
+        .replaceAll(RegExp(r'--[^\n]*'), '');
     final params = <String, bool>{};
     var d = 0;
     var from = 0;

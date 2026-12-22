@@ -13620,6 +13620,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'la vente est exonérée';
+
+  @override
+  String get documentNoVatExport => 'le client est hors de l\'UE';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'Sans TVA : $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject =>
+      'l\'entreprise n\'est pas assujettie à la TVA';
+
+  @override
+  String get documentNoVatReverseCharge => 'autoliquidation par le client';
+
+  @override
+  String get documentNoVatZeroRate => 'le taux est de 0 %';
+
+  @override
   String get documentTermsCustomer => 'Conditions du client';
 
   @override
@@ -13628,6 +13649,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Conditions de paiement';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'TVA $rate : $amount';
+  }
 
   @override
   String get documentsAdd => 'Ajouter un document';
@@ -39262,6 +39288,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalStockReturnSource =>
       'Un retour suit la vente ou la livraison dont il provient ; ce mouvement n’en est pas une, ou ne se corrige pas ici.';
+
+  @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place : $have sur place, $asked demandés. Rien n\'a été déplacé.';
+  }
 
   @override
   String get refusalStockStale =>

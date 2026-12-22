@@ -4,7 +4,7 @@
 -- without the key keeps the stored one. A day before the order's date, or no calendar day, is refused. A quote takes
 -- the same day in its header and on its lines, and the order made from it carries both. Rolled back.
 begin;
-select plan(24);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00058530' || lpad(n::text, 4, '0'))::uuid;
@@ -184,6 +184,51 @@ begin
 end $d8b$;
 select is(pg_temp.days(current_setting('o.r')) || ' ' || coalesce((pg_temp.draft(current_setting('o.r'))).requested_on::text, 'none'),
   'A=3,B=6 none', 'a quote saved as an app of the last release saves it, with line days only, gives its order those days');
+
+-- ── the quote has the order's limit: 366 days after its own date ──
+-- saves a new quote dated [p_from] days from today, wanted on day [p_day] (null: none) with [p_lines]
+create function pg_temp.quote(p_from int, p_day int, p_lines jsonb) returns text language sql as $$
+  select pg_temp.as_user(1, format(
+    $s$select public.save_customer_quote_draft_v1(%L, null, null, %L, %L, %L, '', '', '', %L::jsonb, %L::jsonb)::text$s$,
+    pg_temp.u(101), current_setting('c.id'), pg_temp.today() + p_from, pg_temp.today() + 10, p_lines::text,
+    case when p_day is null then '{}'::jsonb else jsonb_build_object('requested_on', pg_temp.today() + p_day) end::text))
+$$;
+-- the order made from quote [p_quote], sent and accepted today
+create function pg_temp.ordered(p_quote text) returns text language plpgsql as $f$
+begin
+  perform pg_temp.as_user(1, format($s$select public.send_customer_quote_v1(%L, %L, 1, 1)::text$s$, pg_temp.u(101), p_quote));
+  perform pg_temp.as_user(1, format(
+    $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', pg_temp.today(), 'email', 'mail')::text$s$,
+    pg_temp.u(101), p_quote));
+  return pg_temp.as_user(1, format($s$select public.create_order_from_quote_v1(%L, %L) ->> 'order_id'$s$, pg_temp.u(101), p_quote));
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.quote(0, 367, jsonb_build_array(pg_temp.line('A'))), 'ERR DKQ06 requested_on',
+  'a quote wanted 367 days ahead is refused, its day named');
+select is(pg_temp.quote(0, null, jsonb_build_array(pg_temp.line('A', pg_temp.today() + 366), pg_temp.line('B', pg_temp.today() + 367))),
+  'ERR DKQ06 line_2_requested_on', 'and so is one with a line wanted 367 days ahead, the line named');
+do $limit$ begin
+  -- dated 30 days ago, so wanted 366 days after its date
+  perform set_config('q.l', pg_temp.quote(-30, 336, jsonb_build_array(pg_temp.line('A'), pg_temp.line('B'))), false);
+  perform set_config('o.l', pg_temp.ordered(current_setting('q.l')::jsonb ->> 'quote_id'), false);
+  -- a quote saved before the limit was held: its draft names a day beyond it, in the header and on its lines
+  perform set_config('q.m', pg_temp.quote(0, 20, jsonb_build_array(pg_temp.line('A'), pg_temp.line('B')))::jsonb ->> 'quote_id', false);
+  update public.customer_quote_revisions r
+     set header = r.header || jsonb_build_object('requested_on', pg_temp.today() + 400),
+         lines = (select jsonb_agg(e || jsonb_build_object('requested_on', pg_temp.today() + 400)) from jsonb_array_elements(r.lines) e)
+   where r.quote_id = current_setting('q.m')::uuid;
+  perform set_config('o.m', pg_temp.ordered(current_setting('q.m')), false);
+end $limit$;
+select ok(current_setting('q.l') like '{%', 'a quote wanted 366 days after its own date is saved: ' || current_setting('q.l'));
+select is((pg_temp.draft(current_setting('o.l'))).requested_on - pg_temp.today(), 336, 'converted a month later, its order is wanted on that day');
+select is(pg_temp.days(current_setting('o.l')), 'A=336,B=336', 'and so are its lines');
+select unalike(pg_temp.save(current_setting('o.l'), pg_temp.today() + 336, pg_temp.stored(current_setting('o.l'))), 'ERR%',
+  'and the order saves again unchanged');
+select is(coalesce((pg_temp.draft(current_setting('o.m'))).requested_on::text, 'none'), 'none',
+  'a day beyond the limit from the order''s date is dropped, as a past one is');
+select is(pg_temp.days(current_setting('o.m')), 'A=-1,B=-1', 'on the lines too');
+select unalike(pg_temp.save(current_setting('o.m'), null, pg_temp.stored(current_setting('o.m'))), 'ERR%',
+  'and that order saves again unchanged');
 
 select * from finish();
 rollback;

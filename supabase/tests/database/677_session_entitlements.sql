@@ -7,7 +7,7 @@
 -- they hold; a member neither writes it nor spends it. S3 has no booking command yet: the bookings are written as the
 -- server. Rolled back.
 begin;
-select plan(30);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003633' || lpad(n::text, 4, '0'))::uuid;
@@ -113,6 +113,17 @@ select is(pg_temp.run_as(2, format('select public.session_entitlement_take(%L, %
 select is(left(pg_temp.run_as(2, format($s$insert into public.session_entitlements (workspace_id, member_id, product_id, product,
           sessions_left, valid_from, state, source_kind) values (%L, %L, %L, '{}', 99, '2030-01-01', 'active', 'sale') returning 'x'$s$,
           pg_temp.u(101), pg_temp.u(202), pg_temp.u(901))), 9), 'ERR 42501', 'nor writes what they hold');
+
+-- ── the rules of a row, met by the person who writes it ──
+select is(pg_temp.run_as(1, format($s$update public.session_entitlement_products set workspace_id = %L where id = %L returning 'x'$s$,
+          pg_temp.u(102), pg_temp.u(901))), 'ERR DKO03 {"reason": "business_fixed"}', 'a product stays with its business');
+update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": false}' where id = pg_temp.u(101);
+select is(pg_temp.run_as(1, format($s$insert into public.session_entitlement_products (workspace_id, kind, name, sessions,
+          validity_days, price_minor, currency) values (%L, 'session_pass', 'Five classes', 5, 90, 6000, 'USD') returning 'x'$s$,
+          pg_temp.u(101))), 'ERR DKN01', 'no product is written while the passes are off');
+update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": true}' where id = pg_temp.u(101);
+select is(pg_temp.run_as(1, format($s$update public.session_entitlement_products set price_minor = 12500 where id = %L returning price_minor::text$s$,
+          pg_temp.u(901))), '12500', 'while they are on, whoever manages the services writes it');
 
 -- ── spending, beside the half-days ──
 select set_config('t.b1', pg_temp.call('session_entitlement_take', 801), true);

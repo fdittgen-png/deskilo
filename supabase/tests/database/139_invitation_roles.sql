@@ -14,7 +14,7 @@
 --   * the inviter's authority is asked again on the day: an inviter who
 --     lost the right to give a role gives nothing.
 begin;
-select plan(13);
+select plan(15);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -176,6 +176,21 @@ select pg_temp.redeem(current_setting('deskilo.inv.c2'), 'n2', 'active');
 select is(pg_temp.roles_of('n2'), '-',
   'an inviter who lost the right to give a role gives nothing on the day '
   'the invitation is used');
+
+-- Who created an invitation and is no longer active in the business changes nothing on it.
+select pg_temp.act_as('dele');
+select set_config('deskilo.inv.c3', public.create_invitation(pg_temp.ws(), false), false);
+update public.invitations set role_keys = array['lecteur'] where code = current_setting('deskilo.inv.c3');
+update public.members set status = 'exited' where id = pg_temp.member('dele');
+select throws_ok(
+  format($$ select public.set_invitation_roles(%L, %L, '{}') $$,
+         pg_temp.ws(), current_setting('deskilo.inv.c3')),
+  'DKN01', 'only the person who created an invitation sets its roles',
+  'the roles of an invitation are set by an active member');
+select is(
+  (select array_to_string(role_keys, ',') from public.invitations
+    where code = current_setting('deskilo.inv.c3')),
+  'lecteur', 'and the invitation keeps what it carried');
 
 select * from finish();
 rollback;

@@ -13595,6 +13595,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'Der Umsatz ist steuerbefreit';
+
+  @override
+  String get documentNoVatExport => 'Der Kunde ist außerhalb der EU';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'Keine MwSt.: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject =>
+      'Das Unternehmen ist nicht umsatzsteuerpflichtig';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'Reverse Charge, die Steuer schuldet der Kunde';
+
+  @override
+  String get documentNoVatZeroRate => 'Der Satz beträgt 0 %';
+
+  @override
   String get documentTermsCustomer => 'Bedingungen des Kunden';
 
   @override
@@ -13603,6 +13625,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Zahlungsbedingungen';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'MwSt. $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Dokument hinzufügen';
@@ -39219,6 +39246,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalStockReturnSource =>
       'Eine Rückgabe folgt dem Verkauf oder der Lieferung, aus der sie stammt; diese Bewegung ist keine, oder wird hier nicht korrigiert.';
+
+  @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have vorhanden, $asked verlangt. Nichts wurde bewegt.';
+  }
 
   @override
   String get refusalStockStale =>
