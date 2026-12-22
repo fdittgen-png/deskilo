@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/customer_order_header.dart';
 import '../screens/money_view_data.dart';
 import '../standalone/line_wanted_field.dart';
@@ -51,15 +52,18 @@ class OrderLineFields extends ConsumerWidget {
         locked: locked,
         onChanged: onChanged,
       ),
-      LineAddressField(
-        key: ValueKey('order-line-$index-address-field'),
-        index: index,
-        line: line,
-        workspaceId: workspaceId,
-        document: (subjectId: order.subjectId, handover: order.header.handover),
-        locked: locked,
-        onChanged: onChanged,
-      ),
+      if (line.itemId != null) ...[
+        const FormGap(),
+        LineAddressField(
+          key: ValueKey('order-line-$index-address-field'),
+          index: index,
+          line: line,
+          workspaceId: workspaceId,
+          document: (subjectId: order.subjectId, handover: order.header.handover),
+          locked: locked,
+          onChanged: onChanged,
+        ),
+      ],
       // only goods are delivered
       if (line.itemId != null && MoneyViewData.gates(ref).goodsDeliveryOn)
         LinePartialDeliveryField(

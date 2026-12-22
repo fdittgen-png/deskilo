@@ -51,6 +51,7 @@ class LineAddressField extends ConsumerWidget {
       subjectId: subject,
       held: line.deliveryAddress,
       noneLabel: context.l10n.lineAddressAsDocument,
+      // recorder-key-exempt: hands the callback on; the menu inside carries its key
       onChanged: locked
           ? null
           : (address) {

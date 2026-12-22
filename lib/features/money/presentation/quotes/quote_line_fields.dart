@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/document_handover.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/standalone_line_form.dart';
@@ -47,15 +48,18 @@ class QuoteLineFields extends StatelessWidget {
         locked: locked,
         onChanged: onChanged,
       ),
-      LineAddressField(
-        key: ValueKey('quote-line-$index-address-field'),
-        index: index,
-        line: line,
-        workspaceId: workspaceId,
-        document: (subjectId: quote.subjectId, handover: quote.handover),
-        locked: locked,
-        onChanged: onChanged,
-      ),
+      if (line.itemId != null) ...[
+        const FormGap(),
+        LineAddressField(
+          key: ValueKey('quote-line-$index-address-field'),
+          index: index,
+          line: line,
+          workspaceId: workspaceId,
+          document: (subjectId: quote.subjectId, handover: quote.handover),
+          locked: locked,
+          onChanged: onChanged,
+        ),
+      ],
     ],
   );
 }

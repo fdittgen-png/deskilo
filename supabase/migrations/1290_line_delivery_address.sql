@@ -21,6 +21,8 @@
 -- ids); DKJ08 carrier_name, tracking_code, a word too long or not one line; DKJ09, no such delivery.
 
 -- ── the delivery ────────────────────────────────────────────────────────────────────────────────────────────────────
+-- audience: all row readers (issuers and who reads the finances, who read the document the address is copied from; written
+-- only by deliver_goods_v1 and set_delivery_tracking_v1)
 alter table public.goods_deliveries
   add column delivery_mode text check (delivery_mode in ('as_is', 'counter', 'pickup', 'delivered')),
   add column ship_to jsonb check (jsonb_typeof(ship_to) = 'object'),

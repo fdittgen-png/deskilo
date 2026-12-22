@@ -190,7 +190,8 @@ void main() {
     }
     // the customer is in a group; the order says it was delivered in part and what is left
     final after = await container.read(customerOrderRepositoryProvider).orderById(id, telephone.id);
-    expect((after.delivery!.state, [for (final l in after.delivery!.lines) l.left.text]), (OrderDeliveryState.partial, ['1', '1']));
+    expect(after.delivery!.state, OrderDeliveryState.partial);
+    expect([for (final l in after.delivery!.lines) l.left.text], ['1', '1']);
     // one mug goes to the customer's own address: a delivery keeps where it went, and one to both is refused
     final to = lineDestinations(handover, telephone.current!.lines);
     expect([for (final l in after.delivery!.lines) to[l.lineId]?.draft.street], [

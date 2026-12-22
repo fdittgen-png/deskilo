@@ -11,6 +11,10 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../providers/goods_delivery_providers.dart';
 
+/// The two fields of the sheet.
+const _carrier = 'carrier';
+const _code = 'code';
+
 /// Opens the sheet over [delivery], one of [document].
 Future<void> showDeliveryTrackingSheet(
   BuildContext context, {
@@ -19,8 +23,8 @@ Future<void> showDeliveryTrackingSheet(
 }) async {
   final l10n = context.l10n;
   final fields = FormControllers();
-  fields['carrier'].text = delivery.carriage.carrier;
-  fields['code'].text = delivery.carriage.trackingCode;
+  fields[_carrier].text = delivery.carriage.carrier;
+  fields[_code].text = delivery.carriage.trackingCode;
   final done = await showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -35,7 +39,7 @@ Future<void> showDeliveryTrackingSheet(
               .track(
                 document.workspaceId,
                 delivery.id,
-                DeliveryCarriage(carrier: fields['carrier'].text.trim(), trackingCode: fields['code'].text.trim()),
+                DeliveryCarriage(carrier: fields[_carrier].text.trim(), trackingCode: fields[_code].text.trim()),
               );
           ref.invalidate(goodsDeliveriesProvider(document));
           return null;
@@ -47,14 +51,14 @@ Future<void> showDeliveryTrackingSheet(
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('delivery-tracking-carrier'),
-          controller: fields['carrier'],
+          controller: fields[_carrier],
           label: l10n.deliveryCarrierField,
           maxLength: DeliveryCarriage.carrierMaxLength,
         ),
         const FormGap(),
         AppTextField(
           key: const ValueKey('delivery-tracking-code'),
-          controller: fields['code'],
+          controller: fields[_code],
           label: l10n.deliveryTrackingField,
           maxLength: DeliveryCarriage.trackingCodeMaxLength,
         ),

@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/customer_address.dart';
@@ -56,22 +55,19 @@ class CustomerAddressMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final customers = billingCustomersWithOneTimeProvider(workspaceId);
     final saved = customerAddressesProvider((workspaceId: workspaceId, subjectId: subjectId));
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: AsyncReadBody.part(
-        value: ref.watch(customers),
-        onRetry: () => ref.invalidate(customers),
-        retryKey: ValueKey('$keyPrefix-customer-retry'),
-        // a member of the business is no billing customer: only its own address is there to choose
-        data: (all) => all.any((c) => c.subjectId == subjectId)
-            ? AsyncReadBody.part(
-                value: ref.watch(saved),
-                onRetry: () => ref.invalidate(saved),
-                retryKey: ValueKey('$keyPrefix-address-retry'),
-                data: (addresses) => _menu(context, addresses),
-              )
-            : _menu(context, const []),
-      ),
+    return AsyncReadBody.part(
+      value: ref.watch(customers),
+      onRetry: () => ref.invalidate(customers),
+      retryKey: ValueKey('$keyPrefix-customer-retry'),
+      // a member of the business is no billing customer: only its own address is there to choose
+      data: (all) => all.any((c) => c.subjectId == subjectId)
+          ? AsyncReadBody.part(
+              value: ref.watch(saved),
+              onRetry: () => ref.invalidate(saved),
+              retryKey: ValueKey('$keyPrefix-address-retry'),
+              data: (addresses) => _menu(context, addresses),
+            )
+          : _menu(context, const []),
     );
   }
 

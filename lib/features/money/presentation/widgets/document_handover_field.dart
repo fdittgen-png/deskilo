@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/document_handover.dart';
 import '../../domain/sales_policy_setting.dart';
 import '../screens/money_view_data.dart';
@@ -72,8 +73,8 @@ class DocumentHandoverField extends ConsumerWidget {
                     if (m != null && m != mode) change(handover.withMode(m));
                   },
           ),
-          if ((mode, subjectId) case (DeliveryMode.delivered, final subject?))
-            // recorder-key-exempt: hands the callback on; the menu inside carries its key
+          if ((mode, subjectId) case (DeliveryMode.delivered, final subject?)) ...[
+            const FormGap(),
             CustomerAddressMenu(
               keyPrefix: 'document-delivery',
               label: l10n.handoverAddressField,
@@ -81,8 +82,10 @@ class DocumentHandoverField extends ConsumerWidget {
               subjectId: subject,
               held: handover.delivery,
               unsaid: l10n.handoverAddressUnsaid,
+              // recorder-key-exempt: hands the callback on; the menu inside carries its key
               onChanged: change == null ? null : (address) => change(handover.withAddress(address?.addressId)),
             ),
+          ],
         ],
       ),
     );

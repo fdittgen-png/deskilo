@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../demo_table.dart';
 import '../demo_document_handover.dart' show demoAddressJson;
 import '../demo_money.dart';
 import '../demo_order_delivery.dart';
@@ -30,7 +31,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   final DemoInvoiceGoods? Function() _goods;
   final DateTime Function() _now;
 
-  final List<({String sourceId, GoodsDelivery delivery})> _made = [];
+  final _made = DemoTable<({String sourceId, GoodsDelivery delivery})>((m) => m.delivery.id);
 
   /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
   DemoOrderLines orderLines = (_, _) => const [];
@@ -216,7 +217,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {
-    final at = _made.indexWhere((m) => m.delivery.id == deliveryId);
+    final at = _made.indexOfId(deliveryId);
     if (at < 0) throw _refused(DkCode.dkj09);
     if (carriage.carrier.length > DeliveryCarriage.carrierMaxLength ||
         carriage.trackingCode.length > DeliveryCarriage.trackingCodeMaxLength) {

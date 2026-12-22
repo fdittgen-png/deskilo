@@ -78,7 +78,8 @@ extension DemoLineAddresses on DemoDocumentHandover {
   }) => [
     for (final (i, line) in sent.indexed)
       line.withDeliveryAddress(switch (line.deliveryAddress) {
-        final chosen? when document.header[DocumentHandover.modeKey] == DeliveryMode.delivered.wire && line.suppliesGoods =>
+        final chosen?
+            when document.header[DocumentHandover.modeKey] == DeliveryMode.delivered.wire && line.suppliesGoods =>
           chosen.taken && !(partyTyped && chosen.addressId == null)
               ? before.where((l) => l.lineId == line.lineId).firstOrNull?.deliveryAddress ?? chosen
               : _taken(document.workspaceId, document.subjectId, chosen.addressId) ??
