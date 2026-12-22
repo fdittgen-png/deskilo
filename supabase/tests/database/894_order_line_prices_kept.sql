@@ -4,7 +4,7 @@
 -- nothing; a price that changed since the save stops the confirmation and the sending, naming the line; and an order
 -- keeps the prices its customer accepted on the quote. Rolled back.
 begin;
-select plan(24);
+select plan(38);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008940' || lpad(n::text, 4, '0'))::uuid;
@@ -224,6 +224,108 @@ do $o$ begin
 end $o$;
 select is(pg_temp.prices(current_setting('o.q')), '3|gross|none|-|- 99|gross|negotiated_price|100|-',
   'a line that no longer shows the accepted price takes the configured one');
+
+-- ── an amendment keeps the confirmed prices ──
+insert into public.services (id, workspace_id, name, price_cents, active, stockable) values
+  (pg_temp.u(403), pg_temp.u(101), 'Workshop', 20000, true, false);
+-- the draft of [p_order] saved with [p_more] laid over its lines by position (1 first), and the lines [p_new] added
+create function pg_temp.resave(p_order text, p_more jsonb default '{}', p_new jsonb default '[]') returns text language sql as $$
+  select pg_temp.save(p_order, (select jsonb_agg(e || coalesce(p_more -> i::text, '{}'::jsonb) order by i)
+    from jsonb_array_elements((pg_temp.draft(p_order)).lines) with ordinality t(e, i)) || p_new)
+$$;
+create function pg_temp.amend(p_order text) returns text language sql as $$
+  select pg_temp.as_user(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), p_order))
+$$;
+-- how many lines of the draft of [p_order] its reader is told keep an accepted price
+create function pg_temp.accepted(p_order text) returns int language sql as $$
+  select jsonb_array_length(pg_temp.as_user(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_order))::jsonb
+    -> 'revisions' -> -1 -> 'accepted_lines')
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $r$ begin
+  perform pg_temp.agree(8500);
+  perform set_config('o.r', pg_temp.save(null, jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}'),
+    pg_temp.line(402, '1', '{"price_source": "list"}'), pg_temp.line(402, '30', '{"price_source": "manual"}'))), false);
+end $r$;
+select is(pg_temp.accepted(current_setting('o.r')), 0, 'no price of a draft never confirmed is an accepted one');
+do $s$ begin
+  perform pg_temp.confirm(current_setting('o.r'));
+  perform pg_temp.amend(current_setting('o.r'));
+  perform pg_temp.agree(9000);
+  perform pg_temp.resave(current_setting('o.r'), '{"1": {"quantity": "7", "description": "Coaching, more of it"}}',
+    jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}')));
+end $s$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '85|gross|negotiated_price|100|- 85|gross|negotiated_price|100|- 30|gross|manual|-|- 90|gross|negotiated_price|100|-',
+  'amended, each line keeps its confirmed price and source, and the new line has the price of the day');
+select is(pg_temp.accepted(current_setting('o.r')), 2, 'and the reader is told which lines keep theirs');
+
+-- an app of the last release says nothing of the source: its lines keep their prices too
+do $t$ begin
+  perform pg_temp.save(current_setting('o.r'), (select jsonb_agg(e - array['price_source', 'list_unit_price', 'discount_percent'] order by i)
+    from jsonb_array_elements((pg_temp.draft(current_setting('o.r'))).lines) with ordinality t(e, i)));
+end $t$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '85|gross|negotiated_price|100|- 85|gross|negotiated_price|100|- 30|gross|manual|-|- 90|gross|negotiated_price|100|-',
+  'saved by an app that does not know the source, every price stays');
+
+-- the configured price asked for on line 2: the editor sends the price it was given
+do $u$ begin perform pg_temp.resave(current_setting('o.r'), '{"2": {"unit_price": "90"}}'); end $u$;
+select is(pg_temp.accepted(current_setting('o.r')), 1, 'a line priced again is no longer a kept one');
+do $v$ begin perform pg_temp.resave(current_setting('o.r'), '{"2": {"quantity": "3"}}'); end $v$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '85|gross|negotiated_price|100|- 90|gross|negotiated_price|100|- 30|gross|manual|-|- 90|gross|negotiated_price|100|-',
+  'it has the price of the day, and a further save does not bring the confirmed one back');
+do $w$ begin perform pg_temp.resave(current_setting('o.r'), '{"2": {"unit_price": "85"}}'); end $w$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '85|gross|negotiated_price|100|- 90|gross|negotiated_price|100|- 30|gross|manual|-|- 90|gross|negotiated_price|100|-',
+  'nor does a save that claims the confirmed price for it');
+
+-- a line that is priced by the day is still checked, a kept one is not
+do $x$ begin perform pg_temp.agree(9200); end $x$;
+select is(pg_temp.confirm(current_setting('o.r')), 'ERR DKQ13 line_2_unit_price:90:92,line_4_unit_price:90:92',
+  'the confirmation names the lines priced by the day, not the kept one');
+do $y$ begin perform pg_temp.resave(current_setting('o.r')); end $y$;
+select is(pg_temp.confirm(current_setting('o.r')), 'false', 'saved again, the amendment is confirmed');
+select is((select pg_temp.shown(lines) from public.customer_order_revisions
+            where order_id = current_setting('o.r')::uuid and status = 'confirmed' and superseded_at is null),
+  '85|gross|negotiated_price|100|- 92|gross|negotiated_price|100|- 30|gross|manual|-|- 92|gross|negotiated_price|100|-',
+  'with the kept price beside the new ones');
+
+-- the next amendment compares with the revision in force, and another unit or item is another line
+do $z$ begin
+  perform pg_temp.amend(current_setting('o.r'));
+  perform pg_temp.agree(9500);
+  perform pg_temp.resave(current_setting('o.r'), jsonb_build_object(
+    '1', '{"unit": {"code": "hour", "label": "h", "un_ece_code": "HUR"}}'::jsonb,
+    '4', jsonb_build_object('service_id', pg_temp.u(403))));
+end $z$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '95|gross|negotiated_price|100|- 92|gross|negotiated_price|100|- 30|gross|manual|-|- 200|gross|list|200|-',
+  'another unit or another item takes the price of the day, the other line its last confirmed one');
+-- a price claimed as confirmed: on a new line, on a line under a made-up identity, and on a kept line with a forged price
+do $a1$ begin
+  perform pg_temp.resave(current_setting('o.r'), '{"2": {"unit_price": "1"}}', jsonb_build_array(
+    pg_temp.line(402, '92', '{"price_source": "negotiated_price"}'),
+    pg_temp.line(402, '92', jsonb_build_object('price_source', 'negotiated_price', 'line_id', pg_temp.u(990)))));
+end $a1$;
+select is(pg_temp.prices(current_setting('o.r')),
+  '95|gross|negotiated_price|100|- 95|gross|negotiated_price|100|- 30|gross|manual|-|- 200|gross|list|200|- '
+  || '95|gross|negotiated_price|100|- 95|gross|negotiated_price|100|-',
+  'a forged keep is overwritten with the price of the day');
+-- a line taken out of the amendment and sent again under its old identity is a new line
+do $b1$
+declare
+  v_first jsonb;
+begin
+  perform pg_temp.as_user(1, format('select public.discard_customer_order_draft_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.r')));
+  perform pg_temp.amend(current_setting('o.r'));
+  v_first := (pg_temp.draft(current_setting('o.r'))).lines -> 0;
+  perform pg_temp.save(current_setting('o.r'), (pg_temp.draft(current_setting('o.r'))).lines - 0);
+  perform pg_temp.save(current_setting('o.r'), jsonb_build_array(v_first - 'line_no'));
+end $b1$;
+select is(pg_temp.prices(current_setting('o.r')), '95|gross|negotiated_price|100|-', 'a line removed and sent again is a new one');
+select is(pg_temp.accepted(current_setting('o.r')), 0, 'and keeps nothing');
 
 -- ── negotiations off ──
 do $p$ begin
