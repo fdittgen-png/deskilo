@@ -248,7 +248,7 @@ revoke execute on function public.session_room_hire_late_due(public.session_room
 
 -- Charges member [p_me], who cancelled the reservation [p_r] (as it stood before), what the cancelling costs; whether
 -- anything is owed.
--- restates 1283
+-- restates 1285
 create or replace function public.session_room_hire_cancelled(p_r public.session_room_reservations, p_me uuid)
 returns boolean language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -272,7 +272,7 @@ revoke execute on function public.session_room_hire_cancelled(public.session_roo
 
 -- The prices of a reservation, the one in force first, what is charged for it, and what its reader would owe for cancelling
 -- it now (null once there is nothing left to cancel); for its practitioner and for finance.
--- restates 1283
+-- restates 1285
 create or replace function public.session_room_hire_v1(p_workspace_id uuid, p_reservation_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -306,4 +306,4 @@ grant execute on function public.session_room_hire_v1(uuid, uuid) to authenticat
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1285);
+select public.set_deskilo_schema_version(1286);
