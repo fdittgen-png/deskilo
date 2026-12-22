@@ -51,7 +51,7 @@ final class ActiveWorkspaceIdProvider
   ActiveWorkspaceId create() => ActiveWorkspaceId();
 }
 
-String _$activeWorkspaceIdHash() => r'31399a3c17739bef7bf8a15b53f12eea8fc62bea';
+String _$activeWorkspaceIdHash() => r'a935e15b8d472049a4d42333dc2aec429caa94ae';
 
 /// The business this session is in. At START-UP the person's DEFAULT profile
 /// wins (#322; server-first since #458, so a fresh install lands on it), else
