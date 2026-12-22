@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Partial delivery allowed or stopped per level (1279): the line, the order, the customer, its group, the business, else
+-- Partial delivery allowed or stopped per level (1281): the line, the order, the customer, its group, the business, else
 -- the default, and the most specific level that says something wins. A stopped line leaves whole; when the order itself is
 -- stopped, one delivery takes every line that does not allow a part of its own. What is left is told per line and across
 -- the orders. Another business reads and writes nothing of the policies. Rolled back.
