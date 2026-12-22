@@ -1287,14 +1287,17 @@ grant execute on function public.session_room_hire_quote_v1(uuid, uuid, timestam
 
 -- The frozen price of a reservation, for its practitioner and for viewFinances: {prices: [...], charge: {...}}. The prices
 -- are newest first, the one in force without superseded_at; the charge is null while nothing is owed. It stays readable
--- with the feature off. To anyone else the reservation is unknown.
+-- with the feature off. To anyone else in the business the reservation is unknown.
 create or replace function public.session_room_hire_v1(p_workspace_id uuid, p_reservation_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_r public.session_room_reservations;
 begin
+  if public.session_caller_member(p_workspace_id) is null then
+    perform public.refuse('DKN01', null, 'not allowed to read the price of a reservation');
+  end if;
   select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
-  if v_r.id is null or public.session_caller_member(p_workspace_id) is null
+  if v_r.id is null
      or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id) then
     perform public.refuse('DKO17', '{"reason": "unknown"}'::jsonb, 'no such reservation');
   end if;

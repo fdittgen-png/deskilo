@@ -276,7 +276,7 @@ select is(pg_temp.f(pg_temp.move(2, 9013, 9010, 6, '09:00', '11:00', 404), 'x') 
 -- ── who reads it ──────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.read(2, 9010)::jsonb #>> '{prices,0,amount_minor}' || ' ' || jsonb_array_length(pg_temp.read(2, 9010)::jsonb -> 'prices'), '4800 2', 'Emil reads his price and the earlier one');
 select is(pg_temp.f(pg_temp.read(4, 9010), 'x') || '/' || pg_temp.f(pg_temp.read(6, 9010), 'x') || '/' || pg_temp.f(pg_temp.read(5, 9010), 'x') || '/' || pg_temp.f(pg_temp.read(7, 9010), 'x'),
-  'DKO17 unknown/DKO17 unknown/DKO17 unknown/DKO17 unknown', 'the services and the roster, another practitioner, a stranger and another business read none');
+  'DKO17 unknown/DKO17 unknown/ERR DKN01/ERR DKN01', 'the services and the roster, another practitioner, a stranger and another business read none');
 select is(pg_temp.f(pg_temp.read(2, 9010, 'assistant-1'), 'x'), 'DKO17 unknown', 'nor does an assistant');
 select is((select string_agg(pg_temp.run_as(n, 'select (select count(*) from public.session_room_hires) || ''-'' || (select count(*) from public.session_practitioner_billing_customers)'), ' ' order by n)
   from unnest(array[1, 2, 4, 6, 7]) n), '2-3 0-0 0-0 0-0 0-0', 'the table itself is read with the finances only');
