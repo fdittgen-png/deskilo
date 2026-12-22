@@ -40,7 +40,10 @@ class InvoiceOrderPayment extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final business = ref.watch(invoicingBusinessProvider);
+    // a month's invoice and a credit note are never an order's: the orders are not read for them
     if (business.id.isEmpty ||
+        !invoice.isStandalone ||
+        invoice.isCreditNote ||
         !MoneyViewData.gates(ref).salesOrdersOn ||
         !MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices') ||
         invoice.currency != business.currency) {

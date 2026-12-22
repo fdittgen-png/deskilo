@@ -403,6 +403,7 @@ void main() {
       'currency': 'EUR',
       'total_cents': 2400,
       'issued_at': '2026-12-15T10:00:00Z',
+      'source': 'standalone',
       'lines': const <Object?>[],
     });
     await _open(
@@ -428,5 +429,36 @@ void main() {
       reason: 'what is still open',
     );
     expect(find.text(_en.registerPaymentHint), findsOneWidget);
+  });
+
+  testWidgets('a month\'s invoice and a credit note never ask for the orders', (tester) async {
+    Invoice invoice(String source, int total) => Invoice.fromRow({
+      'id': 'invoice-$source-$total',
+      'workspace_id': 'ws-1',
+      'member_id': 'c-1',
+      'member_name': 'Atelier Lumi',
+      'number': 'INV-2026-0008',
+      'title': 'December',
+      'signature': 'sig',
+      'currency': 'EUR',
+      'total_cents': total,
+      'issued_at': '2026-12-15T10:00:00Z',
+      'source': source,
+      'lines': const <Object?>[],
+    });
+    await _open(
+      tester,
+      Scaffold(
+        body: Column(
+          children: [
+            InvoiceOrderPayment(invoice: invoice('monthly', 2400)),
+            InvoiceOrderPayment(invoice: invoice('standalone', -2400)),
+          ],
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('invoice-record-payment')), findsNothing);
+    final container = ProviderScope.containerOf(tester.element(find.byType(InvoiceOrderPayment).first));
+    expect(container.exists(businessOrdersProvider('ws-1')), isFalse);
   });
 }
