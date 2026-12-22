@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "siteVatId": "VAT number (this entity)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
-  },
   "siteExemptionReason": "VAT exemption mention (this entity)",
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"

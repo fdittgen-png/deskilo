@@ -8,13 +8,14 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/postal_address_fields.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_address.dart';
 import '../../providers/customer_address_providers.dart';
 import '../../providers/customer_contact_providers.dart' show CustomerKey;
-import 'postal_address_fields.dart';
 
 /// What the refusal of a change of an address says.
 String customerAddressProblemText(AppLocalizations l10n, CustomerAddressProblem problem) => switch (problem) {
@@ -68,12 +69,7 @@ class _AddressForm {
       fields = FormControllers({
         CustomerAddressFields.label: existing?.draft.label ?? '',
         CustomerAddressFields.recipient: existing?.draft.recipient ?? '',
-        ...PostalAddressFields.texts(
-          street: existing?.draft.street ?? '',
-          postalCode: existing?.draft.postalCode ?? '',
-          city: existing?.draft.city ?? '',
-          country: existing?.draft.countryCode ?? '',
-        ),
+        ...PostalAddressFields.texts(_start(existing?.draft)),
         CustomerAddressFields.phone: existing?.draft.phone ?? '',
         CustomerAddressFields.note: existing?.draft.note ?? '',
       });
@@ -83,28 +79,45 @@ class _AddressForm {
   final FormControllers fields;
   bool defaultForDelivery;
 
+  /// The address the sheet opens with: the one read, or nothing entered.
+  static PostalAddress _start(CustomerAddressDraft? read) => read == null
+      ? PartyValues.noAddress
+      : (
+          street: read.street,
+          postalCode: read.postalCode,
+          city: read.city,
+          country: read.countryCode,
+          subdivision: read.subdivision,
+        );
+
   late final _postal = PostalAddressFields(
     fields,
-    prefix: 'customer-address',
-    saved: switch (existing?.draft) {
-      null => null,
-      final saved => (country: saved.countryCode, subdivision: saved.subdivision),
-    },
+    keys: (
+      street: 'customer-address-street',
+      postalCode: 'customer-address-postal-code',
+      city: 'customer-address-city',
+      country: 'customer-address-country',
+      region: 'customer-address-region',
+    ),
+    start: _start(existing?.draft),
   );
 
   /// The address as entered.
-  CustomerAddressDraft read() => CustomerAddressDraft(
-    label: fields.text(CustomerAddressFields.label),
-    recipient: fields.text(CustomerAddressFields.recipient),
-    street: _postal.street,
-    postalCode: _postal.postalCode,
-    city: _postal.city,
-    subdivision: _postal.subdivision,
-    countryCode: _postal.country,
-    phone: fields.text(CustomerAddressFields.phone),
-    note: fields.text(CustomerAddressFields.note),
-    defaultForDelivery: defaultForDelivery,
-  );
+  CustomerAddressDraft read() {
+    final postal = _postal.read();
+    return CustomerAddressDraft(
+      label: fields.text(CustomerAddressFields.label),
+      recipient: fields.text(CustomerAddressFields.recipient),
+      street: postal.street,
+      postalCode: postal.postalCode,
+      city: postal.city,
+      subdivision: postal.subdivision,
+      countryCode: postal.country,
+      phone: fields.text(CustomerAddressFields.phone),
+      note: fields.text(CustomerAddressFields.note),
+      defaultForDelivery: defaultForDelivery,
+    );
+  }
 
   /// What is wrong with the fields, each under its own.
   FieldErrors problems(AppLocalizations l10n) => {

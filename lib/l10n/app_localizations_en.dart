@@ -49150,9 +49150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutViewWeek => 'Show a week';
 
   @override
-  String get siteCity => 'City';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -49169,7 +49166,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteName => 'Site name';
 
   @override
-  String get sitePostalCode => 'Post code';
+  String get siteNameMissing => 'A site needs a name.';
 
   @override
   String get siteRegistrationHint =>
@@ -49180,9 +49177,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteStreet => 'Street';
-
-  @override
-  String get siteVatId => 'VAT number (this entity)';
 
   @override
   String get sitesAdd => 'Add a site';
@@ -53067,7 +53061,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupContinueManually => 'Continue manually';
 
   @override
-  String get supplierLookupCountryMissing => 'Choose the supplier\'s country.';
+  String get supplierLookupCountryMissing =>
+      'Choose the country of the business.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53078,10 +53073,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupEnterManually => 'Enter manually';
 
   @override
-  String get supplierLookupFind => 'Find company details';
-
-  @override
-  String get supplierLookupIdentifier => 'VAT number';
+  String get supplierLookupFind => 'Find by VAT number';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53097,7 +53089,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.';
+      'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53106,9 +53098,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'The registry\'s answer could not be read. Retry, or continue manually.';
-
-  @override
-  String get supplierLookupManualHint => 'Or enter the details yourself below.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53126,7 +53115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.';
+      'The lookup was refused: you may not use it here, or VAT verification is switched off.';
 
   @override
   String get supplierLookupRetry => 'Retry';
@@ -53336,9 +53325,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersEmpty => 'No supplier yet.';
 
   @override
-  String get suppliersFieldCity => 'City';
-
-  @override
   String get suppliersFieldContact => 'Contact';
 
   @override
@@ -53353,15 +53339,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leave blank for the next free number.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postal code';
-
-  @override
-  String get suppliersFieldTaxId => 'Tax identifier';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53433,9 +53410,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
-
-  @override
-  String get suppliersSectionCompany => 'Company';
 
   @override
   String get suppliersSectionTax => 'Tax';

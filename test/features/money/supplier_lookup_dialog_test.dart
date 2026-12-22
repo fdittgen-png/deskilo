@@ -9,8 +9,10 @@
 // one column at phone width; the keyboard submits; the verdicts are text.
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/parties/party_values.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/money/domain/company_lookup.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_lookup_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/suppliers_sheet.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -125,7 +127,7 @@ void main() {
       await tester.tap(find.byKey(_add));
       await _settle(tester);
       expect(find.byKey(_findDetails), findsOneWidget);
-      expect(find.text('Rechercher la société'), findsOneWidget);
+      expect(find.text('Rechercher par numéro de TVA'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('supplier-name')),
         findsOneWidget,
@@ -339,7 +341,7 @@ void main() {
       await tester.enterText(find.byKey(_identifier), '11223344556');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pump();
-      expect(find.text("Choose the supplier's country."), findsOneWidget);
+      expect(find.text('Choose the country of the business.'), findsOneWidget);
       expect(world.lookups.requests, isEmpty);
 
       await tester.enterText(find.byKey(_identifier), 'FR11223344556');
@@ -395,4 +397,43 @@ void main() {
       expect(_fieldText(tester, 'country'), 'ZZ');
     },
   );
+
+  testWidgets('any form can open the lookup: it starts with what was typed and hands it back when no register answers', (
+    tester,
+  ) async {
+    PartyLookupOutcome? outcome;
+    final world = _World();
+    world.lookups.answers['FR11223344556'] = CompanyLookupResult.failure(viesProviderId, LookupRetrieval.timeout);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [...world.overrides, testSwitchableReadyWorkspaceContext()],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => outcome = await showPartyLookupDialog(
+                context,
+                workspaceId: 'ws',
+                typed: const PartyValues(
+                  vatId: '11 223 344 556',
+                  address: (street: '', postalCode: '', city: '', country: 'FR', subdivision: ''),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await _settle(tester);
+    await tester.tap(find.byKey(_find));
+    await _settle(tester);
+    expect(find.byKey(_problem), findsOneWidget, reason: 'an outage is said and can be asked again');
+    await tester.tap(find.byKey(_manual));
+    await _settle(tester);
+    final manual = outcome! as PartyLookupManual;
+    expect((manual.countryCode, manual.identifier), ('FR', '11 223 344 556'));
+  });
 }

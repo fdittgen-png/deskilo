@@ -49761,9 +49761,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutViewWeek => 'Afficher une semaine';
 
   @override
-  String get siteCity => 'Ville';
-
-  @override
   String get siteDelete => 'Supprimer ce site';
 
   @override
@@ -49780,7 +49777,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteName => 'Nom du site';
 
   @override
-  String get sitePostalCode => 'Code postal';
+  String get siteNameMissing => 'Un site a besoin d\'un nom.';
 
   @override
   String get siteRegistrationHint =>
@@ -49791,9 +49788,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get siteStreet => 'Rue';
-
-  @override
-  String get siteVatId => 'Numéro de TVA (cette entité)';
 
   @override
   String get sitesAdd => 'Ajouter un site';
@@ -53720,7 +53714,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Choisissez le pays du fournisseur.';
+      'Choisissez le pays de l\'entreprise.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53731,10 +53725,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierLookupEnterManually => 'Saisir manuellement';
 
   @override
-  String get supplierLookupFind => 'Rechercher la société';
-
-  @override
-  String get supplierLookupIdentifier => 'Numéro de TVA';
+  String get supplierLookupFind => 'Rechercher par numéro de TVA';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53750,7 +53741,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
+      'Saisissez le numéro de TVA de l\'entreprise. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53759,10 +53750,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'La réponse du registre n\'a pas pu être lue. Réessayez, ou continuez manuellement.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Ou saisissez les informations ci-dessous.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53780,7 +53767,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.';
+      'La recherche a été refusée : vous ne pouvez pas l\'utiliser ici, ou la vérification de TVA est désactivée.';
 
   @override
   String get supplierLookupRetry => 'Réessayer';
@@ -53992,9 +53979,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersEmpty => 'Aucun fournisseur pour le moment.';
 
   @override
-  String get suppliersFieldCity => 'Ville';
-
-  @override
   String get suppliersFieldContact => 'Contact';
 
   @override
@@ -54009,15 +53993,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Laissez vide pour le prochain numéro libre.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Code postal';
-
-  @override
-  String get suppliersFieldTaxId => 'Identifiant fiscal';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'N° de TVA avec préfixe pays.';
 
   @override
   String suppliersHeld(String amount) {
@@ -54089,9 +54064,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Rechercher par nom, numéro ou numéro fiscal';
-
-  @override
-  String get suppliersSectionCompany => 'Entreprise';
 
   @override
   String get suppliersSectionTax => 'Fiscalité';

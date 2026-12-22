@@ -1,9 +1,5 @@
 {
   "@@locale": "de",
-  "siteVatId": "USt-IdNr. (diese Einheit)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
-  },
   "siteExemptionReason": "Befreiungsvermerk (diese Einheit)",
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"

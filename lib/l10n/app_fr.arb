@@ -27270,10 +27270,6 @@
   "shortcutViewDay": "Afficher un jour",
   "shortcutViewMonth": "Afficher un mois",
   "shortcutViewWeek": "Afficher une semaine",
-  "siteCity": "Ville",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
   "siteDelete": "Supprimer ce site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27294,9 +27290,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Code postal",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Un site a besoin d'un nom.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Seulement si le site est une entité juridique distincte — c'est en général un espace séparé. Vide : les numéros de l'espace s'appliquent.",
   "@siteRegistrationHint": {
@@ -27309,10 +27305,6 @@
   "siteStreet": "Rue",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "Numéro de TVA (cette entité)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Ajouter un site",
   "@sitesAdd": {
@@ -29763,7 +29755,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choisissez le pays du fournisseur.",
+  "supplierLookupCountryMissing": "Choisissez le pays de l'entreprise.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29780,12 +29772,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Rechercher la société",
+  "supplierLookupFind": "Rechercher par numéro de TVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "Numéro de TVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Avec ou sans préfixe pays ; les espaces, points et tirets sont ignorés.",
@@ -29800,7 +29788,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
+  "supplierLookupIntro": "Saisissez le numéro de TVA de l'entreprise. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29810,10 +29798,6 @@
   },
   "supplierLookupMalformed": "La réponse du registre n'a pas pu être lue. Réessayez, ou continuez manuellement.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Ou saisissez les informations ci-dessous.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Le registre ne connaît pas ce numéro de TVA. Vérifiez le numéro et le pays, ou continuez manuellement.",
@@ -29832,7 +29816,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.",
+  "supplierLookupRefused": "La recherche a été refusée : vous ne pouvez pas l'utiliser ici, ou la vérification de TVA est désactivée.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -30025,10 +30009,6 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ville",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
@@ -30048,18 +30028,6 @@
   "suppliersFieldNumberHelp": "Laissez vide pour le prochain numéro libre.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Code postal",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Identifiant fiscal",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En attente : {amount}",
   "@suppliersHeld": {
@@ -30164,10 +30132,6 @@
   },
   "suppliersSavedOpen": "Ouvrir",
   "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
-  "suppliersSectionCompany": "Entreprise",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Fiscalité",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"

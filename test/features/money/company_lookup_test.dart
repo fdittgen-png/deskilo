@@ -8,10 +8,12 @@
 // same question the same way, offline.
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
+import 'package:deskilo/core/parties/party_values.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/lookup_company.dart';
 import 'package:deskilo/features/money/data/supabase_company_lookup_repository.dart';
 import 'package:deskilo/features/money/domain/company_lookup.dart';
+import 'package:deskilo/features/money/domain/party_prefill.dart';
 import 'package:deskilo/features/money/domain/supplier_prefill.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -242,31 +244,28 @@ void main() {
           request: request,
           result: result,
           capability: capability,
-          base: const SupplierDraft(
+          base: const PartyValues(
             name: 'typed name',
-            street: 'typed street',
-            contact: 'typed contact',
-            number: '42',
+            address: (street: 'typed street', postalCode: '', city: '', country: 'IT', subdivision: 'MI'),
           ),
         );
-        expect(prefill.draft.name, 'Atelier SAS');
-        expect(prefill.draft.city, 'Montpellier');
-        expect(prefill.draft.street, 'typed street');
-        expect(prefill.draft.contact, 'typed contact');
-        expect(prefill.draft.number, '42');
-        expect(prefill.draft.taxId, 'FR11223344556');
+        expect(prefill.party.name, 'Atelier SAS');
+        expect(prefill.party.address.city, 'Montpellier');
+        expect(prefill.party.address.street, 'typed street');
+        expect(prefill.party.vatId, 'FR11223344556');
         expect(
-          prefill.draft.countryCode,
+          prefill.party.address.country,
           'FR',
-          reason: 'the request\'s country when none was returned',
+          reason: 'the number\'s own country when none was returned, whatever the form started with',
         );
+        expect(prefill.party.address.subdivision, '', reason: 'a region never goes to another country');
         expect(prefill.provenance, {
-          'taxId': FieldProvenance.validated,
-          'name': FieldProvenance.retrieved,
-          'city': FieldProvenance.retrieved,
-          'street': FieldProvenance.notReturned,
-          'postalCode': FieldProvenance.notReturned,
-          'countryCode': FieldProvenance.notReturned,
+          PartyField.vatId: FieldProvenance.validated,
+          PartyField.name: FieldProvenance.retrieved,
+          PartyField.city: FieldProvenance.retrieved,
+          PartyField.street: FieldProvenance.notReturned,
+          PartyField.postalCode: FieldProvenance.notReturned,
+          PartyField.country: FieldProvenance.notReturned,
         });
       },
     );
@@ -282,7 +281,7 @@ void main() {
         ),
         capability: capability,
       );
-      expect(prefill.provenance.containsKey('taxId'), isFalse);
+      expect(prefill.provenance.containsKey(PartyField.vatId), isFalse);
     });
   });
 

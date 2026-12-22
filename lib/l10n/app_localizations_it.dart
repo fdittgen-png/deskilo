@@ -49607,9 +49607,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shortcutViewWeek => 'Mostra una settimana';
 
   @override
-  String get siteCity => 'Città';
-
-  @override
   String get siteDelete => 'Elimina questa sede';
 
   @override
@@ -49626,7 +49623,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get siteName => 'Nome della sede';
 
   @override
-  String get sitePostalCode => 'CAP';
+  String get siteNameMissing => 'Una sede ha bisogno di un nome.';
 
   @override
   String get siteRegistrationHint =>
@@ -49637,9 +49634,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get siteStreet => 'Via';
-
-  @override
-  String get siteVatId => 'Partita IVA (questa entità)';
 
   @override
   String get sitesAdd => 'Aggiungi una sede';
@@ -53560,7 +53554,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierLookupContinueManually => 'Continua manualmente';
 
   @override
-  String get supplierLookupCountryMissing => 'Scelga il paese del fornitore.';
+  String get supplierLookupCountryMissing => 'Scelga il paese dell\'azienda.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53571,10 +53565,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierLookupEnterManually => 'Inserire manualmente';
 
   @override
-  String get supplierLookupFind => 'Cerca i dati dell\'azienda';
-
-  @override
-  String get supplierLookupIdentifier => 'Partita IVA';
+  String get supplierLookupFind => 'Cerca con la partita IVA';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53590,7 +53581,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Inserisca la partita IVA del fornitore. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.';
+      'Inserisca la partita IVA dell\'azienda. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53599,9 +53590,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'La risposta del registro non è leggibile. Riprovi, oppure continui manualmente.';
-
-  @override
-  String get supplierLookupManualHint => 'Oppure inserisca i dati qui sotto.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53619,7 +53607,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'La ricerca è stata rifiutata: Lei non gestisce i fornitori qui, oppure la verifica IVA è disattivata.';
+      'La ricerca è stata rifiutata: Lei non può usarla qui, oppure la verifica IVA è disattivata.';
 
   @override
   String get supplierLookupRetry => 'Riprova';
@@ -53831,9 +53819,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersEmpty => 'Nessun fornitore per ora.';
 
   @override
-  String get suppliersFieldCity => 'Città';
-
-  @override
   String get suppliersFieldContact => 'Contatto';
 
   @override
@@ -53848,15 +53833,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Lasciare vuoto per il prossimo numero libero.';
-
-  @override
-  String get suppliersFieldPostalCode => 'CAP';
-
-  @override
-  String get suppliersFieldTaxId => 'Identificativo fiscale';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'Partita IVA con prefisso paese.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53928,9 +53904,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Cerca per nome, numero o codice fiscale';
-
-  @override
-  String get suppliersSectionCompany => 'Azienda';
 
   @override
   String get suppliersSectionTax => 'Imposte';

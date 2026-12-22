@@ -64014,10 +64014,6 @@
   "@shortcutViewWeek": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
   },
-  "siteCity": "City",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
   "siteDelete": "Delete this site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -64038,9 +64034,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Post code",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "A site needs a name.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Only for a site that is a distinct legal entity — usually that is a separate workspace. Empty inherits the workspace's numbers.",
   "@siteRegistrationHint": {
@@ -64053,10 +64049,6 @@
   "siteStreet": "Street",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "VAT number (this entity)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Add a site",
   "@sitesAdd": {
@@ -69236,7 +69228,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choose the supplier's country.",
+  "supplierLookupCountryMissing": "Choose the country of the business.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -69253,12 +69245,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Find company details",
+  "supplierLookupFind": "Find by VAT number",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "VAT number",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "With or without the country prefix; spaces, dots and dashes are ignored.",
@@ -69273,7 +69261,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Enter the supplier's VAT number. The registry answers with what it holds; you review everything before saving.",
+  "supplierLookupIntro": "Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -69283,10 +69271,6 @@
   },
   "supplierLookupMalformed": "The registry's answer could not be read. Retry, or continue manually.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Or enter the details yourself below.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "The registry does not know this VAT number. Check the number and the country, or continue manually.",
@@ -69305,7 +69289,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.",
+  "supplierLookupRefused": "The lookup was refused: you may not use it here, or VAT verification is switched off.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -69580,10 +69564,6 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "City",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
@@ -69603,18 +69583,6 @@
   "suppliersFieldNumberHelp": "Leave blank for the next free number.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Postal code",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Tax identifier",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "VAT number with its country prefix.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "On hold: {amount}",
   "@suppliersHeld": {
@@ -69727,10 +69695,6 @@
   "suppliersSearch": "Search by name, number or tax ID",
   "@suppliersSearch": {
     "description": "#3070 the search field of the suppliers screen"
-  },
-  "suppliersSectionCompany": "Company",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersSectionTax": "Tax",
   "@suppliersSectionTax": {

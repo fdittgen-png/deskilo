@@ -1895,7 +1895,8 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 
 1. Activez **Sites** dans [Fonctionnalités](app:/features).
 2. Ouvrez [Sites](app:/settings/sites) et touchez **Ajouter un site**.
-3. Remplissez **Nom du site**, **Rue**, **Code postal**, **Ville** et les étages qui en font partie.
+3. Remplissez **Nom du site**, **Rue et numéro**, **Code postal**, **Ville** et **Pays**. Seul le nom est obligatoire, et le pays commence par le vôtre.
+4. Enregistrez, puis choisissez les étages qui en font partie.
 
 **Bon à savoir**
 

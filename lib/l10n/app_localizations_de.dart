@@ -49666,9 +49666,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutViewWeek => 'Eine Woche zeigen';
 
   @override
-  String get siteCity => 'Ort';
-
-  @override
   String get siteDelete => 'Diesen Standort löschen';
 
   @override
@@ -49685,7 +49682,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteName => 'Name des Standorts';
 
   @override
-  String get sitePostalCode => 'Postleitzahl';
+  String get siteNameMissing => 'Ein Standort braucht einen Namen.';
 
   @override
   String get siteRegistrationHint =>
@@ -49696,9 +49693,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get siteStreet => 'Straße';
-
-  @override
-  String get siteVatId => 'USt-IdNr. (diese Einheit)';
 
   @override
   String get sitesAdd => 'Standort hinzufügen';
@@ -53644,7 +53638,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Wählen Sie das Land des Lieferanten.';
+      'Wählen Sie das Land des Unternehmens.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53655,10 +53649,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierLookupEnterManually => 'Manuell eingeben';
 
   @override
-  String get supplierLookupFind => 'Firmendaten suchen';
-
-  @override
-  String get supplierLookupIdentifier => 'USt-IdNr.';
+  String get supplierLookupFind => 'Mit der USt-IdNr. suchen';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53674,7 +53665,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
+      'Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53683,10 +53674,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Oder tragen Sie die Angaben unten selbst ein.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53704,7 +53691,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.';
+      'Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.';
 
   @override
   String get supplierLookupRetry => 'Erneut versuchen';
@@ -53917,9 +53904,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersEmpty => 'Noch kein Lieferant.';
 
   @override
-  String get suppliersFieldCity => 'Ort';
-
-  @override
   String get suppliersFieldContact => 'Kontakt';
 
   @override
@@ -53934,15 +53918,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leer lassen für die nächste freie Nummer.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postleitzahl';
-
-  @override
-  String get suppliersFieldTaxId => 'Steuernummer';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'USt-IdNr. mit Länderpräfix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -54015,9 +53990,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Nach Name, Nummer oder Steuer-ID suchen';
-
-  @override
-  String get suppliersSectionCompany => 'Unternehmen';
 
   @override
   String get suppliersSectionTax => 'Steuer';

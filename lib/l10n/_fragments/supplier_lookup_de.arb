@@ -1,27 +1,19 @@
 {
   "@@locale": "de",
-  "supplierLookupFind": "Firmendaten suchen",
+  "supplierLookupFind": "Mit der USt-IdNr. suchen",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oder tragen Sie die Angaben unten selbst ein.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupEnterManually": "Manuell eingeben",
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
+  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Wählen Sie das Land des Lieferanten.",
+  "supplierLookupCountryMissing": "Wählen Sie das Land des Unternehmens.",
   "@supplierLookupCountryMissing": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "USt-IdNr.",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Mit oder ohne Länderpräfix; Leerzeichen, Punkte und Bindestriche werden ignoriert.",
@@ -94,7 +86,7 @@
   "@supplierLookupMalformed": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.",
+  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },

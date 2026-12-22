@@ -76819,12 +76819,6 @@ abstract class AppLocalizations {
   /// **'Show a week'**
   String get shortcutViewWeek;
 
-  /// #945 sites: siteCity
-  ///
-  /// In en, this message translates to:
-  /// **'City'**
-  String get siteCity;
-
   /// #945 sites: siteDelete
   ///
   /// In en, this message translates to:
@@ -76855,11 +76849,11 @@ abstract class AppLocalizations {
   /// **'Site name'**
   String get siteName;
 
-  /// #945 sites: sitePostalCode
+  /// said under the name of a site saved without one
   ///
   /// In en, this message translates to:
-  /// **'Post code'**
-  String get sitePostalCode;
+  /// **'A site needs a name.'**
+  String get siteNameMissing;
 
   /// #948 site registrations: siteRegistrationHint
   ///
@@ -76878,12 +76872,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Street'**
   String get siteStreet;
-
-  /// #948 site registrations: siteVatId
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number (this entity)'**
-  String get siteVatId;
 
   /// #945 sites: sitesAdd
   ///
@@ -83113,7 +83101,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Choose the supplier\'s country.'**
+  /// **'Choose the country of the business.'**
   String get supplierLookupCountryMissing;
 
   /// #2863 supplier lookup
@@ -83131,14 +83119,8 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Find company details'**
+  /// **'Find by VAT number'**
   String get supplierLookupFind;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number'**
-  String get supplierLookupIdentifier;
 
   /// #2863 supplier lookup
   ///
@@ -83161,7 +83143,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.'**
+  /// **'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.'**
   String get supplierLookupIntro;
 
   /// #2863 supplier lookup
@@ -83175,12 +83157,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The registry\'s answer could not be read. Retry, or continue manually.'**
   String get supplierLookupMalformed;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'Or enter the details yourself below.'**
-  String get supplierLookupManualHint;
 
   /// #2863 supplier lookup
   ///
@@ -83209,7 +83185,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.'**
+  /// **'The lookup was refused: you may not use it here, or VAT verification is switched off.'**
   String get supplierLookupRefused;
 
   /// #2863 supplier lookup
@@ -83563,12 +83539,6 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'City'**
-  String get suppliersFieldCity;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
   /// **'Contact'**
   String get suppliersFieldContact;
 
@@ -83595,24 +83565,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave blank for the next free number.'**
   String get suppliersFieldNumberHelp;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Postal code'**
-  String get suppliersFieldPostalCode;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Tax identifier'**
-  String get suppliersFieldTaxId;
-
-  /// #4608 the supplier form: what the tax identifier is, under its field
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number with its country prefix.'**
-  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -83727,12 +83679,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
-
-  /// #4608 the supplier form: the name of a group of its fields
-  ///
-  /// In en, this message translates to:
-  /// **'Company'**
-  String get suppliersSectionCompany;
 
   /// #4608 the supplier form: the name of a group of its fields
   ///
