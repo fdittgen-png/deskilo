@@ -324,10 +324,10 @@ class StoredBankLine implements StoredBankLineFacts {
   /// it); empty from a server before 1227.
   final List<ExpectedOccurrence> expectedCandidates;
 
-  /// The invoices money in paid, in the order it paid them; empty from a server before 1279.
+  /// The invoices money in paid, in the order it paid them; empty from a server before 1281.
   final List<BankAllocation> allocations;
 
-  /// What of money in is still credit; null for money out and from a server before 1279.
+  /// What of money in is still credit; null for money out and from a server before 1281.
   final int? creditLeftCents;
 
   bool get isMoneyIn => amountCents > 0;

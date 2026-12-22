@@ -466,7 +466,7 @@ mixin DemoBankLineCloses implements BankStatementRepository {
   }
 }
 
-/// [line] with where its money went, by the server's rules (bank_line_money_in and payment_left_cents of 1279): the
+/// [line] with where its money went, by the server's rules (bank_line_money_in and payment_left_cents of 1281): the
 /// parts of its payment, then the parts paid from each credit a part made, and what of them all is still free. Read
 /// now from [money]; [paymentId] is the payment the line became, null for none.
 StoredBankLine demoWithAllocations(DemoMoney money, StoredBankLine line, String? paymentId) {

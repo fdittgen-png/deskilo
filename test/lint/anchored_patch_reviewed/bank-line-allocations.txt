@@ -2,4 +2,4 @@
 # pg_get_functiondef of the replayed schema), which carries both patches (the payments a credit could bring back, what
 # a contract expects); against it the change is two lines: the keys of where money in went, joined to each line. pgTAP
 # 957 reads them.
-bank_statement_lines_v1@1279
+bank_statement_lines_v1@1281
