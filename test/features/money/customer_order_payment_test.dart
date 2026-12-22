@@ -297,13 +297,9 @@ void main() {
     tester,
   ) async {
     final (orders, _, workspaceId) = await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
-      orders.seedConfirmed(
-        ws,
-        subjectId: 'c-1',
-        lines: const [_mugs],
-        orderedOn: DateTime(2026, 12, 17),
-        header: const CustomerOrderHeader().withPaymentMethod(PaymentMethod.card),
-      );
+      orders
+        ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
+        ..seedMethodLast(ws, PaymentMethod.card);
     });
     await tester.tap(find.byKey(const ValueKey('order-record-payment')));
     await _settle(tester);

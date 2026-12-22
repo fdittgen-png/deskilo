@@ -189,10 +189,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       notes: '',
     ),
     DemoOrderKind kind = const DemoOrderKind(),
-    CustomerOrderHeader header = const CustomerOrderHeader(),
   }) {
     final rev = DemoOrderRevision(1, orderedOn, _withIds(lines))
-      ..header = header.toWire()
       ..requestedOn = extras.requestedOn
       ..buyerReference = extras.buyerReference
       ..notes = extras.notes;
@@ -229,6 +227,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..paidMinor = paidMinor
       ..creditedMinor = creditedMinor
       ..invoiceVoided = voided;
+  }
+
+  /// The last order of [workspaceId], seeded and then agreed to be paid by [method].
+  void seedMethodLast(String workspaceId, PaymentMethod method) {
+    final rev = _of(workspaceId).last.revisions.last;
+    rev.header = {...rev.header, CustomerOrderHeader.paymentMethodKey: method.wireName};
   }
 
   /// What was recorded from [orderId] before its invoice, in order.

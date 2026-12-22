@@ -12419,6 +12419,7 @@ Map<String, _Getter> _part22() => {
   'negotiationProposeTitle': (l) => l.negotiationProposeTitle,
   'newMemberDefaultsUnset': (l) => l.newMemberDefaultsUnset,
   'onboardingSummaryBillingOn': (l) => l.onboardingSummaryBillingOn,
+  'orderAdvanceHint': (l) => l.orderAdvanceHint,
   'orderPaymentMethodField': (l) => l.orderPaymentMethodField,
   'orderReturnsField': (l) => l.orderReturnsField,
   'ordersToDeliver': (l) => l.ordersToDeliver,
