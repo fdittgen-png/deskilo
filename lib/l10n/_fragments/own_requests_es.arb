@@ -12,6 +12,8 @@
   "requestWithdrawTitle": "¿Retirar esta solicitud?",
   "requestWithdrawBody": "No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.",
   "requestWithdrawn": "Retirada: {line}",
+  "requestWithdrawFailed": "No se ha podido retirar la solicitud. Inténtelo de nuevo.",
+  "requestDecideFailed": "No se ha podido guardar su decisión. Inténtelo de nuevo.",
   "requestDecideYourself": "Decidirlo usted mismo",
   "requestDecideYourselfHint": "Nadie más puede decidir esta solicitud. Su decisión queda registrada como tomada a solas.",
   "ruleCanDecideNow": "Pueden decidir ahora: {who}",

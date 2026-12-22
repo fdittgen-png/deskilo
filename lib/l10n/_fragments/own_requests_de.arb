@@ -12,6 +12,8 @@
   "requestWithdrawTitle": "Diese Anfrage zurückziehen?",
   "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
   "requestWithdrawn": "Zurückgezogen: {line}",
+  "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
+  "requestDecideFailed": "Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "requestDecideYourself": "Selbst entscheiden",
   "requestDecideYourselfHint": "Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.",
   "ruleCanDecideNow": "Können jetzt entscheiden: {who}",

@@ -80,7 +80,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       context,
       domain: 'events',
       message: 'withdraw request failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.requestWithdrawFailed,
       action: () => withdrawEvent(
         ref,
         workspaceId: _event.workspaceId,
@@ -107,7 +107,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       context,
       domain: 'events',
       message: 'decide own request failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.requestDecideFailed,
       action: () => answerEvent(ref, _event.id, accept: accept),
     );
     if (!mounted) return;

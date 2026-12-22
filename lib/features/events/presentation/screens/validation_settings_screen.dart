@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -254,7 +255,14 @@ class ValidationSettingsScreen extends ConsumerWidget {
           child: ListTile(
             leading: const Icon(Icons.gavel_outlined),
             title: Text(l10n.validationNoSelfTitle),
-            subtitle: Text(l10n.validationNoSelfDesc),
+            // three sentences: kept to a line that can be read, however wide the page
+            subtitle: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+                child: Text(l10n.validationNoSelfDesc),
+              ),
+            ),
           ),
         ),
         const FormGap(),

@@ -105,6 +105,14 @@
       }
     }
   },
+  "requestWithdrawFailed": "The request could not be withdrawn. Try again.",
+  "@requestWithdrawFailed": {
+    "description": "Said when taking a request back failed for no reason the app can name"
+  },
+  "requestDecideFailed": "Your decision could not be saved. Try again.",
+  "@requestDecideFailed": {
+    "description": "Said when the owner's decision on their own request failed for no reason the app can name"
+  },
   "requestDecideYourself": "Decide it yourself",
   "@requestDecideYourself": {
     "description": "The owner's own request that nobody else can decide"
