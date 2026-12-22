@@ -42,13 +42,6 @@ exception when others then
     'detail', case when v_detail like '{%' then v_detail::jsonb else to_jsonb(v_detail) end);
 end;
 $$;
--- the decisions recorded as taken alone, oldest first: what, how much, in which currency
-create function pg_temp.alone() returns text language sql security definer as $$
-  select coalesce(string_agg(concat_ws(' ', e.payload ->> 'what', e.payload ->> 'amount_cents', e.payload ->> 'currency',
-           e.status), ', ' order by e.seq), '')
-    from (select x.*, row_number() over (order by x.created_at, x.ctid) as seq from public.events x
-           where x.workspace_id = current_setting('t.a')::uuid and x.type = 'sole_decision') e;
-$$;
 
 create function pg_temp.ws() returns uuid language sql as $$ select current_setting('t.a')::uuid; $$;
 create function pg_temp.me(p_user text default 'a1') returns uuid language sql security definer as $$
@@ -155,12 +148,22 @@ create function pg_temp.pay_bill(p_ob text, p_amount int) returns text language 
   select format('select public.record_supplier_payment_v1(%L, %L, %s, %s, %L, %L, ''bank_transfer'', ''wire'')', pg_temp.ws(), p_ob, p_amount,
     pg_temp.rev(p_ob), gen_random_uuid(), (now() at time zone 'Europe/Paris')::date - 1);
 $$;
--- what was recorded since the last look
-create function pg_temp.since() returns text language plpgsql as $$
-declare v_all text := pg_temp.alone(); v_before text := current_setting('t.seen', true);
+-- the decisions recorded as taken alone since the last look, told apart by their ids and in the order of their words, as
+-- all of them carry the time of this transaction: what, how much, in which currency
+create function pg_temp.since() returns text language plpgsql security definer as $$
+declare
+  v_seen uuid[] := coalesce(nullif(current_setting('t.seen', true), ''), '{}')::uuid[];
+  v_new text;
+  v_all uuid[];
 begin
-  perform set_config('t.seen', v_all, true);
-  return ltrim(substr(v_all, length(coalesce(v_before, '')) + 1), ', ');
+  select coalesce(string_agg(e.words, ', ' order by e.words collate "C") filter (where e.id <> all (v_seen)), ''),
+         coalesce(array_agg(e.id), '{}')
+    into v_new, v_all
+    from (select x.id, concat_ws(' ', x.payload ->> 'what', x.payload ->> 'amount_cents', x.payload ->> 'currency',
+                                 x.status) as words
+            from public.events x where x.workspace_id = pg_temp.ws() and x.type = 'sole_decision') e;
+  perform set_config('t.seen', v_all::text, true);
+  return v_new;
 end;
 $$;
 
@@ -213,7 +216,7 @@ select pg_temp.second('gone');
 select is(pg_temp.refused('a1', pg_temp.reverse(current_setting('t.p')::jsonb ->> 'allocation_id')), '{}'::jsonb, 'alone again, the owner reverses');
 select is(pg_temp.refused('a1', pg_temp.pay(500)), '{}'::jsonb, 'pays');
 select is(pg_temp.refused('a1', pg_temp.offset_by('t.i8')), '{}'::jsonb, 'and offsets');
-select is(pg_temp.since(), 'payment_reversed 1000 EUR applied, claim_paid 500 EUR applied, claim_offset 3500 EUR applied', 'each recorded once');
+select is(pg_temp.since(), 'claim_offset 3500 EUR applied, claim_paid 500 EUR applied, payment_reversed 1000 EUR applied', 'each recorded once');
 
 -- ── 2. a credit note ────────────────────────────────────────────────────
 select set_config('t.o1', pg_temp.approved('B-1', 14400), true);

@@ -53,11 +53,12 @@ exception when others then
     'detail', case when v_detail like '{%' then v_detail::jsonb else to_jsonb(v_detail) end);
 end;
 $$;
--- the decisions recorded as taken alone, oldest first: what, how much, in which currency, by whom
+-- the decisions recorded as taken alone, in the order of their words (all of them carry the time of this transaction):
+-- what, how much, in which currency, by whom
 create function pg_temp.alone() returns text language sql security definer as $$
-  select coalesce(string_agg(concat_ws(' ', e.payload ->> 'what', e.payload ->> 'amount_cents', e.payload ->> 'currency',
-           right(e.actor_member_id::text, 2), e.status), ', ' order by e.seq), '')
-    from (select x.*, row_number() over (order by x.created_at, x.ctid) as seq from public.events x
+  select coalesce(string_agg(e.words, ', ' order by e.words collate "C"), '')
+    from (select concat_ws(' ', x.payload ->> 'what', x.payload ->> 'amount_cents', x.payload ->> 'currency',
+                           right(x.actor_member_id::text, 2), x.status) as words from public.events x
            where x.workspace_id = pg_temp.u('b1') and x.type = 'sole_decision') e;
 $$;
 
@@ -211,7 +212,9 @@ delete from public.setting_values where workspace_id = pg_temp.u('b1') and key =
 -- ── 5. the second person leaves ─────────────────────────────────────────
 update public.members set status = 'exited' where id = pg_temp.u('c2');
 select is(pg_temp.as_user('a1', pg_temp.decide(current_setting('t.b2'))) ->> 'state', 'approved', 'alone again, the owner approves the bill that waited');
-select is(pg_temp.alone(), current_setting('t.n') || ', bill_approved 5000 EUR c1 applied', 'and that is recorded once');
+select is(pg_temp.alone(), (select string_agg(w, ', ' order by w collate "C")
+                              from unnest(string_to_array(current_setting('t.n') || ', bill_approved 5000 EUR c1 applied', ', ')) w),
+          'and that is recorded once');
 
 -- ── 6. more people than a sentence names ────────────────────────────────
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
