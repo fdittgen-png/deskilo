@@ -32,6 +32,14 @@ was filed, and the accountant needs to know which file was handed over when.
    (#2365's `compute_postings`), the accountant role, and per-format layouts.
    They read the closed state through `book_period_closed`.
 
+7. **A closed period keeps the content it was handed over with.** The journal
+   counts days in the space's time zone. Periods closed while it still counted
+   them in UTC are marked (`days_in_utc`) and their documents keep their UTC
+   day, also after a reopening, so that no document moves into another closed
+   month. A period closed and exported while the space had sites but no default
+   one is marked (`issuer_missing`): what it left out stays out and is named
+   (`documents_without_issuer`) until the period is reopened.
+
 ## Consequences
 - A late payment of an invoice of a closed year is matched today, in the open
   period; it does not rewrite the closed one.

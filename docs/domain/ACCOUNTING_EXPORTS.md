@@ -327,7 +327,10 @@ posting engine's answer to the caller (`compute_postings`, viewFinances), never
 a body the client sent: one posting per document event, its digest the sha256
 of its event, day, document and lines by role and amount (a changed mapping is
 not a changed document). A period the engine cannot post (its blockers) sends
-nothing; the target first checks the company (`prepare`) and a refusal sends
+nothing: an unmapped role, a missing rate, or documents no issuer answers for
+(`documents_without_issuer`, with the first number and their count). A day is
+the space's own, except in a period closed while days were counted in UTC (ADR
+0045). The target first checks the company (`prepare`) and a refusal sends
 nothing either. An OAuth token expiring within one function budget is
 refreshed before the run, and the adapter is given that token only. A
 delivery prepared before (an earlier run, or one running now) is read back
