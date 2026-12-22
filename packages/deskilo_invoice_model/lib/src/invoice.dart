@@ -438,10 +438,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     issuedAt: DateTime.parse(row['issued_at'] as String).toLocal(),
     period: row['period'] as String?,
     title: row['title'] as String,
-    lines: [
-      for (final line in (row['lines'] as List? ?? const []))
-        invoiceLineFromSnapshot(line as Map),
-    ],
+    lines: [for (final line in (row['lines'] as List? ?? const [])) invoiceLineFromSnapshot(line as Map)],
     kind: InvoiceKind.fromWire(row['kind'] as String?),
     settledByInvoiceId: row['settled_by_invoice_id'] as String?,
     settles: [for (final s in (row['settles'] as List? ?? const [])) SettledSource.fromSnapshot(s as Map)],
