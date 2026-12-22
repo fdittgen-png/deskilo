@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Booking paths, named refusals (1271). create_reservation, kiosk_act, kiosk_identify, admin_create_reservation_for and
+-- Booking paths, named refusals (1272). create_reservation, kiosk_act, kiosk_identify, admin_create_reservation_for and
 -- assert_seat_not_blocked refuse with a code and the sentence they had. A walk-up whose slot start is refused by a
 -- booking rule (the seat or the level taken early, the member's own booking then, a slot longer than allowed) books once
 -- from now; refused again, it is refused. A trigger of this test that raises a code no booking rule has ends the call and

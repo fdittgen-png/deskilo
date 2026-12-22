@@ -1,10 +1,10 @@
 # restates the booking paths from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema),
-# which carry every anchored patch before 1271 (the right to book, the place booking gate, the hidden place, the one
+# which carry every anchored patch before 1272 (the right to book, the place booking gate, the hidden place, the one
 # place check); against them only the errcodes, the named list of the walk-up's second try and two booking codes of
 # mcp_execute_v1 change. pgTAP 954 runs each changed line; 346, 405, 461, 463, 803, 804 and 809 run the earlier patches.
-create_reservation@1271
-kiosk_act@1271
-kiosk_identify@1271
-admin_create_reservation_for@1271
-assert_seat_not_blocked@1271
-mcp_execute_v1@1271
+create_reservation@1272
+kiosk_act@1272
+kiosk_identify@1272
+admin_create_reservation_for@1272
+assert_seat_not_blocked@1272
+mcp_execute_v1@1272
