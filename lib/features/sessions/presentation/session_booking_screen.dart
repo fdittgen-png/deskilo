@@ -196,6 +196,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final days = counts.keys.toList()..sort();
     final read = ref.watch(classPricesProvider(workspaceId));
     // a read that failed says no price at all, whatever was read before: what a pass covers may have changed
+    // #4414 kept: the banner above the classes shows the failed read
     final prices = read.hasError ? null : read.value;
     String? priceOf(BookableSession s) => classPriceText(l10n, format, prices?[s.id]);
     final selected = counts.containsKey(_day) ? _day : null;
@@ -237,7 +238,8 @@ class _SessionsState extends ConsumerState<_Sessions> {
               ],
             ),
           ),
-        if (read.hasError) ClassPricesUnread(onRetry: () => ref.invalidate(classPricesProvider(workspaceId))),
+        if (read.hasError) // #4414 kept: ClassPricesUnread shows it with ReadFailureBanner
+          ClassPricesUnread(error: read.error!, onRetry: () => ref.invalidate(classPricesProvider(workspaceId))),
         const FormGap(),
         Expanded(
           child: RecordsTable<BookableSession>(

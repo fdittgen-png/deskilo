@@ -57,6 +57,7 @@ class UnpaidBooking {
   /// The price of [session] as last read; a read that failed answers none, whatever it answered before.
   static ClassPrice? _priceOf(WidgetRef ref, String workspaceId, BookableSession session) {
     final read = ref.read(classPricesProvider(workspaceId));
+    // #4414 kept: the page shows the failed read; the refusal is said without a price
     return read.hasError ? null : read.value?[session.id];
   }
 

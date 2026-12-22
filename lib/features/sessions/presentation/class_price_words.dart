@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/class_price.dart';
 
@@ -33,20 +33,22 @@ String? classPriceText(AppLocalizations l10n, AppFormat format, ClassPrice? pric
 
 /// Said above the classes when their prices could not be read, with a way to read them again.
 class ClassPricesUnread extends StatelessWidget {
-  const ClassPricesUnread({super.key, required this.onRetry});
+  const ClassPricesUnread({super.key, required this.error, required this.onRetry});
+
+  /// Why the read failed.
+  final Object error;
 
   /// Reads the prices again.
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: InlineBanner(
-      icon: Icons.error_outline,
-      text: context.l10n.classPricesUnread,
-      actionLabel: context.l10n.commonRetry,
-      actionKey: const ValueKey('class-prices-retry'),
-      onAction: onRetry,
-    ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      // the classes below are read: which part is missing is said, and the banner says why
+      Text(context.l10n.classPricesUnread),
+      ReadFailureBanner(error: error, onRetry: onRetry, retryKey: const ValueKey('class-prices-retry')),
+    ],
   );
 }
