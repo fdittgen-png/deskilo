@@ -462,6 +462,9 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
+- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
+- Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
 

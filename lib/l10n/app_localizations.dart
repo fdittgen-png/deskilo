@@ -57735,11 +57735,53 @@ abstract class AppLocalizations {
   /// **'Why is it cancelled?'**
   String get purchaseOrderCancelReason;
 
+  /// Column of an order's lines: the quantity put away into stock
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get purchaseOrderColumnInStock;
+
+  /// Column of an order's lines: the quantity ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get purchaseOrderColumnOrdered;
+
+  /// Column of an order's lines: the price of one unit before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get purchaseOrderColumnPrice;
+
+  /// Column of an order's lines: the quantity accepted so far
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get purchaseOrderColumnReceived;
+
+  /// Column of an order's lines: the total of the line before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get purchaseOrderColumnTotal;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'What is ordered'**
   String get purchaseOrderDescription;
+
+  /// What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43
+  ///
+  /// In en, this message translates to:
+  /// **'Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftOf(String day, int lines, String total);
+
+  /// The same for a draft whose day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftUndated(int lines, String total);
 
   /// #3307 purchase orders
   ///
@@ -57786,12 +57828,6 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'{rejected} rejected'**
-  String purchaseOrderLineRejected(String rejected);
 
   /// #3307 purchase order e-mail
   ///
@@ -57880,6 +57916,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get purchaseOrderNew;
+
+  /// Stands after Expected delivery when the order names no day
+  ///
+  /// In en, this message translates to:
+  /// **'no day given'**
+  String get purchaseOrderNoDay;
 
   /// #3307 purchase orders
   ///
@@ -79186,7 +79228,7 @@ abstract class AppLocalizations {
   /// #4173 the goods put away against a document
   ///
   /// In en, this message translates to:
-  /// **'No goods are linked to it (nothing is recorded, which is not the same as none).'**
+  /// **'No goods put away are recorded for it.'**
   String get stockGoodsNone;
 
   /// #4173 the goods put away against a document
@@ -79206,6 +79248,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods are not shown to you.'**
   String get stockGoodsUnavailable;
+
+  /// A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} ({stored})'**
+  String stockInStockAs(String entered, String stored);
 
   /// #4350 adding an item, and the first-run stock page
   ///
@@ -79777,6 +79825,12 @@ abstract class AppLocalizations {
   /// **'No lot'**
   String get stockNoLot;
 
+  /// On a purchase order none of whose goods were put away
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this order is in stock.'**
+  String get stockOrderNothingInStock;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -80107,11 +80161,11 @@ abstract class AppLocalizations {
   /// **'Quantity to put away ({unit})'**
   String stockPutAwayQuantity(String unit);
 
-  /// #4171 receiving into stock: a label or message
+  /// Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived
   ///
   /// In en, this message translates to:
-  /// **'Put away what remains'**
-  String get stockPutAwayRemaining;
+  /// **'Put away what remains of {day}'**
+  String stockPutAwayRemainingOf(String day);
 
   /// #4379 G13b put-away by piece
   ///

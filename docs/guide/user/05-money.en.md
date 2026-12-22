@@ -462,6 +462,9 @@ The goods of an order have come and you want to say what arrived, and have it in
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
+- Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
 
