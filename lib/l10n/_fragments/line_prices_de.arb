@@ -110,5 +110,32 @@
   "linePricesUnchecked": "Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "linePriceWhyUsed": "Verwendeter Preis: {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyList": "Ersetzter Listenpreis: {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Mit dem Kunden vereinbart seit {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

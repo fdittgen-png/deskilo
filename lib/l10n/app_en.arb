@@ -35460,6 +35460,33 @@
   "@linePriceUnread": {
     "description": "#5077 quotations and orders: the configured price of a line could not be read"
   },
+  "linePriceWhyList": "List price it replaced: {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Agreed with the customer since {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyUsed": "Price used: {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePricesChangedRefusal": "Configured prices changed since the draft was saved ({lines}). Open the draft and save it to take the new prices, then try again.",
   "@linePricesChangedRefusal": {
     "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",

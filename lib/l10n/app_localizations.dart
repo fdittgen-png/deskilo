@@ -41822,6 +41822,24 @@ abstract class AppLocalizations {
   /// **'The configured price could not be read. Try again.'**
   String get linePriceUnread;
 
+  /// #5077 quotations and orders: the list price that the price of the line replaced, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'List price it replaced: {list}'**
+  String linePriceWhyList(String list);
+
+  /// #5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed with the customer since {date}'**
+  String linePriceWhySince(String date);
+
+  /// #5077 quotations and orders: the price of the line, in the explanation of where it comes from
+  ///
+  /// In en, this message translates to:
+  /// **'Price used: {price}'**
+  String linePriceWhyUsed(String price);
+
   /// #5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved
   ///
   /// In en, this message translates to:

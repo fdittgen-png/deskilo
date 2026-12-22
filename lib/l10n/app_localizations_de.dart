@@ -27114,6 +27114,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.';
 
   @override
+  String linePriceWhyList(String list) {
+    return 'Ersetzter Listenpreis: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Mit dem Kunden vereinbart seit $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Verwendeter Preis: $price';
+  }
+
+  @override
   String linePricesChangedRefusal(String lines) {
     return 'Hinterlegte Preise haben sich seit dem Speichern des Entwurfs geändert ($lines). Öffnen Sie den Entwurf und speichern Sie ihn, um die neuen Preise zu übernehmen, und versuchen Sie es dann erneut.';
   }

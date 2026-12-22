@@ -122,8 +122,10 @@ void main() {
         'basis': 'gross',
         'list_unit_price': '50',
         'discount_percent': '10',
+        'agreed_from': '2026-03-01',
         'source': 'negotiated_discount',
       });
+      expect(found.price.agreedFrom, DateTime(2026, 3));
       expect((found.unitPrice, found.gross, found.price.source), ('45', true, LinePriceSource.negotiatedDiscount));
       expect((found.price.listUnitPrice, found.price.discountPercent), ('50', '10'));
       final none = ConfiguredLinePrice.fromJson(const {'found': false, 'unit_price': null, 'source': 'none'});

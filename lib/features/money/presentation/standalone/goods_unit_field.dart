@@ -41,18 +41,15 @@ Future<void> startGoodsLine(
   String? unit,
   required VoidCallback done,
 }) async {
-  final (:workspaceId, :locale, :labelOf, :pricing) = words;
-  // the line is under the sale rate its item is under (its own, else its group's), unless one was picked
-  final rate = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.sale;
-  if (form.itemId != itemId) return;
-  if (rate != null && form.rateId == null) form.rateId = rate;
-  final offer = await readLineUnitOffer(container, workspaceId: workspaceId, itemId: itemId, use: LineUnitUse.sell);
-  if (form.itemId != itemId) return;
-  final chosen = unit ?? offer.startUnit;
-  if (offer.restricted && chosen != null) {
-    final u = offer.units.where((x) => x.code == chosen).firstOrNull;
-    // the label and the UN/ECE code of the unit are the workspace unit's own (its master data)
-    if (u != null) form.goodsUnit = (code: u.code, label: labelOf(u), un: u.unEceCode ?? '');
+  final (:workspaceId, :locale, labelOf: _, :pricing) = words;
+  try {
+    if (!await _startUnitAndRate(container, form, itemId, words, unit: unit)) return;
+  } on Object catch (e, st) {
+    // an invoice line has no place to say it: its caller hears the error, as before
+    if (pricing == null) rethrow;
+    if (form.itemId == itemId) pricing.unread(form, e, st);
+    done();
+    return;
   }
   if (pricing != null) {
     await pricing.ask(form);
@@ -73,6 +70,31 @@ Future<void> startGoodsLine(
     form.autoPrice = text;
   }
   done();
+}
+
+/// Puts the sale rate of [itemId] and the unit it is sold in ([unit], or null: its own sale unit) into [form]. False when
+/// the line sells something else by the time they are read.
+Future<bool> _startUnitAndRate(
+  ProviderContainer container,
+  StandaloneLineForm form,
+  String itemId,
+  GoodsLineWords words, {
+  String? unit,
+}) async {
+  final workspaceId = words.workspaceId;
+  // the line is under the sale rate its item is under (its own, else its group's), unless one was picked
+  final rate = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.sale;
+  if (form.itemId != itemId) return false;
+  if (rate != null && form.rateId == null) form.rateId = rate;
+  final offer = await readLineUnitOffer(container, workspaceId: workspaceId, itemId: itemId, use: LineUnitUse.sell);
+  if (form.itemId != itemId) return false;
+  final chosen = unit ?? offer.startUnit;
+  if (offer.restricted && chosen != null) {
+    final u = offer.units.where((x) => x.code == chosen).firstOrNull;
+    // the label and the UN/ECE code of the unit are the workspace unit's own (its master data)
+    if (u != null) form.goodsUnit = (code: u.code, label: words.labelOf(u), un: u.unEceCode ?? '');
+  }
+  return true;
 }
 
 /// The unit of a goods line: the one picker, over the units its item converts from.

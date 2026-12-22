@@ -27152,6 +27152,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le prix configuré n\'a pas pu être lu. Réessayez.';
 
   @override
+  String linePriceWhyList(String list) {
+    return 'Prix catalogue remplacé : $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Convenu avec le client depuis le $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Prix appliqué : $price';
+  }
+
+  @override
   String linePricesChangedRefusal(String lines) {
     return 'Des prix configurés ont changé depuis l\'enregistrement du brouillon ($lines). Ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux prix, puis réessayez.';
   }

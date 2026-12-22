@@ -27022,6 +27022,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo leer el precio configurado. Inténtelo de nuevo.';
 
   @override
+  String linePriceWhyList(String list) {
+    return 'Precio de lista sustituido: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Acordado con el cliente desde el $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Precio aplicado: $price';
+  }
+
+  @override
   String linePricesChangedRefusal(String lines) {
     return 'Algunos precios configurados han cambiado desde que se guardó el borrador ($lines). Abra el borrador y guárdelo para tomar los nuevos precios; después, inténtelo de nuevo.';
   }

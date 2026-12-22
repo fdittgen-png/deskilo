@@ -26836,6 +26836,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'The configured price could not be read. Try again.';
 
   @override
+  String linePriceWhyList(String list) {
+    return 'List price it replaced: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Agreed with the customer since $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Price used: $price';
+  }
+
+  @override
   String linePricesChangedRefusal(String lines) {
     return 'Configured prices changed since the draft was saved ($lines). Open the draft and save it to take the new prices, then try again.';
   }

@@ -156,13 +156,12 @@ class LinePricing {
         ),
       );
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'a configured line price could not be read', error: e, stackTrace: st);
+      _traceUnread(e, st);
     }
     // a later question, a price typed meanwhile or a line removed makes this answer out of date
     if (_closed || line.priceRequest != request) return;
     if (answer == null) {
-      line.priceProblem = LinePriceProblem.unread;
-      if (!typed && line.pricedFor != subject) line.dropConfiguredPrice();
+      _markUnread(line, subject);
     } else if (answer.unitPrice case final price?) {
       line
         ..takeConfiguredPrice(_text(price), gross: answer.gross, price: answer.price, subject: subject)
@@ -175,6 +174,25 @@ class LinePricing {
     }
     changed();
   }
+
+  /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
+  /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
+  void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
+    _traceUnread(error, stackTrace);
+    if (_closed || line.priced?.source == LinePriceSource.manual) return;
+    line.priceRequest++;
+    _markUnread(line, line.subject);
+    changed();
+  }
+
+  /// Marks [line]'s price as unread; a configured price of something else than [subject] leaves the field.
+  void _markUnread(StandaloneLineForm line, Object subject) {
+    line.priceProblem = LinePriceProblem.unread;
+    if (line.priced?.source != LinePriceSource.manual && line.pricedFor != subject) line.dropConfiguredPrice();
+  }
+
+  void _traceUnread(Object error, StackTrace stackTrace) =>
+      TraceLogger.instance.warn('money', 'a configured line price could not be read', error: error, stackTrace: stackTrace);
 
   /// Takes the prices of [saved], the lines as the server kept them, into [lines], matched by identity, and gives the
   /// lines whose price is no longer the one shown, by their position. Any answer still to come is out of date.
@@ -257,8 +275,23 @@ LineFact? _linePriceFact(
         format.ratePercent(percent),
       ),
     },
+    explanation: price.source.configured ? _whyText(l10n, format, price, unitPrice: unitPrice, currency: currency) : null,
   );
 }
+
+/// What a tap on a configured price explains, read from what the line itself keeps and never worked out again: the
+/// price used, the list price it replaced, and since when it is agreed with the customer.
+String _whyText(
+  AppLocalizations l10n,
+  AppFormat format,
+  LinePrice price, {
+  required String unitPrice,
+  required String currency,
+}) => [
+  l10n.linePriceWhyUsed(_amountText(unitPrice, format, currency)),
+  if (price.listBeside(unitPrice) case final list?) l10n.linePriceWhyList(_amountText(list, format, currency)),
+  if (price.agreedFrom case final day?) l10n.linePriceWhySince(format.calendarDay(day)),
+].join('\n');
 
 /// The price fact of a saved [line] on its document's page; none for a line that names nothing of the catalogue and
 /// has no configured price.

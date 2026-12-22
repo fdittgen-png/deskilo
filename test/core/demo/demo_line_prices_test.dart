@@ -68,6 +68,15 @@ const _mugs = StandaloneLine(
   price: LinePrice.none,
 );
 
+/// A line of neither an item nor a service, priced by hand.
+const _delivery = StandaloneLine(
+  description: 'Delivery',
+  quantity: '1',
+  unitCode: 'job',
+  unitLabel: 'job',
+  unitPrice: '6',
+);
+
 void main() {
   late _Sources sources;
   setUp(() => sources = _Sources());
@@ -96,6 +105,20 @@ void main() {
     sources.deal = _deal(price: 4500, from: DateTime(2026, 12));
     expect(await price(on: DateTime(2026, 11, 30)), ('50', LinePriceSource.list));
     expect(await price(on: DateTime(2026, 12)), ('45', LinePriceSource.negotiatedPrice));
+  });
+
+  test('a price from a deal names the deal\'s first day; a lower promotion names none', () async {
+    Future<DateTime?> since() async => (await DemoLinePrices(sources).linePrice(
+      _ws,
+      const LinePriceQuestion(itemId: 'demo-item-mugs', unit: 'piece', memberId: 'c-1'),
+    )).price.agreedFrom;
+    expect(await since(), isNull);
+    sources.deal = _deal(price: 4500, from: DateTime(2026, 3));
+    expect(await since(), DateTime(2026, 3));
+    sources.deal = _deal(percent: 10, from: DateTime(2026, 4));
+    expect(await since(), DateTime(2026, 4));
+    sources.promo = 4200;
+    expect(await since(), isNull);
   });
 
   test('each feature off leaves the prices as if its part were not there', () async {
@@ -169,9 +192,12 @@ void main() {
       expect((typed.unitPrice, typed.price?.source), ('48', LinePriceSource.manual));
     });
 
-    test('twelve at 45 on an accepted quote stay 540 on its order after the catalogue changed', () async {
+    test('twelve at 45 on an accepted quote stay 540 on its order after the price moved and the lines were reordered', () async {
       sources.deal = _deal(price: 4500);
-      final quote = await quotes.saveDraft(_ws, input: QuoteDraftInput(subjectId: 'c-1', lines: const [_mugs], issuedOn: _today));
+      final quote = await quotes.saveDraft(
+        _ws,
+        input: QuoteDraftInput(subjectId: 'c-1', lines: const [_mugs, _delivery], issuedOn: _today),
+      );
       await quotes.send(_ws, quote.quoteId, revision: 1, version: quote.version);
       await quotes.recordDecision(
         _ws,
@@ -183,12 +209,19 @@ void main() {
       final draft = (await orders.orderById(_ws, made.orderId)).draft!;
       final saved = await orders.saveDraft(
         _ws,
-        input: input(draft.lines.single),
+        input: OrderDraftInput(
+          subjectId: 'c-1',
+          // moved up or down, a line leaves its number behind and is numbered again
+          lines: [for (final l in draft.lines.reversed) l.withLineNo(null)],
+          orderedOn: _today,
+        ),
         orderId: made.orderId,
         expectedVersion: draft.draftVersion,
       );
       await orders.confirm(_ws, made.orderId, revision: 1, version: saved.version);
-      final line = (await orders.orderById(_ws, made.orderId)).current!.lines.single;
+      final lines = (await orders.orderById(_ws, made.orderId)).current!.lines;
+      expect([for (final l in lines) l.description], ['Delivery', 'Mugs']);
+      final line = lines.last;
       expect((line.unitPrice, line.price?.source), ('45', LinePriceSource.negotiatedPrice));
       expect(num.parse(line.quantity) * num.parse(line.unitPrice), 540);
     });

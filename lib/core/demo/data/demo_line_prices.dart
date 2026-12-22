@@ -4,6 +4,8 @@
 // price, else the lower of the promotion (or the list price) and the list price less the negotiated percentage; a price
 // typed by hand is kept, and one the customer accepted is not worked out again. The reader answers the editors as the
 // server's RPC does; the two repositories price their saves and check their confirmations through the functions here.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../format/amount_input.dart' show amountInputText;
 import 'quotes/demo_quotes_domain.dart';
 
@@ -70,7 +72,7 @@ class DemoLinePrices implements LinePriceReader {
       final cents? => sold.inUnit(cents, own: false),
       null => null,
     };
-    return _chosen(list, today, percent: deal?.percent, agreed: agreed);
+    return _chosen(list, today, percent: deal?.percent, agreed: agreed, since: deal?.validFrom);
   }
 
   /// What the customer's deal says of the item, when it is in force on the document's date.
@@ -82,8 +84,14 @@ class DemoLinePrices implements LinePriceReader {
   }
 
   /// The price the server chooses among the [agreed] one, [today]'s and [list] less [percent], with where it comes
-  /// from.
-  ConfiguredLinePrice _chosen(int list, int today, {required double? percent, required int? agreed}) {
+  /// from and, when the deal gave it, the deal's first day [since].
+  ConfiguredLinePrice _chosen(
+    int list,
+    int today, {
+    required double? percent,
+    required int? agreed,
+    required DateTime? since,
+  }) {
     final less = percent == null ? null : (list * (100 - percent) / 100).round();
     final (cents, source) = switch ((agreed, less)) {
       (final agreed?, _) => (agreed, LinePriceSource.negotiatedPrice),
@@ -96,6 +104,10 @@ class DemoLinePrices implements LinePriceReader {
         source,
         listUnitPrice: _decimal(list),
         discountPercent: source == LinePriceSource.negotiatedDiscount ? _trimmed('$percent') : null,
+        agreedFrom: switch (source) {
+          LinePriceSource.negotiatedPrice || LinePriceSource.negotiatedDiscount => since,
+          _ => null,
+        },
       ),
     );
   }
@@ -244,4 +256,8 @@ Map<String, Object?> _priceJson(LinePrice p) => {
   'source': p.source.wire,
   'list_unit_price': ?p.listUnitPrice,
   'discount_percent': ?p.discountPercent,
+  'agreed_from': ?switch (p.agreedFrom) {
+    final day? => isoDay(day),
+    null => null,
+  },
 };

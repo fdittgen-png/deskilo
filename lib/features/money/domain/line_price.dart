@@ -46,7 +46,7 @@ enum LinePriceSource {
 /// Where one line's price comes from, with what it was reduced from.
 @immutable
 class LinePrice {
-  const LinePrice(this.source, {this.listUnitPrice, this.discountPercent});
+  const LinePrice(this.source, {this.listUnitPrice, this.discountPercent, this.agreedFrom});
 
   /// A price typed by hand.
   static const manual = LinePrice(LinePriceSource.manual);
@@ -64,6 +64,7 @@ class LinePrice {
             source,
             listUnitPrice: r.stringOrNull('list_unit_price'),
             discountPercent: r.stringOrNull('discount_percent'),
+            agreedFrom: DateTime.tryParse(r.stringOrNull('agreed_from') ?? ''),
           );
   }
 
@@ -74,6 +75,9 @@ class LinePrice {
 
   /// The percentage taken off the list price, as decimal text; null unless a percentage gave the price.
   final String? discountPercent;
+
+  /// The first day of the customer's agreement that gave the price; null when no agreement did.
+  final DateTime? agreedFrom;
 
   /// The list price when [unitPrice] is not it, so a reader is told what the price was reduced (or raised) from.
   String? listBeside(String unitPrice) => switch (listUnitPrice) {

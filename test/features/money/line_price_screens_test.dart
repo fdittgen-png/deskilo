@@ -15,16 +15,19 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
+import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
+import 'package:deskilo/features/money/presentation/standalone/goods_unit_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/line_price_provider.dart';
+import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -53,9 +56,14 @@ class _Prices implements LinePriceReader {
 }
 
 /// 45 instead of 50: ten percent agreed with the customer.
-const _less = ConfiguredLinePrice(
+final _less = ConfiguredLinePrice(
   unitPrice: '45',
-  price: LinePrice(LinePriceSource.negotiatedDiscount, listUnitPrice: '50', discountPercent: '10'),
+  price: LinePrice(
+    LinePriceSource.negotiatedDiscount,
+    listUnitPrice: '50',
+    discountPercent: '10',
+    agreedFrom: DateTime(2026, 3),
+  ),
 );
 const _list = ConfiguredLinePrice(unitPrice: '52', price: LinePrice(LinePriceSource.list, listUnitPrice: '52'));
 const _nothing = ConfiguredLinePrice(price: LinePrice.none);
@@ -164,6 +172,23 @@ String _lessText(WidgetTester tester) {
   return _en.linePriceLessPercent(_en.linePriceNegotiatedDiscount, f.money(5000), f.ratePercent(10));
 }
 
+/// What a tap on the fact of the ten percent explains.
+String _why(WidgetTester tester) {
+  final f = _format(tester);
+  return [
+    _en.linePriceWhyUsed(f.money(4500)),
+    _en.linePriceWhyList(f.money(5000)),
+    _en.linePriceWhySince(f.calendarDay(DateTime(2026, 3))),
+  ].join('\n');
+}
+
+/// Opens [container]'s goods line of [form] and has it sell the mugs, priced by [pricing].
+Future<void> _sellMugs(ProviderContainer container, StandaloneLineForm form, LinePricing pricing) {
+  form.sell(const InvoiceGoodsItem(id: 'item-mugs', name: 'Mugs', unit: 'piece'));
+  final words = (workspaceId: 'ws-1', locale: 'en', labelOf: (LineUnit u) => u.code, pricing: pricing);
+  return startGoodsLine(container, form, 'item-mugs', words, done: () {});
+}
+
 Future<void> _tap(WidgetTester tester, Finder what) async {
   await tester.ensureVisible(what);
   await tester.tap(what);
@@ -196,9 +221,15 @@ void main() {
         final setup = await _open(tester, screen);
         expect(_fact(tester, source), _lessText(tester));
         expect(_reset, findsNothing);
+        expect(find.text(_why(tester)), findsNothing);
+        final asked = setup.prices.asked.length;
+        await _tap(tester, find.byKey(ValueKey(source)));
+        expect(find.text(_why(tester)), findsOneWidget);
+        expect(setup.prices.asked, hasLength(asked), reason: 'the line says it itself: nothing is asked again');
 
         await _type(tester, 'standalone-line-0-price', '47');
         expect(_fact(tester, source), _en.linePriceManual);
+        expect(_within(source, InkWell), findsNothing, reason: 'a typed price has nothing to explain');
         await _type(tester, 'standalone-line-0-quantity', '20');
         expect(_price(tester).text, '47');
         await _tap(tester, find.byKey(ValueKey('$kind-save-draft')));
@@ -255,6 +286,8 @@ void main() {
   testWidgets("the order's page names the source, and a refused confirmation both prices", (tester) async {
     final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
     expect(_fact(tester, 'order-line-0-price-source'), _lessText(tester));
+    await _tap(tester, find.byKey(const ValueKey('order-line-0-price-source')));
+    expect(find.text(_why(tester)), findsOneWidget);
     setup.prices.answer = _list;
     final f = _format(tester);
     await _tap(tester, find.byKey(const ValueKey('order-confirm')));
@@ -408,6 +441,24 @@ void main() {
       open[3].complete(_less);
       await fourth;
       expect(line.price.text, '47');
+    });
+
+    test('the units of a picked item that cannot be read are said under its price, and asked for again', () async {
+      final container = ProviderContainer(
+        retry: (_, _) => null,
+        overrides: [itemOrderUnitsProvider.overrideWith((ref, key) async => throw StateError('unreached'))],
+      );
+      addTearDown(container.dispose);
+      final f = StandaloneLineForm();
+      addTearDown(f.dispose);
+      await _sellMugs(container, f, pricing);
+      expect((f.priceProblem, f.price.text), (LinePriceProblem.unread, ''));
+      expect(asked, isEmpty);
+
+      final again = pricing.ask(f, replace: true);
+      open.last.complete(_less);
+      await again;
+      expect((f.priceProblem, num.parse(f.price.text)), (null, 45));
     });
 
     test('a price typed before the item is chosen stays; another item replaces a configured one', () {
