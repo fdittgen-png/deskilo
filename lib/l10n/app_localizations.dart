@@ -18223,6 +18223,54 @@ abstract class AppLocalizations {
   /// **'Include the invoice PDFs and link them from each row (Beleglink)'**
   String get datevVoucherLinks;
 
+  /// Opens the amount below which one person decides their own
+  ///
+  /// In en, this message translates to:
+  /// **'Allow yourself up to an amount'**
+  String get decideAllowLimit;
+
+  /// A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} (you are the only one who can)'**
+  String decideAloneAction(String action);
+
+  /// What was decided alone, for how much (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {amount}'**
+  String decideHistoryLine(String what, String amount);
+
+  /// Heading of the decisions taken alone on a document
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by the only person who could'**
+  String get decideHistoryTitle;
+
+  /// No member holds the right
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can decide this at the moment. The owner gives the right under Roles.'**
+  String get decideNobody;
+
+  /// Names, and how many more people
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count, plural, one{1 more person} other{{count} more people}}'**
+  String decidePeopleAnd(String names, int count);
+
+  /// People without a name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 other person} other{{count} other people}}'**
+  String decidePeopleUnnamed(int count);
+
+  /// For whom a decision waits
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who}'**
+  String decideWaitingFor(String who);
+
   /// #1247: decisionSurfaceEmpty
   ///
   /// In en, this message translates to:
@@ -24379,6 +24427,12 @@ abstract class AppLocalizations {
   /// **'{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.'**
   String eventSettlementReview(String settlement, String reason);
 
+  /// Line of that event (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what} · {amount}'**
+  String eventSoleDecision(String actor, String what, String amount);
+
   /// #2573 open the purchase an expense request was filed as
   ///
   /// In en, this message translates to:
@@ -24744,6 +24798,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settlement to review'**
   String get eventTypeSettlementReview;
+
+  /// Event type: a decision on one's own by the only person who can
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get eventTypeSoleDecision;
 
   /// Event/validation domain: whole desk/office/level reservations (0059)
   ///
@@ -58442,13 +58502,13 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
   ///
   /// In en, this message translates to:
-  /// **'It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.'**
+  /// **'It was not recorded. The bill changed meanwhile, or another person has to decide it.'**
   String get purchasesDecisionRefused;
 
   /// #2573 purchases
@@ -60989,6 +61049,18 @@ abstract class AppLocalizations {
   /// **'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.'**
   String get refusalCurrencyWithdrawn;
 
+  /// A decision on one's own refused, nobody named
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.'**
+  String get refusalDecideOwn;
+
+  /// A decision on one's own refused, with who can take it
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
+  String refusalDecideOwnWho(String who);
+
   /// #4512 expense categories: refusalExpenseCategory
   ///
   /// In en, this message translates to:
@@ -61048,12 +61120,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The held bill was not released: say why it may be paid.'**
   String get refusalPayableRelease;
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Another person releases a held bill you captured or sent for approval.'**
-  String get refusalPayableReleaseSelf;
 
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
@@ -70967,7 +71033,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills of the space\'s supplier below this amount may be approved by the person who drafted or sent them, if that person may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.'**
+  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -72119,7 +72185,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills one person may approve below (currency units)'**
+  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -76746,6 +76812,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.'**
   String smallBusinessPassedNextYear(String turnover, String limit);
+
+  /// What was decided alone
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
   ///

@@ -17,6 +17,7 @@ declare
   v_paid bigint;
   v_alloc uuid;
   v_result jsonb;
+  v_rule text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select m.id into v_me from public.members m
@@ -40,7 +41,12 @@ begin
   if d.state <> 'draft' then raise exception 'this credit note is already decided' using errcode = 'DKD01'; end if;
   if d.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
   if d.submitter_member_id = v_me then
-    raise exception 'another person must apply a credit note you captured';
+    select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount, d.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person must apply a credit note you captured');
+    end if;
   end if;
   if d.original_document_id is null then raise exception 'name the bill this credit note reverses'; end if;
   if d.supplier_id is null then raise exception 'a credit note needs its supplier'; end if;
@@ -81,6 +87,9 @@ begin
   values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
+  end if;
 
   select public.purchase_obligation_json(po) into v_result
     from public.purchase_obligations po where po.id = o.id;
