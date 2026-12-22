@@ -50120,6 +50120,12 @@ abstract class AppLocalizations {
   /// **'Partly delivered'**
   String get orderDeliveryPartial;
 
+  /// how much of an order's goods left, when this version of the app does not know the state: the server's own word
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown delivery state: {word}'**
+  String orderDeliveryUnknown(String word);
+
   /// under the order discount field: the percentage typed is above the largest one the business allows
   ///
   /// In en, this message translates to:
@@ -51372,6 +51378,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'order'**
   String get partialDeliverySourceOrder;
+
+  /// the level that decides on partial delivery, when this version of the app does not know it: the server's own word
+  ///
+  /// In en, this message translates to:
+  /// **'unknown level: {word}'**
+  String partialDeliverySourceUnknown(String word);
 
   /// the level that decides on partial delivery: the setting of the business
   ///

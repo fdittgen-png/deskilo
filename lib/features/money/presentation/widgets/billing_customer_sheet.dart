@@ -185,6 +185,7 @@ class _BillingCustomerForm {
     // nor has it a word of its own: its orders follow the business
     if (offersPartialDelivery && _hasGroup)
       PartyPartialDeliveryField(
+        key: const ValueKey('customer-partial-delivery-field'),
         workspaceId: workspaceId,
         party: (scope: SalesPolicyScope.customer, id: existing?.subjectId),
         above: SalesPolicyScope.aboveCustomer(groupId),

@@ -449,6 +449,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           lineFacts: (line) => _lineFacts(l10n, line),
           // the day each line is wanted by, and whether a part of it may be delivered
           lineFields: (i, line) => OrderLineFields(
+            key: ValueKey('order-line-$i-fields'),
             index: i,
             line: line,
             workspaceId: workspaceId,

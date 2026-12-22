@@ -33,6 +33,8 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+// the goods lines an order delivers
+export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
 export 'order_delivery.dart';
@@ -42,6 +44,9 @@ export 'order_line_origin.dart';
 export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
+// whether an order may be delivered in parts: what each level says, and the business's own setting
+export 'sales_policy.dart';
+export 'sales_policy_setting.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 
 /// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,

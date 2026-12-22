@@ -8,7 +8,17 @@ import 'package:meta/meta.dart';
 import 'sales_policy.dart';
 
 /// How much of an order's goods left.
-enum OrderDeliveryState { none, partial, complete }
+enum OrderDeliveryState {
+  none,
+  partial,
+  complete,
+
+  /// A state this app does not know: [OrderDelivery.stateWord] keeps the server's word, and nothing is delivered on it.
+  unknown;
+
+  /// The state [wire] names: [none] when the server names none, [unknown] for a word this app does not know.
+  static OrderDeliveryState of(String? wire) => wire == null ? none : values.asNameMap()[wire] ?? unknown;
+}
 
 /// One goods line of an order: what was ordered, what left and what is left, and whether a part of it may leave.
 @immutable
@@ -28,10 +38,7 @@ class OrderDeliveryLine {
     ordered: ExactQuantity.parse(r.string('ordered')),
     delivered: ExactQuantity.parse(r.string('delivered')),
     left: ExactQuantity.parse(r.string('left')),
-    partial: PartialDelivery(
-      allowed: r.boolOr('allowed', fallback: true),
-      source: SalesPolicySource.of(r.stringOrNull('source')),
-    ),
+    partial: PartialDelivery.fromJson(r),
     together: r.isTrue('together'),
   );
 
@@ -50,17 +57,21 @@ class OrderDeliveryLine {
 /// The delivery of an order: its state and its goods lines, in the order's sequence.
 @immutable
 class OrderDelivery {
-  const OrderDelivery({required this.state, required this.lines});
+  const OrderDelivery({required this.state, this.stateWord, required this.lines});
 
   /// Reads the `delivery` of an order; null when the order delivers no goods (or from a server that does not say).
   static OrderDelivery? fromJson(JsonReader? r) => r == null
       ? null
       : OrderDelivery(
-          state: OrderDeliveryState.values.asNameMap()[r.stringOr('state')] ?? OrderDeliveryState.none,
+          state: OrderDeliveryState.of(r.stringOrNull('state')),
+          stateWord: r.stringOrNull('state'),
           lines: r.objects('lines', OrderDeliveryLine.fromJson),
         );
 
   final OrderDeliveryState state;
+
+  /// The server's own word for [state], which says what an unknown state is; null when it was not read from a server.
+  final String? stateWord;
   final List<OrderDeliveryLine> lines;
 
   /// The line [lineId]; null when it delivers no goods.

@@ -3,7 +3,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../features/money/domain/sales_policy_setting.dart' show partialDeliveryOfBusiness;
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
@@ -13,9 +12,7 @@ import '../../features/money/providers/business_receivables_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
-import '../../features/money/providers/goods_delivery_providers.dart' show goodsDeliveryPortProvider;
 import '../../features/money/providers/line_price_provider.dart';
-import '../../features/money/providers/money_providers.dart' show goodsOnDeliveryProvider;
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
@@ -29,7 +26,7 @@ import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import 'data/customer_kpi_repository.dart';
-import 'data/demo_orders_domain.dart' show orderDiscountMost;
+import 'data/demo_orders_domain.dart' show orderDiscountMost, partialDeliveryOfBusiness;
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
@@ -50,6 +47,7 @@ import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
+import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
@@ -138,7 +136,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         // with deliveries switched off, an invoice takes the goods out itself
         ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
         // the seed's deliveries are part of what an order says was delivered
-        ..deliveriesSeeded = demoDeliveriesSeeded(ref.watch(goodsDeliveryPortProvider))
+        ..deliveriesSeeded = demoDeliveriesSeeded(ref)
         ..linePrices = ref.watch(linePriceReaderProvider)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),

@@ -4,8 +4,6 @@
 // of a delivery that a stop does not let leave, as order_delivery_policy_check raises them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
-import '../../../features/money/domain/goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
-import '../../../features/money/domain/sales_policy.dart';
 import '../../codes/dk_code.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_rows.dart';
@@ -28,7 +26,10 @@ OrderDelivery? demoOrderDelivery(
       !const {OrderStatus.confirmed, OrderStatus.invoiced}.contains(o.status)) {
     return null;
   }
-  final order = customer.under(SalesPolicySource.order, own: CustomerOrderHeader(inForce.header).policies.partialDelivery);
+  final order = customer.under(
+    SalesPolicySource.order,
+    own: CustomerOrderHeader(inForce.header).policies.partialDelivery,
+  );
   final said = {for (final l in inForce.lines) l.lineId: l.policies.partialDelivery};
   final lines = [
     for (final l in goodsLinesOfQuote(inForce.lines))

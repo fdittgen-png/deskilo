@@ -17,7 +17,6 @@ import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/order_delivery.dart';
-import '../domain/sales_policy.dart' show PartialDelivery;
 import '../providers/goods_delivery_providers.dart';
 import 'delivery_note_print.dart';
 import 'goods_delivery_sheet.dart';
@@ -105,7 +104,13 @@ class GoodsDeliverySection extends ConsumerWidget {
                   title: Text(line.label),
                   subtitle: Text(_standing(l10n, line)),
                 ),
-              if (canDeliver && rows.any((l) => !l.done))
+              // a state this app does not know may forbid a delivery: it is said, and Deliver is not offered
+              if (_stateUnknown)
+                Text(
+                  l10n.orderDeliveryUnknown(delivery?.stateWord ?? ''),
+                  key: const ValueKey('goods-delivery-state-unknown'),
+                ),
+              if (canDeliver && !_stateUnknown && rows.any((l) => !l.done))
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: FilledButton.tonalIcon(
@@ -156,13 +161,16 @@ class GoodsDeliverySection extends ConsumerWidget {
     );
   }
 
+  /// Whether the server says a state of the delivery that this app does not know.
+  bool get _stateUnknown => delivery?.state == OrderDeliveryState.unknown;
+
   /// What is left of [line], and, while something is, that no part of it leaves and which level says so.
   String _standing(AppLocalizations l10n, DeliverableLine line) {
     if (line.done) return l10n.goodsLineDone;
     final left = l10n.goodsLineLeft(line.left.text, line.ordered.text);
     return switch (delivery?.line(line.lineId)?.partial) {
-      PartialDelivery(allowed: false, :final source) =>
-        '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, source))}',
+      final partial? when !partial.allowed =>
+        '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, partial))}',
       _ => left,
     };
   }

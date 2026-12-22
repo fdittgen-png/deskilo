@@ -12,23 +12,23 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/sales_policy.dart';
 import '../../providers/sales_policy_providers.dart';
 
-/// The level [source] in words.
-String partialDeliverySourceText(AppLocalizations l10n, SalesPolicySource source) => switch (source) {
+/// The level whose word [held] is, in words; a level this app does not know is named by the server's own word.
+String partialDeliverySourceText(AppLocalizations l10n, PartialDelivery held) => switch (held.source) {
   SalesPolicySource.line => l10n.partialDeliverySourceLine,
   SalesPolicySource.order => l10n.partialDeliverySourceOrder,
   SalesPolicySource.customer => l10n.partialDeliverySourceCustomer,
   SalesPolicySource.group => l10n.partialDeliverySourceGroup,
   SalesPolicySource.workspace => l10n.partialDeliverySourceWorkspace,
   SalesPolicySource.standard => l10n.partialDeliverySourceDefault,
+  SalesPolicySource.unknown => l10n.partialDeliverySourceUnknown(held.sourceWord ?? ''),
 };
 
 /// What a level that says nothing gets from the levels above it: "Inherited: stopped (customer group)"; only that it
 /// inherits while [above] is not known.
 String _inheritedText(AppLocalizations l10n, PartialDelivery? above) => switch (above) {
   null => l10n.partialDeliveryInherit,
-  PartialDelivery(allowed: true, :final source) =>
-    l10n.partialDeliveryInheritedAllowed(partialDeliverySourceText(l10n, source)),
-  PartialDelivery(:final source) => l10n.partialDeliveryInheritedStopped(partialDeliverySourceText(l10n, source)),
+  PartialDelivery(allowed: true) => l10n.partialDeliveryInheritedAllowed(partialDeliverySourceText(l10n, above)),
+  PartialDelivery() => l10n.partialDeliveryInheritedStopped(partialDeliverySourceText(l10n, above)),
 };
 
 /// The words of the three choices, as the menu holds them.

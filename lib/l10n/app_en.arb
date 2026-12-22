@@ -42226,6 +42226,15 @@
   "@orderDeliveryPartial": {
     "description": "an order of which a part of the goods was delivered; a chip and a filter of the order list"
   },
+  "orderDeliveryUnknown": "Unknown delivery state: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "At most {percent} is allowed on an order.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -43315,6 +43324,15 @@
   "partialDeliverySourceOrder": "order",
   "@partialDeliverySourceOrder": {
     "description": "the level that decides on partial delivery: the order"
+  },
+  "partialDeliverySourceUnknown": "unknown level: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   },
   "partialDeliverySourceWorkspace": "business",
   "@partialDeliverySourceWorkspace": {

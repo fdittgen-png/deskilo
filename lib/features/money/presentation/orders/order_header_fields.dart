@@ -290,8 +290,8 @@ class _OrderPartialDeliveryField implements _OrderHeaderField {
   }) => Consumer(
     builder: (context, ref, _) => header.type == OrderType.returnOrder || !MoneyViewData.gates(ref).goodsDeliveryOn
         ? const SizedBox.shrink()
-        // recorder-key-exempt: hands the callback on; the menu inside carries its key
         : OrderPartialDeliveryField(
+            key: const ValueKey('order-partial-delivery-field'),
             workspaceId: scope.workspaceId,
             subjectId: scope.subjectId,
             own: header.policies.partialDelivery,

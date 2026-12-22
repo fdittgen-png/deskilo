@@ -20,10 +20,15 @@ import '../quotes/quote_text.dart';
 import 'order_text.dart';
 import 'partial_delivery_field.dart';
 
-/// How much of the goods of [o] left, as a chip; null for an order that delivers none, or none yet.
-StatusChip? orderDeliveryChip(AppLocalizations l10n, CustomerOrder o) => switch (o.delivery?.state) {
+/// How much of an order's goods left, as a chip; null for an order that delivers none, or none yet. A state this app does
+/// not know is named by the server's own word.
+StatusChip? orderDeliveryChip(AppLocalizations l10n, OrderDelivery? delivery) => switch (delivery?.state) {
   OrderDeliveryState.partial => StatusChip(label: l10n.orderDeliveryPartial, tone: StatusTone.warn),
   OrderDeliveryState.complete => StatusChip(label: l10n.orderDeliveryComplete, tone: StatusTone.ok),
+  OrderDeliveryState.unknown => StatusChip(
+    label: l10n.orderDeliveryUnknown(delivery?.stateWord ?? ''),
+    tone: StatusTone.neutral,
+  ),
   OrderDeliveryState.none || null => null,
 };
 
@@ -72,7 +77,7 @@ class OrderBacklogView extends ConsumerWidget {
           b.reference,
           if (customer(b).isNotEmpty) customer(b),
           if (b.requestedOn case final day?) l10n.orderWantedBy(quoteDate(context, day)),
-          if (!b.line.partial.allowed) l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial.source)),
+          if (!b.line.partial.allowed) l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial)),
         ].join(' · ')),
         trailing: Text(_left(l10n, b)),
       ),
@@ -133,7 +138,7 @@ class OrderBacklogView extends ConsumerWidget {
       cell: (_, b) => Text(
         b.line.partial.allowed
             ? l10n.partialDeliveryAllow
-            : l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial.source)),
+            : l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial)),
         overflow: TextOverflow.ellipsis,
       ),
     ),

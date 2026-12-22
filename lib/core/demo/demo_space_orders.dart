@@ -11,9 +11,9 @@
 // #4623 SO5 -- the Demo delivers from orders too: four of the telephone
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
-import '../../features/money/domain/sales_policy.dart' show SalesPolicyScope;
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
+import 'data/demo_orders_domain.dart' show SalesPolicyScope;
 import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
 import 'data/fake_customer_order_story.dart' show DemoOrderActor;
 import 'data/fake_customer_orders.dart';
