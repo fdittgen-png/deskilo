@@ -41284,6 +41284,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestBlock => 'Block';
 
   @override
+  String get requestDecideFailed =>
+      'Your decision could not be saved. Try again.';
+
+  @override
   String get requestDecideYourself => 'Decide it yourself';
 
   @override
@@ -41338,6 +41342,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get requestWithdrawBody =>
       'Nothing changes, and nobody is asked any more. You can ask again later.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'The request could not be withdrawn. Try again.';
 
   @override
   String get requestWithdrawTitle => 'Withdraw this request?';

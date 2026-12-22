@@ -41651,6 +41651,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requestBlock => 'Blocca';
 
   @override
+  String get requestDecideFailed =>
+      'Non è stato possibile salvare la Sua decisione. Riprovi.';
+
+  @override
   String get requestDecideYourself => 'Decidere da sé';
 
   @override
@@ -41705,6 +41709,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get requestWithdrawBody =>
       'Non cambia nulla e nessuno viene più interpellato. Potrà chiederlo di nuovo più tardi.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'Non è stato possibile ritirare la richiesta. Riprovi.';
 
   @override
   String get requestWithdrawTitle => 'Ritirare questa richiesta?';

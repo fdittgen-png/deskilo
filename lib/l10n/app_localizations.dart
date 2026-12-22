@@ -64799,6 +64799,12 @@ abstract class AppLocalizations {
   /// **'Block'**
   String get requestBlock;
 
+  /// Said when the owner's decision on their own request failed for no reason the app can name
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision could not be saved. Try again.'**
+  String get requestDecideFailed;
+
   /// The owner's own request that nobody else can decide
   ///
   /// In en, this message translates to:
@@ -64876,6 +64882,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing changes, and nobody is asked any more. You can ask again later.'**
   String get requestWithdrawBody;
+
+  /// Said when taking a request back failed for no reason the app can name
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be withdrawn. Try again.'**
+  String get requestWithdrawFailed;
 
   /// Title of the question before a request is taken back
   ///

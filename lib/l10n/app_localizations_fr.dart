@@ -41763,6 +41763,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestBlock => 'Bloquer';
 
   @override
+  String get requestDecideFailed =>
+      'Votre décision n\'a pas pu être enregistrée. Réessayez.';
+
+  @override
   String get requestDecideYourself => 'Décider vous-même';
 
   @override
@@ -41817,6 +41821,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get requestWithdrawBody =>
       'Rien ne change, et plus personne n\'est sollicité. Vous pourrez refaire la demande plus tard.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'La demande n\'a pas pu être retirée. Réessayez.';
 
   @override
   String get requestWithdrawTitle => 'Retirer cette demande ?';
