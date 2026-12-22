@@ -1008,6 +1008,30 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 
 **Vedi anche:** [Elenco presenze](help:user.sessions.roster) · [Orario](help:user.sessions.timetable)
 
+<!-- anchor: user.sessions.room-hire -->
+### Noleggiare una sala per i propri clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista che prenota una sala per i propri clienti ne paga il prezzo. Lo legge prima di confermare e poi lo ritrova nella prenotazione.
+
+**Passaggi**
+
+1. Nell'elenco delle sale, tocchi **Prezzi di noleggio** su una sala e fissi quanto costa un'ora, una mezza giornata o una giornata, per tutti i professionisti o per uno di loro.
+2. Apra un professionista e tocchi **Scegli il cliente**: le sue sale sono fatturate a questo cliente. Senza non può prenotare una sala per i propri clienti.
+3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
+4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
+5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+
+**Da sapere**
+
+- Il prezzo è letto dal professionista e da chi può vedere le finanze. Chi gestisce solo i servizi legge che si applica un prezzo.
+- Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
+- Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
+- Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+
+**Vedi anche:** [Prenotare una sala](#prenotare-una-sala)
+
 <!-- anchor: user.sessions.requests.decide -->
 ### Richieste di partecipazione
 

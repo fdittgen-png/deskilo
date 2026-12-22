@@ -2794,6 +2794,29 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
 
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
 ### The category of a supplier bill
 
 **Audience:** Administrator · Owner
@@ -3344,6 +3367,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
 
 **How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
 **Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
 
@@ -4994,6 +5019,29 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 - If the connection drops, tap **Reserve** again: the room is reserved only once.
 
 **See also:** [Roster](help:user.sessions.roster) · [Timetable](help:user.sessions.timetable)
+
+### Hire a room for your own clients
+
+**Audience:** Administrator · Owner
+
+A practitioner who reserves a room for their own clients pays its price. They read it before they confirm and find it in the reservation afterwards.
+
+**Steps**
+
+1. Under **Session rooms**, tap **Hire prices** on a room and set what an hour, a half day or a day costs, for every practitioner or for one of them.
+2. Open a practitioner and tap **Choose the customer**: their rooms are invoiced to this customer. Without one they cannot reserve a room for their own clients.
+3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
+4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
+5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+
+**Good to know**
+
+- The price is read by the practitioner and by whoever may see the finances. Whoever only manages the services reads that a price applies.
+- The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
+- Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
+- When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+
+**See also:** [Reserve a room](help:user.sessions.reserve-room)
 
 ### Requests to join
 

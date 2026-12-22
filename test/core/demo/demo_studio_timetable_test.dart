@@ -4,7 +4,13 @@
 // places it twice a week in the studio, within her hours; the in-memory timetable starts from it. #3636 -- and once more on
 // the Tuesday of the week, for that date only.
 import 'package:deskilo/core/demo/data/demo_money.dart'
-    show demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoStudioClassId, demoStudioPilatesMatId, demoStudioYogaFlowId;
+    show
+        demoBrightonDeepTissueId,
+        demoBrightonPrivateLessonId,
+        demoBrightonRoomHire,
+        demoStudioClassId,
+        demoStudioPilatesMatId,
+        demoStudioYogaFlowId;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -107,7 +113,9 @@ void main() {
       final classes = {for (final s in services) if (s.session.offeredAs == ServiceOffer.klass) s.id};
       expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId});
       // #5348 -- the massage and the private lesson the desk hands from one practitioner to another
-      expect({for (final s in services) s.id}.difference(classes), {demoBrightonDeepTissueId, demoBrightonPrivateLessonId});
+      // and what the rooms practitioners hire are invoiced as, which nobody books
+      expect({for (final s in services) s.id}.difference(classes),
+          {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoBrightonRoomHire.id});
     });
 
     test('its week is five classes with Dalia in Studio A, within her hours: 52 places', () {

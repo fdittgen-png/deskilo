@@ -2922,6 +2922,30 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](#was-der-raum-schuldet-zu-zahlen) · [Lieferantensalden](#lieferantensalden)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Eine Lieferung erfassen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekommen ist, und sie im Lager haben.
+
+**Schritte**
+
+1. Öffnen Sie die gesendete Bestellung und tippen Sie auf **Wareneingang erfassen**.
+2. Kam alles wie bestellt, prüfen Sie den Tag unter **Angekommen am** und tippen Sie auf **Lieferung erfassen**. Das ist alles.
+3. Wenn nicht, tippen Sie auf **Etwas ist anders**. Jede Zeile zeigt, was bestellt wurde; geben Sie unter **Angekommen** ein, was kam, und unter **Abgelehnt**, was Sie davon abgelehnt haben, mit dem Grund.
+4. Für einen anderen Platz, eine Charge oder andere Kosten einer Zeile tippen Sie auf **Anderer Platz, andere Charge oder Kosten**.
+
+**Gut zu wissen**
+
+- Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
+- **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
+- **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
+- Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
+- Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
+
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
 
@@ -3496,6 +3520,8 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
 
 **Wie die Ware übergeben wird und wohin sie geht.** Sind Warenlieferungen eingeschaltet, sagen Angebot und Auftrag, wie die Ware übergeben wird: wie sie steht, an der Theke, zur Abholung durch den Kunden oder als Lieferung an eine Adresse. Ein neues Dokument übernimmt, was in den Einstellungen unter **Übergabe der Ware bei neuen Angeboten und Aufträgen** steht; ein Thekenauftrag wird an der Theke übergeben. Für eine Lieferung wählen Sie eine Adresse des Kunden: seine eigene oder eine aus seinem Datensatz. Das Dokument behält diese Adresse so, wie sie bei der Auswahl war, auch wenn der Datensatz sich später ändert. Ein Auftrag über zu liefernde Ware wird nur mit einer Adresse bestätigt; die Auftragsbestätigung druckt beides, und ein Auftrag aus einem Angebot übernimmt beides. Geht die Ware in ein anderes Land als das des Kunden, warnt die Seite: Die MwSt. bleibt die des Kunden, ebenso die Adresse auf der Rechnung.
+
+**Eine Zeile, die woandershin geht, der Transporteur und seine Sendungsnummer.** In einem Dokument, das geliefert wird, kann jede Warenzeile unter **Lieferadresse dieser Zeile** eine andere Adresse des Kunden nennen; eine Zeile ohne eigene Adresse geht mit dem Dokument. Eine Lieferung geht an eine Adresse, deshalb ordnet das Lieferfenster die Zeilen nach Adresse und erfasst für jede eine Lieferung. Eine Lieferung behält die Adresse, an die sie ging, auch wenn sich der Kundendatensatz später ändert. Ist die Ware unterwegs, nimmt **Transporteur und Sendungsnummer** an der Lieferung den Namen des Transporteurs und die Nummer auf, beides lässt sich später ändern oder leeren; der Verlauf des Auftrags zeigt es. Der Lieferschein druckt die Adresse, den Transporteur und die Nummer.
 
 **In Teilen oder vollständig geliefert.** Teillieferungen sind erlaubt, bis Sie etwas anderes sagen. Sperren Sie sie für das ganze Unternehmen in den Einstellungen unter **Aufträge in Teilen liefern**, oder wählen Sie **Teillieferung** bei einer Kundengruppe, einem Kunden, einem Auftrag oder einer seiner Zeilen: **Erlaubt**, **Gesperrt: nur vollständig** oder übernommen. Die nächstliegende Angabe gilt: die Zeile vor dem Auftrag, der Auftrag vor dem Kunden, der Kunde vor seiner Gruppe, die Gruppe vor dem Unternehmen; eine übernommene Wahl nennt ihre Herkunft, zum Beispiel „Übernommen: gesperrt (Kundengruppe)“. Ist eine Zeile gesperrt, füllt **Liefern** alles ein, was von ihr offen ist, sperrt die Menge und sagt, warum. Ist nur diese Zeile gesperrt, können Sie sie für eine spätere Lieferung zurücklassen; ist der Auftrag selbst gesperrt, geht alles Offene zusammen hinaus, außer den Zeilen, die Teile erlauben. Was beim Auftrag und seinen Zeilen steht, ist mit der Bestätigung fest; was Kunde, Gruppe und Unternehmen sagen, wird am Tag der Lieferung gelesen. Kunden und Gruppen stellt ein, wer die Rechnungskunden verwaltet.
 
@@ -5248,6 +5274,30 @@ Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort e
 - Bricht die Verbindung ab, tippen Sie erneut auf **Reservieren**: Der Raum wird nur einmal reserviert.
 
 **Siehe auch:** [Teilnehmerliste](#teilnehmerliste) · [Stundenplan](#stundenplan)
+
+<!-- anchor: user.sessions.room-hire -->
+### Einen Raum für eigene Kunden mieten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis. Sie liest ihn, bevor sie bestätigt, und findet ihn danach in der Reservierung.
+
+**Schritte**
+
+1. Tippen Sie unter den Räumen bei einem Raum auf **Mietpreise** und legen Sie fest, was eine Stunde, ein halber Tag oder ein Tag kostet, für alle Fachkräfte oder für eine davon.
+2. Öffnen Sie eine Fachkraft und tippen Sie auf **Kunden wählen**: Ihre Räume stehen auf den Rechnungen dieses Kunden. Ohne ihn kann sie keinen Raum für eigene Kunden reservieren.
+3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
+4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
+5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+
+**Gut zu wissen**
+
+- Den Preis lesen die Fachkraft und wer die Finanzen sehen darf. Wer nur die Leistungen verwaltet, liest, dass ein Preis gilt.
+- Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
+- Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
+- Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+
+**Siehe auch:** [Raum reservieren](#raum-reservieren)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Teilnahmeanfragen

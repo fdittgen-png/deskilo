@@ -41,6 +41,19 @@ enum RoomReservationState {
   static RoomReservationState of(String? wire) => values.where((s) => s.wire == wire).firstOrNull ?? reserved;
 }
 
+/// Who made or last moved a reservation: by name, and whether they acted for the business rather than as its practitioner.
+@immutable
+class RoomActor {
+  const RoomActor({required this.name, required this.business});
+
+  /// The person [r] names; null when the server names nobody.
+  static RoomActor? read(JsonReader? r) =>
+      r == null ? null : RoomActor(name: r.stringOr('name'), business: r.boolOr('business', fallback: false));
+
+  final String name;
+  final bool business;
+}
+
 /// What a hold is, for whom it is and what for: known only to whom it is for and to whoever manages the services.
 @immutable
 class RoomHoldDetails {
@@ -53,6 +66,8 @@ class RoomHoldDetails {
     this.practitionerId,
     this.practitioner = '',
     this.note = '',
+    this.madeBy,
+    this.movedBy,
   });
 
   final String reservationId;
@@ -68,6 +83,12 @@ class RoomHoldDetails {
   final String? practitionerId;
   final String practitioner;
   final String note;
+
+  /// Who reserved it, and who moved it last; null where the server names nobody, and for one never moved.
+  final RoomActor? madeBy, movedBy;
+
+  /// Whether the business had the last word on its time: its practitioner then cancels it for nothing.
+  bool get setByBusiness => (movedBy ?? madeBy)?.business ?? false;
 
   /// Whether a session of [practitioner] running from [from] to [to] is given inside it: held for the business's
   /// sessions, approved, and around the whole session.
@@ -112,6 +133,8 @@ class RoomHold {
               practitionerId: r.stringOrNull('practitioner_id'),
               practitioner: r.stringOr('practitioner'),
               note: r.stringOr('note'),
+              madeBy: RoomActor.read(r.objectOrNull('made_by')),
+              movedBy: RoomActor.read(r.objectOrNull('moved_by')),
             ),
     );
   }
@@ -224,6 +247,7 @@ class RoomReservationAnswer {
     this.startsAt,
     this.endsAt,
     this.sessionsLeft = 0,
+    this.lateCharge = false,
   });
 
   /// The answer of the three commands, and of `session_request_outcome`.
@@ -235,6 +259,7 @@ class RoomReservationAnswer {
       startsAt: r.dateTimeOrNull('starts_at'),
       endsAt: r.dateTimeOrNull('ends_at'),
       sessionsLeft: r.intOrNull('sessions_left') ?? 0,
+      lateCharge: r.boolOr('late_charge', fallback: false),
     );
   }
 
@@ -246,6 +271,9 @@ class RoomReservationAnswer {
 
   /// How many sessions given inside a cancelled reservation stay on the timetable.
   final int sessionsLeft;
+
+  /// Whether cancelling it that late costs its practitioner a share of its price.
+  final bool lateCharge;
 
   /// Whether somebody else still decides on it.
   bool get pending => state == RoomReservationState.requested;

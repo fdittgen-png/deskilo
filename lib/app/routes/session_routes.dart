@@ -13,6 +13,7 @@ import '../../features/sessions/presentation/appointment_book_button.dart' show 
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
 import '../../features/sessions/presentation/session_customers_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
+import '../../features/sessions/presentation/session_my_rooms_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
 import '../../features/sessions/presentation/session_roster_day_screen.dart';
@@ -106,6 +107,15 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
     builder: (context, state) => SessionRosterDayScreen(
       initialDay: plannerDayOf(state.uri.queryParameters[_dayParam]),
+    ),
+  ),
+  // a practitioner's own rooms: the server answers each reader their own reservations and refuses who has none to read
+  GoRoute(
+    path: Routes.sessionMyRooms,
+    redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.sessions])),
+    builder: (context, state) => SessionMyRoomsScreen(
+      reservationId: state.uri.queryParameters[SessionMyRoomsScreen.reservationQuery],
+      at: DateTime.tryParse(state.uri.queryParameters[SessionMyRoomsScreen.atQuery] ?? ''),
     ),
   ),
   // the studio's customers: the desk reads every one, a practitioner their own (the server scopes the read)

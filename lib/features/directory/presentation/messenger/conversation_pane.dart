@@ -128,12 +128,10 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
     _loan = null;
     final before = loan?.before;
     if (before == null || loan!.account != account) return;
-    final (active, host) = (_active, loan.host);
+    final active = _active;
     unawaited(Future.microtask(() {
       try {
-        host == null
-            ? active.activate(before)
-            : active.activateConnected(before, host);
+        active.giveBack(before, account: account, source: loan.host);
       } on Exception catch (e, st) {
         // The app itself closed with the thread shown: nothing to give
         // back to.

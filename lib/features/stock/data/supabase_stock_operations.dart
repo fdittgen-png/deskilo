@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/exact_quantity_read.dart';
 import '../domain/stock_operations.dart';
 import 'stock_rpc.dart';
 
@@ -147,7 +148,7 @@ class SupabaseStockOperations implements StockOperations {
           for (final raw in r.list('lots'))
             _lot(JsonReader.of(raw, context: 'stock_fefo_proposal_v1.lots')),
         ],
-        short: ExactQuantity.parse(r.string('short')),
+        short: r.exactQuantity('short'),
       );
     });
   }
@@ -157,8 +158,8 @@ class SupabaseStockOperations implements StockOperations {
     lotCode: r.stringOrNull('lot_code'),
     expiresOn: r.stringOrNull('expires_on'),
     expired: r.boolOr('expired', fallback: false),
-    available: ExactQuantity.parse(r.string('available')),
-    take: ExactQuantity.parse(r.string('take')),
+    available: r.exactQuantity('available'),
+    take: r.exactQuantity('take'),
   );
 
   Future<StockCommandResult> _command(String rpc, Map<String, Object?> params) async {

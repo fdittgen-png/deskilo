@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What may have a rate card: every level of the business with its offices, tables and seats, and the rooms practitioners
+// hire. Read by the page of the rate cards and by a room's own card, so both name a place and its prices alike.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../features/money/domain/space_rental.dart';
+import '../../features/plan/providers/floor_plan_providers.dart';
+import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
+import 'rate_card_access.dart';
+
+/// What a rate card is for: the place, its name, where it sits, and the place it may take its prices from.
+typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
+
+/// The rooms practitioners hire, and the practitioners who may have a price of their own.
+typedef HiredRooms = ({List<RentablePlace> rooms, List<({String id, String name})> practitioners});
+
+const HiredRooms _noRooms = (rooms: [], practitioners: []);
+
+/// The studio's rooms in use, for whoever prices them (the server asks the same: the services and the finances); none while
+/// rooms are not hired out.
+final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>((ref, workspaceId) async {
+  if (!pricesHiredRooms(ref.watch(enabledFeaturesSyncProvider).contains, ref.watch(myPermissionsProvider))) return _noRooms;
+  final rooms = await ref.watch(sessionRoomsProvider(workspaceId).future);
+  final practitioners = await ref.watch(sessionPractitionersProvider(workspaceId).future);
+  final places = {for (final p in await ref.watch(rentablePlacesProvider.future)) p.place.id: p};
+  return (
+    rooms: [
+      for (final r in rooms)
+        if (!r.retired)
+          (
+            place: (kind: RentalPlaceKind.sessionRoom, id: r.id),
+            name: r.name,
+            path: r.name,
+            parent: switch (places[r.place?.id]) {
+              final at? => (place: at.place, name: at.path),
+              null => null,
+            },
+          ),
+    ],
+    practitioners: [
+      for (final p in practitioners)
+        if (!p.retired) (id: p.id, name: p.displayName),
+    ],
+  );
+});
+
+/// Every level of the business, its offices, their tables and their seats, in the plan's order.
+final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
+  final levels = await ref.watch(levelsProvider.future);
+  final out = <RentablePlace>[];
+  for (final level in levels) {
+    final plan = await ref.watch(floorPlanProvider(level.id).future);
+    final levelPlace = (kind: RentalPlaceKind.level, id: level.id);
+    out.add((place: levelPlace, name: level.name, path: level.name, parent: null));
+    for (final office in plan.offices) {
+      final officePlace = (kind: RentalPlaceKind.office, id: office.id);
+      final officePath = '${level.name} › ${office.name}';
+      out.add((place: officePlace, name: office.name, path: officePath, parent: (place: levelPlace, name: level.name)));
+      for (final desk in plan.desksOf(office.id)) {
+        final deskPlace = (kind: RentalPlaceKind.desk, id: desk.id);
+        final deskPath = '$officePath › ${desk.name}';
+        out.add((place: deskPlace, name: desk.name, path: deskPath, parent: (place: officePlace, name: office.name)));
+        for (final seat in plan.seatsOf(desk.id)) {
+          out.add((
+            place: (kind: RentalPlaceKind.seat, id: seat.id),
+            name: seat.name,
+            path: '$deskPath › ${seat.name}',
+            parent: (place: deskPlace, name: desk.name),
+          ));
+        }
+      }
+    }
+  }
+  return out;
+});

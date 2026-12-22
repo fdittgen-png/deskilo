@@ -113,6 +113,15 @@ const demoBrightonClasses = [
   ),
 ];
 
+/// The service of the studio's catalogue a hired room is invoiced as.
+const demoBrightonRoomHire = ServiceItem(
+  id: 'demo-studio-room-hire',
+  workspaceId: demoStudioSpaceId,
+  name: 'Room hire',
+  priceCents: 0,
+  active: true,
+);
+
 /// Studio Brighton's two appointments, in pence, each an hour on the hour: a deep-tissue massage in the treatment room,
 /// which Emil gives, and a private lesson in a studio room, which Dalia and Emil give. The desk hands one from Emil to
 /// Dalia: the lesson she gives, never the massage she does not.

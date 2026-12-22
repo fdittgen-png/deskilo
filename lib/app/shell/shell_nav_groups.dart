@@ -122,6 +122,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       operations: [
         _bookClass,
         'drawer-session-roster',
+        'drawer-session-my-rooms',
         'drawer-session-customers',
         'drawer-session-planner',
         'drawer-session-timetable',

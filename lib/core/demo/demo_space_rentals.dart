@@ -12,10 +12,22 @@ import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
+import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
 import 'seed/demo_space_seed.dart';
 
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
+
+/// Studio Brighton's rate cards, in pence: one price an hour for each room it hires out.
+final demoStudioRates = <PriceRuleLine>[
+  for (final (room, price) in const [(demoTreatmentRoomId, 1800), (demoStudioARoomId, 3000)])
+    PriceRuleLine(
+      id: 'demo-rate-$room',
+      place: (kind: RentalPlaceKind.sessionRoom, id: room),
+      unit: PriceUnit.hour,
+      priceMinor: price,
+    ),
+];
 
 final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rentals');
 
@@ -38,6 +50,10 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
             seats: DemoSpace.studioSeats,
           ),
         );
+      }
+      if (key.id == demoStudioSpaceId) {
+        // the rooms the studio hires out to the practitioners who give their own classes there
+        rentals.prices.addAll([for (final line in demoStudioRates) (workspaceId: key.id, line: line)]);
       }
       return rentals;
     });

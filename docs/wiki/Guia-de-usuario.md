@@ -2922,6 +2922,30 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 
 **Véase también:** [Lo que debe el espacio: Por pagar](#lo-que-debe-el-espacio-por-pagar) · [Saldos de proveedores](#saldos-de-proveedores)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Registrar una entrega
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en existencias.
+
+**Pasos**
+
+1. Abra el pedido enviado y toque **Registrar una entrega**.
+2. Si todo llegó como se pidió, compruebe el día en **Llegó el** y toque **Registrar la entrega**. Eso es todo.
+3. Si no, toque **Algo es diferente**. Cada línea muestra lo que se pidió; introduzca en **Llegado** lo que llegó y en **Rechazado** lo que rechazó de ello, con el motivo.
+4. Para otro lugar, un lote u otro coste de una línea, toque **Otro lugar, lote o coste**.
+
+**Conviene saber**
+
+- Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
+- **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
+- **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
+- Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
+- Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
 
@@ -3496,6 +3520,8 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
 
 **Cómo se entrega la mercancía y adónde va.** Con las entregas de mercancía activadas, un presupuesto y un pedido dicen cómo se entrega la mercancía: tal como está, en el mostrador, recogida por el cliente o enviada a una dirección. Un documento nuevo toma lo que dice **Entrega de la mercancía en presupuestos y pedidos nuevos** en los ajustes; un pedido de mostrador se entrega en el mostrador. Para un envío elige una dirección del cliente: la suya o una guardada en su ficha. El documento conserva esa dirección tal como era al elegirla, aunque la ficha cambie después. Un pedido de mercancía por enviar solo se confirma con una dirección; la confirmación imprime ambas cosas, y un pedido hecho de un presupuesto toma las dos. Si la mercancía va a un país distinto del del cliente, la página avisa: el IVA sigue siendo el del cliente, igual que la dirección de la factura.
+
+**Una línea que va a otro lugar, el transportista y su número de seguimiento.** En un documento con envío, cada línea de mercancía puede nombrar otra dirección del cliente en **Dirección de entrega de esta línea**; una línea que no nombra ninguna va con el documento. Una entrega va a una sola dirección, así que la ventana de entrega agrupa las líneas por dirección y registra una entrega para cada una. Una entrega conserva la dirección a la que fue, aunque la ficha del cliente cambie después. Cuando la mercancía ha salido, **Transportista y número de seguimiento** en la entrega recoge el nombre del transportista y el número, que puede cambiar o vaciar más tarde; el historial del pedido lo muestra. El albarán imprime la dirección, el transportista y el número.
 
 **Entregado por partes o entero.** La entrega parcial está permitida mientras no diga otra cosa. Impídala para toda la empresa en los ajustes, en **Entregar los pedidos por partes**, o elija **Entrega parcial** en un grupo de clientes, un cliente, un pedido o una de sus líneas: **Permitida**, **No permitida: entrega completa** o heredado. Vale lo más cercano: la línea antes que el pedido, el pedido antes que el cliente, el cliente antes que su grupo, el grupo antes que la empresa; una elección heredada dice de dónde viene, por ejemplo «Heredado: no permitida (grupo de clientes)». Cuando una línea no la permite, **Entregar** pone todo lo que queda de ella, bloquea la cantidad y dice por qué. Si solo es esa línea, puede dejarla para una entrega posterior; si es el propio pedido, todo lo pendiente sale junto, salvo las líneas que permiten partes. Lo que dicen el pedido y sus líneas queda fijado con la confirmación; lo que dicen el cliente, su grupo y la empresa se lee el día de la entrega. Los clientes y los grupos los ajusta quien gestiona los clientes de facturación.
 
@@ -5248,6 +5274,30 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 - Si se corta la conexión, toque de nuevo **Reservar**: la sala se reserva una sola vez.
 
 **Véase también:** [Lista de asistencia](#lista-de-asistencia) · [Horario](#horario)
+
+<!-- anchor: user.sessions.room-hire -->
+### Alquilar una sala para sus propios clientes
+
+**Público:** Administrador/a · Propietario
+
+Un profesional que reserva una sala para sus propios clientes paga su precio. Lo lee antes de confirmar y lo encuentra después en la reserva.
+
+**Pasos**
+
+1. En la lista de salas, toque **Precios de alquiler** en una sala y fije lo que cuesta una hora, medio día o un día, para todos los profesionales o para uno de ellos.
+2. Abra un profesional y toque **Elegir el cliente**: sus salas se facturan a ese cliente. Sin él no puede reservar una sala para sus propios clientes.
+3. Cuando un profesional reserva una sala para **Clientes propios del profesional**, el formulario muestra el precio, cómo se calcula y hasta cuándo la cancelación es gratuita. No se envía nada antes de haber leído el precio.
+4. Toque la reserva para leer su precio, lo cobrado y la factura. **Cancelar la reserva** dice primero lo que cuesta cancelar.
+5. Un profesional que no ve la lista de asistencia abre **Mis salas** desde el menú o desde el calendario de **Yo**.
+
+**Conviene saber**
+
+- El precio lo leen el profesional y quien puede ver las finanzas. Quien solo gestiona los servicios lee que se aplica un precio.
+- El precio se guarda al reservar: cambiar los precios después no lo cambia. Si cambia mientras el formulario está abierto, mire primero el nuevo.
+- Cancelar demasiado tarde cuesta la parte que fijó la empresa. No cuesta nada cuando cancela la empresa, o cuando ella misma reservó o movió la sala.
+- Cuando la empresa reserva una sala para un profesional o mueve su reserva, se le avisa. El aviso nombra la sala y la hora, no el precio, y abre la reserva.
+
+**Véase también:** [Reservar una sala](#reservar-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Solicitudes para unirse

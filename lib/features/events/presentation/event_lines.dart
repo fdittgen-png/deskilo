@@ -17,6 +17,7 @@ import '../domain/workspace_event.dart';
 import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
 import 'event_session_request_line.dart';
+import 'event_session_room_line.dart';
 import 'event_stock_low_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
@@ -171,6 +172,7 @@ String eventLine(
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
     (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
+    (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => sessionRoomNoticeLine(l10n, event, format),
     (EventType.sessionRequestAccepted || EventType.sessionRequestDeclined || EventType.sessionJoinRequest, _) =>
       sessionRequestLine(l10n, event, actor),
     _ => _otherLine(l10n, event, actor, names, currency, target),

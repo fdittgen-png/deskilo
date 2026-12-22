@@ -338,7 +338,7 @@ final class DefaultWorkspaceIdProvider
 }
 
 String _$defaultWorkspaceIdHash() =>
-    r'a758ea172e4c2257a47114a62102d26868bb6062';
+    r'e3c6fbf697ba4ee9bb2a86f6493956f2ce20a577';
 
 /// The user-checked default profile (#322); null = none. Radio
 /// semantics: checking one replaces the previous; re-checking the
