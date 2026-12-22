@@ -16,6 +16,7 @@ import '../../domain/purchase_order_receipt.dart';
 import 'purchase_labels.dart';
 
 /// The window width from which a line stands as one row.
+// content-fit: the item's words and its two quantity fields side by side
 const double _rowFrom = 768;
 
 /// The width of a quantity field in a row.
@@ -49,7 +50,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([fields['line-$n'], fields['rejected-$n']]),
       builder: (context, _) {
-        final wide = MediaQuery.sizeOf(context).width >= _rowFrom;
+        final wide = MediaQuery.sizeOf(context).width >= _rowFrom; // content-fit: the item beside its two fields
         final content = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

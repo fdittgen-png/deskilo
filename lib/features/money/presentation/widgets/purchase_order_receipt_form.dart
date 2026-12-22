@@ -7,7 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/write_may_be_saved.dart';
+import '../../../../core/backend/write_may_be_saved.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/help/help_anchors_money.dart';
 import '../../../../core/help/help_dot.dart';
@@ -16,7 +16,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -24,6 +23,7 @@ import '../../application/purchase_order_commands.dart';
 import '../../domain/purchase_match.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
+import '../../providers/business_day_provider.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'delivery_outcome_check.dart';
@@ -33,44 +33,9 @@ import 'purchase_order_receipt_line.dart';
 /// What a field that is not a quantity reads as: below zero, so its line is refused.
 final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
 
-/// Opens the form that records a delivery of [order]. The stock side is read first, so the form opens with the places,
-/// the variants and what each item asks for.
-Future<void> showPurchaseOrderReceiptForm(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required PurchaseOrder order,
-}) async {
-  final scope = ProviderScope.containerOf(context, listen: false);
-  final put = await ref
-      .read(purchaseOrderStockSeamProvider)
-      ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
-  if (!context.mounted) return;
-  final form = _ReceiptForm(
-    scope: scope,
-    l10n: context.l10n,
-    format: appFormatOf(context),
-    workspaceId: workspaceId,
-    order: order,
-    put: put,
-  );
-  await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: context.l10n.purchaseOrderReceiveTitle(purchaseOrderNumberText(context.l10n, order)),
-      submitLabel: context.l10n.purchaseOrderReceiveSubmit,
-      submitKey: const ValueKey('purchase-order-receive-confirm'),
-      onDispose: form.dispose,
-      validate: form.validate,
-      onSubmit: form.submit,
-      builder: form.build,
-    ),
-  );
-}
-
 /// The delivery being entered: its fields, what they come to, and how it is recorded.
-class _ReceiptForm {
-  _ReceiptForm({
+class PurchaseOrderReceiptForm {
+  PurchaseOrderReceiptForm._({
     required this.scope,
     required this.l10n,
     required this.format,
@@ -81,14 +46,48 @@ class _ReceiptForm {
          for (final l in order.lines)
            if (l.remaining > ExactQuantity.zero) l,
        ] {
-    final now = scope.read(clockProvider).now();
-    today = DateTime(now.year, now.month, now.day);
+    today = scope.read(businessDayProvider);
     day = (date: today, problem: null);
     fields = FormControllers({
       // what is left, exactly, in the member's format; read back by the same exact seam
       for (final l in lines) 'line-${l.lineNo}': format.quantity(l.remaining, grouped: false),
     });
     linesOpen = put?.opensLines ?? false;
+  }
+
+  /// Opens the form that records a delivery of [order]. The stock side is read first, so the form opens with the places,
+  /// the variants and what each item asks for.
+  static Future<void> show(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required PurchaseOrder order,
+  }) async {
+    final scope = ProviderScope.containerOf(context, listen: false);
+    final put = await ref
+        .read(purchaseOrderStockSeamProvider)
+        ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
+    if (!context.mounted) return;
+    final form = PurchaseOrderReceiptForm._(
+      scope: scope,
+      l10n: context.l10n,
+      format: appFormatOf(context),
+      workspaceId: workspaceId,
+      order: order,
+      put: put,
+    );
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: context.l10n.purchaseOrderReceiveTitle(purchaseOrderNumberText(context.l10n, order)),
+        submitLabel: context.l10n.purchaseOrderReceiveSubmit,
+        submitKey: const ValueKey('purchase-order-receive-confirm'),
+        onDispose: form.dispose,
+        validate: form.validate,
+        onSubmit: form.submit,
+        builder: form.build,
+      ),
+    );
   }
 
   /// The app's providers, not the page under the sheet, which may be built again while the sheet is open.
@@ -101,8 +100,13 @@ class _ReceiptForm {
   /// The stock's part of the form; null where nothing is put into stock.
   final ReceiptPutAway? put;
 
+  /// The field of the note.
+  static const _note = 'note';
+
   /// The lines something is still to come of.
   final List<PurchaseOrderLine> lines;
+
+  /// The business's day: no delivery arrived later.
   late final DateTime today;
   late final FormControllers fields;
   late DateRead day;
@@ -150,7 +154,7 @@ class _ReceiptForm {
   PurchaseOrderReceiptDraft _draft() => PurchaseOrderReceiptDraft(
     order: order,
     receivedOn: day.date ?? today,
-    note: fields.text('note'),
+    note: fields.text(_note),
     quantities: {for (final l in lines) l.lineNo: _accepted(l)},
     rejected: {for (final l in lines) l.lineNo: ?_rejectionOf(l)},
   );
@@ -161,7 +165,7 @@ class _ReceiptForm {
     final dayProblem = day.problem;
     final inLines = {
       if (lines.isNotEmpty &&
-          draft.problemsOn(scope.read(clockProvider).now()).contains(PurchaseOrderReceiptProblem.nothing))
+          draft.problemsOn(today).contains(PurchaseOrderReceiptProblem.nothing))
         'line-${lines.first.lineNo}': l10n.purchaseOrderReceiveNothing,
       for (final l in lines) ..._lineErrors(l),
       ...?put?.validate(l10n, draft.quantities),
@@ -288,8 +292,8 @@ class _ReceiptForm {
     ],
     AppTextField(
       key: const ValueKey('purchase-order-receive-note'),
-      controller: fields['note'],
-      fieldKey: 'note',
+      controller: fields[_note],
+      fieldKey: _note,
       label: l10n.purchaseOrderReceiveNote,
       maxLength: TextLimits.goodsReceiptNote,
     ),

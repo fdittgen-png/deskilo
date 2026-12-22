@@ -92,13 +92,13 @@ extension PutAwayForm on PutAwayDraft {
     final place = sharedPlace;
     return l10n.stockPutAwayUsual(
       place != null ? 'one' : (parts.any((p) => placeOf(p) == null) ? 'none' : 'own'),
-      this.context.places.where((p) => p.id == place).firstOrNull?.code ?? '',
+      context.places.where((p) => p.id == place).firstOrNull?.code ?? '',
       parts.every((p) => p.cost == PutAwayCostChoice.order) ? 'order' : 'unknown',
     );
   }
 
   /// The check of a put-away that may be saved.
-  List<Widget> _check() => [if (mayBeSaved) PutAwayOutcomeCheck(workspaceId: this.context.workspaceId, order: order)];
+  List<Widget> _check() => [if (mayBeSaved) PutAwayOutcomeCheck(workspaceId: context.workspaceId, order: order)];
 
   /// The one place of the whole delivery; with a single place there is nothing to choose.
   List<Widget> _wholePlace(BuildContext context, VoidCallback refresh) {
@@ -128,7 +128,7 @@ extension PutAwayForm on PutAwayDraft {
   /// That line [lineNo] is no stock item: named, never dropped.
   List<Widget> _notStock(AppLocalizations l10n, int lineNo) => [
     for (final l in lines)
-      if (l.lineNo == lineNo && !this.context.items.containsKey(lineNo))
+      if (l.lineNo == lineNo && !context.items.containsKey(lineNo))
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Text(l10n.stockPutAwayNotStock(l.description), key: ValueKey('putaway-$lineNo-not-stock')),

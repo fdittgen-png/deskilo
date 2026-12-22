@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_order_receipt_form.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -25,10 +26,12 @@ import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/purchase_orders_app.dart';
@@ -233,6 +236,37 @@ void main() {
     await _tap(tester, 'putaway-1-different');
     expect(find.text(_en.stockPutAwayCostForeign('USD', 'EUR')), findsOneWidget);
     expect(find.text(_en.stockPutAwayCost), findsOneWidget);
+  });
+
+  testWidgets('a business that keeps no stock is offered no place and no switch, and one press records the delivery', (tester) async {
+    final w = await _world(_threeItems);
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          appFormatProvider.overrideWithValue(const AppFormat(locale: 'en_GB', currencyCode: 'EUR')),
+          supplierRepositoryProvider.overrideWithValue(w.suppliers),
+          purchaseOrderRepositoryProvider.overrideWithValue(w.repo),
+          clockProvider.overrideWithValue(FixedClock(_today)),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Consumer(
+            builder: (context, ref, _) => TextButton(
+              key: const ValueKey('open'),
+              onPressed: () => PurchaseOrderReceiptForm.show(context, ref, workspaceId: 'ws-1', order: w.repo.orders.single),
+              child: const Icon(Icons.add),
+            ),
+          ),
+        ),
+      ),
+    );
+    await _tap(tester, 'open');
+    expect(find.text(_en.purchaseOrderReceiveUsual), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-order-receive-also')), findsNothing);
+    await _tap(tester, 'purchase-order-receive-confirm');
+    expect(w.repo.receipts.single.lines.values.map((q) => q.text), ['6', '2', '12']);
   });
 
   testWidgets('three lines whose home place is MAIN are recorded with one press: 6, 2 and 12 are in MAIN', (tester) async {

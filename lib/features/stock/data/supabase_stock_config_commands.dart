@@ -197,7 +197,7 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
   /// The home place of each of [rows] that has one, by its id.
   static Map<String, String> _homesOf(List<Object?> rows, String table) => {
     for (final r in [for (final row in rows) JsonReader.of(row, context: table)])
-      if (r.stringOrNull('home_location_id') case final home?) r.string('id'): home,
+      r.string('id'): ?r.stringOrNull('home_location_id'),
   };
 
   @override

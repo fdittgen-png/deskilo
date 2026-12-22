@@ -69,7 +69,7 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
           OutlinedButton.icon(
             key: ValueKey('purchase-order-receive-${order.reference}'),
             onPressed: () =>
-                showPurchaseOrderReceiptForm(context, ref, workspaceId: workspaceId, order: order),
+                PurchaseOrderReceiptForm.show(context, ref, workspaceId: workspaceId, order: order),
             icon: const Icon(Icons.inventory_2_outlined),
             label: Text(l10n.purchaseOrderReceive),
           ),

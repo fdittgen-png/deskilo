@@ -7,7 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
-import '../../../core/data/write_may_be_saved.dart';
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';

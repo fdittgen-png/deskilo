@@ -8,8 +8,8 @@
 // field.
 import 'dart:convert';
 
+import 'package:deskilo/core/backend/write_may_be_saved.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/data/write_may_be_saved.dart';
 import 'package:deskilo/features/stock/data/supabase_stock_receiving_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';

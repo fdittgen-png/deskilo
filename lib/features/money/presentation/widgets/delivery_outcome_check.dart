@@ -71,12 +71,14 @@ class _DeliveryOutcomeCheckState extends ConsumerState<DeliveryOutcomeCheck> {
   /// What was found, or that the order could not be read.
   List<Widget> _found(BuildContext context) {
     final orders = ref.watch(purchaseOrdersProvider(widget.workspaceId));
-    if (orders.error case final error?) return [
+    if (orders.error case final error?) {
+      return [
         KeyedSubtree(
           key: ValueKey('${widget.keyName}-order-failed'),
           child: ReadFailureBanner(error: error, onRetry: _check, retryKey: ValueKey('${widget.keyName}-order-retry')),
         ),
       ];
+    }
     final order = orders.value?.where((o) => o.id == widget.order.id).firstOrNull;
     if (orders.isLoading || order == null) return const [LinearProgressIndicator()];
     return [
