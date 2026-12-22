@@ -135,6 +135,10 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
   /// A field was edited: what was said under it no longer holds.
   void _edited(String key) => setState(() => _errors = {..._errors}..remove(key));
 
+  /// One text field that only a site's form has.
+  Widget _own(ValueKey<String> widgetKey, String key, String label) =>
+      AppTextField(key: widgetKey, controller: _fields[key], label: label);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -163,18 +167,10 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
                   slots: PartySlots(belowVat: Text(l10n.siteRegistrationHint, style: hint)),
                 ),
                 const FormGap(),
-                AppTextField(
-                  key: const ValueKey('site-legal'),
-                  controller: _fields[_legal],
-                  label: l10n.siteLegalId,
-                ),
+                _own(const ValueKey('site-legal'), _legal, l10n.siteLegalId),
                 if (ownEntity) ...[
                   const FormGap(),
-                  AppTextField(
-                    key: const ValueKey('site-exemption'),
-                    controller: _fields[_exemption],
-                    label: l10n.siteExemptionReason,
-                  ),
+                  _own(const ValueKey('site-exemption'), _exemption, l10n.siteExemptionReason),
                 ],
                 if (ownEntity && site != null) ...[
                   const FormGap(),
