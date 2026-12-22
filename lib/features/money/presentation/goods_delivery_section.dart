@@ -9,16 +9,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/app_format.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'delivery_note_print.dart';
+import 'delivery_tracking_sheet.dart';
+import 'goods_delivery_row.dart';
 import 'goods_delivery_sheet.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 
@@ -35,6 +36,8 @@ class GoodsDeliverySection extends ConsumerWidget {
     this.sourceNumber = '',
     this.customer = (name: '', address: ''),
     this.delivery,
+    this.destinations = const {},
+    this.canTrack = false,
     this.onClosed,
   });
 
@@ -54,7 +57,13 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// lines always may.
   final OrderDelivery? delivery;
 
-  /// Told when the delivery sheet closed, delivered or not: whoever shows the document reads it again.
+  /// The address each line goes to (`lineDestinations`); empty where the document says none or does not know them.
+  final Map<String, HandoverAddress> destinations;
+
+  /// Whether the person may say who carries a delivery: the order's right.
+  final bool canTrack;
+
+  /// Told when the delivery sheet or the carrier's closed, delivered or not: whoever shows the document reads it again.
   final VoidCallback? onClosed;
 
   @override
@@ -127,30 +136,17 @@ class GoodsDeliverySection extends ConsumerWidget {
                   style: theme.textTheme.titleSmall,
                 ),
                 for (final d in made.reversed)
-                  ListTile(
+                  GoodsDeliveryRow(
                     key: ValueKey('goods-delivery-${d.id}'),
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      l10n.goodsDeliveryRow(
-                        appFormatOf(context)
-                            .dates(DateShape.date)
-                            .format(d.deliveredAt),
-                        d.lines.length,
-                      ),
-                    ),
+                    delivery: d,
+                    onTrack: canTrack ? () => _track(context, d) : null,
                     // #4561 C3 — the note that goes with these goods
-                    trailing: IconButton(
-                      key: ValueKey('goods-delivery-note-${d.id}'),
-                      tooltip: l10n.reportDocDeliveryNote,
-                      icon: const Icon(Icons.print_outlined),
-                      onPressed: () => DeliveryNotePrint(context, ref).show(
-                        delivery: d,
-                        goods: lines,
-                        deliveries: made,
-                        source: sourceNumber,
-                        customer: customer,
-                      ),
+                    onPrint: () => DeliveryNotePrint(context, ref).show(
+                      delivery: d,
+                      goods: lines,
+                      deliveries: made,
+                      source: sourceNumber,
+                      customer: customer,
                     ),
                   ),
               ],
@@ -185,6 +181,17 @@ class GoodsDeliverySection extends ConsumerWidget {
           if (!r.done) r,
       ],
       delivery: delivery,
+      destinations: destinations,
+    );
+    if (context.mounted) onClosed?.call();
+  }
+
+  /// Opens the sheet that says who carries [made] and its code.
+  Future<void> _track(BuildContext context, GoodsDelivery made) async {
+    await showDeliveryTrackingSheet(
+      context,
+      document: (workspaceId: workspaceId, source: source, sourceId: sourceId),
+      delivery: made,
     );
     if (context.mounted) onClosed?.call();
   }

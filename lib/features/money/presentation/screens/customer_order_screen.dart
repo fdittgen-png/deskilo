@@ -310,6 +310,8 @@ class _Content extends ConsumerWidget {
             sourceNumber: order.reference ?? '',
             customer: (name: names[order.subjectId] ?? '', address: ''),
             delivery: order.delivery,
+            destinations: lineDestinations(inForce.header.handover, inForce.lines),
+            canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
             // the list, the backlog and the order say what is left
             onClosed: () => ref
               ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)))

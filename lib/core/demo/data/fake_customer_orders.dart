@@ -199,6 +199,19 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(orderId, OrderEventKind.delivered);
   }
 
+  /// Who delivers the order [id], or the order invoiced as [id], asks how its goods change hands and where each line goes,
+  /// as its revision in force says; null when there is no such order.
+  ({DocumentHandover handover, Map<String, HandoverAddress> to})? destinationsOf(String workspaceId, String id) {
+    final o = _of(workspaceId).where((o) => o.id == id || o.invoice?.id == id).firstOrNull;
+    final inForce = o?.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+    if (inForce == null) return null;
+    final handover = DocumentHandover.of(inForce.header);
+    return (handover: handover, to: lineDestinations(handover, inForce.lines));
+  }
+
+  /// Notes in the history of the order [orderId] that somebody said who carries a delivery.
+  void noteTracked(String orderId) => _story.note(orderId, OrderEventKind.tracked);
+
   /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
   List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>
       _find(workspaceId, orderId).revisions.lastWhere((r) => r.confirmed && !r.superseded).lines;
@@ -286,7 +299,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _of(workspaceId).last;
     final rev = o.revisions.last;
     final header = {...rev.header, DocumentHandover.modeKey: DeliveryMode.delivered.wire};
-    _freeze(rev..header = rules.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover));
+    rev.header = rules.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover);
+    rev.lines = rules.linesStored(
+      (workspaceId: workspaceId, subjectId: o.subjectId, header: rev.header),
+      rev.lines,
+      before: const [],
+      refuse: _refuseHandover,
+    );
+    _freeze(rev);
   }
 
   /// The last order of [workspaceId], seeded and then stated in [currency]: its revision is frozen again in it, as
@@ -453,6 +473,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     // is written
     final header = _headerOf(workspaceId, o, rev, input.header, isNew: orderId == null, partyTyped: party != null);
     final discount = demoOrderDiscount(o, header, most: discountMost());
+    // as the server: each line keeps the address it had unless another is chosen for it
+    final entered = _withIds(input.lines);
+    final addressed =
+        handover?.linesStored((workspaceId: workspaceId, subjectId: o.subjectId, header: header), entered,
+            before: rev.lines, refuse: _refuseHandover, partyTyped: party != null) ??
+        entered;
     // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
     o.kind = o.kind.after(input.header, fixed: o.revisions.any((r) => r.confirmed), returnable: (id) => switch (
         _of(workspaceId).byId(id)) {
@@ -463,7 +489,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     // as the server: the order's day wanted replaces its lines' days, and each line takes its configured price
     final priced = await demoLinesPriced(
       linePrices,
-      sent: demoLinesDated(_withIds(input.lines), wanted, on),
+      sent: demoLinesDated(addressed, wanted, on),
       stored: rev.lines,
       document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );

@@ -37,6 +37,9 @@ enum StandaloneLineFact {
   requestedOn('requested_on'),
   shipConfirmedOn('ship_confirmed_on'),
 
+  /// A quotation's or an order's line: the address its goods go to is none of the customer's.
+  deliveryAddress('delivery_address'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),
