@@ -3,6 +3,6 @@
 # limit, the held payable, the currency's own grain); against them the change is the block that refuses one's own
 # decision, the record of a decision taken alone, and a code on every refusal, its words unchanged. pgTAP 957 and 958
 # run every branch; 206, 213, 215, 226, 340 to 342 and 751 keep their answers.
-decide_purchase_v1@1293
-purchase_approval_eligible@1293
-record_supplier_payment_v1@1293
+decide_purchase_v1@1295
+purchase_approval_eligible@1295
+record_supplier_payment_v1@1295
