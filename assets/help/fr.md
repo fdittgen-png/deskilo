@@ -4840,6 +4840,26 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 - Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
 - Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
 
+### Se rétracter d’un abonnement acheté en ligne
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Envoyez un avis de rétractation pour un abonnement acheté en ligne, et lisez ce qu’il en est advenu.
+
+**Étapes**
+
+1. Avant l’achat, la fenêtre indique jusqu’à quand un avis peut être envoyé ici pour l’abonnement, qu’aucun délai n’est enregistré, ou qu’un seul cours à date fixe est exclu.
+2. Ouvrez **Cours**, puis **Mes cartes et abonnements**, ou l’annuaire des cours dans **Moi** si vous n’êtes pas membre. **Abonnements achetés en ligne** liste vos abonnements.
+3. Touchez **Se rétracter de cet achat**, lisez ce qui est annulé, ajoutez un message si vous le souhaitez, puis touchez **Envoyer l’avis**.
+4. La fenêtre montre quand l’avis a été reçu, ce qui a été rendu et ce qui reste ouvert. Le même texte reste sous **Abonnements achetés en ligne**.
+
+**Bon à savoir**
+
+- Les cours réservés à venir que l’abonnement paie sont annulés. Les cours suivis, manqués ou annulés trop tard restent utilisés, selon les règles de l’entreprise.
+- Ce qui n’a pas été utilisé est crédité par un avoir. L’application ne transfère pas d’argent : l’entreprise indique si la somme est remboursée ou gardée comme crédit.
+- Si aucun délai n’est enregistré, votre avis est conservé et votre abonnement reste inchangé jusqu’à la décision de l’entreprise.
+- Pour l’entreprise : les avis ouverts figurent sur l’écran des paiements à rapprocher, et chacun sur sa facture. La personne qui gère la facturation les règle ; accepter un avis ou réessayer son crédit demande aussi le droit d’émettre des factures.
+
 ### Avis que je reçois
 
 **Public:** Membre · Administrateur·rice · Propriétaire

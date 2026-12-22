@@ -301,6 +301,7 @@ abstract final class HelpAnchor {
   static const sessionEngagementsWaiting = 'user.sessions.practitioners.waiting';
   static const sessionProducts = 'user.sessions.products'; // #3633
   static const sessionHoldings = 'user.sessions.held'; // #3633
+  static const passWithdrawal = 'user.sessions.withdrawal';
   static const sessionNotices = 'user.sessions.notices'; // #3639
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
   static const clientRecords = 'user.members.client-records'; // #4182

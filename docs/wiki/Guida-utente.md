@@ -5088,6 +5088,27 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
 
+<!-- anchor: user.sessions.withdrawal -->
+### Recedere da un abbonamento acquistato online
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Invii un avviso di recesso per un abbonamento acquistato online e legga com’è andata.
+
+**Passaggi**
+
+1. Prima dell’acquisto, la finestra dice fino a quando si può inviare qui un avviso per l’abbonamento, che nessun periodo è registrato, o che una sola lezione a data fissa è esclusa.
+2. Apra **Lezioni** e **I miei carnet e abbonamenti**, oppure l’elenco delle lezioni in **Io** se non è membro. **Abbonamenti acquistati online** mostra i suoi abbonamenti.
+3. Tocchi **Recedere da questo acquisto**, legga che cosa viene annullato, aggiunga un messaggio se vuole e tocchi **Invia avviso**.
+4. La finestra mostra quando l’avviso è stato ricevuto, che cosa è stato restituito e che cosa resta aperto. Lo stesso testo resta in **Abbonamenti acquistati online**.
+
+**Da sapere**
+
+- Le lezioni prenotate future pagate dall’abbonamento vengono annullate. Le lezioni frequentate, mancate o annullate troppo tardi restano usate, secondo le regole dell’azienda.
+- Ciò che non è stato usato viene accreditato con una nota di credito. L’app non sposta denaro: l’azienda indica se la somma è stata rimborsata o tenuta come credito.
+- Se nessun periodo è registrato, il suo avviso viene conservato e l’abbonamento resta com’è finché l’azienda decide.
+- Per l’azienda: gli avvisi aperti si trovano nella schermata dei pagamenti da abbinare, e ciascuno sulla sua fattura. Li definisce chi gestisce la fatturazione; accettare un avviso o riprovare l’accredito richiede anche il diritto di emettere fatture.
+
 <!-- anchor: user.sessions.notices -->
 ### Avvisi che ricevo
 

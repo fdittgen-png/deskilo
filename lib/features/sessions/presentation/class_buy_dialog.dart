@@ -20,6 +20,8 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
+import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
@@ -226,6 +228,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         ]),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
         Text(l.classBuyCancelPolicy(offer.cancelHours)),
+        ...withdrawal(chosen),
         Text(l.classBuyHoldFor(offer.holdMinutes)),
       ],
       for (final late in offer.late)
@@ -233,6 +236,13 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
             key: ValueKey('class-buy-late-${late.id}')),
     ];
   }
+
+  /// Until when a withdrawal notice could be sent for [chosen], or that none can or no period is recorded; nothing where
+  /// the server says nothing.
+  List<Widget> withdrawal(ClassPassOption? chosen) => [
+    if (withdrawalBeforeSale(context.l10n, widget.format, chosen?.withdrawal ?? WithdrawalTerms.unnamed) case final terms?)
+      Semantics(container: true, child: Text(terms, key: const ValueKey('class-buy-withdrawal'))),
+  ];
 
   /// What the business does with money that arrived after a hold ended; an outcome this app does not know reads as
   /// not yet settled.

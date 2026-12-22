@@ -240,6 +240,7 @@
   "user.sessions.booking": "Classes",
   "user.sessions.requests": "Ask to join a class",
   "user.sessions.held": "What I hold",
+  "user.sessions.withdrawal": "Withdraw from a pass bought online",
   "user.sessions.notices": "Notices I get",
   "user.sessions.appointments": "Book an appointment",
   "user.members.client-records": "Keep a customer's client record",

@@ -4473,6 +4473,7 @@
   "bootFailedTitle": "DesKilo no pudo iniciarse",
   "bootSlowBody": "Sigue intentándolo. Si no ocurre nada, cierre la aplicación y vuelva a abrirla.",
   "bootSlowTitle": "El inicio tarda más de lo habitual",
+  "boughtPassesTitle": "Bonos comprados en línea",
   "brandColorRefused": "El color {color} no se aplicó: {pair} sería ilegible.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -21708,6 +21709,8 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "Ya pasó el último día para enviar aquí un aviso sobre esta compra.",
+  "refusalWithdrawEnded": "Esta compra terminó sin pagarse: no hay nada de lo que desistir.",
   "regionalClock": "Reloj",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -30351,6 +30354,8 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confirmado por",
+  "taxRefConfirmedOn": "Confirmado el (AAAA-MM-DD)",
   "taxRefCouldNotSave": "No se pudo guardar la versión",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -30364,6 +30369,7 @@
     "description": "#2479 tax reference: Field: ISO currency code."
   },
   "taxRefCustomerLanguage": "Una factura puede estar en el idioma de su cliente",
+  "taxRefDatedClassExcepted": "Se excluye una sola clase en una fecha fija",
   "taxRefDomainAccountMap": "Cuentas y códigos de exportación",
   "@taxRefDomainAccountMap": {
     "description": "#2481 tax reference: Tab: the accounts and tax codes accounting exports propose."
@@ -30433,6 +30439,7 @@
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
   },
+  "taxRefDomainWithdrawalPeriod": "Plazo de desistimiento, bonos comprados en línea",
   "taxRefDuty": "Obligación",
   "@taxRefDuty": {
     "description": "#2479 tax reference: Field: the e-invoicing duty."
@@ -30654,6 +30661,8 @@
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
   },
+  "taxRefWithdrawalDays": "Días después de la compra",
+  "taxRefWithdrawalNoName": "Indique quién lo confirmó",
   "taxRefYears": "Años de conservación",
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
@@ -33502,6 +33511,49 @@
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",
+  "withdrawAction": "Desistir de esta compra",
+  "withdrawBeforeDated": "Esto paga una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento. Puede cancelar la clase como se indica arriba.",
+  "withdrawBeforeNone": "Aquí no hay registrado ningún plazo de desistimiento para esta compra. Aun así puede enviar un aviso después de comprar; la empresa decide.",
+  "withdrawBeforeOpen": "Si cambia de opinión, puede enviar un aviso aquí hasta el {date}. Lo que no haya usado se abona entonces.",
+  "withdrawByHand": "Resuelto por la empresa: {note}",
+  "withdrawConfirmDecided": "La empresa lee su aviso y decide. Hasta entonces su bono sigue igual.",
+  "withdrawConfirmEnds": "Su bono termina en cuanto envíe el aviso.",
+  "withdrawConfirmUpcoming": "{count, plural, one{Se cancela una clase reservada que paga este bono.} other{Se cancelan {count} clases reservadas que paga este bono.}}",
+  "withdrawConfirmUsed": "Las clases a las que asistió, faltó o canceló demasiado tarde cuentan como usadas, según las reglas de la empresa. El resto se abona.",
+  "withdrawCreditOpen": "Pendiente: la empresa resuelve el abono.",
+  "withdrawCredited": "{amount} abonados, nota de crédito {number}.",
+  "withdrawDated": "Una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento.",
+  "withdrawDeclined": "Rechazado por la empresa: {note}",
+  "withdrawGivenBack": "{count, plural, one{Se canceló y devolvió una clase reservada.} other{Se cancelaron y devolvieron {count} clases reservadas.}}",
+  "withdrawKept": "La empresa guardó el importe como saldo a su favor.",
+  "withdrawNoPeriod": "Aquí no hay registrado ningún plazo de desistimiento. La empresa decide sobre el aviso que envíe.",
+  "withdrawNotSent": "No se pudo enviar su aviso. Inténtelo de nuevo.",
+  "withdrawNothingDue": "Se usaron todas las clases, así que no se abona nada.",
+  "withdrawOver": "Se podía enviar aquí un aviso de desistimiento hasta el {date}.",
+  "withdrawReasonCredited": "La factura ya tiene una nota de crédito. Compruebe lo que queda y marque esto como resuelto.",
+  "withdrawReasonFailed": "No se pudo emitir la nota de crédito. Inténtelo de nuevo o resuélvalo usted.",
+  "withdrawReasonMembership": "La membresía se usó. Decida qué abonar, emita la nota de crédito en la factura y marque esto como resuelto.",
+  "withdrawReceived": "Aviso de desistimiento recibido el {date} a las {time}: {pass}, factura {number}.",
+  "withdrawReceivedTitle": "Aviso recibido",
+  "withdrawRefundOpen": "Pendiente: la empresa liquida el importe abonado.",
+  "withdrawRefunded": "La empresa marcó el importe como reembolsado.",
+  "withdrawReleased": "Se liberó la plaza no pagada.",
+  "withdrawSend": "Enviar aviso",
+  "withdrawStatement": "Mensaje: {text}",
+  "withdrawToDecide": "Pendiente: la empresa decide sobre el aviso.",
+  "withdrawUntil": "Se puede enviar aquí un aviso de desistimiento hasta el {date}.",
+  "withdrawUsed": "{count, plural, one{Una clase queda como usada.} other{{count} clases quedan como usadas.}}",
+  "withdrawWords": "Su mensaje (opcional)",
+  "withdrawalAccept": "Aceptar",
+  "withdrawalByHand": "Marcar como resuelto",
+  "withdrawalDecline": "Rechazar",
+  "withdrawalNeedsIssuer": "Aceptar un aviso o reintentar su abono lo decide alguien que emite facturas.",
+  "withdrawalNotUpdated": "No se pudo actualizar el aviso. Inténtelo de nuevo.",
+  "withdrawalNote": "Lo que leerá la persona",
+  "withdrawalRetry": "Reintentar el abono",
+  "withdrawalUpdated": "Aviso actualizado.",
+  "withdrawalsIntro": "Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.",
+  "withdrawalsTitle": "Avisos de desistimiento",
   "wizardBack": "Atrás",
   "wizardCloseHint": "Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",
