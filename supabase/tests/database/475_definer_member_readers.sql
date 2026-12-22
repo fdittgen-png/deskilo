@@ -42,7 +42,7 @@ insert into listed (sig, reason) values
    'turns one customer of the business into a regular one, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('save_customer_order_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)',
    'an order of the business under the right to issue (customer_order_actor): members are read to name the actor and the order''s customer, and to mark the one-time customer the draft made under manageBillingCustomers'),
-  ('order_line_price_v1(uuid,uuid,uuid,uuid,text,numeric,date,text)',
+  ('order_line_price_v1(uuid,uuid,uuid,uuid,text,numeric,date,text,numeric)',
    'the price of one item for one customer, under the right to issue (customer_order_actor, or customer_quote_actor without sales orders): members are read only to refuse a customer of another business; a customer-only subject is a legitimate target, the seller quotes and bills it'),
   ('take_bank_line_payment_v1(uuid,uuid,uuid)',
    'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),

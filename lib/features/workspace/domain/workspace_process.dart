@@ -162,6 +162,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.sessionNotices, // #3639
       WorkspaceFeature.sessionAppointments, // #3637
       WorkspaceFeature.sessionRequests, // a class joined on request, accepted or declined by the business
+      WorkspaceFeature.sessionRoomReservations, // a practitioner reserves a room
       WorkspaceFeature.accessorySupplements,
       WorkspaceFeature.priceNegotiations,
       WorkspaceFeature.memberPaymentTerms,

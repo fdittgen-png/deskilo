@@ -43,6 +43,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.sessionAppointments,
   // A class joined on request: asked for, proposed by the studio kind.
   WorkspaceFeature.sessionRequests,
+  // A room reserved by a practitioner: asked for, proposed by the studio kind.
+  WorkspaceFeature.sessionRoomReservations,
   // #4620 — which main activity comes first is a business's own choice.
   WorkspaceFeature.mainActivitiesOrder,
   // #4681 — a promotional price is a business's own offer.
@@ -362,6 +364,7 @@ void main() {
       'sessionNotices': true, // #3639
       'sessionAppointments': true, // #3637
       'sessionRequests': true,
+      'sessionRoomReservations': true,
       'mainActivitiesOrder': true, // #4620
       'promotions': true, // #4681
       'spaceRental': true, // #4690

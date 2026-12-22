@@ -9,6 +9,7 @@
 // closes to its fallback; and the task ends with its context.
 import 'package:deskilo/core/session/task_context.dart';
 import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/core/ui/adaptive/page_measure.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:flutter/material.dart';
@@ -312,5 +313,48 @@ void main() {
     expect(_question, findsNothing);
     expect(_save, findsNothing);
     expect(find.text('Ada'), findsNothing);
+  });
+
+  testWidgets('a named start takes the focus once it can be used, unless the person has moved on', (tester) async {
+    for (final moved in [false, true]) {
+      final ready = ValueNotifier(false);
+      final chosen = FocusNode();
+      final text = FocusNode();
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: LongTaskPage(
+              key: ValueKey(moved),
+              title: 'New',
+              fallbackAddress: '/',
+              form: ValueListenableBuilder(
+                valueListenable: ready,
+                builder: (context, on, _) => Column(
+                  children: [
+                    LongTaskStart(
+                      child: on ? TextButton(focusNode: chosen, onPressed: () {}, child: const Text('Choose')) : const Text('None yet'),
+                    ),
+                    TextField(focusNode: text),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(text.hasFocus, isFalse, reason: 'the text field does not stand in for the start');
+      if (moved) text.requestFocus();
+      await tester.pump();
+      ready.value = true;
+      await tester.pumpAndSettle();
+      expect((chosen.hasFocus, text.hasFocus), (!moved, moved));
+      await tester.pumpWidget(const SizedBox());
+      ready.dispose();
+      chosen.dispose();
+      text.dispose();
+    }
   });
 }

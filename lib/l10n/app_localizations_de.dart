@@ -8294,7 +8294,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookingPlaceHoldsClass =>
-      'Dieser Platz ist zu dieser Zeit von einem Kurs belegt.';
+      'Dieser Platz ist zu dieser Zeit durch einen Kurs oder eine Reservierung des Raums belegt.';
 
   @override
   String get bookingPriceCarnet => 'Mehrfachkarte';
@@ -13632,6 +13632,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'Der Umsatz ist steuerbefreit';
+
+  @override
+  String get documentNoVatExport => 'Der Kunde ist außerhalb der EU';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'Keine MwSt.: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject =>
+      'Das Unternehmen ist nicht umsatzsteuerpflichtig';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'Reverse Charge, die Steuer schuldet der Kunde';
+
+  @override
+  String get documentNoVatZeroRate => 'Der Satz beträgt 0 %';
+
+  @override
   String get documentTermsCustomer => 'Bedingungen des Kunden';
 
   @override
@@ -13640,6 +13662,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Zahlungsbedingungen';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'MwSt. $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Dokument hinzufügen';
@@ -15670,6 +15697,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventSessionRoomReservationLine(String actor, String room) {
+    return '$actor möchte $room reservieren';
+  }
+
+  @override
   String eventSessionSubstituteLine(String actor, String service) {
     return '$actor fragt eine Vertretung für $service an';
   }
@@ -15877,6 +15909,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionRequestDeclined => 'Anfrage abgelehnt';
+
+  @override
+  String get eventTypeSessionRoomReservation => 'Raumreservierung';
 
   @override
   String get eventTypeSessionSubstitute => 'Vertretung für eine Einheit';
@@ -18149,6 +18184,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSessionRequestsTitle => 'Kurse auf Anfrage';
+
+  @override
+  String get featureSessionRoomReservationsDesc =>
+      'Ein Behandler reserviert einen Raum für eine Zeit: für die Einheiten des Betriebs oder für die eigene Arbeit, wo Sie den Raum dafür öffnen. Der Raum ist dann für alle anderen belegt. Sie legen die Zeiten, den Vorlauf, die kürzeste und längste Dauer und die Freigabe fest, für den Betrieb und je Raum. Aus: Nur Sie entscheiden im Stundenplan, was einen Raum belegt.';
+
+  @override
+  String get featureSessionRoomReservationsTitle => 'Raumreservierungen';
 
   @override
   String get featureSessionsDesc =>
@@ -27219,11 +27261,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Verhandelter Rabatt';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Verhandelter Preis wäre $price';
+  }
+
+  @override
   String get linePriceNone => 'Kein Preis hinterlegt';
 
   @override
   String get linePriceNothingToTake =>
       'Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.';
+
+  @override
+  String get linePriceOrderDiscount => 'Auftragsrabatt';
 
   @override
   String get linePricePromo => 'Aktionspreis';
@@ -27697,6 +27747,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mcpConfirmRefuse => 'Ihre Antwort: ablehnen';
+
+  @override
+  String get mcpConfirmRoomForBusiness => 'Für die Sitzungen des Unternehmens';
+
+  @override
+  String get mcpConfirmRoomOwnWork => 'Für Ihre eigene Arbeit';
 
   @override
   String mcpConfirmShareFrom(String pct, String date) {
@@ -28393,6 +28449,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get mcpOpReservationDeletion =>
       'Löschung einer bereits begonnenen Buchung beantragen';
+
+  @override
+  String get mcpOpReserveRoom =>
+      'Einen Raum für Sie reservieren, nach Ihrer Bestätigung';
 
   @override
   String get mcpOpRespond => 'Auf eine Freigabeanfrage antworten';
@@ -32082,6 +32142,36 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'Auf einen Auftrag sind höchstens $percent erlaubt.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'der Auftragsrabatt, ein Prozentsatz von 0 bis 100 mit höchstens zwei Nachkommastellen';
+
+  @override
+  String get orderDiscountField => 'Auftragsrabatt';
+
+  @override
+  String get orderDiscountHelper =>
+      'Anstelle der mit dem Kunden vereinbarten Preise. Er wird von jedem Listenpreis abgezogen; von Hand eingegebene Preise bleiben.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Auftragsrabatt: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Geben Sie einen Prozentsatz von 0 bis 100 mit höchstens zwei Nachkommastellen ein.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'Der Rabatt auf diesen Auftrag ist zu hoch: Höchstens $percent sind erlaubt.';
+  }
+
+  @override
   String get orderDocName => 'Kundenauftrag';
 
   @override
@@ -33719,6 +33809,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die an ein Mitglied für eine genehmigte Forderung gezahlte Summe erfassen und stornieren.';
 
   @override
+  String get permAllowsReserveRooms =>
+      'Einen Raum für sich selbst als Behandler reservieren und die eigene Reservierung stornieren, nach den Regeln des Betriebs. Reservierungen anderer können weder angelegt noch storniert werden.';
+
+  @override
   String get permAllowsUseMessages =>
       'Unterhaltungen, den Hinweis-Feed und Benachrichtigungen nutzen.';
 
@@ -33900,6 +33994,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permRecordOutgoingPayments => 'Zahlungen an Mitglieder erfassen';
+
+  @override
+  String get permReserveRooms => 'Räume reservieren';
 
   @override
   String get permUseMessages => 'Den Messenger nutzen';
@@ -38829,6 +38926,156 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Sitzung vor Ort braucht ihren Raum.';
 
   @override
+  String refusalSessionRoomReserveCancelClosed(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Eine Reservierung wird mindestens $hours Stunden vor ihrem Beginn storniert',
+      one:
+          'Eine Reservierung wird mindestens $hours Stunde vor ihrem Beginn storniert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refusalSessionRoomReserveHours(String from, String until) {
+    return 'Dieser Raum kann für eigene Arbeit von $from bis $until reserviert werden';
+  }
+
+  @override
+  String get refusalSessionRoomReserveNotLive =>
+      'Diese Reservierung belegt den Raum nicht mehr';
+
+  @override
+  String get refusalSessionRoomReserveNotOwn =>
+      'Sie reservieren einen Raum nur für sich selbst, als Behandler dieses Betriebs';
+
+  @override
+  String refusalSessionRoomReserveNoteLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Die Notiz fasst höchstens $max Zeichen',
+      one: 'Die Notiz fasst höchstens $max Zeichen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRoomReserveOver => 'Diese Reservierung ist vorbei';
+
+  @override
+  String get refusalSessionRoomReserveOwnWorkClosed =>
+      'Dieser Raum ist nicht für die eigene Arbeit von Behandlern offen';
+
+  @override
+  String get refusalSessionRoomReservePast => 'Diese Zeit ist vorbei';
+
+  @override
+  String refusalSessionRoomReservePeopleBooked(int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other:
+          '$people Personen sind gebucht — verschieben Sie die Einheiten oder sagen Sie sie zuerst ab',
+      one:
+          '$people Person ist gebucht — verschieben Sie die Einheiten oder sagen Sie sie zuerst ab',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRoomReserveRefused =>
+      'Dieser Raum kann so nicht reserviert werden';
+
+  @override
+  String refusalSessionRoomReserveTakenAppointment(String from, String until) {
+    return 'Raum von $from bis $until durch einen Termin belegt';
+  }
+
+  @override
+  String refusalSessionRoomReserveTakenBooking(String from, String until) {
+    return 'Raum von $from bis $until durch eine Buchung seines Platzes belegt';
+  }
+
+  @override
+  String refusalSessionRoomReserveTakenClass(String from, String until) {
+    return 'Raum von $from bis $until durch einen Kurs belegt';
+  }
+
+  @override
+  String refusalSessionRoomReserveTakenReservation(String from, String until) {
+    return 'Raum von $from bis $until durch eine Reservierung belegt';
+  }
+
+  @override
+  String get refusalSessionRoomReserveTimes =>
+      'Eine Reservierung endet nach ihrem Beginn, innerhalb von 24 Stunden';
+
+  @override
+  String refusalSessionRoomReserveTooEarly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Reservieren Sie höchstens $days Tage im Voraus',
+      one: 'Reservieren Sie höchstens $days Tag im Voraus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refusalSessionRoomReserveTooLateHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Reservieren Sie mindestens $hours Stunden im Voraus',
+      one: 'Reservieren Sie mindestens $hours Stunde im Voraus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refusalSessionRoomReserveTooLateMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Reservieren Sie mindestens $minutes Minuten im Voraus',
+      one: 'Reservieren Sie mindestens $minutes Minute im Voraus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refusalSessionRoomReserveTooLong(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Reservieren Sie diesen Raum für höchstens $minutes Minuten',
+      one: 'Reservieren Sie diesen Raum für höchstens $minutes Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refusalSessionRoomReserveTooShort(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Reservieren Sie diesen Raum für mindestens $minutes Minuten',
+      one: 'Reservieren Sie diesen Raum für mindestens $minutes Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRoomReserveUnknown =>
+      'Diesen Raum oder diese Reservierung gibt es nicht mehr';
+
+  @override
+  String get refusalSessionRoomReserved => 'Der Raum ist dann reserviert';
+
+  @override
   String get refusalSessionRoomTaken =>
       'Der Raum ist zu dieser Zeit schon belegt.';
 
@@ -39037,6 +39284,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalStockReturnSource =>
       'Eine Rückgabe folgt dem Verkauf oder der Lieferung, aus der sie stammt; diese Bewegung ist keine, oder wird hier nicht korrigiert.';
+
+  @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have vorhanden, $asked verlangt. Nichts wurde bewegt.';
+  }
 
   @override
   String get refusalStockStale =>
@@ -44096,6 +44348,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Person auf die Warteliste setzen';
 
   @override
+  String get settingChoiceSessionsRoomReserveApprovalAlways => 'Alle';
+
+  @override
+  String get settingChoiceSessionsRoomReserveApprovalNone => 'Keine';
+
+  @override
+  String get settingChoiceSessionsRoomReserveApprovalOwnWork =>
+      'Die für eigene Arbeit';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
 
   @override
@@ -44608,6 +44870,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'Wie viele Scans innerhalb des Sperrzeitraums von einem Ort kommen dürfen, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.';
 
@@ -44750,6 +45016,42 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsRequestWhenFull =>
       'Was das Annehmen einer Anfrage bewirkt, wenn der Kurs ausgebucht ist: Die Annahme wird abgelehnt und die Anfrage wartet weiter, oder die Person kommt auf die Warteliste.';
+
+  @override
+  String get settingHintSessionsRoomReserveAheadDays =>
+      'Wie viele Tage im Voraus ein Behandler einen Raum reservieren darf. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveApproval =>
+      'Welche Reservierungen von Behandlern auf Ihre Freigabe warten. Der Raum bleibt währenddessen belegt. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveCancelHours =>
+      'Bis wie viele Stunden vor dem Beginn ein Behandler seine Reservierung stornieren darf. Sie können sie immer stornieren. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveFromMinute =>
+      'Ab wann ein Behandler einen Raum für die eigene Arbeit reservieren darf, in Minuten nach Mitternacht: 480 ist 08:00. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveMaxMinutes =>
+      'Die längste Zeit, für die ein Behandler einen Raum reservieren darf. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveMinMinutes =>
+      'Die kürzeste Zeit, für die ein Behandler einen Raum reservieren darf. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveNoticeMinutes =>
+      'Wie lange vor dem Beginn ein Behandler einen Raum spätestens reserviert. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveOwnWork =>
+      'Ob Behandler Räume für ihre eigene Arbeit reservieren dürfen. Ein Raum kann eine eigene Regel haben.';
+
+  @override
+  String get settingHintSessionsRoomReserveUntilMinute =>
+      'Bis wann ein Behandler einen Raum für die eigene Arbeit reservieren darf, in Minuten nach Mitternacht: 1200 ist 20:00. Ein Raum kann eine eigene Regel haben.';
 
   @override
   String get settingHintSessionsSelfCheckInMinutes =>
@@ -45272,6 +45574,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufbewahrung in den USA, Bundesstaat (Jahre)';
 
   @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Höchster Rabatt auf einen Auftrag (%)';
+
+  @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
       'Scans von einem Ort';
 
@@ -45411,6 +45717,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsRequestWhenFull =>
       'Kurse: Anfrage annehmen, wenn ausgebucht';
+
+  @override
+  String get settingLabelSessionsRoomReserveAheadDays =>
+      'Räume: wie weit im Voraus';
+
+  @override
+  String get settingLabelSessionsRoomReserveApproval => 'Räume: Freigabe';
+
+  @override
+  String get settingLabelSessionsRoomReserveCancelHours => 'Räume: Stornierung';
+
+  @override
+  String get settingLabelSessionsRoomReserveFromMinute =>
+      'Räume: eigene Arbeit ab';
+
+  @override
+  String get settingLabelSessionsRoomReserveMaxMinutes =>
+      'Räume: längste Reservierung';
+
+  @override
+  String get settingLabelSessionsRoomReserveMinMinutes =>
+      'Räume: kürzeste Reservierung';
+
+  @override
+  String get settingLabelSessionsRoomReserveNoticeMinutes => 'Räume: Vorlauf';
+
+  @override
+  String get settingLabelSessionsRoomReserveOwnWork =>
+      'Räume: offen für eigene Arbeit eines Behandlers';
+
+  @override
+  String get settingLabelSessionsRoomReserveUntilMinute =>
+      'Räume: eigene Arbeit bis';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

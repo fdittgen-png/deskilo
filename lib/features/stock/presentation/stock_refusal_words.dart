@@ -18,37 +18,48 @@ import '../domain/stock_refusal.dart' show stockRefusalScopeMainStore;
 void registerStockRefusals() =>
     FeatureRefusals.register(_stockWords, link: _stockLink);
 
-String? _stockWords(AppLocalizations l10n, String code, String? details) {
+/// The words of a refusal of the goods ledger: those that say where and how much when the server told it, else the code's own.
+String? _stockWords(AppLocalizations l10n, String code, String? details) =>
+    _shortWords(l10n, code, details) ?? _codeWords(l10n, code);
+
+/// The words of a shortage whose place and quantities the server told; null for any other refusal.
+String? _shortWords(AppLocalizations l10n, String code, String? details) {
   final main = _mainStoreOf(code, details);
   if (main != null) {
     return code == DkCode.dkg15
         ? l10n.refusalMainStoreExpired(main.held, main.asked)
         : l10n.refusalMainStoreShort(main.held, main.asked);
   }
-  return switch (code) {
-    DkCode.dkg01 => l10n.refusalStockOff,
-    DkCode.dkg02 => l10n.refusalStockUnit,
-    DkCode.dkg03 => l10n.refusalStockNotEnough,
-    DkCode.dkg04 => l10n.refusalStockItem,
-    DkCode.dkg05 => l10n.refusalStockLocation,
-    DkCode.dkg06 => l10n.refusalStockLot,
-    DkCode.dkg07 => l10n.refusalStockMove,
-    DkCode.dkg08 => l10n.refusalStockHistory,
-    DkCode.dkg09 => l10n.refusalStockPage,
-    DkCode.dkg10 => l10n.refusalStockStale,
-    DkCode.dkg11 => l10n.refusalStockConfig,
-    DkCode.dkg12 => l10n.refusalStockVariant,
-    DkCode.dkg13 => l10n.refusalStockLedgerKept,
-    DkCode.dkg15 => l10n.refusalStockOnlyExpired,
-    DkCode.dkg16 => l10n.refusalStockReturnChanged,
-    DkCode.dkg17 => l10n.refusalStockReturnBeyond,
-    DkCode.dkg18 => l10n.refusalStockReturnSource,
-    DkCode.dkg19 => l10n.refusalStockCountDecided,
-    DkCode.dkg20 => l10n.refusalStockCountStale,
-    DkCode.dkg21 => l10n.refusalStockCountSelf,
-    _ => _tagWords(l10n, code),
-  };
+  if (_shortPlaceOf(code, details) case final short?) {
+    return l10n.refusalStockShortAt(short.place, short.have, short.asked);
+  }
+  return null;
 }
+
+/// The general words of each code.
+String? _codeWords(AppLocalizations l10n, String code) => switch (code) {
+  DkCode.dkg01 => l10n.refusalStockOff,
+  DkCode.dkg02 => l10n.refusalStockUnit,
+  DkCode.dkg03 => l10n.refusalStockNotEnough,
+  DkCode.dkg04 => l10n.refusalStockItem,
+  DkCode.dkg05 => l10n.refusalStockLocation,
+  DkCode.dkg06 => l10n.refusalStockLot,
+  DkCode.dkg07 => l10n.refusalStockMove,
+  DkCode.dkg08 => l10n.refusalStockHistory,
+  DkCode.dkg09 => l10n.refusalStockPage,
+  DkCode.dkg10 => l10n.refusalStockStale,
+  DkCode.dkg11 => l10n.refusalStockConfig,
+  DkCode.dkg12 => l10n.refusalStockVariant,
+  DkCode.dkg13 => l10n.refusalStockLedgerKept,
+  DkCode.dkg15 => l10n.refusalStockOnlyExpired,
+  DkCode.dkg16 => l10n.refusalStockReturnChanged,
+  DkCode.dkg17 => l10n.refusalStockReturnBeyond,
+  DkCode.dkg18 => l10n.refusalStockReturnSource,
+  DkCode.dkg19 => l10n.refusalStockCountDecided,
+  DkCode.dkg20 => l10n.refusalStockCountStale,
+  DkCode.dkg21 => l10n.refusalStockCountSelf,
+  _ => _tagWords(l10n, code),
+};
 
 /// #4362 -- the tags, the named pieces and the handling units.
 String? _tagWords(AppLocalizations l10n, String code) => switch (code) {
@@ -69,6 +80,29 @@ String? _stockLink(String code, String? details) {
   return main == null
       ? null
       : '/stock?item=${Uri.encodeQueryComponent(main.itemId)}';
+}
+
+/// Which place is short of an item, what it has and what was asked (DKG03 of the stock ledger or of a delivery); null for a
+/// server that says no place, whose refusal keeps the general words.
+({String place, String have, String asked})? _shortPlaceOf(String code, String? details) {
+  if (code != DkCode.dkg03 || details == null) return null;
+  try {
+    final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg03);
+    final place = r.stringOrNull('place');
+    if (place == null) return null;
+    final have = r.stringOrNull('have');
+    final asked = r.stringOrNull('asked');
+    return have == null || asked == null ? null : (place: place, have: have, asked: asked);
+  } on Object catch (e, st) {
+    TraceLogger.instance.log(
+      TraceLevel.debug,
+      'stock',
+      'a short stock detail was not read',
+      error: e,
+      stackTrace: st,
+    );
+    return null;
+  }
 }
 
 /// What the main store holds, when a sale's confirmation was refused for it

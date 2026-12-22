@@ -15,6 +15,9 @@ enum McpTargetKind {
   event('event'),
   setupLevels('setup_levels'),
   setupStep('setup_step'),
+
+  /// A room, held from one time to another for a purpose.
+  roomReservation('room_reservation'),
   other('');
 
   const McpTargetKind(this.wire);

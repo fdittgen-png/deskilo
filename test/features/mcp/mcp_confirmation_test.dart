@@ -113,6 +113,32 @@ void main() {
     expect(change(), contains('Cancel the change dated'));
   });
 
+  testWidgets('a room names the room, the time by the business clock, the purpose and the note', (tester) async {
+    await pump(
+      tester,
+      const ActionConfirmation(
+        id: _id,
+        status: ConfirmationStatus.pending,
+        operation: 'reserve_room',
+        workspaceName: 'Studio',
+        clientName: 'Test assistant',
+        arguments: {'room': 'cabin 1', 'purpose': 'own_work'},
+        target: {
+          'kind': 'room_reservation',
+          'room': 'Cabin 1',
+          'purpose': 'own_work',
+          'starts_local': '2026-12-21T10:00',
+          'ends_local': '2026-12-21T11:30',
+          'note': 'Bring the mats',
+        },
+      ),
+    );
+    expect(find.textContaining('Cabin 1'), findsOneWidget);
+    expect(find.textContaining('10:00–11:30'), findsOneWidget);
+    expect(find.textContaining('own work'), findsOneWidget);
+    expect(find.textContaining('Bring the mats'), findsOneWidget);
+  });
+
   testWidgets('Confirm sends one acceptance and says so', (tester) async {
     final repo = await pump(tester, refund());
     await tester.tap(find.byKey(const ValueKey('mcp-confirm-accept')));

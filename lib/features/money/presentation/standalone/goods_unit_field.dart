@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/item_rates_provider.dart';
 import '../../providers/line_unit_offer.dart';
@@ -32,7 +33,8 @@ typedef GoodsLineWords = ({
 });
 
 /// Makes the line of [form] sell [itemId] in [unit] (null: the item's sale unit): the unit becomes the one chosen, and the price the unit's
-/// while the price is empty or still the one set before. [locale] is the member's number format.
+/// while the price is empty or still the one set before. [locale] is the member's number format. A read that fails is said under the price field
+/// and never replaces a typed price.
 Future<void> startGoodsLine(
   ProviderContainer container,
   StandaloneLineForm form,
@@ -41,26 +43,28 @@ Future<void> startGoodsLine(
   String? unit,
   required VoidCallback done,
 }) async {
-  final (:workspaceId, :locale, labelOf: _, :pricing) = words;
+  final pricing = words.pricing;
   try {
     if (!await _startUnitAndRate(container, form, itemId, words, unit: unit)) return;
+    if (pricing == null) await _startCataloguePrice(container, form, itemId, words);
   } on Object catch (e, st) {
-    // an invoice line has no place to say it: its caller hears the error, as before
-    if (pricing == null) rethrow;
-    if (form.itemId == itemId) pricing.unread(form, e, st);
+    if (form.itemId == itemId) {
+      pricing == null ? _cataloguePriceUnread(form, e, st) : pricing.unread(form, e, st);
+    }
     done();
     return;
   }
-  if (pricing != null) {
-    await pricing.ask(form);
-    done();
-    return;
-  }
+  if (pricing != null) await pricing.ask(form);
+  done();
+}
+
+/// Puts the catalogue's price of [itemId] in the line's unit into an invoice line's [form], while its price is empty or
+/// still the one filled in before.
+Future<void> _startCataloguePrice(ProviderContainer container, StandaloneLineForm form, String itemId, GoodsLineWords words) async {
+  final (:workspaceId, :locale, labelOf: _, pricing: _) = words;
+  form.priceProblem = null;
   final code = form.goodsUnit?.code;
-  if (code == null) {
-    done();
-    return;
-  }
+  if (code == null) return;
   final cents = await container.read(itemUnitPriceProvider((workspaceId: workspaceId, itemId: itemId, unit: code)).future);
   if (form.itemId != itemId || form.goodsUnit?.code != code) return;
   final typed = form.price.text.trim();
@@ -69,7 +73,16 @@ Future<void> startGoodsLine(
     form.price.text = text;
     form.autoPrice = text;
   }
-  done();
+}
+
+/// Says under an invoice line's price that it could not be read. A price filled in for another unit leaves the field, one
+/// typed by hand stays and needs no such word.
+void _cataloguePriceUnread(StandaloneLineForm form, Object error, StackTrace stackTrace) {
+  TraceLogger.instance.warn('money', 'the price of a goods line could not be read', error: error, stackTrace: stackTrace);
+  final shown = form.price.text.trim();
+  if (shown.isNotEmpty && shown != form.autoPrice) return;
+  form.price.clear();
+  form.priceProblem = LinePriceProblem.unread;
 }
 
 /// Puts the sale rate of [itemId] and the unit it is sold in ([unit], or null: its own sale unit) into [form]. False when

@@ -19,6 +19,7 @@ import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import '../event_lines.dart';
+import '../event_when.dart';
 import 'validation_trail.dart';
 
 /// "Waiting for your confirmation": the decisions pinned for this member,

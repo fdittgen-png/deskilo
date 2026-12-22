@@ -106,12 +106,18 @@ class _LongTaskPageState extends State<LongTaskPage> {
     canRequestFocus: false,
   );
 
+  /// Whether the form names the control the page starts at ([LongTaskStart]), which then takes the focus itself.
+  bool _startNamed = false;
+
+  /// Whether a control of the page has the focus already.
+  bool get _focusInside => _body.hasFocus;
+
   @override
   void initState() {
     super.initState();
     // Focus goes into the page: the first field of the form takes it.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      if (!mounted || _startNamed || ModalRoute.of(context)?.isCurrent != true) return;
       final fields = _body.traversalDescendants.where(
         (n) => n.context?.findAncestorWidgetOfExactType<EditableText>() != null,
       );
@@ -223,4 +229,66 @@ class _LongTaskPageState extends State<LongTaskPage> {
       ),
     );
   }
+}
+
+/// Around the control a [LongTaskPage] starts at when that is no text field, as the customer of a new quotation: it takes
+/// the focus when the page opens, or as soon as it can be used (its choices are read after the page is shown), unless
+/// the person has gone somewhere else in the page by then. Outside such a page, or not [active] when it is first built,
+/// it does nothing.
+class LongTaskStart extends StatefulWidget {
+  const LongTaskStart({required this.child, this.active = true, super.key});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  State<LongTaskStart> createState() => _LongTaskStartState();
+}
+
+class _LongTaskStartState extends State<LongTaskStart> {
+  final FocusNode _around = FocusNode(
+    debugLabel: 'long-task-start',
+    skipTraversal: true,
+    canRequestFocus: false,
+  );
+
+  /// The page to start, until the focus was given or found elsewhere.
+  _LongTaskPageState? _page;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.active) return;
+    _page = context.findAncestorStateOfType<_LongTaskPageState>();
+    _page?._startNamed = true;
+    _start();
+  }
+
+  @override
+  void didUpdateWidget(LongTaskStart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _start();
+  }
+
+  /// Gives the focus to the first control inside, once there is one.
+  void _start() {
+    if (_page == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final page = _page;
+      if (!mounted || page == null || ModalRoute.of(context)?.isCurrent != true) return;
+      final control = _around.traversalDescendants.firstOrNull;
+      if (control == null && !page._focusInside) return;
+      _page = null;
+      if (!page._focusInside) control?.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _around.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Focus(focusNode: _around, child: widget.child);
 }

@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "995b14bb510293cdab252c1ef8592c06ad4e1efb94bfd0ac76e2531efa859c8c",
+ "contract_sha256": "e11aa371c416668cbe99e49d1f08a4ee288064c4fb71ae5ab839506552213ec3",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",
@@ -642,6 +642,17 @@
    ],
    "state": [
     "supabase/tests/database/950_mcp_session_join_request.sql"
+   ]
+  },
+  "reserve_room": {
+   "positive": [
+    "supabase/tests/database/951_session_room_reservations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/951_session_room_reservations.sql"
+   ],
+   "state": [
+    "supabase/tests/database/951_session_room_reservations.sql"
    ]
   }
  }

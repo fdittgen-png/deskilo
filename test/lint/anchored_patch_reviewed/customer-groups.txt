@@ -1,4 +1,4 @@
 # restates house_member_return_columns (1013, patched by 1248 and 1253) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries both patches (the usual payment method kept, the one-time mark
 # reset); against it the change is one more column that starts again, customer_group_id. pgTAP 437 and 883 read it.
-house_member_return_columns@1273
+house_member_return_columns@1274

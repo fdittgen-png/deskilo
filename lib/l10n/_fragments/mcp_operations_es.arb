@@ -57,5 +57,6 @@
   "mcpOpBookAppointmentForClient": "Pedir una cita para un cliente",
   "mcpOpCreateClient": "Crear un cliente nuevo, tras su confirmación",
   "mcpOpRequestToJoinSession": "Enviar su solicitud para participar en una clase",
-  "mcpOpWithdrawJoinRequest": "Retirar su solicitud para participar en una clase"
+  "mcpOpWithdrawJoinRequest": "Retirar su solicitud para participar en una clase",
+  "mcpOpReserveRoom": "Reservar una sala para usted, tras su confirmación"
 }

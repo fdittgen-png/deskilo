@@ -13,6 +13,7 @@ import 'package:meta/meta.dart';
 import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
+import 'quotes/demo_frozen_line.dart' show demoFrozenVatTotals;
 
 /// One Demo order: its customer, number, state, kind and revisions.
 class DemoOrderRow {
@@ -219,7 +220,12 @@ CustomerOrder demoOrderView(
         'buyer_reference': r.buyerReference,
         'notes': r.notes,
         'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toDatedWire()],
-        'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': r.currencyOr(currency)} : null,
+        'totals': r.confirmed ? {
+                'total_cents': r.totalCents,
+                'currency': r.currencyOr(currency),
+                'vat_totals': demoFrozenVatTotals(r.frozen),
+              }
+            : null,
         'currency': r.currencyOr(currency),
         'superseded': r.superseded,
         'payment_term_profile_id': r.termsProfileId,
@@ -234,3 +240,22 @@ CustomerOrder demoOrderView(
 
 /// A day as the server writes it in the order's JSON.
 String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);
+
+/// The discount [header] leaves on the order [o] in percent, as decimal text (null: none), judged as the server judges
+/// it: a text that is no discount is refused, and one above [most] too, unless [o] is confirmed with it.
+String? demoOrderDiscount(DemoOrderRow o, Map<String, Object?> header, {required int most}) {
+  final asked = CustomerOrderHeader(header);
+  final inForce = o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+  final confirmed = inForce == null ? null : CustomerOrderHeader(inForce.header).discountPercent;
+  return switch (orderDiscountProblem(asked.discountText, most: most, confirmed: confirmed)) {
+    OrderDiscountProblem.shape => throw const OrderRefusal(
+      OrderRefusalKind.incomplete,
+      missing: [CustomerOrderHeader.discountKey],
+    ),
+    OrderDiscountProblem.aboveMost => throw OrderRefusal(
+      OrderRefusalKind.discountTooHigh,
+      missing: ['${CustomerOrderHeader.discountKey}:$most'],
+    ),
+    null => asked.discountPercent,
+  };
+}

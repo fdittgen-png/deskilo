@@ -54,6 +54,30 @@ Map<String, Object?> demoFrozenLine(
   };
 }
 
+/// The VAT of frozen lines per rate and category, as the issuer freezes it.
+List<Map<String, Object?>> demoFrozenVatTotals(List<Map<String, Object?>> frozen) {
+  final groups = <(num, String), ({int net, int gross})>{};
+  for (final l in frozen) {
+    final amounts = (l['commercial']! as Map)['amounts']! as Map;
+    final key = (l['vat_percent']! as num, l['vat_category']! as String);
+    final sum = groups[key] ?? (net: 0, gross: 0);
+    groups[key] = (
+      net: sum.net + int.parse(amounts['net_minor']! as String),
+      gross: sum.gross + int.parse(amounts['gross_minor']! as String),
+    );
+  }
+  return [
+    for (final MapEntry(key: (percent, category), value: sum) in groups.entries)
+      {
+        'percent': percent,
+        'category': category,
+        'net_cents': sum.net,
+        'gross_cents': sum.gross,
+        'vat_cents': sum.gross - sum.net,
+      },
+  ];
+}
+
 /// The total of frozen lines: the sum of their amounts.
 int demoFrozenTotal(List<Map<String, Object?>> frozen) =>
     frozen.fold<int>(0, (sum, l) => sum + (l['amount_cents']! as int));

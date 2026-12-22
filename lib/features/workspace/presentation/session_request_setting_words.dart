@@ -3,8 +3,9 @@
 // The words of the settings of the classes joined on request: the business's way to join, when requests close, how long
 // a request's message may be, who decides, and what accepting does when the class is full. Read by
 // `appointment_setting_words.dart` (so by `settings_labels.dart`) and by `setting_value_text.dart` for the choices; a
-// key that is not one of them goes on to the next reader.
+// key that is not one of them goes on to the words of the room reservations, then to the next reader.
 import '../../../l10n/app_localizations.dart';
+import 'session_room_setting_words.dart';
 
 /// The name of the class-request setting [key], else what [rest] says of it.
 String sessionRequestSettingLabel(
@@ -17,7 +18,7 @@ String sessionRequestSettingLabel(
   'sessions.request_message_max' => l10n.settingLabelSessionsRequestMessageMax,
   'sessions.request_deciders' => l10n.settingLabelSessionsRequestDeciders,
   'sessions.request_when_full' => l10n.settingLabelSessionsRequestWhenFull,
-  _ => rest(l10n, key),
+  _ => sessionRoomSettingLabel(l10n, key, rest),
 };
 
 /// The hint of the class-request setting [key], else what [rest] says of it.
@@ -31,7 +32,7 @@ String? sessionRequestSettingHint(
   'sessions.request_message_max' => l10n.settingHintSessionsRequestMessageMax,
   'sessions.request_deciders' => l10n.settingHintSessionsRequestDeciders,
   'sessions.request_when_full' => l10n.settingHintSessionsRequestWhenFull,
-  _ => rest(l10n, key),
+  _ => sessionRoomSettingHint(l10n, key, rest),
 };
 
 /// The name of the choice [value] of the class-request setting [key]; null when [key] is not one of them or the value
