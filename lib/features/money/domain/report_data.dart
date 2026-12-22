@@ -28,6 +28,7 @@ import 'invoice_line_text.dart';
 import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
 import 'period_label.dart';
+import 'report_data_tax_rules.dart';
 import 'stamp_duty.dart';
 
 /// The LEGAL mention variables (#480) shared by every document's data
@@ -198,6 +199,7 @@ Map<String, Object?> _invoiceLegalMentionData(
       memberCapacity: memberCapacity,
     ),
     ...statutory,
+    ...invoiceTaxRuleData(strings, invoice),
     if (stamp != null)
       'exemption_reason': [statutory['exemption_reason'], stamp]
           .whereType<String>()

@@ -9,6 +9,7 @@ import '../../../features/money/application/jurisdiction/installed_vat_filings.d
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_frozen_capacity.dart';
+import 'demo_frozen_tax_rules.dart';
 import 'demo_people_seed.dart';
 
 /// Seeds the two examples into [money], dated from [lastMonth].
@@ -60,7 +61,7 @@ void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
       issuerName: 'Ada Lindqvist',
       signature: 'demo',
       buyerParty: InvoiceParty(name: 'Ada Lindqvist', country: eReportingCountry),
-      legalSnapshot: demoFrozenCapacity('consumer'),
+      legalSnapshot: {...demoFrozenCapacity('consumer'), ...demoFrozenTaxRules(eReportingCountry, lastMonth)},
       dueOn: addCalendarDays(lastMonth, 10),
     ),
   );

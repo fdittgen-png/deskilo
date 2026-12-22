@@ -29,9 +29,9 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:106` | title | House rules | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_city_workflow_seed.dart:113` | title | Printing and workspace guide | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_freelancer_seed.dart:237` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_french_reporting_seed.dart:49` | title | Welcome kit and day pass | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_french_reporting_seed.dart:51` | label | Welcome kit | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_french_reporting_seed.dart:52` | label | Day pass | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_french_reporting_seed.dart:50` | title | Welcome kit and day pass | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_french_reporting_seed.dart:52` | label | Welcome kit | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_french_reporting_seed.dart:53` | label | Day pass | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_london_seed.dart:253` | label | Standard | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_london_seed.dart:254` | label | Reduced | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_london_seed.dart:255` | label | Zero rate | core/demo | KEEP_NON_UI_LITERAL |
