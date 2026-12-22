@@ -33,7 +33,7 @@ Future<List<Invoice>> invoices(Ref ref) async {
 /// invoicePdfTemplate feature flag at the call site.
 @Riverpod(keepAlive: true, retry: noPolicyRetry)
 Future<InvoicePdfTemplate> invoicePdfTemplate(Ref ref) async {
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return InvoicePdfTemplate.empty;
   return ref
       .watch(reportTemplateRepositoryProvider)
@@ -81,7 +81,7 @@ Future<DunningRules> dunningRules(Ref ref) async {
           return null;
         },
       );
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   // #3742 — no workspace, no business whose rules these would replace.
   if (workspaceId == null) return DunningRules.defaults;
   final rules = await ref
@@ -97,7 +97,7 @@ Future<BillingRules> billingRules(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(billingRulesRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return BillingRules.defaults;
   return repository.fetchBillingRules(workspaceId);
 }

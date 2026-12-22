@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async' show scheduleMicrotask;
+
 import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderListenableSelect;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -63,6 +66,18 @@ GoRouter router(Ref ref) {
   // #1650 — a refresh re-asks the redirect about where the person IS
   // (entry_resumption.dart says why the reported location is not that).
   void reask() => reaskRedirect(router);
+  // What the redirects read is worked out from several providers. Asked while
+  // one of them tells its change, the others still hold the answer of before:
+  // these ask once, when the round of changes is over.
+  var asking = false;
+  void reaskSettled() {
+    if (asking) return;
+    asking = true;
+    scheduleMicrotask(() {
+      asking = false;
+      if (ref.mounted) reask();
+    });
+  }
 
   ref
     ..listen(authStateProvider, (_, _) => reask())
@@ -70,7 +85,13 @@ GoRouter router(Ref ref) {
     // Feature flags follow the ACTIVE workspace (#146): switching
     // profiles must re-evaluate the redirects even when the workspace
     // list itself did not change.
-    ..listen(enabledFeaturesProvider, (_, _) => reask())
+    // The set the redirects read, not the read it comes from: a listener of
+    // that one is told while the set still holds the features of before.
+    ..listen(enabledFeaturesSyncProvider, (_, _) => reaskSettled())
+    // The role matrix and the twin live on the business's row, whose edit
+    // does not read the membership below again.
+    ..listen(myPermissionsProvider, (_, _) => reaskSettled())
+    ..listen(currentWorkspaceProvider.select((w) => w.value?.pairId), (_, _) => reaskSettled())
     // Kiosk lock (0043): the active membership decides whether the app is
     // a wall tablet — re-evaluate when it resolves or changes.
     ..listen(myMemberProvider, (_, _) => reask())

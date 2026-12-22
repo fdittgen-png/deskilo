@@ -164,12 +164,14 @@ const _keepsTheOneBefore = {
 /// Those an edit of the business's own row does read again, each with its
 /// reason: none of them is a list of the business.
 const _readAgainOnAnEdit = {
+  'billingRulesProvider': 'the row holds when the automatic invoices run',
   'bookingGranularityProvider': 'the row says how finely places are booked',
   'currentWorkspaceProvider': 'the row',
   'defaultPeriodProvider': 'the half of the day follows the granularity',
   'dunningRulesProvider': 'the row holds when reminders are sent',
   'enabledFeaturesProvider': 'the row says what is switched on',
   'invoicePdfTemplateProvider': 'the row holds the layout of the invoice',
+  'subscriptionLevelsProvider': 'the row holds the subscription levels on offer',
   'workspaceContextProvider': 'the row holds the time zone and the opening hours the context captures',
   'workspaceEmblemProvider': 'the row says whether there is a picture, which another device may have changed',
 };

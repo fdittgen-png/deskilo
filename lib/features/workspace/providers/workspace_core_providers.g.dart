@@ -671,7 +671,7 @@ final class EnabledFeaturesSyncProvider
 }
 
 String _$enabledFeaturesSyncHash() =>
-    r'863e5257b2aa3e5ce1c18900cfd3ed888afded74';
+    r'3ef9eccff6ff1046ac01a3b95a6c2e722d2b1839';
 
 /// #513 — MY effective permissions under the workspace's role matrix.
 /// The one client-side gate: screens ask for a permission, never for a
@@ -729,7 +729,7 @@ final class MyPermissionsProvider
   }
 }
 
-String _$myPermissionsHash() => r'70c27861a167bebb0f0e5ac2b2e7060f48717bb1';
+String _$myPermissionsHash() => r'b512a9ff3997c0b3dcd47e8ca4ca4911dce49af8';
 
 /// #2137 — I act on reservations as staff (book for others, check them
 /// in, overrule, a whole level without the grant, their allowances): an

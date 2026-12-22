@@ -10,6 +10,7 @@ import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/state/set_by_content.dart';
 import '../../../core/storage/active_workspace_store.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -193,7 +194,26 @@ Future<T> currentWorkspacePart<T>(Ref ref, T Function(Workspace? business) part)
     ..listen(currentAccountIdProvider, weak: true, (before, after) {
       if (before != null && before != after) ref.invalidateSelf(asReload: true);
     });
-  return ref.watch(currentWorkspaceProvider.selectAsync(part));
+  // The selection only says that the part changed. Its own future is never
+  // completed once the provider is disposed, which would leave a button that
+  // reads an unwatched provider waiting for ever; the business's own is.
+  ref.watch(currentWorkspaceProvider.selectAsync(part)).ignore();
+  return ref.read(currentWorkspaceProvider.future).then(part);
+}
+
+/// The id of the open business, for a provider that reads something kept on
+/// the business's own row (its booking, billing or reminder rules, its
+/// template, its words): every edit of the row reads it again, whoever made
+/// it. A change of business is said at once, as [currentWorkspacePart] does.
+Future<String?> currentWorkspaceRowId(Ref ref) {
+  // A refresh, not a reload: the answer shown stays the settled one while it
+  // is read again, so a form that is already filled does not wait. Any read of
+  // the row counts, also an equal one: [Workspace] does not hold those rules.
+  ref.listen(currentWorkspaceProvider, (before, after) {
+    final readAgain = before != null && before.hasValue && before.isLoading && !after.isLoading && !after.hasError;
+    if (readAgain && before.value?.id == after.value?.id) ref.invalidateSelf();
+  });
+  return currentWorkspaceId(ref);
 }
 
 /// #1449 — starting a workspace: what a creation needs before it is one,
@@ -257,29 +277,27 @@ Future<Set<WorkspaceFeature>> enabledFeatures(Ref ref) async {
 /// registry defaults (everything ON) so the shell never flashes a
 /// reduced tab bar.
 @Riverpod(keepAlive: true)
-Set<WorkspaceFeature> enabledFeaturesSync(Ref ref) {
-  Set<WorkspaceFeature> on(AsyncValue<Set<WorkspaceFeature>> read) =>
-      read.value ?? effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault));
-  // Selected by content: an edit of the business gives an equal set anew, and
-  // the lists that ask for a feature must not read again for that.
-  ref.watch(enabledFeaturesProvider.select((read) => Object.hashAllUnordered(on(read))));
-  return on(ref.read(enabledFeaturesProvider));
-}
+Set<WorkspaceFeature> enabledFeaturesSync(Ref ref) =>
+    // By content: an edit of the business gives an equal set anew, and the
+    // lists that ask for a feature must not read again for that.
+    SetByContent(
+      ref.watch(enabledFeaturesProvider).value ??
+          effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)),
+    );
 
 /// #513 — MY effective permissions under the workspace's role matrix.
 /// The one client-side gate: screens ask for a permission, never for a
 /// role flag. Falls back to {} while member/workspace load.
 @Riverpod(keepAlive: true)
-Set<WorkspacePermission> myPermissions(Ref ref) {
-  final me = ref.watch(myMemberProvider).value;
-  // #2085 — what the workspace's own roles add, as the server counts.
-  final custom = ref.watch(myRolePermissionsProvider);
-  Set<WorkspacePermission> held(AsyncValue<Workspace?> business) =>
-      effectivePermissions(me, business.value, custom: custom);
-  // Selected by content, as [enabledFeaturesSync].
-  ref.watch(currentWorkspaceProvider.select((w) => Object.hashAllUnordered(held(w))));
-  return held(ref.read(currentWorkspaceProvider));
-}
+Set<WorkspacePermission> myPermissions(Ref ref) => SetByContent(
+      // By content, as [enabledFeaturesSync].
+      effectivePermissions(
+        ref.watch(myMemberProvider).value,
+        ref.watch(currentWorkspaceProvider).value,
+        // #2085 — what the workspace's own roles add, as the server counts.
+        custom: ref.watch(myRolePermissionsProvider),
+      ),
+    );
 
 /// #2137 — I act on reservations as staff (book for others, check them
 /// in, overrule, a whole level without the grant, their allowances): an

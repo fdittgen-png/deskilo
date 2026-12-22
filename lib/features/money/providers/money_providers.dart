@@ -73,7 +73,7 @@ Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
 @Riverpod(retry: noPolicyRetry)
 Future<RepartitionRule> repartitionRule(Ref ref) async {
   final rules = ref.watch(billingRulesRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const RepartitionRule();
   return rules.fetchRepartitionRule(workspaceId);
 }

@@ -51,11 +51,11 @@ WorkspaceColours workspaceColours(Ref ref) => WorkspaceColours(
 Future<Map<String, dynamic>> lexicon(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final wordsOn = await ref.watch(
-    enabledFeaturesProvider.selectAsync((f) => f.contains(WorkspaceFeature.workspaceVocabulary)),
-  );
-  if (!wordsOn) return const {};
-  final workspaceId = await currentWorkspaceId(ref);
+  final features = await ref.watch(enabledFeaturesProvider.future);
+  if (!features.contains(WorkspaceFeature.workspaceVocabulary)) {
+    return const {};
+  }
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const {};
   return repository.fetchLexicon(workspaceId);
 }

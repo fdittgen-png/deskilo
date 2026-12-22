@@ -29,7 +29,7 @@ Future<List<int>> openWeekdays(Ref ref) async =>
 // The session-lived default-period controller watches this policy.
 @Riverpod(keepAlive: true)
 Future<BookingGranularity> bookingGranularity(Ref ref) async {
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return BookingGranularity.flexible;
   return ref
       .watch(workspaceRepositoryProvider)
@@ -41,7 +41,7 @@ Future<BookingGranularity> bookingGranularity(Ref ref) async {
 @riverpod
 Future<BookingPolicies> bookingPolicies(Ref ref) async {
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const BookingPolicies();
   return repository.fetchBookingPolicies(workspaceId);
 }
@@ -52,7 +52,7 @@ Future<BookingPolicies> bookingPolicies(Ref ref) async {
 @riverpod
 Future<NewMemberDefaults> newMemberDefaults(Ref ref) async {
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const NewMemberDefaults();
   return repository.fetchNewMemberDefaults(workspaceId);
 }

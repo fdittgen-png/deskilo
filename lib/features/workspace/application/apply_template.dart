@@ -40,6 +40,8 @@ Future<TemplateApplyResult> applyTemplateGroups(WidgetRef ref,
   ref
     ..invalidate(levelsProvider)
     ..invalidate(myWorkspacesProvider)
+    // A template may set the open days and the hours: the context's calendar.
+    ..invalidate(workspaceContextProvider)
     ..invalidate(workspaceTemplatesProvider);
   return outcome;
 }

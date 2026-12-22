@@ -30,7 +30,7 @@ Future<List<FeeBand>> feeBands(Ref ref) async {
 /// Offered subscription levels of the current workspace (#128).
 @Riverpod(keepAlive: true)
 Future<SubscriptionLevels> subscriptionLevels(Ref ref) async {
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const SubscriptionLevels();
   return ref
       .watch(commercialTermsProvider)

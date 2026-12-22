@@ -106,7 +106,7 @@ final class InvoicePdfTemplateProvider
 }
 
 String _$invoicePdfTemplateHash() =>
-    r'8268e7c5cdec0f4cb47576337ddab447059457b0';
+    r'0ba15317aa662cf2cdfb0d8877ca572e71fd9e21';
 
 /// The workspace's report-image library (#488) — the names templates
 /// can reference with `![name]`.
@@ -283,7 +283,7 @@ final class DunningRulesProvider
   }
 }
 
-String _$dunningRulesHash() => r'7bbde88fca11eb2bcf14093662c52ecdccc40f66';
+String _$dunningRulesHash() => r'd505a6f730142921bef0dbb48f29fd5cf1bccfd1';
 
 /// #802 — when the two automatic invoice runs happen; defaults while
 /// nothing is stored, which is what every workspace starts with.
@@ -330,7 +330,7 @@ final class BillingRulesProvider
   }
 }
 
-String _$billingRulesHash() => r'29f892b55b240207e45b31da8175602862e438f9';
+String _$billingRulesHash() => r'ff0e16bf5a836ea544d21367730c05675d4f0303';
 
 /// #1913 — invoiceId → reason of its active dunning hold.
 

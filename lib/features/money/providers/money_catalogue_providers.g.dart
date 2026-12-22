@@ -97,7 +97,7 @@ final class SubscriptionLevelsProvider
 }
 
 String _$subscriptionLevelsHash() =>
-    r'c76833155ea4af2787de6d1e0e217dc3aecacbe1';
+    r'7d6351e254289ba4db43b37f60233e1d1acd66c5';
 
 /// Active consumable services of the current workspace (#123).
 
