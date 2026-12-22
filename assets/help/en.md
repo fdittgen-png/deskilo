@@ -4842,6 +4842,26 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
 
+### Withdraw from a pass bought online
+
+**Audience:** Member · Administrator · Owner
+
+Send a notice that you withdraw from a pass or a membership you bought online, and read what came of it.
+
+**Steps**
+
+1. Before you buy, the purchase dialog says until when a notice can be sent here for the pass, that no period is recorded, or that one class on a fixed date is left out.
+2. Open **Classes**, then **What I hold**, or the class directory in **Me** if you are not a member. **Passes bought online** lists your passes.
+3. Tap **Withdraw from this purchase**, read what is cancelled, add a message if you like, and tap **Send notice**.
+4. The dialog shows when the notice was received, what went back and what is still open. The same text stays under **Passes bought online**.
+
+**Good to know**
+
+- Booked classes still to come that the pass pays for are cancelled. Classes you attended, missed or cancelled too late stay used, under the business’s rules.
+- What was not used is credited with a credit note. The app moves no money: the business says whether it was refunded or kept as your credit.
+- Where no period is recorded, your notice is kept and your pass stays as it is until the business decides.
+- For the business: open notices stand on **Payments to match**, and each one on its invoice. Whoever manages the billing settles them; accepting a notice or trying its credit again also needs the right to issue invoices.
+
 ### Notices I get
 
 **Audience:** Member · Administrator · Owner

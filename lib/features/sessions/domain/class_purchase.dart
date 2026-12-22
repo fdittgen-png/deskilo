@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
 import '../../profile/domain/personal_info.dart';
 import 'session_booking.dart';
 import 'session_booking_refusal.dart' show ClassBuyerField;
@@ -32,7 +33,13 @@ enum ClassPurchaseState {
 /// One pass on sale that pays for the class, as the purchase dialog offers it.
 @immutable
 final class ClassPassOption {
-  const ClassPassOption({required this.id, required this.name, required this.priceMinor, required this.currency});
+  const ClassPassOption({
+    required this.id,
+    required this.name,
+    required this.priceMinor,
+    required this.currency,
+    this.withdrawal = WithdrawalTerms.unnamed,
+  });
 
   final String id;
   final String name;
@@ -40,6 +47,9 @@ final class ClassPassOption {
   /// The pass's price in minor units of [currency]: the purchase's total.
   final int priceMinor;
   final String currency;
+
+  /// Until when a notice could be sent for it, bought today; said before the sale.
+  final WithdrawalTerms withdrawal;
 }
 
 /// One purchase of a place: the held place, the invoice to pay and its total, and money that arrived after its hold
@@ -176,6 +186,7 @@ ClassPassOption _pass(JsonReader p) => ClassPassOption(
   name: p.stringOr('name'),
   priceMinor: p.intOrNull('price_minor') ?? 0,
   currency: p.stringOr('currency'),
+  withdrawal: WithdrawalTerms.fromReader(p.objectOrNull('withdrawal')),
 );
 
 ClassPurchase _purchase(JsonReader p) => ClassPurchase(

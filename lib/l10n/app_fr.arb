@@ -4473,6 +4473,7 @@
   "bootFailedTitle": "DesKilo n'a pas pu démarrer",
   "bootSlowBody": "Il continue d'essayer. Si rien ne se passe, fermez l'application et rouvrez-la.",
   "bootSlowTitle": "Le démarrage prend plus de temps que d'habitude",
+  "boughtPassesTitle": "Abonnements achetés en ligne",
   "brandColorRefused": "La couleur {color} n’a pas été appliquée : {pair} serait illisible.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -21714,6 +21715,8 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "Le dernier jour pour envoyer ici un avis pour cet achat est passé.",
+  "refusalWithdrawEnded": "Cet achat a pris fin sans paiement : il n’y a rien à rétracter.",
   "regionalClock": "Horloge",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -30357,6 +30360,8 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confirmé par",
+  "taxRefConfirmedOn": "Confirmé le (AAAA-MM-JJ)",
   "taxRefCouldNotSave": "La version n'a pas pu être enregistrée",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -30370,6 +30375,7 @@
     "description": "#2479 tax reference: Field: ISO currency code."
   },
   "taxRefCustomerLanguage": "Une facture peut être dans la langue de son client",
+  "taxRefDatedClassExcepted": "Un seul cours à date fixe est exclu",
   "taxRefDomainAccountMap": "Comptes et codes d'export",
   "@taxRefDomainAccountMap": {
     "description": "#2481 tax reference: Tab: the accounts and tax codes accounting exports propose."
@@ -30439,6 +30445,7 @@
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
   },
+  "taxRefDomainWithdrawalPeriod": "Délai de rétractation, abonnements achetés en ligne",
   "taxRefDuty": "Obligation",
   "@taxRefDuty": {
     "description": "#2479 tax reference: Field: the e-invoicing duty."
@@ -30660,6 +30667,8 @@
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
   },
+  "taxRefWithdrawalDays": "Jours après l’achat",
+  "taxRefWithdrawalNoName": "Indiquez qui l’a confirmé",
   "taxRefYears": "Années de conservation",
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
@@ -33508,6 +33517,49 @@
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",
+  "withdrawAction": "Se rétracter de cet achat",
+  "withdrawBeforeDated": "Ceci paie un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici. Vous pouvez toujours annuler le cours comme indiqué ci-dessus.",
+  "withdrawBeforeNone": "Aucun délai de rétractation n’est enregistré ici pour cet achat. Vous pouvez tout de même envoyer un avis après l’achat ; l’entreprise en décide.",
+  "withdrawBeforeOpen": "Si vous changez d’avis, vous pouvez envoyer un avis ici jusqu’au {date}. Ce que vous n’avez pas utilisé est alors crédité.",
+  "withdrawByHand": "Réglé par l’entreprise : {note}",
+  "withdrawConfirmDecided": "L’entreprise lit votre avis et décide. D’ici là, votre abonnement reste inchangé.",
+  "withdrawConfirmEnds": "Votre abonnement prend fin dès l’envoi de l’avis.",
+  "withdrawConfirmUpcoming": "{count, plural, one{{count} cours réservé que cet abonnement paie est annulé.} other{{count} cours réservés que cet abonnement paie sont annulés.}}",
+  "withdrawConfirmUsed": "Les cours suivis, manqués ou annulés trop tard restent utilisés, selon les règles de l’entreprise. Le reste est crédité.",
+  "withdrawCreditOpen": "Encore ouvert : l’entreprise règle le crédit.",
+  "withdrawCredited": "{amount} crédités, avoir {number}.",
+  "withdrawDated": "Un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici.",
+  "withdrawDeclined": "Refusé par l’entreprise : {note}",
+  "withdrawGivenBack": "{count, plural, one{{count} cours réservé a été annulé et rendu.} other{{count} cours réservés ont été annulés et rendus.}}",
+  "withdrawKept": "L’entreprise a gardé la somme comme crédit pour vous.",
+  "withdrawNoPeriod": "Aucun délai de rétractation n’est enregistré ici. L’entreprise décide de l’avis que vous envoyez.",
+  "withdrawNotSent": "Votre avis n’a pas pu être envoyé. Réessayez.",
+  "withdrawNothingDue": "Tous les cours ont été utilisés : rien n’est crédité.",
+  "withdrawOver": "Un avis de rétractation pouvait être envoyé ici jusqu’au {date}.",
+  "withdrawReasonCredited": "La facture a déjà un avoir. Vérifiez ce qu’il reste, puis marquez comme réglé.",
+  "withdrawReasonFailed": "L’avoir n’a pas pu être émis. Réessayez ou réglez-le vous-même.",
+  "withdrawReasonMembership": "L’abonnement a été utilisé. Décidez du montant à créditer, émettez l’avoir sur la facture, puis marquez comme réglé.",
+  "withdrawReceived": "Avis de rétractation reçu le {date} à {time} : {pass}, facture {number}.",
+  "withdrawReceivedTitle": "Avis reçu",
+  "withdrawRefundOpen": "Encore ouvert : l’entreprise règle la somme créditée.",
+  "withdrawRefunded": "L’entreprise a indiqué que la somme est remboursée.",
+  "withdrawReleased": "La place non payée a été libérée.",
+  "withdrawSend": "Envoyer l’avis",
+  "withdrawStatement": "Message : {text}",
+  "withdrawToDecide": "Encore ouvert : l’entreprise décide de l’avis.",
+  "withdrawUntil": "Un avis de rétractation peut être envoyé ici jusqu’au {date}.",
+  "withdrawUsed": "{count, plural, one{{count} cours reste utilisé.} other{{count} cours restent utilisés.}}",
+  "withdrawWords": "Votre message (facultatif)",
+  "withdrawalAccept": "Accepter",
+  "withdrawalByHand": "Marquer comme réglé",
+  "withdrawalDecline": "Refuser",
+  "withdrawalNeedsIssuer": "Accepter un avis ou réessayer son crédit revient à une personne qui émet les factures.",
+  "withdrawalNotUpdated": "L’avis n’a pas pu être mis à jour. Réessayez.",
+  "withdrawalNote": "Ce que la personne lira",
+  "withdrawalRetry": "Réessayer le crédit",
+  "withdrawalUpdated": "Avis mis à jour.",
+  "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
+  "withdrawalsTitle": "Avis de rétractation",
   "wizardBack": "Retour",
   "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",

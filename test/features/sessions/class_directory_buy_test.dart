@@ -9,8 +9,10 @@
 // a missing address is named and nothing is bought until it is there. The seller, the total and the time left are each read by a
 // screen reader, and the purchase is made from the keyboard.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/routing/demo_withdrawals.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/late_deposits.dart';
+import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_buy_dialog.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
@@ -30,11 +32,14 @@ final _now = DateTime.utc(2026, 12, 10, 9);
 /// A directory selling one pass: each read answers the page as the purchase left it; each purchase answers the next
 /// of [answers] (an [Exception] is thrown). Records what it was asked.
 class _Shop implements ClassDirectory {
-  _Shop({this.answers = const [], this.covered = false, this.offerFails = false, this.guest});
+  _Shop({this.answers = const [], this.covered = false, this.offerFails = false, this.guest, this.withdrawal = WithdrawalTerms.unnamed});
 
   final List<Object> answers;
   final bool covered;
   final bool offerFails;
+
+  /// What the server says of a withdrawal notice for the pass on sale.
+  final WithdrawalTerms withdrawal;
   final calls = <String>[];
   final requests = <String>[];
   final buyers = <PersonalInfo?>[];
@@ -63,7 +68,7 @@ class _Shop implements ClassDirectory {
       cancelHours: 12,
       holdMinutes: 30,
       covered: covered,
-      products: const [ClassPassOption(id: 'p5', name: 'Cinq cours', priceMinor: 6000, currency: 'EUR')],
+      products: [ClassPassOption(id: 'p5', name: 'Cinq cours', priceMinor: 6000, currency: 'EUR', withdrawal: withdrawal)],
       pending: pending,
       guest: guest != null,
       buyer: guest ?? PersonalInfo.empty,
@@ -136,6 +141,7 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200
     const Scaffold(body: ClassDirectoryButton()),
     overrides: [
       ...formatPinOverrides(),
+      withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
       classDirectoryProvider.overrideWith((ref, _) => shop),
       clockProvider.overrideWithValue(FixedClock(_now)),
     ],
@@ -292,6 +298,21 @@ void main() {
     expect(_key('class-buy-pay'), findsOneWidget);
     expect(shop.requests.toSet(), hasLength(2), reason: 'a refused request is not sent again under the same id');
   });
+
+  for (final (terms, said) in [
+    (WithdrawalTerms(WithdrawalTermsState.open, until: DateTime(2026, 12, 24)), 'If you change your mind, you can send a notice here until'),
+    (const WithdrawalTerms(WithdrawalTermsState.none), 'No withdrawal period is recorded here for this purchase.'),
+    (const WithdrawalTerms(WithdrawalTermsState.excepted), 'This pays for one class on a fixed date: no withdrawal notice can be sent here'),
+    (WithdrawalTerms.unnamed, null),
+  ]) {
+    testWidgets('before the sale the purchase says what applies to a notice: ${terms.state.name}', (tester) async {
+      await _open(tester, _Shop(withdrawal: terms));
+      await tester.tap(_key('class-buy-c1'));
+      await tester.pumpAndSettle();
+      expect(_key('class-buy-withdrawal'), said == null ? findsNothing : findsOneWidget);
+      if (said != null) expect(find.textContaining(said), findsOneWidget);
+    });
+  }
 
   testWidgets('an offer that cannot be read says so, and the dialog closes', (tester) async {
     await _open(tester, _Shop(offerFails: true));

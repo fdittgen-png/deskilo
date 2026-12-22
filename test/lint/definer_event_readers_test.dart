@@ -117,7 +117,7 @@ void main() {
 
   test('every reasoned exception of the members test is a definer routine of the contract', () {
     final listed = listedReaders(File(_memberListFile).readAsStringSync());
-    expect(listed, hasLength(81)); // the group command puts one customer in a group under the manage right; the configured price of a line checks that its customer is of the business; the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer
+    expect(listed, hasLength(82)); // the group command puts one customer in a group under the manage right; the configured price of a line checks that its customer is of the business; the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer; the passes the caller bought are found by their own member or guest row
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

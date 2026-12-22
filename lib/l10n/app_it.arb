@@ -4473,6 +4473,7 @@
   "bootFailedTitle": "DesKilo non è riuscito ad avviarsi",
   "bootSlowBody": "Continua a provare. Se non succede nulla, chiuda l'app e la riapra.",
   "bootSlowTitle": "L'avvio richiede più tempo del solito",
+  "boughtPassesTitle": "Abbonamenti acquistati online",
   "brandColorRefused": "Il colore {color} non è stato applicato: {pair} sarebbe illeggibile.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -21714,6 +21715,8 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.",
+  "refusalWithdrawEnded": "Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.",
   "regionalClock": "Orologio",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -30357,6 +30360,8 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confermato da",
+  "taxRefConfirmedOn": "Confermato il (AAAA-MM-GG)",
   "taxRefCouldNotSave": "Impossibile salvare la versione",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -30370,6 +30375,7 @@
     "description": "#2479 tax reference: Field: ISO currency code."
   },
   "taxRefCustomerLanguage": "Una fattura può essere nella lingua del suo cliente",
+  "taxRefDatedClassExcepted": "Una sola lezione a data fissa è esclusa",
   "taxRefDomainAccountMap": "Conti e codici di esportazione",
   "@taxRefDomainAccountMap": {
     "description": "#2481 tax reference: Tab: the accounts and tax codes accounting exports propose."
@@ -30439,6 +30445,7 @@
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
   },
+  "taxRefDomainWithdrawalPeriod": "Periodo di recesso, abbonamenti acquistati online",
   "taxRefDuty": "Obbligo",
   "@taxRefDuty": {
     "description": "#2479 tax reference: Field: the e-invoicing duty."
@@ -30660,6 +30667,8 @@
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
   },
+  "taxRefWithdrawalDays": "Giorni dopo l’acquisto",
+  "taxRefWithdrawalNoName": "Indichi chi l’ha confermato",
   "taxRefYears": "Anni di conservazione",
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
@@ -33508,6 +33517,49 @@
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",
+  "withdrawAction": "Recedere da questo acquisto",
+  "withdrawBeforeDated": "Questo paga una sola lezione a data fissa: qui non si può inviare un avviso di recesso. Può comunque annullare la lezione come indicato sopra.",
+  "withdrawBeforeNone": "Qui non è registrato alcun periodo di recesso per questo acquisto. Può comunque inviare un avviso dopo l’acquisto; decide l’azienda.",
+  "withdrawBeforeOpen": "Se cambia idea, può inviare un avviso qui fino al {date}. Ciò che non ha usato viene allora accreditato.",
+  "withdrawByHand": "Definito dall’azienda: {note}",
+  "withdrawConfirmDecided": "L’azienda legge il suo avviso e decide. Fino ad allora il suo abbonamento resta com’è.",
+  "withdrawConfirmEnds": "Il suo abbonamento termina appena invia l’avviso.",
+  "withdrawConfirmUpcoming": "{count, plural, one{Una lezione prenotata pagata da questo abbonamento viene annullata.} other{{count} lezioni prenotate pagate da questo abbonamento vengono annullate.}}",
+  "withdrawConfirmUsed": "Le lezioni frequentate, mancate o annullate troppo tardi restano usate, secondo le regole dell’azienda. Il resto viene accreditato.",
+  "withdrawCreditOpen": "Ancora aperto: l’azienda definisce l’accredito.",
+  "withdrawCredited": "{amount} accreditati, nota di credito {number}.",
+  "withdrawDated": "Una sola lezione a data fissa: qui non si può inviare un avviso di recesso.",
+  "withdrawDeclined": "Rifiutato dall’azienda: {note}",
+  "withdrawGivenBack": "{count, plural, one{Una lezione prenotata è stata annullata e restituita.} other{{count} lezioni prenotate sono state annullate e restituite.}}",
+  "withdrawKept": "L’azienda ha tenuto la somma come suo credito.",
+  "withdrawNoPeriod": "Qui non è registrato alcun periodo di recesso. L’azienda decide sull’avviso che invia.",
+  "withdrawNotSent": "Non è stato possibile inviare l’avviso. Riprovi.",
+  "withdrawNothingDue": "Tutte le lezioni sono state usate: non viene accreditato nulla.",
+  "withdrawOver": "Un avviso di recesso poteva essere inviato qui fino al {date}.",
+  "withdrawReasonCredited": "La fattura ha già una nota di credito. Verifichi quanto resta e segni come definito.",
+  "withdrawReasonFailed": "Non è stato possibile emettere la nota di credito. Riprovi o la definisca lei.",
+  "withdrawReasonMembership": "L’abbonamento è stato usato. Decida quanto accreditare, emetta la nota di credito sulla fattura e segni come definito.",
+  "withdrawReceived": "Avviso di recesso ricevuto il {date} alle {time}: {pass}, fattura {number}.",
+  "withdrawReceivedTitle": "Avviso ricevuto",
+  "withdrawRefundOpen": "Ancora aperto: l’azienda regola la somma accreditata.",
+  "withdrawRefunded": "L’azienda ha segnato la somma come rimborsata.",
+  "withdrawReleased": "Il posto non pagato è stato liberato.",
+  "withdrawSend": "Invia avviso",
+  "withdrawStatement": "Messaggio: {text}",
+  "withdrawToDecide": "Ancora aperto: l’azienda decide sull’avviso.",
+  "withdrawUntil": "Un avviso di recesso può essere inviato qui fino al {date}.",
+  "withdrawUsed": "{count, plural, one{Una lezione resta usata.} other{{count} lezioni restano usate.}}",
+  "withdrawWords": "Il suo messaggio (facoltativo)",
+  "withdrawalAccept": "Accetta",
+  "withdrawalByHand": "Segna come definito",
+  "withdrawalDecline": "Rifiuta",
+  "withdrawalNeedsIssuer": "Accettare un avviso o riprovare l’accredito spetta a chi emette le fatture.",
+  "withdrawalNotUpdated": "Non è stato possibile aggiornare l’avviso. Riprovi.",
+  "withdrawalNote": "Che cosa leggerà la persona",
+  "withdrawalRetry": "Riprova l’accredito",
+  "withdrawalUpdated": "Avviso aggiornato.",
+  "withdrawalsIntro": "Avvisi sugli abbonamenti acquistati online. I rimborsi avvengono fuori dall’app; indichi qui che cosa ne è stato della somma.",
+  "withdrawalsTitle": "Avvisi di recesso",
   "wizardBack": "Indietro",
   "wizardCloseHint": "Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
   "wizardCloseNone": "Niente da raggruppare, stralciare o rimborsare.",

@@ -8484,6 +8484,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bootSlowTitle => 'El inicio tarda más de lo habitual';
 
   @override
+  String get boughtPassesTitle => 'Bonos comprados en línea';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'El color $color no se aplicó: $pair sería ilegible.';
   }
@@ -39479,6 +39482,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta declaración del IVA no se puede cambiar así: su periodo está presentado o se solapa con una declaración presentada, el periodo no es válido, o la empresa no está dada de alta en el IVA. Prepárela de nuevo, o declare el cambio en el periodo siguiente.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'Ya pasó el último día para enviar aquí un aviso sobre esta compra.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Esta compra terminó sin pagarse: no hay nada de lo que desistir.';
+
+  @override
   String get regionalClock => 'Reloj';
 
   @override
@@ -54414,6 +54425,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxRefConfirmed => 'Confirmado';
 
   @override
+  String get taxRefConfirmedBy => 'Confirmado por';
+
+  @override
+  String get taxRefConfirmedOn => 'Confirmado el (AAAA-MM-DD)';
+
+  @override
   String get taxRefCouldNotSave => 'No se pudo guardar la versión';
 
   @override
@@ -54425,6 +54442,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Una factura puede estar en el idioma de su cliente';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Se excluye una sola clase en una fecha fija';
 
   @override
   String get taxRefDomainAccountMap => 'Cuentas y códigos de exportación';
@@ -54489,6 +54510,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'Formatos de NIF-IVA';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Plazo de desistimiento, bonos comprados en línea';
 
   @override
   String get taxRefDuty => 'Obligación';
@@ -54722,6 +54747,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Motivo para retirar esta versión prevista';
+
+  @override
+  String get taxRefWithdrawalDays => 'Días después de la compra';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Indique quién lo confirmó';
 
   @override
   String get taxRefYears => 'Años de conservación';
@@ -59617,6 +59648,197 @@ class AppLocalizationsEs extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Desistir de esta compra';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Esto paga una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento. Puede cancelar la clase como se indica arriba.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Aquí no hay registrado ningún plazo de desistimiento para esta compra. Aun así puede enviar un aviso después de comprar; la empresa decide.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Si cambia de opinión, puede enviar un aviso aquí hasta el $date. Lo que no haya usado se abona entonces.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Resuelto por la empresa: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'La empresa lee su aviso y decide. Hasta entonces su bono sigue igual.';
+
+  @override
+  String get withdrawConfirmEnds => 'Su bono termina en cuanto envíe el aviso.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se cancelan $count clases reservadas que paga este bono.',
+      one: 'Se cancela una clase reservada que paga este bono.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Las clases a las que asistió, faltó o canceló demasiado tarde cuentan como usadas, según las reglas de la empresa. El resto se abona.';
+
+  @override
+  String get withdrawCreditOpen => 'Pendiente: la empresa resuelve el abono.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount abonados, nota de crédito $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Rechazado por la empresa: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se cancelaron y devolvieron $count clases reservadas.',
+      one: 'Se canceló y devolvió una clase reservada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept =>
+      'La empresa guardó el importe como saldo a su favor.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Aquí no hay registrado ningún plazo de desistimiento. La empresa decide sobre el aviso que envíe.';
+
+  @override
+  String get withdrawNotSent =>
+      'No se pudo enviar su aviso. Inténtelo de nuevo.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Se usaron todas las clases, así que no se abona nada.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Se podía enviar aquí un aviso de desistimiento hasta el $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'La factura ya tiene una nota de crédito. Compruebe lo que queda y marque esto como resuelto.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'No se pudo emitir la nota de crédito. Inténtelo de nuevo o resuélvalo usted.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'La membresía se usó. Decida qué abonar, emita la nota de crédito en la factura y marque esto como resuelto.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Aviso de desistimiento recibido el $date a las $time: $pass, factura $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Aviso recibido';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Pendiente: la empresa liquida el importe abonado.';
+
+  @override
+  String get withdrawRefunded =>
+      'La empresa marcó el importe como reembolsado.';
+
+  @override
+  String get withdrawReleased => 'Se liberó la plaza no pagada.';
+
+  @override
+  String get withdrawSend => 'Enviar aviso';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Mensaje: $text';
+  }
+
+  @override
+  String get withdrawToDecide => 'Pendiente: la empresa decide sobre el aviso.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Se puede enviar aquí un aviso de desistimiento hasta el $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases quedan como usadas.',
+      one: 'Una clase queda como usada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Su mensaje (opcional)';
+
+  @override
+  String get withdrawalAccept => 'Aceptar';
+
+  @override
+  String get withdrawalByHand => 'Marcar como resuelto';
+
+  @override
+  String get withdrawalDecline => 'Rechazar';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Aceptar un aviso o reintentar su abono lo decide alguien que emite facturas.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'No se pudo actualizar el aviso. Inténtelo de nuevo.';
+
+  @override
+  String get withdrawalNote => 'Lo que leerá la persona';
+
+  @override
+  String get withdrawalRetry => 'Reintentar el abono';
+
+  @override
+  String get withdrawalUpdated => 'Aviso actualizado.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.';
+
+  @override
+  String get withdrawalsTitle => 'Avisos de desistimiento';
 
   @override
   String get wizardBack => 'Atrás';

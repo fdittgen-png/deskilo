@@ -81,7 +81,11 @@ enum TaxDomain {
   /// #4536 -- a subdivision of a country's addresses (ISO 3166-2, the key is
   /// the part after the country) with the name its post prints. A country
   /// with rows offers its list; one without keeps a free-text region.
-  subdivision('subdivision');
+  subdivision('subdivision'),
+
+  /// Until when a person can send a withdrawal notice for a pass bought online,
+  /// with who confirmed it. A country without a confirmed row has none.
+  withdrawalPeriod('withdrawal_period');
 
   const TaxDomain(this.wire);
   final String wire;

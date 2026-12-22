@@ -21,6 +21,8 @@ const List<ExportSource> workspaceSessionExportSources = [
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
   ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
   ExportSource.everyColumn('session_subscriptions'), ExportSource.everyColumn('session_subscription_periods'), ExportSource.everyColumn('session_place_purchases'),
+  ExportSource.everyColumn('session_withdrawal_notices'),
+  ExportSource.everyColumn('session_withdrawal_steps'),
   ExportSource.everyColumn('session_subscription_changes'), ExportSource.everyColumn('session_deposits'), // #3637
   // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
   ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),

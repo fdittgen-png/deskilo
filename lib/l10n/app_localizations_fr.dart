@@ -8521,6 +8521,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le démarrage prend plus de temps que d\'habitude';
 
   @override
+  String get boughtPassesTitle => 'Abonnements achetés en ligne';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'La couleur $color n’a pas été appliquée : $pair serait illisible.';
   }
@@ -39657,6 +39660,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette déclaration de TVA ne peut pas être modifiée ainsi : sa période est déposée ou chevauche une déclaration déposée, la période n’est pas valide, ou l’entreprise n’est pas assujettie à la TVA. Préparez-la de nouveau, ou déclarez le changement dans la période suivante.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'Le dernier jour pour envoyer ici un avis pour cet achat est passé.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Cet achat a pris fin sans paiement : il n’y a rien à rétracter.';
+
+  @override
   String get regionalClock => 'Horloge';
 
   @override
@@ -54662,6 +54673,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefConfirmed => 'Confirmé';
 
   @override
+  String get taxRefConfirmedBy => 'Confirmé par';
+
+  @override
+  String get taxRefConfirmedOn => 'Confirmé le (AAAA-MM-JJ)';
+
+  @override
   String get taxRefCouldNotSave => 'La version n\'a pas pu être enregistrée';
 
   @override
@@ -54673,6 +54690,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Une facture peut être dans la langue de son client';
+
+  @override
+  String get taxRefDatedClassExcepted => 'Un seul cours à date fixe est exclu';
 
   @override
   String get taxRefDomainAccountMap => 'Comptes et codes d\'export';
@@ -54736,6 +54756,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'Formats de n° de TVA';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Délai de rétractation, abonnements achetés en ligne';
 
   @override
   String get taxRefDuty => 'Obligation';
@@ -54970,6 +54994,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefWithdrawReason => 'Motif du retrait de cette version prévue';
+
+  @override
+  String get taxRefWithdrawalDays => 'Jours après l’achat';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Indiquez qui l’a confirmé';
 
   @override
   String get taxRefYears => 'Années de conservation';
@@ -59887,6 +59917,199 @@ class AppLocalizationsFr extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Se rétracter de cet achat';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Ceci paie un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici. Vous pouvez toujours annuler le cours comme indiqué ci-dessus.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Aucun délai de rétractation n’est enregistré ici pour cet achat. Vous pouvez tout de même envoyer un avis après l’achat ; l’entreprise en décide.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Si vous changez d’avis, vous pouvez envoyer un avis ici jusqu’au $date. Ce que vous n’avez pas utilisé est alors crédité.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Réglé par l’entreprise : $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'L’entreprise lit votre avis et décide. D’ici là, votre abonnement reste inchangé.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Votre abonnement prend fin dès l’envoi de l’avis.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours réservés que cet abonnement paie sont annulés.',
+      one: '$count cours réservé que cet abonnement paie est annulé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Les cours suivis, manqués ou annulés trop tard restent utilisés, selon les règles de l’entreprise. Le reste est crédité.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Encore ouvert : l’entreprise règle le crédit.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount crédités, avoir $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Refusé par l’entreprise : $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours réservés ont été annulés et rendus.',
+      one: '$count cours réservé a été annulé et rendu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept =>
+      'L’entreprise a gardé la somme comme crédit pour vous.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Aucun délai de rétractation n’est enregistré ici. L’entreprise décide de l’avis que vous envoyez.';
+
+  @override
+  String get withdrawNotSent => 'Votre avis n’a pas pu être envoyé. Réessayez.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Tous les cours ont été utilisés : rien n’est crédité.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Un avis de rétractation pouvait être envoyé ici jusqu’au $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'La facture a déjà un avoir. Vérifiez ce qu’il reste, puis marquez comme réglé.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'L’avoir n’a pas pu être émis. Réessayez ou réglez-le vous-même.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'L’abonnement a été utilisé. Décidez du montant à créditer, émettez l’avoir sur la facture, puis marquez comme réglé.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Avis de rétractation reçu le $date à $time : $pass, facture $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Avis reçu';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Encore ouvert : l’entreprise règle la somme créditée.';
+
+  @override
+  String get withdrawRefunded =>
+      'L’entreprise a indiqué que la somme est remboursée.';
+
+  @override
+  String get withdrawReleased => 'La place non payée a été libérée.';
+
+  @override
+  String get withdrawSend => 'Envoyer l’avis';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Message : $text';
+  }
+
+  @override
+  String get withdrawToDecide =>
+      'Encore ouvert : l’entreprise décide de l’avis.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Un avis de rétractation peut être envoyé ici jusqu’au $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours restent utilisés.',
+      one: '$count cours reste utilisé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Votre message (facultatif)';
+
+  @override
+  String get withdrawalAccept => 'Accepter';
+
+  @override
+  String get withdrawalByHand => 'Marquer comme réglé';
+
+  @override
+  String get withdrawalDecline => 'Refuser';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Accepter un avis ou réessayer son crédit revient à une personne qui émet les factures.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'L’avis n’a pas pu être mis à jour. Réessayez.';
+
+  @override
+  String get withdrawalNote => 'Ce que la personne lira';
+
+  @override
+  String get withdrawalRetry => 'Réessayer le crédit';
+
+  @override
+  String get withdrawalUpdated => 'Avis mis à jour.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.';
+
+  @override
+  String get withdrawalsTitle => 'Avis de rétractation';
 
   @override
   String get wizardBack => 'Retour';

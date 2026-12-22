@@ -17,6 +17,7 @@ export 'tax_domain.dart';
 
 part 'tax_value_documents.dart';
 part 'tax_value_postal.dart';
+part 'tax_value_withdrawal.dart';
 
 /// The country every country shares: a row for `*` applies where the
 /// country has no row of its own for the same key.
@@ -109,8 +110,8 @@ sealed class TaxValue {
           position: r.intOrNull('position') ?? 0,
           wallets: r.raw('wallets') == null ? const [] : r.strings('wallets'),
         ),
-      TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision =>
-        _documentOrAddressValue(domain, r),
+      TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision ||
+      TaxDomain.withdrawalPeriod => _documentOrAddressValue(domain, r),
     };
   }
 }
