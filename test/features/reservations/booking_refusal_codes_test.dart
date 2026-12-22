@@ -265,6 +265,30 @@ void main() {
     );
   });
 
+  test('a kiosk badge the server refuses is read by its code, and by its words from an older server', () {
+    ReservationRefusalKind kind(String? code, String message) =>
+        ReservationRefusal.fromServer(code: code, message: message).kind;
+    expect(kind(DkCode.dkk47, 'a sentence nobody pinned'), ReservationRefusalKind.badgeRejected);
+    expect(kind(PgCode.raiseException, 'badge not recognized'), ReservationRefusalKind.badgeRejected);
+    // the badge's member is not active any more: the words of the inactive membership
+    expect(
+      ReservationRefusal.fromServer(code: DkCode.dkk27, message: 'badge member not active').code,
+      DkCode.dkk27,
+    );
+  });
+
+  test('a missing right and a session that is no kiosk share a code: the sentence decides', () {
+    ReservationRefusalKind kind(String? code, String message) =>
+        ReservationRefusal.fromServer(code: code, message: message).kind;
+    expect(kind(DkCode.dkn01, 'not allowed to make reservations'), ReservationRefusalKind.notAllowed);
+    // an older server answers the same sentence with 42501
+    expect(
+      kind(PgCode.insufficientPrivilege, 'not allowed to make reservations'),
+      ReservationRefusalKind.notAllowed,
+    );
+    expect(kind(DkCode.dkn01, 'not a kiosk of this workspace'), ReservationRefusalKind.unknown);
+  });
+
   test('another reservation blocks: by its code or its words, never the '
       'member\'s own', () {
     expect(isBlockedByOtherError(_refused('x', code: DkCode.dkk26)), isTrue);
