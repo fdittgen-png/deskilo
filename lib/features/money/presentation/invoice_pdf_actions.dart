@@ -32,6 +32,7 @@ import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
 import 'report_defaults.dart';
+import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'widgets/report_preview.dart';
 
@@ -133,6 +134,7 @@ InvoicePdfFileOptions invoiceShareOptions(
   // resolves to whatever the owner actually called theirs.
   reportImage: (String name) => layoutImage(ref, name),
   memberTerms: memberTermsFor(ref, invoice.memberId),
+  people: invoicePrintPeopleOf(ref, invoice),
   dueAt: invoiceDueAt(ref, invoice),
   copy: copy || rendersCopy(ref),
   settledIn: settledStampOf(
@@ -215,6 +217,7 @@ Future<void> quickViewInvoice(
         // #5220 -- the due date the PDF prints, so the preview states the same deadline
         dueAt: invoiceDueAt(ref, invoice),
       ),
+      ...invoicePrintPeopleOf(ref, invoice).data,
       // #4892 — what is still owed, as the PDF prints it; a proforma owes its total.
       if (!proforma)
         ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
@@ -242,7 +245,7 @@ Future<void> quickViewInvoice(
       final sourceReport = renderReportBands(
         bands: bands,
         data: withOwnerTexts(
-          invoiceReportData(
+          {...invoiceReportData(
             documentStringsOf(locale),
             source,
             memberTerms: memberTermsFor(ref, source.memberId),
@@ -251,7 +254,7 @@ Future<void> quickViewInvoice(
             workspace: ref.read(currentWorkspaceProvider).value,
             reference: reference,
             dueAt: invoiceDueAt(ref, source),
-          ),
+          ), ...invoicePrintPeopleOf(ref, source).data},
           template.texts,
         ),
       );

@@ -99,6 +99,8 @@ void main() {
     ('release_purchase_hold_v1', 'p_reason', TextLimits.purchaseHoldReleaseReason),
     // BK1 (#5213, #5204) -- the reason a bank line is detached or a refund's line reopened.
     ('bank_line_unlink', 'p_reason', BankColumnWidths.unreconcileReason),
+    // The reason one part of a split receipt is undone.
+    ('unallocate_bank_line_v1', 'p_reason', BankColumnWidths.unreconcileReason),
   ];
 
   for (final (function, parameter, width) in pairs) {

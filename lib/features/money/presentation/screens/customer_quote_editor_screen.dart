@@ -46,6 +46,7 @@ import '../standalone/document_composer.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
+import '../widgets/document_handover_field.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
@@ -68,6 +69,9 @@ class _QuoteForm extends ChangeNotifier {
 
   /// The day the customer wants the whole quote by; null: each line may have its own.
   DateTime? wantedOn;
+
+  /// How the goods change hands and where they go.
+  DocumentHandover handover = const DocumentHandover();
   String? quoteId;
   int? version;
   int? revision;
@@ -90,6 +94,7 @@ class _QuoteForm extends ChangeNotifier {
       ..endDate = draft.validUntil
       ..termsProfileId = draft.paymentTermProfileId;
     wantedOn = draft.header.requestedOn;
+    handover = draft.header.handover;
     doc.reference.text = draft.buyerReference;
     doc.order.text = draft.purchaseOrder;
     doc.notes.text = draft.notes;
@@ -113,7 +118,7 @@ class _QuoteForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
-      header: QuoteHeader(requestedOn: wantedOn),
+      header: QuoteHeader(requestedOn: wantedOn, handover: handover),
     );
   }
 
@@ -463,6 +468,18 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
             locked: locked,
             onChanged: _form.changed,
           ),
+        ),
+        DocumentHandoverField(
+          key: const ValueKey('quote-handover-field'),
+          workspaceId: workspaceId,
+          subjectId: doc.subject,
+          handover: _form.handover,
+          isNew: _form.version == null,
+          onChanged: locked
+              ? null
+              : (handover) => _form
+                  ..handover = handover
+                  ..changed(),
         ),
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that

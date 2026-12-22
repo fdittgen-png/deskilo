@@ -159,6 +159,7 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     // the server names what can still be recorded
     format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
   ),
+  OrderRefusalKind.addressMissing => l10n.orderAddressRefused,
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

@@ -23,10 +23,12 @@ import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_balance.dart';
+import '../domain/invoice_print_people.dart';
 import '../domain/package.dart';
 import '../domain/payment_term_profile.dart';
 import '../domain/report_data_sample.dart';
 import '../domain/report_facts.dart';
+import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import '../providers/payment_term_profile_providers.dart';
 import 'document_policies.dart';
@@ -216,15 +218,29 @@ PaymentTerms? memberTermsFor(WidgetRef ref, String memberId, {String? profileId}
   return texts?.withProfile(terms) ?? PaymentTerms.ofProfile(terms);
 }
 
-/// #4166 — the business's name, address and currency as a quote prints them
-/// (its letterhead): read here, with the other document facts.
-({String name, String address, String currency}) quoteLetterheadOf(
+/// The issuer's stated name and whether the customer is a member, as [invoice]
+/// prints them, from the people every print awaited first
+/// (`readDocumentPolicies`). A person the reader may not see is not named.
+InvoicePrintPeople invoicePrintPeopleOf(WidgetRef ref, Invoice invoice) {
+  final members = ref.read(workspaceMembersProvider).value;
+  if (members == null) return const InvoicePrintPeople(); // unread: nobody is named
+  final issuer = members.where((m) => m.id == invoice.issuerMemberId).firstOrNull;
+  return InvoicePrintPeople(
+    issuedBy: ref.read(memberProfilesProvider).value?[issuer?.userId]?.identity.personName ?? '',
+    // the members of the business leave out its customers, who are billed only
+    customerIsMember: members.any((m) => m.id == invoice.memberId),
+  );
+}
+
+/// #4166 — the business's name, currency and letterhead ([sellerLetterhead])
+/// as a quote prints them: read here, with the other document facts.
+({String name, String currency, Map<String, Object?> letterhead}) quoteLetterheadOf(
   WidgetRef ref,
 ) {
   final workspace = ref.read(currentWorkspaceProvider).value;
   return (
     name: workspace?.name ?? '',
-    address: workspace?.address ?? '',
     currency: workspace?.currencyCode ?? '',
+    letterhead: sellerLetterhead(workspace),
   );
 }

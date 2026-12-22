@@ -20,7 +20,7 @@ class SupabaseStockReceivingCommands implements StockReceivingCommands {
         .from('stock_receipt_allocations')
         .select(
           'id, receipt_line_id, item_id, variant_id, lot_id, location_id, movement_id, '
-          'entered_unit, entered_quantity, inventory_quantity, order_reference, supplier_name, line_text',
+          'entered_unit, entered_quantity::text, inventory_quantity::text, order_reference, supplier_name, line_text',
         )
         .eq('workspace_id', workspaceId)
         .eq('receipt_id', receiptId)
@@ -35,7 +35,7 @@ class SupabaseStockReceivingCommands implements StockReceivingCommands {
         .from('stock_receipt_allocations')
         .select(
           'id, receipt_line_id, item_id, variant_id, lot_id, location_id, movement_id, '
-          'entered_unit, entered_quantity, inventory_quantity, order_reference, supplier_name, line_text, '
+          'entered_unit, entered_quantity::text, inventory_quantity::text, order_reference, supplier_name, line_text, '
           'purchase_order_lines(line_no), purchase_order_receipts!inner(order_id)',
         )
         .eq('workspace_id', workspaceId)

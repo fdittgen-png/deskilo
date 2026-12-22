@@ -6,6 +6,11 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+/// One part of a split as the person decided it: [amountCents] for the invoice
+/// [invoiceId], which owed [dueCents] when they saw it. The server refuses the
+/// split when that amount changed meanwhile.
+typedef BankSplitPart = ({String invoiceId, int amountCents, int dueCents});
+
 /// One part of a movement's payment: what one invoice took of it.
 @immutable
 class BankAllocation {
@@ -16,6 +21,7 @@ class BankAllocation {
     this.stillDueCents = 0,
     this.pending = false,
     this.day,
+    this.memberId,
   });
 
   /// An entry of the line's `allocations`.
@@ -29,6 +35,7 @@ class BankAllocation {
       stillDueCents: r.intOrNull('still_due_cents') ?? 0,
       pending: r.boolOr('pending', fallback: false),
       day: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+      memberId: r.stringOrNull('member_id'),
     );
   }
 
@@ -46,4 +53,7 @@ class BankAllocation {
 
   /// The day the part was made, not the day the money moved.
   final DateTime? day;
+
+  /// The customer whose invoice it is: a part's, never the movement's. Null from an older server.
+  final String? memberId;
 }

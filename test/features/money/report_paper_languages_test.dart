@@ -16,6 +16,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/invoice_print_people.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -120,6 +121,7 @@ Future<Uint8List> _print(
               InvoicePdfFileOptions(
                 reference: ActiveTaxReference.current,
                 workspace: _business(language, positioned: positioned),
+                people: const InvoicePrintPeople(issuedBy: 'Flo'),
               ),
             );
             bytes = Uint8List.fromList(pdf.bytes);

@@ -1751,6 +1751,9 @@
   "bankUnattachedTitle": "Relevés sans compte",
   "bankUndoBody": "Le mouvement redevient ouvert et le paiement n'est de nouveau qu'enregistré comme effectué. Le rapprochement et la raison de son annulation restent conservés.",
   "bankUndoConfirm": "Annuler le rapprochement",
+  "bankUndoPartBody": "Seule cette part est annulée : la facture la doit de nouveau, et l'argent est libre pour une autre facture du même client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.",
+  "bankUndoPartTitle": "Annuler {amount} sur {number} ?",
+  "bankUndoPartTooltip": "Annuler ce qui a été payé sur {number}",
   "bankUndoReasonLabel": "Pourquoi il est annulé",
   "bankUndoReasonRequired": "Indiquez pourquoi le rapprochement est annulé.",
   "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.",
@@ -11610,6 +11613,19 @@
   "handoffTransfersQuoted": "Le rapport reprend la liste des transferts de l'année : {files, plural, one{{files} fichier remis} other{{files} fichiers remis}} et {deliveries, plural, one{{deliveries} document transmis} other{{deliveries} documents transmis}} à une connexion, chacun avec son SHA-256",
   "handoffUnsupportedCurrency": "{number} : sa devise n’a pas de nombre de décimales vérifié",
   "handoffVoided": "Annulées",
+  "handoverAddressCustomer": "L’adresse du client",
+  "handoverAddressField": "Adresse de livraison",
+  "handoverAddressLine": "Adresse de livraison : {address}",
+  "handoverAddressMissing": "Pas encore d’adresse de livraison. Une commande n’est confirmée qu’avec une adresse.",
+  "handoverAddressUnsaid": "Sans choix, l’adresse de livraison par défaut du client est prise, sinon son adresse.",
+  "handoverField": "Remise de la marchandise",
+  "handoverLine": "Marchandise : {mode}",
+  "handoverModeAsIs": "En l’état, là où elles se trouvent",
+  "handoverModeCounter": "Remise au comptoir",
+  "handoverModeDelivered": "Livraison à une adresse",
+  "handoverModePickup": "Retrait par le client",
+  "handoverModeUnsaid": "Sans choix : {mode}",
+  "handoverTaxPlaceWarning": "La marchandise part dans un autre pays que celui du client. La TVA reste celle du client : vérifiez qu’elle est juste.",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
   "heldClassesTitle": "Cours donnés pour ce client",
   "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout",
@@ -13627,6 +13643,7 @@
   "invoicePdfIssuedByName": "Émise par {name}",
   "invoicePdfIssuedOn": "Émise le",
   "invoicePdfIssuedOnDate": "Émise le {date}",
+  "invoicePdfOnDate": "le {date}",
   "invoicePdfPage": "Page",
   "invoicePdfPaymentReference": "Référence de paiement",
   "invoicePdfPayments": "Paiements",
@@ -18049,6 +18066,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
   "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
@@ -25436,6 +25454,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir.",
   "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25813,6 +25832,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Remise de la marchandise des nouveaux devis et commandes",
   "settingLabelSalesDeliveryCharges": "Facturer la livraison",
   "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
   "@settingLabelSalesMaxOrderDiscount": {
@@ -28314,6 +28334,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Vérifier",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Coût de ces marchandises",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -28354,6 +28378,10 @@
   "stockPutAwayLot": "Code du lot",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "La livraison est peut-être enregistrée. Vérifiez la commande avant de réessayer.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line} : pas un article de stock, donc il reste non affecté. Tenez-le en stock depuis le catalogue pour le ranger.",
   "@stockPutAwayNotStock": {
@@ -33868,6 +33896,7 @@
   "workbookStateUnknown": "illisible ; rien n’est affirmé",
   "workbookWide": "Catalogs, RolePermissions, Validations et Fields montrent une valeur là où le modèle la fixe, et son état sinon",
   "workspaceAddressLabel": "Adresse de l'espace",
+  "workspaceAddressMissing": "Pas encore d’adresse. Le propriétaire la saisit dans Identité légale.",
   "workspaceCodeCopied": "Copié",
   "workspaceCodeCopy": "Copier l'ID",
   "workspaceCodeDemoNoQr": "Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent.",

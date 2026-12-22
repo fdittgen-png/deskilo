@@ -30,6 +30,7 @@ import 'report_actions.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
+import 'widgets/document_handover_lines.dart' show handoverPrintWords;
 
 /// The revision an order confirmation prints: the one in force, once the order was confirmed.
 OrderRevision? orderDocumentRevision(CustomerOrder order) =>
@@ -86,11 +87,9 @@ class OrderPrint {
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
         head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
-        letterhead: {
-          'workspace': letterhead.name,
-          'workspace_address': letterhead.address,
-        },
+        letterhead: letterhead.letterhead,
       ),
+      ...orderHandoverData(revision, handoverPrintWords(l10n, revision.header.handover)),
       // the clauses of its terms, how the order will be paid said beside them
       ...orderClausesWithMethod(mentions, switch (revision.header.paymentMethod) {
         final method? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),

@@ -3,11 +3,13 @@
 // A bank statement line says where its money went: 150.00 received, 100.00 on
 // one invoice and, through the credit note that match made, 50.00 on another.
 // The line's status counts both, opening it lists them before any undo, and
-// the undo is a button of its own. A server that does not send the parts
+// each invoice is undone alone; a movement that paid one invoice whole keeps
+// its one undo. A split sent again after a lost answer is the same request. A server that does not send the parts
 // leaves the line as it was. The sheet that allocates a credit names both its
 // days. The server's rules: pgTAP 957.
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/invoicing/assign_payment_days.dart';
@@ -52,11 +54,37 @@ class _OldServer extends FakeBankStatementRepository {
   ];
 }
 
+/// The Demo's bank whose first [losses] answers to a split are lost on the way: the split is made all the same.
+class _LossyBank extends FakeBankStatementRepository {
+  _LossyBank({required super.money, required super.today});
+
+  int losses = 1;
+  final requests = <String>[];
+
+  @override
+  Future<BankLineStatus?> allocateLine(
+    String lineId, {
+    required List<BankSplitPart> parts,
+    required String note,
+    required String requestId,
+  }) async {
+    requests.add(requestId);
+    final status = await super.allocateLine(lineId, parts: parts, note: note, requestId: requestId);
+    if (losses-- > 0) throw StateError('the connection was lost');
+    return status;
+  }
+}
+
 /// The server's line, with [more] keys.
 StoredBankLine _wire(Map<String, Object?> more) => StoredBankLine.fromJson({
   'id': 'l1', 'position': 1, 'booking_date': '2026-10-20', 'value_date': '2026-10-21',
   'amount_cents': 15000, 'currency': 'EUR', 'status': 'matched', 'invoice_number': 'A', ...more,
 })!;
+
+/// The movement [lineId] as [bank] reads it now.
+Future<StoredBankLine> lineOf(FakeBankStatementRepository bank, String lineId) async => [
+  for (final s in await bank.fetchStatements('ws-1')) ...await bank.fetchLines(s.id),
+].singleWhere((l) => l.id == lineId);
 
 void main() {
   late DemoMoney money;
@@ -70,8 +98,8 @@ void main() {
 
   setUp(() => open((m, today) => FakeBankStatementRepository(money: m, today: today)));
 
-  /// 150.00 imported and matched on A, its 50.00 too much a credit note.
-  Future<StoredBankStatement> matchedOnA() async {
+  /// A statement with one movement in of 150.00.
+  Future<StoredBankStatement> imported() async {
     final result = await bank.importStatement(
       'ws-1',
       statement: BankStatement(
@@ -92,7 +120,12 @@ void main() {
       sourceSha256: 'c' * 64,
       fileName: 'm.xml',
     );
-    final statement = (await bank.fetchStatements('ws-1')).singleWhere((s) => s.id == result.statementId);
+    return (await bank.fetchStatements('ws-1')).singleWhere((s) => s.id == result.statementId);
+  }
+
+  /// 150.00 imported and matched on A, its 50.00 too much a credit note.
+  Future<StoredBankStatement> matchedOnA() async {
+    final statement = await imported();
     final line = (await bank.fetchLines(statement.id)).single;
     await bank.matchLine(line.id, invoiceId: 'id-A', resolution: MatchResolution.overCreditNote, note: '');
     return statement;
@@ -106,6 +139,12 @@ void main() {
   );
 
   Future<StoredBankLine> only(StoredBankStatement s) async => (await bank.fetchLines(s.id)).single;
+
+  /// A paid whole and the rest of the 150.00 on B, as one split.
+  const onAandB = [
+    (invoiceId: 'id-A', amountCents: 10000, dueCents: 10000),
+    (invoiceId: 'id-B', amountCents: 5000, dueCents: 5000),
+  ];
 
   group('the domain', () {
     test('a line reads its parts, one still awaiting approval, and the credit left', () {
@@ -123,6 +162,7 @@ void main() {
       expect(line.allocations.last.pending, isTrue);
       expect(line.allocations.last.stillDueCents, 2000);
       expect(line.allocations.last.day, DateTime.utc(2026, 11, 2));
+      expect(line.allocations.last.memberId, isNull, reason: 'a server that names no customer per part');
     });
 
     test('a server that sends no parts, or null for money out, leaves them empty', () {
@@ -156,6 +196,36 @@ void main() {
           (occurredOn: payment.occurredOn, createdAt: payment.createdAt));
       expect(await money.invoiceQueries.creditReceiptDay(workspaceId: 'ws-1', creditLedgerId: payment.id), isNull,
           reason: 'no match made a payment');
+    });
+  });
+
+  group('the commands', () {
+    test('a split sent again after a lost answer is the same request, a new decision another', () async {
+      late _LossyBank lossy;
+      open((m, today) => lossy = _LossyBank(money: m, today: today));
+      final line = await only(await imported());
+      final commands = BankImportCommands(bank);
+      await expectLater(commands.allocate(line, parts: onAandB), throwsStateError);
+      expect(await commands.allocate(line, parts: onAandB), BankLineStatus.matched);
+      expect(lossy.requests, hasLength(2));
+      expect(lossy.requests.toSet(), hasLength(1), reason: 'the same content keeps its request id');
+      expect(money.ledger, hasLength(1), reason: 'one receipt, one credit');
+
+      await commands.unallocate(await lineOf(bank, line.id), invoiceId: 'id-B', reason: 'wrong');
+      const again = [(invoiceId: 'id-B', amountCents: 5000, dueCents: 5000)];
+      expect(await commands.allocate(await lineOf(bank, line.id), parts: again), BankLineStatus.matched);
+      expect(lossy.requests.toSet(), hasLength(2));
+    });
+
+    test('what cannot be right is not sent', () async {
+      final line = await only(await imported());
+      final commands = BankImportCommands(bank);
+      expect(await commands.allocate(line, parts: const []), isNull);
+      expect(await commands.allocate(line, parts: const [(invoiceId: 'id-A', amountCents: 0, dueCents: 10000)]), isNull);
+      expect(await commands.allocate(line, parts: const [(invoiceId: 'id-A', amountCents: 9, dueCents: 8)]), isNull);
+      expect(await commands.allocate(line, parts: [onAandB.first, onAandB.first]), isNull);
+      expect(await commands.unallocate(line, invoiceId: 'id-A', reason: 'why'), isNull, reason: 'it paid nothing yet');
+      expect(bank.splits, isEmpty);
     });
   });
 
@@ -210,10 +280,72 @@ void main() {
       expect(find.text('Nothing stays as credit'), findsOneWidget);
       expect(find.text('Undo this match?'), findsNothing, reason: 'the undo is asked for, never first');
 
+      expect(find.byKey(const ValueKey('bank-allocations-undo')), findsNothing, reason: 'two invoices: one undo each');
+
+      await tester.tap(find.byKey(const ValueKey('bank-allocation-undo-id-B')));
+      await tester.pumpAndSettle();
+      expect(find.text('Undo €50.00 on B?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('bank-undo-confirm')));
+      await tester.pumpAndSettle();
+      expect(bank.unmatches, isEmpty, reason: 'nothing is sent before its reason');
+    });
+
+    /// Undoes the part on [invoice] in the breakdown on screen, for a reason.
+    Future<void> undoPart(WidgetTester tester, String invoice) async {
+      await tester.tap(find.byKey(ValueKey('bank-allocation-undo-id-$invoice')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('bank-undo-reason')), 'wrong invoice');
+      await tester.tap(find.byKey(const ValueKey('bank-undo-confirm')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('one part undone leaves the other, and the list says so after its reload', (tester) async {
+      final statement = await imported();
+      await bank.allocateLine((await only(statement)).id, parts: onAandB, note: '', requestId: 'r1');
+      await pump(tester, statement);
+      expect(find.textContaining('2 invoices · €150.00 allocated · €0.00 credit'), findsOneWidget);
+
+      await tapLine(tester, statement);
+      await undoPart(tester, 'B');
+      expect(find.textContaining('1 invoice · €100.00 allocated · €50.00 credit'), findsOneWidget);
+      expect(money.invoiceMatchesStore.keys, ['id-A'], reason: 'B owes its 50.00 again, A stays paid');
+      expect((await only(statement)).invoiceNumber, 'A');
+
+      // The rest goes on to the match from the breakdown.
+      await tapLine(tester, statement);
+      await tester.tap(find.byKey(const ValueKey('bank-allocations-match')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('bank-match-confirm')), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      // The one part left is undone there too.
+      await tapLine(tester, statement);
+      await undoPart(tester, 'A');
+      expect(money.invoiceMatchesStore, isEmpty);
+      expect((await only(statement)).invoiceNumber, isNull);
+      expect(money.ledger, hasLength(1), reason: 'the receipt stays one credit');
+    });
+
+    testWidgets('a part that made the credit note is refused in words, and nothing changes', (tester) async {
+      final statement = await matchedOnA();
+      await creditOnB();
+      await pump(tester, statement);
+      await tapLine(tester, statement);
+      await undoPart(tester, 'A');
+      expect(find.textContaining('This match did more than link a payment'), findsOneWidget);
+      expect(find.textContaining('2 invoices · €150.00 allocated · €0.00 credit'), findsOneWidget);
+      expect(bank.unmatches, isEmpty);
+    });
+
+    testWidgets('a movement that paid one invoice whole keeps its one undo', (tester) async {
+      final statement = await matchedOnA();
+      await pump(tester, statement);
+      await tapLine(tester, statement);
+      expect(find.byKey(const ValueKey('bank-allocation-undo-id-A')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('bank-allocations-undo')));
       await tester.pumpAndSettle();
       expect(find.text('Undo this match?'), findsOneWidget);
-      expect(bank.unmatches, isEmpty, reason: 'nothing is sent before its reason');
     });
 
     testWidgets('an invoice of the breakdown opens; a credit still free is said', (tester) async {

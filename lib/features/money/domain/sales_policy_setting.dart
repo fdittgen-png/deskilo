@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The business's own word on partial delivery, as its settings hold it.
+// The business's own word on partial delivery and on how goods change hands, as its settings hold them.
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
+import 'document_handover.dart';
 
 const _partialDeliverySetting = 'sales.partial_delivery';
 
@@ -13,3 +14,13 @@ bool? partialDeliveryOfBusiness(SettingsSet? settings) {
   final said = settings.read<bool>(_partialDeliverySetting);
   return said == SettingDefaults.salesPartialDelivery ? null : said;
 }
+
+const _deliveryModeSetting = 'sales.default_delivery_mode';
+
+/// How the goods of a new quote or order change hands when it does not say so, as [settings] say; the default while they
+/// are not read or do not know it.
+DeliveryMode defaultDeliveryModeOf(SettingsSet? settings) => DeliveryMode.of(
+  settings == null || !settings.definitions.containsKey(_deliveryModeSetting)
+      ? SettingDefaults.salesDefaultDeliveryMode
+      : settings.read<String>(_deliveryModeSetting),
+);
