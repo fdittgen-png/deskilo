@@ -29,5 +29,13 @@ AS $function$
                                               then greatest(least(m.paid_cents, w.owed), 0)::bigint
                                               else 0::bigint end as paid) p
              where i.order_id = o.id) x),
-    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0));
+    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0))
+  || (select jsonb_build_object(
+               'advance_minor', coalesce(sum(a.left_minor), 0),
+               -- one that counts and has no credit yet awaits its confirmation
+               'advance_pending_minor', coalesce(sum(a.counted_minor) filter (where a.payment_id is null), 0),
+               'advances', coalesce(jsonb_agg(jsonb_build_object('payment_id', a.payment_id, 'left_minor', a.left_minor)
+                                              order by a.recorded_at, a.payment_id)
+                                    filter (where a.left_minor > 0), '[]'::jsonb))
+        from public.customer_order_advances(o) a);
 $function$

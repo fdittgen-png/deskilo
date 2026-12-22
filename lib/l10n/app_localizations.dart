@@ -17059,6 +17059,114 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get customerAddressAdd;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'An archived address is not the default. Take it back first.'**
+  String get customerAddressArchivedRefused;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list.'**
+  String get customerAddressCountryUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Default for delivery'**
+  String get customerAddressDefault;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'It replaces the default this customer has now.'**
+  String get customerAddressDefaultHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the address'**
+  String get customerAddressEditTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the address'**
+  String get customerAddressLabel;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own word for it, for example Warehouse'**
+  String get customerAddressLabelHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}'**
+  String customerAddressLabelInvalid(int max);
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address of the customer'**
+  String get customerAddressNewTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give a street, a postal code or a city.'**
+  String get customerAddressPlaceMissing;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get customerAddressRecipient;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The address was not saved. Try again.'**
+  String get customerAddressSaveFailed;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this address meanwhile. Close it and open it again.'**
+  String get customerAddressStale;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long.'**
+  String get customerAddressTooLong;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This address is no longer one of the customer’s. Nothing was saved.'**
+  String get customerAddressUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No other address yet.'**
+  String get customerAddressesNone;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Other addresses'**
+  String get customerAddressesTitle;
+
   /// #1916 invoice clauses: customerCapacityBusiness
   ///
   /// In en, this message translates to:
@@ -28453,6 +28561,18 @@ abstract class AppLocalizations {
   /// **'Classes on request'**
   String get featureSessionRequestsTitle;
 
+  /// description of the feature: a practitioner pays for a room reserved for their own work
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.'**
+  String get featureSessionRoomHireDesc;
+
+  /// name of the feature: a practitioner pays for a room
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire'**
+  String get featureSessionRoomHireTitle;
+
   /// description of the feature: a practitioner reserves a room
   ///
   /// In en, this message translates to:
@@ -39162,7 +39282,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.'**
+  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.'**
   String get journeyHowConfirmationMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -39434,6 +39554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment matched — awaiting the validators\' decision'**
   String get journeyValidatorsMatch;
+
+  /// the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of {amount} was recorded — awaiting the validators\' confirmation'**
+  String journeyValidatorsPayment(String amount);
 
   /// Shown as a text in invoice journey view (money).
   ///
@@ -42973,6 +43099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For your own work'**
   String get mcpConfirmRoomOwnWork;
+
+  /// a room an assistant asks to reserve: what it costs the person who confirms
+  ///
+  /// In en, this message translates to:
+  /// **'Costs {price}'**
+  String mcpConfirmRoomPrice(String price);
 
   /// #3937 mcp_confirmation: the share and the day it applies from
   ///
@@ -50072,11 +50204,41 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// at the top of the form that records a payment received before the order is invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  String get orderAdvanceHint;
+
+  /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded in advance, awaiting confirmation'**
+  String orderAdvancePending(String amount);
+
+  /// on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received in advance: a credit on the customer\'s account'**
+  String orderAdvanceReceived(String amount);
+
+  /// the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
+  String orderAdvanceTooHigh(String amount);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
   /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
   String get orderAmountsOnConfirm;
+
+  /// the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {amount} to this invoice'**
+  String orderAssignAdvance(String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -59453,6 +59615,18 @@ abstract class AppLocalizations {
   /// **'Quotes'**
   String get quotesTitle;
 
+  /// rate card of a studio room: the field that says whose price it is
+  ///
+  /// In en, this message translates to:
+  /// **'Price for'**
+  String get rateCardFor;
+
+  /// rate card of a studio room: the price of everyone without one of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Every practitioner'**
+  String get rateCardForEveryone;
+
   /// #3061 shared read-failure messages: connectivity and denied access
   ///
   /// In en, this message translates to:
@@ -60929,6 +61103,36 @@ abstract class AppLocalizations {
   /// **'{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}'**
   String refusalSessionRequestsClosed(int hours);
 
+  /// linking a customer to a practitioner refused
+  ///
+  /// In en, this message translates to:
+  /// **'This customer cannot be invoiced here'**
+  String get refusalSessionRoomCustomerUnknown;
+
+  /// invoicing a room reservation refused: nothing is owed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is owed for this reservation, or not yet'**
+  String get refusalSessionRoomHireNotDue;
+
+  /// a room reservation refused: nobody to invoice it to
+  ///
+  /// In en, this message translates to:
+  /// **'Link a billing customer first'**
+  String get refusalSessionRoomNoBillingCustomer;
+
+  /// a room reservation refused: the room has no price
+  ///
+  /// In en, this message translates to:
+  /// **'No hire price is set for this room, ask the business'**
+  String get refusalSessionRoomNoHirePrice;
+
+  /// a room reservation refused: no service to invoice it as
+  ///
+  /// In en, this message translates to:
+  /// **'The business has not chosen the service room hire is invoiced as'**
+  String get refusalSessionRoomNoHireService;
+
   /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then
   ///
   /// In en, this message translates to:
@@ -61072,6 +61276,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The room is reserved then'**
   String get refusalSessionRoomReserved;
+
+  /// choosing the service room hire is invoiced as refused
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not on offer here'**
+  String get refusalSessionRoomServiceUnknown;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
   ///
@@ -61580,7 +61790,7 @@ abstract class AppLocalizations {
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -69368,6 +69578,18 @@ abstract class AppLocalizations {
   /// **'Put the person on the waiting list'**
   String get settingChoiceSessionsRequestWhenFullWaiting;
 
+  /// choice of sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'One invoice per month'**
+  String get settingChoiceSessionsRoomHireInvoicingMonth;
+
+  /// choice of sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'One invoice per reservation'**
+  String get settingChoiceSessionsRoomHireInvoicingReservation;
+
   /// choice of sessions.room_reserve_approval
   ///
   /// In en, this message translates to:
@@ -70411,6 +70633,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.'**
   String get settingHintSessionsRequestWhenFull;
+
+  /// hint of the setting sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.'**
+  String get settingHintSessionsRoomHireInvoicing;
+
+  /// hint of the setting sessions.room_hire_late_share
+  ///
+  /// In en, this message translates to:
+  /// **'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.'**
+  String get settingHintSessionsRoomHireLateShare;
+
+  /// hint of the setting sessions.room_hire_service
+  ///
+  /// In en, this message translates to:
+  /// **'The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.'**
+  String get settingHintSessionsRoomHireService;
 
   /// hint of the setting sessions.room_reserve_ahead_days
   ///
@@ -71540,6 +71780,24 @@ abstract class AppLocalizations {
   /// **'Classes: accepting a request when full'**
   String get settingLabelSessionsRequestWhenFull;
 
+  /// label of the setting sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: invoicing'**
+  String get settingLabelSessionsRoomHireInvoicing;
+
+  /// label of the setting sessions.room_hire_late_share
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: late cancellation'**
+  String get settingLabelSessionsRoomHireLateShare;
+
+  /// label of the setting sessions.room_hire_service
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: service on the invoice'**
+  String get settingLabelSessionsRoomHireService;
+
   /// label of the setting sessions.room_reserve_ahead_days
   ///
   /// In en, this message translates to:
@@ -71869,6 +72127,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setting saved'**
   String get settingSaved;
+
+  /// a setting that names a service: the one chosen is gone
+  ///
+  /// In en, this message translates to:
+  /// **'The service chosen is no longer on offer. Choose another.'**
+  String get settingServiceGone;
+
+  /// a setting that names a service: none is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No service chosen'**
+  String get settingServiceNone;
+
+  /// a setting that names a service: the field to pick it
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service'**
+  String get settingServicePick;
 
   /// #2485 settings: Unit.
   ///

@@ -155,6 +155,10 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     // a server that does not name the maximum still refused the discount
     null => l10n.orderIncomplete(l10n.orderDiscountFact),
   },
+  OrderRefusalKind.advanceTooHigh => l10n.orderAdvanceTooHigh(
+    // the server names what can still be recorded
+    format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
+  ),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

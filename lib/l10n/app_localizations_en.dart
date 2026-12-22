@@ -11237,6 +11237,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditMoveTitle => 'Move this payment';
 
   @override
+  String get customerAddressAdd => 'New address';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'An archived address is not the default. Take it back first.';
+
+  @override
+  String get customerAddressCountryUnknown => 'Choose a country from the list.';
+
+  @override
+  String get customerAddressDefault => 'Default for delivery';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'It replaces the default this customer has now.';
+
+  @override
+  String get customerAddressEditTitle => 'Edit the address';
+
+  @override
+  String get customerAddressLabel => 'Name of the address';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Your own word for it, for example Warehouse';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Give the address a name of at most $max characters.',
+      one: 'Give the address a name of at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'New address of the customer';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Give a street, a postal code or a city.';
+
+  @override
+  String get customerAddressRecipient => 'Recipient';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'The address was not saved. Try again.';
+
+  @override
+  String get customerAddressStale =>
+      'Someone changed this address meanwhile. Close it and open it again.';
+
+  @override
+  String get customerAddressTooLong => 'This text is too long.';
+
+  @override
+  String get customerAddressUnknown =>
+      'This address is no longer one of the customer’s. Nothing was saved.';
+
+  @override
+  String get customerAddressesNone => 'No other address yet.';
+
+  @override
+  String get customerAddressesTitle => 'Other addresses';
+
+  @override
   String get customerCapacityBusiness => 'Business';
 
   @override
@@ -18104,6 +18173,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSessionRequestsTitle => 'Classes on request';
+
+  @override
+  String get featureSessionRoomHireDesc =>
+      'A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.';
+
+  @override
+  String get featureSessionRoomHireTitle => 'Room hire';
 
   @override
   String get featureSessionRoomReservationsDesc =>
@@ -25211,7 +25287,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.';
+      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25408,6 +25484,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Payment matched — awaiting the validators\' decision';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'A payment of $amount was recorded — awaiting the validators\' confirmation';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -27596,6 +27677,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpConfirmRoomOwnWork => 'For your own work';
+
+  @override
+  String mcpConfirmRoomPrice(String price) {
+    return 'Costs $price';
+  }
 
   @override
   String mcpConfirmShareFrom(String pct, String date) {
@@ -31934,8 +32020,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAdvanceHint =>
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount recorded in advance, awaiting confirmation';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount received in advance: a credit on the customer\'s account';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'The payments of an order never pass its total. $amount can still be recorded.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Assign $amount to this invoice';
+  }
 
   @override
   String get orderCancelAction => 'Cancel the order';
@@ -37787,6 +37897,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quotesTitle => 'Quotes';
 
   @override
+  String get rateCardFor => 'Price for';
+
+  @override
+  String get rateCardForEveryone => 'Every practitioner';
+
+  @override
   String get readStateDenied =>
       'You do not have access to this. Ask a workspace administrator if you need it.';
 
@@ -38795,6 +38911,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomCustomerUnknown =>
+      'This customer cannot be invoiced here';
+
+  @override
+  String get refusalSessionRoomHireNotDue =>
+      'Nothing is owed for this reservation, or not yet';
+
+  @override
+  String get refusalSessionRoomNoBillingCustomer =>
+      'Link a billing customer first';
+
+  @override
+  String get refusalSessionRoomNoHirePrice =>
+      'No hire price is set for this room, ask the business';
+
+  @override
+  String get refusalSessionRoomNoHireService =>
+      'The business has not chosen the service room hire is invoiced as';
+
+  @override
   String get refusalSessionRoomPlaceBooked =>
       'The room\'s place is booked at that time.';
 
@@ -38947,6 +39083,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionRoomReserved => 'The room is reserved then';
+
+  @override
+  String get refusalSessionRoomServiceUnknown =>
+      'This service is not on offer here';
 
   @override
   String get refusalSessionRoomTaken =>
@@ -39282,7 +39422,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -44348,6 +44488,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Put the person on the waiting list';
 
   @override
+  String get settingChoiceSessionsRoomHireInvoicingMonth =>
+      'One invoice per month';
+
+  @override
+  String get settingChoiceSessionsRoomHireInvoicingReservation =>
+      'One invoice per reservation';
+
+  @override
   String get settingChoiceSessionsRoomReserveApprovalAlways => 'All of them';
 
   @override
@@ -45022,6 +45170,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsRequestWhenFull =>
       'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.';
+
+  @override
+  String get settingHintSessionsRoomHireInvoicing =>
+      'When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.';
+
+  @override
+  String get settingHintSessionsRoomHireLateShare =>
+      'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.';
+
+  @override
+  String get settingHintSessionsRoomHireService =>
+      'The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.';
 
   @override
   String get settingHintSessionsRoomReserveAheadDays =>
@@ -45714,6 +45874,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes: accepting a request when full';
 
   @override
+  String get settingLabelSessionsRoomHireInvoicing => 'Room hire: invoicing';
+
+  @override
+  String get settingLabelSessionsRoomHireLateShare =>
+      'Room hire: late cancellation';
+
+  @override
+  String get settingLabelSessionsRoomHireService =>
+      'Room hire: service on the invoice';
+
+  @override
   String get settingLabelSessionsRoomReserveAheadDays => 'Rooms: how far ahead';
 
   @override
@@ -45910,6 +46081,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingSaved => 'Setting saved';
+
+  @override
+  String get settingServiceGone =>
+      'The service chosen is no longer on offer. Choose another.';
+
+  @override
+  String get settingServiceNone => 'No service chosen';
+
+  @override
+  String get settingServicePick => 'Choose a service';
 
   @override
   String get settingUnitAttempts => 'attempts';

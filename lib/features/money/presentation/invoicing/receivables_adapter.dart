@@ -108,6 +108,7 @@ class ReceivablesReader {
       amountUnknown: journey.lifecycle == InvoiceLifecycle.unverified,
       paymentToMatch: move == InvoiceMove.issuerMatchesPayment,
       awaitingSecondApproval:
+          move == InvoiceMove.validatorsConfirmPayment ||
           move == InvoiceMove.validatorsDecideMatch ||
           move == InvoiceMove.validatorsDecideWriteoff,
       onHold: held.contains(invoice.id),
