@@ -194,5 +194,36 @@
   "assignRefuseCreditDeducted": "This payment was already deducted on an invoice issued since: it cannot pay another invoice. Nothing was recorded.",
   "@assignRefuseCreditDeducted": {
     "description": "#3671: assign a payment to invoices (assignRefuseCreditDeducted)"
+  },
+  "assignPaymentTitle": "Allocate existing payment",
+  "@assignPaymentTitle": {
+    "description": "Title of the sheet that allocates a payment already recorded, or a credit, to invoices."
+  },
+  "assignPaymentReceivedOn": "Received on {day}",
+  "@assignPaymentReceivedOn": {
+    "description": "The day the payment being allocated was received.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentCreditOn": "Credit of {day}",
+  "@assignPaymentCreditOn": {
+    "description": "The day the account credit being allocated was made.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentCreditReceipt": "From the payment received on {day}",
+  "@assignPaymentCreditReceipt": {
+    "description": "Below the day of a credit: the day of the payment it came from.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1546,6 +1546,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String assignPaymentCreditOn(String day) {
+    return 'Avoir du $day';
+  }
+
+  @override
+  String assignPaymentCreditReceipt(String day) {
+    return 'Issu du paiement reçu le $day';
+  }
+
+  @override
   String assignPaymentFull(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1599,6 +1609,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String assignPaymentReceivedOn(String day) {
+    return 'Reçu le $day';
+  }
+
+  @override
   String assignPaymentRowCaption(String date, String amount) {
     return 'Échéance $date · $amount restent dus';
   }
@@ -1629,6 +1644,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String assignPaymentTickLabel(String number) {
     return 'Payer la facture $number';
   }
+
+  @override
+  String get assignPaymentTitle => 'Affecter un paiement existant';
 
   @override
   String assignPaymentUsedHead(String received, String assigned, String left) {
@@ -3239,6 +3257,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankAccountsTitle => 'Comptes bancaires';
 
   @override
+  String bankAllocationsElsewhere(String amount) {
+    return '$amount ne sont plus en avoir : une facture suivante les a déduits, ou ils ont été transférés à un autre client.';
+  }
+
+  @override
+  String bankAllocationsReceived(String amount, String day) {
+    return '$amount reçus le $day';
+  }
+
+  @override
+  String get bankAllocationsTitle => 'Où est allé l\'argent';
+
+  @override
   String get bankBasisAmount => 'même montant et même payeur';
 
   @override
@@ -3518,6 +3549,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String bankImportedOriginalLost(String imported) {
     return '$imported Le fichier lui-même n\'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.';
+  }
+
+  @override
+  String bankLineAllocated(int count, String allocated, String credit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+    );
+    return '$_temp0 · $allocated affectés · $credit en avoir';
+  }
+
+  @override
+  String bankLineAllocatedPending(String allocation) {
+    return '$allocation : en attente de validation';
   }
 
   @override
