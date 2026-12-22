@@ -19,6 +19,8 @@ AS $function$
         'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
         'payment_term_profile_id', r.payment_term_profile_id,
         'header', r.header,
+        -- the goods go to another country than the customer's, while the VAT stays the customer's
+        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
         'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
         -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
         'line_numbers', public.document_line_numbers(r.lines),

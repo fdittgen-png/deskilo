@@ -5,6 +5,7 @@
 // (`board`, `cols`; a session will be `session`), so a link never opens a booking's pane on a session or the reverse.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+import '../../features/calendar/providers/calendar_view_request.dart' show CalendarAddressWords;
 import '../../features/sessions/domain/session_plan.dart';
 
 /// The address' parameters: the board, the week's day and the columns -- apart from a booking's (`res`, `member`).
@@ -51,7 +52,11 @@ class DeskPlannerAddress {
     this.columns = PlanColumnSource.rooms,
     this.focus,
     this.projects = false,
+    this.alerts = false,
   });
+
+  /// The business's alerts in place of the board; [view], [day] and the columns stay those to come back to.
+  final bool alerts;
 
   /// #5012 -- the projects' dated work in place of the rooms or the practitioners (`cols=projects`).
   final bool projects;
@@ -78,6 +83,7 @@ class DeskPlannerAddress {
     columns: PlanColumnSource.of(query[_cols]),
     focus: query[_col],
     projects: query[_cols] == 'projects',
+    alerts: query[_mode] == CalendarAddressWords.alerts || query[_view] == CalendarAddressWords.alerts,
   );
 
   static DateTime? _dayOf(String? text) {
@@ -90,8 +96,17 @@ class DeskPlannerAddress {
 
   /// A change of [columns] (rooms or practitioners) lets go of the column kept.
   /// A change of [columns] lets go of the projects; [projects] chooses them.
-  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns, String? Function()? focus, bool? projects}) =>
+  /// Any change is one of the board, so it leaves the alerts unless [alerts] asks for them.
+  DeskPlannerAddress copyWith({
+    PlannerView? view,
+    DateTime? day,
+    PlanColumnSource? columns,
+    String? Function()? focus,
+    bool? projects,
+    bool alerts = false,
+  }) =>
       DeskPlannerAddress(
+        alerts: alerts,
         view: view ?? this.view,
         explicitWeek: view == PlannerView.week || (view == null && explicitWeek),
         day: day ?? this.day,
@@ -109,6 +124,7 @@ class DeskPlannerAddress {
       if (view != PlannerView.week || explicitWeek) 'view': view.name,
       if (projects) _cols: 'projects' else if (columns != PlanColumnSource.rooms) _cols: columns.wire,
       _col: ?focus,
+      if (alerts) _mode: CalendarAddressWords.alerts,
     },
   ).toString();
 }

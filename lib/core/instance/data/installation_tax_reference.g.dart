@@ -63,4 +63,4 @@ final class WorkspaceTaxReferenceReaderProvider
 }
 
 String _$workspaceTaxReferenceReaderHash() =>
-    r'702f88ae81e07f0269232ec06a76f437800e4cea';
+    r'fb63382f11763fcb2b2aa429e6668fb9f8d8bd47';

@@ -20,6 +20,7 @@ import 'package:deskilo_jurisdiction_us/deskilo_jurisdiction_us.dart';
 import 'package:meta/meta.dart';
 
 import '../country/postal_geography.dart';
+import '../text/collation.dart';
 import 'jurisdiction_resolver.dart';
 
 /// Every installed postal layout.
@@ -194,4 +195,24 @@ List<String> invoiceRegionMissing({
         buyerRegion.trim().isEmpty)
       'buyer_region',
   ];
+}
+
+/// The street and the locality in the order of [country]; '' without a
+/// street, since a town alone is not an address.
+String addressLineOf({
+  required String street,
+  required String postalCode,
+  required String city,
+  required String country,
+  String region = '',
+}) {
+  final line = street.trim();
+  if (line.isEmpty) return '';
+  final locality = postalLayoutOf(country)
+      .render(postalCode: postalCode, city: city, region: region, capitals: false)
+      .where((l) => l.trim().isNotEmpty)
+      .join(', ');
+  // a street taken over from the old free text already names its town
+  final said = locality.isEmpty || foldForSearch(line).contains(foldForSearch(locality));
+  return said ? line : '$line, $locality';
 }

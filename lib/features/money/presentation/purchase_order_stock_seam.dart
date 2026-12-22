@@ -87,6 +87,9 @@ abstract interface class ReceiptPutAway {
     ReceiptDelivery delivery,
   );
 
+  /// Asks again what the stock shows of the order, once a delivery of it was recorded, with its put-away or without.
+  void readAgain();
+
   void dispose();
 }
 

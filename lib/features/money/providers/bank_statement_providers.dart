@@ -10,6 +10,7 @@ import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
 import '../application/bank_import_preview.dart';
 import '../application/bank_reconciliation_reader.dart';
+import '../application/bank_request_ids.dart';
 import '../data/supabase_bank_account_repository.dart';
 import '../data/supabase_bank_statement_repository.dart';
 import '../domain/bank/bank_import_settings.dart';
@@ -36,9 +37,18 @@ final bankReconciliationReaderProvider = Provider<BankReconciliationReader>(
   name: 'bankReconciliationReaderProvider',
 );
 
+/// The request ids of bank decisions not answered yet. They outlive the page, so a second try after a lost connection
+/// is the same request; another repository, as after a change of account, starts anew.
+final _bankRequestIdsProvider = Provider<BankRequestIds>((ref) {
+  ref.watch(bankStatementRepositoryProvider);
+  return BankRequestIds();
+}, name: 'bankRequestIdsProvider');
+
 @riverpod
-BankImportCommands bankImportCommands(Ref ref) =>
-    BankImportCommands(ref.watch(bankStatementRepositoryProvider));
+BankImportCommands bankImportCommands(Ref ref) => BankImportCommands(
+  ref.watch(bankStatementRepositoryProvider),
+  requests: ref.watch(_bankRequestIdsProvider),
+);
 
 /// The bounds a file is read under and the suggestion window, from the
 /// active space's settings.

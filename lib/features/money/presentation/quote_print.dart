@@ -99,10 +99,7 @@ class QuotePrint {
         unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
       ),
       issuedBy: letterhead.name,
-      letterhead: {
-        'workspace': letterhead.name,
-        'workspace_address': letterhead.address,
-      },
+      letterhead: letterhead.letterhead,
       ),
       for (final key in quotePaymentClauseKeys) key: mentions[key],
       // #4855 -- a reverse-charged offer says why it charges no tax, as its invoice will
