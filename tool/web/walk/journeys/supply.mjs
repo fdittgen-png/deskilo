@@ -6,11 +6,11 @@
 import { fixedWords } from '../guard.mjs';
 import { createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
 
-const CUSTOMER = 'Coworking Rivoli';
+export const CUSTOMER = 'Coworking Rivoli';
 
 // What is sold from stock. The list price has 20 % VAT in it: 79.00, 615.00 and 120.00 before VAT. The chairs go for
 // 74.00 before VAT, the negotiated price.
-const GOODS = [
+export const GOODS = [
   { name: 'Ergonomic chair', list: '94.80', onHand: '10', sold: '6', price: '74.00' },
   { name: 'Sit-stand desk', list: '738.00', onHand: '5', sold: '2', price: '615.00' },
   { name: 'Acoustic panel', list: '144.00', onHand: '20', sold: '12', price: '120.00' },
@@ -18,28 +18,28 @@ const GOODS = [
 
 // 6 × 74.00 = 444.00, 2 × 615.00 = 1,230.00, 12 × 120.00 = 1,440.00: 3,114.00 before VAT.
 // 20 % of it is 622.80, so the invoice is 3,736.80.
-const NET = 311400;
-const INVOICE = 373680;
+export const NET = 311400;
+export const INVOICE = 373680;
 // Two chairs back: 2 × 74.00 = 148.00, VAT 29.60, credit note 177.60. 3,736.80 − 177.60 = 3,559.20 stays owed.
-const CREDIT = 17760;
-const OWED = 355920;
+export const CREDIT = 17760;
+export const OWED = 355920;
 
-const REDUCED = 'Réduit 5,5 %';
+export const REDUCED = 'Réduit 5,5 %';
 // The second invoice: 20 × 18.50 = 370.00 with 5.5 % = 20.35; 12 × 19.20 = 230.40 with 20 % = 46.08;
 // 10 × 12.00 = 120.00 with 5.5 % = 6.60. Before VAT 720.40, VAT 73.03, together 793.43.
-const PANTRY = [
+export const PANTRY = [
   { text: 'Coffee beans 1 kg', quantity: '20', price: '18.50', rate: REDUCED },
   { text: 'Glass carafe', quantity: '12', price: '19.20' },
   { text: 'Herbal tea', quantity: '10', price: '12.00', rate: REDUCED },
 ];
-const PANTRY_INVOICE = 79343;
+export const PANTRY_INVOICE = 79343;
 // Five bags of coffee back: 5 × 18.50 = 92.50, VAT 5.09 (5.0875 rounded), credit note 97.59. 793.43 − 97.59 = 695.84.
-const PANTRY_CREDIT = 9759;
-const PANTRY_OWED = 69584;
-const PICKS_CUSTOMER = 'picks the customer of the second invoice';
+export const PANTRY_CREDIT = 9759;
+export const PANTRY_OWED = 69584;
+export const PICKS_CUSTOMER = 'picks the customer of the second invoice';
 
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
-async function credit(seller, t, { text, quantity, credited, owed }) {
+export async function credit(seller, t, { text, quantity, credited, owed }) {
   await seller.step('credits ' + quantity + ' of "' + text + '"', async (app) => {
     await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
     await app.tap(t('invoiceCreditNoteAction'));
@@ -54,7 +54,7 @@ async function credit(seller, t, { text, quantity, credited, owed }) {
 }
 
 /** The customer of both sales, a business with an address and a VAT number. */
-async function addCustomer(seller, t) {
+export async function addCustomer(seller, t) {
   await seller.step('adds the customer', async (app) => {
     await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
     await app.tap(t('billingCustomersAdd'));
@@ -72,7 +72,7 @@ async function addCustomer(seller, t) {
 }
 
 /** The goods, their customer and what lies on the shelves before the first sale. */
-async function openShop(seller, t) {
+export async function openShop(seller, t) {
   await switchOn(seller, t, ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
     'featureStockCountsTitle', 'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle']);
   await registerForVat(seller, t);
@@ -104,7 +104,7 @@ async function openShop(seller, t) {
 }
 
 /** Quote, answer, order, delivery and invoice, each made from the one before. */
-async function sell(seller, t) {
+export async function sell(seller, t) {
   await seller.step('starts a quote', async (app) => {
     await open(app, [t('uxNavSales')], t('quotesTitle'));
     await app.tap(t('quotesNew'));
@@ -158,7 +158,7 @@ async function sell(seller, t) {
 }
 
 /** An invoice typed line by line, with two VAT rates and no goods of the stock. */
-async function invoicePantry(seller, t) {
+export async function invoicePantry(seller, t) {
   await seller.step('starts an invoice by hand', async (app) => {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.tap(MORE);
@@ -183,7 +183,7 @@ async function invoicePantry(seller, t) {
 }
 
 /** The customer types the invoice as a supplier's bill and sends it to whoever approves. */
-async function recordBill(buyer, t) {
+export async function recordBill(buyer, t) {
   await switchOn(buyer, t, ['featurePurchasesTitle', 'featureSupplyExpensesTitle']);
   await buyer.step('adds the supplier', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));

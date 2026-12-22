@@ -5,35 +5,35 @@
 import { fixedWords } from '../guard.mjs';
 import { becomeStudio, createBusiness, open, registerForVat, SAVE, signIn, startOver, switchOn } from '../ways.mjs';
 
-const TEACHER = 'Mila Soler';
-const ROOM = 'Garden room';
-const FIRST = 'Yin yoga';
-const SECOND = 'Vinyasa flow';
-const LATER = 'Open practice';
+export const TEACHER = 'Mila Soler';
+export const ROOM = 'Garden room';
+export const FIRST = 'Yin yoga';
+export const SECOND = 'Vinyasa flow';
+export const LATER = 'Open practice';
 
-const PASS = 'Pass 10 classes';
-const TRIAL = 'Trial class';
-const MEMBERSHIP = 'Monthly membership';
+export const PASS = 'Pass 10 classes';
+export const TRIAL = 'Trial class';
+export const MEMBERSHIP = 'Monthly membership';
 
 // The prices have 20 % VAT in them, and each sale is rounded by itself:
 // 160.00 = 133.33 + 26.67, twice; 75.00 = 62.50 + 12.50; 10.00 = 8.33 + 1.67.
-const SALES = [
+export const SALES = [
   { first: 'Camille', last: 'Rivet', product: PASS, price: '160.00' },
   { first: 'Marc', last: 'Boismont', product: PASS, price: '160.00' },
   { first: 'Lena', last: 'Morel', product: MEMBERSHIP, price: '75.00' },
   { first: 'Theo', last: 'Garnier', product: TRIAL, price: '10.00' },
 ];
 // 133.33 + 133.33 + 62.50 + 8.33 = 337.49 and 26.67 + 26.67 + 12.50 + 1.67 = 67.51; together the 405.00 that were paid.
-const NET = 33749;
-const VAT = 6751;
+export const NET = 33749;
+export const VAT = 6751;
 // One class each: 10 − 1 = 9 on the pass, 1 − 1 = 0 on the trial.
-const LEFT = { pass: 9, trial: 0 };
-const READS_LEFT = 'reads what the pass and the trial still hold after one class';
+export const LEFT = { pass: 9, trial: 0 };
+export const READS_LEFT = 'reads what the pass and the trial still hold after one class';
 
-const nameOf = (client) => client.first + ' ' + client.last;
+export const nameOf = (client) => client.first + ' ' + client.last;
 
 /** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
-function clock(at = new Date()) {
+export function clock(at = new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long', hour: '2-digit',
     minute: '2-digit', hourCycle: 'h23',
@@ -49,7 +49,7 @@ function clock(at = new Date()) {
  * end, and a place given back less than 12 hours before the start is given back late. So the first class is just over,
  * the second starts in some minutes and the third in three hours, tomorrow if need be.
  */
-function timetable() {
+export function timetable() {
   const now = clock();
   const first = Math.max(0, now.minute - 20); // yesterday's class cannot be made any more
   const at = (minute) => ({
@@ -63,7 +63,7 @@ function timetable() {
 }
 
 /** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
-async function pickTime(app, minute) {
+export async function pickTime(app, minute) {
   await app.tap('Switch to text input mode');
   const hour = Math.floor(minute / 60);
   const twelve = await app.has('AM');
@@ -74,14 +74,14 @@ async function pickTime(app, minute) {
 }
 
 /** The reference a bank takes along with the payment of invoice [number] (ISO 11649): "RF", two check digits, the number. */
-function reference(number) {
+export function reference(number) {
   const body = number.replaceAll('-', '');
   const digits = [...body + 'RF00'].map((c) => parseInt(c, 36)).join('');
   return 'RF' + String(98n - BigInt(digits) % 97n).padStart(2, '0') + body;
 }
 
 /** What is offered, by whom, where and when. */
-async function openStudio(owner, t) {
+export async function openStudio(owner, t) {
   const classes = [t('featureSessionsTitle')];
   const setup = [...classes, t('navLevelSetup')];
   for (const name of [FIRST, SECOND, LATER]) {
@@ -154,7 +154,7 @@ async function openStudio(owner, t) {
  * Checks [client] in to the class [service] as somebody who walks in; [isNew] adds the person. At this width a class of
  * the roster says that it is a progress bar, not a button, so it is opened by a click on its words.
  */
-async function walkIn(owner, t, service, client, isNew) {
+export async function walkIn(owner, t, service, client, isNew) {
   await owner.step('checks ' + nameOf(client) + ' in to "' + service + '"', async (app) => {
     await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
     await app.see(service);
@@ -174,7 +174,7 @@ async function walkIn(owner, t, service, client, isNew) {
 }
 
 /** Sells each client what they came for. The first class was their first visit: only who has visited can buy here. */
-async function sellPasses(owner, t) {
+export async function sellPasses(owner, t) {
   for (const client of SALES) await walkIn(owner, t, FIRST, client, true);
   for (const client of SALES) {
     await owner.step('sells "' + client.product + '" to ' + nameOf(client), async (app) => {
@@ -189,7 +189,7 @@ async function sellPasses(owner, t) {
 }
 
 /** The four invoices are paid into the bank; the statement comes as a spreadsheet, each line with its reference. */
-async function bePaid(owner, t) {
+export async function bePaid(owner, t) {
   const money = [t('uxNavFinance')];
   const { date, year } = clock();
   // The first invoices of a new business are numbered 0001 to 0004, in the order of the sales.
@@ -233,7 +233,7 @@ async function bePaid(owner, t) {
 }
 
 /** In France VAT on services falls due when they are paid: the return of this period holds the four sales. */
-async function readVat(owner, t) {
+export async function readVat(owner, t) {
   await owner.step('prepares the VAT return', async (app) => {
     await open(app, [t('uxNavFinance')], t('vatDeclTitle'));
     await app.tap(t('vatDeclGenerate'));
@@ -245,7 +245,7 @@ async function readVat(owner, t) {
 }
 
 /** Only who booked can cancel late; what the desk cancels for a client never is. So the owner books a place. */
-async function cancelLate(owner, t) {
+export async function cancelLate(owner, t) {
   const act = (key) => t('sessionActOn', { action: t(key), target: LATER }); // "Book: Open practice, Tue, …"
   await owner.step('books a place in a class of today', async (app) => {
     await open(app, [t('featureSessionsTitle')], t('navBookClass'));

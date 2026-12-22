@@ -56,6 +56,7 @@ async function open(browser, stack, base, { who, journey }) {
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
   const person = new Person({ who, ...login, app: appDriver(() => page) });
+  person.page = page;
   person.listen(page, stack.api, { live: stack.live });
   await page.goto(base);
   await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
