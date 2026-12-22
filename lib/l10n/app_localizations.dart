@@ -11815,7 +11815,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'Chart of accounts'**
+  /// **'Books'**
   String get bookChartPageTitle;
 
   /// #4645 chart of accounts page
@@ -11851,8 +11851,8 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.'**
-  String get bookChartSuggestedIntro;
+  /// **'These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.'**
+  String bookChartSuggestedIntro(String day);
 
   /// #4645 chart of accounts page
   ///
@@ -12795,6 +12795,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A walk-up check-in must start today.'**
   String get bookingWalkUpTodayError;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the accounts from {day}'**
+  String booksApplyFrom(String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Files for {year}'**
+  String booksExportYear(String year);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{issuer} · {currency} · the year starts on {day}'**
+  String booksFacts(String issuer, String currency, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the accounts'**
+  String get booksFixAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Say who keeps the books'**
+  String get booksFixKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'My accountant does'**
+  String get booksKeeperAccountant;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'I do, here'**
+  String get booksKeeperMe;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}'**
+  String booksLeftOut(int count, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books, the accounts and the files'**
+  String get booksLinkText;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Add the accounts first: this country has no complete suggested list.'**
+  String get booksNeedAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'The books need the address of your business, and none could be read.'**
+  String get booksNoSite;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps your books?'**
+  String get booksQuestion;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get booksStepDone;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Journals and export'**
+  String get booksStepExport;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books'**
+  String get booksStepKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get booksStepNotNeeded;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get booksStepOpen;
 
   /// #2015 Bounded start-up: bootFailedBody
   ///
@@ -18241,6 +18343,18 @@ abstract class AppLocalizations {
   /// **'Default booking period'**
   String get defaultPeriodTitle;
 
+  /// A field: the name of who carries the delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get deliveryCarrierField;
+
+  /// On a delivery and its printed note: who carries it.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier: {carrier}'**
+  String deliveryCarrierLine(String carrier);
+
   /// #4561 the delivery note
   ///
   /// In en, this message translates to:
@@ -18276,6 +18390,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left to deliver'**
   String get deliveryNoteLeftLabel;
+
+  /// A field: the carrier’s code to follow the delivery by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code'**
+  String get deliveryTrackingField;
+
+  /// On a delivery and its printed note: the code to follow it by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code: {code}'**
+  String deliveryTrackingLine(String code);
+
+  /// Shown when the save failed for a reason the app has no words for.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier and the code were not saved. Try again.'**
+  String get deliveryTrackingNotSaved;
+
+  /// Shown after the carrier and the code were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery is updated.'**
+  String get deliveryTrackingSaved;
+
+  /// The button on a delivery and the title of its sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier and tracking code'**
+  String get deliveryTrackingTitle;
 
   /// #1379 demo entry: demoEntryAction
   ///
@@ -31031,6 +31175,12 @@ abstract class AppLocalizations {
   /// **'A quantity delivered is not below zero.'**
   String get goodsDeliverNegative;
 
+  /// The heading of the lines that say no address, in the delivery sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a delivery address'**
+  String get goodsDeliverNoAddress;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -31042,6 +31192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantity delivered now'**
   String get goodsDeliverQuantity;
+
+  /// In the delivery sheet, above the lines grouped by address.
+  ///
+  /// In en, this message translates to:
+  /// **'The lines go to different addresses. Each address gets a delivery of its own.'**
+  String get goodsDeliverSeveralAddresses;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -31090,6 +31246,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A line whose pieces are named is delivered whole.'**
   String get goodsDeliveryRefusalPiecesWhole;
+
+  /// A delivery was refused: its lines go to several addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.'**
+  String get goodsDeliveryRefusalSeveralAddresses;
+
+  /// Saving the carrier was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier’s name or the tracking code is too long, or holds a line break.'**
+  String get goodsDeliveryRefusalTracking;
+
+  /// Saving the carrier was refused: the business has no such delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery is no longer there. Open the page again.'**
+  String get goodsDeliveryRefusalUnknownDelivery;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -39348,8 +39522,14 @@ abstract class AppLocalizations {
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
-  /// **'Map these roles in the book chart first: {roles}'**
+  /// **'These kinds of entry have no account yet: {roles}.'**
   String journalBlocked(String roles);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'These documents could not be booked: {documents}'**
+  String journalBlockedDocuments(String documents);
 
   /// FEC export (#2376): foreign-currency documents without a recorded rate
   ///
@@ -39372,7 +39552,7 @@ abstract class AppLocalizations {
   /// Shown as a text in accounting export journal (money).
   ///
   /// In en, this message translates to:
-  /// **'The journal is posted from a local book: set up the issuer\'s book chart first.'**
+  /// **'The journal needs books kept here: first say who keeps them.'**
   String get journalNeedsLocalBook;
 
   /// #3031 Posted export: purchases in another currency without a recorded rate.
@@ -39380,6 +39560,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: {documents}'**
   String journalNeedsRates(String documents);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}'**
+  String journalNothingPosted(int count);
 
   /// SAF-T Financial export (#2379): the postings before the fiscal year could not be read, with the period and the reason
   ///
@@ -39410,6 +39596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.} other{The books hold {count} entries this version of the app does not know, so nothing is exported. Update the app first.}}'**
   String journalUnreadableEntries(int count);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}'**
+  String journalWithoutIssuer(int count, String first);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {date} (String).
   ///
@@ -42379,6 +42571,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your templates'**
   String get libraryYours;
+
+  /// The choice of a line that has no address of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the whole document'**
+  String get lineAddressAsDocument;
+
+  /// A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address of this line'**
+  String get lineAddressField;
+
+  /// On the page and the printed confirmation: a line whose goods go to another address than the document’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} goes to {address}'**
+  String lineAddressLine(String line, String address);
 
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
@@ -50666,6 +50876,12 @@ abstract class AppLocalizations {
   /// **'Changed'**
   String get orderEventOther;
 
+  /// A step in the history of an order.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier or tracking code of a delivery updated'**
+  String get orderEventTracked;
+
   /// sales orders: history, when an event happened and the person who acted
   ///
   /// In en, this message translates to:
@@ -57591,11 +57807,53 @@ abstract class AppLocalizations {
   /// **'Why is it cancelled?'**
   String get purchaseOrderCancelReason;
 
+  /// Column of an order's lines: the quantity put away into stock
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get purchaseOrderColumnInStock;
+
+  /// Column of an order's lines: the quantity ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get purchaseOrderColumnOrdered;
+
+  /// Column of an order's lines: the price of one unit before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get purchaseOrderColumnPrice;
+
+  /// Column of an order's lines: the quantity accepted so far
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get purchaseOrderColumnReceived;
+
+  /// Column of an order's lines: the total of the line before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get purchaseOrderColumnTotal;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'What is ordered'**
   String get purchaseOrderDescription;
+
+  /// What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43
+  ///
+  /// In en, this message translates to:
+  /// **'Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftOf(String day, int lines, String total);
+
+  /// The same for a draft whose day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftUndated(int lines, String total);
 
   /// #3307 purchase orders
   ///
@@ -57642,12 +57900,6 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'{rejected} rejected'**
-  String purchaseOrderLineRejected(String rejected);
 
   /// #3307 purchase order e-mail
   ///
@@ -57737,6 +57989,12 @@ abstract class AppLocalizations {
   /// **'New order'**
   String get purchaseOrderNew;
 
+  /// Stands after Expected delivery when the order names no day
+  ///
+  /// In en, this message translates to:
+  /// **'no day given'**
+  String get purchaseOrderNoDay;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -57779,11 +58037,23 @@ abstract class AppLocalizations {
   /// **'Record a delivery'**
   String get purchaseOrderReceive;
 
-  /// #3307 goods receipts
+  /// Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg
   ///
   /// In en, this message translates to:
-  /// **'{description} ({left} to come)'**
-  String purchaseOrderReceiveLine(String description, String left);
+  /// **'{accepted} accepted'**
+  String purchaseOrderReceiveAccepted(String accepted);
+
+  /// Field: how much of the line arrived, rejected goods included
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get purchaseOrderReceiveArrived;
+
+  /// Button that opens the lines of a delivery, to change what arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get purchaseOrderReceiveDifferent;
 
   /// #3307 goods receipts
   ///
@@ -57797,17 +58067,23 @@ abstract class AppLocalizations {
   /// **'Enter what arrived of at least one line'**
   String get purchaseOrderReceiveNothing;
 
-  /// #4968 purchase controls
+  /// Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected'**
-  String purchaseOrderReceiveRejected(String description);
+  /// **'{ordered} ordered, {left} to come'**
+  String purchaseOrderReceiveOrdered(String ordered, String left);
 
-  /// #5226 the field of what a delivery line rejects, with the line's unit
+  /// Field: how much of what arrived was refused at the door
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected, in {unit}'**
-  String purchaseOrderReceiveRejectedIn(String description, String unit);
+  /// **'Rejected'**
+  String get purchaseOrderReceiveRejected;
+
+  /// Problem under the field Rejected
+  ///
+  /// In en, this message translates to:
+  /// **'More rejected than arrived'**
+  String get purchaseOrderReceiveRejectedTooMany;
 
   /// #4968 purchase controls
   ///
@@ -57821,6 +58097,12 @@ abstract class AppLocalizations {
   /// **'Say why these goods are rejected'**
   String get purchaseOrderReceiveRejectionReasonNeeded;
 
+  /// Button that records the delivery of an order as entered
+  ///
+  /// In en, this message translates to:
+  /// **'Record the delivery'**
+  String get purchaseOrderReceiveSubmit;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -57832,6 +58114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than what is left of this line'**
   String get purchaseOrderReceiveTooMany;
+
+  /// What the delivery form opens with when no goods go into stock
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered'**
+  String get purchaseOrderReceiveUsual;
 
   /// #3307 goods receipts
   ///
@@ -79036,7 +79324,7 @@ abstract class AppLocalizations {
   /// #4173 the goods put away against a document
   ///
   /// In en, this message translates to:
-  /// **'No goods are linked to it (nothing is recorded, which is not the same as none).'**
+  /// **'No goods put away are recorded for it.'**
   String get stockGoodsNone;
 
   /// #4173 the goods put away against a document
@@ -79056,6 +79344,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods are not shown to you.'**
   String get stockGoodsUnavailable;
+
+  /// A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} ({stored})'**
+  String stockInStockAs(String entered, String stored);
 
   /// #4350 adding an item, and the first-run stock page
   ///
@@ -79627,6 +79921,12 @@ abstract class AppLocalizations {
   /// **'No lot'**
   String get stockNoLot;
 
+  /// On a purchase order none of whose goods were put away
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this order is in stock.'**
+  String get stockOrderNothingInStock;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -79831,10 +80131,10 @@ abstract class AppLocalizations {
   /// **'Left empty: everything this delivery brings of this line.'**
   String get stockPutAwayAll;
 
-  /// #4171 receiving into stock: a label or message
+  /// Switch in the delivery form: the goods of the delivery go into stock with it
   ///
   /// In en, this message translates to:
-  /// **'Also put it away into stock'**
+  /// **'Put the goods into stock'**
   String get stockPutAwayAlso;
 
   /// Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds
@@ -79843,10 +80143,10 @@ abstract class AppLocalizations {
   /// **'Check'**
   String get stockPutAwayCheck;
 
-  /// #4171 receiving into stock: a label or message
+  /// Heading above the choice of the cost of a line that is put into stock
   ///
   /// In en, this message translates to:
-  /// **'Cost of these goods'**
+  /// **'What the goods cost, before VAT'**
   String get stockPutAwayCost;
 
   /// #4171 receiving into stock: a label or message
@@ -79854,6 +80154,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A total I enter'**
   String get stockPutAwayCostEntered;
+
+  /// Both are currency codes: the one of the order, then the one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'The order is in {orderCurrency}: enter the total in {currency}.'**
+  String stockPutAwayCostForeign(String orderCurrency, String currency);
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79878,6 +80184,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not known'**
   String get stockPutAwayCostUnknown;
+
+  /// Button that opens the fields of one delivery line
+  ///
+  /// In en, this message translates to:
+  /// **'Different place, lot or cost'**
+  String get stockPutAwayDifferent;
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79915,6 +80227,12 @@ abstract class AppLocalizations {
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
 
+  /// Hint of the place field when the lines go to different places
+  ///
+  /// In en, this message translates to:
+  /// **'Each item into its own place'**
+  String get stockPutAwayOwnPlaces;
+
   /// #4379 G13b put-away by piece [not a count: piece] -- the piece's place among the line's tags
   ///
   /// In en, this message translates to:
@@ -79939,11 +80257,11 @@ abstract class AppLocalizations {
   /// **'Quantity to put away ({unit})'**
   String stockPutAwayQuantity(String unit);
 
-  /// #4171 receiving into stock: a label or message
+  /// Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived
   ///
   /// In en, this message translates to:
-  /// **'Put away what remains'**
-  String get stockPutAwayRemaining;
+  /// **'Put away what remains of {day}'**
+  String stockPutAwayRemainingOf(String day);
 
   /// #4379 G13b put-away by piece
   ///
@@ -79987,11 +80305,23 @@ abstract class AppLocalizations {
   /// **'Put away {order}'**
   String stockPutAwayTitle(String order);
 
+  /// What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered · {where, select, one{into {place}} own{each item into its own place} other{choose a place}} · {cost, select, order{at the order\'s price} other{cost not known}}'**
+  String stockPutAwayUsual(String where, String place, String cost);
+
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockPutAwayVariant;
+
+  /// Field: the place every line of the delivery goes to
+  ///
+  /// In en, this message translates to:
+  /// **'Place for the whole delivery'**
+  String get stockPutAwayWholePlace;
 
   /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
   ///

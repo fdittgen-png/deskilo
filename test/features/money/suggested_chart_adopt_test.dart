@@ -6,6 +6,7 @@
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/features/money/application/save_book_profile.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/domain/book_start.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -97,5 +98,27 @@ void main() {
       BookSaveOutcome.stale,
     );
     expect(books.accounts, isEmpty);
+  });
+
+  test('accounts taken today apply from 1 Jan once asked, to the same accounts', () async {
+    final books = FakeBookProfileRepository();
+    final commands = BookProfiles(books);
+    final today = DateTime(2026, 12, 22), start = DateTime(2026);
+    await commands.adoptSuggested(
+      suggestedAccounts(workspaceId: 'ws', issuerSiteId: 's1', countryCode: 'FR', regime: VatRegime.vatRegistered),
+      effectiveFrom: today,
+      current: const [],
+    );
+    expect(missingForLocalBook(books.mappings, 's1', start), isNotEmpty);
+    final before = [...books.mappings];
+    final outcome = await commands.applyFrom(
+      start,
+      moved: mappingsToMove(before, 's1', start),
+      accounts: books.accounts,
+      current: before,
+    );
+    expect(outcome, BookSaveOutcome.saved);
+    expect(missingForLocalBook(books.mappings, 's1', start), isEmpty);
+    expect(mappingsToMove(books.mappings, 's1', start), isEmpty);
   });
 }

@@ -2,7 +2,7 @@
 //
 // #4171 (B) -- the seam between the order pane and the stock. Receiving into
 // stock belongs to the stock feature; the pane (money) only asks this seam for
-// what it adds -- the put-away rows and buttons of each delivery, and the
+// what it adds -- what is in stock of each line, the put-away of what remains, and the
 // "also put away" part of the delivery form -- and shows nothing when nothing
 // is wired. The composition root (lib/app) wires the stock's own
 // implementation, so money never imports the stock.
@@ -17,16 +17,18 @@ import '../domain/purchase_order_receipt.dart';
 
 /// What the stock adds to the order pane.
 abstract interface class PurchaseOrderStockSeam {
-  /// The put-away rows and buttons of each delivery of [order]; null when
-  /// receiving into stock is not offered here (off, or no right).
-  Widget? deliveryActions(
+  /// What is in stock of [order]; null for an order that brought nothing yet to say, or when the goods ledger is off or
+  /// the reader may not read the stock. [canWrite]: the reader may record deliveries, so the put-away of what remains is
+  /// offered to one who also manages the stock.
+  OrderGoods? orderGoods(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     required PurchaseOrder order,
+    required bool canWrite,
   });
 
-  /// #4173 -- the goods put away against a [kind] (`order` or `bill`) document [id], for a reader of
+  /// The goods put away against a document [id] of [kind] (`order` or `bill`), for a reader of
   /// the stock; null when the goods ledger is off or the reader may not read the stock.
   Widget? goodsOfDocument(
     BuildContext context,
@@ -44,6 +46,17 @@ abstract interface class PurchaseOrderStockSeam {
     required String workspaceId,
     required PurchaseOrder order,
   });
+}
+
+/// What the stock says of an order, for the table of its lines and for the place under it.
+class OrderGoods {
+  const OrderGoods({required this.below, this.cells});
+
+  /// What is in stock of each line, by its number; null while it is not read: the table then has no such column.
+  final Map<int, Widget>? cells;
+
+  /// What stands under the table: a read that runs or failed, that nothing is in stock, the put-away of what remains.
+  final List<Widget> below;
 }
 
 /// A delivery being recorded: its day, what each line brought, its note and
@@ -69,11 +82,24 @@ class ReceiptDelivery {
 
 /// The put-away that travels with a delivery being recorded.
 abstract interface class ReceiptPutAway {
-  /// The switch and, when it is on, the parts to put away.
-  List<Widget> buildAlso(BuildContext context, VoidCallback refresh);
+  /// The switch "goods into stock" and what belongs to the whole delivery; [linesOpen]: the lines stand open under it,
+  /// [locked]: the delivery may be saved already, so the choice can no longer be changed.
+  List<Widget> buildSwitch(BuildContext context, VoidCallback refresh, {required bool linesOpen, required bool locked});
 
-  /// Whether the delivery is recorded together with its put-away.
-  bool get also;
+  /// What the stock adds under the delivered line [lineNo].
+  List<Widget> buildLine(BuildContext context, int lineNo, VoidCallback refresh);
+
+  /// Whether a line needs an entry before it can be put away (a lot, an expiry), so the lines are open from the start.
+  bool get opensLines;
+
+  /// What the usual delivery does with the goods, for the sentence the form opens with; null: nothing goes into stock.
+  String? usual(AppLocalizations l10n);
+
+  /// Whether the last answer was lost, so the delivery and its put-away may be saved.
+  bool get mayBeSaved;
+
+  /// Whether a delivery that brings [delivered] is recorded together with its put-away.
+  bool takes(Map<int, ExactQuantity> delivered);
 
   /// What is wrong with the put-away against what the delivery brings.
   FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered);

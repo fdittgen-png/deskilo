@@ -4062,13 +4062,13 @@
   "bookBasisAccrual": "Engagements",
   "bookBasisCash": "Encaissements",
   "bookChartEmpty": "Ce site n’a pas encore de comptes. Partez du plan proposé, ou ajoutez les vôtres.",
-  "bookChartPageTitle": "Plan comptable",
+  "bookChartPageTitle": "Comptabilité",
   "bookChartRefused": "Le serveur ne l’a pas accepté. Réessayez dans un instant.",
   "bookChartSuggest": "Partir du plan proposé",
   "bookChartSuggestedAdd": "{count, plural, one{Ajouter {count} compte} other{Ajouter ces {count} comptes}}",
   "bookChartSuggestedDone": "Les comptes proposés sont ajoutés.",
   "bookChartSuggestedFinish": "{count, plural, one{Terminer le plan proposé : {count} compte manque} other{Terminer le plan proposé : {count} comptes manquent}}",
-  "bookChartSuggestedIntro": "Ces comptes seront ajoutés, chacun avec le type d’écriture qu’il reçoit dès aujourd’hui. Vous pourrez les modifier ensuite.",
+  "bookChartSuggestedIntro": "Ces comptes seront ajoutés, chacun avec son type d’écriture, à partir du {day}. Vous pourrez les modifier ensuite.",
   "bookChartSuggestedNone": "Aucun plan n’est proposé pour ce pays pour l’instant : ajoutez les comptes vous-même.",
   "bookChartTabAccounts": "Comptes",
   "bookChartTabEntries": "Types d’écriture",
@@ -4481,6 +4481,23 @@
     }
   },
   "bookingWalkUpTodayError": "Un check-in spontané doit commencer aujourd'hui.",
+  "booksApplyFrom": "Appliquer les comptes dès le {day}",
+  "booksExportYear": "Fichiers pour {year}",
+  "booksFacts": "{issuer} · {currency} · l’année commence le {day}",
+  "booksFixAccounts": "Compléter les comptes",
+  "booksFixKeeper": "Indiquer qui tient les comptes",
+  "booksKeeperAccountant": "Mon comptable",
+  "booksKeeperMe": "Moi, ici",
+  "booksLeftOut": "{count, plural, one{{count} document avant le {day} n’a pas de comptes} other{{count} documents avant le {day} n’ont pas de comptes}}",
+  "booksLinkText": "Qui tient les comptes, le plan comptable et les fichiers",
+  "booksNeedAccounts": "Ajoutez d’abord les comptes : ce pays n’a pas de liste proposée complète.",
+  "booksNoSite": "La comptabilité a besoin de l’adresse de votre entreprise, et aucune n’a pu être lue.",
+  "booksQuestion": "Qui tient votre comptabilité ?",
+  "booksStepDone": "Prêt",
+  "booksStepExport": "Journaux et export",
+  "booksStepKeeper": "Qui tient les comptes",
+  "booksStepNotNeeded": "Inutile ici",
+  "booksStepOpen": "À faire",
   "bootFailedBody": "Le serveur ou le stockage sécurisé de cet appareil n'a pas répondu. Rien n'a été modifié. Fermez l'application et rouvrez-la ; si cela se reproduit, vérifiez le réseau.",
   "bootFailedTitle": "DesKilo n'a pas pu démarrer",
   "bootSlowBody": "Il continue d'essayer. Si rien ne se passe, fermez l'application et rouvrez-la.",
@@ -6460,6 +6477,8 @@
   "decorWindow": "Fenêtre",
   "defaultPeriodNone": "Sans préférence (journée complète)",
   "defaultPeriodTitle": "Période de réservation par défaut",
+  "deliveryCarrierField": "Transporteur",
+  "deliveryCarrierLine": "Transporteur : {carrier}",
   "deliveryNoteDeliveredOn": "Livré le {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -6499,6 +6518,11 @@
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
   },
+  "deliveryTrackingField": "Numéro de suivi",
+  "deliveryTrackingLine": "Numéro de suivi : {code}",
+  "deliveryTrackingNotSaved": "Le transporteur et le numéro de suivi n’ont pas été enregistrés. Réessayez.",
+  "deliveryTrackingSaved": "La livraison est mise à jour.",
+  "deliveryTrackingTitle": "Transporteur et numéro de suivi",
   "demoEntryAction": "Explorer l'espace de démonstration",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -11349,6 +11373,7 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Sans adresse de livraison",
   "goodsDeliverNothing": "Saisissez une quantité sur au moins une ligne.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11357,6 +11382,7 @@
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverSeveralAddresses": "Les lignes vont à des adresses différentes. Chaque adresse reçoit sa propre livraison.",
   "goodsDeliverSheetTitle": "Livrer des marchandises",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11383,6 +11409,9 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalSeveralAddresses": "Ces lignes vont à des adresses différentes, et une livraison va à une seule adresse. Livrez séparément les lignes de chaque adresse.",
+  "goodsDeliveryRefusalTracking": "Le nom du transporteur ou le numéro de suivi est trop long, ou contient un retour à la ligne.",
+  "goodsDeliveryRefusalUnknownDelivery": "Cette livraison n’existe plus. Ouvrez de nouveau la page.",
   "goodsDeliveryRow": "{date} : {count, plural, one{{count} ligne} other{{count} lignes}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
@@ -14562,17 +14591,20 @@
   "itemGroupsTitle": "Groupes d’articles",
   "itemKindProduct": "Un produit : son stock est géré",
   "itemKindService": "Un service : aucun stock n'est géré",
-  "journalBlocked": "Associez d'abord ces rôles dans le plan de comptes : {roles}",
+  "journalBlocked": "Ces types d’écriture n’ont pas encore de compte : {roles}.",
+  "journalBlockedDocuments": "Ces documents n’ont pas pu être comptabilisés : {documents}",
   "journalFecMissingRate": "Ces documents sont dans une autre devise que celle de la comptabilité et aucun taux de change n'est enregistré pour eux ; le FEC n'a pas été écrit : {documents}",
   "journalFecPartyCode": "Le FEC exige un code client pour chaque tiers, jusqu'à 13 lettres et chiffres : attribuez d'abord un numéro de membre ou de fournisseur à : {names}",
   "journalInterchangeRefused": "Le journal n’a pas été écrit : {reasons}",
-  "journalNeedsLocalBook": "Le journal est tiré d'une comptabilité tenue ici : configurez d'abord le plan de comptes de l'émetteur.",
+  "journalNeedsLocalBook": "Le journal demande une comptabilité tenue ici : indiquez d’abord qui la tient.",
   "journalNeedsRates": "Ces achats sont dans une autre devise que celle de l’espace et n’ont pas de taux de change enregistré ; rien n’a été écrit. Enregistrez d’abord le taux de chacun : {documents}",
+  "journalNothingPosted": "{count, plural, one{{count} document de l’année n’est pas dans les comptes, aucun fichier n’a été créé.} other{{count} documents de l’année ne sont pas dans les comptes, aucun fichier n’a été créé.}}",
   "journalOpeningRefused": "Les soldes d’ouverture (du {from} au {to}) n’ont pas pu être comptabilisés : {reason}",
   "journalSafTRefused": "Le fichier SAF-T n’a pas été établi : {gaps}",
   "journalSageRefused": "Le fichier Sage 50 n’a pas été écrit : {reasons}",
   "journalSwissTaxCodes": "Ces groupes de taux n'ont pas de code TVA dans le référentiel fiscal ; rien n'a été écrit. Ajoutez d'abord leurs codes : {keys}",
   "journalUnreadableEntries": "{count, plural, one{Les livres contiennent {count} écriture que cette version de l'application ne connaît pas : rien n'est exporté. Mettez d'abord l'application à jour.} other{Les livres contiennent {count} écritures que cette version de l'application ne connaît pas : rien n'est exporté. Mettez d'abord l'application à jour.}}",
+  "journalWithoutIssuer": "{count, plural, one{{count} document n’appartient à aucune adresse de votre entreprise : {first}. Rien n’a été écrit.} other{{count} documents n’appartiennent à aucune adresse de votre entreprise, le premier est {first}. Rien n’a été écrit.}}",
   "journeyClosedPaid": "Payée le {date} — close",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -15864,6 +15896,9 @@
   "libraryVisibilityPublic": "Tout le monde (la bibliothèque)",
   "libraryVisibilityShared": "Les personnes que j'invite",
   "libraryYours": "Vos modèles",
+  "lineAddressAsDocument": "Comme tout le document",
+  "lineAddressField": "Adresse de livraison de cette ligne",
+  "lineAddressLine": "{line} va à {address}",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -18179,6 +18214,7 @@
   "orderEventDelivered": "Marchandises livrées",
   "orderEventInvoiced": "Facturée sous le n° {number}",
   "orderEventOther": "Modifiée",
+  "orderEventTracked": "Transporteur ou numéro de suivi d’une livraison mis à jour",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
@@ -20298,7 +20334,14 @@
   "purchaseOrderBadVatRate": "Un taux de TVA de 0 à 99",
   "purchaseOrderCancel": "Annuler la commande",
   "purchaseOrderCancelReason": "Pourquoi l’annuler ?",
+  "purchaseOrderColumnInStock": "En stock",
+  "purchaseOrderColumnOrdered": "Commandé",
+  "purchaseOrderColumnPrice": "Prix hors TVA",
+  "purchaseOrderColumnReceived": "Reçu",
+  "purchaseOrderColumnTotal": "Total hors TVA",
   "purchaseOrderDescription": "Ce qui est commandé",
+  "purchaseOrderDraftOf": "Brouillon du {day} · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
+  "purchaseOrderDraftUndated": "Brouillon · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
   "purchaseOrderEdit": "Modifier la commande",
   "purchaseOrderEmail": "Adresse e-mail d’envoi",
   "purchaseOrderExpected": "Livraison prévue",
@@ -20306,7 +20349,6 @@
   "purchaseOrderItem": "Article du catalogue",
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
-  "purchaseOrderLineRejected": "{rejected} refusés",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
   "purchaseOrderMailKey": "Clé d’API Resend",
   "purchaseOrderMailKeyKept": "Une clé est enregistrée. Laissez vide pour la garder ; elle n’est plus jamais affichée.",
@@ -20335,6 +20377,7 @@
   "purchaseOrderNeedsQuantity": "Une quantité supérieure à zéro",
   "purchaseOrderNeedsSupplier": "Choisissez le fournisseur",
   "purchaseOrderNew": "Nouvelle commande",
+  "purchaseOrderNoDay": "aucun jour indiqué",
   "purchaseOrderNote": "Note au fournisseur",
   "purchaseOrderPickDate": "Choisir la date de livraison prévue",
   "purchaseOrderPriceElsewhere": "Le prix du fournisseur est de {price}. Cette commande est en {currency} : le prix n'est pas converti.",
@@ -20353,15 +20396,20 @@
   "purchaseOrderQuantityDecimals": "Six décimales au plus",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Enregistrer une réception",
-  "purchaseOrderReceiveLine": "{description} ({left} à venir)",
+  "purchaseOrderReceiveAccepted": "{accepted} accepté",
+  "purchaseOrderReceiveArrived": "Arrivé",
+  "purchaseOrderReceiveDifferent": "Quelque chose est différent",
   "purchaseOrderReceiveNote": "Note (facultative)",
   "purchaseOrderReceiveNothing": "Indiquez ce qui est arrivé d’au moins une ligne",
-  "purchaseOrderReceiveRejected": "{description} : refusés",
-  "purchaseOrderReceiveRejectedIn": "{description} : refusé, en {unit}",
+  "purchaseOrderReceiveOrdered": "{ordered} commandé, {left} à venir",
+  "purchaseOrderReceiveRejected": "Refusé",
+  "purchaseOrderReceiveRejectedTooMany": "Plus de refusé que d’arrivé",
   "purchaseOrderReceiveRejectionReason": "Motif du refus",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
+  "purchaseOrderReceiveSubmit": "Enregistrer la livraison",
   "purchaseOrderReceiveTitle": "Réception de {reference}",
   "purchaseOrderReceiveTooMany": "Plus que ce qui reste à recevoir de cette ligne",
+  "purchaseOrderReceiveUsual": "Tout est arrivé comme commandé",
   "purchaseOrderReceivedOn": "Arrivé le",
   "purchaseOrderRecipientFromContact": "Contact d’achat préféré : {name}",
   "@purchaseOrderRecipientFromContact": {
@@ -28312,10 +28360,11 @@
   "stockFirstRunPlace": "Ajouter votre premier emplacement",
   "stockFirstRunTitle": "Votre stock est vide",
   "stockGoodsMore": "Afficher plus",
-  "stockGoodsNone": "Aucune marchandise n’y est liée (rien d’enregistré n’est pas la même chose que aucune).",
+  "stockGoodsNone": "Aucune marchandise mise en stock n’y est enregistrée.",
   "stockGoodsRow": "{item} : {entered} ({stored})",
   "stockGoodsTitle": "Marchandises mises en stock",
   "stockGoodsUnavailable": "Les marchandises ne vous sont pas montrées.",
+  "stockInStockAs": "{entered} ({stored} en stock)",
   "stockItemAddButton": "Ajouter un article",
   "stockItemAddIntro": "Ou tenez en stock un service que vous avez déjà : choisissez-en un et ses réglages de stock s’ouvrent avec le réglage déjà activé.",
   "stockItemAddNone": "Tous les services sont déjà tenus en stock, ou il n’y en a pas encore. Ajoutez d’abord un service, puis revenez.",
@@ -28507,6 +28556,7 @@
   "stockMovementTitle": "Mouvement",
   "stockMovementsEmpty": "Aucun mouvement pour l’instant.",
   "stockNoLot": "Sans lot",
+  "stockOrderNothingInStock": "Rien de cette commande n’est en stock.",
   "stockPlaceActive": "Utilisé",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28592,21 +28642,33 @@
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayAlso": "Ranger aussi en stock",
+  "stockPutAwayAlso": "Mettre les marchandises en stock",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayCheck": "Vérifier",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   },
-  "stockPutAwayCost": "Coût de ces marchandises",
+  "stockPutAwayCost": "Ce que coûtent les marchandises, hors TVA",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostEntered": "Un total que je saisis",
   "@stockPutAwayCostEntered": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayCostForeign": "La commande est en {orderCurrency} : saisissez le total en {currency}.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayCostOrder": "Le prix de la commande",
   "@stockPutAwayCostOrder": {
@@ -28628,6 +28690,10 @@
   "stockPutAwayCostUnknown": "Inconnu",
   "@stockPutAwayCostUnknown": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayDifferent": "Autre emplacement, lot ou coût",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
   },
   "stockPutAwayDone": "Rangé.",
   "@stockPutAwayDone": {
@@ -28658,6 +28724,10 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOwnPlaces": "Chaque article à sa place",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
+  },
   "stockPutAwayPieceProblem": "Pièce {piece} : {problem}",
   "stockPutAwayPlace": "Emplacement",
   "@stockPutAwayPlace": {
@@ -28687,10 +28757,7 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Ranger le reste",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
+  "stockPutAwayRemainingOf": "Ranger le reste du {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{La {needed} pièce de cette ligne a déjà une puce.} other{Les {needed} pièces de cette ligne ont déjà une puce.}}",
   "stockPutAwayTagField": "Puce de la pièce suivante",
   "stockPutAwayTagRemove": "Retirer la puce {code}",
@@ -28706,9 +28773,28 @@
       }
     }
   },
+  "stockPutAwayUsual": "Tout est arrivé comme commandé · {where, select, one{vers {place}} own{chaque article à sa place} other{choisissez un emplacement}} · {cost, select, order{au prix de la commande} other{coût inconnu}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "stockPutAwayVariant": "Variante",
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayWholePlace": "Emplacement pour toute la livraison",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
   },
   "stockQuantityPieces": "{count, plural, =0{{quantity} pièce} one{{quantity} pièce} other{{quantity} pièces}}",
   "stockQuantityWithUnit": "{quantity} {unit}",

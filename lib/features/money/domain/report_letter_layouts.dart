@@ -456,6 +456,9 @@ String _deliveryNoteBody(LetterStrings s, String title) =>
     <text style="heading">$title</text>
     <text style="small">${_esc(s.deliveredOn)} {{ delivered }} · ${_esc(s.deliveredFor)} {{ source }}</text>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    {% if ship_to != nil and ship_to != "" %}<text style="small">{{ ship_to }}</text>{% endif %}
+    {% if carrier != nil and carrier != "" %}<text style="small">{{ carrier }}</text>{% endif %}
+    {% if tracking_code != nil and tracking_code != "" %}<text style="small">{{ tracking_code }}</text>{% endif %}
     <spacer size="4mm"/>
     <table>
       <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>

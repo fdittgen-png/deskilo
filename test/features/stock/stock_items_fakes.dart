@@ -195,6 +195,10 @@ class FakeItemConfig implements StockConfigCommands {
   StockConfigFailure? failWith;
   final savedItems = <(StockItemConfig, String)>[];
 
+  /// No item of this fake has a home place.
+  @override
+  Future<StockHomes> homes(String workspaceId, List<String> itemIds) async => (items: const <String, String>{}, variants: const <String, String>{});
+
   /// #4546 -- the unit blocks saved, by request.
   final savedUnits = <(ItemUnitsChange, String)>[];
   final savedPlaces = <({Map<String, Object?> place, String? id, int? rev})>[];

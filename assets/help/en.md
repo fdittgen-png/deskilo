@@ -2796,6 +2796,32 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
 
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
+- Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
 ### The category of a supplier bill
 
 **Audience:** Administrator · Owner
@@ -3346,6 +3372,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
 
 **How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
 **Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
 
@@ -7835,25 +7863,25 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
-### The chart of accounts
+### The books
 
 **Audience:** Owner · Billing administrator
 
-You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+You keep the books in DesKilo, or your accountant does, and you want the files of the year with every document in them.
 
 **Steps**
 
-1. Open [Chart of accounts](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
-2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
-3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
-4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+1. Open [Books](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
+3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
+4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
 
 **Good to know**
 
-- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
-- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
-- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
-- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+- The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- No journal is written while the books hold none of the year's documents: the page says how many are missing.
+- Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before.
 
 ### Where the records are kept
 
@@ -7863,7 +7891,7 @@ Some countries say where a business keeps its books, and you want to know what t
 
 **Steps**
 
-1. Open [Legal identity & e-invoicing](app:/legal-identity) and go to the **Accounting book** section.
+1. Open [Books](app:/money/accounting/chart) and choose **Who keeps the books**.
 2. Read **Where the records are kept**, next to the retention periods.
 3. For a Canadian business whose records are kept outside Canada, enter **CRA authorisation to keep records outside Canada** in the workspace settings, under **Records location**.
 

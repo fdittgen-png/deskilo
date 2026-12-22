@@ -155,6 +155,8 @@ Future<_Receiving> _openPutAway(WidgetTester tester, Size size, String delivered
   await openOrder(tester, '2026-0001');
   await _settle(tester);
   await _tap(tester, 'purchase-order-receive-2026-0001');
+  // the goods are put away afterwards, from the order: the item asks for its tags, so the lines stand open
+  await _tap(tester, 'purchase-order-receive-also');
   await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), delivered);
   await _tap(tester, 'purchase-order-receive-confirm');
   await _tap(tester, 'purchase-order-putaway-2026-0001-${repo.receipts.single.id}');

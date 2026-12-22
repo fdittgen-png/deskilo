@@ -213,4 +213,57 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('at 390 px an order of three lines is one card per line, without overflow', (tester) async {
+    _phone(tester);
+    final suppliers = FakeSupplierRepository();
+    final alpha = await suppliers.save('ws', const SupplierDraft(name: 'Alpha'));
+    final orders = FakePurchaseOrderRepository(
+      suppliers: () => suppliers.suppliers,
+      services: () => const [],
+      now: () => DateTime(2026, 11, 4),
+    );
+    final draft = await orders.save(
+      'ws',
+      'seed',
+      PurchaseOrderDraft(
+        supplierId: alpha,
+        note: 'Please deliver to the back entrance, before noon',
+        lines: const [
+          PurchaseOrderLineDraft(description: 'Coffee beans, whole, roasted in the week of the delivery', quantity: 6, unit: 'kg', unitPriceCents: 165000),
+          PurchaseOrderLineDraft(description: 'Mugs', quantity: 2, unit: 'piece', unitPriceCents: 990),
+          PurchaseOrderLineDraft(description: 'Paper towels', quantity: 1, unit: 'piece', unitPriceCents: 150),
+        ],
+      ),
+    );
+    await tester.pumpWidget(
+      purchaseOrdersApp([
+        ..._space({WorkspacePermission.managePurchases}),
+        supplierRepositoryProvider.overrideWithValue(suppliers),
+        purchaseOrderRepositoryProvider.overrideWithValue(orders),
+      ]),
+    );
+    await _settle(tester);
+    await openOrder(tester, '2026-0001');
+    for (final (line, quantity) in [(1, '6 kg'), (2, '2 pieces'), (3, '1 piece')]) {
+      final card = find.byKey(ValueKey('purchase-order-line-2026-0001-$line'));
+      expect(find.descendant(of: card, matching: find.textContaining(quantity)), findsOneWidget);
+    }
+    expect(find.textContaining('before noon'), findsOneWidget, reason: 'the note stands above the lines');
+    expect(tester.takeException(), isNull);
+
+    await orders.markSent('ws', draft.id, draft.revision, 'sent');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(
+      purchaseOrdersApp([
+        ..._space({WorkspacePermission.managePurchases}),
+        supplierRepositoryProvider.overrideWithValue(suppliers),
+        purchaseOrderRepositoryProvider.overrideWithValue(orders),
+      ]),
+    );
+    await _settle(tester);
+    await openOrder(tester, '2026-0001');
+    expect(find.textContaining('Received'), findsNWidgets(3), reason: 'once sent, each card says what came');
+    expect(tester.takeException(), isNull);
+  });
 }

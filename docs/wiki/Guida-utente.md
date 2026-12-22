@@ -2924,6 +2924,33 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Registrare una consegna
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo a magazzino.
+
+**Passaggi**
+
+1. Apri l’ordine inviato e tocca **Registra una consegna**.
+2. Se tutto è arrivato come ordinato, controlla il giorno in **Arrivato il** e tocca **Registra la consegna**. È tutto.
+3. Altrimenti tocca **Qualcosa è diverso**. Ogni riga mostra ciò che è stato ordinato; inserisci in **Arrivato** ciò che è arrivato e in **Rifiutato** ciò che ne hai rifiutato, con il motivo.
+4. Per un altro posto, un lotto o un altro costo di una riga, tocca **Altro posto, lotto o costo**.
+
+**Da sapere**
+
+- È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
+- **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
+- Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
+- Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
+- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
+- Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
 
@@ -3498,6 +3525,8 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
 
 **Come viene consegnata la merce, e dove va.** Con le consegne di merce attive, un preventivo e un ordine dicono come la merce viene consegnata: così com’è, al banco, ritirata dal cliente o spedita a un indirizzo. Un documento nuovo prende ciò che dice **Consegna della merce nei nuovi preventivi e ordini** nelle impostazioni; un ordine al banco si consegna al banco. Per una spedizione si sceglie un indirizzo del cliente: il suo o uno salvato nella sua scheda. Il documento conserva quell’indirizzo com’era al momento della scelta, anche se la scheda cambia dopo. Un ordine di merce da spedire si conferma solo con un indirizzo; la conferma stampa entrambi, e un ordine nato da un preventivo li riprende entrambi. Se la merce va in un paese diverso da quello del cliente, la pagina avvisa: l’IVA resta quella del cliente, come l’indirizzo sulla fattura.
+
+**Una riga che va altrove, il corriere e il suo codice.** In un documento con spedizione, ogni riga di merce può indicare un altro indirizzo del cliente in **Indirizzo di consegna di questa riga**; una riga che non ne indica segue il documento. Una consegna va a un solo indirizzo, perciò la finestra di consegna raggruppa le righe per indirizzo e registra una consegna per ciascuno. Una consegna conserva l’indirizzo a cui è andata, anche se la scheda del cliente cambia in seguito. Quando la merce è partita, **Corriere e codice di tracciamento** sulla consegna raccoglie il nome del corriere e il codice, che si possono cambiare o svuotare più tardi; la cronologia dell’ordine lo mostra. Il documento di trasporto stampa l’indirizzo, il corriere e il codice.
 
 **Consegnato in parte o per intero.** La consegna parziale è consentita finché non dite altro. Impeditela per tutta l'azienda nelle impostazioni, in **Consegnare gli ordini in più volte**, oppure scegliete **Consegna parziale** su un gruppo di clienti, un cliente, un ordine o una sua riga: **Consentita**, **Non consentita: consegna completa** o ereditato. Vale il livello più vicino: la riga prima dell'ordine, l'ordine prima del cliente, il cliente prima del suo gruppo, il gruppo prima dell'azienda; una scelta ereditata dice da dove viene, per esempio «Ereditato: non consentita (gruppo di clienti)». Quando una riga non la consente, **Consegnare** inserisce tutto ciò che ne resta, blocca la quantità e dice perché. Se è solo quella riga, potete lasciarla per una consegna successiva; se è l'ordine stesso, tutto ciò che resta parte insieme, tranne le righe che consentono parti. Ciò che dicono l'ordine e le sue righe è fissato con la conferma; ciò che dicono il cliente, il suo gruppo e l'azienda è letto il giorno della consegna. Clienti e gruppi li imposta chi gestisce i clienti di fatturazione.
 
@@ -8286,25 +8315,25 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](#trasferimenti-il-collegamento-digitale-con-il-suo-sistema-contabile)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Il piano dei conti
+### La contabilità
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
+Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell’anno con ogni documento.
 
 **Passaggi**
 
-1. Apra [Piano dei conti](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) in **Cassa e contabilità**, oppure dalla sua scheda nella pagina **Dati di base**. Con più sedi, scelga la sede nella barra.
-2. Una sede senza conti propone **Parti dal piano proposto**: legga i conti e il tipo di scrittura proposto per ciascuno, poi tocchi **Aggiungi questi conti**.
-3. Tocchi **Aggiungi un conto**, oppure un conto per modificarlo. Il codice è accanto al tipo; ogni problema è indicato sotto il suo campo.
-4. In **Tipi di scrittura**, tocchi **Modifica** accanto a un tipo, scelga il conto e il giorno da cui vale (oggi, se non lo cambia) e salvi.
+1. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
+3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
+4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
 
 **Da sapere**
 
-- Clienti, Ricavi e Banca sono contrassegnati come **Obbligatorio**: un libro locale non può partire senza di essi.
-- Appena un tipo di scrittura registra su un conto, codice, tipo e registrazioni restano come sono. Aggiunga invece un nuovo conto e vi indirizzi il tipo di scrittura. Un conto che nessun tipo di scrittura usa può essere rimosso.
-- Una modifica vale dal suo giorno e non riscrive nulla di quanto registrato prima; le versioni precedenti sono elencate nella modifica.
-- Se l’aggiunta del piano proposto si è fermata a metà, la pagina propone di completarla e aggiunge solo ciò che manca.
+- I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.
+- Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
+- Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
+- Una modifica vale dal suo giorno e non riscrive nulla di precedente.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dove sono conservate le scritture
@@ -8315,7 +8344,7 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 
 **Passaggi**
 
-1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity) e vada alla sezione **Libro contabile**.
+1. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) e scelga **Chi tiene i conti**.
 2. Legga **Dove sono conservate le scritture**, accanto ai periodi di conservazione.
 3. Per un'impresa canadese le cui scritture sono conservate fuori dal Canada, inserisca **Autorizzazione della CRA a conservare le scritture fuori dal Canada** nelle impostazioni dello spazio, sotto **Luogo di conservazione delle scritture**.
 

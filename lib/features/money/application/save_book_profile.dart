@@ -130,6 +130,25 @@ class BookProfiles {
     return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
   }
 
+  /// The kinds of entry [moved] mapped to the same accounts from [day] on;
+  /// stops at the first save that does not go through. The later versions
+  /// stay as they are.
+  Future<BookSaveOutcome> applyFrom(
+    DateTime day, {
+    required List<BookMapping> moved,
+    required List<BookAccount> accounts,
+    required List<BookMapping> current,
+  }) async {
+    for (final m in moved) {
+      final account = accounts.where((a) => a.id == m.accountId).firstOrNull;
+      if (account == null) return BookSaveOutcome.invalid;
+      final outcome = await saveMapping(
+        role: m.role, qualifier: m.qualifier, account: account, effectiveFrom: day, current: current);
+      if (outcome != BookSaveOutcome.saved) return outcome;
+    }
+    return BookSaveOutcome.saved;
+  }
+
   /// #2365 — the suggested chart taken in one go: each account saved, then
   /// the role it is proposed for mapped to it from [effectiveFrom]. Stops at
   /// the first save that does not go through. An account the chart lists

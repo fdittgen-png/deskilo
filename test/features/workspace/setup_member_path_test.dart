@@ -418,10 +418,8 @@ void main() {
     );
 
     // ── The member books a seat of the space ─────────────────────────
-    // A space is entered, never assumed (#1823): the member opens it
-    // from Me.
+    // Joining was entering it: the member's next start opens there.
     await mount(_memberAccount);
-    await _tap(tester, _key('me-space-$_space'));
     await _until(tester, _key('reserve-plan-canvas'));
     // The shell's page transition and the plan's first fit.
     await tester.pump(const Duration(milliseconds: 300));

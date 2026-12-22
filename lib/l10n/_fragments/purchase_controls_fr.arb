@@ -1,7 +1,4 @@
 {
-  "purchaseOrderLineRejected": "{rejected} refusés",
-  "purchaseOrderReceiveRejected": "{description} : refusés",
-  "purchaseOrderReceiveRejectedIn": "{description} : refusé, en {unit}",
   "purchaseOrderReceiveRejectionReason": "Motif du refus",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
   "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",

@@ -14,7 +14,7 @@
 import '../time/calendar_days.dart';
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
-import 'data/demo_orders_domain.dart' show SalesPolicyScope;
+import 'data/demo_orders_domain.dart' show HandoverAddress, SalesPolicyScope;
 import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
 import 'data/fake_customer_order_story.dart' show DemoOrderActor;
 import 'data/fake_customer_orders.dart';
@@ -122,7 +122,9 @@ Future<void> seedDemoOrderDelivery(
   final orders = demoCustomerOrders(fixture, key);
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
     ..orderLines = orders.linesInForce
-    ..orderDelivery = orders.deliveryOf;
+    ..orderDelivery = orders.deliveryOf
+    ..destinations = orders.destinationsOf
+    ..onTracked = orders.noteTracked;
   orders.deliveredOf = port.takenOf;
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
@@ -138,13 +140,13 @@ Future<void> seedDemoOrderDelivery(
   }
 }
 
-/// How many of the telephone order's six mugs left the store.
+/// How many of the telephone order's mugs left the store.
 const _mugsDelivered = '4';
 
 /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
 /// [monday], confirmed, wanted three days later and promised to ship the day
-/// before -- aprons, and six mugs from the store (four of them delivered on the
-/// Thursday), delivered to Atelier Lumi's warehouse; and the draft of another
+/// before -- aprons, and six mugs from the store: five to Atelier Lumi's
+/// warehouse (four of them delivered on the Thursday) and one to its own address; and the draft of another
 /// for Hanna Weiss, taken [today].
 void _seedTelephoneOrders(
 FakeCustomerOrderRepository orders,
@@ -163,14 +165,18 @@ required DateTime today,
     unEceCode: 'DAY',
     unitPrice: '650',
   );
-  final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '6', unitCode: 'piece',
+  final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '5', unitCode: 'piece',
       unitLabel: 'pc',
       unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
+  // this one goes to the customer's own address, beside the warehouse the rest of the order goes to
+  final sample = mugs
+      .copyWith(description: 'Mug for the front desk', quantity: '1')
+      .withDeliveryAddress(const HandoverAddress());
   orders
     ..seedConfirmed(
       workspaceId,
       subjectId: 'demo-customer-lumi',
-      lines: [aprons, mugs],
+      lines: [aprons, mugs, sample],
       orderedOn: monday,
       extras: (
         requestedOn: addCalendarDays(monday, 3),
