@@ -90,7 +90,8 @@ end $setup$;
 
 -- ── PM-5: no invoice, unpaid, partly, a payment undone, paid ──
 select is(pg_temp.payment(1, current_setting('op.order')),
-  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "advance_minor": 0, "advances": []}'::jsonb,
+  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "advance_minor": 0, "advance_pending_minor": 0,
+    "advances": []}'::jsonb,
   'a draft order has no invoice: its payment is none');
 do $confirm$
 begin
@@ -146,7 +147,7 @@ select is((select count(*)::int from public.customer_orders o, public.customer_o
 select is(pg_temp.payment(2, current_setting('op.order')), pg_temp.payment(1, current_setting('op.order')),
   'an issuer who may not read the finances reads the same payment as the owner');
 select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.payment(2, current_setting('op.order'))) k),
-  'advance_minor,advances,invoice_id,open_minor,paid_minor,state',
+  'advance_minor,advance_pending_minor,advances,invoice_id,open_minor,paid_minor,state',
   'and only the state, the invoice, the two amounts and what was paid in advance');
 select is((pg_temp.run_as(2, format($s$select count(*)::text from public.invoice_matches where invoice_id = %L$s$,
   current_setting('op.invoice')))), '1', 'what the invoice list reads to that issuer: the invoice''s match');
