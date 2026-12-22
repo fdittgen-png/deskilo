@@ -12,6 +12,8 @@ This page explains what DesKilo's GitHub Actions workflows run, how their result
 - [Quality workflow and test shards](#quality-workflow-and-test-shards)
 - [Database verification](#database-verification)
 - [Other validation workflows](#other-validation-workflows)
+- [Previews of a branch](#previews-of-a-branch)
+- [Efficiency of the checks](#efficiency-of-the-checks)
 - [Scheduled health and maintenance](#scheduled-health-and-maintenance)
 - [Release and publishing workflows](#release-and-publishing-workflows)
 - [Artifacts and evidence](#artifacts-and-evidence)
@@ -55,7 +57,7 @@ flowchart TD
     E --> G["Gate and core shards"]
     E --> M["Two money shards"]
     E --> F["Workspace and other feature shards"]
-    C --> D["Database checks or evidenced stand-down"]
+    C --> D["Three database jobs or evidenced stand-down"]
     G --> A["Code aggregate and coverage"]
     M --> A
     F --> A
@@ -64,7 +66,7 @@ flowchart TD
     D --> Q
 ```
 
-Each shard box groups two independent jobs; the table below names all six. They run independently on Ubuntu runners. The database job starts after classification and runs beside them. The final report waits for classification, every shard, the code aggregate, and database verification.
+Each shard box groups independent jobs; the table below names all eight. They run independently on Ubuntu runners. The database jobs start after classification and run beside them. The final report waits for classification, every shard, the code aggregate, and database verification.
 
 ### Change classification
 
@@ -80,20 +82,21 @@ Standing down is a recorded result, not silently skipping a required job. Missin
 
 ### What each shard runs
 
-The assignment comes from [`tool/quality_rows/selection.dart`](https://github.com/fdittgen-png/deskilo/blob/master/tool/quality_rows/selection.dart), not a manually duplicated list of files in YAML.
+The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com/fdittgen-png/deskilo/blob/master/tool/quality_rows/shard_of.dart), not a manually duplicated list of files in YAML.
 
 | Shard ID | Job name | Selection | Job timeout |
 | --- | --- | --- | --- |
 | `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the secret scan, the l10n and codegen drift gates, the package suites, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
-| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests | 30 min |
-| `gate2` | `quality · test · UX` | `test/ux/` (#4252: the gate shard ran about 3,750 test-seconds and reached its limit after every test had passed; the two halves carry about 2,040 and 1,730) | 30 min |
-| `money` | `quality · test · money a-m and reservations` | `test/features/money/` files whose path under it sorts before `n`, and `test/features/reservations/` | 30 min |
+| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, and the demo files from `demo_h` to `demo_l` | 30 min |
+| `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the desk page guards that run in the two shards below | 30 min |
+| `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, and `test/ux/desk_guard_money_pages*` | 30 min |
+| `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
 | `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/` | 30 min |
-| `workspace` | `quality · test · workspace` | `test/features/workspace/` | 30 min |
+| `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` on | 30 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/` | 30 min |
-| `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/`, `test/a11y/` and `test/features/profile/` | 30 min |
+| `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 30 min |
 
-The split follows measured file times (#3166): each feature shard carries about 11-12 minutes of tests, so a job takes about 13-14 minutes with setup against the 30-minute cap. The gate keeps the fewest tests because the same job also runs the analysis and the codegen gate. Money is the one folder split inside, by the first character of the file's path under it.
+The split follows measured file times. On 21 December 2026 one full run carried 11,600 test-seconds in eight shards, from 700 (reservations) to 2,720 (UX); the desk page guards moved by path prefix, so the three shards concerned carry 1,330 to 1,590 each. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 
@@ -135,6 +138,8 @@ Many evidence-producing steps use `continue-on-error` to collect the remaining r
 The `quality · database` job has a **40-minute timeout**. It uses the [local-stack composite action](https://github.com/fdittgen-png/deskilo/blob/master/.github/actions/local-stack/action.yml), Supabase CLI **2.118.0**, and Deno **v2.x** in this snapshot. This work uses ephemeral runner databases; it does not deploy the application's production schema.
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
+
+The work runs as three parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races) and the instance lifecycle (`quality · database lifecycle`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |
@@ -185,6 +190,38 @@ Before making a migration candidate ready, bring in the landed predecessor, rege
 | [Publish · Web app (GitHub Pages)](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/web.yml) | Every PR, with the shared classifier deciding browser relevance; manual dispatch; reusable release call | Builds the pinned candidate, checks Chromium offline task storage, adds the SPA fallback, and publishes a downloadable artifact. PRs never deploy. Pages deployment requires a successful build, a non-PR event, and `deploy=true`. Build timeout 30 min. |
 
 Path filters are literal YAML rules, not transitive dependency analysis. An apparently relevant edit outside a workflow's listed paths does not automatically start that specialized workflow; use its manual dispatch when additional evidence is needed.
+
+## Previews of a branch
+
+Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate.
+
+| Workflow | What it runs |
+| --- | --- |
+| [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | `test/lint` and `test/i18n` in two parts, the static gates, the codegen gate, and, for a change of presentation, the app shell or a route, the cross-cutting folders in ten legs. Each part takes every n-th file of the sorted list, so every file lands in exactly one part. With `-f paths="..."` it runs those paths and nothing else |
+| [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
+
+pgTAP runs four files at a time. A file that takes a lock, shares a fixture key, or reads or moves a sequence runs alone afterwards; `scripts/pgtap_run.sh` reads that rule from the files on every run.
+
+## Efficiency of the checks
+
+The checks are measured every few hours, on GitHub and on the development machine, and changed when they waste time or miss something. Four questions decide what to change:
+
+1. **What is the slowest job?** Only the slowest job sets how long a run takes. Split it or remove its waits before touching the others.
+2. **Does a job wait for a runner?** The repository runs 20 jobs at once. Once they are all busy, repeated work delays everybody: a run started beside another one must not repeat its jobs.
+3. **Would a cheaper, earlier check have caught this red?** If so, that check belongs in the preview.
+4. **Does a test skip itself where it matters?** A skip in the preview turns into a red on the merge run.
+
+No change may drop a test. A new layout is proven by a full run on its own branch, and its effect is measured afterwards on real runs.
+
+| Date | Measured | Change |
+| --- | --- | --- |
+| 21 December 2026 | Every job that needs the Git history spent 2 to 2.5 minutes downloading old file contents | The checkout fetches the commits and reads file contents only when needed |
+| 21 December 2026 | The database job took 19 minutes, 7 of them two-session scripts that run one after the other | Those scripts have a job and a stack of their own |
+| 21 December 2026 | One pgTAP file ran 164 seconds alone while all others were done | Its bulk bookings are seeded without the row triggers it does not test |
+| 21 December 2026 | The UX shard ran 2,720 test-seconds, the lightest shard 700 | The desk page guards run in the two lightest shards |
+| 21 December 2026 | A lint preview took 18 minutes, 16 of them UX walks in one job; a run for given paths repeated all eight other jobs | The heavy folders run in parts, and a run for given paths runs only those |
+| 21 December 2026 | The workspace shard lost its runner three times: four test processes at once, two of them with demo journeys that peak near 3 GB, on a 16 GB runner | That shard runs three processes, and every shard prints its lowest free memory below 4 GB |
+| 21 December 2026 | The comparison of restated migrations with `master` skipped itself in the preview | The preview has the history it needs |
 
 ## Scheduled health and maintenance
 

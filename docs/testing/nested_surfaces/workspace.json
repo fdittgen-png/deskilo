@@ -73,5 +73,7 @@
     "lib/features/workspace/presentation/widgets/template_widen_dialog.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/workbook_export_dialog.dart::showAppDialog>_WorkbookExportDialog": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/workspace/presentation/widgets/bi_toolbar.dart::showAppDialog>_CardsDialog": "private to the toolbar and opened by its button: test/features/workspace/bi_default_analyses_test.dart opens it, chooses the analyses and goes back to the standard"
+  }
 }

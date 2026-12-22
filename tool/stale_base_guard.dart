@@ -56,7 +56,10 @@ List<Restored> staleBaseFindings({required String head, required String base}) {
     final parents = _git(['rev-list', '--parents', '-n', '1', c]).split(' ');
     if (parents.length < 2) continue; // the root commit changed nothing
     final before = parents[1];
-    final changed = _git(['diff', '--name-only', before, c])
+    // Without rename detection: that compares file contents, which a checkout
+    // without them would first download commit by commit, and it would hide the
+    // old path of a moved file, which a branch can put back as well.
+    final changed = _git(['diff', '--name-only', '--no-renames', before, c])
         .split('\n')
         .where((l) => l.isNotEmpty);
     final restored = <String>[];

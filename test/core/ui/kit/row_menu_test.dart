@@ -192,6 +192,21 @@ void main() {
     expect(_entries(tester), expected);
   });
 
+  testWidgets('a menu asked for twice at once opens once and runs its action once', (tester) async {
+    final chosen = <String>[];
+    await tester.pumpWidget(_host(_menu(chosen)));
+    final menu = tester.state<RowMenuState>(find.byType(RowMenu));
+    final asked = [menu.open(), menu.open()];
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_entries(tester), expected);
+    await tester.tap(find.byKey(const ValueKey('m-quote')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await Future.wait(asked);
+    expect(chosen, ['quote']);
+  });
+
   // #3947 — in a table row the ⋯ keeps the row's compact size; outside one
   // (a message's menu) it is a target of the kit's minimum size, on a
   // desktop's density too.
