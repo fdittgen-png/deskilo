@@ -127,11 +127,11 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
 });
 
-await test('a field is found by its whole name, then by a longer one, and by what stands in it only without a name', () => {
+await test('a field is found by its whole name, then by a longer one, never by what stands in it', () => {
   const all = [node('Price', 0, { role: 'field', typed: true }), node('Unit price', 20, { role: 'field' }), node('Price', 40, { role: 'field' })];
   assert.deepEqual(fieldsOf(all, 'Price').map((n) => n.y), [40]);
   assert.deepEqual(fieldsOf(all.slice(0, 2), 'Price').map((n) => n.y), [20]);
-  assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price').map((n) => n.y), [0]);
+  assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price'), []);
 });
 
 await test('a failed journey reports the words on each page, not what stands in a field or out of view', () => {

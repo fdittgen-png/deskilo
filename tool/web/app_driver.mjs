@@ -107,15 +107,12 @@ function pick(nodes, nth) {
   return one ? [one] : [];
 }
 
-/**
- * The fields among [all] whose name is [label], else those whose name holds it, else the one in which just these words
- * stand: a field that is named only by its hint has no name once it is filled.
- */
+/** The fields among [all] whose name is [label], else those whose name holds it. */
 export function fieldsOf(all, label) {
   const lc = label.toLowerCase();
-  const fields = all.filter((n) => n.role === 'field' && n.text.toLowerCase().includes(lc));
+  const fields = all.filter((n) => n.role === 'field' && !n.typed && n.text.toLowerCase().includes(lc));
   const exact = fields.filter((n) => n.text.toLowerCase() === lc);
-  return [exact.filter((n) => !n.typed), fields.filter((n) => !n.typed), exact].find((some) => some.length) ?? [];
+  return exact.length ? exact : fields;
 }
 
 /** The words of [all] from the top down, one line for each node and once each, never what stands in a field. */
@@ -171,15 +168,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /**
    * Types [value] into the field named [label]. The field is focused first: Flutter fills only a focused one. Where
-   * several fields carry the name, [nth] picks one from the top, or from the end when it is negative. A list of
-   * labels means the first of them that is there.
+   * several fields carry the name, [nth] picks one from the top, or from the end when it is negative.
    */
   async function fill(label, value, { nth = 0 } = {}) {
-    const look = async () => {
-      const all = await nodes();
-      return [label].flat().map((one) => fieldsOf(all, one).at(nth)).find(Boolean);
-    };
-    const found = await reach(look, 'no field "' + [label].flat().join('" or "') + '"', 20000);
+    const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', 20000);
     const field = current().locator(NODES).nth(found.at);
     await field.click();
     await sleep(700);

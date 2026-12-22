@@ -77,12 +77,11 @@ async function openSetting(app, t, page) {
 
 /** Switches features on, each by the key of its name; what a feature needs is switched on with it. */
 export async function switchOn(person, t, titles) {
-  await person.step('opens the features', (app) => openSetting(app, t, t('featuresTitle')));
-  let typed = t('recordsFilter');
   for (const title of titles.map((key) => t(key))) {
     await person.step('switches on "' + title + '"', async (app) => {
-      await app.fill([t('recordsFilter'), typed], title);
-      typed = title;
+      // the page is opened anew each time: the filter is named only by its hint, and has no name once it is filled
+      await openSetting(app, t, t('featuresTitle'));
+      await app.fill(t('recordsFilter'), title);
       await app.tap(t('recordsMoreActions'), { beside: title });
       await app.tap(t('processSwitchOn'));
       await app.see(t('featureOptInTitle')); // these features are not marked stable, so the app asks
