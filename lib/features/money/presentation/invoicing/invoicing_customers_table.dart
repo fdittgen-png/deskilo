@@ -30,8 +30,8 @@ const List<InvoicingFilter> _chips = [
   InvoicingFilter.toConfirm,
 ];
 
-/// #3773 — an invoice's state in a table cell: its parts (the lateness,
-/// then the reminder) are pieces that wrap between each other, never cut.
+/// #3773 — an invoice's state in a table cell: its parts (that it is a
+/// credit note, the lateness, then the reminder) are pieces that wrap between each other, never cut.
 Widget invoiceStateCell(
   AppLocalizations l,
   AppFormat format,
@@ -47,6 +47,9 @@ Widget invoiceStateCell(
     spacing: AppSpacing.xs,
     runSpacing: AppSpacing.xs,
     children: [
+      // A credit note says so first: its other words are an invoice's too.
+      if (r.isCreditNote)
+        StatusChip(label: l.acctKindCreditNote, tone: StatusTone.neutral, whole: true),
       for (final part in statusPartsOf(l, format, r, status, today))
         StatusChip(label: part, tone: tone, whole: true),
     ],
@@ -134,17 +137,7 @@ class InvoicingCustomersTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    String label(InvoicingFilter f) => switch (f) {
-      InvoicingFilter.open => l.invoicingFilterOpen,
-      InvoicingFilter.notYetDue => l.invoicingOwedNotYetDue,
-      InvoicingFilter.overdue => l.invoicingFilterOverdue,
-      InvoicingFilter.toConfirm => l.journeyStageConfirm,
-      InvoicingFilter.paid => l.invoicingFilterPaid,
-    };
-    String owes(CustomerLine c) => [
-      for (final e in c.owes.byCurrency.entries)
-        format.moneyIn(e.key).formatMinor(e.value),
-    ].join(' · ');
+    String owes(CustomerLine c) => customerOwesTexts(l, format, c).join(' · ');
     return RecordsTable<CustomerLine>(
       key: ValueKey('invoicing-customers-${chip?.name}'),
       tableId: 'invoicing-customers',
@@ -159,7 +152,7 @@ class InvoicingCustomersTable extends StatelessWidget {
         for (final f in _chips)
           RecordChip(
             id: f.name,
-            label: label(f),
+            label: invoicingFilterLabel(l, f),
             keeps: (c) => c.invoices.any((r) => f.holds(r, today)),
           ),
       ],

@@ -1304,8 +1304,9 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](#regole-di-convalida-ambito-per-ambito)).
-- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione, una spesa o un pagamento si riprende dove è stato fatto.
+- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
+- Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
@@ -2541,7 +2542,7 @@ Vuole sapere di quale cifra fidarsi quando lo spazio Le ha inviato la fattura di
 **Da sapere**
 
 - Quando un mese è fatturato, è la fattura a stabilire se è saldato. Il pagamento che lo salda di solito arriva in un mese successivo, quindi il saldo del mese non è più il riferimento.
-- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare».
+- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare». Se ha solo ridotto una fattura che non aveva pagato per intero, dice che non c'è nulla da rimborsare.
 
 **Vedi anche:** [Le Sue fatture](#le-sue-fatture)
 
@@ -3467,6 +3468,9 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 - Una nota di credito o segnare come errata. **Segna come errata** dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e **Annulla questa fattura, emessa per errore** non è più proposto.
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
+- Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
+- Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
 - Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
@@ -6177,7 +6181,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features).
 2. Apra [Sedi](https://fdittgen-png.github.io/deskilo/#/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
 4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**
@@ -7824,7 +7828,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 1. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto**, cosa è **Non ancora scaduto**, e le cifre **Fatturato a** e **Incassato a** di questo mese.
 3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e si apre con **Vedi**. Quando non resta niente, indica **È tutto in ordine.**
-4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare** o **Pagate**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
+4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare**, **Pagate** o **Note di credito**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
 5. Tocchi **Nuova** per una sola fattura, e **Altro** per **Fatture pagate e chiuse**, **Le mie fatture**, **Registro delle fatture**, **Modello PDF della fattura** e **Come funziona la fatturazione**.
 
 **Da sapere**

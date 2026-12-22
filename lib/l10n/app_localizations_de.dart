@@ -11464,6 +11464,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get creditMoveTitle => 'Diese Zahlung verschieben';
 
   @override
+  String creditStoryCredited(String number, String amount) {
+    return 'Gutschrift $number: $amount';
+  }
+
+  @override
+  String creditStoryInvoice(String number) {
+    return 'Zur Rechnung $number';
+  }
+
+  @override
+  String creditStoryPaidBack(String amount) {
+    return '$amount zurückgezahlt';
+  }
+
+  @override
+  String creditStoryPayBackWaits(String amount) {
+    return '$amount zurückzuzahlen, wartet auf die zweite Freigabe';
+  }
+
+  @override
+  String creditStoryToPayBack(String amount) {
+    return '$amount zurückzuzahlen';
+  }
+
+  @override
   String get customerAddressAdd => 'Neue Adresse';
 
   @override
@@ -11708,6 +11733,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customerPageStory => 'Verlauf';
+
+  @override
+  String get customerPageYouOwe => 'Sie schulden';
 
   @override
   String customerStatementAsOf(String date) {
@@ -24859,6 +24887,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Teilweise bezahlt · Restbetrag storniert';
 
   @override
+  String get invoiceStatusSettledWithCredit =>
+      'Durch Zahlung und Gutschrift ausgeglichen';
+
+  @override
   String get invoiceStatusUnverified => 'Wartet auf Prüfung';
 
   @override
@@ -25074,6 +25106,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoicingCreditNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gutschriften',
+      one: '1 Gutschrift',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String invoicingCustomerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25123,6 +25166,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoicingEveryReminderSent => 'jede Mahnung gesendet';
+
+  @override
+  String get invoicingFilterCreditNotes => 'Gutschriften';
 
   @override
   String get invoicingFilterOpen => 'Offen';
@@ -25357,6 +25403,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingStatusSecondApproval => 'Wartet auf eine zweite Freigabe';
 
   @override
+  String invoicingStatusSettled(String paid, String credited) {
+    return 'Ausgeglichen: $paid bezahlt, $credited gutgeschrieben';
+  }
+
+  @override
+  String get invoicingStatusTakenOff => 'Von der Rechnung abgezogen';
+
+  @override
   String get invoicingStatusToMatch => 'Zahlung eingegangen · zuzuordnen';
 
   @override
@@ -25442,6 +25496,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoicingViewCustomers => 'Kunden';
+
+  @override
+  String invoicingYouOwe(String amount) {
+    return 'Sie schulden $amount';
+  }
 
   @override
   String get itemGroupAssignNone => 'Keine Gruppe';
@@ -25839,6 +25898,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get journeyClosedCredited =>
+      'Vollständig gutgeschrieben — nichts zu zahlen';
+
+  @override
   String journeyClosedPaid(String date) {
     return 'Bezahlt am $date — abgeschlossen';
   }
@@ -25861,6 +25924,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get journeyClosedSettled =>
       'In eine andere Rechnung zusammengefasst — diese wird geschuldet und angemahnt';
+
+  @override
+  String get journeyClosedTakenOff =>
+      'Von der Rechnung abgezogen — nichts zurückzuzahlen';
+
+  @override
+  String get journeyClosedWithCredit =>
+      'Durch Zahlung und Gutschrift ausgeglichen — abgeschlossen';
 
   @override
   String get journeyHowButton => 'So funktioniert es';
@@ -41783,6 +41854,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get requestIgnore => 'Ignorieren';
+
+  @override
+  String get requestPersonAway =>
+      'Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.';
 
   @override
   String get requestRuleStuck =>

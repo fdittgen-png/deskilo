@@ -34,6 +34,7 @@ import '../application/payment_candidates.dart';
 import '../application/send_reminder.dart';
 import '../application/unassigned_money.dart';
 import '../domain/dunning.dart';
+import '../domain/invoice_balance.dart' show invoiceBalanceOf;
 import '../providers/credit_move_providers.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
@@ -200,6 +201,7 @@ Future<void> remindInvoice(
     ref.read(invoiceMatchesProvider).value?[invoice.id],
     // #4892 — less what its credit notes took off, from the archive as read.
     all: ref.read(invoicesProvider).requireValue,
+    matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
   );
   final message =
       l10n.invoiceReminderMessage(
@@ -309,20 +311,17 @@ Future<void> matchInvoiceToPayment(
           moves: ref.read(creditMoveCommandsProvider),
           workspaceId: workspace.id,
         );
-  // A standing PARTIAL match shifts the target: further payments are
-  // measured against what is STILL DUE.
-  final existing = matches[invoice.id];
-  final dueCents =
-      existing != null &&
-          !existing.pending &&
-          existing.settles == MatchResolution.underAccepted &&
-          existing.writeoffAt == null
-      ? invoice.totalCents - existing.paidCents
-      : invoice.totalCents;
   // #512 — a credit BAKED into an issued invoice was spent there, and
   // account credits (avoir excess) settle too; newest payment first by the
   // day the money moved (0070): `unmatchedPaymentsOf`, as Payments to match.
   final memberInvoices = await ref.read(invoicesProvider.future);
+  // A payment is measured against what is STILL DUE: less the standing payments and the credit notes, as the server.
+  final dueCents = invoiceBalanceOf(
+    invoice,
+    matches[invoice.id],
+    all: memberInvoices,
+    matches: matches,
+  ).stillDueCents;
   final payments = unmatchedPaymentsOf(
     memberId: invoice.memberId,
     ledger: ledger,

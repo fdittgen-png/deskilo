@@ -75,6 +75,19 @@ WorkspaceEvent _deal({String actor = 'member-1'}) => WorkspaceEvent(
   createdAt: kTestNow,
 );
 
+/// A payment Flo recorded for Bo.
+final _payment = WorkspaceEvent(
+  id: 'deal-1',
+  workspaceId: 'ws-1',
+  type: EventType.payment,
+  action: EventAction.submitted,
+  actorMemberId: 'member-1',
+  subjectMemberId: 'member-3',
+  payload: const {'amount_cents': 5000, 'period': '2027-01'},
+  status: EventStatus.pending,
+  createdAt: kTestNow,
+);
+
 /// Opens the app as Flo, the owner, beside Bo and [others].
 Future<(_Events, FakeWorkspaceRepository)> _pump(
   WidgetTester tester,
@@ -204,6 +217,26 @@ void main() {
     expect(_accept, findsNothing);
     expect(_says('2 approvals, but nobody can approve'), findsOneWidget);
     expect(_withdraw, findsOneWidget);
+  });
+
+  testWidgets('a payment for a paused person waits for them: named, said, and taken back', (tester) async {
+    final (events, workspace) = await _pump(tester, _sizes.first);
+    events.events[0] = _payment;
+    await workspace.updateMemberStatus('member-3', MemberStatus.paused);
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    for (final table in ['members', 'events']) {
+      container.read(invalidationLookupProvider)(table).providers.forEach(container.invalidate);
+    }
+    await tester.pumpAndSettle();
+    await openAlertsTab(tester);
+    expect(_accept, findsNothing, reason: 'the owner does not answer for a person with an account');
+    expect(_says('Waiting for: Bo'), findsOneWidget);
+    expect(_says('is not active at the moment'), findsOneWidget);
+    expect(_says('nobody can'), findsNothing);
+    await _tap(tester, _withdraw);
+    await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
+    expect(events.events.single.status, EventStatus.withdrawn);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('decided by somebody meanwhile: said, and the list shows the decision', (tester) async {

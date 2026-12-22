@@ -1,0 +1,117 @@
+{
+  "invoiceStatusSettledWithCredit": "Settled by payment and credit note",
+  "@invoiceStatusSettledWithCredit": {
+    "description": "An invoice settled by its payment and its credit note together"
+  },
+  "invoicingStatusSettled": "Settled: {paid} paid, {credited} credited",
+  "@invoicingStatusSettled": {
+    "description": "The status of an invoice settled by payment and credit",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      },
+      "credited": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingStatusTakenOff": "Taken off the invoice",
+  "@invoicingStatusTakenOff": {
+    "description": "A credit note that lowered what its invoice owes; nothing is paid back on it"
+  },
+  "journeyClosedWithCredit": "Settled by payment and credit note — closed",
+  "@journeyClosedWithCredit": {
+    "description": "The last step of an invoice settled by payment and credit note"
+  },
+  "journeyClosedCredited": "Fully credited — nothing to pay",
+  "@journeyClosedCredited": {
+    "description": "The last step of an invoice its credit notes took back whole"
+  },
+  "journeyClosedTakenOff": "Taken off the invoice — nothing to pay back",
+  "@journeyClosedTakenOff": {
+    "description": "A credit note taken off its invoice: no refund"
+  },
+  "invoicingFilterCreditNotes": "Credit notes",
+  "@invoicingFilterCreditNotes": {
+    "description": "The filter that shows the credit notes"
+  },
+  "invoicingYouOwe": "You owe {amount}",
+  "@invoicingYouOwe": {
+    "description": "A customer the business owes money to, in the list of customers; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "customerPageYouOwe": "You owe",
+  "@customerPageYouOwe": {
+    "description": "The label above the amount the business owes the customer"
+  },
+  "creditStoryCredited": "Credit note {number}: {amount}",
+  "@creditStoryCredited": {
+    "description": "The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryInvoice": "For invoice {number}",
+  "@creditStoryInvoice": {
+    "description": "The credit note's story: the invoice it credits; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      }
+    }
+  },
+  "creditStoryToPayBack": "{amount} to pay back",
+  "@creditStoryToPayBack": {
+    "description": "What is still to be paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryPaidBack": "{amount} paid back",
+  "@creditStoryPaidBack": {
+    "description": "What was paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryPayBackWaits": "{amount} to pay back, waiting for a second approval",
+  "@creditStoryPayBackWaits": {
+    "description": "A refund recorded that awaits its second approval; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingCreditNoteCount": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "@invoicingCreditNoteCount": {
+    "description": "How many credit notes the list shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

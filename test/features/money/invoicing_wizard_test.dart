@@ -56,7 +56,8 @@ InvoiceMatch _match(String invoiceId,
         {String resolution = 'exact', String status = 'confirmed'}) =>
     InvoiceMatch(
       invoiceId: invoiceId,
-      paidCents: 10000,
+      // a part of the 100.00 the invoice of the fixture bills
+      paidCents: resolution == 'under_accepted' ? 4000 : 10000,
       resolution: resolution,
       status: status,
       matchedAt: DateTime.utc(2026, 8, 2),

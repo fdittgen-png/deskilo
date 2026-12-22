@@ -661,7 +661,6 @@ const _patchCeiling = 2;
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
   'apply_workspace_template': 4,
-  'cancel_reservation': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,
