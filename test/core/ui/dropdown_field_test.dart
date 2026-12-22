@@ -14,7 +14,7 @@ Widget _host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: chi
 void main() {
   testWidgets('a choice without a text is refused in development', (tester) async {
     await tester.pumpWidget(
-      _host(AppDropdownField<String>(label: 'Customer', value: null, items: const [('a', 'Ada'), ('b', ' ')], onChanged: (_) {})),
+      _host(AppDropdownField<String>(label: 'Customer', items: const [('a', 'Ada'), ('b', ' ')], onChanged: (_) {})),
     );
     expect(tester.takeException(), isAssertionError);
   });
