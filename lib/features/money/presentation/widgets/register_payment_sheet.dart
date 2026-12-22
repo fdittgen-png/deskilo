@@ -2,8 +2,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/outcome_or_throw.dart';
+import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
@@ -15,35 +18,73 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/payment_method.dart';
 import '../../providers/money_providers.dart';
 
+/// What the sheet holds when Register is pressed; two alike are one payment.
+typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn, String note});
+
+/// What a caller already knows of the payment, and how it is recorded: the sheet then names the customer instead of
+/// asking for them, and starts with the method and the amount.
+class RegisterPaymentFor {
+  const RegisterPaymentFor({
+    required this.customerId,
+    required this.customerName,
+    this.method,
+    this.amountMinor,
+    this.advice,
+    this.record,
+    this.refusalText,
+  });
+
+  final String customerId;
+  final String customerName;
+
+  /// The method the sheet starts with; bank transfer when none is agreed. It can be changed.
+  final PaymentMethod? method;
+
+  /// The amount the sheet starts with; it can be changed.
+  final int? amountMinor;
+
+  /// What to know before recording, in place of the sheet's own sentence.
+  final String? advice;
+
+  /// Records the entry under a request id that stays the same while the entry does; null records it as a payment of the
+  /// customer.
+  final Future<CommandOutcome<Object?>> Function(PaymentEntry entry, String requestId)? record;
+
+  /// The words for a payment [record] did not record; null for none of its own.
+  final String? Function(CommandOutcome<Object?> outcome)? refusalText;
+}
+
 /// #827 — an admin registers a payment that came in FOR a member (a
 /// bank line, cash at the desk): the same `record_payment` RPC members
 /// use for themselves, which files a pending payment event for the
 /// member to confirm. Until now the server allowed it and no screen
-/// offered it. Pops with true when a payment was registered.
+/// offered it. Pops with true when a payment was registered. A caller that
+/// knows the customer names them with [target].
 Future<bool> showRegisterPaymentSheet(
   BuildContext context,
   WidgetRef ref, {
-  String? memberId,
+  RegisterPaymentFor? target,
 }) async {
   // #3614 — a standard task: a sheet on a phone, a side panel at the desk.
   final done = await showTask<bool>(
     context,
     size: TaskSize.standard,
-    builder: (_) => _RegisterPaymentSheet(initialMemberId: memberId),
+    builder: (_) => _RegisterPaymentSheet(target: target),
   );
   return done ?? false;
 }
 
 class _RegisterPaymentSheet extends ConsumerStatefulWidget {
-  const _RegisterPaymentSheet({this.initialMemberId});
+  const _RegisterPaymentSheet({this.target});
 
-  final String? initialMemberId;
+  final RegisterPaymentFor? target;
 
   @override
   ConsumerState<_RegisterPaymentSheet> createState() =>
@@ -51,13 +92,31 @@ class _RegisterPaymentSheet extends ConsumerStatefulWidget {
 }
 
 class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
-  late String? _memberId = widget.initialMemberId;
-  final _amount = TextEditingController();
+  late String? _memberId = widget.target?.customerId;
+  late final _amount = TextEditingController(
+    text: switch (widget.target?.amountMinor) {
+      final minor? => centsToMajor(minor),
+      null => '',
+    },
+  );
   final _note = TextEditingController();
-  PaymentMethod _method = PaymentMethod.bankTransfer;
+  late PaymentMethod _method = widget.target?.method ?? PaymentMethod.bankTransfer;
   late final DateTime _today = _dayOf(ref.read(clockProvider).now());
   late DateRead _paidOn = (date: _today, problem: null);
   bool _busy = false;
+
+  /// What was sent last, and its request id: an answer that was lost is asked for again under the same id.
+  (PaymentEntry, String)? _sent;
+
+  /// Why the caller's command did not record the payment.
+  String? _refused;
+
+  String _requestIdOf(PaymentEntry entry) {
+    if (_sent case (final was, final id) when was == entry) return id;
+    final id = newRequestId();
+    _sent = (entry, id);
+    return id;
+  }
 
   @override
   void dispose() {
@@ -91,7 +150,13 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
         paidOn == null) {
       return;
     }
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _refused = null;
+    });
+    final entry = (amountMinor: cents, method: _method, paidOn: paidOn, note: _note.text.trim());
+    final record = widget.target?.record;
+    String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
     final payments = ref.read(paymentsProvider);
@@ -103,20 +168,27 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
       // #4444 -- the command answers an outcome; anything but done is
       // handed to the guarded path as what was caught, so a refusal, a lost
       // connection or a held request is said as before.
-      action: () async => valueOrThrow(
-        await payments.record(
-          workspaceId: workspace.id,
-          memberId: memberId,
-          amountCents: cents,
-          note: _note.text,
-          method: _method,
-          paidOn: paidOn,
-        ),
-      ),
+      action: () async {
+        final outcome = record != null
+            ? await record(entry, _requestIdOf(entry))
+            : await payments.record(
+                workspaceId: workspace.id,
+                memberId: memberId,
+                amountCents: cents,
+                note: _note.text,
+                method: _method,
+                paidOn: paidOn,
+              );
+        refused = widget.target?.refusalText?.call(outcome);
+        if (refused == null) valueOrThrow(outcome);
+      },
     );
     if (!mounted) return;
-    setState(() => _busy = false);
-    if (!ok) return;
+    setState(() {
+      _busy = false;
+      _refused = refused;
+    });
+    if (!ok || refused != null) return;
     ref.invalidate(eventsProvider);
     Navigator.of(context).pop(true);
     AppSnack.success(
@@ -125,19 +197,31 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     );
   }
 
+  /// The choice of whose payment it is, among the active members.
+  Widget _memberField(AppLocalizations l10n, List<Member> all) {
+    final members = all.where((m) => m.status == MemberStatus.active && !m.isKiosk);
+    final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
+    return AppDropdownField<String>(
+      key: const ValueKey('register-payment-member'),
+      value: _memberId,
+      label: l10n.registerPaymentMember,
+      items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+      itemKey: (id) => ValueKey('register-payment-member-$id'),
+      onChanged: (v) => setState(() => _memberId = v),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final membersRead = ref.watch(workspaceMembersProvider);
+    final target = widget.target;
+    // the members are read only to choose one: a customer the caller names is no choice
+    final membersRead = target == null ? ref.watch(workspaceMembersProvider) : null;
     // #3680 — the choices are offered only from a list that was read.
-    final standIn = ReadsAnswer.of([membersRead]).standIn(
+    final standIn = ReadsAnswer.of([?membersRead]).standIn(
       onRetry: () => ref.invalidate(workspaceMembersProvider),
     );
     if (standIn != null) return SafeArea(child: standIn);
-    final members = membersRead.requireValue
-        .where((m) => m.status == MemberStatus.active && !m.isKiosk)
-        .toList();
-    final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
     final currency = ref.watch(currentWorkspaceProvider).value?.currencyCode ?? '';
     return SafeArea(
       child: SingleChildScrollView(
@@ -153,18 +237,19 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    l10n.registerPaymentHint,
+                    target?.advice ?? l10n.registerPaymentHint,
+                    key: const ValueKey('register-payment-hint'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  AppDropdownField<String>(
-                    key: const ValueKey('register-payment-member'),
-                    value: _memberId,
-                    label: l10n.registerPaymentMember,
-                    items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
-                    itemKey: (id) => ValueKey('register-payment-member-$id'),
-                    onChanged: (v) => setState(() => _memberId = v),
-                  ),
+                  if (target != null)
+                    Text(
+                      target.customerName,
+                      key: const ValueKey('register-payment-customer'),
+                      style: Theme.of(context).textTheme.titleSmall,
+                    )
+                  else
+                    _memberField(l10n, membersRead?.value ?? const []), // empty-ok: read, or the stand-in is shown above
                   const SizedBox(height: AppSpacing.sm),
                   AppAmountField(
                     key: const ValueKey('register-payment-amount'),
@@ -197,6 +282,15 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     controller: _note,
                     label: l10n.invoiceMatchNoteLabel,
                   ),
+                  if (_refused case final words?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
+                      child: Text(
+                        words,
+                        key: const ValueKey('register-payment-refused'),
+                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      ),
+                    ),
                   const SizedBox(height: AppSpacing.lg),
                   FilledButton(
                     key: const ValueKey('register-payment-submit'),

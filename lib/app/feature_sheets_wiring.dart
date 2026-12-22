@@ -17,6 +17,7 @@ import '../core/time/business_calendar.dart';
 import '../core/time/clock.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/mcp/presentation/national_channels_sheet.dart';
 import '../features/members/data/in_memory_client_records.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
@@ -77,6 +78,7 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.taxReferenceEditor: (context, ref) =>
         showTaxReferenceScreen(context, canEdit: true),
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
+    FeatureSheet.nationalChannels: (context, ref) => showNationalChannelsSheet(context),
     // #4766 -- money's settings sheets, opened from the workspace's settings (the workspace never imports money).
     FeatureSheet.invoiceTemplate: showInvoiceTemplateSheet,
     FeatureSheet.reminderRules: MoneySettingsRows.openReminderRules,

@@ -2095,6 +2095,24 @@
       }
     }
   },
+  "assignPaymentCreditOn": "Credit of {day}",
+  "@assignPaymentCreditOn": {
+    "description": "The day the account credit being allocated was made.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentCreditReceipt": "From the payment received on {day}",
+  "@assignPaymentCreditReceipt": {
+    "description": "Below the day of a credit: the day of the payment it came from.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "assignPaymentFull": "{count, plural, one{1 invoice paid in full} other{{count} invoices paid in full}}",
   "@assignPaymentFull": {
     "description": "#3671: assign a payment to invoices (assignPaymentFull)",
@@ -2146,6 +2164,15 @@
     "description": "#3671: assign a payment to invoices (assignPaymentReceived)",
     "placeholders": {
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentReceivedOn": "Received on {day}",
+  "@assignPaymentReceivedOn": {
+    "description": "The day the payment being allocated was received.",
+    "placeholders": {
+      "day": {
         "type": "String"
       }
     }
@@ -2205,6 +2232,10 @@
         "type": "String"
       }
     }
+  },
+  "assignPaymentTitle": "Allocate existing payment",
+  "@assignPaymentTitle": {
+    "description": "Title of the sheet that allocates a payment already recorded, or a credit, to invoices."
   },
   "assignPaymentUsedHead": "Received {received} · already assigned {assigned} · left {left}",
   "@assignPaymentUsedHead": {
@@ -4010,6 +4041,31 @@
   "@bankAccountsTitle": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
   },
+  "bankAllocationsElsewhere": "{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.",
+  "@bankAllocationsElsewhere": {
+    "description": "Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsReceived": "{amount} received on {day}",
+  "@bankAllocationsReceived": {
+    "description": "First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsTitle": "Where the money went",
+  "@bankAllocationsTitle": {
+    "description": "Title of the dialog that lists the invoices money in paid."
+  },
   "bankBasisAmount": "same amount and payer",
   "@bankBasisAmount": {
     "description": "#2380 Why suggested: same amount, same payer, recent."
@@ -4372,6 +4428,30 @@
     "description": "#5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.",
     "placeholders": {
       "imported": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
+  "@bankLineAllocated": {
+    "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocatedPending": "{allocation}: awaiting approval",
+  "@bankLineAllocatedPending": {
+    "description": "Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.",
+    "placeholders": {
+      "allocation": {
         "type": "String"
       }
     }
@@ -9062,6 +9142,34 @@
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerGroup": "Customer group",
+  "@billingCustomerGroup": {
+    "description": "the choice of a group in the form of a billing customer, and its field on the record"
+  },
+  "billingCustomerGroupArchived": "{name} (archived)",
+  "@billingCustomerGroupArchived": {
+    "description": "a customer group in the choice of a billing customer's form, marked as archived: only the group the customer already has is shown so",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Resellers"
+      }
+    }
+  },
+  "billingCustomerGroupNone": "No group",
+  "@billingCustomerGroupNone": {
+    "description": "the choice of no customer group"
+  },
+  "billingCustomerGroupNotSaved": "The customer was saved, but not its group. {reason}",
+  "@billingCustomerGroupNotSaved": {
+    "description": "the form of a billing customer when the group was refused; reason is a whole sentence",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "This customer group is archived."
+      }
+    }
+  },
   "billingCustomerIdentity": "Identity",
   "@billingCustomerIdentity": {
     "description": "the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed"
@@ -9148,6 +9256,10 @@
   "billingCustomerNotAllowed": "You may not manage billing customers here. Nothing was saved.",
   "@billingCustomerNotAllowed": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomerPartialDeliveryNotSaved": "The customer was saved, but not its partial delivery. Save again.",
+  "@billingCustomerPartialDeliveryNotSaved": {
+    "description": "the customer form: the partial delivery could not be saved"
   },
   "billingCustomerPaymentMethod": "Usual payment method",
   "@billingCustomerPaymentMethod": {
@@ -14705,6 +14817,84 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "New address",
+  "@customerAddressAdd": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressArchivedRefused": "An archived address is not the default. Take it back first.",
+  "@customerAddressArchivedRefused": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressCountryUnknown": "Choose a country from the list.",
+  "@customerAddressCountryUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefault": "Default for delivery",
+  "@customerAddressDefault": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefaultHint": "It replaces the default this customer has now.",
+  "@customerAddressDefaultHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressEditTitle": "Edit the address",
+  "@customerAddressEditTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabel": "Name of the address",
+  "@customerAddressLabel": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelHint": "Your own word for it, for example Warehouse",
+  "@customerAddressLabelHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelInvalid": "{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}",
+  "@customerAddressLabelInvalid": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "customerAddressNewTitle": "New address of the customer",
+  "@customerAddressNewTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressPlaceMissing": "Give a street, a postal code or a city.",
+  "@customerAddressPlaceMissing": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressRecipient": "Recipient",
+  "@customerAddressRecipient": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressSaveFailed": "The address was not saved. Try again.",
+  "@customerAddressSaveFailed": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressStale": "Someone changed this address meanwhile. Close it and open it again.",
+  "@customerAddressStale": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressTooLong": "This text is too long.",
+  "@customerAddressTooLong": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressUnknown": "This address is no longer one of the customer’s. Nothing was saved.",
+  "@customerAddressUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesNone": "No other address yet.",
+  "@customerAddressesNone": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesTitle": "Other addresses",
+  "@customerAddressesTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
   "customerCapacityBusiness": "Business",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
@@ -14781,6 +14971,86 @@
   "customerContactsNone": "No contact yet.",
   "@customerContactsNone": {
     "description": "said in a customer's contacts section when the customer has no contact"
+  },
+  "customerGroupAdd": "New group",
+  "@customerGroupAdd": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupArchivedRefused": "This customer group is archived: no other customer can be put in it.",
+  "@customerGroupArchivedRefused": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCode": "Code",
+  "@customerGroupCode": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCodeHint": "A short code of your own, for example RESALE",
+  "@customerGroupCodeHint": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCodeInvalid": "{max, plural, one{Give the group a code of at most {max} character.} other{Give the group a code of at most {max} characters.}}",
+  "@customerGroupCodeInvalid": {
+    "description": "the page of the customer groups: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "customerGroupCodeTaken": "Another customer group already has this code.",
+  "@customerGroupCodeTaken": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupEditTitle": "Edit customer group",
+  "@customerGroupEditTitle": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupName": "Name",
+  "@customerGroupName": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupNameInvalid": "{max, plural, one{Give the group a name of at most {max} character.} other{Give the group a name of at most {max} characters.}}",
+  "@customerGroupNameInvalid": {
+    "description": "the page of the customer groups: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "customerGroupNewTitle": "New customer group",
+  "@customerGroupNewTitle": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupPartialDeliveryNotSaved": "The group was saved, but not its partial delivery. Save again.",
+  "@customerGroupPartialDeliveryNotSaved": {
+    "description": "the customer group form: the partial delivery could not be saved"
+  },
+  "customerGroupSaveFailed": "The customer group could not be saved. Try again.",
+  "@customerGroupSaveFailed": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupStale": "This customer group changed since you opened it. Close it and open it again; nothing was saved.",
+  "@customerGroupStale": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupUnknown": "This customer group is no longer one of yours.",
+  "@customerGroupUnknown": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupsEmpty": "No customer groups yet.",
+  "@customerGroupsEmpty": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupsSubtitle": "The groups you sort your billing customers into",
+  "@customerGroupsSubtitle": {
+    "description": "one line under the title and on the card of the customer groups"
+  },
+  "customerGroupsTitle": "Customer groups",
+  "@customerGroupsTitle": {
+    "description": "the page of the customer groups and its card on the master data page"
   },
   "customerLinksColumnAsked": "Asked on",
   "@customerLinksColumnAsked": {
@@ -19152,7 +19422,7 @@
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
   },
-  "einvoiceTestAccepted": "The platform accepted the test document: this workspace issues invoices.",
+  "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19172,7 +19442,7 @@
   "@einvoiceTestFailed": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestIntro": "The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
+  "einvoiceTestIntro": "Send the national platform a test document to check the connection: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
   "@einvoiceTestIntro": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19221,7 +19491,7 @@
   "@einvoiceTestSent": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestTitle": "Open issuing with a test document",
+  "einvoiceTestTitle": "Try the platform with a test document",
   "@einvoiceTestTitle": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -25788,6 +26058,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Deliver now: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Type a quantity, such as 2 or 1.5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -25821,6 +26100,10 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "A line of this order may not be delivered in parts: deliver all that is left of it.",
+  "@goodsDeliveryRefusalLineWhole": {
+    "description": "the refusal of a part of a line that may not leave in parts"
+  },
   "goodsDeliveryRefusalMoreThanLeft": "More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -25832,6 +26115,10 @@
   "goodsDeliveryRefusalOff": "Goods deliveries are off in this business: the invoice took its goods out when it was issued.",
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOrderWhole": "This order leaves in one delivery: a line still to deliver is missing.",
+  "@goodsDeliveryRefusalOrderWhole": {
+    "description": "the refusal of a delivery that leaves a line of a stopped order behind"
   },
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
@@ -25861,6 +26148,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "delivered whole ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -32978,7 +33274,7 @@
   "@journeyHowClosedWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -33276,6 +33572,15 @@
   "journeyValidatorsMatch": "Payment matched — awaiting the validators' decision",
   "@journeyValidatorsMatch": {
     "description": "Shown as a text in invoice journey view (money)."
+  },
+  "journeyValidatorsPayment": "A payment of {amount} was recorded — awaiting the validators' confirmation",
+  "@journeyValidatorsPayment": {
+    "description": "the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "journeyValidatorsWriteoff": "Write-off of the remainder requested — awaiting the validators",
   "@journeyValidatorsWriteoff": {
@@ -41247,6 +41552,98 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Production authorisation: recorded. Live invoices are issued.",
+  "@nationalChannelsAuthorised": {
+    "description": "National e-invoicing channel: nationalChannelsAuthorised"
+  },
+  "nationalChannelsChanged": "Production authorisation: no longer valid. The connection changed since it was recorded; the installation's operator records it again.",
+  "@nationalChannelsChanged": {
+    "description": "National e-invoicing channel: nationalChannelsChanged"
+  },
+  "nationalChannelsDay": "Day of the authorisation",
+  "@nationalChannelsDay": {
+    "description": "National e-invoicing channel: nationalChannelsDay"
+  },
+  "nationalChannelsDayNeeded": "Enter the day, today or earlier.",
+  "@nationalChannelsDayNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsDayNeeded"
+  },
+  "nationalChannelsEmpty": "No business of this installation is connected to a national channel.",
+  "@nationalChannelsEmpty": {
+    "description": "National e-invoicing channel: nationalChannelsEmpty"
+  },
+  "nationalChannelsEvidence": "Reference {reference}, {day}",
+  "@nationalChannelsEvidence": {
+    "description": "National e-invoicing channel: nationalChannelsEvidence",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsFormIntro": "For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.",
+  "@nationalChannelsFormIntro": {
+    "description": "National e-invoicing channel: nationalChannelsFormIntro",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "taxNumbers": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsIntro": "Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.",
+  "@nationalChannelsIntro": {
+    "description": "National e-invoicing channel: nationalChannelsIntro"
+  },
+  "nationalChannelsKeptOpen": "Production authorisation: missing. Invoices are issued as before until the installation's operator records it.",
+  "@nationalChannelsKeptOpen": {
+    "description": "National e-invoicing channel: nationalChannelsKeptOpen"
+  },
+  "nationalChannelsNotSaved": "The authorisation was not recorded.",
+  "@nationalChannelsNotSaved": {
+    "description": "National e-invoicing channel: nationalChannelsNotSaved"
+  },
+  "nationalChannelsNotTested": "Test: none accepted with the present settings.",
+  "@nationalChannelsNotTested": {
+    "description": "National e-invoicing channel: nationalChannelsNotTested"
+  },
+  "nationalChannelsRecord": "Record the authorisation",
+  "@nationalChannelsRecord": {
+    "description": "National e-invoicing channel: nationalChannelsRecord"
+  },
+  "nationalChannelsReference": "Reference of the authorisation",
+  "@nationalChannelsReference": {
+    "description": "National e-invoicing channel: nationalChannelsReference"
+  },
+  "nationalChannelsReferenceHelper": "The number or file reference the authority gave. Never a password or a key.",
+  "@nationalChannelsReferenceHelper": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceHelper"
+  },
+  "nationalChannelsReferenceNeeded": "Enter the reference.",
+  "@nationalChannelsReferenceNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceNeeded"
+  },
+  "nationalChannelsRefused": "The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.",
+  "@nationalChannelsRefused": {
+    "description": "National e-invoicing channel: nationalChannelsRefused"
+  },
+  "nationalChannelsTested": "Test: accepted by the platform.",
+  "@nationalChannelsTested": {
+    "description": "National e-invoicing channel: nationalChannelsTested"
+  },
+  "nationalChannelsTitle": "National e-invoicing channels",
+  "@nationalChannelsTitle": {
+    "description": "National e-invoicing channel: nationalChannelsTitle"
+  },
+  "nationalChannelsWaiting": "Production authorisation: missing. No live invoice is issued until the installation's operator records it.",
+  "@nationalChannelsWaiting": {
+    "description": "National e-invoicing channel: nationalChannelsWaiting"
+  },
   "navBookClass": "Book a class",
   "@navBookClass": {
     "description": "#4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same"
@@ -41957,9 +42354,49 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "@orderAdvanceHint": {
+    "description": "at the top of the form that records a payment received before the order is invoiced"
+  },
+  "orderAdvancePending": "{amount} recorded in advance, awaiting confirmation",
+  "@orderAdvancePending": {
+    "description": "on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceReceived": "{amount} received in advance: a credit on the customer's account",
+  "@orderAdvanceReceived": {
+    "description": "on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceTooHigh": "The payments of an order never pass its total. {amount} can still be recorded.",
+  "@orderAdvanceTooHigh": {
+    "description": "the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderAssignAdvance": "Assign {amount} to this invoice",
+  "@orderAssignAdvance": {
+    "description": "the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderCancelAction": "Cancel the order",
   "@orderCancelAction": {
@@ -42062,6 +42499,27 @@
     "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
     "placeholders": {
       "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveryColumn": "Delivery",
+  "@orderDeliveryColumn": {
+    "description": "the column of the order list that says how much of the goods left"
+  },
+  "orderDeliveryComplete": "Delivered",
+  "@orderDeliveryComplete": {
+    "description": "an order whose goods were all delivered"
+  },
+  "orderDeliveryPartial": "Partly delivered",
+  "@orderDeliveryPartial": {
+    "description": "an order of which a part of the goods was delivered; a chip and a filter of the order list"
+  },
+  "orderDeliveryUnknown": "Unknown delivery state: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
         "type": "String"
       }
     }
@@ -42528,6 +42986,34 @@
   "ordersNew": "New order",
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersRemainingEmpty": "Nothing is left to deliver.",
+  "@ordersRemainingEmpty": {
+    "description": "the view of what is left to deliver, when there is nothing"
+  },
+  "ordersRemainingLeft": "Left",
+  "@ordersRemainingLeft": {
+    "description": "the column with the quantity left to deliver"
+  },
+  "ordersRemainingLine": "Line",
+  "@ordersRemainingLine": {
+    "description": "the column with the description of the order line"
+  },
+  "ordersRemainingOf": "{left} of {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Remaining to deliver",
+  "@ordersRemainingToDeliver": {
+    "description": "the view of the order list with every line that has something left to deliver"
   },
   "ordersTitle": "Sales orders",
   "@ordersTitle": {
@@ -43077,6 +43563,73 @@
         "type": "String"
       }
     }
+  },
+  "partialDeliveryAllow": "Allowed",
+  "@partialDeliveryAllow": {
+    "description": "partial deliveries are allowed"
+  },
+  "partialDeliveryField": "Partial delivery",
+  "@partialDeliveryField": {
+    "description": "the control that allows or stops partial deliveries, on a line, an order, a customer and a customer group"
+  },
+  "partialDeliveryInherit": "Inherited",
+  "@partialDeliveryInherit": {
+    "description": "the first choice of the partial delivery control while what it inherits is not known"
+  },
+  "partialDeliveryInheritedAllowed": "Inherited: allowed ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Inherited: stopped ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "customer",
+  "@partialDeliverySourceCustomer": {
+    "description": "the level that decides on partial delivery: the customer"
+  },
+  "partialDeliverySourceDefault": "default",
+  "@partialDeliverySourceDefault": {
+    "description": "nobody decided on partial delivery: the default holds"
+  },
+  "partialDeliverySourceGroup": "customer group",
+  "@partialDeliverySourceGroup": {
+    "description": "the level that decides on partial delivery: the group of the customer"
+  },
+  "partialDeliverySourceLine": "this line",
+  "@partialDeliverySourceLine": {
+    "description": "the level that decides on partial delivery: the order line"
+  },
+  "partialDeliverySourceOrder": "order",
+  "@partialDeliverySourceOrder": {
+    "description": "the level that decides on partial delivery: the order"
+  },
+  "partialDeliverySourceUnknown": "unknown level: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "business",
+  "@partialDeliverySourceWorkspace": {
+    "description": "the level that decides on partial delivery: the setting of the business"
+  },
+  "partialDeliveryStop": "Stopped: delivered whole",
+  "@partialDeliveryStop": {
+    "description": "partial deliveries are stopped"
   },
   "partyLinkAskedSupplier": "{host} asks to link its supplier {name} to this business",
   "@partyLinkAskedSupplier": {
@@ -51295,7 +51848,7 @@
   "@registerPaymentDone": {
     "description": "Shown as a text in register payment sheet (money)."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },
@@ -58577,9 +59130,17 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
+  "@settingHintSalesDeliveryCharges": {
+    "description": "what the setting sales.delivery_charges does"
+  },
   "settingHintSalesMaxOrderDiscount": "The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
+  },
+  "settingHintSalesPartialDelivery": "Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.",
+  "@settingHintSalesPartialDelivery": {
+    "description": "what the setting sales.partial_delivery does"
   },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.",
   "@settingHintSecurityBadgeIdentifyPerSourceLimit": {
@@ -59338,9 +59899,17 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Charge for delivery",
+  "@settingLabelSalesDeliveryCharges": {
+    "description": "the name of the setting sales.delivery_charges"
+  },
   "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
+  },
+  "settingLabelSalesPartialDelivery": "Deliver orders in parts",
+  "@settingLabelSalesPartialDelivery": {
+    "description": "the name of the setting sales.partial_delivery"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans from one place",
   "@settingLabelSecurityBadgeIdentifyPerSourceLimit": {
@@ -60559,7 +61128,7 @@
   "@setupGrowDocumentsSaved": {
     "description": "#2875 setup grow steps: setupGrowDocumentsSaved"
   },
-  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues invoices once the platform has accepted a document of this workspace.",
+  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues live invoices once the installation's operator has recorded the production authorisation.",
   "@setupGrowEinvoicingChannel": {
     "description": "#2875 setup grow steps: setupGrowEinvoicingChannel"
   },

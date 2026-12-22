@@ -72,6 +72,7 @@ class DemoCreditMoves implements CreditMoveRepository {
       creditId: moved.id,
     );
     _done[requestId] = (creditId: creditId, move: move);
+    _m.movedCredits[creditId] = moved.id;
     return move;
   }
 

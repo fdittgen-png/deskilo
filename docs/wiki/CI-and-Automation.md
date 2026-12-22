@@ -144,7 +144,7 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
-The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
+The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races, and with them the check of Posted documents), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |
@@ -159,6 +159,7 @@ The work runs as five parallel jobs, each on a replayed stack of its own: the di
 | MCP token containment | A delegated token is constrained to the MCP facade through real PostgREST; native sessions retain their own behavior |
 | Restore drill | Seed, dump, restore into a fresh database, compare counts, and reconcile |
 | MCP races | Concurrent booking, void, subscription, and member decisions preserve their idempotency and authorization rules |
+| Posted documents | Every write tried on the posted rows the pgTAP suite makes: the owner and a delegated token change nothing; what the server's role can still change is listed with its reason (`scripts/posted_documents_check.sh`) |
 | Instance lifecycle | Empty installation, interruption/resume, upgrade, foreign-table refusal, migration markers, and doctor isolation |
 | Archive preservation | Upgrade a populated historical instance while preserving signed fields, hashes, postings, and the unverifiable state of legacy material; catch a destructive control. A second run stages the archive at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight, and upgrades 0690..tip over them (#3338 row 8) |
 | Physical topology | Real P, W-A, and W-B instances exercise account/profile and workspace paths over signed HTTP, including outages and late answers |
@@ -205,7 +206,7 @@ Two dispatched workflows answer before a branch is handed in. They gate nothing;
 | [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | One job runs `test/lint`, `test/i18n` and the test files or folders given with `-f picks="..."`, bundled into a few test processes as the merge run bundles them. Beside it a second job runs every static gate, each to its end. One run answers for all of it, and a red one ends with a summary that names each failing test and its reason. `-f crosscut=true` adds the cross-cutting folders, for a change of presentation, the app shell or a route that merges without a merge run; `-f parts=1` to `6` says on how many runners the tests run: two by default, about 170 files each. With `-f paths="..."` it runs those paths and nothing else |
 | [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
 
-pgTAP runs four files at a time and the race scripts run six at a time, each on a copy of the replayed database that nothing else uses meanwhile (`scripts/lib/db_copies.sh`): in one database they would wait for each other's locks and sequences. The nightly run takes the pgTAP files one after another in the database itself, so a file that leaves something behind still shows. A new race script is named in `scripts/races_run.sh`; a test fails when it is missing there.
+pgTAP runs four files at a time and the race scripts run six at a time, each on a copy of the replayed database that nothing else uses meanwhile (`scripts/lib/db_copies.sh`): in one database they would wait for each other's locks and sequences. The nightly run takes the pgTAP files one after another in the database itself, so a file that leaves something behind still shows. A new race script is named in `scripts/races_run.sh`; a test fails when it is missing there. The check of posted documents is in that list too: it has one session and works while the others wait. `-f race=posted_documents_check.sh` runs it alone in a database preview.
 
 ## Efficiency of the checks
 
@@ -246,6 +247,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 22 December 2026 | The slowest test job of a merge run ended two minutes after the others: its tests measured the whole code again in every file, compiled the same small tool for every start, and the longest files began last | Measured once in a process, compiled once from the second start on, the longest files first |
 | 22 December 2026 | Starting the longest first put three bundles of demo journeys side by side: the free memory of the `workspace` tests fell from 1.2 GB or more to 0.4 GB, and in one batch the runner ran out of it twice and was shut down | Bundles of neighbouring files start in different rounds, so one bundle of demo journeys runs at a time |
 | 22 December 2026 | The tests chosen for a branch followed imports and scripts only, so a test that reads a workflow or a document by its path ran first in the merge run, and was red there twice | The choice follows every file a test names |
+| 22 December 2026 | The check that tries every forbidden write on posted documents takes two minutes and ran only by hand | It runs beside the two-session scripts, which mostly wait, and has a row in the quality report |
 
 ## Scheduled health and maintenance
 

@@ -152,6 +152,12 @@ enum MasterDataKind {
     Icons.people_outline,
     [WorkspaceFeature.billingCustomers],
   ),
+  customerGroups(
+    MasterDataGroup.partners,
+    Routes.moneyCustomerGroups,
+    Icons.groups_outlined,
+    [WorkspaceFeature.billingCustomers],
+  ),
   expenseCategories(
     MasterDataGroup.organisation,
     Routes.moneyExpenseCategories,
@@ -261,6 +267,7 @@ enum MasterDataKind {
     suppliers => l10n.bookRoleSuppliers,
     supplierContactRoles => l10n.supplierContactRolesTitle,
     customers => l10n.billingCustomersTitle,
+    customerGroups => l10n.customerGroupsTitle,
     bankAccounts => l10n.bankAccountsTitle,
     chartOfAccounts => l10n.bookChartPageTitle,
     spaceRentalFees => l10n.spaceRentalFeesTitle,
@@ -298,6 +305,7 @@ enum MasterDataKind {
     suppliers => l10n.masterDataSuppliersDesc,
     supplierContactRoles => l10n.masterDataSupplierContactRolesDesc,
     customers => l10n.masterDataCustomersDesc,
+    customerGroups => l10n.customerGroupsSubtitle,
     bankAccounts => l10n.bankAccountsSubtitle,
     chartOfAccounts => l10n.masterDataBookChartDesc,
     spaceRentalFees => l10n.masterDataSpaceRentalDesc,

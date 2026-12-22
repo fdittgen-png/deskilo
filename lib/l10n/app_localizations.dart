@@ -2539,6 +2539,18 @@ abstract class AppLocalizations {
   /// **'Amount for invoice {number}'**
   String assignPaymentAmountLabel(String number);
 
+  /// The day the account credit being allocated was made.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit of {day}'**
+  String assignPaymentCreditOn(String day);
+
+  /// Below the day of a credit: the day of the payment it came from.
+  ///
+  /// In en, this message translates to:
+  /// **'From the payment received on {day}'**
+  String assignPaymentCreditReceipt(String day);
+
   /// #3671: assign a payment to invoices (assignPaymentFull)
   ///
   /// In en, this message translates to:
@@ -2599,6 +2611,12 @@ abstract class AppLocalizations {
   /// **'Received {amount}'**
   String assignPaymentReceived(String amount);
 
+  /// The day the payment being allocated was received.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on {day}'**
+  String assignPaymentReceivedOn(String day);
+
   /// #3671: assign a payment to invoices (assignPaymentRowCaption)
   ///
   /// In en, this message translates to:
@@ -2640,6 +2658,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay invoice {number}'**
   String assignPaymentTickLabel(String number);
+
+  /// Title of the sheet that allocates a payment already recorded, or a credit, to invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate existing payment'**
+  String get assignPaymentTitle;
 
   /// #3671: assign a payment to invoices (assignPaymentUsedHead)
   ///
@@ -4806,6 +4830,24 @@ abstract class AppLocalizations {
   /// **'Bank accounts'**
   String get bankAccountsTitle;
 
+  /// Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.'**
+  String bankAllocationsElsewhere(String amount);
+
+  /// First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received on {day}'**
+  String bankAllocationsReceived(String amount, String day);
+
+  /// Title of the dialog that lists the invoices money in paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money went'**
+  String get bankAllocationsTitle;
+
   /// #2380 Why suggested: same amount, same payer, recent.
   ///
   /// In en, this message translates to:
@@ -5213,6 +5255,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
+
+  /// Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit'**
+  String bankLineAllocated(int count, String allocated, String credit);
+
+  /// Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'{allocation}: awaiting approval'**
+  String bankLineAllocatedPending(String allocation);
 
   /// #5201 Movement status: the bill recorded from this debit is approved and is paid from it.
   ///
@@ -10390,6 +10444,30 @@ abstract class AppLocalizations {
   /// **'This customer is no longer one of yours. Nothing was saved.'**
   String get billingCustomerGone;
 
+  /// the choice of a group in the form of a billing customer, and its field on the record
+  ///
+  /// In en, this message translates to:
+  /// **'Customer group'**
+  String get billingCustomerGroup;
+
+  /// a customer group in the choice of a billing customer's form, marked as archived: only the group the customer already has is shown so
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String billingCustomerGroupArchived(String name);
+
+  /// the choice of no customer group
+  ///
+  /// In en, this message translates to:
+  /// **'No group'**
+  String get billingCustomerGroupNone;
+
+  /// the form of a billing customer when the group was refused; reason is a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its group. {reason}'**
+  String billingCustomerGroupNotSaved(String reason);
+
   /// the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed
   ///
   /// In en, this message translates to:
@@ -10503,6 +10581,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not manage billing customers here. Nothing was saved.'**
   String get billingCustomerNotAllowed;
+
+  /// the customer form: the partial delivery could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its partial delivery. Save again.'**
+  String get billingCustomerPartialDeliveryNotSaved;
 
   /// the label of the customer editor's field that says how the customer usually pays
   ///
@@ -16975,6 +17059,114 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get customerAddressAdd;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'An archived address is not the default. Take it back first.'**
+  String get customerAddressArchivedRefused;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list.'**
+  String get customerAddressCountryUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Default for delivery'**
+  String get customerAddressDefault;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'It replaces the default this customer has now.'**
+  String get customerAddressDefaultHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the address'**
+  String get customerAddressEditTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the address'**
+  String get customerAddressLabel;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own word for it, for example Warehouse'**
+  String get customerAddressLabelHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}'**
+  String customerAddressLabelInvalid(int max);
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address of the customer'**
+  String get customerAddressNewTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give a street, a postal code or a city.'**
+  String get customerAddressPlaceMissing;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get customerAddressRecipient;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The address was not saved. Try again.'**
+  String get customerAddressSaveFailed;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this address meanwhile. Close it and open it again.'**
+  String get customerAddressStale;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long.'**
+  String get customerAddressTooLong;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This address is no longer one of the customer’s. Nothing was saved.'**
+  String get customerAddressUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No other address yet.'**
+  String get customerAddressesNone;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Other addresses'**
+  String get customerAddressesTitle;
+
   /// #1916 invoice clauses: customerCapacityBusiness
   ///
   /// In en, this message translates to:
@@ -17082,6 +17274,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contact yet.'**
   String get customerContactsNone;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get customerGroupAdd;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group is archived: no other customer can be put in it.'**
+  String get customerGroupArchivedRefused;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerGroupCode;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'A short code of your own, for example RESALE'**
+  String get customerGroupCodeHint;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the group a code of at most {max} character.} other{Give the group a code of at most {max} characters.}}'**
+  String customerGroupCodeInvalid(int max);
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Another customer group already has this code.'**
+  String get customerGroupCodeTaken;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer group'**
+  String get customerGroupEditTitle;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get customerGroupName;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the group a name of at most {max} character.} other{Give the group a name of at most {max} characters.}}'**
+  String customerGroupNameInvalid(int max);
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New customer group'**
+  String get customerGroupNewTitle;
+
+  /// the customer group form: the partial delivery could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The group was saved, but not its partial delivery. Save again.'**
+  String get customerGroupPartialDeliveryNotSaved;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The customer group could not be saved. Try again.'**
+  String get customerGroupSaveFailed;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group changed since you opened it. Close it and open it again; nothing was saved.'**
+  String get customerGroupStale;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group is no longer one of yours.'**
+  String get customerGroupUnknown;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No customer groups yet.'**
+  String get customerGroupsEmpty;
+
+  /// one line under the title and on the card of the customer groups
+  ///
+  /// In en, this message translates to:
+  /// **'The groups you sort your billing customers into'**
+  String get customerGroupsSubtitle;
+
+  /// the page of the customer groups and its card on the master data page
+  ///
+  /// In en, this message translates to:
+  /// **'Customer groups'**
+  String get customerGroupsTitle;
 
   /// #4795 the customer links table: the day it was asked
   ///
@@ -22449,7 +22743,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The platform accepted the test document: this workspace issues invoices.'**
+  /// **'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.'**
   String get einvoiceTestAccepted;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22479,7 +22773,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
+  /// **'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
   String get einvoiceTestIntro;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22545,7 +22839,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'Open issuing with a test document'**
+  /// **'Try the platform with a test document'**
   String get einvoiceTestTitle;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -30635,6 +30929,12 @@ abstract class AppLocalizations {
   /// **'Delivered.'**
   String get goodsDeliverDone;
 
+  /// the box that takes a line delivered whole into this delivery or leaves it for a later one
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver now: {line}'**
+  String goodsDeliverLineNow(String line);
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -30677,6 +30977,12 @@ abstract class AppLocalizations {
   /// **'Deliveries'**
   String get goodsDeliveriesTitle;
 
+  /// the refusal of a part of a line that may not leave in parts
+  ///
+  /// In en, this message translates to:
+  /// **'A line of this order may not be delivered in parts: deliver all that is left of it.'**
+  String get goodsDeliveryRefusalLineWhole;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -30694,6 +31000,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods deliveries are off in this business: the invoice took its goods out when it was issued.'**
   String get goodsDeliveryRefusalOff;
+
+  /// the refusal of a delivery that leaves a line of a stopped order behind
+  ///
+  /// In en, this message translates to:
+  /// **'This order leaves in one delivery: a line still to deliver is missing.'**
+  String get goodsDeliveryRefusalOrderWhole;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -30718,6 +31030,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{left} of {ordered} left to deliver'**
   String goodsLineLeft(String left, String ordered);
+
+  /// a goods line of which no part may be delivered, and which level says so
+  ///
+  /// In en, this message translates to:
+  /// **'delivered whole ({source})'**
+  String goodsLineWhole(String source);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -38982,7 +39300,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.'**
+  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.'**
   String get journeyHowConfirmationMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -39254,6 +39572,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment matched — awaiting the validators\' decision'**
   String get journeyValidatorsMatch;
+
+  /// the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of {amount} was recorded — awaiting the validators\' confirmation'**
+  String journeyValidatorsPayment(String amount);
 
   /// Shown as a text in invoice journey view (money).
   ///
@@ -48776,6 +49100,120 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
+  /// National e-invoicing channel: nationalChannelsAuthorised
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: recorded. Live invoices are issued.'**
+  String get nationalChannelsAuthorised;
+
+  /// National e-invoicing channel: nationalChannelsChanged
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.'**
+  String get nationalChannelsChanged;
+
+  /// National e-invoicing channel: nationalChannelsDay
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the authorisation'**
+  String get nationalChannelsDay;
+
+  /// National e-invoicing channel: nationalChannelsDayNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the day, today or earlier.'**
+  String get nationalChannelsDayNeeded;
+
+  /// National e-invoicing channel: nationalChannelsEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No business of this installation is connected to a national channel.'**
+  String get nationalChannelsEmpty;
+
+  /// National e-invoicing channel: nationalChannelsEvidence
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {reference}, {day}'**
+  String nationalChannelsEvidence(String reference, String day);
+
+  /// National e-invoicing channel: nationalChannelsFormIntro
+  ///
+  /// In en, this message translates to:
+  /// **'For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.'**
+  String nationalChannelsFormIntro(String name, String taxNumbers);
+
+  /// National e-invoicing channel: nationalChannelsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.'**
+  String get nationalChannelsIntro;
+
+  /// National e-invoicing channel: nationalChannelsKeptOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.'**
+  String get nationalChannelsKeptOpen;
+
+  /// National e-invoicing channel: nationalChannelsNotSaved
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded.'**
+  String get nationalChannelsNotSaved;
+
+  /// National e-invoicing channel: nationalChannelsNotTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: none accepted with the present settings.'**
+  String get nationalChannelsNotTested;
+
+  /// National e-invoicing channel: nationalChannelsRecord
+  ///
+  /// In en, this message translates to:
+  /// **'Record the authorisation'**
+  String get nationalChannelsRecord;
+
+  /// National e-invoicing channel: nationalChannelsReference
+  ///
+  /// In en, this message translates to:
+  /// **'Reference of the authorisation'**
+  String get nationalChannelsReference;
+
+  /// National e-invoicing channel: nationalChannelsReferenceHelper
+  ///
+  /// In en, this message translates to:
+  /// **'The number or file reference the authority gave. Never a password or a key.'**
+  String get nationalChannelsReferenceHelper;
+
+  /// National e-invoicing channel: nationalChannelsReferenceNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference.'**
+  String get nationalChannelsReferenceNeeded;
+
+  /// National e-invoicing channel: nationalChannelsRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.'**
+  String get nationalChannelsRefused;
+
+  /// National e-invoicing channel: nationalChannelsTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: accepted by the platform.'**
+  String get nationalChannelsTested;
+
+  /// National e-invoicing channel: nationalChannelsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'National e-invoicing channels'**
+  String get nationalChannelsTitle;
+
+  /// National e-invoicing channel: nationalChannelsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.'**
+  String get nationalChannelsWaiting;
+
   /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
@@ -49784,11 +50222,41 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// at the top of the form that records a payment received before the order is invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  String get orderAdvanceHint;
+
+  /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded in advance, awaiting confirmation'**
+  String orderAdvancePending(String amount);
+
+  /// on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received in advance: a credit on the customer\'s account'**
+  String orderAdvanceReceived(String amount);
+
+  /// the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
+  String orderAdvanceTooHigh(String amount);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
   /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
   String get orderAmountsOnConfirm;
+
+  /// the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {amount} to this invoice'**
+  String orderAssignAdvance(String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -49909,6 +50377,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
+
+  /// the column of the order list that says how much of the goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get orderDeliveryColumn;
+
+  /// an order whose goods were all delivered
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderDeliveryComplete;
+
+  /// an order of which a part of the goods was delivered; a chip and a filter of the order list
+  ///
+  /// In en, this message translates to:
+  /// **'Partly delivered'**
+  String get orderDeliveryPartial;
+
+  /// how much of an order's goods left, when this version of the app does not know the state: the server's own word
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown delivery state: {word}'**
+  String orderDeliveryUnknown(String word);
 
   /// under the order discount field: the percentage typed is above the largest one the business allows
   ///
@@ -50437,6 +50929,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get ordersNew;
+
+  /// the view of what is left to deliver, when there is nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to deliver.'**
+  String get ordersRemainingEmpty;
+
+  /// the column with the quantity left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get ordersRemainingLeft;
+
+  /// the column with the description of the order line
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get ordersRemainingLine;
+
+  /// what is left to deliver of what was ordered, with the unit
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered}'**
+  String ordersRemainingOf(String left, String ordered);
+
+  /// the view of the order list with every line that has something left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining to deliver'**
+  String get ordersRemainingToDeliver;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -51072,6 +51594,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpin {title}'**
   String overviewUnpinTile(String title);
+
+  /// partial deliveries are allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get partialDeliveryAllow;
+
+  /// the control that allows or stops partial deliveries, on a line, an order, a customer and a customer group
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get partialDeliveryField;
+
+  /// the first choice of the partial delivery control while what it inherits is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited'**
+  String get partialDeliveryInherit;
+
+  /// the first choice of the partial delivery control: the level above allows it, and which one that is
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: allowed ({source})'**
+  String partialDeliveryInheritedAllowed(String source);
+
+  /// the first choice of the partial delivery control: the level above stops it, and which one that is
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: stopped ({source})'**
+  String partialDeliveryInheritedStopped(String source);
+
+  /// the level that decides on partial delivery: the customer
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get partialDeliverySourceCustomer;
+
+  /// nobody decided on partial delivery: the default holds
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get partialDeliverySourceDefault;
+
+  /// the level that decides on partial delivery: the group of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'customer group'**
+  String get partialDeliverySourceGroup;
+
+  /// the level that decides on partial delivery: the order line
+  ///
+  /// In en, this message translates to:
+  /// **'this line'**
+  String get partialDeliverySourceLine;
+
+  /// the level that decides on partial delivery: the order
+  ///
+  /// In en, this message translates to:
+  /// **'order'**
+  String get partialDeliverySourceOrder;
+
+  /// the level that decides on partial delivery, when this version of the app does not know it: the server's own word
+  ///
+  /// In en, this message translates to:
+  /// **'unknown level: {word}'**
+  String partialDeliverySourceUnknown(String word);
+
+  /// the level that decides on partial delivery: the setting of the business
+  ///
+  /// In en, this message translates to:
+  /// **'business'**
+  String get partialDeliverySourceWorkspace;
+
+  /// partial deliveries are stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: delivered whole'**
+  String get partialDeliveryStop;
 
   /// A link another business asked; {host} is that business's name, {name} its supplier's name.
   ///
@@ -61208,7 +61808,7 @@ abstract class AppLocalizations {
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -70052,11 +70652,23 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// what the setting sales.delivery_charges does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is charged by it yet.'**
+  String get settingHintSalesDeliveryCharges;
+
   /// what the setting sales.max_order_discount_percent does
   ///
   /// In en, this message translates to:
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
+
+  /// what the setting sales.partial_delivery does
+  ///
+  /// In en, this message translates to:
+  /// **'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.'**
+  String get settingHintSalesPartialDelivery;
 
   /// Shown as a text in settings labels (workspace).
   ///
@@ -71186,11 +71798,23 @@ abstract class AppLocalizations {
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
 
+  /// the name of the setting sales.delivery_charges
+  ///
+  /// In en, this message translates to:
+  /// **'Charge for delivery'**
+  String get settingLabelSalesDeliveryCharges;
+
   /// the name of the setting sales.max_order_discount_percent
   ///
   /// In en, this message translates to:
   /// **'Largest discount on an order (%)'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.partial_delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver orders in parts'**
+  String get settingLabelSalesPartialDelivery;
 
   /// Shown as a text in settings labels (workspace).
   ///
@@ -72689,7 +73313,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowEinvoicingChannel
   ///
   /// In en, this message translates to:
-  /// **'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.'**
+  /// **'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.'**
   String get setupGrowEinvoicingChannel;
 
   /// #2875 setup grow steps: setupGrowEinvoicingIncomplete

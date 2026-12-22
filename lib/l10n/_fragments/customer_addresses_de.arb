@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "customerAddressesTitle": "Weitere Adressen",
+  "customerAddressesNone": "Noch keine weitere Adresse.",
+  "customerAddressAdd": "Neue Adresse",
+  "customerAddressNewTitle": "Neue Adresse des Kunden",
+  "customerAddressEditTitle": "Adresse bearbeiten",
+  "customerAddressLabel": "Name der Adresse",
+  "customerAddressLabelHint": "Ihr eigenes Wort dafür, zum Beispiel Lager",
+  "customerAddressRecipient": "Empfänger",
+  "customerAddressDefault": "Standard für Lieferungen",
+  "customerAddressDefaultHint": "Sie ersetzt den bisherigen Standard dieses Kunden.",
+  "customerAddressLabelInvalid": "{max, plural, one{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.}}",
+  "customerAddressPlaceMissing": "Geben Sie eine Straße, eine Postleitzahl oder einen Ort an.",
+  "customerAddressTooLong": "Dieser Text ist zu lang.",
+  "customerAddressCountryUnknown": "Wählen Sie ein Land aus der Liste.",
+  "customerAddressUnknown": "Diese Adresse gehört nicht mehr zum Kunden. Es wurde nichts gespeichert.",
+  "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",
+  "customerAddressStale": "Jemand hat diese Adresse inzwischen geändert. Schließen Sie sie und öffnen Sie sie erneut.",
+  "customerAddressSaveFailed": "Die Adresse wurde nicht gespeichert. Versuchen Sie es erneut."
+}

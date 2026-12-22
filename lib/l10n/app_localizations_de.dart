@@ -1542,6 +1542,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String assignPaymentCreditOn(String day) {
+    return 'Guthaben vom $day';
+  }
+
+  @override
+  String assignPaymentCreditReceipt(String day) {
+    return 'Aus der Zahlung, erhalten am $day';
+  }
+
+  @override
   String assignPaymentFull(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1595,6 +1605,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String assignPaymentReceivedOn(String day) {
+    return 'Erhalten am $day';
+  }
+
+  @override
   String assignPaymentRowCaption(String date, String amount) {
     return 'Fällig $date · noch offen $amount';
   }
@@ -1624,6 +1639,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String assignPaymentTickLabel(String number) {
     return 'Rechnung $number bezahlen';
   }
+
+  @override
+  String get assignPaymentTitle => 'Vorhandene Zahlung zuordnen';
 
   @override
   String assignPaymentUsedHead(String received, String assigned, String left) {
@@ -3239,6 +3257,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankAccountsTitle => 'Bankkonten';
 
   @override
+  String bankAllocationsElsewhere(String amount) {
+    return '$amount sind kein Guthaben mehr: Eine spätere Rechnung hat sie abgezogen, oder sie wurden auf einen anderen Kunden übertragen.';
+  }
+
+  @override
+  String bankAllocationsReceived(String amount, String day) {
+    return '$amount erhalten am $day';
+  }
+
+  @override
+  String get bankAllocationsTitle => 'Wohin das Geld ging';
+
+  @override
   String get bankBasisAmount => 'gleicher Betrag und Zahler';
 
   @override
@@ -3515,6 +3546,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String bankImportedOriginalLost(String imported) {
     return '$imported Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.';
+  }
+
+  @override
+  String bankLineAllocated(int count, String allocated, String credit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+    );
+    return '$_temp0 · $allocated zugeordnet · $credit Guthaben';
+  }
+
+  @override
+  String bankLineAllocatedPending(String allocation) {
+    return '$allocation: wartet auf Freigabe';
   }
 
   @override
@@ -6973,6 +7020,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerGroup => 'Kundengruppe';
+
+  @override
+  String billingCustomerGroupArchived(String name) {
+    return '$name (archiviert)';
+  }
+
+  @override
+  String get billingCustomerGroupNone => 'Keine Gruppe';
+
+  @override
+  String billingCustomerGroupNotSaved(String reason) {
+    return 'Der Kunde wurde gespeichert, seine Gruppe aber nicht. $reason';
+  }
+
+  @override
   String get billingCustomerIdentity => 'Identität';
 
   @override
@@ -7039,6 +7102,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.';
+
+  @override
+  String get billingCustomerPartialDeliveryNotSaved =>
+      'Der Kunde wurde gespeichert, seine Teillieferung nicht. Speichern Sie noch einmal.';
 
   @override
   String get billingCustomerPaymentMethod => 'Übliche Zahlungsart';
@@ -11281,6 +11348,76 @@ class AppLocalizationsDe extends AppLocalizations {
   String get creditMoveTitle => 'Diese Zahlung verschieben';
 
   @override
+  String get customerAddressAdd => 'Neue Adresse';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.';
+
+  @override
+  String get customerAddressCountryUnknown =>
+      'Wählen Sie ein Land aus der Liste.';
+
+  @override
+  String get customerAddressDefault => 'Standard für Lieferungen';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'Sie ersetzt den bisherigen Standard dieses Kunden.';
+
+  @override
+  String get customerAddressEditTitle => 'Adresse bearbeiten';
+
+  @override
+  String get customerAddressLabel => 'Name der Adresse';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Ihr eigenes Wort dafür, zum Beispiel Lager';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Adresse einen Namen mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Adresse einen Namen mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'Neue Adresse des Kunden';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Geben Sie eine Straße, eine Postleitzahl oder einen Ort an.';
+
+  @override
+  String get customerAddressRecipient => 'Empfänger';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'Die Adresse wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String get customerAddressStale =>
+      'Jemand hat diese Adresse inzwischen geändert. Schließen Sie sie und öffnen Sie sie erneut.';
+
+  @override
+  String get customerAddressTooLong => 'Dieser Text ist zu lang.';
+
+  @override
+  String get customerAddressUnknown =>
+      'Diese Adresse gehört nicht mehr zum Kunden. Es wurde nichts gespeichert.';
+
+  @override
+  String get customerAddressesNone => 'Noch keine weitere Adresse.';
+
+  @override
+  String get customerAddressesTitle => 'Weitere Adressen';
+
+  @override
   String get customerCapacityBusiness => 'Unternehmer';
 
   @override
@@ -11342,6 +11479,81 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Noch kein Kontakt.';
+
+  @override
+  String get customerGroupAdd => 'Neue Gruppe';
+
+  @override
+  String get customerGroupArchivedRefused =>
+      'Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.';
+
+  @override
+  String get customerGroupCode => 'Gruppencode';
+
+  @override
+  String get customerGroupCodeHint =>
+      'Ein eigener kurzer Code, zum Beispiel HANDEL';
+
+  @override
+  String customerGroupCodeInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupCodeTaken =>
+      'Eine andere Kundengruppe hat diesen Code bereits.';
+
+  @override
+  String get customerGroupEditTitle => 'Kundengruppe bearbeiten';
+
+  @override
+  String get customerGroupName => 'Gruppenname';
+
+  @override
+  String customerGroupNameInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupNewTitle => 'Neue Kundengruppe';
+
+  @override
+  String get customerGroupPartialDeliveryNotSaved =>
+      'Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.';
+
+  @override
+  String get customerGroupSaveFailed =>
+      'Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get customerGroupStale =>
+      'Diese Kundengruppe hat sich geändert, seit Sie sie geöffnet haben. Schließen und öffnen Sie sie erneut; nichts wurde gespeichert.';
+
+  @override
+  String get customerGroupUnknown =>
+      'Diese Kundengruppe gehört nicht mehr zu Ihren.';
+
+  @override
+  String get customerGroupsEmpty => 'Noch keine Kundengruppen.';
+
+  @override
+  String get customerGroupsSubtitle =>
+      'Die Gruppen, in die Sie Ihre Rechnungskunden einteilen';
+
+  @override
+  String get customerGroupsTitle => 'Kundengruppen';
 
   @override
   String get customerLinksColumnAsked => 'Angefragt am';
@@ -14673,7 +14885,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'Die Plattform hat das Testdokument angenommen: Dieser Bereich stellt Rechnungen aus.';
+      'Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14692,7 +14904,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'Die nationale Plattform muss ein Dokument dieses Bereichs annehmen, bevor er hier Rechnungen ausstellt. Senden Sie ihr ein Testdokument: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
+      'Senden Sie der nationalen Plattform ein Testdokument, um die Verbindung zu prüfen: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
 
   @override
   String get einvoiceTestMember => 'Mitglied, dessen Proforma gesendet wird';
@@ -14733,8 +14945,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Testdokument gesendet. Fragen Sie die Plattform in einigen Minuten nach ihrem Urteil.';
 
   @override
-  String get einvoiceTestTitle =>
-      'Die Ausstellung mit einem Testdokument öffnen';
+  String get einvoiceTestTitle => 'Die Plattform mit einem Testdokument prüfen';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -19697,6 +19908,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverDone => 'Geliefert.';
 
   @override
+  String goodsDeliverLineNow(String line) {
+    return 'Jetzt liefern: $line';
+  }
+
+  @override
   String get goodsDeliverMalformed =>
       'Geben Sie eine Menge ein, etwa 2 oder 1,5.';
 
@@ -19722,6 +19938,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
+  String get goodsDeliveryRefusalLineWhole =>
+      'Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.';
+
+  @override
   String get goodsDeliveryRefusalMoreThanLeft =>
       'Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.';
 
@@ -19732,6 +19952,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalOff =>
       'Warenlieferungen sind in diesem Unternehmen ausgeschaltet: die Rechnung hat ihre Waren bei der Ausstellung ausgebucht.';
+
+  @override
+  String get goodsDeliveryRefusalOrderWhole =>
+      'Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.';
 
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
@@ -19754,6 +19978,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String goodsLineLeft(String left, String ordered) {
     return '$left von $ordered noch zu liefern';
+  }
+
+  @override
+  String goodsLineWhole(String source) {
+    return 'nur vollständig ($source)';
   }
 
   @override
@@ -25332,7 +25561,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse.';
+      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25530,6 +25759,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Zahlung zugeordnet — Entscheidung der Prüfer steht aus';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Eine Zahlung von $amount wurde erfasst — sie wartet auf die Bestätigung der Prüfer';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31480,6 +31714,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myVisitsTitle => 'Meine Besuche';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Produktivzulassung: erfasst. Echte Rechnungen werden ausgestellt.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Produktivzulassung: nicht mehr gültig. Die Verbindung hat sich seit der Erfassung geändert; der Betreiber der Installation erfasst sie neu.';
+
+  @override
+  String get nationalChannelsDay => 'Tag der Zulassung';
+
+  @override
+  String get nationalChannelsDayNeeded =>
+      'Geben Sie den Tag ein, heute oder früher.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'Kein Betrieb dieser Installation ist mit einem nationalen Kanal verbunden.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Referenz $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'Für $name ($taxNumbers) und die aktuelle Verbindung. Eine neue Verbindung oder andere Steuernummern brauchen eine neue Erfassung.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Wo das Gesetz jede Rechnung über eine nationale Plattform leitet, stellt ein Betrieb echte Rechnungen aus, sobald Sie seine Produktivzulassung erfassen. Ein von der Plattform angenommener Test öffnet die echte Ausstellung nicht.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Produktivzulassung: fehlt. Rechnungen werden wie bisher ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
+  String get nationalChannelsNotSaved => 'Die Zulassung wurde nicht erfasst.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: mit den aktuellen Einstellungen noch keiner angenommen.';
+
+  @override
+  String get nationalChannelsRecord => 'Zulassung erfassen';
+
+  @override
+  String get nationalChannelsReference => 'Referenz der Zulassung';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'Die Nummer oder das Aktenzeichen der Behörde. Nie ein Passwort oder ein Schlüssel.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Geben Sie die Referenz ein.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'Die Zulassung wurde nicht erfasst: Der Aussteller oder seine Verbindung hat sich geändert, oder die Referenz oder der Tag ist ungültig. Öffnen Sie die Liste erneut.';
+
+  @override
+  String get nationalChannelsTested => 'Test: von der Plattform angenommen.';
+
+  @override
+  String get nationalChannelsTitle => 'Nationale E-Rechnungskanäle';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Produktivzulassung: fehlt. Es wird keine echte Rechnung ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
   String get navBookClass => 'Kurs buchen';
 
   @override
@@ -32053,8 +32358,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAdvanceHint =>
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount im Voraus erfasst, wartet auf Bestätigung';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount im Voraus erhalten: ein Guthaben auf dem Konto des Kunden';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Die Zahlungen eines Auftrags übersteigen nie seine Summe. $amount können noch erfasst werden.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return '$amount dieser Rechnung zuordnen';
+  }
 
   @override
   String get orderCancelAction => 'Auftrag stornieren';
@@ -32128,6 +32457,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderCurrencyLine(String currency) {
     return 'Währung: $currency';
+  }
+
+  @override
+  String get orderDeliveryColumn => 'Lieferung';
+
+  @override
+  String get orderDeliveryComplete => 'Geliefert';
+
+  @override
+  String get orderDeliveryPartial => 'Teilweise geliefert';
+
+  @override
+  String orderDeliveryUnknown(String word) {
+    return 'Unbekannter Lieferstatus: $word';
   }
 
   @override
@@ -32461,6 +32804,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ordersNew => 'Neuer Auftrag';
+
+  @override
+  String get ordersRemainingEmpty => 'Es ist nichts mehr zu liefern.';
+
+  @override
+  String get ordersRemainingLeft => 'Offen';
+
+  @override
+  String get ordersRemainingLine => 'Zeile';
+
+  @override
+  String ordersRemainingOf(String left, String ordered) {
+    return '$left von $ordered';
+  }
+
+  @override
+  String get ordersRemainingToDeliver => 'Noch zu liefern';
 
   @override
   String get ordersTitle => 'Kundenaufträge';
@@ -32879,6 +33239,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return '$title lösen';
   }
+
+  @override
+  String get partialDeliveryAllow => 'Erlaubt';
+
+  @override
+  String get partialDeliveryField => 'Teillieferung';
+
+  @override
+  String get partialDeliveryInherit => 'Übernommen';
+
+  @override
+  String partialDeliveryInheritedAllowed(String source) {
+    return 'Übernommen: erlaubt ($source)';
+  }
+
+  @override
+  String partialDeliveryInheritedStopped(String source) {
+    return 'Übernommen: gesperrt ($source)';
+  }
+
+  @override
+  String get partialDeliverySourceCustomer => 'Kunde';
+
+  @override
+  String get partialDeliverySourceDefault => 'Standard';
+
+  @override
+  String get partialDeliverySourceGroup => 'Kundengruppe';
+
+  @override
+  String get partialDeliverySourceLine => 'diese Zeile';
+
+  @override
+  String get partialDeliverySourceOrder => 'Auftrag';
+
+  @override
+  String partialDeliverySourceUnknown(String word) {
+    return 'unbekannte Ebene: $word';
+  }
+
+  @override
+  String get partialDeliverySourceWorkspace => 'Unternehmen';
+
+  @override
+  String get partialDeliveryStop => 'Gesperrt: nur vollständig';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -39434,7 +39839,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -45235,8 +45640,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.';
 
   @override
+  String get settingHintSalesDeliveryCharges =>
+      'Es wird dadurch noch nichts berechnet.';
+
+  @override
   String get settingHintSalesMaxOrderDiscount =>
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
+
+  @override
+  String get settingHintSalesPartialDelivery =>
+      'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
   @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
@@ -45951,8 +46364,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufbewahrung in den USA, Bundesstaat (Jahre)';
 
   @override
+  String get settingLabelSalesDeliveryCharges => 'Lieferung berechnen';
+
+  @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag (%)';
+
+  @override
+  String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -46987,7 +47406,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt Rechnungen aus, sobald die Plattform ein Dokument dieses Bereichs angenommen hat.';
+      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt echte Rechnungen aus, sobald der Betreiber der Installation die Produktivzulassung erfasst hat.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {

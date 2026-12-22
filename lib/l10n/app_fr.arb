@@ -823,6 +823,8 @@
   "assignPaymentAction": "Affecter aux factures",
   "assignPaymentActionFor": "Affecter {amount} aux factures",
   "assignPaymentAmountLabel": "Montant pour la facture {number}",
+  "assignPaymentCreditOn": "Avoir du {day}",
+  "assignPaymentCreditReceipt": "Issu du paiement reçu le {day}",
   "assignPaymentFull": "{count, plural, one{{count} facture payée en totalité} other{{count} factures payées en totalité}}",
   "assignPaymentNoOpen": "Aucune facture ouverte pour ce client : le paiement reste en avoir.",
   "assignPaymentNoteDefault": "Le paiement n'a couvert qu'une partie de cette facture.",
@@ -833,6 +835,7 @@
   "assignPaymentReadFailedInvoices": "Les factures n'ont pas pu être lues.",
   "assignPaymentReadFailedPayment": "Le paiement n'a pas pu être lu.",
   "assignPaymentReceived": "Reçu : {amount}",
+  "assignPaymentReceivedOn": "Reçu le {day}",
   "assignPaymentRowCaption": "Échéance {date} · {amount} restent dus",
   "assignPaymentRowCaptionNoDate": "{amount} restent dus",
   "assignPaymentRowOver": "Plus que ce qui reste dû sur cette facture",
@@ -840,6 +843,7 @@
   "assignPaymentStays": "{amount} restent en avoir",
   "assignPaymentStaysNone": "Rien ne reste en avoir",
   "assignPaymentTickLabel": "Payer la facture {number}",
+  "assignPaymentTitle": "Affecter un paiement existant",
   "assignPaymentUsedHead": "Reçu {received} · déjà affecté {assigned} · reste {left}",
   "assignRefuseBusiness": "Ce paiement est introuvable dans cette entreprise. Rien n'a été enregistré.",
   "assignRefuseCreditDeducted": "Ce paiement a déjà été déduit sur une facture émise depuis : il ne peut pas en régler une autre. Rien n'a été enregistré.",
@@ -1427,6 +1431,9 @@
   "bankAccountsNone": "Aucun compte bancaire pour l'instant.",
   "bankAccountsSubtitle": "Les comptes dans lesquels les relevés sont importés",
   "bankAccountsTitle": "Comptes bancaires",
+  "bankAllocationsElsewhere": "{amount} ne sont plus en avoir : une facture suivante les a déduits, ou ils ont été transférés à un autre client.",
+  "bankAllocationsReceived": "{amount} reçus le {day}",
+  "bankAllocationsTitle": "Où est allé l'argent",
   "bankBasisAmount": "même montant et même payeur",
   "bankBasisCreditorReference": "référence RF",
   "bankBasisInvoiceNumber": "numéro de facture dans le libellé",
@@ -1495,6 +1502,8 @@
   "bankImportRepeated": "Ce fichier a déjà été importé. Rien n'a été ajouté.",
   "bankImported": "Importé : {created, plural, one{{created} nouvelle écriture} other{{created} nouvelles écritures}}, {known, plural, one{{known} déjà connue} other{{known} déjà connues}}, {review} à vérifier.",
   "bankImportedOriginalLost": "{imported} Le fichier lui-même n'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.",
+  "bankLineAllocated": "{count, plural, one{{count} facture} other{{count} factures}} · {allocated} affectés · {credit} en avoir",
+  "bankLineAllocatedPending": "{allocation} : en attente de validation",
   "bankLineBillApproved": "Approuvée : payer avec cette ligne",
   "bankLineBillAwaiting": "Facture en attente d'approbation",
   "bankLineCameBack": "Revenu le {day}",
@@ -3763,6 +3772,10 @@
   "billingCustomerEmail": "E-mail de facturation",
   "billingCustomerEmailInvalid": "Ceci ne ressemble pas à une adresse e-mail.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
+  "billingCustomerGroup": "Groupe de clients",
+  "billingCustomerGroupArchived": "{name} (archivé)",
+  "billingCustomerGroupNone": "Aucun groupe",
+  "billingCustomerGroupNotSaved": "Le client a été enregistré, mais pas son groupe. {reason}",
   "billingCustomerIdentity": "Identité",
   "billingCustomerLastName": "Nom",
   "billingCustomerLegalId": "Numéro d'immatriculation",
@@ -3782,6 +3795,7 @@
   "billingCustomerNameNeeded": "Saisissez une société ou un nom.",
   "billingCustomerNewTitle": "Nouveau client facturé",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
+  "billingCustomerPartialDeliveryNotSaved": "Le client est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
   "billingCustomerPaymentMethod": "Moyen de paiement habituel",
   "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
   "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez.",
@@ -6067,6 +6081,24 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "Nouvelle adresse",
+  "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
+  "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
+  "customerAddressDefault": "Par défaut pour la livraison",
+  "customerAddressDefaultHint": "Elle remplace l’adresse par défaut actuelle de ce client.",
+  "customerAddressEditTitle": "Modifier l’adresse",
+  "customerAddressLabel": "Nom de l’adresse",
+  "customerAddressLabelHint": "Votre propre mot, par exemple Entrepôt",
+  "customerAddressLabelInvalid": "{max, plural, one{Donnez à l’adresse un nom de {max} caractère au plus.} other{Donnez à l’adresse un nom de {max} caractères au plus.}}",
+  "customerAddressNewTitle": "Nouvelle adresse du client",
+  "customerAddressPlaceMissing": "Indiquez une rue, un code postal ou une ville.",
+  "customerAddressRecipient": "Destinataire",
+  "customerAddressSaveFailed": "L’adresse n’a pas été enregistrée. Réessayez.",
+  "customerAddressStale": "Quelqu’un a modifié cette adresse entre-temps. Fermez-la et rouvrez-la.",
+  "customerAddressTooLong": "Ce texte est trop long.",
+  "customerAddressUnknown": "Cette adresse n’est plus celle du client. Rien n’a été enregistré.",
+  "customerAddressesNone": "Pas encore d’autre adresse.",
+  "customerAddressesTitle": "Autres adresses",
   "customerCapacityBusiness": "Professionnel",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
@@ -6103,6 +6135,23 @@
   "customerContactStale": "Quelqu'un a modifié ce contact entre-temps. Il a été relu : réessayez.",
   "customerContactTooLong": "La fonction, le téléphone ou la note est trop long.",
   "customerContactsNone": "Aucun contact pour l'instant.",
+  "customerGroupAdd": "Nouveau groupe",
+  "customerGroupArchivedRefused": "Ce groupe de clients est archivé : aucun autre client ne peut y être placé.",
+  "customerGroupCode": "Code du groupe",
+  "customerGroupCodeHint": "Un code court de votre choix, par exemple REVENTE",
+  "customerGroupCodeInvalid": "{max, plural, one{Donnez au groupe un code de {max} caractère au plus.} other{Donnez au groupe un code de {max} caractères au plus.}}",
+  "customerGroupCodeTaken": "Un autre groupe de clients a déjà ce code.",
+  "customerGroupEditTitle": "Modifier le groupe de clients",
+  "customerGroupName": "Nom",
+  "customerGroupNameInvalid": "{max, plural, one{Donnez au groupe un nom de {max} caractère au plus.} other{Donnez au groupe un nom de {max} caractères au plus.}}",
+  "customerGroupNewTitle": "Nouveau groupe de clients",
+  "customerGroupPartialDeliveryNotSaved": "Le groupe est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
+  "customerGroupSaveFailed": "Le groupe de clients n’a pas pu être enregistré. Réessayez.",
+  "customerGroupStale": "Ce groupe de clients a changé depuis que vous l’avez ouvert. Fermez-le et rouvrez-le ; rien n’a été enregistré.",
+  "customerGroupUnknown": "Ce groupe de clients ne fait plus partie des vôtres.",
+  "customerGroupsEmpty": "Aucun groupe de clients pour le moment.",
+  "customerGroupsSubtitle": "Les groupes dans lesquels vous classez vos clients facturés",
+  "customerGroupsTitle": "Groupes de clients",
   "customerLinksColumnAsked": "Demandé le",
   "customerLinksColumnCode": "Code de liaison",
   "customerLinksColumnRequest": "Demande",
@@ -8237,12 +8286,12 @@
   "einvoiceEnvTestHint": "Une répétition — journalisée comme envoi de test.",
   "einvoiceEnvTitle": "Envoyer vers quelle plateforme ?",
   "einvoiceEnvUat": "UAT (plateforme de test)",
-  "einvoiceTestAccepted": "La plateforme a accepté le document de test : cet espace émet des factures.",
+  "einvoiceTestAccepted": "La plateforme a accepté le document de test : cet espace est prêt à passer en réel. Les factures réelles attendent l'autorisation de production.",
   "einvoiceTestAwaiting": "Un document de test attend le verdict de la plateforme. Interrogez-la de nouveau dans quelques minutes.",
   "einvoiceTestEnvsHelp": "Points d'accès et jetons distincts pour les répétitions. Le choix apparaît à l'envoi uniquement quand le mode développeur est actif.",
   "einvoiceTestEnvsTitle": "Environnements de test (UAT / Dev)",
   "einvoiceTestFailed": "La plateforme n'a pas pu recevoir le document de test. Réessayez plus tard.",
-  "einvoiceTestIntro": "La plateforme nationale doit accepter un document de cet espace avant qu'il émette des factures ici. Envoyez-lui un document de test : la facture pro forma du mois en cours d'un membre, avec un numéro de test, vers l'environnement de test de la plateforme. Rien n'est émis, numéroté ni comptabilisé.",
+  "einvoiceTestIntro": "Envoyez à la plateforme nationale un document de test pour vérifier la connexion : la facture pro forma du mois en cours d'un membre, avec un numéro de test, vers l'environnement de test de la plateforme. Rien n'est émis, numéroté ni comptabilisé.",
   "einvoiceTestMember": "Membre dont la pro forma est envoyée",
   "einvoiceTestNone": "Aucun document de test n'a encore été envoyé.",
   "einvoiceTestNotAllowed": "Seule une personne qui gère les intégrations envoie un document de test.",
@@ -8253,7 +8302,7 @@
   "einvoiceTestSandboxMissing": "Les identifiants de l'environnement de test sont incomplets : {fields}. Renseignez-les sur l'écran de la plateforme de facturation électronique.",
   "einvoiceTestSend": "Envoyer un document de test",
   "einvoiceTestSent": "Document de test envoyé. Demandez le verdict de la plateforme dans quelques minutes.",
-  "einvoiceTestTitle": "Ouvrir l'émission avec un document de test",
+  "einvoiceTestTitle": "Essayer la plateforme avec un document de test",
   "einvoiceTestUnavailable": "La plateforme configurée n'accepte pas de document de test.",
   "einvoiceUatEndpoint": "URL d’envoi UAT",
   "einvoiceUatToken": "Jeton ou identifiant UAT",
@@ -11261,6 +11310,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Livrer maintenant : {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Saisissez une quantité, par exemple 2 ou 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11294,6 +11352,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Une ligne de cette commande ne se livre pas en partie : livrez tout ce qu’il en reste.",
   "goodsDeliveryRefusalMoreThanLeft": "Plus que ce qui reste à livrer sur une ligne, peut-être livré entre-temps : relisez les lignes.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11306,6 +11365,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
   "goodsDeliveryRefusalPiecesWhole": "Une ligne dont les pièces sont nommées se livre en entier.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11334,6 +11394,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "à livrer en entier ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -14513,7 +14582,7 @@
   "journeyHowButton": "Comment ça marche",
   "journeyHowClosedMember": "Le mois se lit soldé et la facture reste lisible pour toujours : aperçu, PDF, partage.",
   "journeyHowClosedWorkspace": "Payée, reliquat annulé ou remboursée : la facture passe aux archives. Une facture fausse est marquée erronée et remplacée — avant paiement, jamais après.",
-  "journeyHowConfirmationMember": "Rien à faire — sauf si l'espace a enregistré le paiement pour lui : il le confirme alors dans Événements.",
+  "journeyHowConfirmationMember": "Rien à faire — sauf si l'espace a enregistré le paiement pour lui : il le confirme alors dans Événements, s'il a un compte.",
   "journeyHowConfirmationWorkspace": "Un autre admin confirme le paiement déclaré ; l'émetteur rapproche ensuite le paiement enregistré de la facture (Marquer payée) — une règle de validation peut confier le rapprochement aux valideurs. Trop payé ? Un avoir. Pas assez ? Partiellement payée, le reste dû jusqu'au paiement ou à l'annulation.",
   "journeyHowIntro": "Quatre étapes, les mêmes pour chaque facture. Chacune dit à qui est le tour.",
   "journeyHowIssuedMember": "La trouve sur le volet Factures : positions, solde, échéance.",
@@ -14708,6 +14777,7 @@
   "journeyStepIssued": "Émise",
   "journeyTimelineTitle": "Chronologie",
   "journeyValidatorsMatch": "Paiement rapproché — en attente de la décision des valideurs",
+  "journeyValidatorsPayment": "Un paiement de {amount} a été enregistré — il attend la confirmation des valideurs",
   "journeyValidatorsWriteoff": "Annulation du reliquat demandée — en attente des valideurs",
   "jpkKrPdFieldAccountIdentifier": "identifiant ou nom du compte",
   "jpkKrPdFieldAccountMarker": "marqueur polonais du compte",
@@ -17634,6 +17704,25 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Autorisation de production : enregistrée. Les factures réelles sont émises.",
+  "nationalChannelsChanged": "Autorisation de production : plus valable. La connexion a changé depuis son enregistrement ; l'opérateur de l'installation l'enregistre à nouveau.",
+  "nationalChannelsDay": "Jour de l'autorisation",
+  "nationalChannelsDayNeeded": "Saisissez le jour, aujourd'hui ou avant.",
+  "nationalChannelsEmpty": "Aucune entreprise de cette installation n'est reliée à un canal national.",
+  "nationalChannelsEvidence": "Référence {reference}, {day}",
+  "nationalChannelsFormIntro": "Pour {name} ({taxNumbers}) et sa connexion actuelle. Une nouvelle connexion ou d’autres numéros fiscaux demandent un nouvel enregistrement.",
+  "nationalChannelsIntro": "Là où la loi fait passer chaque facture par une plateforme nationale, une entreprise émet des factures réelles une fois que vous avez enregistré son autorisation de production. Un test accepté par la plateforme n'ouvre pas l'émission réelle.",
+  "nationalChannelsKeptOpen": "Autorisation de production : manquante. Les factures sont émises comme avant jusqu'à ce que l'opérateur de l'installation l'enregistre.",
+  "nationalChannelsNotSaved": "L'autorisation n'a pas été enregistrée.",
+  "nationalChannelsNotTested": "Test : aucun accepté avec les réglages actuels.",
+  "nationalChannelsRecord": "Enregistrer l'autorisation",
+  "nationalChannelsReference": "Référence de l'autorisation",
+  "nationalChannelsReferenceHelper": "Le numéro ou la référence de dossier donné par l'autorité. Jamais un mot de passe ni une clé.",
+  "nationalChannelsReferenceNeeded": "Saisissez la référence.",
+  "nationalChannelsRefused": "L'autorisation n'a pas été enregistrée : l'émetteur ou sa connexion a changé, ou la référence ou le jour n'est pas valable. Rouvrez la liste.",
+  "nationalChannelsTested": "Test : accepté par la plateforme.",
+  "nationalChannelsTitle": "Canaux nationaux de facturation électronique",
+  "nationalChannelsWaiting": "Autorisation de production : manquante. Aucune facture réelle n'est émise tant que l'opérateur de l'installation ne l'a pas enregistrée.",
   "navBookClass": "Réserver un cours",
   "navLevelSetup": "Paramétrage",
   "navPartThisSpace": "Cet espace",
@@ -17972,7 +18061,12 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
+  "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
+  "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
+  "orderAdvanceTooHigh": "Les paiements d'une commande ne dépassent jamais son total. {amount} peuvent encore être enregistrés.",
   "orderAmountsOnConfirm": "Les montants sont calculés quand vous confirmez la commande, selon vos propres réglages fiscaux.",
+  "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderCancelAction": "Annuler la commande",
   "orderCancelKeep": "Garder la commande",
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
@@ -17993,6 +18087,18 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDeliveryColumn": "Livraison",
+  "orderDeliveryComplete": "Livrée",
+  "orderDeliveryPartial": "Livrée en partie",
+  "orderDeliveryUnknown": "État de livraison inconnu : {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "Une commande admet au plus {percent}.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18193,6 +18299,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Nouvelle commande",
+  "ordersRemainingEmpty": "Il ne reste rien à livrer.",
+  "ordersRemainingLeft": "Reste",
+  "ordersRemainingLine": "Ligne",
+  "ordersRemainingOf": "{left} sur {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Reste à livrer",
   "ordersTitle": "Commandes clients",
   "ordersToDeliver": "À livrer",
   "@ordersToDeliver": {
@@ -18383,6 +18505,43 @@
       }
     }
   },
+  "partialDeliveryAllow": "Autorisée",
+  "partialDeliveryField": "Livraison partielle",
+  "partialDeliveryInherit": "Hérité",
+  "partialDeliveryInheritedAllowed": "Hérité : autorisée ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Hérité : interdite ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "client",
+  "partialDeliverySourceDefault": "valeur par défaut",
+  "partialDeliverySourceGroup": "groupe de clients",
+  "partialDeliverySourceLine": "cette ligne",
+  "partialDeliverySourceOrder": "commande",
+  "partialDeliverySourceUnknown": "niveau inconnu : {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "entreprise",
+  "partialDeliveryStop": "Interdite : livraison complète",
   "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
   "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
   "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
@@ -21670,7 +21829,7 @@
   "registerPaymentAmount": "Montant",
   "registerPaymentDate": "Payé le",
   "registerPaymentDone": "Paiement enregistré — le membre le confirme de son côté.",
-  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme, puis il peut être rapproché d'une facture.",
+  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme, ou les valideurs si la personne n'a pas de compte ; il peut ensuite être rapproché d'une facture.",
   "registerPaymentMember": "Membre",
   "registerPaymentMethod": "Moyen",
   "registerPaymentSubmit": "Enregistrer",
@@ -25528,10 +25687,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeLockoutFailures": "Nombre d'essais de code PIN erronés autorisés sur un badge pendant la durée de verrouillage. Peut seulement être diminué.",
@@ -25903,10 +26064,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Facturer la livraison",
   "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",
   "settingLabelSecurityBadgeLockoutFailures": "Essais de code PIN du badge avant verrouillage",
@@ -26454,7 +26617,7 @@
   "setupGrowDocumentsOwn": "Vos factures sont imprimées avec votre propre mise en page.",
   "setupGrowDocumentsReplaces": "Choisir un style remplace votre propre mise en page de facture.",
   "setupGrowDocumentsSaved": "Le style des factures est enregistré.",
-  "setupGrowEinvoicingChannel": "Ici, chaque facture passe par la plateforme nationale du pays : le serveur émet des factures une fois que la plateforme a accepté un document de cet espace.",
+  "setupGrowEinvoicingChannel": "Ici, chaque facture passe par la plateforme nationale du pays : le serveur émet des factures réelles une fois que l'opérateur de l'installation a enregistré l'autorisation de production.",
   "setupGrowEinvoicingIncomplete": "{provider} est enregistré, mais ne peut pas encore envoyer : certains de ses champs manquent encore.",
   "setupGrowEinvoicingLawTitle": "Ce que la loi demande dans votre pays",
   "setupGrowEinvoicingNoMandate": "Les données fiscales de référence n'enregistrent aucune obligation de facturation électronique pour ce pays. Demandez à votre comptable si l'une s'applique : l'opérateur l'enregistre dans les données fiscales de référence.",

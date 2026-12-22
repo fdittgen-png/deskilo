@@ -661,7 +661,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partenaires
 
-**Fournisseurs** et **Clients facturés**.
+**Fournisseurs**, **Clients facturés** et **Groupes de clients**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation

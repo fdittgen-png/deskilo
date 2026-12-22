@@ -661,7 +661,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 <!-- anchor: user.workspace.master-data.partners -->
 #### Socios comerciales
 
-**Proveedores** y **Clientes facturados**.
+**Proveedores**, **Clientes facturados** y **Grupos de clientes**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organización

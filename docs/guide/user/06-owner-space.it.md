@@ -661,7 +661,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partner commerciali
 
-**Fornitori** e **Clienti fatturati**.
+**Fornitori**, **Clienti fatturati** e **Gruppi di clienti**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organizzazione

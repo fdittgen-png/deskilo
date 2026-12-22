@@ -10,6 +10,7 @@ import 'customer_contact.dart';
 import 'customer_order_type.dart';
 import 'order_discount.dart';
 import 'payment_method.dart';
+import 'sales_policy.dart';
 
 /// The header store of an order revision: the fields of the order's header
 /// that are keys of one object on the server rather than columns of their own.
@@ -95,6 +96,13 @@ class CustomerOrderHeader {
     ..._values,
     discountKey: text.isEmpty ? null : orderDiscountOf(text) ?? text,
   });
+
+  /// What the order itself says of being delivered in parts, for its lines that say nothing of their own.
+  SalesPolicies get policies => SalesPolicies.fromJson(_values[SalesPolicies.key]);
+
+  /// This header with [policies]; none said is named as none, which the server reads as taken away. The other keys stay.
+  CustomerOrderHeader withPolicies(SalesPolicies policies) =>
+      CustomerOrderHeader({..._values, SalesPolicies.key: policies.toWire()});
 
   /// The project a project order is for, as this header names it.
   String? get projectId => switch (_values[OrderTypeKeys.project]) {

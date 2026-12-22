@@ -46,6 +46,19 @@ class DemoInvoiceQueries implements InvoiceQueries {
   ];
 
   @override
+  Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async {
+    var made = _m.creditsMade[creditLedgerId];
+    String? paymentId;
+    // A credit made from a credit: back to the payment that was received.
+    while (made != null) {
+      paymentId = made.paymentId;
+      made = _m.creditsMade[paymentId];
+    }
+    final payment = _m.ledger.where((e) => e.id == paymentId).firstOrNull;
+    return payment == null ? null : (occurredOn: payment.occurredOn, createdAt: payment.createdAt);
+  }
+
+  @override
   Future<List<String>> invoiceIssueReadiness({
     required String workspaceId,
     required String memberId,

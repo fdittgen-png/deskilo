@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- utc-date-file: the dates of global tax reference rows: no business day is involved, and the bodies compared here read the database's own date
 -- A check of one feature reads the row of the feature and the rows of its parents, never the whole registry. The bodies
--- that built the whole document stand here word for word under names of their own and answer beside the new ones: every
+-- that built the whole document stand here word for word under names of their own, but for the error of a circle of
+-- parents, which has the code of an internal fault since; they answer beside the new ones: every
 -- feature chosen, refused and not chosen, under every parent; flags that are missing, empty or hold something else than
 -- true and false; unknown features; parents that are missing, too many or in a circle; rows that hold nulls; country
 -- lists; and the sessions of a person, an assistant, an identity token, the server and a visitor. A time zone is accepted
@@ -47,7 +48,7 @@ begin
     v_key := v_registry -> v_key ->> 'parent';
     v_depth := v_depth + 1;
     if v_depth > 32 then
-      raise exception 'feature registry cycle at %', p_key;
+      raise exception 'feature registry cycle at %', p_key using errcode = 'XX000';
     end if;
   end loop;
   return true;
@@ -250,7 +251,7 @@ select is(public.feature_effective_in('{}'::jsonb, 'probeOrphan'), false, 'and i
 
 -- ── a circle and a chain that is too long ──
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeLoopA')$$),
-  'ERR P0001 feature registry cycle at probeLoopA', 'a circle of parents is an error');
+  'ERR XX000 feature registry cycle at probeLoopA', 'a circle of parents is an error');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeLoopA')$$),
   pg_temp.answer('owner', $$select pg_temp.old_feature_effective_in('{}', 'probeLoopA')$$), 'the same error as before');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeIntoLoop')$$),
@@ -259,7 +260,7 @@ select is(pg_temp.answer('owner', $$select public.feature_effective_in('{"probeL
   'a circle that is switched off answers off');
 select is(public.feature_effective_in('{}'::jsonb, 'probeChain32'), true, 'thirty-two features in a row are read to the end');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeChain33')$$),
-  'ERR P0001 feature registry cycle at probeChain33', 'the thirty-third is the error');
+  'ERR XX000 feature registry cycle at probeChain33', 'the thirty-third is the error');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeChain33')$$),
   pg_temp.answer('owner', $$select pg_temp.old_feature_effective_in('{}', 'probeChain33')$$), 'at the same length as before');
 

@@ -19,6 +19,7 @@
 | Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
 | Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
 | Payment | Whether the order's invoice is unpaid, partly paid, paid, credited in full or cancelled (`void`), and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
+| Advance | Money received for a confirmed order before its invoice: a payment of the customer, which once confirmed is a credit on the customer's account; what is left of it is `advance_minor`, per payment `advances`, and what still awaits its confirmation is `advance_pending_minor` | `customer_order_payments` (order, payment event), written only by `record_order_payment_v1`; read by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
 | Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on`; on a quote, the header key `requested_on` of `customer_quote_revisions.header` |
@@ -133,6 +134,11 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | A discount is 0 to 100 with at most two decimals; a save that does not name it keeps the stored one | `customer_order_header_clean` (DKQ06 `discount_percent`), `save_customer_order_draft_v1` |
 | A discount above the setting `sales.max_order_discount_percent` is neither saved nor confirmed, except the one the order's revision in force has | `customer_order_discount_check` (DKQ14 `discount_percent:<maximum>`) |
 | A quote has no discount of its own | `save_customer_quote_draft_v1`, `send_customer_quote_v1` price without one |
+| An advance is recorded for a confirmed order without an invoice, under the right to issue invoices, in the business's currency; it goes through the checks and the confirmation of any payment, and the same request records it once | `record_order_payment_v1` (DKQ03 state, DKQ11 return order, DKQ06 `currency`, DKC15 request), calling `record_standalone_payment_v1` |
+| A customer has no login, so the confirmation of an advance never waits for the customer: the business's validation rule for payments decides alone. Whoever recorded it does not confirm it, except the owner where the rule allows it; until then the order's page says that the advance awaits confirmation | `respond_to_event`, `advance_pending_minor` |
+| The advances of one order never pass the total of its revision in force, one that awaits its confirmation included; one refused, withdrawn, taken back or moved to another customer counts neither there nor in `advance_minor` | `record_order_payment_v1` under the order's row lock (DKC18, the detail is what is left in minor units), `customer_order_advances` |
+| An advance raises no receivable, no VAT, no fee and no invoice; a cancelled order leaves it as the customer's credit | `record_order_payment_v1`, `cancel_customer_order_v1` |
+| Nothing assigns an advance to the invoice by itself; what an invoice took is no longer in `advance_minor` | `apply_payment_to_invoices`, `payment_used_cents` |
 | The order confirmation says the discount on the order when it is above 0 | the order's print |
 | The order confirmation says the list price, and the percentage, only of a price below it | the order's print |
 
@@ -144,6 +150,34 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   its counts hold the orders of that kind only.
 - The return orders of one order are checked one after the other: each check takes the returned order's row lock.
 - Each command takes the order's row lock first, so two commands on one order run one after the other.
+
+## Partial delivery
+
+Whether a part of an order line may leave is one policy, `partial_delivery`, said at five levels. The first level of this
+list that says something wins; nothing said anywhere is allowed.
+
+| Level | Where it is kept | Read |
+|---|---|---|
+| Line | the line key `policies` of `customer_order_revisions.lines` | from the revision in force |
+| Order | the header key `policies` of `customer_order_revisions.header` | from the revision in force |
+| Customer | `sales_policy_overrides`, scope `customer` | on the day of the delivery |
+| Customer group | `sales_policy_overrides`, scope `group` | on the day of the delivery |
+| Business | the setting `sales.partial_delivery` | on the day of the delivery |
+
+| Rule | Enforcement |
+|---|---|
+| The level that wins is named with the answer: `line`, `order`, `customer`, `group`, `workspace` or `default` | `sales_policy_effective` |
+| A stopped line leaves with all that is left of it, or not at all | `order_delivery_policy_check`, called by `deliver_goods_v1` (DKJ05 `<line>:<left>`) |
+| When the order's own value, said by itself or inherited, is stop, one delivery takes every goods line with something left, except the lines that allow parts themselves | `order_delivery_policy_check` (DKJ06, the lines missing) |
+| The check reads what is left under the order's row lock, so two deliveries of one order take turns; the same request sent again gives the first answer | `deliver_goods_v1` |
+| The rule holds for deliveries of an order only: a quote and an invoice deliver as before | `deliver_goods_v1` |
+| A policy is on, off or not said; another key or value is refused, and an empty one is removed | `customer_order_header_clean` (DKQ06 `policies`), `customer_quote_line_clean` (`line_<n>_policies`) |
+| A save that does not name a line's policies keeps the stored ones | `document_lines_dated` |
+| A customer's and a group's policy is set by whoever manages the billing customers, and read by whoever reads them | `set_sales_policy_v1`, `sales_policies_v1` |
+| The order's JSON says `none`, `partial` or `complete`, and per goods line what was ordered, delivered and is left, whether a part may leave and which level says so; an order that delivers no goods has none | `customer_order_delivery`, read by `customer_order_json` |
+| An order invoiced while the invoice took the goods out is complete, and stands in no backlog | `order_goods_left` |
+| The backlog is one row per line of a confirmed or invoiced order with something left | `order_backlog_v1` |
+| `delivery_charges` is accepted at the same levels and used by nothing yet | `sales_policies_valid` |
 
 ## Evidence
 
@@ -163,6 +197,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   that nothing is carried to the invoice.
 - `supabase/tests/database/882_order_payment_state.sql`: the payment read from the invoice through its states, a
   reversal, and who may read it.
+- `supabase/tests/database/865_order_advance.sql`: money received before the invoice: once per request, within the total,
+  its credit through invoice, assignment, cancellation, move and return, who may, and another business refused.
 - `supabase/tests/database/890_customer_contacts.sql`: a customer's contacts saved, preferred, retired and erased,
   who may, and that another business reads and writes none.
 - `supabase/tests/database/891_order_contact_suggestions.sql`: the suggestions, their order, and the published card of
@@ -183,6 +219,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   amendment keeps, and the confirmation and sending refused when one moved.
 - `supabase/tests/database/896_order_discount.sql`: the discount on the order in place of the negotiated price, taken off
   once through saves, amendments and confirmations, its rounding, shape and maximum, the totals and the invoice.
+- `supabase/tests/database/895_partial_delivery.sql`: the policy at its five levels, the stopped line and the stopped
+  order, a delivery sent again, what is left, the backlog and who may read and set a policy.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
@@ -201,6 +239,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   a price that cannot be read, and a changed price seen before anything is confirmed or sent.
 - `test/features/money/order_discount_test.dart`: the discount read, typed, sent, refused, asked for with the lines'
   prices and printed, and what the negotiated price would be.
+- `test/features/money/order_partial_delivery_test.dart`: the control at its levels, the locked line of the delivery
+  sheet, the list's filter and what is left to deliver, and none of it without goods deliveries.
 - `test/core/demo/demo_line_prices_test.dart`: the Demo's prices by the same rules.
 - `test/core/demo/demo_order_discount_test.dart`: the Demo's discount on an order by the same rules.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new

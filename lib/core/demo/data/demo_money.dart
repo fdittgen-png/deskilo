@@ -280,6 +280,13 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   void usePayment(String id, int cents) => usedPaymentCents[id] = (usedPaymentCents[id] ?? 0) + cents;
   int remainingOf(LedgerEntry e) => e.amountCents > (usedPaymentCents[e.id] ?? 0) ? e.amountCents - (usedPaymentCents[e.id] ?? 0) : 0;
 
+  /// The account credits a match made: credit id → the payment and the invoice of that match, as
+  /// invoice_match_payments.credit_ledger_id keeps it.
+  final creditsMade = <String, ({String paymentId, String invoiceId})>{};
+
+  /// The credits moved to another member: credit id → the credit that member got.
+  final movedCredits = <String, String>{};
+
   /// #2380 (0657) — invoiceId → one row per payment of its match, oldest
   /// first, as invoice_match_payments keeps them: [InvoiceMatch.paidCents]
   /// is that payment's amount. The aggregate stays [invoiceMatchesStore].
