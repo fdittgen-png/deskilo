@@ -9,8 +9,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../domain/invoice_tax_rules.dart';
 import '../report_strings_l10n.dart';
 
-/// The tax rules [invoice] froze at issue, under a title of their own, below
-/// the amounts they explain; nothing for a document that froze none.
+/// The tax rules [invoice] froze at issue, folded under the amounts they
+/// explain; nothing for a document that froze none.
 List<Widget> invoiceTaxRuleLines(BuildContext context, Invoice invoice) {
   final l10n = context.l10n;
   final format = appFormatOf(context);
@@ -22,22 +22,28 @@ List<Widget> invoiceTaxRuleLines(BuildContext context, Invoice invoice) {
   if (lines.isEmpty) return const [];
   final theme = Theme.of(context);
   return [
-    Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: Text(
-        l10n.invoiceTaxRulesTitle,
+    Material(
+      // Its tile paints on the card it stands in, not under it.
+      type: MaterialType.transparency,
+      child: ExpansionTile(
         key: const ValueKey('invoice-tax-rules'),
-        style: theme.textTheme.titleSmall,
+        tilePadding: EdgeInsets.zero,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        title: Text(l10n.invoiceTaxRulesTitle),
+        children: [
+          for (final (i, line) in lines.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Text(
+                line,
+                key: ValueKey('invoice-tax-rule-$i'),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ),
+        ],
       ),
     ),
-    for (final (i, line) in lines.indexed)
-      Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.xs),
-        child: Text(
-          line,
-          key: ValueKey('invoice-tax-rule-$i'),
-          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-        ),
-      ),
   ];
 }

@@ -24006,32 +24006,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceTaxRuleFirstVersion(String rule, String on) {
-    return '$rule: first version, read on $on';
+    return '$rule, first version, read on $on';
   }
 
   @override
   String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
-    return '$rule: first version, read on $on, the tax point of the corrected invoice';
+    return '$rule, first version, read on $on, the tax point of the corrected invoice';
   }
 
   @override
   String invoiceTaxRuleIssuing(String country) {
-    return 'Rules for issuing invoices ($country)';
+    return 'Invoicing rules for $country';
   }
 
   @override
   String invoiceTaxRuleRate(String rate, String country) {
-    return 'Breakdown of the $rate tax rate ($country)';
+    return 'Rate $rate for $country';
   }
 
   @override
   String invoiceTaxRuleVersion(String rule, String from, String on) {
-    return '$rule: version from $from, read on $on';
+    return '$rule, version from $from, read on $on';
   }
 
   @override
   String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
-    return '$rule: version from $from, read on $on, the tax point of the corrected invoice';
+    return '$rule, version from $from, read on $on, the tax point of the corrected invoice';
   }
 
   @override
@@ -39584,7 +39584,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningTaxRules =>
-      'The dated tax rules the document was issued under; only on a copy';
+      'The dated tax rules frozen at issue, one line for each rule';
 
   @override
   String get reportFieldMeaningTotal => 'The amount due, everything included';

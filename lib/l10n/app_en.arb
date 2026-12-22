@@ -31541,7 +31541,7 @@
   "@invoiceTabToInvoice": {
     "description": "Invoicing hub tab: uninvoiced members of the previous month"
   },
-  "invoiceTaxRuleFirstVersion": "{rule}: first version, read on {on}",
+  "invoiceTaxRuleFirstVersion": "{rule}, first version, read on {on}",
   "@invoiceTaxRuleFirstVersion": {
     "description": "As invoiceTaxRuleVersion, for a rule that has had one version only.",
     "placeholders": {
@@ -31553,7 +31553,7 @@
       }
     }
   },
-  "invoiceTaxRuleFirstVersionCorrected": "{rule}: first version, read on {on}, the tax point of the corrected invoice",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, first version, read on {on}, the tax point of the corrected invoice",
   "@invoiceTaxRuleFirstVersionCorrected": {
     "description": "As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.",
     "placeholders": {
@@ -31565,7 +31565,7 @@
       }
     }
   },
-  "invoiceTaxRuleIssuing": "Rules for issuing invoices ({country})",
+  "invoiceTaxRuleIssuing": "Invoicing rules for {country}",
   "@invoiceTaxRuleIssuing": {
     "description": "Name of a tax rule: the conditions a country sets for issuing an invoice.",
     "placeholders": {
@@ -31574,9 +31574,9 @@
       }
     }
   },
-  "invoiceTaxRuleRate": "Breakdown of the {rate} tax rate ({country})",
+  "invoiceTaxRuleRate": "Rate {rate} for {country}",
   "@invoiceTaxRuleRate": {
-    "description": "Name of a tax rule: how one tax rate divides into the taxes it is made of. rate arrives formatted with its percent sign.",
+    "description": "Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.",
     "placeholders": {
       "rate": {
         "type": "String"
@@ -31586,7 +31586,7 @@
       }
     }
   },
-  "invoiceTaxRuleVersion": "{rule}: version from {from}, read on {on}",
+  "invoiceTaxRuleVersion": "{rule}, version from {from}, read on {on}",
   "@invoiceTaxRuleVersion": {
     "description": "Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.",
     "placeholders": {
@@ -31601,7 +31601,7 @@
       }
     }
   },
-  "invoiceTaxRuleVersionCorrected": "{rule}: version from {from}, read on {on}, the tax point of the corrected invoice",
+  "invoiceTaxRuleVersionCorrected": "{rule}, version from {from}, read on {on}, the tax point of the corrected invoice",
   "@invoiceTaxRuleVersionCorrected": {
     "description": "As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.",
     "placeholders": {
@@ -51875,7 +51875,7 @@
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
   },
-  "reportFieldMeaningTaxRules": "The dated tax rules the document was issued under; only on a copy",
+  "reportFieldMeaningTaxRules": "The dated tax rules frozen at issue, one line for each rule",
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },

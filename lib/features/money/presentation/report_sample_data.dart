@@ -30,7 +30,7 @@ const _sampleTillReceipt = ReceiptPrint(
   footer: 'Thank you',
 );
 
-/// The tax rules a sample reprint names: one invented version of one rule.
+/// The tax rules a sample invoice names: one invented version of one rule.
 List<Map<String, String>> _sampleTaxRules(AppLocalizations l10n) => [
       {'line': l10n.invoiceTaxRuleVersion(l10n.invoiceTaxRuleIssuing(l10n.countryNameFR), '2026-01-01', '2026-07-31')},
     ];

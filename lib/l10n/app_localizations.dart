@@ -37424,37 +37424,37 @@ abstract class AppLocalizations {
   /// As invoiceTaxRuleVersion, for a rule that has had one version only.
   ///
   /// In en, this message translates to:
-  /// **'{rule}: first version, read on {on}'**
+  /// **'{rule}, first version, read on {on}'**
   String invoiceTaxRuleFirstVersion(String rule, String on);
 
   /// As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.
   ///
   /// In en, this message translates to:
-  /// **'{rule}: first version, read on {on}, the tax point of the corrected invoice'**
+  /// **'{rule}, first version, read on {on}, the tax point of the corrected invoice'**
   String invoiceTaxRuleFirstVersionCorrected(String rule, String on);
 
   /// Name of a tax rule: the conditions a country sets for issuing an invoice.
   ///
   /// In en, this message translates to:
-  /// **'Rules for issuing invoices ({country})'**
+  /// **'Invoicing rules for {country}'**
   String invoiceTaxRuleIssuing(String country);
 
-  /// Name of a tax rule: how one tax rate divides into the taxes it is made of. rate arrives formatted with its percent sign.
+  /// Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.
   ///
   /// In en, this message translates to:
-  /// **'Breakdown of the {rate} tax rate ({country})'**
+  /// **'Rate {rate} for {country}'**
   String invoiceTaxRuleRate(String rate, String country);
 
   /// Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.
   ///
   /// In en, this message translates to:
-  /// **'{rule}: version from {from}, read on {on}'**
+  /// **'{rule}, version from {from}, read on {on}'**
   String invoiceTaxRuleVersion(String rule, String from, String on);
 
   /// As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.
   ///
   /// In en, this message translates to:
-  /// **'{rule}: version from {from}, read on {on}, the tax point of the corrected invoice'**
+  /// **'{rule}, version from {from}, read on {on}, the tax point of the corrected invoice'**
   String invoiceTaxRuleVersionCorrected(String rule, String from, String on);
 
   /// Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet.
@@ -62264,7 +62264,7 @@ abstract class AppLocalizations {
   /// Report guide: meaning of tax_rules
   ///
   /// In en, this message translates to:
-  /// **'The dated tax rules the document was issued under; only on a copy'**
+  /// **'The dated tax rules frozen at issue, one line for each rule'**
   String get reportFieldMeaningTaxRules;
 
   /// #966 report guide: meaning of total

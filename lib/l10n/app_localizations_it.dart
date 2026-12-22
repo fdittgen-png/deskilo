@@ -24220,32 +24220,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String invoiceTaxRuleFirstVersion(String rule, String on) {
-    return '$rule: prima versione, letta al $on';
+    return '$rule, prima versione, letta al $on';
   }
 
   @override
   String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
-    return '$rule: prima versione, letta al $on, momento impositivo della fattura corretta';
+    return '$rule, prima versione, letta al $on, momento impositivo della fattura corretta';
   }
 
   @override
   String invoiceTaxRuleIssuing(String country) {
-    return 'Regole per l’emissione delle fatture ($country)';
+    return 'Regole di fatturazione ($country)';
   }
 
   @override
   String invoiceTaxRuleRate(String rate, String country) {
-    return 'Ripartizione dell’aliquota del $rate ($country)';
+    return 'Aliquota del $rate ($country)';
   }
 
   @override
   String invoiceTaxRuleVersion(String rule, String from, String on) {
-    return '$rule: versione del $from, letta al $on';
+    return '$rule, versione del $from, letta al $on';
   }
 
   @override
   String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
-    return '$rule: versione del $from, letta al $on, momento impositivo della fattura corretta';
+    return '$rule, versione del $from, letta al $on, momento impositivo della fattura corretta';
   }
 
   @override
@@ -39938,7 +39938,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningTaxRules =>
-      'Le regole fiscali datate con cui è stato emesso; solo su una copia';
+      'Le regole fiscali datate fissate all’emissione, una riga per regola';
 
   @override
   String get reportFieldMeaningTotal => 'L\'importo dovuto, tutto compreso';

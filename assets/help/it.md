@@ -2507,7 +2507,6 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
 - Le fatture non si possono modificare. Una fattura sbagliata è contrassegnata come **Errata** e sostituita da una nuova, e quella errata scompare dal Suo elenco. Quando più fatture vengono raggruppate in una, la fattura raggruppata le sostituisce nel suo elenco.
 - Una riga fatturata a ore, a giorni o a peso (ad esempio *1.5 h a 90 EUR*, oppure *0.75 kg a 12.5 EUR per 10 kg*) mostra sotto la descrizione la quantità esatta, la sua unità e il prezzo inserito, come li stampa il PDF; il suo importo è quello fissato all'emissione della fattura. Una riga registrata da una versione più recente dell'app è mostrata così com'è e indica che non può essere usata qui: per lavorarci occorre aggiornare l'app.
-- **Regole fiscali applicate**, sotto gli importi di una fattura o di una nota di credito, nomina le regole fiscali datate con cui è stata emessa: quale regola, da quale giorno vale la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Una copia del PDF stampa le stesse righe; l'originale non cambia mai. Un documento più vecchio non ne nomina nessuna.
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 
@@ -7357,6 +7356,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**.
+- **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.
 
 **Vedi anche:** [Condividere i solleciti](help:user.invoicing.reminders) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 

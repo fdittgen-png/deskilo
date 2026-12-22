@@ -205,7 +205,7 @@
   "@reportFieldMeaningRemainingToPay": {
     "description": "#4892 report guide: meaning of remaining_to_pay"
   },
-  "reportFieldMeaningTaxRules": "Las reglas fiscales fechadas con que se emitió; solo en una copia",
+  "reportFieldMeaningTaxRules": "Las reglas fiscales fechadas fijadas al emitir, una línea por regla",
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },

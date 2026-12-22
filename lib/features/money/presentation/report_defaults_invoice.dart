@@ -61,8 +61,7 @@ ${l10n.vatPdfNet} | {{ net_total }}
   // #5220 -- the payment terms are said once, in the legal footer every preset carries: never again here.
   const mentions = '''
 {% if exemption_reason != "" %}> {{ exemption_reason }}
-{% endif %}{% if vat_exigibility_mention != "" %}> {{ vat_exigibility_mention }}{% endif %}{% for rule in tax_rules %}
-> {{ rule.line }}{% endfor %}''';
+{% endif %}{% if vat_exigibility_mention != "" %}> {{ vat_exigibility_mention }}{% endif %}''';
   switch (style) {
     case ReportPresetStyle.simple:
       return ReportBands(

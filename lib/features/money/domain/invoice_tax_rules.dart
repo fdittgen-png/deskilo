@@ -12,7 +12,7 @@ List<String> taxRuleLinesOf(
   Invoice invoice, {
   required String Function(DateTime day) day,
 }) => [
-  for (final rule in frozenTaxRulesOf(invoice.legalSnapshot))
+  for (final rule in taxRulesOf(invoice.legalSnapshot))
     strings.taxRuleRead(
       switch (rule) {
         FrozenIssuingRule() => strings.taxRuleIssuing(strings.countryName(rule.country)),

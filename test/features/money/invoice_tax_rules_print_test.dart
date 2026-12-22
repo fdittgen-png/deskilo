@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The reprint of a document names the tax rules its legal snapshot froze, in
-// the built-in sheet, the shipped bands and the letter layout; the original
-// and a document without the key print byte for byte what they printed before.
+// The tax rules a legal snapshot froze, on paper: a business prints them by
+// putting the `tax_rules` placeholder in its own design, and no shipped print
+// changes by a byte because a document carries them.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -23,15 +23,8 @@ import '../../helpers/frozen_tax_rules.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
 
-const _issuing = 'Rules for issuing invoices (Canada): first version, read on Aug 4, 2026';
-const _rate = 'Breakdown of the 14.975% tax rate (Canada): version from Mar 1, 2026, read on Jul 31, 2026';
-
-/// The loop every shipped design gained for the rules, in its two forms.
-final _loop = RegExp(r'\s*\{% for rule in tax_rules %\}[\s\S]*?\{% endfor %\}');
-
-/// The three ways an invoice prints; the designs are the shipped ones, named
-/// so that a test can print them without the loop as well.
-final _designs = <String, InvoicePdfTemplate>{
+/// The three ways an invoice prints before a business designs its own.
+final _shipped = <String, InvoicePdfTemplate>{
   'the built-in sheet': InvoicePdfTemplate.empty,
   'the shipped bands': defaultInvoiceTemplate(AppLocalizationsEn()),
   'the letter layout': InvoicePdfTemplate(
@@ -39,13 +32,21 @@ final _designs = <String, InvoicePdfTemplate>{
   ),
 };
 
-/// [design] as it was shipped before it knew the rules.
-InvoicePdfTemplate _before(InvoicePdfTemplate design) => InvoicePdfTemplate(
-  header: design.header,
-  body: design.body.replaceAll(_loop, ''),
-  footer: design.footer,
-  layouts: {for (final e in design.layouts.entries) e.key: e.value.replaceAll(_loop, '')},
-);
+/// The two ways a business puts the rules in its own design: bands it wrote,
+/// and the letter with the loop added above its heading.
+final _own = <String, InvoicePdfTemplate>{
+  'its own bands': const InvoicePdfTemplate(
+    body: '# {{ number }}\n{% for rule in tax_rules %}\n> {{ rule.line }}\n{% endfor %}\nEnd',
+  ),
+  'its own layout': InvoicePdfTemplate(
+    layouts: {
+      'invoice': defaultLetterLayoutXml('invoice', const LetterStrings()).replaceFirst(
+        '<text style="heading">',
+        '{% for rule in tax_rules %}<text>{{ rule.line }}</text>{% endfor %}<text>End</text><text style="heading">',
+      ),
+    },
+  ),
+};
 
 /// The PDF of [invoice] through the app's own document path.
 Future<Uint8List> _print(
@@ -53,7 +54,6 @@ Future<Uint8List> _print(
   Invoice invoice,
   InvoicePdfTemplate template, {
   bool copy = true,
-  bool proforma = false,
 }) async {
   Uint8List? bytes;
   const workspace = Workspace(
@@ -80,7 +80,6 @@ Future<Uint8List> _print(
               workspace: workspace,
               template: template,
               copy: copy,
-              proforma: proforma,
             ),
           );
           bytes = Uint8List.fromList(pdf.bytes);
@@ -108,44 +107,36 @@ String _text(Uint8List pdf) => pdfPageLines(pdf).join(' ').replaceAll(RegExp(r'\
 void main() {
   setUpAll(initializeDateFormatting);
 
-  test('the shipped designs hold the loop this test takes out', () {
-    expect(_designs['the shipped bands']!.body, contains(_loop));
-    expect(_designs['the letter layout']!.layouts['invoice'], contains(_loop));
-  });
+  for (final MapEntry(key: name, value: design) in _shipped.entries) {
+    testWidgets('$name prints the same bytes with the key and without', (tester) async {
+      for (final copy in [true, false]) {
+        final without = _unstamped(await _print(tester, taxRuledInvoice(null), design, copy: copy));
+        expect(_unstamped(await _print(tester, taxRuledInvoice(invoiceTaxRules), design, copy: copy)), without);
+        expect(_unstamped(await _print(tester, taxRuledInvoice('x'), design, copy: copy)), without);
+      }
+    });
+  }
 
-  for (final MapEntry(key: name, value: design) in _designs.entries) {
+  for (final MapEntry(key: name, value: design) in _own.entries) {
     group(name, () {
-      testWidgets('the reprint of an invoice names its rules', (tester) async {
-        final text = _text(await _print(tester, taxRuledInvoice(invoiceTaxRules), design));
-        expect(text, contains(_issuing));
-        expect(text, contains(_rate));
-        // Small print under the amounts, never above them.
-        expect(text.indexOf(_issuing), greaterThan(text.indexOf('Desk')));
-        expect(text.indexOf(_rate), greaterThan(text.indexOf(_issuing)));
+      testWidgets('an invoice prints its rules in its own language', (tester) async {
+        final english = _text(await _print(tester, taxRuledInvoice(invoiceTaxRules), design));
+        expect(english, contains('Invoicing rules for Canada, first version, read on Aug 4, 2026'));
+        expect(english, contains('Rate 14.975% for Canada, version from Mar 1, 2026, read on Jul 31, 2026'));
+        final french = _text(await _print(tester, taxRuledInvoice(invoiceTaxRules, language: 'fr'), design));
+        expect(french, contains('Règles de facturation (Canada), première version, lue au 4 août 2026'));
       });
 
-      testWidgets('the reprint of a credit note names the rules of the invoice it corrects', (tester) async {
+      testWidgets('a credit note prints the rules of the invoice it corrects', (tester) async {
         final text = _text(await _print(tester, taxRuledInvoice(creditTaxRules, creditOf: 'invoice-1'), design));
-        expect(text, contains('$_rate, the tax point of the corrected invoice'));
-        expect(text, isNot(contains('Rules for issuing invoices')));
+        expect(text, contains('read on Jul 31, 2026, the tax point of the corrected invoice'));
+        expect(text, isNot(contains('Invoicing rules')));
       });
 
-      testWidgets('without the key the reprint is byte-identical', (tester) async {
-        final older = taxRuledInvoice(null);
-        final reprint = _unstamped(await _print(tester, older, design));
-        expect(reprint, _unstamped(await _print(tester, older, _before(design))));
-        // A key that names nothing readable prints as no key at all.
-        final odd = taxRuledInvoice(const {'gate': 3, 'components': 'x'});
-        expect(_unstamped(await _print(tester, odd, design)), reprint);
-      });
-
-      testWidgets('the original and a proforma are unchanged', (tester) async {
-        final ruled = taxRuledInvoice(invoiceTaxRules);
-        final older = taxRuledInvoice(null);
-        expect(_unstamped(await _print(tester, ruled, design, copy: false)),
-            _unstamped(await _print(tester, older, design, copy: false)));
-        expect(_unstamped(await _print(tester, ruled, design, proforma: true)),
-            _unstamped(await _print(tester, older, design, proforma: true)));
+      testWidgets('without the key the placeholder prints nothing', (tester) async {
+        final text = _text(await _print(tester, taxRuledInvoice(null), design));
+        expect(text, allOf(contains('INV-2026-0001'), contains('End')));
+        expect(text, allOf(isNot(contains('read on')), isNot(contains('rule'))));
       });
     });
   }

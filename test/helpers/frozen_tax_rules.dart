@@ -5,13 +5,13 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 /// One reference row as the snapshot names it.
-Map<String, Object?> taxRuleRow(String country, String key, String from, {num? percent}) => {
+Map<String, Object?> taxRuleRow(String country, String key, String from, {num? percent, String? to}) => {
   'percent': ?percent,
   'id': '00000000-0000-4000-8000-000000000001',
   'country': country,
   'key': key,
   'valid_from': from,
-  'valid_to': null,
+  'valid_to': to,
 };
 
 /// The `tax_rules` of an invoice issued on 4 August for July, whose rate is
@@ -32,8 +32,8 @@ final creditTaxRules = <String, Object?>{
 };
 
 /// A document that froze [taxRules], or none when null; [creditOf] makes it
-/// the credit note of that invoice.
-Invoice taxRuledInvoice(Object? taxRules, {String? creditOf}) {
+/// the credit note of that invoice, [language] the one it was issued in.
+Invoice taxRuledInvoice(Object? taxRules, {String? creditOf, String language = 'en'}) {
   final sign = creditOf == null ? 1 : -1;
   return Invoice(
     id: creditOf == null ? 'invoice-1' : 'credit-1',
@@ -53,8 +53,8 @@ Invoice taxRuledInvoice(Object? taxRules, {String? creditOf}) {
     issuerName: 'Test Issuer',
     signature: 'f' * 64,
     creditOfInvoiceId: creditOf,
-    documentLanguage: 'en',
-    formatLocale: 'en',
+    documentLanguage: language,
+    formatLocale: language,
     legalSnapshot: {'schema': 1, 'buyer_capacity': 'business', 'tax_rules': ?taxRules},
   );
 }

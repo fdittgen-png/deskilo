@@ -195,18 +195,18 @@ class ReportStrings {
 
   /// The name of a country's conditions for issuing an invoice.
   final String Function(String country) taxRuleIssuing;
-  static String _taxRuleIssuing(String country) => 'Rules for issuing invoices ($country)';
+  static String _taxRuleIssuing(String country) => 'Invoicing rules for $country';
 
   /// The name of the division of a rate into the taxes it is made of.
   final String Function(String rate, String country) taxRuleRate;
-  static String _taxRuleRate(String rate, String country) => 'Breakdown of the $rate tax rate ($country)';
+  static String _taxRuleRate(String rate, String country) => 'Rate $rate for $country';
 
   /// Which version of [rule] a document read, and on which day. An empty
   /// `from` is the rule's first version; `ofCorrected` says the day is the
   /// tax point of the invoice a credit note corrects.
   final String Function(String rule, String from, String on, {required bool ofCorrected}) taxRuleRead;
   static String _taxRuleRead(String rule, String from, String on, {required bool ofCorrected}) =>
-      '$rule: ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
+      '$rule, ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
       '${ofCorrected ? ', the tax point of the corrected invoice' : ''}';
 
   static String _termsDiscount(String pct, int days) =>

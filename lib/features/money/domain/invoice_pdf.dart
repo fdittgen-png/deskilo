@@ -26,7 +26,6 @@ class InvoicePdfRequest {
     required this.invoice,
     required this.strings,
     this.balance,
-    this.taxRules = const [],
     this.reportImages = const {},
     required this.money,
     required this.lineText,
@@ -52,10 +51,6 @@ class InvoicePdfRequest {
   /// #4892 — what the invoice still owes; once something was paid or
   /// credited ([InvoiceBalance.moved]) the totals end on the remainder.
   final InvoiceBalance? balance;
-
-  /// The sentences naming the tax rules a reprint was issued under; empty on
-  /// the original. Read by the built-in sheet: a design has its placeholder.
-  final List<String> taxRules;
   final Map<String, Uint8List> reportImages;
   final String Function(int cents) money;
   final String Function(InvoiceLine line) lineText;

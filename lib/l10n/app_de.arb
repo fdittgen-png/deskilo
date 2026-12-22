@@ -13702,12 +13702,12 @@
   "invoiceTabArchive": "Archiv",
   "invoiceTabOpen": "Offen",
   "invoiceTabToInvoice": "Zu berechnen",
-  "invoiceTaxRuleFirstVersion": "{rule}: erste Fassung, gelesen zum {on}",
-  "invoiceTaxRuleFirstVersionCorrected": "{rule}: erste Fassung, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
-  "invoiceTaxRuleIssuing": "Regeln für die Rechnungsausstellung ({country})",
-  "invoiceTaxRuleRate": "Aufteilung des Steuersatzes von {rate} ({country})",
-  "invoiceTaxRuleVersion": "{rule}: Fassung vom {from}, gelesen zum {on}",
-  "invoiceTaxRuleVersionCorrected": "{rule}: Fassung vom {from}, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
+  "invoiceTaxRuleFirstVersion": "{rule}, erste Fassung, gelesen zum {on}",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, erste Fassung, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
+  "invoiceTaxRuleIssuing": "Regeln für Rechnungen ({country})",
+  "invoiceTaxRuleRate": "Steuersatz {rate} ({country})",
+  "invoiceTaxRuleVersion": "{rule}, Fassung vom {from}, gelesen zum {on}",
+  "invoiceTaxRuleVersionCorrected": "{rule}, Fassung vom {from}, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
   "invoiceTaxRulesTitle": "Angewandte Steuerregeln",
   "invoiceTemplateBodyLabel": "Rumpfband (die Rechnungszeilen)",
   "invoiceTemplateDocReminder": "Mahnung {level}",
@@ -22153,7 +22153,7 @@
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
   },
-  "reportFieldMeaningTaxRules": "Die datierten Steuerregeln bei der Ausstellung; nur auf einer Kopie",
+  "reportFieldMeaningTaxRules": "Die bei der Ausstellung festgehaltenen Steuerregeln, je Regel eine Zeile",
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },

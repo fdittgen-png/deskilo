@@ -343,7 +343,6 @@ class InvoiceSheet {
               _sections.positions(),
               pw.SizedBox(height: 10),
               _sections.totals(),
-              ..._sections.taxRules(),
             ]
           : reportBlockWidgets(report.body, images: reportImages)),
       ..._sections.annex(),

@@ -48,7 +48,7 @@ class FrozenRateRule extends FrozenTaxRule {
 /// The document must open and print whatever the key holds, so an entry that
 /// lacks a country, a day or its rate is left out: a half-known rule would
 /// say something the snapshot does not.
-List<FrozenTaxRule> frozenTaxRulesOf(Map<String, Object?>? legalSnapshot) {
+List<FrozenTaxRule> taxRulesOf(Map<String, Object?>? legalSnapshot) {
   final rules = _mapOf(legalSnapshot?['tax_rules']);
   final gate = _mapOf(rules['gate']);
   final components = _mapOf(rules['components']);

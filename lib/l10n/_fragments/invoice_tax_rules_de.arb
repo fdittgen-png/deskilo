@@ -1,9 +1,9 @@
 {
   "invoiceTaxRulesTitle": "Angewandte Steuerregeln",
-  "invoiceTaxRuleIssuing": "Regeln für die Rechnungsausstellung ({country})",
-  "invoiceTaxRuleRate": "Aufteilung des Steuersatzes von {rate} ({country})",
-  "invoiceTaxRuleVersion": "{rule}: Fassung vom {from}, gelesen zum {on}",
-  "invoiceTaxRuleFirstVersion": "{rule}: erste Fassung, gelesen zum {on}",
-  "invoiceTaxRuleVersionCorrected": "{rule}: Fassung vom {from}, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
-  "invoiceTaxRuleFirstVersionCorrected": "{rule}: erste Fassung, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung"
+  "invoiceTaxRuleIssuing": "Regeln für Rechnungen ({country})",
+  "invoiceTaxRuleRate": "Steuersatz {rate} ({country})",
+  "invoiceTaxRuleVersion": "{rule}, Fassung vom {from}, gelesen zum {on}",
+  "invoiceTaxRuleFirstVersion": "{rule}, erste Fassung, gelesen zum {on}",
+  "invoiceTaxRuleVersionCorrected": "{rule}, Fassung vom {from}, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, erste Fassung, gelesen zum {on}, dem Steuerzeitpunkt der berichtigten Rechnung"
 }

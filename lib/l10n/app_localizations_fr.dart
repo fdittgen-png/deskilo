@@ -24297,32 +24297,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceTaxRuleFirstVersion(String rule, String on) {
-    return '$rule : première version, lue au $on';
+    return '$rule, première version, lue au $on';
   }
 
   @override
   String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
-    return '$rule : première version, lue au $on, fait générateur de la facture corrigée';
+    return '$rule, première version, lue au $on, fait générateur de la facture corrigée';
   }
 
   @override
   String invoiceTaxRuleIssuing(String country) {
-    return 'Règles d’émission des factures ($country)';
+    return 'Règles de facturation ($country)';
   }
 
   @override
   String invoiceTaxRuleRate(String rate, String country) {
-    return 'Décomposition du taux de taxe de $rate ($country)';
+    return 'Taux de $rate ($country)';
   }
 
   @override
   String invoiceTaxRuleVersion(String rule, String from, String on) {
-    return '$rule : version du $from, lue au $on';
+    return '$rule, version du $from, lue au $on';
   }
 
   @override
   String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
-    return '$rule : version du $from, lue au $on, fait générateur de la facture corrigée';
+    return '$rule, version du $from, lue au $on, fait générateur de la facture corrigée';
   }
 
   @override
@@ -40041,7 +40041,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningTaxRules =>
-      'Les règles fiscales datées appliquées à l’émission ; seulement sur une copie';
+      'Les règles fiscales datées figées à l’émission, une ligne par règle';
 
   @override
   String get reportFieldMeaningTotal => 'Le montant dû, tout compris';
