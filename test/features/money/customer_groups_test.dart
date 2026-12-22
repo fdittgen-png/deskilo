@@ -10,12 +10,14 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_group.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_groups_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/customer_group_sheet.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -118,6 +120,21 @@ void main() {
     expect((await repo.groups.groups(_ws)).firstWhere((g) => g.id == 'g-resale').archived, isTrue);
     await _tap(tester, const ValueKey('customer-group-restore-g-resale'));
     expect((await repo.groups.groups(_ws)).firstWhere((g) => g.id == 'g-resale').archived, isFalse);
+  });
+
+  testWidgets('a group is renamed in its sheet, and an old revision is refused in words', (tester) async {
+    final repo = _seeded();
+    await _pump(tester, const CustomerGroupsScreen(), repo);
+    await _tap(tester, const ValueKey('customer-group-open-g-resale'));
+    await _type(tester, 'customer-group-name', 'Shops');
+    await _tap(tester, const ValueKey('customer-group-save'));
+    expect(find.text('Shops'), findsOneWidget);
+
+    final page = tester.element(find.byType(CustomerGroupsScreen));
+    showCustomerGroupSheet(page, page as WidgetRef, _ws, _resale).ignore();
+    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('customer-group-save'));
+    expect(find.text(_en.customerGroupStale), findsOneWidget);
   });
 
   testWidgets('whoever only reads the customers reads the groups and changes none', (tester) async {

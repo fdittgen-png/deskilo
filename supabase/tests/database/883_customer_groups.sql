@@ -188,8 +188,10 @@ select is(pg_temp.code(pg_temp.run_as(1, format(
   '42501', 'nor is the group of a customer');
 
 -- ── a customer that stops being one, and the export ──
+select set_config('deskilo.customer_handover', 'on', true);
 select lives_ok(format('update public.members set status = ''exited'' where id = %L', current_setting('cg.a')),
-  'a customer in a group may leave');
+  'the handover of a customer in a group is not refused for the group');
+select set_config('deskilo.customer_handover', '', true);
 select is((select customer_group_id from public.members where id = current_setting('cg.a')::uuid), null, 'and leaves its group');
 select ok((public.house_member_return_columns() -> 'reset') ? 'customer_group_id', 'a returning member starts without one');
 select ok(exists (select 1 from public.export_tables where table_name = 'customer_groups'),
