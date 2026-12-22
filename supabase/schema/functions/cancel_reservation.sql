@@ -11,6 +11,9 @@ declare
   v_own boolean;
   v_actor public.members;
 begin
+  perform 1 from public.events e
+    where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation')
+    order by e.id for update;
   select r.* into v_res from public.reservations r
     where r.id = p_reservation_id for update;
   if v_res.id is null or not public.reservation_place_visible(
@@ -31,6 +34,11 @@ begin
     raise exception 'not cancellable' using errcode = 'DKK30';
   end if;
   update public.reservations set status = 'cancelled' where id = p_reservation_id;
+  update public.events e
+     set status = 'withdrawn', decided_at = now(), payload = e.payload || jsonb_build_object('withdrawn_by', coalesce(
+           (select m.id from public.members m
+             where m.workspace_id = v_res.workspace_id and m.user_id = auth.uid() and m.status = 'active'), v_res.member_id))
+   where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation');
 
   -- Overrule (#424): the log trigger just stamped the event with the
   -- displaced member as actor; attribute it to the admin who acted so
