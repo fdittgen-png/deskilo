@@ -134,8 +134,8 @@ $$;
 create function pg_temp.told(p_answer text) returns text language sql immutable as $$
   select case when p_answer like '{%' then 'ok' else p_answer end
 $$;
--- the delivery made as request r: the way, the street it went to
-create function pg_temp.went(r int) returns text language sql stable as $$
+-- the delivery made as request r: the way, the street it went to; volatile, so that it sees a delivery of its own statement
+create function pg_temp.went(r int) returns text language sql volatile as $$
   select coalesce(d.delivery_mode, 'unsaid') || '|' || coalesce(d.ship_to ->> 'street', '-')
     from public.goods_deliveries d where d.workspace_id = pg_temp.u(101) and d.request_id = pg_temp.u(r)
 $$;
