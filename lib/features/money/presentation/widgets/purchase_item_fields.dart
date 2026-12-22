@@ -76,18 +76,19 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
     );
     if (standIn != null) return standIn;
     final items = itemsRead.requireValue;
+    final itemField = AppDropdownField<String?>(
+      key: const ValueKey('purchase-item'),
+      label: l10n.purchasesItem,
+      value: itemId,
+      items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
+      onChanged: (v) => widget.entry.value = (itemId: v, quantity: quantity, unit: unit),
+    );
     return Column(
       // #3782 — the form kit's gap between every field.
       spacing: AppSpacing.md,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppDropdownField<String?>(
-          key: const ValueKey('purchase-item'),
-          label: l10n.purchasesItem,
-          value: itemId,
-          items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
-          onChanged: (v) => widget.entry.value = (itemId: v, quantity: quantity, unit: unit),
-        ),
+        itemField,
         if (itemId != null) ...[
           AppTextField(
             key: const ValueKey('purchase-quantity'),
