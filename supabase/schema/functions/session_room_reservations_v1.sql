@@ -24,7 +24,9 @@ begin
              || case when v_any or o.mine then jsonb_build_object('reservation_id', x.id, 'state', x.state,
                   'purpose', x.purpose, 'practitioner_id', x.practitioner_id, 'practitioner', p.display_name,
                   'starts_at', x.starts_at, 'ends_at', x.ends_at, 'buffer_before_minutes', x.buffer_before_minutes,
-                  'buffer_after_minutes', x.buffer_after_minutes, 'note', x.note)
+                  'buffer_after_minutes', x.buffer_after_minutes, 'note', x.note,
+                  'made_by', public.session_room_actor(x.practitioner_id, x.reserved_by),
+                  'moved_by', public.session_room_actor(x.practitioner_id, x.moved_by))
                 else '{}'::jsonb end
              order by lower(x.occupied), r.name, x.id)
       from public.session_room_reservations x

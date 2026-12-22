@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The words of the settings of the room reservations: whether a room is open to a practitioner's own work and when, how
-// far ahead, the notice, the shortest and longest time, cancelling and approval. Read by
+// far ahead, the notice, the shortest and longest time, cancelling and approval, and how a room hired is invoiced. Read by
 // `session_request_setting_words.dart` (so by `settings_labels.dart`) and by `setting_value_text.dart` for the
 // choices; a key that is not one of them goes on to the next reader.
 import '../../../l10n/app_localizations.dart';
@@ -21,6 +21,9 @@ String sessionRoomSettingLabel(
   'sessions.room_reserve_max_minutes' => l10n.settingLabelSessionsRoomReserveMaxMinutes,
   'sessions.room_reserve_cancel_hours' => l10n.settingLabelSessionsRoomReserveCancelHours,
   'sessions.room_reserve_approval' => l10n.settingLabelSessionsRoomReserveApproval,
+  'sessions.room_hire_invoicing' => l10n.settingLabelSessionsRoomHireInvoicing,
+  'sessions.room_hire_late_share' => l10n.settingLabelSessionsRoomHireLateShare,
+  'sessions.room_hire_service' => l10n.settingLabelSessionsRoomHireService,
   _ => rest(l10n, key),
 };
 
@@ -39,6 +42,9 @@ String? sessionRoomSettingHint(
   'sessions.room_reserve_max_minutes' => l10n.settingHintSessionsRoomReserveMaxMinutes,
   'sessions.room_reserve_cancel_hours' => l10n.settingHintSessionsRoomReserveCancelHours,
   'sessions.room_reserve_approval' => l10n.settingHintSessionsRoomReserveApproval,
+  'sessions.room_hire_invoicing' => l10n.settingHintSessionsRoomHireInvoicing,
+  'sessions.room_hire_late_share' => l10n.settingHintSessionsRoomHireLateShare,
+  'sessions.room_hire_service' => l10n.settingHintSessionsRoomHireService,
   _ => rest(l10n, key),
 };
 
@@ -48,5 +54,7 @@ String? sessionRoomChoiceLabel(AppLocalizations l10n, String key, String value) 
   ('sessions.room_reserve_approval', 'none') => l10n.settingChoiceSessionsRoomReserveApprovalNone,
   ('sessions.room_reserve_approval', 'own_work') => l10n.settingChoiceSessionsRoomReserveApprovalOwnWork,
   ('sessions.room_reserve_approval', 'always') => l10n.settingChoiceSessionsRoomReserveApprovalAlways,
+  ('sessions.room_hire_invoicing', 'reservation') => l10n.settingChoiceSessionsRoomHireInvoicingReservation,
+  ('sessions.room_hire_invoicing', 'month') => l10n.settingChoiceSessionsRoomHireInvoicingMonth,
   _ => null,
 };

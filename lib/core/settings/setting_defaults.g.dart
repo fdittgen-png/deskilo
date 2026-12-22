@@ -306,6 +306,12 @@ abstract final class SettingDefaults {
   static const int sessionsRequestMessageMax = 280;
   /// `sessions.request_when_full`
   static const String sessionsRequestWhenFull = 'refuse';
+  /// `sessions.room_hire_invoicing`
+  static const String sessionsRoomHireInvoicing = 'month';
+  /// `sessions.room_hire_late_share`
+  static const int sessionsRoomHireLateShare = 100;
+  /// `sessions.room_hire_service`
+  static const String sessionsRoomHireService = '';
   /// `sessions.room_reserve_ahead_days`
   static const int sessionsRoomReserveAheadDays = 60;
   /// `sessions.room_reserve_approval`

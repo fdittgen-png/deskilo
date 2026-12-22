@@ -5,6 +5,7 @@
 // what it is charged by which line, and rents the place; a free span is charged the cheapest total; a rental's refusals
 // are said in their words; the button is offered only with the rental and the billing customers on, to who manages
 // billing.
+import 'package:deskilo/app/space_rental/rate_card_access.dart';
 import 'package:deskilo/app/space_rental/rate_card_task.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
@@ -220,6 +221,52 @@ void main() {
     expect(saved, [(PriceUnit.day, 1, 4, 2000), (PriceUnit.day, 5, null, 1800)]);
     expect(await rentals.fallbacks('ws-1'), {_seat.id});
     expect(find.text(_en.spaceRentalFeesSaved), findsOneWidget);
+  });
+
+  testWidgets('a studio room has a rate card for everyone and one for a practitioner; both are saved', (tester) async {
+    const room = (kind: RentalPlaceKind.sessionRoom, id: 'r-1');
+    final rentals = await _pump(
+      tester,
+      (context) => RateCardTask(
+        workspaceId: 'ws-1',
+        currency: 'EUR',
+        place: const (place: room, name: 'Treatment room', path: 'Treatment room', parent: null),
+        lines: [_line(room, PriceUnit.hour, 1800)],
+        fallback: false,
+        practitioners: const [(id: 'p-1', name: 'Emil')],
+      ).open(context),
+    );
+    await tester.tap(_key('open'));
+    await _frames(tester);
+    expect(_key('space-rental-fallback'), findsNothing, reason: 'a room without prices takes those of its place anyway');
+    await tester.enterText(_key('space-rental-line-0-price'), '20');
+    await tester.tap(_key('space-rental-for'));
+    await _frames(tester);
+    await tester.tap(find.text('Emil').last);
+    await _frames(tester);
+    expect(_key('space-rental-line-0'), findsNothing, reason: 'Emil has no price of his own yet');
+    await tester.tap(_key('space-rental-add-line'));
+    await _frames(tester);
+    await tester.enterText(_key('space-rental-line-0-price'), '15');
+    await tester.tap(_key('space-rental-save'));
+    await _frames(tester);
+    final saved = [
+      for (final l in await rentals.lines('ws-1'))
+        if (l.place == room) (l.practitionerId, l.priceMinor),
+    ];
+    expect(saved, unorderedEquals([(null, 2000), ('p-1', 1500)]));
+  });
+
+  test('the rate cards open for who prices the places, or the rooms practitioners hire', () {
+    bool on(WorkspaceFeature f) => f == WorkspaceFeature.sessionRoomHire;
+    const both = {WorkspacePermission.manageServices, WorkspacePermission.viewFinances};
+    expect(pricesHiredRooms(on, both), isTrue);
+    for (final right in both) {
+      expect(pricesHiredRooms(on, {right}), isFalse, reason: '${right.name} alone prices no room');
+    }
+    expect(pricesHiredRooms((_) => false, both), isFalse, reason: 'rooms are not hired out');
+    expect(pricesPlaces(on, WorkspacePermission.values.toSet()), isFalse, reason: 'no place is rented out');
+    expect(pricesPlaces(placeRentalFeatures.contains, {WorkspacePermission.manageBilling}), isTrue);
   });
 
   testWidgets('Rent out is shown only where the sheet offers it, for a place it knows', (tester) async {
