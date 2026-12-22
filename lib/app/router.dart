@@ -76,7 +76,10 @@ GoRouter router(Ref ref) {
     asking = true;
     scheduleMicrotask(() {
       asking = false;
-      if (ref.mounted) reaskRedirect(router);
+      if (!ref.mounted) return;
+      reaskRedirect(router);
+      // Whoever may stay where they already are has arrived there only now.
+      if (router.routerDelegate.currentConfiguration.isNotEmpty) spendOnArrival(router, ref);
     });
   }
 
