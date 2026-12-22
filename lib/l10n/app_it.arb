@@ -7288,9 +7288,52 @@
   "documentLanguageHint": "Promemoria, documenti e messaggi push sono redatti in questa lingua. Una volta che ne sceglie una, cambiare la lingua dell'app non la modifica più.",
   "documentLanguageTitle": "Lingua di lettere e notifiche",
   "documentLineIncomplete": "la riga {number} non è completa",
+  "documentNoVatExempt": "la vendita è esente",
+  "@documentNoVatExempt": {
+    "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
+  },
+  "documentNoVatExport": "il cliente è fuori dall'UE",
+  "@documentNoVatExport": {
+    "description": "reason in documentNoVatLine: the customer is outside the EU"
+  },
+  "documentNoVatLine": "Senza IVA: {reason}",
+  "@documentNoVatLine": {
+    "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "documentNoVatNotSubject": "l'azienda non è soggetta all'IVA",
+  "@documentNoVatNotSubject": {
+    "description": "reason in documentNoVatLine: the business is not subject to VAT"
+  },
+  "documentNoVatReverseCharge": "inversione contabile, l'imposta è a carico del cliente",
+  "@documentNoVatReverseCharge": {
+    "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatZeroRate": "l'aliquota è dello 0 %",
+  "@documentNoVatZeroRate": {
+    "description": "reason in documentNoVatLine: the rate is zero"
+  },
   "documentTermsCustomer": "Condizioni del cliente",
   "documentTermsCustomerHelp": "Il profilo di condizioni di pagamento del cliente, altrimenti quello predefinito dell'azienda.",
   "documentTermsLabel": "Condizioni di pagamento",
+  "documentVatRateLine": "IVA {rate}: {amount}",
+  "@documentVatRateLine": {
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the VAT, arrives formatted"
+      }
+    }
+  },
   "documentsAdd": "Aggiungi un documento",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"
@@ -21488,6 +21531,21 @@
   "refusalStockReturnSource": "Un reso segue la vendita o la consegna da cui proviene; questo movimento non lo è, o non si corregge qui.",
   "@refusalStockReturnSource": {
     "description": "#4172 refusal"
+  },
+  "refusalStockShortAt": "{place}: {have} presenti, {asked} richiesti. Non è stato spostato nulla.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
   },
   "refusalStockStale": "Qualcun altro lo ha modificato da quando lo ha aperto. Lo rilegga e rifaccia la sua modifica.",
   "refusalStockTagBound": "Questa etichetta è già su un altro articolo, luogo o pezzo. La ritiri prima lì.",

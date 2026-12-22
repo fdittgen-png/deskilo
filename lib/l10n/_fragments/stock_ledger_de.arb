@@ -56,5 +56,20 @@
   },
   "permCountStock": "Bestand blind zählen",
   "permConfigureTill": "Kassen gestalten",
-  "permOverrideTillPrice": "Preis an der Kasse ändern"
+  "permOverrideTillPrice": "Preis an der Kasse ändern",
+  "refusalStockShortAt": "{place}: {have} vorhanden, {asked} verlangt. Nichts wurde bewegt.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  }
 }

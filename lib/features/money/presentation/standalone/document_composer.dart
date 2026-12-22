@@ -11,6 +11,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
@@ -19,6 +20,7 @@ import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/vat_rates_in_force.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
@@ -200,13 +202,39 @@ class DocumentComposer extends ConsumerWidget {
   /// none.
   final Widget? dateField;
 
+  /// The VAT rates a line may pick: those in force, and a switched-off one a line already charges. A business that charges
+  /// no VAT has none to pick, since the server would drop it.
+  List<VatRate> _ratesOffered(WidgetRef ref) {
+    final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
+        .inForceOr(draft.lines.map((line) => line.rateId));
+    return ref.watch(businessChargesVatProvider) ? rates : const [];
+  }
+
+  /// Who the document is for: the picker, or the screen's words when there is nobody to choose. A new document starts here.
+  Widget _customerField(BuildContext context) => LongTaskStart(
+    active: draft.subject == null,
+    child: customers.isEmpty && words.noCustomers != null
+        ? Text(words.noCustomers!, key: ValueKey('${words.keyPrefix}-no-customers'))
+        : AppDropdownField<String>(
+            key: ValueKey('${words.keyPrefix}-customer'),
+            value: draft.subject,
+            label: context.l10n.invoicingColCustomer,
+            hint: words.customerHint,
+            items: [for (final c in customers) (c.id, c.name)],
+            onChanged: locked
+                ? null
+                : (v) {
+                    draft.subject = v;
+                    onChanged();
+                  },
+          ),
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final p = words.keyPrefix;
-    // #4658 -- the rates in force, and a switched-off one a line already charges
-    final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
-        .inForceOr(draft.lines.map((line) => line.rateId));
+    final rates = _ratesOffered(ref);
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
     final goods = featureOn(keys, 'stockManagement', byDefault: false)
@@ -221,22 +249,7 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    final customer = customers.isEmpty && words.noCustomers != null ?
-          Text(words.noCustomers!, key: ValueKey('$p-no-customers'))
-        :
-          AppDropdownField<String>(
-            key: ValueKey('$p-customer'),
-            value: draft.subject,
-            label: l.invoicingColCustomer,
-            hint: words.customerHint,
-            items: [for (final c in customers) (c.id, c.name)],
-            onChanged: locked
-                ? null
-                : (v) {
-                    draft.subject = v;
-                    onChanged();
-                  },
-          );
+    final customer = _customerField(context);
     final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,

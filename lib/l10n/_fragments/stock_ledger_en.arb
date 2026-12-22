@@ -119,5 +119,20 @@
   "permOverrideTillPrice": "Change a price at the till",
   "@permOverrideTillPrice": {
     "description": "#4476 the right to change a till line price, with a reason"
+  },
+  "refusalStockShortAt": "{place}: {have} there, {asked} asked. Nothing was moved.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
   }
 }

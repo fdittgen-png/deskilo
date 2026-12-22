@@ -20556,6 +20556,42 @@ abstract class AppLocalizations {
   /// **'line {number} is not complete'**
   String documentLineIncomplete(String number);
 
+  /// reason in documentNoVatLine: an exempt sale without a frozen legal wording
+  ///
+  /// In en, this message translates to:
+  /// **'the sale is exempt'**
+  String get documentNoVatExempt;
+
+  /// reason in documentNoVatLine: the customer is outside the EU
+  ///
+  /// In en, this message translates to:
+  /// **'the customer is outside the EU'**
+  String get documentNoVatExport;
+
+  /// under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT: {reason}'**
+  String documentNoVatLine(String reason);
+
+  /// reason in documentNoVatLine: the business is not subject to VAT
+  ///
+  /// In en, this message translates to:
+  /// **'the business is not subject to VAT'**
+  String get documentNoVatNotSubject;
+
+  /// reason in documentNoVatLine: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'reverse charge, the customer accounts for it'**
+  String get documentNoVatReverseCharge;
+
+  /// reason in documentNoVatLine: the rate is zero
+  ///
+  /// In en, this message translates to:
+  /// **'the rate is 0 %'**
+  String get documentNoVatZeroRate;
+
   /// #4712: the picker's first choice: the document names no profile and follows the customer's.
   ///
   /// In en, this message translates to:
@@ -20573,6 +20609,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment terms'**
   String get documentTermsLabel;
+
+  /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}: {amount}'**
+  String documentVatRateLine(String rate, String amount);
 
   /// Workspace document library (#500)
   ///
@@ -60832,6 +60874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A return follows the sale or the delivery it comes from; this movement is not one, or is not corrected here.'**
   String get refusalStockReturnSource;
+
+  /// a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked
+  ///
+  /// In en, this message translates to:
+  /// **'{place}: {have} there, {asked} asked. Nothing was moved.'**
+  String refusalStockShortAt(String place, String have, String asked);
 
   /// #4169 (0836) DKG10: a stock configuration save of a revision that is no longer current.
   ///
