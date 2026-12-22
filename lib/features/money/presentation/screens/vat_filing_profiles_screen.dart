@@ -15,6 +15,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -67,13 +68,19 @@ const _fOfficeCode = 'officeCode';
 const _fTaxNumber = 'taxNumber';
 const _fFiscalCode = 'fiscalCode';
 
-/// The countries a VAT file exists for: the installed add-ons'.
-List<String> _filingCountries() => [for (final f in installedVatFilings) f.descriptor.country];
+/// The country a new row starts with: the business's own when its filing is installed, else the first installed filing's.
+String _defaultFilingCountry(String businessCountry) =>
+    businessCountry.isNotEmpty && isKnownOrEmptyCountry(businessCountry, list: CountryList.filing)
+    ? businessCountry
+    : installedVatFilings.first.descriptor.country;
 
 /// What the sheet of a new row holds while it is open: from [from]'s facts when given, from [today].
 class _Draft {
+  /// A draft from [from]'s facts and [fromCountry] (a row opened from another), or a new one for [businessCountry].
   _Draft({required String businessCountry, required DateTime today, VatFilerProfile? from, String? fromCountry})
-    : country = fromCountry ?? (_filingCountries().contains(businessCountry) ? businessCountry : _filingCountries().first),
+    // a stored country is kept as stored, even one whose filing is no longer installed: the lookup shows it with its
+    // error and it is saved unchanged unless another is picked
+    : country = TextEditingController(text: fromCountry ?? _defaultFilingCountry(businessCountry)),
       validFrom = today,
       period = from?.period ?? '',
       role = from?.text(VatFilingFactKeys.declarantRole) ?? '',
@@ -87,7 +94,8 @@ class _Draft {
         _fFiscalCode: from?.text(VatFilingFactKeys.declarantFiscalCode) ?? '',
       });
 
-  String country;
+  /// The country lookup's text: the ISO code of the country whose returns the row files.
+  final TextEditingController country;
   DateTime validFrom;
   String period;
   String role;
@@ -96,8 +104,17 @@ class _Draft {
   bool cash;
   final FormControllers fields;
 
+  /// The code the lookup holds, as the server stores it.
+  String get countryCode => country.text.trim().toUpperCase();
+
   /// What the country's file asks beyond the tax office and the period.
-  Set<String> get asked => vatFilingOf(country)?.factsAsked ?? const <String>{};
+  Set<String> get asked => vatFilingOf(countryCode)?.factsAsked ?? const <String>{};
+
+  /// Releases the country lookup's and the fields' controllers when the sheet closes.
+  void dispose() {
+    country.dispose();
+    fields.dispose();
+  }
 
   VatFilerProfile read() {
     final asked = this.asked;
@@ -136,17 +153,15 @@ Widget _switch(String key, String title, {required bool value, required ValueCha
 /// The fields of the sheet for [d]'s country: the tax office and the period always, the country's own facts beside them.
 List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh) {
   final asked = d.asked;
-  final roles = vatFilingOf(d.country)?.factChoices['declarantRole'] ?? const <String>[];
+  final roles = vatFilingOf(d.countryCode)?.factChoices['declarantRole'] ?? const <String>[];
   return [
-    AppDropdownField<String>(
+    // only the installed filings are offered; a pick redraws the sheet, whose fields follow the country's file
+    CountryField(
       key: const ValueKey('vat-filer-country'),
+      controller: d.country,
       label: l10n.workspaceCountryLabel,
-      value: d.country,
-      items: [for (final c in _filingCountries()) (c, c)],
-      onChanged: (v) {
-        d.country = v ?? d.country;
-        refresh();
-      },
+      list: CountryList.filing,
+      onPicked: (_) => refresh(),
     ),
     AppDateField(
       key: const ValueKey('vat-filer-from'),
@@ -215,9 +230,9 @@ abstract final class _Editor {
         title: l10n.vatFilingProfileNewTitle,
         submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('vat-filer-save'),
-        onDispose: draft.fields.dispose,
+        onDispose: draft.dispose,
         onSubmit: () async {
-          final problem = await commands.save(workspaceId, countryCode: draft.country, facts: draft.read());
+          final problem = await commands.save(workspaceId, countryCode: draft.countryCode, facts: draft.read());
           ref.invalidate(vatFilingProfilesProvider(workspaceId));
           return problem == null ? null : _problemText(l10n, problem);
         },
