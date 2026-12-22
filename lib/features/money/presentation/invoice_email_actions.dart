@@ -121,6 +121,7 @@ class InvoiceEmailFlow {
           ref.read(invoiceMatchesProvider).value?[invoice.id],
           // #4892 — less what its credit notes took off.
           all: ref.read(invoicesProvider).requireValue,
+          matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
         ),
         dueOn: invoiceDueAt(ref, invoice),
       ),

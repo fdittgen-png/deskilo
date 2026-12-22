@@ -11348,6 +11348,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditMoveTitle => 'Move this payment';
 
   @override
+  String creditStoryCredited(String number, String amount) {
+    return 'Credit note $number: $amount';
+  }
+
+  @override
+  String creditStoryInvoice(String number) {
+    return 'For invoice $number';
+  }
+
+  @override
+  String creditStoryPaidBack(String amount) {
+    return '$amount paid back';
+  }
+
+  @override
+  String creditStoryPayBackWaits(String amount) {
+    return '$amount to pay back, waiting for a second approval';
+  }
+
+  @override
+  String creditStoryToPayBack(String amount) {
+    return '$amount to pay back';
+  }
+
+  @override
   String get customerAddressAdd => 'New address';
 
   @override
@@ -11589,6 +11614,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerPageStory => 'Story';
+
+  @override
+  String get customerPageYouOwe => 'You owe';
 
   @override
   String customerStatementAsOf(String date) {
@@ -24594,6 +24622,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Partially paid · remainder cancelled';
 
   @override
+  String get invoiceStatusSettledWithCredit =>
+      'Settled by payment and credit note';
+
+  @override
   String get invoiceStatusUnverified => 'Awaiting verification';
 
   @override
@@ -24807,6 +24839,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoicingCreditNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credit notes',
+      one: '1 credit note',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String invoicingCustomerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -24856,6 +24899,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicingEveryReminderSent => 'every reminder sent';
+
+  @override
+  String get invoicingFilterCreditNotes => 'Credit notes';
 
   @override
   String get invoicingFilterOpen => 'Open';
@@ -25090,6 +25136,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingStatusSecondApproval => 'Waits for a second approval';
 
   @override
+  String invoicingStatusSettled(String paid, String credited) {
+    return 'Settled: $paid paid, $credited credited';
+  }
+
+  @override
+  String get invoicingStatusTakenOff => 'Taken off the invoice';
+
+  @override
   String get invoicingStatusToMatch => 'Payment received · to match';
 
   @override
@@ -25175,6 +25229,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicingViewCustomers => 'Customers';
+
+  @override
+  String invoicingYouOwe(String amount) {
+    return 'You owe $amount';
+  }
 
   @override
   String get itemGroupAssignNone => 'No group';
@@ -25570,6 +25629,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get journeyClosedCredited => 'Fully credited — nothing to pay';
+
+  @override
   String journeyClosedPaid(String date) {
     return 'Paid on $date — closed';
   }
@@ -25592,6 +25654,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyClosedSettled =>
       'Regrouped into another invoice — that one is owed and chased';
+
+  @override
+  String get journeyClosedTakenOff =>
+      'Taken off the invoice — nothing to pay back';
+
+  @override
+  String get journeyClosedWithCredit =>
+      'Settled by payment and credit note — closed';
 
   @override
   String get journeyHowButton => 'How it works';

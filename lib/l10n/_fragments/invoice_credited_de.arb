@@ -1,0 +1,17 @@
+{
+  "invoiceStatusSettledWithCredit": "Durch Zahlung und Gutschrift ausgeglichen",
+  "invoicingStatusSettled": "Ausgeglichen: {paid} bezahlt, {credited} gutgeschrieben",
+  "invoicingStatusTakenOff": "Von der Rechnung abgezogen",
+  "journeyClosedWithCredit": "Durch Zahlung und Gutschrift ausgeglichen — abgeschlossen",
+  "journeyClosedCredited": "Vollständig gutgeschrieben — nichts zu zahlen",
+  "journeyClosedTakenOff": "Von der Rechnung abgezogen — nichts zurückzuzahlen",
+  "invoicingFilterCreditNotes": "Gutschriften",
+  "invoicingYouOwe": "Sie schulden {amount}",
+  "customerPageYouOwe": "Sie schulden",
+  "creditStoryCredited": "Gutschrift {number}: {amount}",
+  "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryToPayBack": "{amount} zurückzuzahlen",
+  "creditStoryPaidBack": "{amount} zurückgezahlt",
+  "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
+  "invoicingCreditNoteCount": "{count, plural, one{1 Gutschrift} other{{count} Gutschriften}}"
+}

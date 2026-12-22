@@ -193,7 +193,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw StateError('this invoice is on hold');
     }
     final match = _m.invoiceMatchesStore[invoiceId];
-    final due = invoiceBalanceOf(invoice, match, all: _m.invoices).remainingCents;
+    final due = invoiceBalanceOf(invoice, match, all: _m.invoices, matches: _m.invoiceMatchesStore).remainingCents;
     if (due <= 0 || match?.pending == true) {
       throw StateError('no collectible balance');
     }

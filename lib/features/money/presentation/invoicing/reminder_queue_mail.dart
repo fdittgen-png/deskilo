@@ -152,6 +152,7 @@ class ReminderQueueMail {
       _ref.read(invoiceMatchesProvider).value?[invoice.id],
       // #4892 — less what its credit notes took off.
       all: _ref.read(invoicesProvider).requireValue,
+      matches: _ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
     );
     final pdf = await buildReminderPdfFile(
       context,

@@ -1,0 +1,17 @@
+{
+  "invoiceStatusSettledWithCredit": "Soldée par paiement et avoir",
+  "invoicingStatusSettled": "Soldée : {paid} payés, {credited} crédités",
+  "invoicingStatusTakenOff": "Déduit de la facture",
+  "journeyClosedWithCredit": "Soldée par paiement et avoir — close",
+  "journeyClosedCredited": "Entièrement créditée — rien à payer",
+  "journeyClosedTakenOff": "Déduit de la facture — rien à rembourser",
+  "invoicingFilterCreditNotes": "Avoirs",
+  "invoicingYouOwe": "Vous devez {amount}",
+  "customerPageYouOwe": "Vous devez",
+  "creditStoryCredited": "Avoir {number} : {amount}",
+  "creditStoryInvoice": "Pour la facture {number}",
+  "creditStoryToPayBack": "{amount} à rembourser",
+  "creditStoryPaidBack": "{amount} remboursés",
+  "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
+  "invoicingCreditNoteCount": "{count, plural, one{{count} avoir} other{{count} avoirs}}"
+}

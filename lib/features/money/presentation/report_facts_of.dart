@@ -175,6 +175,7 @@ InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
       invoice,
       ref.read(invoiceMatchesProvider).value?[invoice.id],
       all: ref.read(invoicesProvider).requireValue,
+      matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
     );
 
 /// The setup guide's sample invoice: the current workspace, [seller] laid

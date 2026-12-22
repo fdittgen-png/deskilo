@@ -16,6 +16,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/status_chip.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../providers/bank_statement_providers.dart'
@@ -69,6 +70,23 @@ class InvoiceSummaryCard extends StatelessWidget {
   /// How a cancelled invoice ended, in place of the open amount's line.
   final Widget? closure;
 
+  /// The quiet line under the amount: paid in full, credited whole, or what
+  /// is open of which [total] and until when. Null where the status beside
+  /// the amount says it all: a credit note, or payment and credit together.
+  String? _under(AppLocalizations l, AppFormat format, String total) {
+    final r = receivable;
+    if (r.isCreditNote || r.settledWithCredit) return null;
+    if (r.stage == ReceivableStage.paid) return l.invoicePagePaidInFull;
+    if (r.stage == ReceivableStage.credited) return l.journeyClosedCredited;
+    final due = r.dueOn;
+    return due == null
+        ? l.invoicePageOpenOfUndated(total)
+        : l.invoicePageOpenOf(
+            total,
+            format.dates(DateShape.monthDay).format(due),
+          );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -77,9 +95,7 @@ class InvoiceSummaryCard extends StatelessWidget {
     final r = receivable;
     final money = format.moneyIn(r.currency);
     final status = invoiceStatusOf(r, today);
-    final paid = r.stage == ReceivableStage.paid;
-    final total = money.formatMinor(r.totalMinor.abs());
-    final due = r.dueOn;
+    final total = money.formatMinor(r.totalMinor);
     return KitCard(
       key: const ValueKey('invoice-page-summary'),
       child: Column(
@@ -93,9 +109,9 @@ class InvoiceSummaryCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                // What is still open while it is owed (or a refund owed); the
-                // document's total once its story has ended.
-                r.isOutstanding || r.stage == ReceivableStage.refundOwed
+                // What is still open while it is owed; the document's total
+                // once its story has ended, and of a credit note always.
+                r.isOutstanding
                     ? money.formatMinor(r.openMinor)
                     : total,
                 style: theme.textTheme.headlineMedium?.emphasised.copyWith(
@@ -110,17 +126,11 @@ class InvoiceSummaryCard extends StatelessWidget {
           ),
           ?closure,
           if (closure == null)
-            Text(
-              paid
-                  ? l.invoicePagePaidInFull
-                  : due == null
-                  ? l.invoicePageOpenOfUndated(total)
-                  : l.invoicePageOpenOf(
-                      total,
-                      format.dates(DateShape.monthDay).format(due),
-                    ),
-              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
-            ),
+            if (_under(l, format, total) case final under?)
+              Text(
+                under,
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+              ),
           // #4737 -- part of it already settled: what was, and what is still owed
           if (r.isOutstanding && r.openMinor > 0 && r.openMinor < r.totalMinor)
             Text(
@@ -363,17 +373,19 @@ class InvoiceMoreMenu extends ConsumerWidget {
   List<_Entry> _corrections(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final r = receivable;
-    final match = ref.watch(invoiceMatchesProvider).value?[invoice.id];
+    final matches = ref.watch(invoiceMatchesProvider).value;
+    final match = matches?[invoice.id];
+    final all = ref.watch(invoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&
         match == null &&
-        invoiceLifecycleOf(invoice, match) == InvoiceLifecycle.open;
+        invoiceLifecycleOf(invoice, match, all: all ?? const [], matches: matches ?? const {}) ==
+            InvoiceLifecycle.open;
     final partly = r?.stage == ReceivableStage.partlyPaid;
     // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
     // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
     // and Cancel stays as before: the server refuses a credited invoice in words.
-    final all = ref.watch(invoicesProvider).value;
     final credit = all != null &&
         ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
         creditableLines(invoice, all).isNotEmpty;

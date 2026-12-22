@@ -152,6 +152,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
       ref.read(invoiceMatchesProvider).value?[invoice.id],
       // #4892 — less what its credit notes took off.
       all: ref.read(invoicesProvider).requireValue,
+      matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
     );
     final message =
         l10n.invoiceReminderMessage(invoice.number, money.formatMinor(owed));

@@ -17215,6 +17215,36 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number}: {amount}'**
+  String creditStoryCredited(String number, String amount);
+
+  /// The credit note's story: the invoice it credits; number is the reference of the document
+  ///
+  /// In en, this message translates to:
+  /// **'For invoice {number}'**
+  String creditStoryInvoice(String number);
+
+  /// What was paid back on a credit note; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid back'**
+  String creditStoryPaidBack(String amount);
+
+  /// A refund recorded that awaits its second approval; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay back, waiting for a second approval'**
+  String creditStoryPayBackWaits(String amount);
+
+  /// What is still to be paid back on a credit note; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay back'**
+  String creditStoryToPayBack(String amount);
+
   /// the other addresses in a customer's record: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -17598,6 +17628,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Story'**
   String get customerPageStory;
+
+  /// The label above the amount the business owes the customer
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get customerPageYouOwe;
 
   /// #3673 customer statement: customerStatementAsOf
   ///
@@ -38267,6 +38303,12 @@ abstract class AppLocalizations {
   /// **'Partially paid · remainder cancelled'**
   String get invoiceStatusRemainderCancelled;
 
+  /// An invoice settled by its payment and its credit note together
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by payment and credit note'**
+  String get invoiceStatusSettledWithCredit;
+
   /// #4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed
   ///
   /// In en, this message translates to:
@@ -38597,6 +38639,12 @@ abstract class AppLocalizations {
   /// **'credit {amount}'**
   String invoicingCreditAmount(String amount);
 
+  /// How many credit notes the list shows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note} other{{count} credit notes}}'**
+  String invoicingCreditNoteCount(int count);
+
   /// #3587 how many customers
   ///
   /// In en, this message translates to:
@@ -38644,6 +38692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'every reminder sent'**
   String get invoicingEveryReminderSent;
+
+  /// The filter that shows the credit notes
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes'**
+  String get invoicingFilterCreditNotes;
 
   /// #3587 list filter
   ///
@@ -38975,6 +39029,18 @@ abstract class AppLocalizations {
   /// **'Waits for a second approval'**
   String get invoicingStatusSecondApproval;
 
+  /// The status of an invoice settled by payment and credit
+  ///
+  /// In en, this message translates to:
+  /// **'Settled: {paid} paid, {credited} credited'**
+  String invoicingStatusSettled(String paid, String credited);
+
+  /// A credit note that lowered what its invoice owes; nothing is paid back on it
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off the invoice'**
+  String get invoicingStatusTakenOff;
+
   /// #3587 status
   ///
   /// In en, this message translates to:
@@ -39088,6 +39154,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customers'**
   String get invoicingViewCustomers;
+
+  /// A customer the business owes money to, in the list of customers; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String invoicingYouOwe(String amount);
 
   /// #4361 G12 item groups: itemGroupAssignNone
   ///
@@ -39657,6 +39729,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}'**
   String journalWithoutIssuer(int count, String first);
 
+  /// The last step of an invoice its credit notes took back whole
+  ///
+  /// In en, this message translates to:
+  /// **'Fully credited — nothing to pay'**
+  String get journeyClosedCredited;
+
   /// Shown as a text in invoice journey view (money). Placeholders: {date} (String).
   ///
   /// In en, this message translates to:
@@ -39686,6 +39764,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Regrouped into another invoice — that one is owed and chased'**
   String get journeyClosedSettled;
+
+  /// A credit note taken off its invoice: no refund
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off the invoice — nothing to pay back'**
+  String get journeyClosedTakenOff;
+
+  /// The last step of an invoice settled by payment and credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by payment and credit note — closed'**
+  String get journeyClosedWithCredit;
 
   /// Shown as a button or chip label in invoice overview (money).
   ///

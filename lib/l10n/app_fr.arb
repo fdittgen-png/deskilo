@@ -6092,6 +6092,11 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Avoir {number} : {amount}",
+  "creditStoryInvoice": "Pour la facture {number}",
+  "creditStoryPaidBack": "{amount} remboursés",
+  "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
+  "creditStoryToPayBack": "{amount} à rembourser",
   "customerAddressAdd": "Nouvelle adresse",
   "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
   "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
@@ -6174,6 +6179,7 @@
   "customerPageNothingOwed": "Rien à payer",
   "customerPageOwes": "Doit",
   "customerPageStory": "Historique",
+  "customerPageYouOwe": "Vous devez",
   "customerStatementAsOf": "Pièces ouvertes au {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -13871,6 +13877,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Soldée par paiement et avoir",
   "invoiceStatusUnverified": "En attente de vérification",
   "invoiceSummaryOpen": "{count, plural, one{{count} en cours} other{{count} en cours}} · {amount} dus",
   "@invoiceSummaryOpen": {
@@ -14028,6 +14035,7 @@
     }
   },
   "invoicingCreditAmount": "avoir {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{{count} avoir} other{{count} avoirs}}",
   "invoicingCustomerCount": "{count, plural, one{{count} client} other{{count} clients}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14080,6 +14088,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Avoirs",
   "invoicingFilterOpen": "Ouvertes",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14351,6 +14360,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Soldée : {paid} payés, {credited} crédités",
+  "invoicingStatusTakenOff": "Déduit de la facture",
   "invoicingStatusToMatch": "Paiement reçu · à rapprocher",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14416,6 +14427,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Vous devez {amount}",
   "itemGroupAssignNone": "Aucun groupe",
   "itemGroupAssignTitle": "Groupe de {item}",
   "itemGroupClose": "Fermer",
@@ -14599,6 +14611,7 @@
   "journalSwissTaxCodes": "Ces groupes de taux n'ont pas de code TVA dans le référentiel fiscal ; rien n'a été écrit. Ajoutez d'abord leurs codes : {keys}",
   "journalUnreadableEntries": "{count, plural, one{Les livres contiennent {count} écriture que cette version de l'application ne connaît pas : rien n'est exporté. Mettez d'abord l'application à jour.} other{Les livres contiennent {count} écritures que cette version de l'application ne connaît pas : rien n'est exporté. Mettez d'abord l'application à jour.}}",
   "journalWithoutIssuer": "{count, plural, one{{count} document n’appartient à aucune adresse de votre entreprise : {first}. Rien n’a été écrit.} other{{count} documents n’appartiennent à aucune adresse de votre entreprise, le premier est {first}. Rien n’a été écrit.}}",
+  "journeyClosedCredited": "Entièrement créditée — rien à payer",
   "journeyClosedPaid": "Payée le {date} — close",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14632,6 +14645,8 @@
     }
   },
   "journeyClosedSettled": "Regroupée dans une autre facture — c'est celle-là qui est due et relancée",
+  "journeyClosedTakenOff": "Déduit de la facture — rien à rembourser",
+  "journeyClosedWithCredit": "Soldée par paiement et avoir — close",
   "journeyHowButton": "Comment ça marche",
   "journeyHowClosedMember": "Le mois se lit soldé et la facture reste lisible pour toujours : aperçu, PDF, partage.",
   "journeyHowClosedWorkspace": "Payée, reliquat annulé ou remboursée : la facture passe aux archives. Une facture fausse est marquée erronée et remplacée — avant paiement, jamais après.",

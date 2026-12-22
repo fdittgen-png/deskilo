@@ -215,7 +215,12 @@ class CustomerPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.sm,
         children: [
-          KitLabel(l.customerPageOwes),
+          // The label stands for every currency below it: each says for
+          // itself where the business is the one who owes.
+          if (owed.every((c) => c.$1.stillDueCents < 0) && owed.isNotEmpty)
+            KitLabel(l.customerPageYouOwe)
+          else
+            KitLabel(l.customerPageOwes),
           if (owed.isEmpty && statement != null)
             Text(
               l.customerPageNothingOwed,
@@ -224,7 +229,9 @@ class CustomerPage extends StatelessWidget {
             ),
           for (final (o, buckets) in owed) ...[
             Text(
-              format.moneyIn(o.currency).formatMinor(o.stillDueCents),
+              o.stillDueCents < 0 && owed.any((c) => c.$1.stillDueCents >= 0)
+                  ? l.invoicingYouOwe(format.moneyIn(o.currency).formatMinor(-o.stillDueCents))
+                  : format.moneyIn(o.currency).formatMinor(o.stillDueCents.abs()),
               key: ValueKey('customer-page-owed-${o.currency}'),
               style: theme.textTheme.headlineMedium?.emphasised.copyWith(
                 fontFeatures: const [FontFeature.tabularFigures()],
@@ -364,14 +371,18 @@ class CustomerPage extends StatelessWidget {
       key: ValueKey('customer-page-invoice-${r.invoiceId}'),
       title: r.number,
       caption: Text(
-        r.dueOn == null
+        r.isCreditNote
+            ? l.acctKindCreditNote
+            : r.dueOn == null
             ? ''
             : l.invoicingDueOn(invoicingDay(format, r.dueOn!, today)),
       ),
       amount: format
           .moneyIn(r.currency)
           .formatMinor(
-            r.stage == ReceivableStage.paid ? r.totalMinor : r.openMinor,
+            r.isCreditNote || r.stage == ReceivableStage.paid
+                ? r.totalMinor
+                : r.openMinor,
           ),
       trailing: StatusChip(
         label: statusWordsOf(l, format, r, status, today),
@@ -394,7 +405,15 @@ class CustomerPage extends StatelessWidget {
       for (final r in mine) ...[
         (
           r.issuedOn,
-          (text: l.customerStoryIssued(r.number), when: day(r.issuedOn)),
+          (
+            text: r.isCreditNote
+                ? l.creditStoryCredited(
+                    r.number,
+                    format.moneyIn(r.currency).formatMinor(r.totalMinor),
+                  )
+                : l.customerStoryIssued(r.number),
+            when: day(r.issuedOn),
+          ),
         ),
         if (r.remindersSent > 0)
           (
