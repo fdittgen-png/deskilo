@@ -14,7 +14,6 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
-import 'package:deskilo/features/money/domain/order_discount.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
@@ -263,7 +262,7 @@ void main() {
             'ordered_on': '2026-11-16',
             'status': 'confirmed',
             'header': header,
-            'lines': [
+            'lines': const [
               {
                 'label': 'Mugs',
                 'supply': 'goods',
@@ -280,7 +279,7 @@ void main() {
                 },
               },
             ],
-            'line_prices': {
+            'line_prices': const {
               'l-1': {'source': 'order_discount', 'list_unit_price': '10', 'discount_percent': '5', 'negotiated_unit_price': '8.5'},
             },
           },
