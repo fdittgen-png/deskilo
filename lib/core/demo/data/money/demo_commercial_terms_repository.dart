@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/commercial_terms_repository.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/package.dart';
@@ -9,6 +8,7 @@ import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../text/collation.dart';
+import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
@@ -256,3 +256,28 @@ List<ServiceItem> demoShopServices(String workspaceId) => [
       // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
       ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true),
 ];
+
+/// What waits of a price deal ends with its request [e]: it applies when
+/// [accepted], and is dropped otherwise.
+void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
+  final held = e.type == EventType.priceNegotiation ? money.negotiations[e.subjectMemberId] : null;
+  final deal = held?.pending;
+  if (held == null || deal == null) return;
+  money.negotiations[e.subjectMemberId] = PriceNegotiation(
+    defaultFeeCents: held.defaultFeeCents,
+    defaultOverageFeeCents: held.defaultOverageFeeCents,
+    active: !accepted
+        ? held.active
+        : NegotiationDeal(
+            feeCents: deal.feeCents,
+            overageFeeCents: deal.overageFeeCents,
+            discountPercent: deal.discountPercent,
+            note: deal.note,
+            validFrom: deal.validFrom,
+            status: 'active',
+            subscriptionPct: deal.subscriptionPct,
+            previousSubscriptionPct: deal.previousSubscriptionPct,
+            items: deal.items,
+          ),
+  );
+}

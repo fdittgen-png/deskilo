@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/decision_waits_labels.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
@@ -17,11 +19,10 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/presentation/own_decision_words.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/request_waits_from_json.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
+import '../event_lines.dart';
 import '../request_proposal_words.dart';
 
 /// The waiting record of [event]; nothing for a request that is decided.
@@ -168,11 +169,11 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     if (!_event.isPending) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
-    final currency = appFormatOf(context).moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode);
+    final currency = appFormatOf(context).moneyIn(ref.watch(requestReaderProvider).currency);
     final overview = ref.watch(decisionOverviewProvider);
     final waits = overview.value?.requests[_event.id];
-    final me = ref.watch(myMemberProvider).value;
-    final mine = me != null && me.id == _event.actorMemberId;
+    final me = ref.watch(requestReaderProvider);
+    final mine = me.memberId == _event.actorMemberId;
     final ownAlone = mine && me.isOwner && (waits?.alone ?? false);
     final proposal = requestProposalText(l10n, _event, currency, format);
     final lines = [
@@ -211,6 +212,46 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// The waiting record of the price deal proposed for [memberId], on the member's prices and in the proposal sheet;
+/// nothing while no request for one is in the feed the reader receives.
+class WaitingPriceDeal extends ConsumerWidget {
+  const WaitingPriceDeal({
+    required this.memberId,
+    required this.currency,
+    this.proposed = true,
+    this.onDone,
+    super.key,
+  });
+
+  final String memberId;
+  final MoneyFormat currency;
+
+  /// Whether the member's prices, as read, have a deal that waits; without one there is no request to look for.
+  final bool proposed;
+
+  /// Called once the request was taken back or decided here.
+  final VoidCallback? onDone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!proposed) return const SizedBox.shrink();
+    // the page has said that prices wait: a feed that cannot be read adds nothing to it
+    final event = ref
+        .watch(eventsProvider)
+        .value
+        ?.where((e) => e.isPending && e.type == EventType.priceNegotiation && e.subjectMemberId == memberId)
+        .firstOrNull;
+    if (event == null) return const SizedBox.shrink();
+    final names = ref.watch(eventNamesProvider).value ?? const {}; // empty-ok: a name not read is said as unknown
+    return WaitingRequest(
+      event: event,
+      line: eventLine(context.l10n, event, names, const {}, currency, format: ref.watch(appFormatProvider)),
+      showSince: true,
+      onDone: onDone,
     );
   }
 }

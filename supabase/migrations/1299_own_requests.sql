@@ -36,6 +36,7 @@ returns jsonb language sql stable security definer set search_path = public as $
 $fn$;
 revoke execute on function public.decision_people_json(uuid[]) from public, anon, authenticated;
 
+-- restates 1295
 -- For whom a decision that asks for a right waits, as {who, more}. The names are the ones every member reads in the
 -- directory.
 create or replace function public.decision_waits_for(p_workspace_id uuid, p_permission text, p_except uuid,

@@ -12,7 +12,6 @@
 // named in the audit.
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
-import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -82,12 +81,12 @@ void wireDecisionEffects(
   }
 
   // a proposal taken back ends as a refused one does
-  events.onWithdrawn = (e) => _endDeal(e, money, accepted: false);
+  events.onWithdrawn = (e) => endDemoDeal(e, money, accepted: false);
 
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 
   events.onDecided = (e, {required accepted}) async {
-    _endDeal(e, money, accepted: accepted);
+    endDemoDeal(e, money, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
@@ -125,31 +124,6 @@ void wireDecisionEffects(
         break;
     }
   };
-}
-
-/// What waits of a price deal ends with its request [e]: it applies when
-/// [accepted], and is dropped otherwise.
-void _endDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
-  final held = e.type == EventType.priceNegotiation ? money.negotiations[e.subjectMemberId] : null;
-  final deal = held?.pending;
-  if (held == null || deal == null) return;
-  money.negotiations[e.subjectMemberId] = PriceNegotiation(
-    defaultFeeCents: held.defaultFeeCents,
-    defaultOverageFeeCents: held.defaultOverageFeeCents,
-    active: !accepted
-        ? held.active
-        : NegotiationDeal(
-            feeCents: deal.feeCents,
-            overageFeeCents: deal.overageFeeCents,
-            discountPercent: deal.discountPercent,
-            note: deal.note,
-            validFrom: deal.validFrom,
-            status: 'active',
-            subscriptionPct: deal.subscriptionPct,
-            previousSubscriptionPct: deal.previousSubscriptionPct,
-            items: deal.items,
-          ),
-  );
 }
 
 /// An expense's ledger note: its own, else the supply it names.

@@ -6,10 +6,9 @@
 // event repository asks it with the persona's effective permissions, so an
 // administrator whose matrix lacks viewFinances and issueInvoices reads
 // nobody else's payment there either.
-import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 
+import '../seed/demo_flags.dart';
 import 'event_repository.dart';
 import 'workspace_repository.dart';
 import 'workspace_roles_repository.dart';
@@ -17,7 +16,7 @@ import 'workspace_roles_repository.dart';
 /// The acting member's effective permissions in the space [workspaceId]:
 /// the matrix of their role and, while customRoles is on, what the space's
 /// own roles grant them (has_permission_raw, 0247).
-Set<WorkspacePermission> Function() demoViewerPermissions(
+Set<WorkspacePermission> Function() _viewerPermissions(
   FakeWorkspaceRepository space,
   FakeWorkspaceRoles roles,
   String workspaceId,
@@ -38,9 +37,9 @@ void wireEventPeople(
   String workspaceId,
   String Function() actor,
 ) {
-  Workspace? workspace() => space.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  workspace() => space.workspaces.where((w) => w.id == workspaceId).firstOrNull;
   events
-    ..viewerPermissions = demoViewerPermissions(space, roles, workspaceId, actor)
+    ..viewerPermissions = _viewerPermissions(space, roles, workspaceId, actor)
     ..people = (() => [
       for (final m in [space.myMember, ...space.otherMembers])
         (
@@ -49,12 +48,7 @@ void wireEventPeople(
           rights: effectivePermissions(m, workspace(), custom: roles.grantedTo(m.id)),
         ),
     ])
-    ..purchasesOn = () => switch (workspace()) {
-      final Workspace w => effectiveFeatures(
-        resolveEnabledFeatures(w.featureFlags),
-      ).contains(WorkspaceFeature.purchases),
-      null => false,
-    };
+    ..purchasesOn = (() => demoKeepsPurchases(workspace()?.featureFlags ?? const {}));
 }
 
 /// Who reads an event of each type beyond the person who asked and the person it is about, as the server's

@@ -13,13 +13,12 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../data/supabase_event_repository.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
-import '../domain/request_waits_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 
 // #3587 — a decision on an event, for the screens that already read events
 // through these providers (the invoice page confirms a declared payment).
-export '../application/decide_event.dart' show decideEvent, decideEventAndRead, answerEvent, withdrawEvent;
+export '../application/decide_event.dart' show answerEvent, decideEvent, decideEventAndRead, withdrawEvent;
 
 part 'event_providers.g.dart';
 
@@ -192,6 +191,16 @@ void _invalidateTables(WidgetRef ref, List<String> tables) {
 /// The sources of names the features add to the feed's map (each reads what it needs from the
 /// [Ref]), wired by the app; none until it does.
 final eventNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(Ref ref)>>((ref) => const []);
+
+/// Who reads the requests, and the currency of the business they are about.
+final requestReaderProvider = Provider.autoDispose<({String? memberId, bool isOwner, String? currency})>((ref) {
+  final me = ref.watch(myMemberProvider).value;
+  return (
+    memberId: me?.id,
+    isOwner: me?.isOwner ?? false,
+    currency: ref.watch(currentWorkspaceProvider).value?.currencyCode,
+  );
+});
 
 /// Member names, plus what the wired sources add.
 final eventNamesProvider = FutureProvider<Map<String, String>>((ref) async {

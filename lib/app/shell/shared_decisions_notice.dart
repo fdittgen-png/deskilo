@@ -2,14 +2,13 @@
 //
 // Somebody who approved the bills alone is no longer alone: said once, when a second person gets the right while the app
 // is open. Nothing is asked, and nobody is told who was not deciding alone before.
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/codes/decision_waits.dart';
+import '../../core/l10n/decision_waits_labels.dart';
 import '../../core/privacy/recording_providers.dart';
 import '../../core/ui/app_snack.dart';
 import '../../features/events/providers/event_providers.dart';
-import '../../features/money/domain/own_decision.dart';
-import '../../features/money/presentation/own_decision_words.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -18,8 +17,7 @@ import '../../l10n/app_localizations.dart';
 
 /// Who else approves the bills of the active business, for a reader who approves them; null for everybody else, and
 /// where the business keeps no purchases. Read again when the members or their roles change.
-@visibleForTesting
-final billPartnersProvider = FutureProvider.autoDispose<({String workspaceId, DecisionWaits others})?>((ref) async {
+final _billPartnersProvider = FutureProvider.autoDispose<({String workspaceId, DecisionWaits others})?>((ref) async {
   final repository = ref.watch(eventRepositoryProvider);
   final approves =
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.approveExpenses) &&
@@ -39,7 +37,7 @@ final billPartnersProvider = FutureProvider.autoDispose<({String workspaceId, De
 
 /// Watched from the shell's build: the first person who approves bills beside the reader is named once.
 void watchSharedDecisions(WidgetRef ref, AppLocalizations l10n) {
-  ref.listen(billPartnersProvider, (previous, next) {
+  ref.listen(_billPartnersProvider, (previous, next) {
     final before = previous?.value;
     final now = next.value;
     if (next.isLoading || before == null || now == null || !ref.context.mounted) return;

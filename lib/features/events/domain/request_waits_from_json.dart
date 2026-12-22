@@ -5,7 +5,7 @@
 // on every write; what is read here only says what a page may offer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
-import '../../money/domain/own_decision.dart' show DecisionWaits, decisionWaitsOf, noDecisionWaits;
+import '../../../core/codes/decision_waits.dart';
 
 /// What the reader may know of one waiting request.
 class RequestWaits {

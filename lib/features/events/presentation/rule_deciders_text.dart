@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Who can decide now under an approval rule, as one line of its card.
+import '../../../core/l10n/decision_waits_labels.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../money/presentation/own_decision_words.dart';
 import '../domain/rule_reach.dart';
 import '../domain/validation_policy.dart';
 

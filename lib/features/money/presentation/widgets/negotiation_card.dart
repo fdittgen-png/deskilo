@@ -17,11 +17,11 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../events/presentation/widgets/waiting_request.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
-import 'negotiation_waiting.dart';
 
 /// #739 — the member's own prices against the workspace tariff, on the
 /// Documents face: what everyone pays, what I pay, since when — and who
@@ -121,7 +121,7 @@ class NegotiationCard extends ConsumerWidget {
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-            NegotiationWaiting(memberId: memberId, currency: currency, proposed: pending != null),
+            WaitingPriceDeal(memberId: memberId, currency: currency, proposed: pending != null),
             const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(builder: (context, constraints) => compact(constraints)
                 ? const SizedBox.shrink() : Row(children: [
@@ -283,7 +283,7 @@ Future<void> showPriceNegotiationSheet(
             Text(l10n.negotiationPending, key: const ValueKey('negotiation-sheet-pending'),
               style: TextStyle(color: Theme.of(sheetContext).colorScheme.error)),
             // what this sheet read is over once the request is: it closes
-            NegotiationWaiting(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
+            WaitingPriceDeal(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
           ],
           const SizedBox(height: AppSpacing.md),
           AppDropdownField<int?>(
