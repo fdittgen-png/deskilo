@@ -35,12 +35,19 @@ $f$;
 revoke execute on function pg_temp.anchor_replace(text, text, text) from public;
 
 -- ── 1. who issues, and through which connection ─────────────────────────────────────────────────────────────────────
--- The channel a country's law names; null where the app knows none.
+-- The country a channel belongs to, as the acceptance recorder's trigger names it.
+create function public.national_channel_country(p_channel text)
+returns text language sql immutable set search_path = public as $fn$
+  select case p_channel when 'it_sdi' then 'IT' when 'es_verifactu' then 'ES'
+                        when 'pl_ksef' then 'PL' when 'ro_efactura' then 'RO' end
+$fn$;
+revoke execute on function public.national_channel_country(text) from public, anon, authenticated;
+
+-- The channel of a country; null where the app knows none.
 create function public.national_channel_of(p_country text)
 returns text language sql immutable set search_path = public as $fn$
-  select case upper(btrim(coalesce(p_country, '')))
-           when 'IT' then 'it_sdi' when 'ES' then 'es_verifactu'
-           when 'PL' then 'pl_ksef' when 'RO' then 'ro_efactura' end
+  select c.channel from unnest(array['it_sdi', 'es_verifactu', 'pl_ksef', 'ro_efactura']) c(channel)
+   where public.national_channel_country(c.channel) = upper(btrim(coalesce(p_country, '')))
 $fn$;
 revoke execute on function public.national_channel_of(text) from public, anon, authenticated;
 

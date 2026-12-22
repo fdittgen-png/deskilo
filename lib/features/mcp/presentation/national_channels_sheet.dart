@@ -16,7 +16,6 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
-import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
@@ -26,13 +25,12 @@ import 'widgets/second_factor_sheet.dart';
 /// Longest reference the server keeps: a reference fits, a key does not.
 const _referenceMax = 100;
 
-/// Opens the operator's national channels as a full-height sheet.
-Future<void> showNationalChannelsSheet(BuildContext context) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  builder: (_) => const NationalChannelsScreen(),
-);
+/// The form's reference field, by its key.
+const _referenceField = 'reference';
+
+/// Opens the operator's national channels as a task.
+Future<void> showNationalChannelsSheet(BuildContext context) =>
+    showTask<void>(context, size: TaskSize.standard, builder: (_) => const NationalChannelsScreen());
 
 /// The issuers of the installation and where live issuing stands for each.
 @visibleForTesting
@@ -137,7 +135,7 @@ Future<bool> showNationalChannelForm(
   required VoidCallback onSaved,
 }) {
   final l10n = context.l10n;
-  final fields = FormControllers({'reference': ''});
+  final fields = FormControllers({_referenceField: ''});
   DateTime? day;
   return showAppFormSheet(
     context,
@@ -147,14 +145,14 @@ Future<bool> showNationalChannelForm(
       submitKey: const ValueKey('national-channel-save'),
       onDispose: fields.dispose,
       validate: () => {
-        if (fields.text('reference').trim().isEmpty) 'reference': l10n.nationalChannelsReferenceNeeded,
+        if (fields.text(_referenceField).trim().isEmpty) _referenceField: l10n.nationalChannelsReferenceNeeded,
         if (day == null) 'day': l10n.nationalChannelsDayNeeded,
       },
       onSubmit: () => guardSave(
         domain: 'instance',
         message: 'national channel authorisation record failed',
         action: () async {
-          await channels.authorise(issuer, reference: fields.text('reference'), authorisedOn: day!);
+          await channels.authorise(issuer, reference: fields.text(_referenceField), authorisedOn: day!);
           onSaved();
         },
         problem: (error) => knownRefusalText(l10n, error) ?? l10n.nationalChannelsNotSaved,
@@ -164,8 +162,8 @@ Future<bool> showNationalChannelForm(
         const FormGap(),
         AppTextField(
           key: const ValueKey('national-channel-reference'),
-          controller: fields['reference'],
-          fieldKey: 'reference',
+          controller: fields[_referenceField],
+          fieldKey: _referenceField,
           label: l10n.nationalChannelsReference,
           helper: l10n.nationalChannelsReferenceHelper,
           maxLength: _referenceMax,
