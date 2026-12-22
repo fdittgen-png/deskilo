@@ -5,7 +5,6 @@
 // The rules are checked before anything is sent; what the server refuses is said
 // in the sheet, which stays open.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
