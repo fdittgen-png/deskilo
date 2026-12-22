@@ -26839,6 +26839,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'the quotation line it came from, which cannot change';
 
   @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (list price $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'line $line: $saved, no longer configured';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (list price $list, less $percent)';
+  }
+
+  @override
+  String get linePriceList => 'List price';
+
+  @override
+  String get linePriceManual => 'Price entered by hand';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'line $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Negotiated price';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Negotiated discount';
+
+  @override
+  String get linePriceNone => 'No configured price';
+
+  @override
+  String get linePriceNothingToTake =>
+      'No price is configured for this item in this unit and currency.';
+
+  @override
+  String get linePricePromo => 'Promotion price';
+
+  @override
+  String get linePriceReset => 'Use the configured price';
+
+  @override
+  String get linePriceUnread =>
+      'The configured price could not be read. Try again.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'List price it replaced: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Agreed with the customer since $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Price used: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Configured prices changed since the draft was saved ($lines). Open the draft and save it to take the new prices, then try again.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Draft saved with the configured prices, which changed: $lines. Check them before you go on.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Draft saved, but its prices could not be read back. Save it again before you go on.';
+
+  @override
   String get lineUnitAddConversion => 'Add a conversion…';
 
   @override

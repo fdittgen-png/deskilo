@@ -24,6 +24,7 @@ import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import 'document_terms_field.dart';
 import 'line_facts.dart';
+import 'line_pricing.dart';
 import 'numbered_lines.dart';
 import 'standalone_line_form.dart';
 
@@ -154,6 +155,7 @@ class DocumentComposer extends ConsumerWidget {
     this.customerOverride,
     this.lineFacts,
     this.lineFields,
+    this.pricing,
     this.dateField,
   });
 
@@ -190,6 +192,9 @@ class DocumentComposer extends ConsumerWidget {
   /// The fields a screen adds to line [index] (an order line's day wanted), shown under its number and facts; null:
   /// none.
   final Widget? Function(int index, StandaloneLineForm line)? lineFields;
+
+  /// The configured prices of the lines of a quotation or an order; null on an invoice, whose lines have none.
+  final LinePricing? pricing;
 
   /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
   /// none.
@@ -313,6 +318,7 @@ class DocumentComposer extends ConsumerWidget {
             pieces: namesPieces,
             units: units,
             workspaceId: workspaceId,
+            pricing: pricing,
             enabled: !locked,
             onChanged: onChanged,
             onRemove: draft.lines.length > 1

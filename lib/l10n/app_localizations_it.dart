@@ -27074,6 +27074,84 @@ class AppLocalizationsIt extends AppLocalizations {
       'la riga del preventivo da cui proviene, che non può cambiare';
 
   @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (prezzo di listino $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'riga $line: $saved, non più configurato';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (prezzo di listino $list, meno $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Prezzo di listino';
+
+  @override
+  String get linePriceManual => 'Prezzo inserito a mano';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'riga $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Prezzo negoziato';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Sconto negoziato';
+
+  @override
+  String get linePriceNone => 'Nessun prezzo configurato';
+
+  @override
+  String get linePriceNothingToTake =>
+      'Nessun prezzo è configurato per questo articolo in questa unità e valuta.';
+
+  @override
+  String get linePricePromo => 'Prezzo promozionale';
+
+  @override
+  String get linePriceReset => 'Usa il prezzo configurato';
+
+  @override
+  String get linePriceUnread =>
+      'Impossibile leggere il prezzo configurato. Riprovare.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Prezzo di listino sostituito: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Concordato con il cliente dal $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Prezzo applicato: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Alcuni prezzi configurati sono cambiati da quando la bozza è stata salvata ($lines). Aprire la bozza e salvarla per riprendere i nuovi prezzi, poi riprovare.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Bozza salvata con i prezzi configurati, che sono cambiati: $lines. Controllarli prima di continuare.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
+
+  @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
 
   @override

@@ -16,6 +16,8 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_quote.dart';
 import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
+import '../standalone/line_facts.dart';
+import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import 'quote_decision_sheet.dart';
 import 'quote_text.dart';
 
@@ -140,6 +142,16 @@ class QuoteLinesCard extends StatelessWidget {
                       Text(
                         quoteLineText(l10n, appFormatOf(context), line, shown.totals?.currency ?? appFormatOf(context).currencyCode),
                         style: quiet,
+                      ),
+                      // where the price comes from, kept beside a sent revision's frozen line
+                      LineFactsArea(
+                        facts: savedLinePriceFacts(
+                          l10n,
+                          appFormatOf(context),
+                          line,
+                          currency: shown.totals?.currency ?? appFormatOf(context).currencyCode,
+                          key: 'quote-line-$i-price-source',
+                        ),
                       ),
                     ],
                   ),

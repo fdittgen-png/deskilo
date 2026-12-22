@@ -27155,6 +27155,84 @@ class AppLocalizationsFr extends AppLocalizations {
       'la ligne du devis dont elle provient, qui ne peut pas changer';
 
   @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (prix catalogue $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'ligne $line : $saved, plus configuré';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (prix catalogue $list, moins $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Prix catalogue';
+
+  @override
+  String get linePriceManual => 'Prix saisi à la main';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'ligne $line : $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Prix négocié';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Remise négociée';
+
+  @override
+  String get linePriceNone => 'Aucun prix configuré';
+
+  @override
+  String get linePriceNothingToTake =>
+      'Aucun prix n\'est configuré pour cet article dans cette unité et cette devise.';
+
+  @override
+  String get linePricePromo => 'Prix promotionnel';
+
+  @override
+  String get linePriceReset => 'Reprendre le prix configuré';
+
+  @override
+  String get linePriceUnread =>
+      'Le prix configuré n\'a pas pu être lu. Réessayez.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Prix catalogue remplacé : $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Convenu avec le client depuis le $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Prix appliqué : $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Des prix configurés ont changé depuis l\'enregistrement du brouillon ($lines). Ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux prix, puis réessayez.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Brouillon enregistré avec les prix configurés, qui ont changé : $lines. Vérifiez-les avant de continuer.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
+
+  @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
 
   @override

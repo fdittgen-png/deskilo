@@ -27117,6 +27117,84 @@ class AppLocalizationsDe extends AppLocalizations {
       'die Angebotsposition, aus der sie stammt und die sich nicht ändern kann';
 
   @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (Listenpreis $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'Position $line: $saved, nicht mehr hinterlegt';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (Listenpreis $list, abzüglich $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Listenpreis';
+
+  @override
+  String get linePriceManual => 'Preis von Hand eingegeben';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'Position $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Verhandelter Preis';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Verhandelter Rabatt';
+
+  @override
+  String get linePriceNone => 'Kein Preis hinterlegt';
+
+  @override
+  String get linePriceNothingToTake =>
+      'Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.';
+
+  @override
+  String get linePricePromo => 'Aktionspreis';
+
+  @override
+  String get linePriceReset => 'Hinterlegten Preis übernehmen';
+
+  @override
+  String get linePriceUnread =>
+      'Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Ersetzter Listenpreis: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Mit dem Kunden vereinbart seit $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Verwendeter Preis: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Hinterlegte Preise haben sich seit dem Speichern des Entwurfs geändert ($lines). Öffnen Sie den Entwurf und speichern Sie ihn, um die neuen Preise zu übernehmen, und versuchen Sie es dann erneut.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Entwurf mit den hinterlegten Preisen gespeichert, die sich geändert haben: $lines. Prüfen Sie sie, bevor Sie fortfahren.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
+
+  @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
 
   @override

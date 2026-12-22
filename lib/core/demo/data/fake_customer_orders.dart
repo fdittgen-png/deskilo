@@ -12,6 +12,7 @@
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_document_dates.dart';
+import 'demo_line_prices.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
@@ -19,7 +20,7 @@ import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
-import 'quotes/demo_quotes_domain.dart' show StandaloneDraft, StandaloneInvoiceCommands;
+import 'quotes/demo_quotes_domain.dart' show LinePriceReader, StandaloneDraft, StandaloneInvoiceCommands;
 
 export 'fake_customer_order_rows.dart' show DemoOrderKind;
 export 'fake_customer_order_seams.dart';
@@ -81,6 +82,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced =
       (_, _, _) {};
   int _invoice = 950;
+
+  /// The configured prices of the space; unset (the widget tests), nothing is configured and a price stays as sent.
+  LinePriceReader? linePrices;
 
   /// #4880 -- when set (the Demo always sets it), an order is invoiced through the space's own money, as every other
   /// invoice; unset, the money-less widget tests read a placeholder invoice.
@@ -219,6 +223,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     delivered: _delivered.contains(o.id),
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
+    // the order names no space of its own: a line's quote and the order returned are read in the space that holds it
+    acceptedLines: (r) => demoAcceptedLines(r.lines, _priced(_spaceOf(o), o, r)),
   );
 
   @override
@@ -295,13 +301,19 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           (src.status == OrderStatus.confirmed || src.status == OrderStatus.invoiced),
       null => false,
     });
+    // as the server: the order's day wanted replaces its lines' days, and each line takes its configured price
+    final priced = await demoLinesPriced(
+      linePrices,
+      sent: demoLinesDated(_withIds(input.lines), wanted, on),
+      stored: rev.lines,
+      document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency),
+    );
     rev
       ..orderedOn = on
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
-      // as the server: the order's day wanted replaces its lines' days
-      ..lines = demoLinesDated(_withIds(input.lines), wanted, on)
+      ..lines = priced
       // as the server: a line keeps the quote line it came from by its identity
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
@@ -319,6 +331,33 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     }
     return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version);
   }
+
+  /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
+  /// customer accepted a line made from a quote at the quote's price, a return takes a line back at its order's, and an
+  /// amendment keeps the prices of the revision in force.
+  DemoPricedDocument _priced(
+    String workspaceId,
+    DemoOrderRow o,
+    DemoOrderRevision rev, {
+    DateTime? on,
+    String? currency,
+  }) => (
+    workspaceId: workspaceId,
+    memberId: o.subjectId,
+    on: on ?? rev.orderedOn,
+    currency: currency ?? rev.header['currency'] as String?,
+    acceptedOf: (line) => switch ((rev.origins[line.lineId], o.kind.returnsOrderId)) {
+      (final origin?, _) =>
+        quoteOf(workspaceId, '${origin['id']}')?.lines.where((q) => q.lineId == origin['line_id']).firstOrNull,
+      (null, final returned?) => linesInForce(workspaceId, returned).where((l) => l.lineId == line.lineId).firstOrNull,
+      _ => null,
+    },
+    inForce: o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull?.lines ?? const [],
+  );
+
+  /// The space that holds the order [o].
+  String _spaceOf(DemoOrderRow o) =>
+      _byWorkspace.entries.firstWhere((e) => e.value.byId(o.id) != null).key;
 
   /// Refuses a requested date before the order's day or past the longest wait after it, as the server does.
   static void _checkRequestedOn(DateTime on, DateTime? wanted) {
@@ -358,6 +397,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     if (rev.lines.isEmpty || rev.lines.any((l) => l.description.isEmpty || l.quantity.isEmpty || l.unitPrice.isEmpty)) {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1']);
     }
+    // as the server: a configured price that moved since the draft was saved is seen before it is binding
+    final moved = await demoPricesMoved(linePrices, rev.lines, document: _priced(workspaceId, o, rev));
+    if (moved.isNotEmpty) throw OrderRefusal(OrderRefusalKind.pricesChanged, missing: moved);
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }

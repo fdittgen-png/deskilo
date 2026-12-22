@@ -27025,6 +27025,84 @@ class AppLocalizationsEs extends AppLocalizations {
       'la línea del presupuesto de la que procede, que no puede cambiar';
 
   @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (precio de lista $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'línea $line: $saved, ya no está configurado';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (precio de lista $list, menos $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Precio de lista';
+
+  @override
+  String get linePriceManual => 'Precio introducido a mano';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'línea $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Precio negociado';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Descuento negociado';
+
+  @override
+  String get linePriceNone => 'Sin precio configurado';
+
+  @override
+  String get linePriceNothingToTake =>
+      'No hay ningún precio configurado para este artículo en esta unidad y moneda.';
+
+  @override
+  String get linePricePromo => 'Precio de promoción';
+
+  @override
+  String get linePriceReset => 'Usar el precio configurado';
+
+  @override
+  String get linePriceUnread =>
+      'No se pudo leer el precio configurado. Inténtelo de nuevo.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Precio de lista sustituido: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Acordado con el cliente desde el $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Precio aplicado: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Algunos precios configurados han cambiado desde que se guardó el borrador ($lines). Abra el borrador y guárdelo para tomar los nuevos precios; después, inténtelo de nuevo.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Borrador guardado con los precios configurados, que han cambiado: $lines. Compruébelos antes de continuar.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Borrador guardado, pero no se pudieron volver a leer sus precios. Guárdelo de nuevo antes de continuar.';
+
+  @override
   String get lineUnitAddConversion => 'Añadir una conversión…';
 
   @override
