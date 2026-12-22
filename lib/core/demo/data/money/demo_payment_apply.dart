@@ -143,6 +143,15 @@ int demoSettled(DemoMoney m, Invoice invoice) {
   return credited + paid - demoKeptCredit(m, invoice.id);
 }
 
+/// Whether a confirmed payment and the credit notes of [invoice] settle it together, as `invoice_settled_by_payment`: one
+/// its credit notes cover alone was taken back, and a part paid on it buys nothing.
+bool demoSettledByPayment(DemoMoney m, Invoice invoice) {
+  final match = m.invoiceMatchesStore[invoice.id];
+  if (match == null || match.pending || match.paidCents <= 0) return false;
+  final credited = _creditNotesOf(m, invoice).fold(0, (sum, c) => sum - c.totalCents);
+  return demoSettled(m, invoice) >= invoice.totalCents && credited < invoice.totalCents;
+}
+
 /// What the payments of invoice [invoiceId] left as a credit on the account, of the credits made [before] an instant.
 int demoKeptCredit(DemoMoney m, String invoiceId, {bool Function(DateTime at)? before}) => m.ledger
     .where((e) => m.creditsMade[e.id]?.invoiceId == invoiceId && (before == null || before(e.createdAt)))

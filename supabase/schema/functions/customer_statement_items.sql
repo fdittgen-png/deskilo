@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.customer_statement_items(p_workspace_id uuid, 
  SET search_path TO 'public'
 AS $function$
     with docs as (
-      select i.id, i.number, i.currency, i.issued_at, i.total_cents,
+      select i.id, i.number, i.currency, i.issued_at, i.total_cents, i.credit_of_invoice_id,
              (select mt.due_on from public.invoice_maturities mt where mt.invoice_id = i.id) as due_on,
              (i.voided_at is not null and i.voided_at < p_cutoff)
              or exists (select 1 from public.invoices s
@@ -16,9 +16,13 @@ AS $function$
        where i.workspace_id = p_workspace_id and i.member_id = p_member_id
          and i.issued_at < p_cutoff and i.total_cents <> 0
     ),
-    -- The parts allocated by the cutoff, and whether each awaits approval.
+    -- The parts allocated by the cutoff, what of each was kept as a credit on the account by then, and whether it
+    -- awaits approval.
     parts as (
       select p.invoice_id, p.payment_ledger_id, p.amount_cents, p.matched_at,
+             coalesce((select le.amount_cents from public.ledger_entries le
+                        where le.id = p.credit_ledger_id and le.kind = 'credit' and le.category = 'adjustment'
+                          and le.created_at < p_cutoff), 0) as kept_cents,
              coalesce(public.invoice_match_event_status_at(p.event_id, p_cutoff) = 'pending', false) as waiting
         from public.invoice_member_match_payments_at(p_workspace_id, p_member_id, p_cutoff) p
     ),
@@ -28,11 +32,17 @@ AS $function$
                when d.closed then 0
                when m.id is null then d.total_cents
                when m.status = 'pending' then d.total_cents
-               when m.resolution = 'under_accepted'
-                    and (m.writeoff_at is null or m.writeoff_at >= p_cutoff)
-                 then d.total_cents - coalesce((select sum(pt.amount_cents) from parts pt
-                                                 where pt.invoice_id = d.id and not pt.waiting), 0)
-               else 0
+               when m.writeoff_at < p_cutoff then 0
+               -- a credit note keeps what was not paid back on it
+               when d.total_cents < 0 then least(d.total_cents + case when m.resolution = 'refunded' then abs(m.paid_cents)
+                                                                      else abs(d.total_cents) end, 0)
+               -- an invoice keeps what its payments did not cover, also once it is settled: its credit note, a line of
+               -- its own below zero, covers that. The match says what is paid where the parts do not (an old record).
+               else greatest(d.total_cents
+                             - greatest(coalesce((select sum(pt.amount_cents) from parts pt
+                                                   where pt.invoice_id = d.id and not pt.waiting), 0), m.paid_cents)
+                             + coalesce((select sum(pt.kept_cents) from parts pt
+                                          where pt.invoice_id = d.id and not pt.waiting), 0), 0)
              end as still_due,
              case
                when d.total_cents < 0 then 'credit_note'
@@ -43,6 +53,15 @@ AS $function$
              end as state
         from docs d
         left join public.invoice_member_matches_at(p_workspace_id, p_member_id, p_cutoff) m on m.invoice_id = d.id
+    ),
+    -- An invoice whose rest its own credit notes cover: nothing of it is to be collected.
+    lines as (
+      select x.*,
+             x.still_due > 0
+             and x.still_due <= coalesce((select -sum(c.still_due) from due c
+                                           where c.credit_of_invoice_id = x.id and c.currency = x.currency
+                                             and c.still_due < 0), 0) as credited
+        from due x
     ),
     credits as (
       select le.id, le.category, le.description, le.occurred_on, le.created_at,
@@ -69,14 +88,14 @@ AS $function$
          jsonb_build_object(
            'invoice_id', d.id, 'number', d.number, 'issued_at', d.issued_at,
            'due_on', d.due_on, 'total_cents', d.total_cents,
-           'still_due_cents', d.still_due, 'state', d.state,
+           'still_due_cents', d.still_due, 'state', d.state, 'credited', d.credited,
            'allocations', coalesce((
              select jsonb_agg(jsonb_build_object(
                       'payment_id', pt.payment_ledger_id, 'on', pt.matched_at,
                       'amount_cents', pt.amount_cents, 'awaiting_approval', pt.waiting)
                       order by pt.matched_at, pt.payment_ledger_id)
                from parts pt where pt.invoice_id = d.id), '[]'::jsonb))
-    from due d where d.still_due <> 0
+    from lines d where d.still_due <> 0
   union all
   select w.currency_code, 'credit', c.id, -c.left_cents::bigint, c.created_at, c.id::text,
          jsonb_build_object(

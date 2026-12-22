@@ -66,7 +66,7 @@ begin
   end if;
   if i.settled_by_invoice_id is not null then raise exception 'an open invoice to settle'; end if;
   select * into v_match from public.invoice_matches where invoice_id = i.id;
-  v_due := i.total_cents - coalesce(v_match.paid_cents, 0);
+  v_due := public.invoice_still_due_cents(i.id);
   if v_match.invoice_id is not null and
      (v_match.status <> 'confirmed' or v_match.resolution <> 'under_accepted'
       or v_match.writeoff_at is not null) then

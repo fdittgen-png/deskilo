@@ -19,7 +19,8 @@ begin
   select * into v_m from public.invoice_matches m where m.invoice_id = p_invoice_id;
   select i.total_cents into v_total from public.invoices i where i.id = p_invoice_id;
   if v_pp.state = 'held' and v_pp.hold_until > now() and v_m.status = 'confirmed'
-     and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null) then
+     and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null
+          or public.invoice_settled_by_payment(p_invoice_id)) then
     select * into v_b from public.session_bookings b where b.id = v_pp.booking_id and b.state = 'held' for update;
     if v_b.id is not null then
       begin

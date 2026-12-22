@@ -10,7 +10,7 @@
 -- the balance that is owed: a settled invoice keeps what its payments did not cover beside the credit note that covers it.
 -- A credit note cancelled after the lowered amount was paid leaves the rest to be collected. Rolled back.
 begin;
-select plan(77);
+select plan(78);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -368,11 +368,13 @@ select is(pg_temp.net() || ', ' || pg_temp.lines() || ', ' || pg_temp.account(),
 -- ── a credit note cancelled after the lowered amount was paid ──
 select set_config('t.payer', '208', false);
 select pg_temp.inv(508, 10000), pg_temp.inv(558, -3000, 508, 1);
-select is(pg_temp.paid(508, 7000) || ', ' || pg_temp.closed(508),
-          '7000 exact confirmed, matched', '70.00 settle the invoice, which takes no more');
+select is(pg_temp.paid(508, 7000),
+          '7000 exact confirmed', '70.00 settle the invoice');
+select is(pg_temp.closed(508),
+          'matched', 'which takes no more');
 select pg_temp.run_as(pg_temp.u(1), format('select public.void_invoice(%L)::text', pg_temp.u(558)));
-select is(pg_temp.says(508, 558) || ', ' || pg_temp.net() || ', ' || pg_temp.lines(),
-          '3000 / 0, 3000 / -3000, N-508 3000 partly_paid', 'the credit note cancelled, its 30.00 are due again');
+select is(pg_temp.says(508, 558) || ', ' || pg_temp.net() || ', ' || pg_temp.lines() || ', ' || pg_temp.collectible(508),
+          '3000 / 0, 3000 / -3000, N-508 3000 partly_paid, 3000', 'the credit note cancelled, its 30.00 are due again and asked for');
 select is(pg_temp.paid(508, 3000) || ', ' || pg_temp.net(),
           '10000 exact confirmed, 0 / 0', 'and are collected');
 select pg_temp.inv(509, 10000), pg_temp.paid(509, 12000, 'over_forced'), pg_temp.inv(510, 10000), pg_temp.paid(510, 9000, 'under_accepted');

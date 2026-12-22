@@ -20,7 +20,7 @@ import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
-import '../data/money/demo_payment_apply.dart' show demoSettled;
+import '../data/money/demo_payment_apply.dart' show demoSettledByPayment;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
@@ -207,7 +207,7 @@ class DemoAppointmentDeposits {
       if (invoice != null &&
           match != null &&
           match.status == 'confirmed' &&
-          demoSettled(_money, invoice) >= invoice.totalCents) {
+          (match.paidCents >= invoice.totalCents || demoSettledByPayment(_money, invoice))) {
         restate(d.bookingId, 'booked');
         _holds.remove(h);
         outcomes.paid(d);

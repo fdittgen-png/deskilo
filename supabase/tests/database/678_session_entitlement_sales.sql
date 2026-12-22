@@ -5,7 +5,7 @@
 -- paid it stays pending, a match that reaches the total activates it once. Sold on credit it is active at once, with who
 -- decided and why, the invoice open. A grant is active with no invoice. A member sells and grants nothing. Rolled back.
 begin;
-select plan(23);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -137,6 +137,21 @@ select pg_temp.match(pg_temp.f(current_setting('t.s3'), 'invoice_id'), 9999);
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s3'), 'entitlement_id')), 'pending', 'nor does a payment one cent below the 100.00 left');
 select pg_temp.match(pg_temp.f(current_setting('t.s3'), 'invoice_id'), 10000);
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s3'), 'entitlement_id')), 'active', 'the 100.00 paid, the pass is active');
+
+-- ── a sale credited in full while a part of its price waited for its validator ──
+select set_config('t.s4', pg_temp.sell(1, 1107, 203, 901), false);
+select pg_temp.match(pg_temp.f(current_setting('t.s4'), 'invoice_id'), 4000, 'pending');
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
+                             member_name, workspace_name, issuer_name, signature, period, kind, source, service_date, due_on,
+                             credit_of_invoice_id)
+values (pg_temp.u(702), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'AV-3635', 'Credit', '[]'::jsonb, -12000, 'EUR', 'Lena Petit',
+        'Studio Est', 'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(pg_temp.u(101)),
+        public.workspace_today(pg_temp.u(101)), pg_temp.f(current_setting('t.s4'), 'invoice_id')::uuid);
+select pg_temp.match(pg_temp.f(current_setting('t.s4'), 'invoice_id'), 4000, 'confirmed');
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s4'), 'entitlement_id')), 'pending', 'credited in full, a part approved afterwards buys no pass');
+select is(public.invoice_settled_by_payment(pg_temp.f(current_setting('t.s4'), 'invoice_id')::uuid)::text || ' '
+            || public.invoice_settled_by_payment(pg_temp.f(current_setting('t.s3'), 'invoice_id')::uuid)::text, 'false true',
+          'the sale credited in part and paid is settled by its payment, this one is not');
 
 select * from finish();
 rollback;

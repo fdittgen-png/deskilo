@@ -99,6 +99,23 @@ $fn$;
 revoke execute on function public.credit_note_refund_due_cents(uuid) from public, anon, authenticated;
 grant execute on function public.credit_note_refund_due_cents(uuid) to service_role;
 
+-- Whether a confirmed payment and the credit notes of an invoice settle it together. An invoice its credit notes cover
+-- alone was taken back: a part paid on it is to be given back and buys nothing.
+create function public.invoice_settled_by_payment(p_invoice_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (
+    select 1 from public.invoices i
+      join public.invoice_matches m on m.invoice_id = i.id and m.status = 'confirmed' and m.paid_cents > 0
+     where i.id = p_invoice_id
+       and public.invoice_settled_cents(i.id) >= i.total_cents
+       and coalesce((select sum(-c.total_cents) from public.invoices c
+                      where c.workspace_id = i.workspace_id and c.credit_of_invoice_id = i.id and c.total_cents < 0
+                        and c.currency = i.currency and c.voided_at is null and c.settled_by_invoice_id is null), 0)
+           < i.total_cents);
+$fn$;
+revoke execute on function public.invoice_settled_by_payment(uuid) from public, anon, authenticated;
+grant execute on function public.invoice_settled_by_payment(uuid) to service_role;
+
 -- What keeps a payment from invoice p_invoice, or null when it takes one. A settled invoice is closed only while nothing is
 -- due on it: when the credit note that lowered it is cancelled, the rest is to be collected again. A match that awaits its
 -- approval and a remainder written off stay closed whatever is due.
@@ -494,7 +511,7 @@ revoke execute on function public.business_receivable_rows(uuid) from public, an
 
 -- A payment that awaits its approval holds the reminders and leaves the balance as it is, which is why the collectible
 -- amount is not the amount due above.
--- restates 0331: 11 of 104 lines change
+-- restates 0331: 13 of 104 lines change
 create or replace function public.invoice_dunning_state_core(p_invoice_id uuid, p_at timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -554,8 +571,9 @@ begin
   end if;
   v_collectible := case
     when v_inv.voided_at is not null or v_inv.settled_by_invoice_id is not null or v_written_off then 0
+    -- settled, nothing is due; the rest is asked for again once a credit note that lowered it is cancelled
     when v_match.resolution in ('exact', 'over_forced', 'over_credit_note', 'refunded')
-         and v_match.status = 'confirmed' then 0
+         and v_match.status = 'confirmed' then public.invoice_still_due_cents(p_invoice_id)
     else greatest(v_inv.total_cents - v_confirmed - v_credits + v_refunded, 0) end;
 
   select count(*), max(sent_at) into v_count, v_last
@@ -950,7 +968,7 @@ begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_deposits_follow_settlement(uuid)'::regprocedure),
     $o$v_m.status = 'confirmed' and v_m.paid_cents >= v_total then$o$,
     $n$v_m.status = 'confirmed'
-     and (v_m.paid_cents >= v_total or public.invoice_settled_cents(p_invoice_id) >= v_total) then$n$);
+     and (v_m.paid_cents >= v_total or public.invoice_settled_by_payment(p_invoice_id)) then$n$);
   if v_def is null then
     raise exception 'session_deposits_follow_settlement: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -966,7 +984,7 @@ begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_place_purchases_follow(uuid)'::regprocedure),
     $o$and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null) then$o$,
     $n$and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null
-          or public.invoice_settled_cents(p_invoice_id) >= v_total) then$n$);
+          or public.invoice_settled_by_payment(p_invoice_id)) then$n$);
   if v_def is null then
     raise exception 'session_place_purchases_follow: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -982,7 +1000,7 @@ begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_entitlements_follow_settlement(uuid, uuid)'::regprocedure),
     $o$and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then$o$,
     $n$and (m.paid_cents >= i.total_cents or m.writeoff_at is not null
-                     or public.invoice_settled_cents(i.id) >= i.total_cents)) then$n$);
+                     or public.invoice_settled_by_payment(i.id))) then$n$);
   if v_def is null then
     raise exception 'session_entitlements_follow_settlement: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
