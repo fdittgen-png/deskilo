@@ -2,9 +2,11 @@
 //
 // A design consultancy runs a project for a customer: its dates and its budget, two days of a freelancer that are sold
 // on, a workshop at a fixed price and the proofs of a printer. It reads the budget, invoices the project and compares
-// the bills it expects from the two suppliers.
+// the bills it expects from the two suppliers. Nothing asks it about VAT before the invoice, and there it answers.
 import { fixedWords } from '../guard.mjs';
-import { addCustomer, clock, createBusiness, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
+import {
+  addCustomer, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn,
+} from '../ways.mjs';
 
 const CUSTOMER = 'Librairie Sillage';
 const CATEGORY = 'Graphic design';
@@ -42,13 +44,15 @@ const typed = (date) => date.split('-').reverse().join('/');
 /** The title of an entry on the page of the project: "Time · Illustration". */
 const entry = (t, kind, { label }) => t('projectsEntryTitle', { kind: t(kind), label });
 
-/** What the consultancy needs before its first project: a customer, a category and two suppliers. */
+/**
+ * What the consultancy needs before its first project: a customer, a category and two suppliers. It has no VAT rates
+ * yet: prices are recorded before VAT, and the rate of a line is settled only when the invoice is checked.
+ */
 async function prepare(owner, t) {
   await switchOn(owner, t, [
     'featureBillingCustomersTitle', 'featureStandaloneInvoicingTitle', 'featureServiceCategoriesTitle',
-    'featurePurchasesTitle', 'featureSupplyExpensesTitle', 'featureVatManagementTitle',
+    'featurePurchasesTitle', 'featureSupplyExpensesTitle',
   ]);
-  await registerForVat(owner, t);
   await addCustomer(owner, t, {
     name: CUSTOMER, street: '8 quai des Bateliers', postalCode: '67000', city: 'Strasbourg',
   });
@@ -65,7 +69,7 @@ async function prepare(owner, t) {
     await owner.step('adds the supplier "' + name + '"', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
       await app.tap(t('suppliersAdd'));
-      await app.fill(t('suppliersFieldName'), name);
+      await app.fill(t('billingCustomerCompany'), name); // the form of a customer asks for it by the same name
       await app.tap(SAVE);
       await app.see(t('suppliersSaved'));
       await app.see(name);
@@ -142,12 +146,16 @@ async function invoiceProject(owner, t) {
   // The customer's name is missing on this page, but the customer is set, so the invoice can be checked.
   await owner.step('puts the time and the workshop on an invoice', async (app) => {
     await app.tap(t('projectsInvoice'));
-    await app.see(t('standaloneInvoicePreview'));
+    await app.see(t('standaloneInvoiceServiceDate')); // at the top of the page; its buttons are at the foot
   });
-  await owner.step('checks the invoice', async (app) => {
+  await owner.step('checks the invoice and is told what it lacks', async (app) => {
     await app.tap(t('standaloneInvoicePreview'));
-    await app.see(t('standaloneInvoicePreviewTotal'));
+    await app.see(fixedWords(t('standaloneInvoiceMissing'))); // "To complete:"
+    await app.see(t('sellerFactsEnter'));
   });
+  await registerWhileInvoicing(owner, t);
+  // The app checks the same draft again by itself once the facts are saved.
+  await owner.step('sees the invoice checked', (app) => app.see(t('standaloneInvoicePreviewTotal')));
   await owner.expectAmount(t('standaloneInvoicePreviewNet'), NET);
   await owner.expectAmount(t('standaloneInvoicePreviewTax'), VAT);
   await owner.expectAmount(t('standaloneInvoicePreviewTotal'), INVOICE);
