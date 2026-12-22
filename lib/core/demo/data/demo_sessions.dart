@@ -153,6 +153,19 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
+  ..._demoRoomOverrides(money, zone),
+  // #3639 -- the notices the Demo's person gets: every one, until they turn one off
+  // the reference business sells session passes: the end of one is offered too
+  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
+  // #3633 -- what each person holds in the reference business
+  sessionHoldingsPortProvider.overrideWith((ref) {
+    final now = money(ref).clock();
+    return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
+  }),
+];
+
+/// The rooms practitioners reserve in the Demo and what they cost, over one store.
+List<Override> _demoRoomOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone) => [
   // the rooms reserved, beside the classes of the same timetable
   sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomHire(
     caller: (ws) {
@@ -163,29 +176,23 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
         practitionerId: demoPractitionerOf(ws, ref.read(myMemberProvider).value?.id),
       );
     },
-    finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
-    terms: (_) => ref.read(roomsHiredOutProvider)
-        ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
-        : null,
-    lines: (ws) => ref.read(spaceRentalRepositoryProvider).lines(ws),
     now: money(ref).clock,
     wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
     classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
     store: _roomsReserved[money(ref)] ??= RoomReservationStore(),
-    hired: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
+    hiredOut: (
+      terms: (_) => ref.read(roomsHiredOutProvider)
+          ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
+          : null,
+      lines: (ws) => ref.read(spaceRentalRepositoryProvider).lines(ws),
+      finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
+      kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
+    ),
   )),
   // what those rooms cost, asked of the same store
   sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
     final SessionRoomHirePort hire => hire,
     _ => throw StateError('the Demo keeps the price of a room with its reservation'),
-  }),
-  // #3639 -- the notices the Demo's person gets: every one, until they turn one off
-  // the reference business sells session passes: the end of one is offered too
-  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
-  // #3633 -- what each person holds in the reference business
-  sessionHoldingsPortProvider.overrideWith((ref) {
-    final now = money(ref).clock();
-    return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
   }),
 ];
 
@@ -220,17 +227,22 @@ InMemorySessionRoomReservations demoRoomReservations({
   seed: (ws) => ws == demoStudioSpaceId ? _studioRoomsHeld(now()) : const [],
 );
 
-/// Those rooms with what they cost, by the rate cards [lines]: [hired] holds the prices kept so far and whom each
-/// practitioner is invoiced as. Nothing costs anything while the business has no [terms] to hire its rooms out on.
+/// How a Demo business hires its rooms out: its [terms], none while it does not; the rate cards ([lines]); who may see the
+/// finances ([finance]); and [kept], the prices so far and whom each practitioner is invoiced as.
+typedef DemoHire = ({
+  RoomHireRules? Function(String workspaceId) terms,
+  Future<List<PriceRuleLine>> Function(String workspaceId) lines,
+  bool Function(String workspaceId) finance,
+  RoomHireStore kept,
+});
+
+/// Those rooms with what they cost, as [hiredOut] says.
 @visibleForTesting
 InMemorySessionRoomHire demoRoomHire({
   required RoomCaller Function(String workspaceId) caller,
-  required bool Function(String workspaceId) finance,
-  required RoomHireRules? Function(String workspaceId) terms,
-  required Future<List<PriceRuleLine>> Function(String workspaceId) lines,
   required DateTime Function() now,
   required DateTime Function(DateTime instant) wall,
-  required RoomHireStore hired,
+  required DemoHire hiredOut,
   Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
   RoomReservationStore? store,
 }) {
@@ -244,11 +256,11 @@ InMemorySessionRoomHire demoRoomHire({
       store: store,
       cancelsLate: (held) => hire.hires(held),
     ),
-    store: hired,
+    store: hiredOut.kept,
     caller: caller,
-    finance: finance,
-    lines: lines,
-    rules: terms,
+    finance: hiredOut.finance,
+    lines: hiredOut.lines,
+    rules: hiredOut.terms,
     now: now,
   );
 }

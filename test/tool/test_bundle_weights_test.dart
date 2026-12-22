@@ -89,6 +89,17 @@ void main() {
     expect(longestFirst(const {}), isEmpty);
   });
 
+  test('bundles of neighbouring files start in different rounds, each bundle '
+      'once', () {
+    expect(neighboursApart(9, 3), [0, 3, 6, 1, 4, 7, 2, 5, 8]);
+    expect(neighboursApart(8, 4), [0, 2, 4, 6, 1, 3, 5, 7]);
+    // An uneven number, fewer bundles than processes, one process and none.
+    expect(neighboursApart(7, 3), [0, 3, 6, 1, 4, 2, 5]);
+    expect(neighboursApart(2, 4), [0, 1]);
+    expect(neighboursApart(3, 1), [0, 1, 2]);
+    expect(neighboursApart(0, 3), isEmpty);
+  });
+
   test('the committed table can be read', () {
     final lines = File('tool/test_bundles/seconds.txt').readAsLinesSync();
     final listed = lines.where((l) => !l.startsWith('#'));

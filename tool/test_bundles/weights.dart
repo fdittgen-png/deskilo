@@ -53,6 +53,20 @@ List<String> longestFirst(Map<String, int> expected) {
   });
 }
 
+/// The order in which [count] bundles start on [processes] processes, so that
+/// neighbours do not run side by side. The bundles are cut from the files in the
+/// order of their paths: neighbours hold tests of one kind, and three bundles of
+/// demo journeys at once take more memory than a runner has. All bundles are
+/// expected to take the same time, so they start in rounds of [processes], and a
+/// round takes one from each part of the list: 9 on 3 start as 0 3 6, 1 4 7, 2 5 8.
+List<int> neighboursApart(int count, int processes) {
+  final rounds = (count / processes).ceil();
+  return [
+    for (var first = 0; first < rounds; first++)
+      for (var i = first; i < count; i += rounds) i,
+  ];
+}
+
 /// The seconds each file's own tests took in [streams], the per-file streams
 /// scripts/test_shard_run.sh leaves. The load of a file is not counted: a
 /// bundle is compiled once, whatever it holds.

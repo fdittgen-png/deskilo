@@ -45,12 +45,14 @@ DateTime _wall(DateTime at) => tz.TZDateTime.from(at, workspaceLocationOf(demoSt
 /// The studio's rooms as Emil asks for them, over a business just reset.
 InMemorySessionRoomHire _emilsRooms() => demoRoomHire(
   caller: (_) => _emil,
-  finance: (_) => false,
-  terms: (_) => demoHireRules('GBP', demoStudioZone),
-  lines: (_) async => demoStudioRates,
   now: () => demoSeedNow,
   wall: _wall,
-  hired: demoStudioHire(demoSeedNow),
+  hiredOut: (
+    terms: (_) => demoHireRules('GBP', demoStudioZone),
+    lines: (_) async => demoStudioRates,
+    finance: (_) => false,
+    kept: demoStudioHire(demoSeedNow),
+  ),
 );
 
 /// The room Emil had last month whose reservation is [id].

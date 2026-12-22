@@ -101,8 +101,6 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
     if (price == null) throw _refused('no_hire_price');
     if (!store.customers.containsKey(practitionerId)) throw _refused('no_billing_customer');
     if (!rules.hasService) throw _refused('no_hire_service');
-    final deadline = ask.from.subtract(Duration(hours: rules.cancelHours));
-    final missed = byPractitioner && held != null ? _missedOf(held) : null;
     // what the business shortens or only shifts never costs more than before
     final kept = !byPractitioner && noLonger && before != null && before.amountMinor < price.amount ? before : null;
     return RoomHireTerms(
@@ -112,13 +110,17 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
       unitPriceMinor: kept?.unitPriceMinor ?? price.line.priceMinor,
       amountMinor: min(price.amount, kept?.amountMinor ?? price.amount),
       currency: rules.currency,
-      cancelUntil: !byPractitioner
-          ? ask.from
-          : missed != null && missed.isBefore(deadline)
-          ? missed
-          : deadline,
+      cancelUntil: byPractitioner ? _deadline(ask, held, rules.cancelHours) : ask.from,
       lateSharePercent: rules.lateSharePercent,
     );
+  }
+
+  /// Until when a practitioner cancels what they [ask] for themselves without a share: [hours] before it starts, or the
+  /// deadline of [held] they have missed already.
+  DateTime _deadline(RoomHireAsk ask, RoomHoldDetails? held, int hours) {
+    final deadline = ask.from.subtract(Duration(hours: hours));
+    final missed = held == null ? null : _missedOf(held);
+    return missed != null && missed.isBefore(deadline) ? missed : deadline;
   }
 
   /// The deadline of [held] when it has passed: its practitioner's own move does not give it back.
