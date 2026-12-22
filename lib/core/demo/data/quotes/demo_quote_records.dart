@@ -47,6 +47,9 @@ class DemoQuoteRevision {
   String?
   termsProfileId; // #4712: the profile the revision names; null: the customer's
   int version = 1;
+
+  /// The revision's header store: the day the customer wants the goods by.
+  QuoteHeader header = const QuoteHeader();
   bool sent = false;
   bool superseded = false;
   int totalCents = 0;

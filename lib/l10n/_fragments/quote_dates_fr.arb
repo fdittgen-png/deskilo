@@ -1,0 +1,6 @@
+{
+  "quoteLineDateSetByQuote": "Fixé par la date souhaitée du devis : effacez-la pour donner à chaque ligne la sienne",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  }
+}

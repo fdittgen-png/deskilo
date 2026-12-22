@@ -28,6 +28,8 @@ class DemoQuoteDrafting {
         missing: ['valid_until'],
       );
     }
+    // a new quote is checked before it takes its number, so a refused one leaves no gap in the series
+    if (quoteId == null) demoQuoteLinesDated(input.lines, input.header ?? const QuoteHeader(), on);
     final q = quoteId == null
         ? (_b.newQuote(input.subjectId)
             ..revisions.add(DemoQuoteRevision(1, on, until, const [])))
@@ -37,13 +39,18 @@ class DemoQuoteDrafting {
     if (quoteId != null && expectedVersion != rev.version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
+    // as the server: a header sent replaces the stored day, none sent keeps it
+    final header = input.header ?? rev.header;
+    // checked before anything is written, so a refused save leaves the draft as it was
+    final lines = demoQuoteLinesDated(input.lines, header, on);
     rev
       ..issuedOn = on
+      ..header = header
       ..validUntil = until
       ..buyerReference = input.buyerReference
       ..purchaseOrder = input.purchaseOrder
       ..notes = input.notes
-      ..lines = _b.withIds(input.lines);
+      ..lines = _b.withIds(lines);
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     if (quoteId == null) {
       _b.of(workspaceId).add(q);
@@ -73,7 +80,8 @@ class DemoQuoteDrafting {
           )
           ..buyerReference = last.buyerReference
           ..purchaseOrder = last.purchaseOrder
-          ..termsProfileId = last.termsProfileId;
+          ..termsProfileId = last.termsProfileId
+          ..header = last.header;
     q.revisions.add(next);
     return QuoteSaved(
       quoteId: q.id,

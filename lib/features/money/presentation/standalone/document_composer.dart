@@ -79,6 +79,15 @@ class CommercialDocumentDraft {
       ..addAll([for (final line in from) StandaloneLineForm(from: line), if (from.isEmpty) StandaloneLineForm()]);
   }
 
+  /// Gives every line [day], the document's own day wanted, as the server stores them while it is set; null changes
+  /// none, so a day cleared later leaves each line the one it had.
+  void giveLinesDay(DateTime? day) {
+    if (day == null) return;
+    for (final line in lines) {
+      line.requestedOn = day;
+    }
+  }
+
   /// The lines as the composer sends them.
   List<StandaloneLine> toLines(BuildContext context) => [for (final l in lines) l.toLine(context)];
 
@@ -145,6 +154,7 @@ class DocumentComposer extends ConsumerWidget {
     this.customerOverride,
     this.lineFacts,
     this.lineFields,
+    this.dateField,
   });
 
   final String workspaceId;
@@ -180,6 +190,10 @@ class DocumentComposer extends ConsumerWidget {
   /// The fields a screen adds to line [index] (an order line's day wanted), shown under its number and facts; null:
   /// none.
   final Widget? Function(int index, StandaloneLineForm line)? lineFields;
+
+  /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
+  /// none.
+  final Widget? dateField;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -262,6 +276,7 @@ class DocumentComposer extends ConsumerWidget {
                 FieldPair(first: customer, second: payment),
               const FormGap(),
               _dates(),
+              if (dateField case final field?) ...[const FormGap(), field],
               const FormGap(),
               if (words.orderLabel case final orderLabel?)
                 FieldPair(

@@ -2,6 +2,7 @@
 //
 // #4718 -- the quotes' pure rules, as the server keeps them: the wire shape `customer_quote_v1` answers (read back
 // through the real reader, so the Demo cannot drift from it), what a send needs, and when a decision is refused.
+import '../demo_document_dates.dart';
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
 import 'demo_quote_records.dart';
 import 'demo_quotes_domain.dart';
@@ -39,13 +40,14 @@ CustomerQuote demoQuoteView(
           'buyer_reference': r.buyerReference,
           'purchase_order': r.purchaseOrder,
           'notes': r.notes,
-          'lines': r.sent ? r.frozen : [for (final l in r.lines) l.toWire()],
+          'lines': r.sent ? r.frozen : [for (final l in r.lines) l.toDatedWire()],
           'totals': r.sent
               ? {'total_cents': r.totalCents, 'currency': currency}
               : null,
           'content_digest': r.sent ? 'demo-${q.id}-${r.revision}' : '',
           'superseded': r.superseded,
           'payment_term_profile_id': r.termsProfileId,
+          'header': r.header.toWire(),
         },
     ],
     'decision': d == null
@@ -67,6 +69,19 @@ CustomerQuote demoQuoteView(
     },
     'conversion': q.invoiceId == null ? null : {'invoice_id': q.invoiceId},
   });
+}
+
+/// [lines] as a save of a quote dated [from] stores them under its [header], or the server's refusal: the quote's day
+/// wanted replaces its lines' days, and neither it nor a line's own may come before the quote's date.
+List<StandaloneLine> demoQuoteLinesDated(List<StandaloneLine> lines, QuoteHeader header, DateTime from) {
+  final wanted = header.requestedOn;
+  final dated = demoLinesUnderDay(lines, wanted);
+  final refused = [
+    // the quote's day is checked first and named alone, as the server does
+    if (wanted != null && wanted.isBefore(from)) QuoteHeader.requestedOnKey else ...demoLinesTooEarly(dated, from),
+  ];
+  if (refused.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: refused);
+  return dated;
 }
 
 /// Whether [lines] can be sent: at least one, each with a description, a quantity and a price.

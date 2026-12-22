@@ -26,6 +26,7 @@ import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/date_field.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../domain/billing_customer.dart';
@@ -39,6 +40,7 @@ import '../../providers/payment_term_profile_providers.dart' show paymentTermPro
 import '../quotes/draft_lines_summary.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import 'money_view_data.dart';
 
@@ -59,6 +61,9 @@ class _QuoteForm extends ChangeNotifier {
   _QuoteForm(this.quoteId);
 
   final doc = CommercialDocumentDraft();
+
+  /// The day the customer wants the whole quote by; null: each line may have its own.
+  DateTime? wantedOn;
   String? quoteId;
   int? version;
   int? revision;
@@ -80,6 +85,7 @@ class _QuoteForm extends ChangeNotifier {
       ..startDate = draft.issuedOn
       ..endDate = draft.validUntil
       ..termsProfileId = draft.paymentTermProfileId;
+    wantedOn = draft.header.requestedOn;
     doc.reference.text = draft.buyerReference;
     doc.order.text = draft.purchaseOrder;
     doc.notes.text = draft.notes;
@@ -103,6 +109,7 @@ class _QuoteForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
+      header: QuoteHeader(requestedOn: wantedOn),
     );
   }
 
@@ -121,7 +128,8 @@ class _QuoteForm extends ChangeNotifier {
       'order': i.purchaseOrder,
       'notes': i.notes,
       'terms': i.terms?.profileId,
-      'lines': [for (final l in i.lines) {...l.toWire()}..remove('line_id')],
+      'header': i.header?.toWire(),
+      'lines': [for (final l in i.lines) {...l.toDatedWire()}..remove('line_id')],
     });
   }
 
@@ -176,7 +184,10 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           ..version = value.version
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.quoteId);
-        _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        _form.doc
+          ..takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[])
+          // only once the server kept them: a refused save leaves each line the day entered for it
+          ..giveLinesDay(input.header?.requestedOn);
         // the page's close now leads to the quote it made
         if (mounted) setState(() => _form.markClean(context));
         ref.invalidate(customerQuotesProvider(workspaceId));
@@ -397,6 +408,25 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           endShown: doc.endOn(today, validity.defaultEnd),
           locked: locked,
           onChanged: _form.changed,
+          dateField: AppDateField(
+            key: const ValueKey('quote-wanted-by'),
+            label: l10n.orderFieldRequestedOn,
+            value: _form.wantedOn,
+            enabled: !locked,
+            onChanged: (d) => _form
+              ..wantedOn = d.date
+              ..changed(),
+          ),
+          // the day each line is wanted by, locked while the quote's own day is set
+          lineFields: (i, line) => LineWantedField(
+            key: ValueKey('quote-line-$i-wanted-by'),
+            line: line,
+            fieldKey: 'quote-line-$i-wanted-by-field',
+            documentDay: _form.wantedOn,
+            lockedReason: l10n.quoteLineDateSetByQuote,
+            locked: locked,
+            onChanged: _form.changed,
+          ),
         ),
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that
