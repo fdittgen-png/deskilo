@@ -93,8 +93,10 @@ class RentOutTimeFields extends StatelessWidget {
     first: today,
     isRequired: true,
     onChanged: (read) {
-      // a day the field refuses is no day: the form says why it is not taken
-      time.day = read.date;
+      // a day the field refuses is no day; only today bounds it, so one out of its range has passed
+      time
+        ..day = read.date
+        ..dayPassed = read.problem == DateInputProblem.outOfRange;
       onChanged();
     },
   );

@@ -39,6 +39,9 @@ class RentOutTime {
 
   /// The day it starts on, date-only; null while the field holds none.
   DateTime? day;
+
+  /// Whether the field refused the day typed because it lies before today; [day] is null then.
+  bool dayPassed = false;
   int startMinute;
 
   /// The minute of the day it ends at while no length is chosen; midnight is the end of that day, not its start.
@@ -73,7 +76,7 @@ class RentOutTime {
   /// What is wrong with it, or null; [today] is the business's day, null when its calendar is not known.
   RentOutTimeProblem? problem(tz.Location location, PriceUnitRules rules, {required DateTime? today}) {
     final day = this.day;
-    if (day == null) return RentOutTimeProblem.noDay;
+    if (day == null) return dayPassed ? RentOutTimeProblem.pastDay : RentOutTimeProblem.noDay;
     if (today != null && day.isBefore(today)) return RentOutTimeProblem.pastDay;
     final end = this.end(location, rules);
     if (end == null) return RentOutTimeProblem.length;

@@ -351,6 +351,7 @@ void main() {
     expect(find.text(_en.spaceRentalEndNotAfterStart), findsNothing);
     await _day(tester, '05/12/2026');
     await _tap(tester, 'space-rent-out-confirm');
+    expect(find.text(_en.spaceRentalPastDay), findsOneWidget);
     expect(page.rentals.rentals, isEmpty);
     expect(_key('space-rent-out-quote'), findsNothing);
     await _day(tester, '05/13/2026');
