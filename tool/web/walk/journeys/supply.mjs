@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A furniture maker sells from stock: a quote with a negotiated price, the order, the delivery, the invoice, two pieces
-// back and the credit note. A second invoice has two VAT rates and is corrected too. The customer, a business of its
-// own, records that second invoice as its supplier's bill.
+// back and the credit note. The customer, a business of its own, records that invoice as its supplier's bill. A second
+// invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
-import { createBusiness, MORE, open, registerForVat, SAVE, signIn, startOver, switchOn } from '../ways.mjs';
+import { createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
 
@@ -36,6 +36,7 @@ const PANTRY_INVOICE = 79343;
 // Five bags of coffee back: 5 × 18.50 = 92.50, VAT 5.09 (5.0875 rounded), credit note 97.59. 793.43 − 97.59 = 695.84.
 const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
+const PICKS_CUSTOMER = 'picks the customer of the second invoice';
 
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
 async function credit(seller, t, { text, quantity, credited, owed }) {
@@ -158,13 +159,12 @@ async function sell(seller, t) {
 
 /** An invoice typed line by line, with two VAT rates and no goods of the stock. */
 async function invoicePantry(seller, t) {
-  await startOver(seller, t); // the form does not know the customer yet
   await seller.step('starts an invoice by hand', async (app) => {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.tap(MORE);
     await app.tap(t('standaloneInvoiceMore'));
-    await app.choose(t('invoicingColCustomer'), CUSTOMER);
   });
+  await seller.step(PICKS_CUSTOMER, (app) => app.choose(t('invoicingColCustomer'), CUSTOMER));
   for (const [i, line] of PANTRY.entries()) {
     await seller.step('types the line "' + line.text + '"', async (app) => {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
@@ -182,7 +182,7 @@ async function invoicePantry(seller, t) {
   await seller.expectAmount(fixedWords(t('invoicePageOpenOf')), PANTRY_INVOICE);
 }
 
-/** The customer types the second invoice as a supplier's bill and sends it to whoever approves. */
+/** The customer types the invoice as a supplier's bill and sends it to whoever approves. */
 async function recordBill(buyer, t) {
   await switchOn(buyer, t, ['featurePurchasesTitle', 'featureSupplyExpensesTitle']);
   await buyer.step('adds the supplier', async (app) => {
@@ -197,16 +197,16 @@ async function recordBill(buyer, t) {
     await app.tap(t('purchaseEntryAdd'));
     await app.tap(t('purchaseEntryUnpaid'));
     await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), 'Atelier Boismont');
-    await app.fill(t('purchasesGross'), '793.43');
-    await app.fill(t('purchasesTaxField'), '73.03');
-    await app.fill(t('purchasesDescription'), 'Coffee, tea and carafes');
+    await app.fill(t('purchasesGross'), '3736.80');
+    await app.fill(t('purchasesTaxField'), '622.80');
+    await app.fill(t('purchasesDescription'), 'Chairs, desks and panels');
     await app.tap(t('purchasesSave'));
   });
   await buyer.step('opens the bill', async (app) => {
     await app.tap('Atelier Boismont');
     await app.see(t('purchasesSubmitAction'));
   });
-  await buyer.expectAmount(t('purchasesTotal') + ':', PANTRY_INVOICE);
+  await buyer.expectAmount(t('purchasesTotal') + ':', INVOICE);
   // Whoever typed a bill does not approve it, so it ends here for a business of one person.
   await buyer.step('sends the bill for approval', async (app) => {
     await app.tap(t('purchasesSubmitAction'));
@@ -217,16 +217,19 @@ async function recordBill(buyer, t) {
 export default {
   name: 'supply',
   people: ['seller', 'buyer'],
+  // The form of an invoice typed by hand shows a customer who is no member as an empty line.
+  expectedToFail: 5453,
+  failsAt: PICKS_CUSTOMER,
   async run({ seller, buyer, t }) {
     await signIn(seller, t);
     await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });
     await openShop(seller, t);
     await sell(seller, t);
     await credit(seller, t, { text: GOODS[0].name, quantity: '2', credited: CREDIT, owed: OWED });
-    await invoicePantry(seller, t);
-    await credit(seller, t, { text: PANTRY[0].text, quantity: '5', credited: PANTRY_CREDIT, owed: PANTRY_OWED });
     await signIn(buyer, t);
     await createBusiness(buyer, t, CUSTOMER, { country: t('countryNameFR') });
     await recordBill(buyer, t);
+    await invoicePantry(seller, t);
+    await credit(seller, t, { text: PANTRY[0].text, quantity: '5', credited: PANTRY_CREDIT, owed: PANTRY_OWED });
   },
 };
