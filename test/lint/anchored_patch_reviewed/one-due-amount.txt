@@ -5,3 +5,9 @@
 # had the general one. pgTAP 960 runs both; 199, 388, 389, 398, 858 and 943 run what the earlier patches brought.
 match_invoice_part@1299
 settle_credit_invoice@1299
+# restates customer_statement_items (1202) and member_account (0103, patched by 0131 and 0901) from their snapshots, which
+# carry those patches (who may read a member's finances, explicit credits); against them the change is what a settled
+# invoice and a credit note paid back in part keep, and codes on the two refusals. pgTAP 960 reads both; 388, 389, 398, 413,
+# 528 and 771 read what was there before.
+customer_statement_items@1299
+member_account@1299

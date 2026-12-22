@@ -14,6 +14,10 @@
 --   * The reminders and the customer figures find the credit notes by the invoice they credit.
 --   * workspace_recorded_payments_v1 leaves out a part paid from an account credit: its money was already recorded.
 --   * offset_member_claim_v1 offsets against the same amount due.
+--   * customer_statement_items and member_account keep on a settled invoice what its payments did not cover, beside the
+--     credit note that covers it, and on a credit note what was not paid back: the balance is what is owed.
+--   * A deposit, a class place and a pass count as paid once payments and credit notes settle their invoice.
+--   * invoice_match_blocker takes a payment again once a cancelled credit note leaves something due.
 --   * The late money of a lapsed deposit or place is still counted, though its invoice, credited in full, owes nothing.
 -- The refusals of the functions written whole here carry codes instead of the general one; their words are unchanged.
 
@@ -94,6 +98,28 @@ returns bigint language sql stable security definer set search_path = public as 
 $fn$;
 revoke execute on function public.credit_note_refund_due_cents(uuid) from public, anon, authenticated;
 grant execute on function public.credit_note_refund_due_cents(uuid) to service_role;
+
+-- What keeps a payment from invoice p_invoice, or null when it takes one. A settled invoice is closed only while nothing is
+-- due on it: when the credit note that lowered it is cancelled, the rest is to be collected again. A match that awaits its
+-- approval and a remainder written off stay closed whatever is due.
+-- restates 0797
+create or replace function public.invoice_match_blocker(p_invoice uuid)
+returns text language sql stable security definer set search_path = public as $fn$
+  select case
+           when i.id is null then 'unknown'
+           when i.voided_at is not null then 'voided'
+           when i.settled_by_invoice_id is not null then 'settled'
+           when m.invoice_id is not null
+                and (m.status <> 'confirmed' or m.writeoff_at is not null
+                     or (m.resolution <> 'under_accepted' and d.due <= 0)) then 'matched'
+           when d.due <= 0 then 'nothing_due'
+         end
+    from (select p_invoice as id) x
+    left join public.invoices i on i.id = x.id
+    left join public.invoice_matches m on m.invoice_id = x.id
+    left join lateral (select public.invoice_still_due_cents(i.id) as due) d on true;
+$fn$;
+revoke execute on function public.invoice_match_blocker(uuid) from public, anon, authenticated;
 
 -- ── a payment is measured against the amount due ────────────────────────────────────────────────────────────────────
 
@@ -652,7 +678,213 @@ end;
 $fn$;
 revoke execute on function public.session_place_purchases_on_capture() from public, anon, authenticated;
 
--- ── three functions changed at one line ─────────────────────────────────────────────────────────────────────────────
+-- ── the customer's statement and account ────────────────────────────────────────────────────────────────────────────
+
+-- The open items of a customer before p_cutoff: every document with what is left of it, and every credit not used up.
+-- restates 1202: 28 of 104 lines change
+create or replace function public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone)
+ RETURNS TABLE(currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+as $fn$
+    with docs as (
+      select i.id, i.number, i.currency, i.issued_at, i.total_cents, i.credit_of_invoice_id,
+             (select mt.due_on from public.invoice_maturities mt where mt.invoice_id = i.id) as due_on,
+             (i.voided_at is not null and i.voided_at < p_cutoff)
+             or exists (select 1 from public.invoices s
+                         where s.id = i.settled_by_invoice_id and s.issued_at < p_cutoff) as closed
+        from public.invoices i
+       where i.workspace_id = p_workspace_id and i.member_id = p_member_id
+         and i.issued_at < p_cutoff and i.total_cents <> 0
+    ),
+    -- The parts allocated by the cutoff, what of each was kept as a credit on the account by then, and whether it
+    -- awaits approval.
+    parts as (
+      select p.invoice_id, p.payment_ledger_id, p.amount_cents, p.matched_at,
+             coalesce((select le.amount_cents from public.ledger_entries le
+                        where le.id = p.credit_ledger_id and le.kind = 'credit' and le.category = 'adjustment'
+                          and le.created_at < p_cutoff), 0) as kept_cents,
+             coalesce(public.invoice_match_event_status_at(p.event_id, p_cutoff) = 'pending', false) as waiting
+        from public.invoice_member_match_payments_at(p_workspace_id, p_member_id, p_cutoff) p
+    ),
+    due as (
+      select d.*,
+             case
+               when d.closed then 0
+               when m.id is null then d.total_cents
+               when m.status = 'pending' then d.total_cents
+               when m.writeoff_at < p_cutoff then 0
+               -- a credit note keeps what was not paid back on it
+               when d.total_cents < 0 then least(d.total_cents + case when m.resolution = 'refunded' then abs(m.paid_cents)
+                                                                      else abs(d.total_cents) end, 0)
+               -- an invoice keeps what its payments did not cover, also once it is settled: its credit note, a line of
+               -- its own below zero, covers that. The match says what is paid where the parts do not (an old record).
+               else greatest(d.total_cents
+                             - greatest(coalesce((select sum(pt.amount_cents) from parts pt
+                                                   where pt.invoice_id = d.id and not pt.waiting), 0), m.paid_cents)
+                             + coalesce((select sum(pt.kept_cents) from parts pt
+                                          where pt.invoice_id = d.id and not pt.waiting), 0), 0)
+             end as still_due,
+             case
+               when d.total_cents < 0 then 'credit_note'
+               when m.id is not null and m.status = 'pending'
+                 then 'awaiting_approval'
+               when m.id is not null then 'partly_paid'
+               else 'open'
+             end as state
+        from docs d
+        left join public.invoice_member_matches_at(p_workspace_id, p_member_id, p_cutoff) m on m.invoice_id = d.id
+    ),
+    -- An invoice whose rest its own credit notes cover: nothing of it is to be collected.
+    lines as (
+      select x.*,
+             x.still_due > 0
+             and x.still_due <= coalesce((select -sum(c.still_due) from due c
+                                           where c.credit_of_invoice_id = x.id and c.currency = x.currency
+                                             and c.still_due < 0), 0) as credited
+        from due x
+    ),
+    credits as (
+      select le.id, le.category, le.description, le.occurred_on, le.created_at,
+             le.amount_cents - coalesce((select sum(pt.amount_cents) from parts pt
+                                          where pt.payment_ledger_id = le.id), 0) as left_cents
+        from public.ledger_entries le
+       where le.workspace_id = p_workspace_id and le.member_id = p_member_id
+         and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+         and le.created_at < p_cutoff
+         and not exists (select 1 from public.ledger_credit_moves cm
+                          where (cm.from_credit_id = le.id or cm.reversal_ledger_id = le.id)
+                            and cm.created_datetime < p_cutoff)
+         and not exists (select 1 from public.counter_payment_reversals pr
+                          where pr.payment_ledger_id = le.id and pr.reversed_at < p_cutoff)
+         and not exists (select 1 from public.bank_line_payment_reversals br
+                          where br.payment_ledger_id = le.id and br.created_datetime < p_cutoff)
+         and not exists (select 1 from public.invoices i
+                          where le.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = p_member_id
+                            and i.period = le.period and i.issued_at > le.created_at
+                            and i.issued_at < p_cutoff
+                            and (i.voided_at is null or i.voided_at >= p_cutoff))
+    )
+  select d.currency, 'invoice', d.id, d.still_due::bigint, d.issued_at, d.number,
+         jsonb_build_object(
+           'invoice_id', d.id, 'number', d.number, 'issued_at', d.issued_at,
+           'due_on', d.due_on, 'total_cents', d.total_cents,
+           'still_due_cents', d.still_due, 'state', d.state, 'credited', d.credited,
+           'allocations', coalesce((
+             select jsonb_agg(jsonb_build_object(
+                      'payment_id', pt.payment_ledger_id, 'on', pt.matched_at,
+                      'amount_cents', pt.amount_cents, 'awaiting_approval', pt.waiting)
+                      order by pt.matched_at, pt.payment_ledger_id)
+               from parts pt where pt.invoice_id = d.id), '[]'::jsonb))
+    from lines d where d.still_due <> 0
+  union all
+  select w.currency_code, 'credit', c.id, -c.left_cents::bigint, c.created_at, c.id::text,
+         jsonb_build_object(
+           'ledger_id', c.id, 'category', c.category, 'description', c.description,
+           'on', coalesce(c.occurred_on, c.created_at::date), 'left_cents', c.left_cents)
+    from credits c, public.workspaces w
+   where w.id = p_workspace_id and c.left_cents > 0;
+$fn$;
+revoke execute on function public.customer_statement_items(uuid, uuid, timestamptz) from public, anon, authenticated;
+
+-- Where a customer stands: credit on account, what is left of each invoice and credit note, and the balance.
+-- restates 0103: 22 of 91 lines change
+create or replace function public.member_account(p_member_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+as $fn$
+declare
+  v_member public.members;
+  v_credit int;
+  v_refunds int;
+  v_open jsonb;
+  v_open_total int;
+begin
+  select * into v_member from public.members where id = p_member_id;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
+  if not public.may_view_member_finances(p_member_id) then
+    raise exception 'not your account' using errcode = 'DKN01';
+  end if;
+
+  -- Credit on account: unconsumed, not baked into an issued invoice,
+  -- and genuinely SPARE — an avoir (adjustment) of any month, or a
+  -- payment left over from a PAST month. A payment declared for the
+  -- running month is not spare: it offsets that month's upcoming
+  -- invoice and stays an ordinary payment on the bill.
+  select coalesce(sum(le.amount_cents - public.payment_used_cents(le.id)), 0) into v_credit
+  from public.ledger_entries le
+  where le.member_id = p_member_id
+    and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+    and (le.category = 'adjustment' or le.allocation_mode = 'explicit'
+         or le.period < to_char(now(), 'YYYY-MM'))
+    and le.amount_cents > public.payment_used_cents(le.id)
+    and not exists (
+      select 1 from public.invoices i
+      where le.allocation_mode = 'legacy' and i.member_id = p_member_id
+        and i.period = le.period
+        and i.voided_at is null
+        and i.issued_at > le.created_at);
+
+  -- Open POSITIVE invoices (not voided, not replaced) at their
+  -- remaining value; pending matches settle nothing yet. A settled
+  -- invoice keeps what its payments did not cover: its credit note,
+  -- counted below, covers that.
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'invoice_id', o.id, 'number', o.number, 'period', o.period,
+           'total_cents', o.total_cents, 'paid_cents', o.paid,
+           'remaining_cents', o.remaining) order by o.issued_at),
+         '[]'::jsonb),
+         coalesce(sum(o.remaining), 0)
+    into v_open, v_open_total
+  from (
+    select i.id, i.number, i.period, i.total_cents, i.issued_at,
+           coalesce(m.paid_cents, 0) as paid,
+           case when m.status = 'confirmed'
+                then greatest(i.total_cents - m.paid_cents
+                       -- what of the payments was kept as a credit on the account paid nothing here
+                       + coalesce((select sum(le.amount_cents) from public.invoice_match_payments p
+                                     join public.ledger_entries le on le.id = p.credit_ledger_id
+                                    where p.invoice_id = i.id and le.kind = 'credit' and le.category = 'adjustment'
+                                      and public.invoice_match_event_status_at(p.event_id, 'infinity')
+                                          is distinct from 'pending'), 0), 0)
+                else i.total_cents end as remaining
+    from public.invoices i
+    left join public.invoice_matches m on m.invoice_id = i.id
+    where i.member_id = p_member_id
+      and i.total_cents > 0
+      and i.voided_at is null
+      and not exists (select 1 from public.invoices r
+                       where r.replaces_invoice_id = i.id
+                         and r.voided_at is null)
+      and m.writeoff_at is null
+  ) o where o.remaining > 0;
+
+  -- Refunds due: what of each live credit note is not paid back.
+  select coalesce(sum(greatest(-i.total_cents - case when m.invoice_id is null then 0
+                                                     when m.resolution = 'refunded' then abs(m.paid_cents)
+                                                     else -i.total_cents end, 0)), 0) into v_refunds
+  from public.invoices i
+  left join public.invoice_matches m on m.invoice_id = i.id
+  where i.member_id = p_member_id
+    and i.total_cents < 0
+    and i.voided_at is null;
+
+  return jsonb_build_object(
+    'credit_cents', v_credit,
+    'open_invoices', v_open,
+    'open_total_cents', v_open_total,
+    'refunds_due_cents', v_refunds,
+    'net_position_cents', v_credit + v_refunds - v_open_total
+  );
+end;
+$fn$;
+revoke execute on function public.member_account(uuid) from public, anon;
+grant execute on function public.member_account(uuid) to authenticated;
+
+-- ── six functions changed at one line ──────────────────────────────────────────────────────────────────────────────
 
 -- p_def with the one place that reads p_old written as p_new; null unless there is exactly one.
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -673,7 +905,7 @@ begin
     $o$c.replaces_invoice_id = e.id$o$,
     $n$c.credit_of_invoice_id = e.id$n$);
   if v_def is null then
-    raise exception '1299: the anchor of kpi_customer_quality is not found exactly once' using errcode = 'P0001';
+    raise exception 'kpi_customer_quality: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -689,7 +921,7 @@ begin
     $n$where mp.workspace_id = p_workspace_id
          and le.category is distinct from 'adjustment'$n$);
   if v_def is null then
-    raise exception '1299: the anchor of workspace_recorded_payments_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception 'workspace_recorded_payments_v1: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -704,7 +936,55 @@ begin
     $o$v_due := i.total_cents - coalesce(v_match.paid_cents, 0);$o$,
     $n$v_due := public.invoice_still_due_cents(i.id);$n$);
   if v_def is null then
-    raise exception '1299: the anchor of offset_member_claim_v1 is not found exactly once' using errcode = 'P0001';
+    raise exception 'offset_member_claim_v1: its anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- a deposit is paid once a confirmed payment and the credit notes of its invoice settle it
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_deposits_follow_settlement(uuid)'::regprocedure),
+    $o$v_m.status = 'confirmed' and v_m.paid_cents >= v_total then$o$,
+    $n$v_m.status = 'confirmed'
+     and (v_m.paid_cents >= v_total or public.invoice_settled_cents(p_invoice_id) >= v_total) then$n$);
+  if v_def is null then
+    raise exception 'session_deposits_follow_settlement: its anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- a place in a class likewise
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_place_purchases_follow(uuid)'::regprocedure),
+    $o$and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null) then$o$,
+    $n$and (v_m.paid_cents >= v_total or v_m.writeoff_at is not null
+          or public.invoice_settled_cents(p_invoice_id) >= v_total) then$n$);
+  if v_def is null then
+    raise exception 'session_place_purchases_follow: its anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- and a pass
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_entitlements_follow_settlement(uuid, uuid)'::regprocedure),
+    $o$and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then$o$,
+    $n$and (m.paid_cents >= i.total_cents or m.writeoff_at is not null
+                     or public.invoice_settled_cents(i.id) >= i.total_cents)) then$n$);
+  if v_def is null then
+    raise exception 'session_entitlements_follow_settlement: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
