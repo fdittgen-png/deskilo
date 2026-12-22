@@ -3,10 +3,13 @@
 // #4690, #4720 -- the Demo's rentals, one store per space, built when first read and kept for the session. In Pézenas
 // one place of each kind has its rate card and is rented to the billing customer Atelier Lumi, booked in the space's
 // reservations for the customer, so the plan and the calendars read it as taken.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/money/domain/space_rental.dart';
+import '../codes/dk_code.dart';
 import '../trace/trace_logger.dart';
+import 'data/rented_floor_guard.dart';
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
@@ -17,6 +20,9 @@ import 'seed/demo_space_seed.dart';
 
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
+
+/// [_timezone] as the clock the days of a rental are counted on.
+tz.Location get _location => tz.timeZoneDatabase.locations[_timezone] ?? tz.UTC;
 
 /// Studio Brighton's rate cards, in pence: one price an hour for each room it hires out.
 final demoStudioRates = <PriceRuleLine>[
@@ -31,13 +37,39 @@ final demoStudioRates = <PriceRuleLine>[
 
 final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rentals');
 
+/// What the server refuses of a rental in [key]'s space before it looks for a price: a customer who is archived or none of
+/// the business's, then a place on a rented floor that its lease does not allow.
+void Function(String, String, RentalPlace, DateTime, DateTime) _refusalsOf(DemoFixture fixture, DemoSpaceKey key) =>
+    (workspaceId, customerId, place, startsAt, endsAt) {
+      final stores = fixture.stores.at(key);
+      if (!stores.billingCustomers.of(workspaceId).any((c) => c.subjectId == customerId && !c.archived)) {
+        throw const PostgrestException(
+          message: 'the customer is archived or not a billing customer here',
+          code: DkCode.dkk39,
+          details: 'space_rental_customer_unknown',
+        );
+      }
+      refuseByLease(
+        stores.figures.contracts.rooms,
+        fixture.space(key).floorPlan,
+        place,
+        startsAt: startsAt,
+        endsAt: endsAt,
+        location: _location,
+      );
+    };
+
 /// The rentals of [key]'s space in [fixture]'s session.
 FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
       final rentals = key == DemoSpaceKey.home
-          ? _HomeRentals(fixture, book: bookings.rentPlace, location: tz.timeZoneDatabase.locations[_timezone])
-          : FakeSpaceRentalRepository(book: bookings.rentPlace, location: tz.timeZoneDatabase.locations[_timezone]);
+          ? _HomeRentals(fixture, book: bookings.rentPlace, refuse: _refusalsOf(fixture, key), location: _location)
+          : FakeSpaceRentalRepository(
+              book: bookings.rentPlace,
+              refuse: _refusalsOf(fixture, key),
+              location: _location,
+            );
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
           key.id,
@@ -60,7 +92,7 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
 
 /// Only the reference space has a mapped multi-floor rental business.
 class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalRepository {
-  _HomeRentals(this.fixture, {super.book, super.location}) {
+  _HomeRentals(this.fixture, {super.book, super.refuse, super.location}) {
     for (final level in fixture.floorPlan.levels) {
       if (level.workspaceId != demoFirstSpaceId || level.id == DemoSpace.firstFloor) continue;
       prices.add((
