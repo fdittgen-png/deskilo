@@ -11364,6 +11364,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditMoveTitle => 'Déplacer ce paiement';
 
   @override
+  String get customerAddressAdd => 'Nouvelle adresse';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.';
+
+  @override
+  String get customerAddressCountryUnknown =>
+      'Choisissez un pays dans la liste.';
+
+  @override
+  String get customerAddressDefault => 'Par défaut pour la livraison';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'Elle remplace l’adresse par défaut actuelle de ce client.';
+
+  @override
+  String get customerAddressEditTitle => 'Modifier l’adresse';
+
+  @override
+  String get customerAddressLabel => 'Nom de l’adresse';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Votre propre mot, par exemple Entrepôt';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Donnez à l’adresse un nom de $max caractères au plus.',
+      one: 'Donnez à l’adresse un nom de $max caractère au plus.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'Nouvelle adresse du client';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Indiquez une rue, un code postal ou une ville.';
+
+  @override
+  String get customerAddressRecipient => 'Destinataire';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'L’adresse n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get customerAddressStale =>
+      'Quelqu’un a modifié cette adresse entre-temps. Fermez-la et rouvrez-la.';
+
+  @override
+  String get customerAddressTooLong => 'Ce texte est trop long.';
+
+  @override
+  String get customerAddressUnknown =>
+      'Cette adresse n’est plus celle du client. Rien n’a été enregistré.';
+
+  @override
+  String get customerAddressesNone => 'Pas encore d’autre adresse.';
+
+  @override
+  String get customerAddressesTitle => 'Autres adresses';
+
+  @override
   String get customerCapacityBusiness => 'Professionnel';
 
   @override

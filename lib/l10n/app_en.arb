@@ -14817,6 +14817,84 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "New address",
+  "@customerAddressAdd": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressArchivedRefused": "An archived address is not the default. Take it back first.",
+  "@customerAddressArchivedRefused": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressCountryUnknown": "Choose a country from the list.",
+  "@customerAddressCountryUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefault": "Default for delivery",
+  "@customerAddressDefault": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefaultHint": "It replaces the default this customer has now.",
+  "@customerAddressDefaultHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressEditTitle": "Edit the address",
+  "@customerAddressEditTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabel": "Name of the address",
+  "@customerAddressLabel": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelHint": "Your own word for it, for example Warehouse",
+  "@customerAddressLabelHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelInvalid": "{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}",
+  "@customerAddressLabelInvalid": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "customerAddressNewTitle": "New address of the customer",
+  "@customerAddressNewTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressPlaceMissing": "Give a street, a postal code or a city.",
+  "@customerAddressPlaceMissing": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressRecipient": "Recipient",
+  "@customerAddressRecipient": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressSaveFailed": "The address was not saved. Try again.",
+  "@customerAddressSaveFailed": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressStale": "Someone changed this address meanwhile. Close it and open it again.",
+  "@customerAddressStale": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressTooLong": "This text is too long.",
+  "@customerAddressTooLong": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressUnknown": "This address is no longer one of the customer’s. Nothing was saved.",
+  "@customerAddressUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesNone": "No other address yet.",
+  "@customerAddressesNone": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesTitle": "Other addresses",
+  "@customerAddressesTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
   "customerCapacityBusiness": "Business",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"

@@ -22,6 +22,7 @@ begin
   update public.reservations set status = 'cancelled'
    where member_id = v_me.id and status in ('reserved', 'checked_in');
   delete from public.member_notes where from_member_id = v_me.id;
+  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
   -- #1912 — the answers this member gave to the workspace's own
   -- questions. Every one is personal (`field_answer_is_personal`); only
   -- a documented retention hold keeps one, stamped with its basis and

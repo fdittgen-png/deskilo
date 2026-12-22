@@ -6081,6 +6081,24 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "Nouvelle adresse",
+  "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
+  "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
+  "customerAddressDefault": "Par défaut pour la livraison",
+  "customerAddressDefaultHint": "Elle remplace l’adresse par défaut actuelle de ce client.",
+  "customerAddressEditTitle": "Modifier l’adresse",
+  "customerAddressLabel": "Nom de l’adresse",
+  "customerAddressLabelHint": "Votre propre mot, par exemple Entrepôt",
+  "customerAddressLabelInvalid": "{max, plural, one{Donnez à l’adresse un nom de {max} caractère au plus.} other{Donnez à l’adresse un nom de {max} caractères au plus.}}",
+  "customerAddressNewTitle": "Nouvelle adresse du client",
+  "customerAddressPlaceMissing": "Indiquez une rue, un code postal ou une ville.",
+  "customerAddressRecipient": "Destinataire",
+  "customerAddressSaveFailed": "L’adresse n’a pas été enregistrée. Réessayez.",
+  "customerAddressStale": "Quelqu’un a modifié cette adresse entre-temps. Fermez-la et rouvrez-la.",
+  "customerAddressTooLong": "Ce texte est trop long.",
+  "customerAddressUnknown": "Cette adresse n’est plus celle du client. Rien n’a été enregistré.",
+  "customerAddressesNone": "Pas encore d’autre adresse.",
+  "customerAddressesTitle": "Autres adresses",
   "customerCapacityBusiness": "Professionnel",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
