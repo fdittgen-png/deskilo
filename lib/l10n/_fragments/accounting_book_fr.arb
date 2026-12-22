@@ -48,6 +48,8 @@
   "bookRoleCashDiscount": "Escomptes accordés",
   "bookRoleClearing": "Prestataire de paiement (en transit)",
   "bookRoleFees": "Frais du prestataire de paiement",
+  "bookRoleRevenueGoods": "Ventes de marchandises",
+  "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleStock": "Stocks (marchandises)",
   "bookRolePrepayments": "Charges constatées d'avance",

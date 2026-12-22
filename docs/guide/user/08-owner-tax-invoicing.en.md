@@ -1474,6 +1474,7 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 **Good to know**
 
 - The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- Goods and services can have their own accounts. Once **Sale of goods** and **Purchase of goods for resale** have an account, invoice lines that sell goods and purchases marked **Goods for resale** go there; without one they stay with revenue and stock.
 - No journal is written while the books hold none of the year's documents: the page says how many are missing.
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.

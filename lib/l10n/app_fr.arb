@@ -4223,7 +4223,9 @@
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleMappedUnreadable": "Associé à un compte que cette version de l'application ne peut pas lire.",
   "bookRolePrepayments": "Charges constatées d'avance",
+  "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleRevenue": "Produits",
+  "bookRoleRevenueGoods": "Ventes de marchandises",
   "bookRoleStock": "Stocks (marchandises)",
   "bookRoleSuppliers": "Fournisseurs",
   "bookRoleVatInput": "TVA déductible",
@@ -21583,6 +21585,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
+  "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
+  "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
   "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24027,6 +24032,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
+  "rosterCharge": "Facturer cette séance",
+  "rosterCharged": "{person} : facture {number} émise, {amount}.",
+  "rosterOpenNoPass": "Sans carte · {price} à régler",
+  "rosterOpenTotal": "{count, plural, one{{count} à régler} other{{count} à régler}} · {amount}",
+  "rosterOpenUnpaid": "Non réglé · {price} à régler",
+  "rosterPaidInvoice": "Facturé · facture {number}",
+  "rosterPaidInvoiceCredited": "Facturé · facture {number}, avoir émis",
+  "rosterPaidMembership": "Abonnement",
+  "rosterPaidOnline": "Paiement en ligne en cours",
+  "rosterPaidOther": "Réglé",
+  "rosterPaidPass": "Carte",
+  "rosterPaidPassLeft": "{count, plural, =0{Carte · plus aucune séance} one{Carte · {count} restante} other{Carte · {count} restantes}}",
+  "rosterPaidTrial": "Séance d'essai",
+  "rosterPassSoldPays": "Carte vendue à {person}. Une fois sa facture réglée, choisissez « Utiliser une carte » pour régler cette séance.",
+  "rosterPassUsed": "{person} : la carte a réglé cette séance.",
+  "rosterPaymentActions": "Règlement de {person}",
+  "rosterPriceVat": "{amount} TTC",
+  "rosterSettleLost": "La réponse n'est pas arrivée : on ne sait pas si cette séance est réglée. Vous pouvez réessayer, rien n'est facturé deux fois.",
+  "rosterUsePass": "Utiliser une carte",
   "saftContactIntro": "Le fichier de l’administration nomme une personne de contact, et celui du Luxembourg aussi un téléphone. Elle n’est écrite que dans ce fichier.",
   "saftContactTitle": "Contact pour ce fichier",
   "saftDocumentsOnly": "Documents seuls",

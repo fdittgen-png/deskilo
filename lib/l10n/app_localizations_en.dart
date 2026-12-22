@@ -8139,7 +8139,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookRolePrepayments => 'Prepaid expenses';
 
   @override
+  String get bookRolePurchasesGoods => 'Purchase of goods for resale';
+
+  @override
   String get bookRoleRevenue => 'Revenue';
+
+  @override
+  String get bookRoleRevenueGoods => 'Sale of goods';
 
   @override
   String get bookRoleStock => 'Stock (goods for resale)';
@@ -38962,6 +38968,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
 
   @override
+  String get refusalRosterNothingOpen => 'This place owes nothing.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'This place was settled another way meanwhile. Nothing was charged.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'This place is being paid online. Wait until that payment ends.';
+
+  @override
   String get refusalServiceCategory =>
       'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 
@@ -42114,6 +42131,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'From $from, no end date';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'This class cannot be invoiced yet. Missing: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Charge this class';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: invoice $number issued, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'No pass · $price open';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open',
+      one: '$count open',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Not paid · $price open';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Charged · invoice $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Charged · invoice $number, credited';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Membership';
+
+  @override
+  String get rosterPaidOnline => 'Being paid online';
+
+  @override
+  String get rosterPaidOther => 'Paid';
+
+  @override
+  String get rosterPaidPass => 'Pass';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pass · $count left',
+      one: 'Pass · $count left',
+      zero: 'Pass · none left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Trial class';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Pass sold to $person. Once its invoice is paid, choose “Use a pass” to pay this class.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: the pass paid this class.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Payment of $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.';
+
+  @override
+  String get rosterUsePass => 'Use a pass';
 
   @override
   String get saftContactIntro =>

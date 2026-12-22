@@ -186,6 +186,9 @@ void main() {
       expect(_key('roster-previous-day'), findsOneWidget, reason: 'the day switcher stays above the list');
       final place = _key('roster-place-demo-roster-booking-jade');
       expect(tester.getTopLeft(place).dx, greaterThan(listRight));
+      // each row also says what paid the place, so the third person may stand below the fold
+      await tester.ensureVisible(_key('roster-checkin-demo-roster-booking-jade'));
+      await tester.pumpAndSettle();
       await tester.tap(_key('roster-checkin-demo-roster-booking-jade'));
       await tester.pumpAndSettle();
       expect(_text(tester, 'roster-state-demo-roster-booking-jade'), matches(RegExp(r'Came at \d\d:\d\d')));

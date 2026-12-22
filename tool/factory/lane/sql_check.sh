@@ -18,6 +18,12 @@ files=$( { git diff --name-only --diff-filter=AMR "$mb" HEAD; git diff --name-on
 "$HOME/.claude/lane-tools/sqlparse-venv/bin/python" -I "$HOME/.claude/lane-tools/sql_parse_check.py" $files \
   && echo "sql_check: $(echo "$files" | wc -l | tr -d ' ') file(s) parse"
 status=$?
+# A patch that looks for several lines of a function from the first months is green in CI and refused by the hosted
+# database, which wraps those functions differently (1277, 22 Dec). A finding counts like a parse error: no preview.
+anchored=$(echo "$files" | grep '^supabase/migrations/')
+if [ -n "$anchored" ]; then
+  python3 -I "$HOME/.claude/lane-tools/anchor_check.py" $anchored && echo "sql_check: no patch depends on the line breaks of an old function" || status=1
+fi
 # Snapshots, contract digests and migrations must agree before a READY and after every renumbering (21 Dec). Before the
 # first db-preview the snapshots do not exist yet, so a finding is shown and does not change this script's exit code.
 snap=$(python3 -I "$HOME/.claude/lane-tools/snapshot_check.py" $(echo "$files" | grep '^supabase/migrations/') 2>&1) \
