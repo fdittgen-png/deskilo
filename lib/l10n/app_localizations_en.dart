@@ -27890,6 +27890,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpRefund => 'Refund an invoice';
 
   @override
+  String get mcpOpRequestToJoinSession => 'Send your request to join a class';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Ask to delete a booking that has started';
 
@@ -27950,6 +27953,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Change your reservations';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Withdraw your request to join a class';
 
   @override
   String get mcpOverviewTitle => 'Other connected databases';
