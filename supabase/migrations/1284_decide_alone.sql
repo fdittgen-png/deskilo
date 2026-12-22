@@ -11,7 +11,8 @@
 --     member_has_permission, which reads the roles as has_permission does for the caller. A person invited who has not
 --     joined, a paused or former member, a member without a login and anybody of another business is not one.
 --   * may_decide_own answers why a member may decide what is their own: `sole` when there is nobody else, `limit` when the
---     amount is below purchase.single_approval_below_units, null when neither. It says nothing about the right itself:
+--     amount is below purchase.single_approval_below_units, null when neither. That limit is in the business's own currency:
+--     outside the approval of a bill, a foreign amount is not measured against it. It says nothing about the right itself:
 --     every function that asks it has checked the caller's right before.
 --   * refuse_own_decision refuses with DKX11 {"problem":"self","who":[names],"more":n,"limit":units}.
 --   * record_sole_decision writes the applied event `sole_decision`: who, what, how much, on which document.
@@ -74,12 +75,16 @@ revoke execute on function public.decision_holders(uuid, text, uuid, text) from 
 --   sole   nobody else of the business can take it
 --   limit  [p_gross_minor] is below the amount the business lets one person decide; a decision no amount allows passes none
 --   null   neither: somebody else decides
--- The limit is in whole units of [p_currency], the business's own currency unless one is named. An assistant acting for
--- a person never decides that person's own. The caller's right is the caller's to check: a member who does not hold it
+-- The limit is an amount in the business's own currency. A caller names the currency of the document in [p_currency], and
+-- a foreign amount is not measured against the limit: only being the only one who can lifts the rule then. The approval
+-- of a bill names none, there the number alone is compared, as it always was. An assistant acting for a person never
+-- decides that person's own. The caller's right is the caller's to check: a member who does not hold it
 -- gets null here.
 create or replace function public.may_decide_own(p_workspace_id uuid, p_permission text, p_member_id uuid,
   p_gross_minor bigint default null, p_currency text default null, p_also text default null)
 returns text language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_currency text;
 begin
   if public.mcp_is_delegated()
      or not exists (select 1 from public.members m
@@ -91,8 +96,10 @@ begin
   if not exists (select 1 from public.decision_holders(p_workspace_id, p_permission, p_member_id, p_also)) then
     return 'sole';
   end if;
-  if p_gross_minor < public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(
-       coalesce(p_currency, (select w.currency_code from public.workspaces w where w.id = p_workspace_id))))::bigint then
+  select w.currency_code into v_currency from public.workspaces w where w.id = p_workspace_id;
+  -- no rate is read here, so an amount in another currency says nothing about the limit
+  if coalesce(p_currency, v_currency) = v_currency
+     and p_gross_minor < public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(v_currency))::bigint then
     return 'limit';
   end if;
   return null;
@@ -208,10 +215,10 @@ begin
   else
     return null;
   end if;
-  v_rule := public.may_decide_own(p_ob.workspace_id, v_permission, v_me, v_amount);
+  v_rule := public.may_decide_own(p_ob.workspace_id, v_permission, v_me, v_amount, p_ob.currency);
   return jsonb_build_object('rule', v_rule,
       'offset_rule', case when p_ob.creditor_kind = 'member'
-        then public.may_decide_own(p_ob.workspace_id, v_permission, v_me, v_amount, p_also => 'issueInvoices') end)
+        then public.may_decide_own(p_ob.workspace_id, v_permission, v_me, v_amount, p_ob.currency, 'issueInvoices') end)
     || case when v_rule is null then public.decision_waits_for(p_ob.workspace_id, v_permission, v_me)
             else '{"who": [], "more": 0}'::jsonb end;
 end;
@@ -253,7 +260,8 @@ begin
   v_own := coalesce(d.submitter_member_id = v_me, false) or coalesce(d.submitted_by_member_id = v_me, false);
   if v_open and v_own and v_decides then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross,
+      case when d.kind = 'credit_note' then d.currency end); -- each as the function that decides it asks
   end if;
   v_approve := v_open and v_decides and (not v_own or v_rule is not null);
   return jsonb_build_object(
@@ -261,7 +269,9 @@ begin
       'can_reject', d.kind = 'bill' and v_open and v_decides and (not v_own or coalesce(v_rule = 'sole', false)),
       'limit', public.purchase_own_limit_units(p_workspace_id),
       'may_set_limit', v_open and v_own and v_decides and public.has_permission(p_workspace_id, 'manageBilling')
-                       and public.feature_effective(p_workspace_id, 'configurableSettings'),
+                       and public.feature_effective(p_workspace_id, 'configurableSettings')
+                       -- the limit would not help a credit note in another currency
+                       and (d.kind = 'bill' or d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)),
       'history', public.purchase_sole_decisions(p_workspace_id, d.id))
     || case when v_open and not v_approve then public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me)
             else '{"who": [], "more": 0}'::jsonb end;
@@ -462,7 +472,7 @@ begin
   select * into d from public.purchase_documents where id = o.purchase_id and workspace_id = p_workspace_id;
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person releases a bill you submitted');
@@ -525,7 +535,7 @@ begin
   if d.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
   if d.submitter_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount, d.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person must apply a credit note you captured');
@@ -629,7 +639,7 @@ begin
   -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
   -- invoice, so only a person who holds both rights could do it instead
   if o.creditor_member_id = v_me then
-    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, p_also => 'issueInvoices');
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency, 'issueInvoices');
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must offset your own claim', p_also => 'issueInvoices');
@@ -759,7 +769,7 @@ begin
   end if;
   -- the amount compared is the whole claim, so that a payment in parts is judged as one
   if o.creditor_member_id = v_me then
-    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents);
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must record the payment of your own claim');
@@ -864,7 +874,7 @@ begin
   if a.kind <> 'payment' then raise exception 'only a payment can be reversed'; end if;
   -- the amount compared is the whole claim, so that a payment in parts is judged as one
   if o.creditor_member_id = v_me then
-    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents);
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must reverse the payment of your own claim');

@@ -4,7 +4,7 @@
 -- person to pay. Each is done and recorded while nobody else can do it, refused with the names of who can as soon as
 -- somebody can, and done again once that person is gone.
 begin;
-select plan(49);
+select plan(58);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000543920'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -260,6 +260,55 @@ select pg_temp.setting('purchase.payment_checker_from_units', 100);
 select pg_temp.second('gone');
 select is(pg_temp.refused('a1', pg_temp.pay_bill(current_setting('t.o1'), 1000)), '{}'::jsonb, 'alone again, the owner pays under the rule');
 select is(pg_temp.since(), 'bill_paid 1000 EUR applied', 'and it is recorded');
+
+-- ── 5. the amount is one of the business's own currency ─────────────────
+create function pg_temp.business_in(p_currency text) returns void language sql security definer as $$
+  update public.workspaces set currency_code = p_currency where id = pg_temp.ws();
+$$;
+-- what the owner is answered by [p_sql], undone again: done, or the code of the refusal
+create function pg_temp.would(p_sql text) returns text language plpgsql as $$
+begin
+  perform pg_temp.as_user('a1', p_sql);
+  raise exception 'done' using errcode = 'UNDO1';
+exception when others then
+  reset role;
+  return case when sqlstate = 'UNDO1' then 'done' else sqlstate || case when sqlstate like 'DK%' then '' else ' ' || sqlerrm end end;
+end;
+$$;
+-- the same step beside a co-owner while the business counts in euros, then in dollars (the document stays in euros, so it
+-- is foreign with the same number), and in dollars once the owner is alone
+create function pg_temp.measured(p_sql text) returns text language plpgsql as $$
+declare v text;
+begin
+  perform pg_temp.second('co-owner');
+  v := pg_temp.would(p_sql);
+  perform pg_temp.business_in('USD');
+  v := v || ', ' || pg_temp.would(p_sql);
+  perform pg_temp.second('gone');
+  v := v || ', ' || pg_temp.would(p_sql);
+  perform pg_temp.business_in('EUR');
+  return v;
+end;
+$$;
+select set_config('t.i9', pg_temp.invoice('2026-05'), true), set_config('t.c3', pg_temp.credit('AV-3', current_setting('t.o1')), true),
+       set_config('t.p', pg_temp.as_user('a1', pg_temp.pay(1000))::text, true);
+select pg_temp.setting('purchase.single_approval_below_units', 1000);
+select is(pg_temp.measured(pg_temp.pay(1000)), 'done, DKX11, done', 'a claim: below the amount, foreign with the same number, foreign and alone');
+select is(pg_temp.measured(pg_temp.reverse(current_setting('t.p')::jsonb ->> 'allocation_id')), 'done, DKX11, done', 'the reversal of its payment');
+select is(pg_temp.measured(pg_temp.offset_by('t.i9')), 'done, DKX11, done', 'its offset');
+select is(pg_temp.measured(pg_temp.apply(current_setting('t.c3'))), 'done, DKX11, done', 'a credit note');
+select is(pg_temp.measured(pg_temp.pay_bill(current_setting('t.o1'), 1000)), 'DKX11, DKX11, done',
+  'the payment the business wants another person to record: no amount lifts it, being alone does');
+select pg_temp.second('co-owner');
+select is(pg_temp.own(current_setting('t.claim')) ->> 'rule', 'limit', 'the claim says that the amount allows it');
+select pg_temp.business_in('USD');
+select is(pg_temp.own(current_setting('t.claim')), '{"rule": null, "offset_rule": null, "who": ["Marc"], "more": 0}'::jsonb, 'and in another currency that it waits');
+select is((select jsonb_build_object('rule', s -> 'rule', 'may_set_limit', s -> 'may_set_limit')
+             from pg_temp.as_user('a1', format('select public.purchase_decision_state_v1(%L, %L)', pg_temp.ws(), current_setting('t.c3'))) s),
+  '{"rule": null, "may_set_limit": false}'::jsonb, 'nor does the page of a foreign credit note offer to change an amount that would not help');
+select pg_temp.business_in('EUR');
+select pg_temp.hold(current_setting('t.o1'));
+select is(pg_temp.measured(pg_temp.release(current_setting('t.o1'))), 'done, DKX11, done', 'the release of a held bill');
 
 select * from finish();
 rollback;
