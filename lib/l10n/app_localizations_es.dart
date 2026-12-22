@@ -11991,6 +11991,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get defaultPeriodTitle => 'Período de reserva predeterminado';
 
   @override
+  String get deliveryCarrierField => 'Transportista';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Transportista: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Entregado el $date';
   }
@@ -12013,6 +12021,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Por entregar';
+
+  @override
+  String get deliveryTrackingField => 'Número de seguimiento';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Número de seguimiento: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'El transportista y el número no se guardaron. Inténtelo de nuevo.';
+
+  @override
+  String get deliveryTrackingSaved => 'La entrega está actualizada.';
+
+  @override
+  String get deliveryTrackingTitle => 'Transportista y número de seguimiento';
 
   @override
   String get demoEntryAction => 'Explorar el espacio de demostración';
@@ -19841,11 +19867,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverNegative => 'Una cantidad entregada no es negativa.';
 
   @override
+  String get goodsDeliverNoAddress => 'Sin dirección de entrega';
+
+  @override
   String get goodsDeliverNothing =>
       'Escriba una cantidad en al menos una línea.';
 
   @override
   String get goodsDeliverQuantity => 'Cantidad entregada ahora';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'Las líneas van a direcciones distintas. Cada dirección recibe su propia entrega.';
 
   @override
   String get goodsDeliverSheetTitle => 'Entregar mercancías';
@@ -19876,6 +19909,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Una línea cuyas piezas están nombradas se entrega entera.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'Estas líneas van a direcciones distintas, y una entrega va a una sola dirección. Entregue por separado las líneas de cada dirección.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'El nombre del transportista o el número de seguimiento es demasiado largo o contiene un salto de línea.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'Esta entrega ya no existe. Abra la página de nuevo.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -27336,6 +27381,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String get lineAddressAsDocument => 'La misma que todo el documento';
+
+  @override
+  String get lineAddressField => 'Dirección de entrega de esta línea';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line va a $address';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Del presupuesto $quote, línea $line';
   }
@@ -32453,6 +32509,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderEventOther => 'Modificado';
+
+  @override
+  String get orderEventTracked =>
+      'Transportista o número de seguimiento de una entrega actualizado';
 
   @override
   String orderEventWhenWho(String when, String who) {

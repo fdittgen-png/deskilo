@@ -6449,6 +6449,8 @@
   "decorWindow": "Finestra",
   "defaultPeriodNone": "Nessuna preferenza (giornata intera)",
   "defaultPeriodTitle": "Periodo di prenotazione predefinito",
+  "deliveryCarrierField": "Corriere",
+  "deliveryCarrierLine": "Corriere: {carrier}",
   "deliveryNoteDeliveredOn": "Consegnato il {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -6488,6 +6490,11 @@
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
   },
+  "deliveryTrackingField": "Codice di tracciamento",
+  "deliveryTrackingLine": "Codice di tracciamento: {code}",
+  "deliveryTrackingNotSaved": "Il corriere e il codice non sono stati salvati. Riprova.",
+  "deliveryTrackingSaved": "La consegna è aggiornata.",
+  "deliveryTrackingTitle": "Corriere e codice di tracciamento",
   "demoEntryAction": "Esplora lo spazio dimostrativo",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -11312,6 +11319,7 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Senza indirizzo di consegna",
   "goodsDeliverNothing": "Inserisca una quantità su almeno una riga.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11320,6 +11328,7 @@
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverSeveralAddresses": "Le righe vanno a indirizzi diversi. Ogni indirizzo riceve una consegna propria.",
   "goodsDeliverSheetTitle": "Consegnare merci",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11346,6 +11355,9 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalSeveralAddresses": "Queste righe vanno a indirizzi diversi, e una consegna va a un solo indirizzo. Consegna separatamente le righe di ogni indirizzo.",
+  "goodsDeliveryRefusalTracking": "Il nome del corriere o il codice di tracciamento è troppo lungo o contiene un’interruzione di riga.",
+  "goodsDeliveryRefusalUnknownDelivery": "Questa consegna non esiste più. Apri di nuovo la pagina.",
   "goodsDeliveryRow": "{date}: {count, plural, one{1 riga} other{{count} righe}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
@@ -15826,6 +15838,9 @@
   "libraryVisibilityPublic": "Tutti (la biblioteca)",
   "libraryVisibilityShared": "Le persone che invito",
   "libraryYours": "I suoi modelli",
+  "lineAddressAsDocument": "Come tutto il documento",
+  "lineAddressField": "Indirizzo di consegna di questa riga",
+  "lineAddressLine": "{line} va all’indirizzo {address}",
   "lineFromQuote": "Dal preventivo {quote}, riga {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -18140,6 +18155,7 @@
   "orderEventDelivered": "Merce consegnata",
   "orderEventInvoiced": "Fatturato con il n. {number}",
   "orderEventOther": "Modificato",
+  "orderEventTracked": "Corriere o codice di tracciamento di una consegna aggiornato",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
   "orderFieldOrderedOn": "Ordinato il",

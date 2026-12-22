@@ -11923,6 +11923,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultPeriodTitle => 'Default booking period';
 
   @override
+  String get deliveryCarrierField => 'Carrier';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Carrier: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Delivered on $date';
   }
@@ -11945,6 +11953,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Left to deliver';
+
+  @override
+  String get deliveryTrackingField => 'Tracking code';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Tracking code: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'The carrier and the code were not saved. Try again.';
+
+  @override
+  String get deliveryTrackingSaved => 'The delivery is updated.';
+
+  @override
+  String get deliveryTrackingTitle => 'Carrier and tracking code';
 
   @override
   String get demoEntryAction => 'Explore the demo workspace';
@@ -19706,10 +19732,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverNegative => 'A quantity delivered is not below zero.';
 
   @override
+  String get goodsDeliverNoAddress => 'Without a delivery address';
+
+  @override
   String get goodsDeliverNothing => 'Type a quantity on at least one line.';
 
   @override
   String get goodsDeliverQuantity => 'Quantity delivered now';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'The lines go to different addresses. Each address gets a delivery of its own.';
 
   @override
   String get goodsDeliverSheetTitle => 'Deliver goods';
@@ -19740,6 +19773,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'A line whose pieces are named is delivered whole.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'The carrier’s name or the tracking code is too long, or holds a line break.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'This delivery is no longer there. Open the page again.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -27151,6 +27196,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryYours => 'Your templates';
 
   @override
+  String get lineAddressAsDocument => 'Same as the whole document';
+
+  @override
+  String get lineAddressField => 'Delivery address of this line';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line goes to $address';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'From $quote, line $line';
   }
@@ -32237,6 +32293,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderEventOther => 'Changed';
+
+  @override
+  String get orderEventTracked =>
+      'Carrier or tracking code of a delivery updated';
 
   @override
   String orderEventWhenWho(String when, String who) {

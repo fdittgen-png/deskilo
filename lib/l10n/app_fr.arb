@@ -6449,6 +6449,8 @@
   "decorWindow": "Fenêtre",
   "defaultPeriodNone": "Sans préférence (journée complète)",
   "defaultPeriodTitle": "Période de réservation par défaut",
+  "deliveryCarrierField": "Transporteur",
+  "deliveryCarrierLine": "Transporteur : {carrier}",
   "deliveryNoteDeliveredOn": "Livré le {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -6488,6 +6490,11 @@
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
   },
+  "deliveryTrackingField": "Numéro de suivi",
+  "deliveryTrackingLine": "Numéro de suivi : {code}",
+  "deliveryTrackingNotSaved": "Le transporteur et le numéro de suivi n’ont pas été enregistrés. Réessayez.",
+  "deliveryTrackingSaved": "La livraison est mise à jour.",
+  "deliveryTrackingTitle": "Transporteur et numéro de suivi",
   "demoEntryAction": "Explorer l'espace de démonstration",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -11312,6 +11319,7 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Sans adresse de livraison",
   "goodsDeliverNothing": "Saisissez une quantité sur au moins une ligne.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11320,6 +11328,7 @@
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverSeveralAddresses": "Les lignes vont à des adresses différentes. Chaque adresse reçoit sa propre livraison.",
   "goodsDeliverSheetTitle": "Livrer des marchandises",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11346,6 +11355,9 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalSeveralAddresses": "Ces lignes vont à des adresses différentes, et une livraison va à une seule adresse. Livrez séparément les lignes de chaque adresse.",
+  "goodsDeliveryRefusalTracking": "Le nom du transporteur ou le numéro de suivi est trop long, ou contient un retour à la ligne.",
+  "goodsDeliveryRefusalUnknownDelivery": "Cette livraison n’existe plus. Ouvrez de nouveau la page.",
   "goodsDeliveryRow": "{date} : {count, plural, one{{count} ligne} other{{count} lignes}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
@@ -15826,6 +15838,9 @@
   "libraryVisibilityPublic": "Tout le monde (la bibliothèque)",
   "libraryVisibilityShared": "Les personnes que j'invite",
   "libraryYours": "Vos modèles",
+  "lineAddressAsDocument": "Comme tout le document",
+  "lineAddressField": "Adresse de livraison de cette ligne",
+  "lineAddressLine": "{line} va à {address}",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -18140,6 +18155,7 @@
   "orderEventDelivered": "Marchandises livrées",
   "orderEventInvoiced": "Facturée sous le n° {number}",
   "orderEventOther": "Modifiée",
+  "orderEventTracked": "Transporteur ou numéro de suivi d’une livraison mis à jour",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",

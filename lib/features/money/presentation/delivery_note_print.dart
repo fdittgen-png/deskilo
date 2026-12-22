@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ui/print_or_retry.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/delivery_note_report.dart';
 import '../domain/goods_delivery.dart';
 import '../domain/quote_report.dart' show quoteFormatsFor;
@@ -15,6 +16,14 @@ import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'widgets/document_handover_lines.dart' show handoverPrintWords;
+
+/// The way of the goods of [delivery] as its note says it, in the language of [l10n].
+DeliveryNoteCarriage deliveryNoteWords(AppLocalizations l10n, GoodsDelivery delivery) => (
+  shipTo: handoverPrintWords(l10n, delivery.handover).address,
+  carrier: delivery.carriage.carrier.isEmpty ? '' : l10n.deliveryCarrierLine(delivery.carriage.carrier),
+  trackingCode: delivery.carriage.trackingCode.isEmpty ? '' : l10n.deliveryTrackingLine(delivery.carriage.trackingCode),
+);
 
 /// Prints the note of one delivery of a document.
 class DeliveryNotePrint {
@@ -59,6 +68,7 @@ class DeliveryNotePrint {
         },
       ),
       format: (date: formats.date, quantity: formats.quantity),
+      carriage: deliveryNoteWords(l10n, delivery),
     );
     final rendered = renderLetterDoc(
       context,

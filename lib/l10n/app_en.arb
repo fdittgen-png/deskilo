@@ -15759,6 +15759,20 @@
   "@defaultPeriodTitle": {
     "description": "Shown as the title in settings screen (profile), and 1 other place."
   },
+  "deliveryCarrierField": "Carrier",
+  "@deliveryCarrierField": {
+    "description": "A field: the name of who carries the delivery."
+  },
+  "deliveryCarrierLine": "Carrier: {carrier}",
+  "@deliveryCarrierLine": {
+    "description": "On a delivery and its printed note: who carries it.",
+    "placeholders": {
+      "carrier": {
+        "type": "String",
+        "description": "the name of the carrier"
+      }
+    }
+  },
   "deliveryNoteDeliveredOn": "Delivered on {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -15797,6 +15811,32 @@
   "deliveryNoteLeftLabel": "Left to deliver",
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
+  },
+  "deliveryTrackingField": "Tracking code",
+  "@deliveryTrackingField": {
+    "description": "A field: the carrier’s code to follow the delivery by."
+  },
+  "deliveryTrackingLine": "Tracking code: {code}",
+  "@deliveryTrackingLine": {
+    "description": "On a delivery and its printed note: the code to follow it by.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "description": "the carrier’s code, a reference"
+      }
+    }
+  },
+  "deliveryTrackingNotSaved": "The carrier and the code were not saved. Try again.",
+  "@deliveryTrackingNotSaved": {
+    "description": "Shown when the save failed for a reason the app has no words for."
+  },
+  "deliveryTrackingSaved": "The delivery is updated.",
+  "@deliveryTrackingSaved": {
+    "description": "Shown after the carrier and the code were saved."
+  },
+  "deliveryTrackingTitle": "Carrier and tracking code",
+  "@deliveryTrackingTitle": {
+    "description": "The button on a delivery and the title of its sheet."
   },
   "demoEntryAction": "Explore the demo workspace",
   "@demoEntryAction": {
@@ -26054,6 +26094,10 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Without a delivery address",
+  "@goodsDeliverNoAddress": {
+    "description": "The heading of the lines that say no address, in the delivery sheet."
+  },
   "goodsDeliverNothing": "Type a quantity on at least one line.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -26061,6 +26105,10 @@
   "goodsDeliverQuantity": "Quantity delivered now",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSeveralAddresses": "The lines go to different addresses. Each address gets a delivery of its own.",
+  "@goodsDeliverSeveralAddresses": {
+    "description": "In the delivery sheet, above the lines grouped by address."
   },
   "goodsDeliverSheetTitle": "Deliver goods",
   "@goodsDeliverSheetTitle": {
@@ -26093,6 +26141,18 @@
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
+  "@goodsDeliveryRefusalSeveralAddresses": {
+    "description": "A delivery was refused: its lines go to several addresses."
+  },
+  "goodsDeliveryRefusalTracking": "The carrier’s name or the tracking code is too long, or holds a line break.",
+  "@goodsDeliveryRefusalTracking": {
+    "description": "Saving the carrier was refused."
+  },
+  "goodsDeliveryRefusalUnknownDelivery": "This delivery is no longer there. Open the page again.",
+  "@goodsDeliveryRefusalUnknownDelivery": {
+    "description": "Saving the carrier was refused: the business has no such delivery."
   },
   "goodsDeliveryRow": "{date}: {count, plural, one{1 line} other{{count} lines}}",
   "@goodsDeliveryRow": {
@@ -35897,6 +35957,28 @@
   "@libraryYours": {
     "description": "Shown as a title in workspace library screen (workspace)."
   },
+  "lineAddressAsDocument": "Same as the whole document",
+  "@lineAddressAsDocument": {
+    "description": "The choice of a line that has no address of its own."
+  },
+  "lineAddressField": "Delivery address of this line",
+  "@lineAddressField": {
+    "description": "A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to."
+  },
+  "lineAddressLine": "{line} goes to {address}",
+  "@lineAddressLine": {
+    "description": "On the page and the printed confirmation: a line whose goods go to another address than the document’s.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "description": "the description of the line"
+      },
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -42652,6 +42734,10 @@
   "orderEventOther": "Changed",
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
+  },
+  "orderEventTracked": "Carrier or tracking code of a delivery updated",
+  "@orderEventTracked": {
+    "description": "A step in the history of an order."
   },
   "orderEventWhenWho": "{when} · {who}",
   "@orderEventWhenWho": {

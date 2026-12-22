@@ -99,6 +99,9 @@ enum OrderEventKind {
   amended,
   confirmed,
   delivered,
+
+  /// Somebody said who carries a delivery, or its tracking code.
+  tracked,
   invoiced,
   cancelled,
   unknown;

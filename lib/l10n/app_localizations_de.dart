@@ -12040,6 +12040,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get defaultPeriodTitle => 'Standard-Buchungszeitraum';
 
   @override
+  String get deliveryCarrierField => 'Transporteur';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Transporteur: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Geliefert am $date';
   }
@@ -12062,6 +12070,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Noch zu liefern';
+
+  @override
+  String get deliveryTrackingField => 'Sendungsnummer';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Sendungsnummer: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'Transporteur und Sendungsnummer wurden nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get deliveryTrackingSaved => 'Die Lieferung ist aktualisiert.';
+
+  @override
+  String get deliveryTrackingTitle => 'Transporteur und Sendungsnummer';
 
   @override
   String get demoEntryAction => 'Den Demobereich erkunden';
@@ -19907,11 +19933,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverNegative => 'Eine gelieferte Menge ist nicht negativ.';
 
   @override
+  String get goodsDeliverNoAddress => 'Ohne Lieferadresse';
+
+  @override
   String get goodsDeliverNothing =>
       'Geben Sie mindestens bei einer Zeile eine Menge ein.';
 
   @override
   String get goodsDeliverQuantity => 'Jetzt gelieferte Menge';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.';
 
   @override
   String get goodsDeliverSheetTitle => 'Waren liefern';
@@ -19942,6 +19975,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Eine Zeile mit benannten Stücken wird vollständig geliefert.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'Diese Zeilen gehen an verschiedene Adressen, und eine Lieferung geht an eine Adresse. Liefern Sie die Zeilen jeder Adresse für sich.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'Der Name des Transporteurs oder die Sendungsnummer ist zu lang oder enthält einen Zeilenumbruch.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'Diese Lieferung gibt es nicht mehr. Öffnen Sie die Seite noch einmal.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -27428,6 +27473,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String get lineAddressAsDocument => 'Wie das ganze Dokument';
+
+  @override
+  String get lineAddressField => 'Lieferadresse dieser Zeile';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line geht an $address';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -32564,6 +32620,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderEventOther => 'Geändert';
+
+  @override
+  String get orderEventTracked =>
+      'Transporteur oder Sendungsnummer einer Lieferung aktualisiert';
 
   @override
   String orderEventWhenWho(String when, String who) {

@@ -1,0 +1,19 @@
+{
+  "@@locale": "es",
+  "lineAddressField": "Dirección de entrega de esta línea",
+  "lineAddressAsDocument": "La misma que todo el documento",
+  "lineAddressLine": "{line} va a {address}",
+  "goodsDeliverSeveralAddresses": "Las líneas van a direcciones distintas. Cada dirección recibe su propia entrega.",
+  "goodsDeliverNoAddress": "Sin dirección de entrega",
+  "deliveryTrackingTitle": "Transportista y número de seguimiento",
+  "deliveryCarrierField": "Transportista",
+  "deliveryTrackingField": "Número de seguimiento",
+  "deliveryCarrierLine": "Transportista: {carrier}",
+  "deliveryTrackingLine": "Número de seguimiento: {code}",
+  "deliveryTrackingSaved": "La entrega está actualizada.",
+  "deliveryTrackingNotSaved": "El transportista y el número no se guardaron. Inténtelo de nuevo.",
+  "goodsDeliveryRefusalSeveralAddresses": "Estas líneas van a direcciones distintas, y una entrega va a una sola dirección. Entregue por separado las líneas de cada dirección.",
+  "goodsDeliveryRefusalTracking": "El nombre del transportista o el número de seguimiento es demasiado largo o contiene un salto de línea.",
+  "goodsDeliveryRefusalUnknownDelivery": "Esta entrega ya no existe. Abra la página de nuevo.",
+  "orderEventTracked": "Transportista o número de seguimiento de una entrega actualizado"
+}
