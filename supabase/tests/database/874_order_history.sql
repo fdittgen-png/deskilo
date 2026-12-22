@@ -185,15 +185,15 @@ create function pg_temp.page(n int, p_o uuid, p_limit int, p_before jsonb) retur
   select pg_temp.run_as(n, format('select public.customer_order_history_v1(%L, %L, %L::integer, %L::jsonb)::text',
     pg_temp.u(101), p_o, p_limit, p_before))
 $$;
-select set_config('p.1', pg_temp.page(1, current_setting('o.c')::uuid, 20, null), false);
-select set_config('p.2', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('p.1')::jsonb -> 'next'), false);
-select set_config('p.3', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('p.2')::jsonb -> 'next'), false);
-select is((select string_agg(jsonb_array_length(current_setting('p.' || n)::jsonb -> 'events')::text
-                               || case when jsonb_typeof(current_setting('p.' || n)::jsonb -> 'next') = 'object' then '+' else '.' end,
+select set_config('page.n1', pg_temp.page(1, current_setting('o.c')::uuid, 20, null), false);
+select set_config('page.n2', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('page.n1')::jsonb -> 'next'), false);
+select set_config('page.n3', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('page.n2')::jsonb -> 'next'), false);
+select is((select string_agg(jsonb_array_length(current_setting('page.n' || n)::jsonb -> 'events')::text
+                               || case when jsonb_typeof(current_setting('page.n' || n)::jsonb -> 'next') = 'object' then '+' else '.' end,
                              ',' order by n) from generate_series(1, 3) n), '20+,20+,7.',
   '47 events by pages of 20: twenty, twenty and the rest, and only the last page names no next');
 select is((select jsonb_agg(e order by n desc, i desc)
-             from generate_series(1, 3) n, jsonb_array_elements(current_setting('p.' || n)::jsonb -> 'events') with ordinality t(e, i)),
+             from generate_series(1, 3) n, jsonb_array_elements(current_setting('page.n' || n)::jsonb -> 'events') with ordinality t(e, i)),
   pg_temp.history(1, current_setting('o.c')::uuid)::jsonb,
   'the pages turned round are the whole history asked without a page: nothing twice, nothing missing, also at one instant');
 select is(jsonb_typeof(pg_temp.page(1, current_setting('o.c')::uuid, null, null)::jsonb), 'array',
@@ -202,7 +202,7 @@ insert into public.goods_deliveries (workspace_id, source_kind, source_id, reque
 select pg_temp.u(101), 'order', current_setting('o.c')::uuid, gen_random_uuid(), pg_temp.u(201) from generate_series(1, 10);
 select is((select string_agg(jsonb_array_length(p::jsonb -> 'events')::text, ',' order by i)
              from (values (1, pg_temp.page(1, current_setting('o.c')::uuid, 500, null)),
-                          (2, pg_temp.page(1, current_setting('o.c')::uuid, null, current_setting('p.2')::jsonb -> 'next'))) t(i, p)),
+                          (2, pg_temp.page(1, current_setting('o.c')::uuid, null, current_setting('page.n2')::jsonb -> 'next'))) t(i, p)),
   '50,7', 'a page holds fifty at most, also when only the cursor is given');
 select is(pg_temp.page(1, current_setting('o.c')::uuid, 20, '{"at": "yesterday", "rank": 1}'::jsonb), 'ERR DKQ06 before',
   'a cursor the server did not give is refused');
