@@ -11874,6 +11874,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerSupplierSuggested => 'Gleicher Name wie der Kunde';
 
   @override
+  String get customerWithoutName => 'Kunde ohne Namen';
+
+  @override
   String get dashboardTrendDown => 'Gesunken';
 
   @override
@@ -13985,6 +13988,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get discoveryView => 'Ansehen';
 
   @override
+  String get documentBuyerChange => 'Ändern';
+
+  @override
+  String get documentBuyerNoAddress => 'Noch keine Adresse';
+
+  @override
+  String get documentCustomerNew => 'Neuer Kunde';
+
+  @override
+  String get documentCustomersHeading => 'Kunden';
+
+  @override
+  String get documentCustomersNoneFound => 'Niemand gefunden.';
+
+  @override
   String get documentLanguageFollows => 'Folgt der Sprache der App';
 
   @override
@@ -13999,6 +14017,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String documentLineIncomplete(String number) {
     return 'Zeile $number ist nicht vollständig';
   }
+
+  @override
+  String get documentMembersHeading => 'Mitglieder';
 
   @override
   String get documentNoVatExempt => 'Der Umsatz ist steuerbefreit';
@@ -15862,6 +15883,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String eventPaymentTermsChangeLine(String actor, String terms) {
     return '$actor beantragt Zahlungsbedingungen: $terms';
   }
+
+  @override
+  String get eventPersonUnknown => 'Unbekannte Person';
 
   @override
   String eventPriceNegotiationItems(int count) {

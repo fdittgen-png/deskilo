@@ -31,6 +31,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
+import '../customer_name_text.dart';
 import 'bank_allocations_dialog.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
@@ -219,7 +220,7 @@ Future<Future<void> Function()?> _undoIn(BuildContext context, BankLineAsk ask, 
 /// #5136 L3 -- a customer's payment with no invoice yet: matched here, taken back, or assigned in Invoices.
 Future<Future<void> Function()?> _askRecorded(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
-  final name = line.paymentMemberName.isEmpty ? (ask.names[line.paymentMemberId] ?? '') : line.paymentMemberName;
+  final name = line.paymentMemberName.isEmpty ? customerNameText(context.l10n, ask.names[line.paymentMemberId]) : line.paymentMemberName;
   return switch (await showBankRecordedDialog(context, line: line, name: name)) {
     BankRecordedNext.match when context.mounted => _match(context, ask, offerPayment: false),
     BankRecordedNext.takeBack when context.mounted => _undoIn(context, ask, takeBack: true),
@@ -463,7 +464,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
               label: l10n.invoicingColCustomer,
               error: _error,
               value: _member,
-              items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+              items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
               onChanged: (id) => setState(() {
                 _member = id;
                 _error = null;

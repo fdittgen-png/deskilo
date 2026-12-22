@@ -284,5 +284,37 @@
   "standaloneFieldLineId": "saving the draft again",
   "@standaloneFieldLineId": {
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
+  },
+  "customerWithoutName": "Customer without a name",
+  "@customerWithoutName": {
+    "description": "Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record."
+  },
+  "documentCustomersHeading": "Customers",
+  "@documentCustomersHeading": {
+    "description": "Heading of the billing customers in the list that opens from the customer field of an invoice, quote or order."
+  },
+  "documentMembersHeading": "Members",
+  "@documentMembersHeading": {
+    "description": "Heading of the members in the list that opens from the customer field, after the customers."
+  },
+  "documentCustomersNoneFound": "Nobody found.",
+  "@documentCustomersNoneFound": {
+    "description": "Said in the list of the customer field when nobody matches the search or there is nobody to choose."
+  },
+  "documentCustomerNew": "New customer",
+  "@documentCustomerNew": {
+    "description": "Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen."
+  },
+  "documentBuyerChange": "Change",
+  "@documentBuyerChange": {
+    "description": "Button beside the buyer of an invoice, quote or order: opens the record the name, address and VAT number come from."
+  },
+  "documentBuyerNoAddress": "No address yet",
+  "@documentBuyerNoAddress": {
+    "description": "Said under the chosen customer when its record has no address."
+  },
+  "eventPersonUnknown": "Unknown person",
+  "@eventPersonUnknown": {
+    "description": "Stands in a notice for a person whose name could not be read, so that no sentence ends without a name."
   }
 }

@@ -42,6 +42,7 @@ import '../orders/order_line_fields.dart';
 import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
+import '../standalone/document_buyer.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart';
@@ -384,9 +385,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   Widget _fields(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
-    // empty-ok: no customer list means nothing to choose and the form says so; the one-time customers are read too, so
-    // the order's own is named, but none is offered
-    final customers = ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
+    // the one-time customers are read too, so the order's own opens on its form; the customer field says a failed read
+    final read = documentParties(ref, workspaceId);
+    final customers = read.hasValue ? read.requireValue : const <BillingParty>[];
     final today = ref.watch(businessDayProvider);
     final doc = _form.doc;
     final oneTime = _form.oneTime;
@@ -416,11 +417,6 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             notesLabel: l10n.quoteFieldNotes,
             noCustomers: l10n.orderNoCustomers,
           ),
-          // #4642 -- an archived customer is offered for nothing new, nor is a one-time one; the order's own stays named
-          customers: [
-            for (final c in customers)
-              if ((!c.archived && !c.oneTime) || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
-          ],
           customerLead: offersOneTime && _form.orderId == null
               ? OrderOneTimeCustomerSwitch(
                   key: const ValueKey('order-one-time-customer'),

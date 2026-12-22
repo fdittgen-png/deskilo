@@ -6274,6 +6274,7 @@
   "customerSupplierPickTitle": "Welcher Lieferant ist dieser Kunde?",
   "customerSupplierQuestion": "Ist dieser Kunde auch einer Ihrer Lieferanten?",
   "customerSupplierSuggested": "Gleicher Name wie der Kunde",
+  "customerWithoutName": "Kunde ohne Namen",
   "dashboardTrendDown": "Gesunken",
   "dashboardTrendFlat": "Unverändert",
   "dashboardTrendUp": "Gestiegen",
@@ -7366,10 +7367,16 @@
   "discoveryStartBody": "Geben Sie eine Stadt, eine Leistung oder einen Namen ein.",
   "discoveryStartTitle": "Wonach suchen Sie?",
   "discoveryView": "Ansehen",
+  "documentBuyerChange": "Ändern",
+  "documentBuyerNoAddress": "Noch keine Adresse",
+  "documentCustomerNew": "Neuer Kunde",
+  "documentCustomersHeading": "Kunden",
+  "documentCustomersNoneFound": "Niemand gefunden.",
   "documentLanguageFollows": "Folgt der Sprache der App",
   "documentLanguageHint": "Erinnerungen, Dokumente und Push-Nachrichten werden in dieser Sprache verfasst. Sobald Sie eine wählen, ändert ein Wechsel der App-Sprache sie nicht mehr.",
   "documentLanguageTitle": "Sprache von Schreiben und Benachrichtigungen",
   "documentLineIncomplete": "Zeile {number} ist nicht vollständig",
+  "documentMembersHeading": "Mitglieder",
   "documentNoVatExempt": "Der Umsatz ist steuerbefreit",
   "@documentNoVatExempt": {
     "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
@@ -8982,6 +8989,7 @@
       }
     }
   },
+  "eventPersonUnknown": "Unbekannte Person",
   "eventPriceNegotiationItems": "{count, plural, one{1 Artikel} other{{count} Artikel}}",
   "eventPriceNegotiationLine": "{actor} schlägt Konditionen für {member} vor: {terms}",
   "eventPrivacyIncident": "Ein Datenschutzvorfall wurde erfasst: {kind, select, data_breach{eine Datenpanne} wrong_invoice{eine falsche Rechnung} other{ein anderer Vorfall}}. {note}",

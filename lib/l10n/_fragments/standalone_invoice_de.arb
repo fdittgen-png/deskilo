@@ -248,5 +248,13 @@
   "standaloneFieldLineId": "den Entwurf erneut zu speichern",
   "@standaloneFieldLineId": {
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
-  }
+  },
+  "customerWithoutName": "Kunde ohne Namen",
+  "documentCustomersHeading": "Kunden",
+  "documentMembersHeading": "Mitglieder",
+  "documentCustomersNoneFound": "Niemand gefunden.",
+  "documentCustomerNew": "Neuer Kunde",
+  "documentBuyerChange": "Ändern",
+  "documentBuyerNoAddress": "Noch keine Adresse",
+  "eventPersonUnknown": "Unbekannte Person"
 }

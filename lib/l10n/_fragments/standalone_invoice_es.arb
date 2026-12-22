@@ -248,5 +248,13 @@
   "standaloneFieldLineId": "guardar de nuevo el borrador",
   "@standaloneFieldLineId": {
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
-  }
+  },
+  "customerWithoutName": "Cliente sin nombre",
+  "documentCustomersHeading": "Clientes",
+  "documentMembersHeading": "Miembros",
+  "documentCustomersNoneFound": "Nadie encontrado.",
+  "documentCustomerNew": "Nuevo cliente",
+  "documentBuyerChange": "Cambiar",
+  "documentBuyerNoAddress": "Aún sin dirección",
+  "eventPersonUnknown": "Persona desconocida"
 }

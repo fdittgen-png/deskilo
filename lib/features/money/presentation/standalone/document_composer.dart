@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
@@ -24,6 +23,7 @@ import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
+import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
@@ -134,7 +134,7 @@ class DocumentComposerWords {
   /// The notes field's label, or null where the document has no notes.
   final String? notesLabel;
 
-  /// What to say instead of the customer picker when there is nobody to choose, or null for an empty picker.
+  /// What to say instead of the customer field when there is nobody to choose or to add, or null for an empty field.
   final String? noCustomers;
 }
 
@@ -146,7 +146,6 @@ class DocumentComposer extends ConsumerWidget {
     required this.workspaceId,
     required this.draft,
     required this.words,
-    required this.customers,
     required this.startShown,
     required this.endShown,
     required this.locked,
@@ -164,9 +163,6 @@ class DocumentComposer extends ConsumerWidget {
   final String workspaceId;
   final CommercialDocumentDraft draft;
   final DocumentComposerWords words;
-
-  /// The people to choose from: id and name.
-  final List<({String id, String name})> customers;
 
   /// The dates the fields show: what was set, else what the screen proposes; an end left empty is none (#4623, the day an order is wanted by).
   final DateTime startShown;
@@ -210,24 +206,22 @@ class DocumentComposer extends ConsumerWidget {
     return ref.watch(businessChargesVatProvider) ? rates : const [];
   }
 
-  /// Who the document is for: the picker, or the screen's words when there is nobody to choose. A new document starts here.
-  Widget _customerField(BuildContext context) => LongTaskStart(
+  /// Who the document is for: the shared customer field. A new document starts here.
+  Widget _customerField() => LongTaskStart(
     active: draft.subject == null,
-    child: customers.isEmpty && words.noCustomers != null
-        ? Text(words.noCustomers!, key: ValueKey('${words.keyPrefix}-no-customers'))
-        : AppDropdownField<String>(
-            key: ValueKey('${words.keyPrefix}-customer'),
-            value: draft.subject,
-            label: context.l10n.invoicingColCustomer,
-            hint: words.customerHint,
-            items: [for (final c in customers) (c.id, c.name)],
-            onChanged: locked
-                ? null
-                : (v) {
-                    draft.subject = v;
-                    onChanged();
-                  },
-          ),
+    child: DocumentCustomerField(
+      keyPrefix: words.keyPrefix,
+      workspaceId: workspaceId,
+      value: draft.subject,
+      hint: words.customerHint,
+      noCustomers: words.noCustomers,
+      locked: locked,
+      onChanged: (id) {
+        draft.subject = id;
+        onChanged();
+      },
+      onRecordChanged: onChanged,
+    ),
   );
 
   @override
@@ -249,7 +243,7 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    final customer = _customerField(context);
+    final customer = _customerField();
     final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,
