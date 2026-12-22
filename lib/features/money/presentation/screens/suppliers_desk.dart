@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/money_tool_rights.dart';
 import '../../domain/party_link.dart';
 import '../../domain/purchase.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
@@ -250,6 +251,7 @@ class SupplierRecord extends ConsumerWidget {
                     workspaceId: workspaceId,
                     supplier: supplier,
                     mayLink: held.contains(purchaseManagePermission) && held.contains(billingCustomersManagePermission),
+                    mayReadCustomers: held.any(MoneyToolRights.billingCustomers.contains),
                   ),
                 // #4690 -- the DesKilo business this supplier is, with that business's consent
                 if (supplier != null && held.contains(purchaseManagePermission))

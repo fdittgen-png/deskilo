@@ -11495,6 +11495,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Mit Lieferant verknüpfen';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'Sie schulden diesem Lieferanten: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Welcher Lieferant ist dieser Kunde?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Ist dieser Kunde auch einer Ihrer Lieferanten?';
+
+  @override
+  String get customerSupplierSuggested => 'Gleicher Name wie der Kunde';
+
+  @override
   String get dashboardTrendDown => 'Gesunken';
 
   @override
@@ -51643,12 +51661,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.';
 
   @override
+  String get supplierPartyCustomerTag => 'Rechnungskunde';
+
+  @override
   String get supplierPartyFailed =>
       'Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.';
 
   @override
   String get supplierPartyGone =>
-      'Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.';
+      'Dieser Lieferant, dieses Mitglied oder dieser Kunde ist nicht mehr hier.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Auch Rechnungskunde: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -51656,7 +51682,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Mit Mitglied verknüpfen';
+  String get supplierPartyLink => 'Mit Mitglied oder Kunde verknüpfen';
 
   @override
   String get supplierPartyNoMember =>
@@ -51668,14 +51694,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.';
+      'Einen Lieferanten mit einem Mitglied oder Rechnungskunden zu verknüpfen, braucht die Rechte für Einkauf und Rechnungskunden.';
 
   @override
-  String get supplierPartyPickTitle => 'Welches Mitglied ist dieser Lieferant?';
+  String get supplierPartyPickTitle =>
+      'Welches Mitglied oder welcher Rechnungskunde ist dieser Lieferant?';
 
   @override
   String get supplierPartyQuestion =>
-      'Ist dieser Lieferant auch eines Ihrer Mitglieder?';
+      'Ist dieser Lieferant auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden?';
 
   @override
   String get supplierPartySuggested => 'Gleicher Name wie der Lieferant';

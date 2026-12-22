@@ -11378,6 +11378,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Link to a supplier';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'You owe this supplier: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Which supplier is this customer?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Is this customer also one of your suppliers?';
+
+  @override
+  String get customerSupplierSuggested => 'Same name as the customer';
+
+  @override
   String get dashboardTrendDown => 'Down';
 
   @override
@@ -51079,10 +51097,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone changed this link meanwhile; it is shown again as it is now.';
 
   @override
+  String get supplierPartyCustomerTag => 'Billing customer';
+
+  @override
   String get supplierPartyFailed => 'The link could not be changed. Try again.';
 
   @override
-  String get supplierPartyGone => 'This supplier or member is no longer here.';
+  String get supplierPartyGone =>
+      'This supplier, member or customer is no longer here.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Also a billing customer: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -51090,7 +51117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Link to a member';
+  String get supplierPartyLink => 'Link to a member or customer';
 
   @override
   String get supplierPartyNoMember =>
@@ -51102,14 +51129,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Linking a supplier to a member needs the purchases and billing customers rights.';
+      'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.';
 
   @override
-  String get supplierPartyPickTitle => 'Which member is this supplier?';
+  String get supplierPartyPickTitle =>
+      'Which member or billing customer is this supplier?';
 
   @override
   String get supplierPartyQuestion =>
-      'Is this supplier also one of your members?';
+      'Is this supplier also one of your members or billing customers?';
 
   @override
   String get supplierPartySuggested => 'Same name as the supplier';
