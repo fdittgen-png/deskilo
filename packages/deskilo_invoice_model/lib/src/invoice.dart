@@ -401,6 +401,9 @@ sealed class Invoice with _$Invoice implements SystemStamped {
   /// the VAT it carries is the VAT it reverses.
   bool get isCreditNote => totalCents < 0;
 
+  /// Whether the document was issued line by line, as an order's invoice is, and not for a member's month.
+  bool get isStandalone => source == 'standalone';
+
   /// #910 — who the document is addressed to, for every surface that
   /// names the client.
   ///
