@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3649 (3b) -- a site keeps the region of its address: it reads it, prints
-// it where its country's layout places it, and its dialog asks for it as the
+// it where its country's layout places it, and its form asks for it as the
 // identity form does -- required once the address is edited where the
 // country needs one, while a site stored before keeps saving.
+import 'package:deskilo/core/parties/party_values.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/site_edit_dialog.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -20,8 +22,16 @@ const _brera = Site(
   countryCode: 'IT',
 );
 
-/// Opens the dialog on [site], or on a new one, in an Italian workspace; what it closes with is in the list.
-Future<List<SiteEditResult?>> _open(WidgetTester tester, Site? site, {Size size = const Size(900, 1600)}) async {
+/// The address of a business that only told its country.
+const PostalAddress _inItaly = (street: '', postalCode: '', city: '', country: 'IT', subdivision: '');
+
+/// Opens the form of [site], or of a new one of a business at [home]; what it closes with is in the list.
+Future<List<SiteEditResult?>> _open(
+  WidgetTester tester,
+  Site? site, {
+  Size size = const Size(900, 1600),
+  PostalAddress home = _inItaly,
+}) async {
   final results = <SiteEditResult?>[];
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -33,14 +43,7 @@ Future<List<SiteEditResult?>> _open(WidgetTester tester, Site? site, {Size size 
       home: Builder(
         builder: (context) => TextButton(
           onPressed: () async => results.add(
-            await showDialog<SiteEditResult>(
-              context: context,
-              builder: (_) => SiteEditDialog(
-                site: site,
-                workspaceId: 'ws-1',
-                workspaceCountry: 'IT',
-              ),
-            ),
+            await showSiteForm(context, site: site, workspaceId: 'ws-1', home: home),
           ),
           child: const Text('open'),
         ),
@@ -124,7 +127,7 @@ void main() {
     final results = await _open(tester, null);
     final labels = [
       for (final field in tester.widgetList<TextField>(
-        find.descendant(of: find.byType(SiteEditDialog), matching: find.byType(TextField)),
+        find.descendant(of: find.byType(AppFormSheet), matching: find.byType(TextField)),
       ))
         field.decoration?.labelText,
     ];
@@ -142,6 +145,41 @@ void main() {
     await _tap(tester, _save);
     final draft = results.single?.draft;
     expect((draft?.name, draft?.vatId, draft?.countryCode), ('Annexe', 'IT01234567890', 'IT'));
+  });
+
+  testWidgets('a new site at the address of a business that never gave its province is saved; abroad it needs none', (
+    tester,
+  ) async {
+    const home = (street: 'Via Brera 7', postalCode: '20121', city: 'Milano', country: 'IT', subdivision: '');
+    final results = await _open(tester, null, home: home);
+    await tester.enterText(find.byKey(const ValueKey('site-name')), 'Annexe');
+    await _tap(tester, _save);
+    expect((results.single?.draft.city, results.single?.draft.subdivision), ('Milano', ''));
+
+    final abroad = await _open(tester, null, home: (
+      street: 'Via Brera 7',
+      postalCode: '20121',
+      city: 'Milano',
+      country: 'IT',
+      subdivision: 'MI',
+    ));
+    await tester.enterText(find.byKey(const ValueKey('site-name')), 'Lyon');
+    await tester.enterText(find.byKey(const ValueKey('site-country')), 'FR');
+    await _tap(tester, _save);
+    final draft = abroad.single?.draft;
+    expect((draft?.countryCode, draft?.subdivision), ('FR', ''), reason: 'the province stays with Italy');
+  });
+
+  testWidgets('a site is deleted from its form without a question, and Cancel decides nothing', (tester) async {
+    final results = await _open(tester, _brera);
+    await tester.enterText(find.byKey(const ValueKey('site-name')), 'Half typed');
+    await tester.ensureVisible(find.byKey(const ValueKey('site-delete')));
+    await _tap(tester, find.byKey(const ValueKey('site-delete')));
+    expect(results, [(delete: true, draft: _brera)]);
+
+    final left = await _open(tester, _brera);
+    await _tap(tester, find.byKey(const ValueKey('form-sheet-cancel')));
+    expect(left, [null]);
   });
 
   testWidgets('the default site has no VAT number of its own: the business keeps it', (tester) async {

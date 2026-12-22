@@ -5454,7 +5454,6 @@ const Set<String> uiKeys = {
   'site-street',
   'site-vat',
   'sites-add',
-  'sites-cancel',
   'sites-levels',
   'sites-levels-failed',
   'sites-none',

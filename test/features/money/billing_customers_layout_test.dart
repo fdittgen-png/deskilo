@@ -8,8 +8,8 @@
 // page below it, and a window dragged narrow and wide again keeps it open
 // with what was typed in its editor. "Add a customer" is the one filled
 // action of the page (in the bar, under the thumb on a phone). The editor
-// holds its short fields in pairs; the business link and the account access
-// open as tasks. At every width, in the five languages and at 1.3 text,
+// is one column on a phone and holds its short fields in pairs at the desk;
+// the business link and the account access open as tasks. At every width, in the five languages and at 1.3 text,
 // nothing overflows, no title is cut and every control is a named target of
 // 48 dp.
 import 'dart:async';
@@ -404,8 +404,9 @@ void main() {
   });
 
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    final phone = size.width < 600;
     testWidgets('at ${size.width.toInt()} the editor holds its short fields '
-        'in pairs', (tester) async {
+        '${phone ? 'one under the other' : 'in pairs'}', (tester) async {
       await _open(tester, size, record: 'c-2');
       await tester.tap(_key('billing-customer-edit'));
       await _settle(tester);
@@ -416,8 +417,13 @@ void main() {
       ]) {
         final a = _field(tester, first);
         final b = _field(tester, second);
-        expect(a.top, b.top, reason: '$first beside $second');
-        expect(a.right, lessThan(b.left), reason: '$first before $second');
+        if (phone) {
+          expect(b.top, greaterThanOrEqualTo(a.bottom), reason: '$second under $first');
+          expect(a.left, b.left, reason: '$first and $second in one column');
+        } else {
+          expect(a.top, b.top, reason: '$first beside $second');
+          expect(a.right, lessThan(b.left), reason: '$first before $second');
+        }
       }
       // a pair whose label would be cut side by side stands one under the
       // other: the registration number's label is whole
