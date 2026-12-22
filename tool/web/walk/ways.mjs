@@ -35,7 +35,8 @@ export async function createBusiness(person, t, business, { country } = {}) {
     if (country) {
       await app.tap(t('wizardNext'));
       await app.fill(t('workspaceCountryLabel'), country);
-      await app.tap(country);
+      // the field takes the typed name as it is; the currency and the time zone follow it
+      await app.idle();
       await app.tap(t('wizardNext'));
       await app.see(t('onboardingStartFrom'));
       await app.idle();
