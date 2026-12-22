@@ -69,11 +69,11 @@ Map<String, Object?>? demoOrderDeliveryJson(OrderDelivery? delivery) => delivery
     ? null
     : {
         'state': delivery.state.name,
-        'lines': [for (final l in delivery.lines) demoDeliveryLineJson(l)],
+        'lines': [for (final l in delivery.lines) _lineJson(l)],
       };
 
 /// One line of it, as the backlog's rows hold it too.
-Map<String, Object?> demoDeliveryLineJson(OrderDeliveryLine l) => {
+Map<String, Object?> _lineJson(OrderDeliveryLine l) => {
   'line_id': l.lineId,
   'ordered': l.ordered.text,
   'delivered': l.delivered.text,

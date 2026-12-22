@@ -8,19 +8,18 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/sales_policy.dart';
 import '../../codes/dk_code.dart';
 
-/// What the policies ask of the customers they belong to.
-typedef SalesPolicyParties = ({
-  bool Function() mayManage,
-  bool Function(String workspaceId, String subjectId) isCustomer,
-  // the group a customer is in; null: none
-  String? Function(String workspaceId, String subjectId) groupIdOf,
-});
-
 /// The partial delivery policies of the Demo's businesses.
 class FakeSalesPolicyRepository implements SalesPolicyRepository {
-  FakeSalesPolicyRepository(this._parties);
+  FakeSalesPolicyRepository({required this.mayManage, required this.isCustomer, required this.groupIdOf});
 
-  final SalesPolicyParties _parties;
+  /// Whether the signed-in person manages the billing customers.
+  final bool Function() mayManage;
+
+  /// Whether a subject is a billing customer of the business.
+  final bool Function(String workspaceId, String subjectId) isCustomer;
+
+  /// The group a customer is in; null: none.
+  final String? Function(String workspaceId, String subjectId) groupIdOf;
   final Map<(SalesPolicyScope, String), bool> _said = {};
 
   /// What the business itself says; null: the default holds.
@@ -44,8 +43,8 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     final inherited = PartialDelivery(allowed: ofBusiness.allowed, source: ofBusiness.source);
     if (scope == SalesPolicyScope.workspace || id == null) return inherited;
     if (scope == SalesPolicyScope.group) return inherited.under(SalesPolicySource.group, own: _said[(scope, id)]);
-    if (!_parties.isCustomer(workspaceId, id)) return inherited;
-    final group = holds(workspaceId, SalesPolicyScope.group, _parties.groupIdOf(workspaceId, id));
+    if (!isCustomer(workspaceId, id)) return inherited;
+    final group = holds(workspaceId, SalesPolicyScope.group, groupIdOf(workspaceId, id));
     return PartialDelivery(allowed: group.allowed, source: group.source)
         .under(SalesPolicySource.customer, own: _said[(scope, id)]);
   }
@@ -70,8 +69,8 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     required bool? allowed,
   }) async {
     _check();
-    if (!_parties.mayManage()) throw const PostgrestException(message: 'refused', code: DkCode.dkn01);
-    if (scope == SalesPolicyScope.customer && !_parties.isCustomer(workspaceId, id)) {
+    if (!mayManage()) throw const PostgrestException(message: 'refused', code: DkCode.dkn01);
+    if (scope == SalesPolicyScope.customer && !isCustomer(workspaceId, id)) {
       throw const PostgrestException(message: 'refused', code: DkCode.dku04);
     }
     say(scope, id, allowed: allowed);

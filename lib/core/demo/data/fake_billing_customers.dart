@@ -29,11 +29,11 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
 
   /// Whether these customers and their groups allow partial deliveries.
   @override
-  late final FakeSalesPolicyRepository policies = FakeSalesPolicyRepository((
+  late final FakeSalesPolicyRepository policies = FakeSalesPolicyRepository(
     mayManage: () => mayManage(),
     isCustomer: groups.isCustomer,
     groupIdOf: (workspaceId, subjectId) => groups.groupOf(workspaceId, subjectId)?.id,
-  ));
+  );
   int _next = 1;
 
   /// An error the next call raises, once (a refusal or a transport failure).

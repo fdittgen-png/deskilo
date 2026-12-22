@@ -24,7 +24,7 @@ String partialDeliverySourceText(AppLocalizations l10n, SalesPolicySource source
 
 /// What a level that says nothing gets from the levels above it: "Inherited: stopped (customer group)"; only that it
 /// inherits while [above] is not known.
-String partialDeliveryInheritedText(AppLocalizations l10n, PartialDelivery? above) => switch (above) {
+String _inheritedText(AppLocalizations l10n, PartialDelivery? above) => switch (above) {
   null => l10n.partialDeliveryInherit,
   PartialDelivery(allowed: true, :final source) =>
     l10n.partialDeliveryInheritedAllowed(partialDeliverySourceText(l10n, source)),
@@ -47,9 +47,8 @@ enum _Choice {
 }
 
 /// The menu: inherit, allow or stop. [above] is what the level gets when it says nothing; null while it is not known.
-class PartialDeliveryField extends StatelessWidget {
-  const PartialDeliveryField({
-    super.key,
+class _PolicyMenu extends StatelessWidget {
+  const _PolicyMenu({
     required this.fieldKey,
     required this.own,
     required this.above,
@@ -75,7 +74,7 @@ class PartialDeliveryField extends StatelessWidget {
       label: l10n.partialDeliveryField,
       value: _Choice.of(allowed: own),
       items: [
-        (_Choice.inherit, partialDeliveryInheritedText(l10n, above)),
+        (_Choice.inherit, _inheritedText(l10n, above)),
         (_Choice.allow, l10n.partialDeliveryAllow),
         (_Choice.stop, l10n.partialDeliveryStop),
       ],
@@ -108,17 +107,17 @@ class OrderPartialDeliveryField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.md),
     // recorder-key-exempt: hands the callback on; the menu inside carries its key
-    child: PartialDeliveryField(
+    child: _PolicyMenu(
       fieldKey: 'order-partial-delivery',
       own: own,
-      above: ref.watch(partialDeliveryProvider(orderPolicyKey(workspaceId, subjectId))).value, // empty-ok: not read, the control says only that it inherits
+      above: ref.watch(partialDeliveryProvider(_orderPolicyKey(workspaceId, subjectId))).value, // empty-ok: not read, the control says only that it inherits
       onChanged: onChanged,
     ),
   );
 }
 
 /// What an order of [subjectId] inherits is read under this key: the customer's, or the business's before one is chosen.
-SalesPolicyKey orderPolicyKey(String workspaceId, String? subjectId) => (
+SalesPolicyKey _orderPolicyKey(String workspaceId, String? subjectId) => (
   workspaceId: workspaceId,
   scope: subjectId == null ? SalesPolicyScope.workspace : SalesPolicyScope.customer,
   id: subjectId,
@@ -150,11 +149,11 @@ class LinePartialDeliveryField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final customer = ref.watch(partialDeliveryProvider(orderPolicyKey(workspaceId, subjectId))).value; // empty-ok: not read, the control says only that it inherits
+    final customer = ref.watch(partialDeliveryProvider(_orderPolicyKey(workspaceId, subjectId))).value; // empty-ok: not read, the control says only that it inherits
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       // recorder-key-exempt: hands the callback on; the menu inside carries its key
-      child: PartialDeliveryField(
+      child: _PolicyMenu(
         fieldKey: 'order-line-$index-partial-delivery',
         own: own,
         above: (customer ?? (order == null ? null : PartialDelivery.standard))?.under(SalesPolicySource.order, own: order),
@@ -218,7 +217,7 @@ class PartyPartialDeliveryField extends ConsumerWidget {
     final open = stored == null || stored.hasValue;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: PartialDeliveryField(
+      child: _PolicyMenu(
         fieldKey: '${party.scope.name}-partial-delivery',
         own: choice.touched ? choice.own : stored?.value?.own, // empty-ok: not read, the control is locked
         above: read(above).value, // empty-ok: not read, the control says only that it inherits

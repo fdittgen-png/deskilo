@@ -20,14 +20,11 @@ import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 
-/// The document goods are delivered from.
-typedef DeliveredDocument = ({String workspaceId, GoodsDeliverySource source, String sourceId});
-
 /// Opens the sheet over the lines [open] of [document]; [delivery] is what the server says of an order's lines (null for an
 /// invoice and a quote).
 Future<void> showGoodsDeliverySheet(
   BuildContext context, {
-  required DeliveredDocument document,
+  required ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
   required List<DeliverableLine> open,
   required OrderDelivery? delivery,
 }) async {
@@ -71,7 +68,11 @@ class _DeliveryForm {
   });
 
   /// Sends the delivery; null when it was made, else the sentence to show.
-  Future<String?> submit(WidgetRef ref, AppLocalizations l10n, DeliveredDocument document) async {
+  Future<String?> submit(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
+  ) async {
     final typed = outcome;
     if (typed.empty) return l10n.goodsDeliverNothing;
     if (!typed.ok) return null; // the fields say it
