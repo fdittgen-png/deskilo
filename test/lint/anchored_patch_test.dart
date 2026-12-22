@@ -23,8 +23,6 @@
 // set is frozen so that NEW pairs must be argued for; it may shrink,
 // never grow.
 
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
@@ -631,11 +629,10 @@ const _lastInlineReview = '1264';
   return (pairs: pairs, complaints: complaints);
 }
 
-/// Every file of [_reviewedFolder], read once: its name and its text.
+/// Every file of [_reviewedFolder], read once: its name and its text. The folder's README keeps it in the repository
+/// while no item has written one.
 final Map<String, String> _reviewedFiles = {
-  if (Directory(_reviewedFolder).existsSync())
-    for (final f in Directory(_reviewedFolder).listSync().whereType<File>())
-      if (f.path.endsWith('.txt')) f.uri.pathSegments.last: f.readAsStringSync(),
+  for (final f in filesWithExtension(_reviewedFolder, '.txt')) f.uri.pathSegments.last: f.readAsStringSync(),
 };
 
 /// All reviewed pairs: the closed list and the files.
