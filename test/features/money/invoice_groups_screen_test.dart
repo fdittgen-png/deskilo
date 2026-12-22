@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/invoice_groups.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -69,7 +70,60 @@ Finder _inHeader(Finder f) => find.descendant(
   matching: f,
 );
 
+/// Counts the deletions asked of the server.
+class _CountingGroups extends FakeInvoiceGroupRepository {
+  _CountingGroups({super.groups});
+
+  int deletes = 0;
+
+  @override
+  Future<void> delete(String groupId) {
+    deletes++;
+    return super.delete(groupId);
+  }
+}
+
+/// The ways to ask twice for the deletion before its question is drawn.
+final _twice = <String, Future<void> Function(WidgetTester, Finder)>{
+  'two activations': (t, button) async {
+    final press = t.widget<IconButton>(button).onPressed!;
+    press();
+    press();
+  },
+  'a held Enter': (t, button) async {
+    Focus.of(t.element(find.descendant(of: button, matching: find.byType(Icon)))).requestFocus();
+    await t.pump();
+    await t.sendKeyDownEvent(LogicalKeyboardKey.enter);
+    await t.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.enter);
+  },
+  'two taps': (t, button) async {
+    await t.tap(button);
+    await t.tap(button, warnIfMissed: false);
+  },
+};
+
 void main() {
+  for (final MapEntry(key: way, value: ask) in _twice.entries) {
+    testWidgets('$way on Delete, one yes: the group is deleted once', (tester) async {
+      final repo = _CountingGroups(groups: [const InvoiceGroup(id: 'g1', name: 'Taxes 2026')]);
+      await _show(tester, groups: repo);
+      Future<void> settle() async {
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      await tester.tap(find.byKey(const ValueKey('finances-group-filter-g1')));
+      await settle();
+      await ask(tester, find.byKey(const ValueKey('finances-group-delete')));
+      await settle();
+      expect(find.byKey(const ValueKey('finances-group-delete-confirm')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('finances-group-delete-yes')));
+      await settle();
+      expect(repo.deletes, 1);
+    });
+  }
+
   testWidgets('an EUR invoice of A and a CHF invoice of B in one group: two '
       'totals, no combined figure, the lists narrowed to them', (tester) async {
     final repo = await _show(tester);
