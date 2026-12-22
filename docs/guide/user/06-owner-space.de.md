@@ -960,7 +960,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet kein **Meine** an. Die Pfeile wechseln den Tag.
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet **Meine** nur an, wenn Sie einen Raum halten. Die Pfeile wechseln den Tag.
 2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status. In einem breiten Fenster stehen sie neben der Liste des Tages; ein weiterer Tipp zeigt die Personen einer anderen Sitzung.
 3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
 4. Kommt jemand ohne Buchung, tippen Sie auf **Spontanen Teilnehmer hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt in die Sitzung gebucht und eingecheckt.
@@ -978,6 +978,34 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung und bezahlt wie jede Buchung: Ein bezahlter Kurs nimmt, was die Person hält, und aus der Teilnehmerliste wird nichts verkauft. Bezahlt nichts, was sie hält, den Kurs, wird Ihnen das gesagt und niemand wird hinzugefügt.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Raum reservieren
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort einen Kurs, einen Termin oder eine Buchung.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** oder die **Wochenplanung**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
+2. Sagen Sie, wofür der Raum ist: **Einheiten des Betriebs** oder **Eigene Kunden der Fachkraft**. Nichts ist für Sie vorgewählt. Wer die Leistungen verwaltet, wählt auch die Fachkraft, oder **Reinigung oder Wartung**, um den Raum für niemanden zu sperren.
+3. Stellen Sie Tag und Zeiten ein. Alle Räume stehen in der Liste: Freie lassen sich wählen, die anderen sind grau und nennen den Grund (was den Raum belegt und bis wann, oder eine Regel des Betriebs).
+4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, in der **Wochenplanung** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
+5. Tippen Sie auf eine Reservierung, um sie zu öffnen. **Reservierung verschieben** gibt ihr einen anderen Raum, Tag oder eine andere Zeit; **Reservierung stornieren** gibt den Raum frei.
+6. In einer Reservierung für die Einheiten des Betriebs tippt die Planung auf **Hier einen Kurs planen**: Das Formular öffnet sich mit Raum, Tag, Zeit und Fachkraft.
+
+**Gut zu wissen**
+
+- Mit dem Recht **Räume reservieren** reserviert eine Fachkraft nur für sich selbst; sie braucht dafür ihren eigenen Eintrag als Fachkraft. Wer **Services & Pakete verwalten** hat, reserviert für alle und ist an die folgenden Regeln nicht gebunden.
+- Zeiten, Vorlauf, kürzeste und längste Dauer, eigene Kunden und die Freigabe werden für den Betrieb und je Raum eingestellt (**Räume: Freigabe** und die Einstellungen daneben).
+- Eine Reservierung, die auf eine Freigabe wartet, hält ihren Raum bereits. Verschiebt eine verwaltende Person sie, entscheidet jemand anderes darüber.
+- Wer nur die Teilnehmerliste sehen darf, liest, dass ein Raum **Belegt** ist und wann, nie von wem oder wofür.
+- Ein Kurs in einer Reservierung bleibt ein Entwurf, bis Sie auf **Veröffentlichen** tippen: Kunden sehen vorher nichts. Die Planung lehnt einen Kurs in einem Raum ab, den jemand anderes hält.
+- Eine Reservierung, in der bereits Personen gebucht sind, wird weder verschoben noch storniert; Ihnen wird gesagt, wie viele es sind. Verschieben Sie diese Einheiten oder sagen Sie sie zuerst ab.
+- Bricht die Verbindung ab, tippen Sie erneut auf **Reservieren**: Der Raum wird nur einmal reserviert.
+
+**Siehe auch:** [Teilnehmerliste](help:user.sessions.roster) · [Stundenplan](help:user.sessions.timetable)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Teilnahmeanfragen
