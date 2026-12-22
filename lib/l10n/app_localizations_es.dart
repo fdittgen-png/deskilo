@@ -11388,7 +11388,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String creditStoryCredited(String number, String amount) {
-    return 'Nota de crédito $number: $amount';
+    return 'Rectificativa $number: $amount';
   }
 
   @override
@@ -24756,7 +24756,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceStatusSettledWithCredit =>
-      'Saldada con pago y nota de crédito';
+      'Saldada con pago y rectificativa';
 
   @override
   String get invoiceStatusUnverified => 'Pendiente de verificación';
@@ -24978,8 +24978,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count notas de crédito',
-      one: '1 nota de crédito',
+      other: '$count rectificativas',
+      one: '1 rectificativa',
     );
     return '$_temp0';
   }
@@ -25036,7 +25036,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingEveryReminderSent => 'todos los recordatorios enviados';
 
   @override
-  String get invoicingFilterCreditNotes => 'Notas de crédito';
+  String get invoicingFilterCreditNotes => 'Facturas rectificativas';
 
   @override
   String get invoicingFilterOpen => 'Abiertas';
@@ -25798,7 +25798,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journeyClosedWithCredit =>
-      'Saldada con pago y nota de crédito — cerrada';
+      'Saldada con pago y rectificativa — cerrada';
 
   @override
   String get journeyHowButton => 'Cómo funciona';

@@ -1,18 +1,18 @@
 {
-  "invoiceStatusSettledWithCredit": "Saldada con pago y nota de crédito",
+  "invoiceStatusSettledWithCredit": "Saldada con pago y rectificativa",
   "invoicingStatusSettled": "Saldada: {paid} pagados, {credited} acreditados",
   "invoicingStatusTakenOff": "Descontada de la factura",
-  "journeyClosedWithCredit": "Saldada con pago y nota de crédito — cerrada",
+  "journeyClosedWithCredit": "Saldada con pago y rectificativa — cerrada",
   "journeyClosedCredited": "Acreditada por completo — nada que pagar",
   "journeyClosedTakenOff": "Descontada de la factura — nada que devolver",
-  "invoicingFilterCreditNotes": "Notas de crédito",
+  "invoicingFilterCreditNotes": "Facturas rectificativas",
   "invoicingYouOwe": "Usted debe {amount}",
   "customerPageYouOwe": "Usted debe",
-  "creditStoryCredited": "Nota de crédito {number}: {amount}",
+  "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
   "creditStoryReason": "Motivo: {reason}",
   "creditStoryToPayBack": "{amount} por devolver",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
-  "invoicingCreditNoteCount": "{count, plural, one{1 nota de crédito} other{{count} notas de crédito}}"
+  "invoicingCreditNoteCount": "{count, plural, one{1 rectificativa} other{{count} rectificativas}}"
 }

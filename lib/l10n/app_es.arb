@@ -6101,7 +6101,7 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
-  "creditStoryCredited": "Nota de crédito {number}: {amount}",
+  "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
@@ -13884,7 +13884,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
-  "invoiceStatusSettledWithCredit": "Saldada con pago y nota de crédito",
+  "invoiceStatusSettledWithCredit": "Saldada con pago y rectificativa",
   "invoiceStatusUnverified": "Pendiente de verificación",
   "invoiceSummaryOpen": "{count, plural, one{1 abierta} other{{count} abiertas}} · {amount} pendiente",
   "@invoiceSummaryOpen": {
@@ -14042,7 +14042,7 @@
     }
   },
   "invoicingCreditAmount": "saldo a favor {amount}",
-  "invoicingCreditNoteCount": "{count, plural, one{1 nota de crédito} other{{count} notas de crédito}}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 rectificativa} other{{count} rectificativas}}",
   "invoicingCustomerCount": "{count, plural, one{1 cliente} other{{count} clientes}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14095,7 +14095,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
-  "invoicingFilterCreditNotes": "Notas de crédito",
+  "invoicingFilterCreditNotes": "Facturas rectificativas",
   "invoicingFilterOpen": "Abiertas",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14653,7 +14653,7 @@
   },
   "journeyClosedSettled": "Reagrupada en otra factura — esa es la que se debe y se reclama",
   "journeyClosedTakenOff": "Descontada de la factura — nada que devolver",
-  "journeyClosedWithCredit": "Saldada con pago y nota de crédito — cerrada",
+  "journeyClosedWithCredit": "Saldada con pago y rectificativa — cerrada",
   "journeyHowButton": "Cómo funciona",
   "journeyHowClosedMember": "El mes se lee saldado y la factura sigue legible para siempre: vista rápida, PDF, compartir.",
   "journeyHowClosedWorkspace": "Pagada, resto cancelado o reembolsada: la factura pasa al archivo. Una factura errónea se marca como tal y se reemplaza — antes del pago, nunca después.",
