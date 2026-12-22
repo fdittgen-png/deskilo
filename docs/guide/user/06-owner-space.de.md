@@ -976,7 +976,8 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Bei einer noch bevorstehenden Einheit unter **Meine** tippen Sie auf **Vertretung anfragen**, wenn Sie sie nicht geben können. Fügen Sie bei Bedarf einen Hinweis hinzu und tippen Sie auf **Anfrage senden**: Die Personen, die die Einheiten planen, erhalten sie einmal und entscheiden darüber (Validierungsregel **Vertretung für eine Einheit**). Sie bleiben die leitende Person, bis die Planung dies ändert; solange eine Anfrage offen ist, wird eine zweite für dieselbe Einheit abgelehnt.
 - Über den Personen einer Einheit steht ihre **Notiz zur Einheit**: ein kurzer organisatorischer Hinweis (der Raum hat sich geändert, die Matten mitbringen), höchstens 500 Zeichen. Tippen Sie auf **Notiz schreiben** oder **Notiz bearbeiten** und dann auf **Notiz speichern**; die Notiz zeigt, wer sie zuletzt geschrieben hat und wann, und eine leere Notiz entfernt sie. Die leitende Person der Einheit und wer für alle leitenden Personen bucht, lesen und schreiben sie; eine andere leitende Person sieht nichts davon. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören nie hierher, sondern in die Kundenakte.
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
-- Ein spontaner Teilnehmer belegt einen Platz der Sitzung und bezahlt wie jede Buchung: Ein bezahlter Kurs nimmt, was die Person hält, und aus der Teilnehmerliste wird nichts verkauft. Bezahlt nichts, was sie hält, den Kurs, wird Ihnen das gesagt und niemand wird hinzugefügt.
+- Ein spontaner Teilnehmer belegt einen Platz der Sitzung, und eine fehlende Karte hält an der Tür niemanden auf: Ein bezahlter Kurs nimmt, was die Person hält; gibt es nichts zu nehmen, bleibt der Platz **offen**. Dasselbe gilt, wenn Sie für jemand anderen buchen. Wer für sich selbst bucht oder sich selbst hinzufügt, braucht wie bisher eine Karte, ebenso jede Person, die Ihr Assistent hinzufügt.
+- Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
@@ -1007,6 +1008,30 @@ Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort e
 - Bricht die Verbindung ab, tippen Sie erneut auf **Reservieren**: Der Raum wird nur einmal reserviert.
 
 **Siehe auch:** [Teilnehmerliste](help:user.sessions.roster) · [Stundenplan](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Einen Raum für eigene Kunden mieten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis. Sie liest ihn, bevor sie bestätigt, und findet ihn danach in der Reservierung.
+
+**Schritte**
+
+1. Tippen Sie unter den Räumen bei einem Raum auf **Mietpreise** und legen Sie fest, was eine Stunde, ein halber Tag oder ein Tag kostet, für alle Fachkräfte oder für eine davon.
+2. Öffnen Sie eine Fachkraft und tippen Sie auf **Kunden wählen**: Ihre Räume stehen auf den Rechnungen dieses Kunden. Ohne ihn kann sie keinen Raum für eigene Kunden reservieren.
+3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
+4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
+5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+
+**Gut zu wissen**
+
+- Den Preis lesen die Fachkraft und wer die Finanzen sehen darf. Wer nur die Leistungen verwaltet, liest, dass ein Preis gilt.
+- Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
+- Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
+- Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+
+**Siehe auch:** [Raum reservieren](#raum-reservieren)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Teilnahmeanfragen

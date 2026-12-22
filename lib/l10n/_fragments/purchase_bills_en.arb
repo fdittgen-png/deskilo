@@ -20,7 +20,7 @@
   "@purchasesRejectReason": {
     "description": "#2574 supplier bills"
   },
-  "purchasesDecisionRefused": "It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.",
+  "purchasesDecisionRefused": "It was not recorded. The bill changed meanwhile, or another person has to decide it.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -48,7 +48,7 @@
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditRefused": "It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.",
+  "purchasesCreditRefused": "It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },

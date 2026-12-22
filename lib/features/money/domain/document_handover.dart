@@ -63,6 +63,29 @@ class HandoverAddress {
   /// What the address said when it was taken; empty while it is only chosen.
   final CustomerAddressDraft draft;
 
+  /// The address a line of a document says itself, as [raw] holds it; null when it says none.
+  static HandoverAddress? ofLine(Object? raw) => raw is Map ? HandoverAddress.fromJson(raw) : null;
+
+  /// The address as a save sends it: the choice, and beside a taken one its street, by which the server sees a copy sent
+  /// back that chooses nothing.
+  Map<String, Object?> toWire() => {
+    'source': addressId == null ? 'customer' : 'saved',
+    'address_id': ?addressId,
+    if (taken) 'street': draft.street,
+  };
+
+  /// All the address says to whoever brings the goods: two with the same words are one place, however they were chosen.
+  String get place => [
+    draft.recipient,
+    draft.street,
+    draft.postalCode,
+    draft.city,
+    draft.subdivision,
+    draft.countryCode,
+    draft.phone,
+    draft.note,
+  ].join('\n');
+
   /// Whether the server took the address, so [draft] holds it.
   bool get taken => [draft.street, draft.postalCode, draft.city].any((part) => part.isNotEmpty);
 }
@@ -109,9 +132,7 @@ class DocumentHandover {
   /// alone: the server copies the address when the document is saved.
   DocumentHandover withAddress(String? addressId) => DocumentHandover({
     ..._values,
-    addressesKey: {
-      'delivery': addressId == null ? {'source': 'customer'} : {'source': 'saved', 'address_id': addressId},
-    },
+    addressesKey: {'delivery': HandoverAddress(addressId: addressId).toWire()},
   });
 
   /// The two keys as a save takes them; a key the document never named is left out, so the server decides it. Addresses

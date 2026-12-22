@@ -266,7 +266,7 @@ List<Widget> expenseVatFields({
         textKey: ValueKey('$prefix-vat-country'),
         controller: choice.fields['vatCountry'],
         fieldKey: 'vatCountry',
-        label: words.expenseVatSupplierCountry,
+        helper: words.expenseVatSupplierCountry,
         list: CountryList.postal, // #4536: the supplier's country, wherever it is
         onChanged: (_) => refresh(),
       ),

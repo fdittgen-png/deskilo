@@ -132,20 +132,19 @@ begin
     v_lines := public.posting_line(p_issuer_site_id, 'customers', null, v_day, v_gross, true);
     for t in
       select (e ->> 'net_cents')::bigint as net, (e ->> 'vat_cents')::bigint as vat,
+             (e ->> 'percent')::numeric as percent, coalesce(e ->> 'category', 'S') as category,
              nullif(public.posting_rate_group(v_country, (e ->> 'percent')::numeric,
                                               coalesce(e ->> 'category', 'S'), v_day), '') as grp
         from jsonb_array_elements(coalesce(i.vat_totals, '[]'::jsonb)) with ordinality x(e, n)
        order by n
     loop
-      v_lines := v_lines || public.posting_line(p_issuer_site_id, 'revenue', t.grp, v_day, t.net, false);
-      if t.vat <> 0 then
-        v_vat_role := case when i.id = any(v_deferred) then 'vat_pending' else 'vat_output' end;
-        v_lines := v_lines || public.posting_line(p_issuer_site_id, v_vat_role,
-          case when v_vat_role = 'vat_pending' then null else t.grp end, v_day, t.vat, false);
-      end if;
+      v_vat_role := case when i.id = any(v_deferred) then 'vat_pending' else 'vat_output' end;
+      v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, t.grp, t.net, t.vat, v_vat_role,
+        public.posting_goods_part(i.lines, t.percent, t.category));
     end loop;
     if jsonb_array_length(coalesce(i.vat_totals, '[]'::jsonb)) = 0 then
-      v_lines := v_lines || public.posting_line(p_issuer_site_id, 'revenue', null, v_day, i.total_cents, false);
+      v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, null, i.total_cents, 0, 'vat_output',
+        public.posting_goods_part(i.lines, null, null));
     end if;
     v_postings := v_postings || public.posting_entry('sales',
       case when i.total_cents < 0 then 'credit_note' else 'invoice' end, v_day, i.id, i.number, i.currency, v_lines);
@@ -300,11 +299,12 @@ begin
                       else nullif(public.posting_rate_group(v_country, pl.tax_rate_percent, 'S', v_day), '') end;
         -- What the line is for decides its debit (0587): equipment, stock,
         -- a prepayment or a deposit is not an operating cost; an unmapped
-        -- role blocks, named, instead of falling back to `expenses`.
+        -- role blocks, named, instead of falling back to `expenses`. Goods
+        -- for resale are a purchase of goods where the book maps that kind.
         v_lines := v_lines || public.posting_line(p_issuer_site_id,
           case pl.recognition_kind
             when 'asset' then 'fixed_assets'
-            when 'stock' then 'stock'
+            when 'stock' then public.posting_goods_role(p_issuer_site_id, 'purchases_goods', 'stock', null, v_day)
             when 'prepayment' then 'prepayments'
             when 'deposit' then 'deposits'
             else 'expenses' end, null, v_day,

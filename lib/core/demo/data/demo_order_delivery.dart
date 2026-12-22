@@ -84,12 +84,20 @@ Map<String, Object?> _lineJson(OrderDeliveryLine l) => {
   'together': l.together,
 };
 
-/// The code the server refuses a delivery of [asked] with, given the order's [delivery]; null when no stop is against it.
-String? demoDeliveryStopped(OrderDelivery? delivery, Map<String, ExactQuantity> asked) {
+/// The code the server refuses a delivery of [asked] with, given the order's [delivery] and the address each line goes to
+/// ([to]); null when no stop is against it. An order without partial delivery leaves in one delivery to each address.
+String? demoDeliveryStopped(
+  OrderDelivery? delivery,
+  Map<String, ExactQuantity> asked, [
+  Map<String, HandoverAddress> to = const {},
+]) {
   final due = [for (final l in delivery?.lines ?? const <OrderDeliveryLine>[]) if (!l.left.isZero) l];
   if (due.any((l) => !l.partial.allowed && (asked[l.lineId] ?? l.left) < l.left)) return DkCode.dkj05;
-  if (due.any((l) => l.together && !asked.containsKey(l.lineId))) return DkCode.dkj06;
-  return null;
+  final places = {for (final id in asked.keys) to[id]?.place};
+  if (due.any((l) => l.together && !asked.containsKey(l.lineId) && places.contains(to[l.lineId]?.place))) {
+    return DkCode.dkj06;
+  }
+  return places.length > 1 ? DkCode.dkj07 : null;
 }
 
 /// The lines of the orders [orders] with something left, the earliest day wanted first, as `order_backlog_v1` answers.

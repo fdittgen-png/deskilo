@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
+import 'package:deskilo/core/ui/master_data_offer_list.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
@@ -299,6 +300,13 @@ Future<RecipeRun> wizardKeyboardBackEdit(
     await probe.choose(_next);
     await probe.arrive('where', () => probe.shows(currency));
     await probe.type(currency, 'CHF', name: 'currency');
+    // The first Escape closes the open list of currencies and stays here.
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await probe.settle();
+    probe.forbid(
+      'a step left while its list was open',
+      !probe.shows(currency) || probe.shows(find.byType(MasterDataOfferList)),
+    );
     // Back from the keyboard, not the button.
     run.backCorrections++;
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);

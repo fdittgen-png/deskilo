@@ -976,7 +976,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Sur une séance de **Les miennes** encore à venir, touchez **Demander un remplaçant** si vous ne pouvez pas l'assurer. Ajoutez une note si vous le souhaitez et touchez **Envoyer la demande** : les personnes qui planifient les séances la reçoivent une fois et en décident (règle de validation **Remplaçant pour une séance**). Vous restez l'intervenant de la séance jusqu'à ce que la planification le change ; tant qu'une demande est ouverte, une seconde pour la même séance est refusée.
 - Au-dessus des personnes d'une séance figure sa **Note de la séance** : une courte note logistique (la salle a changé, les tapis à apporter), de 500 caractères au plus. Touchez **Écrire une note** ou **Modifier la note**, puis **Enregistrer la note** ; la note indique qui l'a écrite en dernier et quand, et une note vide la supprime. L'intervenant de la séance et les personnes qui réservent pour tout intervenant la lisent et l'écrivent ; un autre intervenant n'en voit rien. La santé d'un client ou les détails de son dossier n'y figurent jamais : ils relèvent du dossier client.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
-- Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
+- Une personne sans réservation prend une place de la séance, et l'absence de carte n'arrête personne à la porte : une séance payante prend ce que la personne possède et, s'il n'y a rien à prendre, la place reste **à régler**. Il en va de même quand vous réservez une séance pour quelqu'un d'autre. Une personne qui réserve ou s'ajoute elle-même a besoin d'une carte, comme avant, de même que toute personne ajoutée par votre assistant.
+- Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
@@ -1007,6 +1008,30 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 - Si la connexion tombe, touchez à nouveau **Réserver** : la salle n'est réservée qu'une fois.
 
 **Voir aussi:** [Liste d'appel](help:user.sessions.roster) · [Emploi du temps](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Louer une salle pour ses propres clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un intervenant qui réserve une salle pour ses propres clients en paie le prix. Il le lit avant de confirmer et le retrouve ensuite dans la réservation.
+
+**Étapes**
+
+1. Dans la liste des salles, touchez **Prix de location** sur une salle et fixez ce que coûte une heure, une demi-journée ou une journée, pour tous les intervenants ou pour l'un d'eux.
+2. Ouvrez un intervenant et touchez **Choisir le client** : ses salles sont facturées à ce client. Sans lui, il ne peut pas réserver une salle pour ses propres clients.
+3. Quand un intervenant réserve une salle pour **Les clients de l’intervenant lui-même**, le formulaire montre le prix, son calcul et jusqu'à quand l'annulation est gratuite. Rien n'est envoyé avant que le prix soit lu.
+4. Touchez la réservation pour lire son prix, ce qui est facturé et la facture. **Annuler la réservation** dit d'abord ce que coûte l'annulation.
+5. Un intervenant qui ne voit pas la liste d'appel ouvre **Mes salles** dans le menu ou dans le calendrier de **Moi**.
+
+**Bon à savoir**
+
+- Le prix est lu par l'intervenant et par qui peut voir les finances. Qui gère seulement les services lit qu'un prix s'applique.
+- Le prix est gardé à la réservation : changer les prix ensuite n'y change rien. S'il change pendant que le formulaire est ouvert, vous regardez d'abord le nouveau.
+- Annuler trop tard coûte la part fixée par l'entreprise. Cela ne coûte rien quand l'entreprise annule, ou quand elle a elle-même réservé ou déplacé la salle.
+- Quand l'entreprise réserve une salle pour un intervenant ou déplace sa réservation, il en est averti. L'avis nomme la salle et l'heure, pas le prix, et ouvre la réservation.
+
+**Voir aussi:** [Réserver une salle](#réserver-une-salle)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Demandes de participation

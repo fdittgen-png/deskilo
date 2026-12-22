@@ -2909,18 +2909,47 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 1. In **Purchases**, tap **Add supplier bill**, or use **Add purchase / expense**.
 2. Choose the **Supplier** and enter the **Invoice number**, the lines and the **Total**. A bill saved incomplete stays a draft: "A draft: send it for approval when it is complete."
 3. Tap **Send for approval**.
-4. Another person opens [Supplier bills to approve](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason.
+4. Another person opens [Supplier bills to approve](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
 5. Once approved, the bill is owed to the supplier until it is paid.
 
 **Good to know**
 
 - A bill needs its supplier and an amount before it can be sent.
 - Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
-- The person who sent a bill cannot decide it. In the workspace settings, **Bills one person may approve below (currency units)** lets that person approve small bills, if they may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.
+- Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
+- If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](#what-the-space-owes-to-pay) · [Supplier balances](#supplier-balances)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
+- Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+
+**See also:** [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval)
 
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
@@ -2964,8 +2993,8 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note is applied by another person than the one who captured it, to an approved bill of the same supplier that still owes at least that much.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.
+- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](#the-cash-page)
@@ -3497,6 +3526,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
 
 **How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
 **Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
 
@@ -5218,7 +5249,8 @@ The people booked into a class, who came and who did not: check them in as they 
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
-- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
+- Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
@@ -5249,6 +5281,30 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 - If the connection drops, tap **Reserve** again: the room is reserved only once.
 
 **See also:** [Roster](#roster) · [Timetable](#timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Hire a room for your own clients
+
+**Audience:** Administrator · Owner
+
+A practitioner who reserves a room for their own clients pays its price. They read it before they confirm and find it in the reservation afterwards.
+
+**Steps**
+
+1. Under **Session rooms**, tap **Hire prices** on a room and set what an hour, a half day or a day costs, for every practitioner or for one of them.
+2. Open a practitioner and tap **Choose the customer**: their rooms are invoiced to this customer. Without one they cannot reserve a room for their own clients.
+3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
+4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
+5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+
+**Good to know**
+
+- The price is read by the practitioner and by whoever may see the finances. Whoever only manages the services reads that a price applies.
+- The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
+- Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
+- When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+
+**See also:** [Reserve a room](#reserve-a-room)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join
@@ -6644,6 +6700,8 @@ When editing a service, the **Active** switch decides whether it can still be so
 #### Offered as a session
 
 With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+
+A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own.
 
 With the **Classes on request** feature on, a class or a course also has a **Way to join**: **As the business sets it** (the setting Classes: way to join, **Book a place** unless you change it), **Book a place**, or **On request**. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.
 
@@ -8277,6 +8335,7 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 **Good to know**
 
 - The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- Goods and services can have their own accounts. Once **Sale of goods** and **Purchase of goods for resale** have an account, invoice lines that sell goods and purchases marked **Goods for resale** go there; without one they stay with revenue and stock.
 - No journal is written while the books hold none of the year's documents: the page says how many are missing.
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.

@@ -17,19 +17,27 @@ declare
   v_amount int;
 begin
   select * into v_invoice from public.invoices where id = p_invoice_id;
-  if v_invoice.id is null then raise exception 'not a member'; end if;
+  -- An unknown document is refused in the words for another business's.
   v_actor := public.issuing_member(v_invoice.workspace_id);
+  -- The credited invoice is locked with its credit note, by id: a payment of it, or the payout of another of its credit
+  -- notes, is counted before or after this one, never beside it.
+  perform 1 from public.invoices i
+   where i.id in (p_invoice_id, v_invoice.credit_of_invoice_id) order by i.id for update;
+  select * into v_invoice from public.invoices where id = p_invoice_id;
   if v_invoice.voided_at is not null then
     raise exception 'invoice is voided' using errcode = 'DKI03';
   end if;
   if v_invoice.total_cents >= 0 then
-    raise exception 'not a credit note';
+    raise exception 'not a credit note' using errcode = 'DKB02';
   end if;
   if exists (select 1 from public.invoice_matches
               where invoice_id = p_invoice_id) then
     raise exception 'invoice already matched' using errcode = 'DKI06';
   end if;
-  v_amount := -v_invoice.total_cents;
+  v_amount := public.credit_note_refund_due_cents(p_invoice_id);
+  if v_amount <= 0 then
+    raise exception 'nothing is to be paid back on this credit note' using errcode = 'DKI11';
+  end if;
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
 

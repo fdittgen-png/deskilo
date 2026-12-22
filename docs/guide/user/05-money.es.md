@@ -428,18 +428,47 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 1. En **Compras**, toque **Añadir factura de proveedor**, o use **Añadir compra / gasto**.
 2. Elija el **Proveedor** e introduzca el **Número de factura**, las líneas y el **Total**. Una factura guardada incompleta queda como borrador: «Un borrador: envíelo a aprobación cuando esté completo.»
 3. Toque **Enviar a aprobación**.
-4. Otra persona abre [Facturas de proveedores por aprobar](app:/money/purchases/approvals) y toca **Aprobar**, o **Rechazar** indicando el motivo.
+4. Otra persona abre [Facturas de proveedores por aprobar](app:/money/purchases/approvals) y toca **Aprobar**, o **Rechazar** indicando el motivo. ¿Trabaja a solas? Ábrala usted.
 5. Una vez aprobada, la factura se debe al proveedor hasta que se pague.
 
 **Conviene saber**
 
 - Una factura necesita su proveedor y un importe antes de poder enviarse.
 - Elija el **Pedido de compra** de la factura y sus importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada** mientras registra la factura.
-- Quien envió una factura no puede decidirla. En los ajustes del espacio, **Facturas que una sola persona puede aprobar por debajo de (unidades monetarias)** permite a esa persona aprobar facturas pequeñas, si puede aprobar gastos. 0 mantiene la regla de que otra persona aprueba cada factura. Rechazar siempre requiere otra persona.
+- Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
+- Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
+- **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Cada documento muestra por separado su aprobación, su liquidación (**Sin pagar**, **Saldado en parte**, **Saldado**, **Nada adeudado**) y su estado contable.
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Registrar una entrega
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en existencias.
+
+**Pasos**
+
+1. Abra el pedido enviado y toque **Registrar una entrega**.
+2. Si todo llegó como se pidió, compruebe el día en **Llegó el** y toque **Registrar la entrega**. Eso es todo.
+3. Si no, toque **Algo es diferente**. Cada línea muestra lo que se pidió; introduzca en **Llegado** lo que llegó y en **Rechazado** lo que rechazó de ello, con el motivo.
+4. Para otro lugar, un lote u otro coste de una línea, toque **Otro lugar, lote o coste**.
+
+**Conviene saber**
+
+- Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
+- **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
+- **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
+- Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
+- Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
+- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
+- Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
@@ -483,8 +512,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Una nota de crédito la aplica una persona distinta de quien la registró, a una factura aprobada del mismo proveedor que todavía deba al menos ese importe.
-- En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla.
+- Una nota de crédito se aplica a una factura aprobada del mismo proveedor que todavía deba al menos ese importe. La aplica una persona distinta de quien la registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior a **Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)**. Ese importe está en la moneda del espacio; un reembolso o una nota de crédito en otra moneda no se mide con él.
+- En los ajustes del espacio, **Pagos que registra una segunda persona desde (unidades monetarias)** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](help:user.money.cash)
@@ -1016,6 +1045,8 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
 
 **Cómo se entrega la mercancía y adónde va.** Con las entregas de mercancía activadas, un presupuesto y un pedido dicen cómo se entrega la mercancía: tal como está, en el mostrador, recogida por el cliente o enviada a una dirección. Un documento nuevo toma lo que dice **Entrega de la mercancía en presupuestos y pedidos nuevos** en los ajustes; un pedido de mostrador se entrega en el mostrador. Para un envío elige una dirección del cliente: la suya o una guardada en su ficha. El documento conserva esa dirección tal como era al elegirla, aunque la ficha cambie después. Un pedido de mercancía por enviar solo se confirma con una dirección; la confirmación imprime ambas cosas, y un pedido hecho de un presupuesto toma las dos. Si la mercancía va a un país distinto del del cliente, la página avisa: el IVA sigue siendo el del cliente, igual que la dirección de la factura.
+
+**Una línea que va a otro lugar, el transportista y su número de seguimiento.** En un documento con envío, cada línea de mercancía puede nombrar otra dirección del cliente en **Dirección de entrega de esta línea**; una línea que no nombra ninguna va con el documento. Una entrega va a una sola dirección, así que la ventana de entrega agrupa las líneas por dirección y registra una entrega para cada una. Una entrega conserva la dirección a la que fue, aunque la ficha del cliente cambie después. Cuando la mercancía ha salido, **Transportista y número de seguimiento** en la entrega recoge el nombre del transportista y el número, que puede cambiar o vaciar más tarde; el historial del pedido lo muestra. El albarán imprime la dirección, el transportista y el número.
 
 **Entregado por partes o entero.** La entrega parcial está permitida mientras no diga otra cosa. Impídala para toda la empresa en los ajustes, en **Entregar los pedidos por partes**, o elija **Entrega parcial** en un grupo de clientes, un cliente, un pedido o una de sus líneas: **Permitida**, **No permitida: entrega completa** o heredado. Vale lo más cercano: la línea antes que el pedido, el pedido antes que el cliente, el cliente antes que su grupo, el grupo antes que la empresa; una elección heredada dice de dónde viene, por ejemplo «Heredado: no permitida (grupo de clientes)». Cuando una línea no la permite, **Entregar** pone todo lo que queda de ella, bloquea la cantidad y dice por qué. Si solo es esa línea, puede dejarla para una entrega posterior; si es el propio pedido, todo lo pendiente sale junto, salvo las líneas que permiten partes. Lo que dicen el pedido y sus líneas queda fijado con la confirmación; lo que dicen el cliente, su grupo y la empresa se lee el día de la entrega. Los clientes y los grupos los ajusta quien gestiona los clientes de facturación.
 

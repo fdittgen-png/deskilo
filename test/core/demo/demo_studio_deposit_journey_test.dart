@@ -68,6 +68,18 @@ void main() {
     expect(stateOf(held), SessionBookingState.booked, reason: 'the settled deposit confirms it');
   });
 
+  test('a deposit lowered by a credit note is paid with the rest, and the credit note alone books nothing', () async {
+    final held = await massageAt(10, 'r-1');
+    final deposit = invoiceOf(held);
+    money.invoices.add(deposit.copyWith(id: 'cn', number: 'CN', totalCents: -500, creditOfInvoiceId: deposit.id));
+    await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(stateOf(held), SessionBookingState.held);
+    money.invoiceMatchesStore[deposit.id] =
+        InvoiceMatch(invoiceId: deposit.id, paidCents: 1000, resolution: 'exact', matchedAt: now);
+    await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(stateOf(held), SessionBookingState.booked);
+  });
+
   test('unpaid when the hold ends, the invoice is credited, the booking cancelled and the time free again', () async {
     final held = await massageAt(10, 'r-1');
     final before = await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);

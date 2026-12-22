@@ -9,6 +9,7 @@
 // repeated request id with the same ids.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'exact_quantity_read.dart';
 import 'stock_config.dart';
 
 /// What a put-away says the goods cost; never implied.
@@ -149,23 +150,14 @@ class ReceiptAllocation {
       lotId: r.string('lot_id'),
       locationId: r.string('location_id'),
       movementId: r.string('movement_id'),
-      enteredQuantity: _quantity(r, 'entered_quantity'),
-      inventoryQuantity: _quantity(r, 'inventory_quantity'),
+      enteredQuantity: r.exactQuantity('entered_quantity'),
+      inventoryQuantity: r.exactQuantity('inventory_quantity'),
       lineNo: r.objectOrNull('purchase_order_lines')?.integer('line_no') ?? 0,
       enteredUnit: r.stringOr('entered_unit'),
       orderReference: r.stringOr('order_reference'),
       supplierName: r.stringOr('supplier_name'),
       lineText: r.stringOr('line_text'),
     );
-  }
-
-  /// The quantity at [key], exactly: the server sends a text; a server from before that, and an answer it kept from
-  /// then, send a number. A number is read by its shortest text, which is the text it was sent as, so nothing is
-  /// rounded here: one that is no quantity of the ledger is refused.
-  static ExactQuantity _quantity(JsonReader r, String key) {
-    final sent = r.raw(key);
-    final text = sent is num ? '$sent' : r.string(key);
-    return ExactQuantity.tryParse(text).value ?? (throw JsonShapeException(r.context, key, 'quantity', text));
   }
 
   final String id;

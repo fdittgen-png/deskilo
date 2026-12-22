@@ -16,7 +16,7 @@ end
 $g$;
 create trigger zz_test_google_identity after insert on auth.users
   for each row execute function public.test_google_identity();
-select plan(8);
+select plan(10);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -94,6 +94,41 @@ select is(current_setting('t.r3')::jsonb->'data'->>'invoice_id', current_setting
   'a retry answers the same invoice');
 select is((select count(*)::int from public.invoices where workspace_id = current_setting('t.a')::uuid), 1,
   'one invoice, however often it is sent');
+
+-- ── a refund that is refused is answered with its reason ──
+-- an invoice of 100.00 nobody paid, lowered by a credit note of 30.00
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, kind, source, period, service_date, due_on, credit_of_invoice_id)
+select x.id, i.workspace_id, i.member_id, i.issuer_member_id, x.number, 'Course', '[]'::jsonb, x.cents, i.currency, i.member_name,
+       i.workspace_name, i.issuer_name, 'sig', 'full', 'standalone', null, public.workspace_today(i.workspace_id),
+       public.workspace_today(i.workspace_id), x.credits
+  from public.invoices i
+ cross join (values ('00000000-0000-4000-8000-0000000289c1'::uuid, 'N-76', 10000, null::uuid),
+                    ('00000000-0000-4000-8000-0000000289c2', 'CN-76', -3000, '00000000-0000-4000-8000-0000000289c1')) x(id, number, cents, credits)
+ where i.id = (current_setting('t.r2')::jsonb->'data'->>'invoice_id')::uuid;
+-- the assistant asks for the refund of p_invoice, its human confirms, and it asks again: the answer
+create function pg_temp.refund(p_invoice uuid, p_request uuid) returns jsonb language plpgsql as $$
+declare v jsonb;
+begin
+  perform pg_temp.act_as('00000000-0000-4000-8000-0000000289a1', 'claude-test');
+  v := pg_temp.call('request_refund', jsonb_build_object('invoice_id', p_invoice), p_request);
+  perform pg_temp.act_as('00000000-0000-4000-8000-0000000289a1');
+  perform public.mcp_confirm_action((v->'data'->>'confirmation_id')::uuid, true);
+  perform pg_temp.act_as('00000000-0000-4000-8000-0000000289a1', 'claude-test');
+  v := pg_temp.call('request_refund', jsonb_build_object('invoice_id', p_invoice), p_request);
+  reset role;
+  return v;
+exception when others then
+  reset role;
+  return jsonb_build_object('status', 'raised ' || sqlstate);
+end;
+$$;
+select is((select concat_ws(': ', r->>'status', r->'data'->>'reason')
+             from pg_temp.refund('00000000-0000-4000-8000-0000000289c2', '00000000-0000-4000-8000-00000000f102') r),
+  'conflict: nothing is to be paid back on this credit note', 'nothing to pay back is a refusal the assistant can read');
+select is((select concat_ws(': ', r->>'status', r->'data'->>'reason')
+             from pg_temp.refund('00000000-0000-4000-8000-0000000289c1', '00000000-0000-4000-8000-00000000f103') r),
+  'conflict: not a credit note', 'and so is an invoice that is no credit note');
 
 select * from finish();
 rollback;

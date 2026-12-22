@@ -5,7 +5,9 @@
 // the server engine (`compute_postings`) is held to.
 //
 //   * invoice: Dr customers the gross; Cr `revenue:<group>` the net and Cr
-//     `vat_output:<group>` the tax, per rate group. A credit note is the
+//     `vat_output:<group>` the tax, per rate group. The goods of the group
+//     and their tax follow on `revenue_goods:<group>` where the book has an
+//     account for them; without one they stay in the revenue. A credit note is the
 //     same entry mirrored. A payment netted on it (#2542) is its own entry
 //     on the invoice day, Dr bank / Cr customers. A netted expense credit
 //     books nothing (0524): the member's receipt booked the expense against
@@ -32,6 +34,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/trace/trace_logger.dart';
 import 'accounting_view.dart';
 import 'book_chart.dart';
+import 'posting_goods.dart';
 
 /// The issuer's chart a posting resolves on.
 class PostingBook {
@@ -56,20 +59,28 @@ class PostingBook {
 
   /// The account [role] (qualified by [qualifier]) books to on [day].
   String? code(BookRole role, DateTime day, {String? qualifier}) {
+    final (account, problem) = _resolve(role, day, qualifier);
+    if (problem != null) block(problem, role.wire);
+    return account?.code;
+  }
+
+  /// The kind goods book to on [day]: [goods] where the book has an account
+  /// for it, else [otherwise]. Nobody has to map [goods], so an account that
+  /// takes no posting is read as none at all and nothing is blocked here.
+  BookRole goodsRole(BookRole goods, BookRole otherwise, DateTime day, {String? qualifier}) =>
+      _resolve(goods, day, qualifier).$1 == null ? otherwise : goods;
+
+  /// The account of [role] on [day], or what is wrong with it.
+  (BookAccount?, PostingBlock?) _resolve(BookRole role, DateTime day, String? qualifier) {
     final m =
         (qualifier == null ? null : _qualified(role, qualifier, day)) ??
         mappingOn(mappings, issuerSiteId, role, day);
-    if (m == null) {
-      block(PostingBlock.unmappedRole, role.wire);
-      return null;
-    }
+    if (m == null) return (null, PostingBlock.unmappedRole);
     final account = accounts.where((a) => a.id == m.accountId).firstOrNull;
-    if (account == null ||
-        mappingProblem(role, account, issuerSiteId) != null) {
-      block(PostingBlock.badAccount, role.wire);
-      return null;
+    if (account == null || mappingProblem(role, account, issuerSiteId) != null) {
+      return (null, PostingBlock.badAccount);
     }
-    return account.code;
+    return (account, null);
   }
 
   BookMapping? _qualified(BookRole role, String qualifier, DateTime day) {
@@ -162,9 +173,10 @@ PostingLine? postingLine(
   );
 }
 
-/// One rate group of a document: its gross, net and tax, and the group
-/// that qualifies its roles (null: the bases, for an untaxed document).
-typedef _Part = ({int gross, int net, int vat, String? group});
+/// One rate group of a document: its gross, net and tax, the goods in them,
+/// and the group that qualifies its roles (null: the bases, for an untaxed
+/// document).
+typedef _Part = ({int gross, int net, int vat, GoodsPart goods, String? group});
 
 /// The parts of [i]: one per VAT total, or one untaxed part of its amount.
 List<_Part> _parts(Invoice i, String Function(InvoiceVatTotal) groupOf) =>
@@ -175,10 +187,11 @@ List<_Part> _parts(Invoice i, String Function(InvoiceVatTotal) groupOf) =>
             gross: t.netCents + t.vatCents,
             net: t.netCents,
             vat: t.vatCents,
+            goods: goodsPartOf(i, t),
             group: groupOf(t),
           ),
       ]
-    : [(gross: i.totalCents, net: i.totalCents, vat: 0, group: null)];
+    : [(gross: i.totalCents, net: i.totalCents, vat: 0, goods: goodsPartOf(i), group: null)];
 
 /// The untaxed credits netted on [i] (#2542): a payment the member made
 /// and an expense advanced for the space, both reducing what is owed.
@@ -232,16 +245,7 @@ List<Posting> _document(
       _amount(i, gross),
       debitSide: true,
     ),
-    for (final p in parts) ...[
-      ?postingLine(
-        BookRole.revenue,
-        book.code(BookRole.revenue, day, qualifier: p.group),
-        _amount(i, p.net),
-        debitSide: false,
-        qualifier: p.group,
-      ),
-      if (p.vat != 0) ?_outputTax(i, p, book, day, deferred: deferred),
-    ],
+    for (final p in parts) ..._saleLines(i, p, book, day, deferred: deferred),
   ];
   return [
     Posting(
@@ -259,11 +263,37 @@ List<Posting> _document(
   ];
 }
 
-/// The output tax of part [p]: due now on `vat_output:<group>`, or waiting
+/// The credit side of part [p]: its services, then its goods where the book
+/// has an account for them. Each tax line follows its own base, which is how
+/// the exports read a line with its tax.
+List<PostingLine> _saleLines(Invoice i, _Part p, PostingBook book, DateTime day, {required bool deferred}) {
+  final role = book.goodsRole(BookRole.revenueGoods, BookRole.revenue, day, qualifier: p.group);
+  final goods = role == BookRole.revenueGoods ? p.goods : noGoods;
+  return [
+    for (final (role, net, vat) in [
+      (BookRole.revenue, p.net - goods.net, p.vat - goods.vat),
+      (BookRole.revenueGoods, goods.net, goods.vat),
+    ]) ...[
+      // A kind with nothing to book needs no account.
+      if (net != 0)
+        ?postingLine(
+          role,
+          book.code(role, day, qualifier: p.group),
+          _amount(i, net),
+          debitSide: false,
+          qualifier: p.group,
+        ),
+      if (vat != 0) ?_outputTax(i, vat, p.group, book, day, deferred: deferred),
+    ],
+  ];
+}
+
+/// The output tax [vat] of the rate group [group]: due now on `vat_output:<group>`, or waiting
 /// on `vat_pending` for its tax point.
 PostingLine? _outputTax(
   Invoice i,
-  _Part p,
+  int vat,
+  String? group,
   PostingBook book,
   DateTime day, {
   required bool deferred,
@@ -271,15 +301,15 @@ PostingLine? _outputTax(
     ? postingLine(
         BookRole.vatPending,
         book.code(BookRole.vatPending, day),
-        _amount(i, p.vat),
+        _amount(i, vat),
         debitSide: false,
       )
     : postingLine(
         BookRole.vatOutput,
-        book.code(BookRole.vatOutput, day, qualifier: p.group),
-        _amount(i, p.vat),
+        book.code(BookRole.vatOutput, day, qualifier: group),
+        _amount(i, vat),
         debitSide: false,
-        qualifier: p.group,
+        qualifier: group,
       );
 
 /// Whether [i]'s output tax is not exactly due on its issue day.

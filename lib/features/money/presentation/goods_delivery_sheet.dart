@@ -2,7 +2,8 @@
 //
 // The delivery sheet: a quantity per goods line still to deliver, each starting with what is left. A line of an order that
 // may not leave in parts is filled and locked, and says why; when only that line is stopped, and not the whole order, it
-// may be left for a later delivery. The rules of a typed quantity are the domain's (goods_delivery.dart); the server
+// may be left for a later delivery. Lines that go to different addresses stand under their address, and each address gets
+// a delivery of its own. The rules of a typed quantity are the domain's (goods_delivery.dart); the server
 // decides again and its refusal is worded by the goods delivery's table (goods_delivery_refusal_words.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
@@ -16,20 +17,24 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/delivery_destination.dart';
+import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
+import 'widgets/document_handover_lines.dart' show handoverAddressText;
 
 /// Opens the sheet over the lines [open] of [document]; [delivery] is what the server says of an order's lines (null for an
-/// invoice and a quote).
+/// invoice and a quote); [destinations] is the address each line goes to.
 Future<void> showGoodsDeliverySheet(
   BuildContext context, {
   required ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
   required List<DeliverableLine> open,
   required OrderDelivery? delivery,
+  Map<String, HandoverAddress> destinations = const {},
 }) async {
   final l10n = context.l10n;
-  final form = _DeliveryForm(open, delivery);
+  final form = _DeliveryForm(open, delivery, deliveryGroups(open, destinations));
   final done = await showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -39,15 +44,16 @@ Future<void> showGoodsDeliverySheet(
       onDispose: form.fields.dispose,
       validate: () => _deliveryFieldErrors(l10n, open, form.outcome),
       onSubmit: () => form.submit(ref, l10n, document),
-      builder: (context, refresh) => [for (final line in open) ...form.lineFields(l10n, line, refresh)],
+      builder: (context, refresh) => form.allFields(context, l10n, refresh),
     ),
   );
   if (done && context.mounted) AppSnack.success(context, l10n.goodsDeliverDone);
 }
 
-/// The state of one open sheet: a quantity per line, and the stopped lines left for a later delivery.
+/// The state of one open sheet: a quantity per line, the stopped lines left for a later delivery, and the addresses whose
+/// delivery is made already, when the one to another address was refused after it.
 class _DeliveryForm {
-  _DeliveryForm(this.open, this.delivery) {
+  _DeliveryForm(this.open, this.delivery, this.groups) {
     // each field starts with what is left, selected so that typing replaces it; a line that stays is cleared
     for (final r in open) {
       fields[r.lineId].text = r.left.text;
@@ -57,17 +63,25 @@ class _DeliveryForm {
 
   final List<DeliverableLine> open;
   final OrderDelivery? delivery;
+
+  /// The lines by the address they go to.
+  final List<DeliveryGroup> groups;
   final fields = FormControllers();
   final _reached = <String>{};
   final _later = <String>{};
-  final _intent = SameIntent();
+  final _made = <int>{};
+
+  /// One intent per address, so a delivery sent again after a lost answer is the same one.
+  late final _intents = [for (final _ in groups) SameIntent()];
 
   /// What the sheet would send, or each line's problem.
   DeliveryDraftOutcome get outcome => checkDelivery(open, {
-    for (final r in open) r.lineId: _later.contains(r.lineId) ? '' : fields[r.lineId].text,
+    for (final (i, group) in groups.indexed)
+      if (!_made.contains(i))
+        for (final r in group.lines) r.lineId: _later.contains(r.lineId) ? '' : fields[r.lineId].text,
   });
 
-  /// Sends the delivery; null when it was made, else the sentence to show.
+  /// Sends a delivery per address; null when all were made, else the sentence to show.
   Future<String?> submit(
     WidgetRef ref,
     AppLocalizations l10n,
@@ -77,22 +91,53 @@ class _DeliveryForm {
     if (typed.empty) return l10n.goodsDeliverNothing;
     if (!typed.ok) return null; // the fields say it
     try {
-      await ref
-          .read(goodsDeliveryPortProvider)
-          .deliver(
-            document.workspaceId,
-            document.source,
-            document.sourceId,
-            lines: typed.lines,
-            requestId: _intent.idFor(deliveryLinesJson(typed.lines).toString()),
-          );
-      ref.invalidate(goodsDeliveriesProvider(document));
+      for (final (i, group) in groups.indexed) {
+        final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
+        if (lines.isEmpty) continue;
+        await ref
+            .read(goodsDeliveryPortProvider)
+            .deliver(
+              document.workspaceId,
+              document.source,
+              document.sourceId,
+              lines: lines,
+              requestId: _intents[i].idFor(deliveryLinesJson(lines).toString()),
+            );
+        _made.add(i);
+        ref.invalidate(goodsDeliveriesProvider(document));
+      }
       return null;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a delivery was not made', error: e, stackTrace: st);
       return knownRefusalText(l10n, e) ?? l10n.goodsDeliveryRefusalNotDeliverable;
     }
   }
+
+  /// Every line's fields; under the address they go to when there are several.
+  List<Widget> allFields(BuildContext context, AppLocalizations l10n, VoidCallback refresh) => [
+    if (groups.length > 1) ...[
+      Text(l10n.goodsDeliverSeveralAddresses, key: const ValueKey('goods-deliver-several')),
+      const FormGap(),
+    ],
+    for (final (i, group) in groups.indexed) ...[
+      if (groups.length > 1) ...[
+        Text(
+          _groupTitle(l10n, group.to),
+          key: ValueKey('goods-deliver-to-$i'),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const FormGap.small(),
+      ],
+      if (_made.contains(i))
+        Text(l10n.goodsDeliverDone, key: ValueKey('goods-deliver-made-$i'))
+      else
+        for (final line in group.lines) ...lineFields(l10n, line, refresh),
+    ],
+  ];
+
+  /// The address a group of lines goes to, in words.
+  String _groupTitle(AppLocalizations l10n, HandoverAddress? to) =>
+      to == null ? l10n.goodsDeliverNoAddress : l10n.handoverAddressLine(handoverAddressText(l10n, to.draft));
 
   /// The quantity of [r], locked when no part of the line may leave, with the choice to leave it for later when the rest
   /// of the order may go without it.

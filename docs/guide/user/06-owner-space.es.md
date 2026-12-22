@@ -976,7 +976,8 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - En una sesión de **Las mías** aún por venir, toque **Pedir un sustituto** si no puede impartirla. Añada una nota si lo desea y toque **Enviar la solicitud**: las personas que planifican las sesiones la reciben una sola vez y deciden sobre ella (regla de validación **Sustituto para una sesión**). Usted sigue siendo quien imparte la sesión hasta que la planificación lo cambie; mientras una solicitud está abierta, una segunda para la misma sesión se rechaza.
 - Encima de las personas de una sesión figura su **Nota de la sesión**: una nota logística breve (la sala ha cambiado, las esterillas que hay que traer), de 500 caracteres como máximo. Toque **Escribir una nota** o **Modificar la nota** y luego **Guardar la nota**; la nota indica quién la escribió por última vez y cuándo, y una nota vacía la elimina. Quien imparte la sesión y quienes reservan para cualquier profesional la leen y la escriben; otro profesional no ve nada de ella. La salud de un cliente o los detalles de su caso nunca van aquí: pertenecen a la ficha del cliente.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
-- Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
+- Una persona sin reserva ocupa una plaza de la sesión, y la falta de un bono no detiene a nadie en la puerta: una clase de pago toma lo que la persona tiene y, si no hay nada que tomar, la plaza queda **pendiente**. Lo mismo ocurre cuando usted reserva una clase para otra persona. Quien reserva para sí o se añade a sí mismo necesita un bono, como antes, igual que toda persona que añada su asistente.
+- Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
@@ -1007,6 +1008,30 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 - Si se corta la conexión, toque de nuevo **Reservar**: la sala se reserva una sola vez.
 
 **Véase también:** [Lista de asistencia](help:user.sessions.roster) · [Horario](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Alquilar una sala para sus propios clientes
+
+**Público:** Administrador/a · Propietario
+
+Un profesional que reserva una sala para sus propios clientes paga su precio. Lo lee antes de confirmar y lo encuentra después en la reserva.
+
+**Pasos**
+
+1. En la lista de salas, toque **Precios de alquiler** en una sala y fije lo que cuesta una hora, medio día o un día, para todos los profesionales o para uno de ellos.
+2. Abra un profesional y toque **Elegir el cliente**: sus salas se facturan a ese cliente. Sin él no puede reservar una sala para sus propios clientes.
+3. Cuando un profesional reserva una sala para **Clientes propios del profesional**, el formulario muestra el precio, cómo se calcula y hasta cuándo la cancelación es gratuita. No se envía nada antes de haber leído el precio.
+4. Toque la reserva para leer su precio, lo cobrado y la factura. **Cancelar la reserva** dice primero lo que cuesta cancelar.
+5. Un profesional que no ve la lista de asistencia abre **Mis salas** desde el menú o desde el calendario de **Yo**.
+
+**Conviene saber**
+
+- El precio lo leen el profesional y quien puede ver las finanzas. Quien solo gestiona los servicios lee que se aplica un precio.
+- El precio se guarda al reservar: cambiar los precios después no lo cambia. Si cambia mientras el formulario está abierto, mire primero el nuevo.
+- Cancelar demasiado tarde cuesta la parte que fijó la empresa. No cuesta nada cuando cancela la empresa, o cuando ella misma reservó o movió la sala.
+- Cuando la empresa reserva una sala para un profesional o mueve su reserva, se le avisa. El aviso nombra la sala y la hora, no el precio, y abre la reserva.
+
+**Véase también:** [Reservar una sala](#reservar-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Solicitudes para unirse

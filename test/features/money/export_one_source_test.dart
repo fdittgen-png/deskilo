@@ -169,7 +169,17 @@ class _Books implements BookProfileRepository {
     DateTime t,
   ) async {
     reads.once('postings', '${isoDay(f)}..${isoDay(t)}');
-    return const PostingSet([], []);
+    // A year that holds documents and posts nothing is refused, so one is here.
+    return PostingSet([
+      Posting(
+        journal: PostingJournal.sales,
+        date: f,
+        kind: PostingKind.invoice,
+        documentId: 'doc-1',
+        documentNumber: 'F-1',
+        lines: const [],
+      ),
+    ], const []);
   }
 
   @override
@@ -357,8 +367,15 @@ void main() {
     final fec = _source(
       'lib/features/money/presentation/accounting_export_fec.dart',
     );
-    // The one reader, once.
-    expect('accountingExportSourceProvider'.allMatches(run), hasLength(1));
+    // The one reader: once for the file, once before the formats are offered,
+    // to say which of them the books refuse.
+    expect(
+      [
+        for (final m in RegExp(r'accountingExportSourceProvider\)\s*\.(\w+)\(').allMatches(run)) m.group(1),
+      ],
+      ['read', 'check'],
+    );
+    expect('accountingExportSourceProvider'.allMatches(run), hasLength(2));
     for (final text in [run, journal, fec]) {
       for (final forbidden in [
         'invoiceMatchesProvider',

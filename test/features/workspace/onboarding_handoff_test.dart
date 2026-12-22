@@ -97,7 +97,8 @@ void main() {
     final joined = repo.workspaces.last.id;
     expect(joined, isNot('ws-1'));
     expect(container.read(activeWorkspaceIdProvider).value, joined);
-    expect(repo.serverDefaultWorkspaceId, 'ws-1');
+    expect(repo.serverDefaultWorkspaceId, joined,
+        reason: 'the next start opens the joined space');
     expect((await container.read(currentWorkspaceProvider.future))?.id, joined);
     // #2869 — someone joining lands on Reserve, never on the setup guide.
     expect(find.byKey(const ValueKey('at-reserve')), findsOneWidget);
@@ -138,6 +139,8 @@ void main() {
     final created = repo.workspaces.last.id;
     expect(created, isNot('ws-1'));
     expect(container.read(activeWorkspaceIdProvider).value, created);
+    expect(repo.serverDefaultWorkspaceId, created,
+        reason: 'the next start opens the created space');
     expect((await container.read(currentWorkspaceProvider.future))?.id, created);
     // #2869 — the creator lands on the setup guide.
     expect(find.byKey(const ValueKey('at-setup')), findsOneWidget);
@@ -154,6 +157,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.workspaces, hasLength(2));
     expect(container.read(activeWorkspaceIdProvider).value, 'ws-1');
+    expect(repo.serverDefaultWorkspaceId, 'ws-1');
     expect(container.read(entryIntentsProvider)?.destination, '/money');
   });
 

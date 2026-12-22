@@ -7,6 +7,9 @@ import 'stock_config.dart';
 import 'stock_drafts.dart';
 import 'stock_variants.dart';
 
+/// Home places as read: item id to place id, and variant id to place id.
+typedef StockHomes = ({Map<String, String> items, Map<String, String> variants});
+
 abstract interface class StockConfigCommands {
   /// The stock side of one item, with its revision, units and codes.
   Future<StockItemConfig?> item(String workspaceId, String itemId);
@@ -52,6 +55,9 @@ abstract interface class StockConfigCommands {
 
   /// The dimensions of the business, with their values.
   Future<List<StockDimension>> dimensions(String workspaceId);
+
+  /// The home places of [itemIds] and of their variants; one without a home place is not named.
+  Future<StockHomes> homes(String workspaceId, List<String> itemIds);
 
   /// The variants of one item.
   Future<List<StockVariant>> variants(String workspaceId, String itemId);

@@ -2909,18 +2909,47 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 1. In **Acquisti**, tocchi **Aggiungi fattura fornitore**, oppure usi **Aggiungi acquisto / spesa**.
 2. Scelga il **Fornitore** e inserisca il **Numero di fattura**, le righe e il **Totale**. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»
 3. Tocchi **Invia all'approvazione**.
-4. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo.
+4. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
 5. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
 
 **Da sapere**
 
 - Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.
 - Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
-- Chi ha inviato una fattura non può deciderla. Nelle impostazioni dello spazio, **Fatture che una sola persona può approvare sotto (unità monetarie)** permette a quella persona di approvare le fatture piccole, se può approvare le spese. 0 mantiene la regola che un'altra persona approva ogni fattura. Il rifiuto richiede sempre un'altra persona.
+- Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
+- Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
+- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Registrare una consegna
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo a magazzino.
+
+**Passaggi**
+
+1. Apri l’ordine inviato e tocca **Registra una consegna**.
+2. Se tutto è arrivato come ordinato, controlla il giorno in **Arrivato il** e tocca **Registra la consegna**. È tutto.
+3. Altrimenti tocca **Qualcosa è diverso**. Ogni riga mostra ciò che è stato ordinato; inserisci in **Arrivato** ciò che è arrivato e in **Rifiutato** ciò che ne hai rifiutato, con il motivo.
+4. Per un altro posto, un lotto o un altro costo di una riga, tocca **Altro posto, lotto o costo**.
+
+**Da sapere**
+
+- È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
+- **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
+- Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
+- Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
+- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
+- Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
@@ -2964,8 +2993,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito viene applicata da una persona diversa da chi l'ha registrata, a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo.
-- Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](#la-pagina-cassa)
@@ -3497,6 +3526,8 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
 
 **Come viene consegnata la merce, e dove va.** Con le consegne di merce attive, un preventivo e un ordine dicono come la merce viene consegnata: così com’è, al banco, ritirata dal cliente o spedita a un indirizzo. Un documento nuovo prende ciò che dice **Consegna della merce nei nuovi preventivi e ordini** nelle impostazioni; un ordine al banco si consegna al banco. Per una spedizione si sceglie un indirizzo del cliente: il suo o uno salvato nella sua scheda. Il documento conserva quell’indirizzo com’era al momento della scelta, anche se la scheda cambia dopo. Un ordine di merce da spedire si conferma solo con un indirizzo; la conferma stampa entrambi, e un ordine nato da un preventivo li riprende entrambi. Se la merce va in un paese diverso da quello del cliente, la pagina avvisa: l’IVA resta quella del cliente, come l’indirizzo sulla fattura.
+
+**Una riga che va altrove, il corriere e il suo codice.** In un documento con spedizione, ogni riga di merce può indicare un altro indirizzo del cliente in **Indirizzo di consegna di questa riga**; una riga che non ne indica segue il documento. Una consegna va a un solo indirizzo, perciò la finestra di consegna raggruppa le righe per indirizzo e registra una consegna per ciascuno. Una consegna conserva l’indirizzo a cui è andata, anche se la scheda del cliente cambia in seguito. Quando la merce è partita, **Corriere e codice di tracciamento** sulla consegna raccoglie il nome del corriere e il codice, che si possono cambiare o svuotare più tardi; la cronologia dell’ordine lo mostra. Il documento di trasporto stampa l’indirizzo, il corriere e il codice.
 
 **Consegnato in parte o per intero.** La consegna parziale è consentita finché non dite altro. Impeditela per tutta l'azienda nelle impostazioni, in **Consegnare gli ordini in più volte**, oppure scegliete **Consegna parziale** su un gruppo di clienti, un cliente, un ordine o una sua riga: **Consentita**, **Non consentita: consegna completa** o ereditato. Vale il livello più vicino: la riga prima dell'ordine, l'ordine prima del cliente, il cliente prima del suo gruppo, il gruppo prima dell'azienda; una scelta ereditata dice da dove viene, per esempio «Ereditato: non consentita (gruppo di clienti)». Quando una riga non la consente, **Consegnare** inserisce tutto ciò che ne resta, blocca la quantità e dice perché. Se è solo quella riga, potete lasciarla per una consegna successiva; se è l'ordine stesso, tutto ciò che resta parte insieme, tranne le righe che consentono parti. Ciò che dicono l'ordine e le sue righe è fissato con la conferma; ciò che dicono il cliente, il suo gruppo e l'azienda è letto il giorno della consegna. Clienti e gruppi li imposta chi gestisce i clienti di fatturazione.
 
@@ -5218,7 +5249,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Su una sessione di **Le mie** ancora da tenere, tocchi **Chiedere un sostituto** se non può tenerla. Aggiunga una nota se lo desidera e tocchi **Inviare la richiesta**: le persone che pianificano le sessioni la ricevono una sola volta e decidono (regola di validazione **Sostituto per una sessione**). Lei resta l'insegnante della sessione finché la pianificazione non lo cambia; finché una richiesta è aperta, una seconda per la stessa sessione viene rifiutata.
 - Sopra le persone di una sessione si trova la sua **Nota della sessione**: una breve nota logistica (la sala è cambiata, i tappetini da portare), di 500 caratteri al massimo. Tocchi **Scrivi una nota** o **Modifica la nota**, poi **Salva la nota**; la nota indica chi l'ha scritta per ultimo e quando, e una nota vuota la elimina. Chi tiene la sessione e chi prenota per qualsiasi professionista la leggono e la scrivono; un altro professionista non ne vede nulla. La salute di un cliente o i dettagli del suo caso non vanno mai qui: appartengono alla scheda cliente.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
-- Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
+- Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
+- Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -5249,6 +5281,30 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 - Se la connessione cade, tocchi di nuovo **Prenota**: la sala viene prenotata una sola volta.
 
 **Vedi anche:** [Elenco presenze](#elenco-presenze) · [Orario](#orario)
+
+<!-- anchor: user.sessions.room-hire -->
+### Noleggiare una sala per i propri clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista che prenota una sala per i propri clienti ne paga il prezzo. Lo legge prima di confermare e poi lo ritrova nella prenotazione.
+
+**Passaggi**
+
+1. Nell'elenco delle sale, tocchi **Prezzi di noleggio** su una sala e fissi quanto costa un'ora, una mezza giornata o una giornata, per tutti i professionisti o per uno di loro.
+2. Apra un professionista e tocchi **Scegli il cliente**: le sue sale sono fatturate a questo cliente. Senza non può prenotare una sala per i propri clienti.
+3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
+4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
+5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+
+**Da sapere**
+
+- Il prezzo è letto dal professionista e da chi può vedere le finanze. Chi gestisce solo i servizi legge che si applica un prezzo.
+- Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
+- Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
+- Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+
+**Vedi anche:** [Prenotare una sala](#prenotare-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Richieste di partecipazione
@@ -6644,6 +6700,8 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 #### Offerto come sessione
 
 Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+
+Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio.
 
 Con la funzione **Corsi su richiesta** attiva, una lezione o un corso ha anche un **Modo di partecipare**: **Come lo fissa l’attività** (l’impostazione Corsi: modo di partecipare, **Prenotare un posto** se non la cambia), **Prenotare un posto** o **Su richiesta**. Su richiesta, una persona invia una richiesta e chi prenota per chiunque la accetta o la rifiuta; una richiesta accettata prenota il posto verificando di nuovo le regole del corso, e una richiesta in attesa non trattiene alcun posto. Un appuntamento si prenota sempre. Le impostazioni dicono quando le richieste si chiudono prima dell’inizio (24 ore se non le cambia), quanto può essere lungo il messaggio di una richiesta, chi decide (anche il professionista, per le proprie sessioni, se lo desidera) e cosa fa l’accettazione quando il corso è pieno.
 
@@ -8277,6 +8335,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 **Da sapere**
 
 - I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.
+- Merci e servizi possono avere conti propri. Quando **Vendita di merci** e **Acquisto di merci per la rivendita** hanno un conto, le righe di fattura che vendono merci e gli acquisti indicati come **Merci per la rivendita** vanno lì; senza un conto restano nei ricavi e nelle rimanenze.
 - Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.

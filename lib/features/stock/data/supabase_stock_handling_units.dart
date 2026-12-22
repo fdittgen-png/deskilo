@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/exact_quantity_read.dart';
 import '../domain/handling_units.dart';
 import 'stock_rpc.dart';
 
@@ -109,7 +110,7 @@ class SupabaseStockHandlingUnits implements StockHandlingUnits {
             unitId: JsonReader.of(h, context: 'held').string('unit_id'),
             code: JsonReader.of(h, context: 'held').string('code'),
             locationId: JsonReader.of(h, context: 'held').string('location_id'),
-            quantity: ExactQuantity.parse(JsonReader.of(h, context: 'held').string('quantity')),
+            quantity: JsonReader.of(h, context: 'held').exactQuantity('quantity'),
           ),
       ],
       repacks: [
@@ -119,7 +120,7 @@ class SupabaseStockHandlingUnits implements StockHandlingUnits {
             madeAt: DateTime.parse(JsonReader.of(x, context: 'repacks').string('made_at')),
             direction: JsonReader.of(x, context: 'repacks').string('direction'),
             code: JsonReader.of(x, context: 'repacks').stringOrNull('code'),
-            quantity: ExactQuantity.parse(JsonReader.of(x, context: 'repacks').string('quantity')),
+            quantity: JsonReader.of(x, context: 'repacks').exactQuantity('quantity'),
             pieceId: JsonReader.of(x, context: 'repacks').stringOrNull('piece_id'),
           ),
       ],

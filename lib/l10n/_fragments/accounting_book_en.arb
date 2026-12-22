@@ -209,6 +209,14 @@
   "@bookRoleFees": {
     "description": "Shown as a text in book chart sheet (money)."
   },
+  "bookRoleRevenueGoods": "Sale of goods",
+  "@bookRoleRevenueGoods": {
+    "description": "Kind of entry of the books: an invoice line that sells goods, apart from services"
+  },
+  "bookRolePurchasesGoods": "Purchase of goods for resale",
+  "@bookRolePurchasesGoods": {
+    "description": "Kind of entry of the books: a purchase line bought for resale, apart from running costs"
+  },
   "bookRoleFixedAssets": "Fixed assets (equipment)",
   "@bookRoleFixedAssets": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"

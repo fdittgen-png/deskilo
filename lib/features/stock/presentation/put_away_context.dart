@@ -9,6 +9,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
+import '../domain/put_away_homes.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -46,12 +47,17 @@ class PutAwayContext {
     required this.items,
     required this.variants,
     required this.currency,
+    this.homes = const PutAwayHomes(),
     this.perUnit = const {},
     this.receive = const {},
     this.workspaceId = '',
   });
 
+  /// The places goods can be put at; the server's own are never among them.
   final List<StockPlace> places;
+
+  /// Where each line belongs.
+  final PutAwayHomes homes;
 
   /// The stock configuration of the item each line names (by line number),
   /// when it is a stock item the business keeps.
@@ -86,7 +92,7 @@ Future<PutAwayContext?> loadPutAwayContext(
     read: () async {
       final read = await StockReads(config, queries: services.queries, groups: services.groups)
           .putAway(workspaceId, {for (final l in lines) l.lineNo: l.serviceId});
-      return PutAwayContext(places: read.places, items: read.items, variants: read.variants, currency: services.currency, perUnit: read.perUnit, receive: read.receive, workspaceId: workspaceId);
+      return PutAwayContext(places: read.places, homes: read.homes, items: read.items, variants: read.variants, currency: services.currency, perUnit: read.perUnit, receive: read.receive, workspaceId: workspaceId);
     },
     fallback: (_) {
       if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);

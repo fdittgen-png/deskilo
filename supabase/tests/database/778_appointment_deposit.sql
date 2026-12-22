@@ -6,7 +6,7 @@
 -- in full and frees the time; a payment after the lapse stays the person's credit and opens a reconciliation that only
 -- whoever manages the billing settles. Rolled back.
 begin;
-select plan(32);
+select plan(34);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00036377' || lpad(n::text, 4, '0'))::uuid;
@@ -225,6 +225,22 @@ select is(pg_temp.f(pg_temp.run_as(3, pg_temp.book_next_day(923, '09:00', 203)),
           'with a limit of 2, she holds a second time the next day');
 select is(pg_temp.run_as(3, pg_temp.book_next_day(924, '11:00', 203)), 'ERR DKO08 deposit_pending',
           'and a third is refused');
+
+-- ── a deposit lowered by a credit note ──────────────────────────────────────────────────────────────────────────────
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
+                             member_name, workspace_name, issuer_name, signature, period, kind, source, service_date, due_on,
+                             credit_of_invoice_id)
+values (pg_temp.u(702), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'AV-3637', 'Credit', '[]'::jsonb, -500, 'EUR', 'Clara',
+        'Studio Acompte', 'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(pg_temp.u(101)),
+        public.workspace_today(pg_temp.u(101)), (pg_temp.dep('11:00', 3)).invoice_id);
+select is((pg_temp.dep('11:00', 3)).state, 'held', 'Clara''s deposit of 15.00 is credited 5.00: that alone confirms nothing');
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status)
+values (pg_temp.u(101), (pg_temp.dep('11:00', 3)).invoice_id, 1000, 'exact', 'confirmed');
+select is((select format('%s %s %s', d.state, s.state, b.state) from public.session_deposits d
+             join public.sessions s on s.id = d.session_id join public.session_bookings b on b.id = d.booking_id
+            where d.id = (pg_temp.dep('11:00', 3)).id),
+          'paid scheduled booked', 'the 10.00 left, paid, confirm the appointment');
+
 select is((select bool_or(has_function_privilege('authenticated', p.oid, 'execute'))
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'public' and p.proname in ('session_deposit_holds_tick', 'invoice_credit_note_whole_core',

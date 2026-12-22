@@ -14,9 +14,9 @@ declare
   v_open_total int;
 begin
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'unknown member'; end if;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   if not public.may_view_member_finances(p_member_id) then
-    raise exception 'not your account';
+    raise exception 'not your account' using errcode = 'DKN01';
   end if;
 
   -- Credit on account: unconsumed, not baked into an issued invoice,
@@ -39,7 +39,9 @@ begin
         and i.issued_at > le.created_at);
 
   -- Open POSITIVE invoices (not voided, not replaced) at their
-  -- remaining value; pending matches settle nothing yet.
+  -- remaining value; pending matches settle nothing yet. A settled
+  -- invoice keeps what its payments did not cover: its credit note,
+  -- counted below, covers that.
   select coalesce(jsonb_agg(jsonb_build_object(
            'invoice_id', o.id, 'number', o.number, 'period', o.period,
            'total_cents', o.total_cents, 'paid_cents', o.paid,
@@ -50,11 +52,15 @@ begin
   from (
     select i.id, i.number, i.period, i.total_cents, i.issued_at,
            coalesce(m.paid_cents, 0) as paid,
-           i.total_cents - case
-             when m.invoice_id is not null and m.status = 'confirmed'
-                  and m.resolution = 'under_accepted'
-                  and m.writeoff_at is null then m.paid_cents
-             else 0 end as remaining
+           case when m.status = 'confirmed'
+                then greatest(i.total_cents - m.paid_cents
+                       -- what of the payments was kept as a credit on the account paid nothing here
+                       + coalesce((select sum(le.amount_cents) from public.invoice_match_payments p
+                                     join public.ledger_entries le on le.id = p.credit_ledger_id
+                                    where p.invoice_id = i.id and le.kind = 'credit' and le.category = 'adjustment'
+                                      and public.invoice_match_event_status_at(p.event_id, 'infinity')
+                                          is distinct from 'pending'), 0), 0)
+                else i.total_cents end as remaining
     from public.invoices i
     left join public.invoice_matches m on m.invoice_id = i.id
     where i.member_id = p_member_id
@@ -63,19 +69,18 @@ begin
       and not exists (select 1 from public.invoices r
                        where r.replaces_invoice_id = i.id
                          and r.voided_at is null)
-      and (m.invoice_id is null
-           or m.status = 'pending'
-           or (m.resolution = 'under_accepted' and m.writeoff_at is null))
-  ) o;
+      and m.writeoff_at is null
+  ) o where o.remaining > 0;
 
-  -- Refunds due: open credit notes (negative, unmatched).
-  select coalesce(sum(-i.total_cents), 0) into v_refunds
+  -- Refunds due: what of each live credit note is not paid back.
+  select coalesce(sum(greatest(-i.total_cents - case when m.invoice_id is null then 0
+                                                     when m.resolution = 'refunded' then abs(m.paid_cents)
+                                                     else -i.total_cents end, 0)), 0) into v_refunds
   from public.invoices i
+  left join public.invoice_matches m on m.invoice_id = i.id
   where i.member_id = p_member_id
     and i.total_cents < 0
-    and i.voided_at is null
-    and not exists (select 1 from public.invoice_matches m
-                     where m.invoice_id = i.id);
+    and i.voided_at is null;
 
   return jsonb_build_object(
     'credit_cents', v_credit,

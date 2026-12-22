@@ -77,6 +77,8 @@ const Map<String, List<String>> _viewers = {
   'session_pass_ending': [],
   'session_request_accepted': [],
   'session_request_declined': [],
+  'session_room_moved': [],
+  'session_room_reserved': [],
   'session_join_request': ['manageReservations', 'manageServices'],
   'session_place_offered': [],
   'session_reminder': [],
@@ -86,6 +88,7 @@ const Map<String, List<String>> _viewers = {
   'stock_low': ['manageStock', 'managePurchases'],
   'subscription_change': ['manageMembers'],
   'supplier_party_link': ['managePurchases'],
+  'sole_decision': ['viewFinances', 'approveExpenses'],
   'usage_correction': ['viewFinances', 'issueInvoices'],
   'usage_record_delete': ['viewFinances', 'issueInvoices'],
 };

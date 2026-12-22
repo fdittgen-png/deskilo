@@ -44,10 +44,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Land (Code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteLegalId": "Registrierung der Betriebsstätte",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"

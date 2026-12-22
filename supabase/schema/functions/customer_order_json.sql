@@ -40,6 +40,8 @@ AS $function$
         'line_dates', public.customer_order_line_dates(o, r),
         -- where each line's price comes from, its list price and the percentage taken off it
         'line_prices', public.document_line_prices(r.lines),
+        -- the address of each line that says its own
+        'line_addresses', public.document_line_addresses(r.lines),
         -- the draft's lines whose price the customer accepted, which no save works out again
         'accepted_lines', case when r.status = 'draft'
           then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,

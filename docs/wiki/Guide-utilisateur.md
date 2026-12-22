@@ -2909,18 +2909,47 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 1. Dans **Achats**, touchez **Ajouter une facture fournisseur**, ou passez par **Ajouter un achat / une dépense**.
 2. Choisissez le **Fournisseur** et saisissez le **Numéro de facture**, les lignes et le **Total**. Une facture enregistrée incomplète reste un brouillon : « Un brouillon : envoyez-le pour approbation une fois complet. »
 3. Touchez **Envoyer pour approbation**.
-4. Une autre personne ouvre [Factures fournisseurs à approuver](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) et touche **Approuver**, ou **Refuser** en donnant la raison.
+4. Une autre personne ouvre [Factures fournisseurs à approuver](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) et touche **Approuver**, ou **Refuser** en donnant la raison. Vous travaillez seul ? Ouvrez-la vous-même.
 5. Une fois approuvée, la facture est due au fournisseur jusqu'à son paiement.
 
 **Bon à savoir**
 
 - Une facture a besoin de son fournisseur et d'un montant avant d'être envoyée.
 - Choisissez le **Bon de commande** de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée** pendant la saisie.
-- La personne qui a envoyé une facture ne peut pas la décider. Dans les paramètres de l'espace, **Factures qu'une seule personne peut approuver en dessous de (unités monétaires)** lui permet d'approuver les petites factures, si elle peut approuver les dépenses. 0 garde la règle : une autre personne approuve chaque facture. Un refus demande toujours une autre personne.
+- Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
+- Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
+- **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
 - Chaque pièce montre à part son approbation, son règlement (**Non réglé**, **Réglé en partie**, **Réglé**, **Rien de dû**) et son état comptable.
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
 
 **Voir aussi:** [Ce que l'espace doit : À payer](#ce-que-lespace-doit--à-payer) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Enregistrer une livraison
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est arrivé et l’avoir en stock.
+
+**Étapes**
+
+1. Ouvrez la commande envoyée et touchez **Enregistrer une réception**.
+2. Si tout est arrivé comme commandé, vérifiez le jour sous **Arrivé le** et touchez **Enregistrer la livraison**. C’est tout.
+3. Sinon, touchez **Quelque chose est différent**. Chaque ligne montre ce qui a été commandé ; saisissez sous **Arrivé** ce qui est arrivé et sous **Refusé** ce que vous en avez refusé, avec la raison.
+4. Pour un autre emplacement, un lot ou un autre coût d’une ligne, touchez **Autre emplacement, lot ou coût**.
+
+**Bon à savoir**
+
+- Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
+- **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
+- **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
+- Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
+- Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
+- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
+- Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
 
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
@@ -2964,8 +2993,8 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir est appliqué par une autre personne que celle qui l'a saisi, à une facture approuvée du même fournisseur qui doit encore au moins ce montant.
-- Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle.
+- Un avoir s'applique à une facture approuvée du même fournisseur qui doit encore au moins ce montant. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à **Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
+- Dans les paramètres de l'espace, **Paiements enregistrés par une seconde personne à partir de (unités monétaires)** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](#la-page-trésorerie)
@@ -3497,6 +3526,8 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 **Livrée.** Quand les marchandises sortent par des livraisons à part, une commande confirmée affiche ses lignes de marchandises avec ce qui reste de chacune ; **Livrer** sort du stock tout ou partie d'une ligne, jamais plus que ce qui reste, et une commande déjà facturée peut encore être livrée. Ce qui a été livré compte sur toute la chaîne : ce que le devis a livré avant la commande, ce que la commande a livré et ce que sa facture a livré sont comptés une seule fois, si bien que rien ne sort deux fois et que la facture ne sort rien. Un devis qui a une commande livre par sa commande. Une commande dont quelque chose a été livré ne s'annule pas : facturez-la, et un avoir ramène ce qui est rendu. Dans la liste, **À livrer** montre les commandes dont des marchandises restent à livrer.
 
 **Comment la marchandise est remise, et où elle va.** Quand les livraisons de marchandises sont activées, un devis et une commande disent comment la marchandise est remise : en l’état, au comptoir, retirée par le client ou livrée à une adresse. Un nouveau document reprend ce que dit **Remise de la marchandise des nouveaux devis et commandes** dans les réglages ; une commande comptoir est remise au comptoir. Pour une livraison, vous choisissez une adresse du client : la sienne ou une adresse enregistrée dans sa fiche. Le document garde cette adresse telle qu’elle était au moment du choix, même si la fiche change ensuite. Une commande de marchandise à livrer n’est confirmée qu’avec une adresse ; la confirmation imprime les deux, et une commande issue d’un devis reprend les deux. Si la marchandise part dans un autre pays que celui du client, la page vous avertit : la TVA reste celle du client, comme l’adresse sur la facture.
+
+**Une ligne qui va ailleurs, le transporteur et son numéro de suivi.** Dans un document livré, chaque ligne de marchandise peut nommer une autre adresse du client sous **Adresse de livraison de cette ligne** ; une ligne qui n’en nomme pas suit le document. Une livraison va à une seule adresse : la fenêtre de livraison groupe donc les lignes par adresse et enregistre une livraison pour chacune. Une livraison garde l’adresse où elle est allée, même si la fiche du client change ensuite. Une fois la marchandise partie, **Transporteur et numéro de suivi** sur la livraison reçoit le nom du transporteur et le numéro, que vous pouvez changer ou vider plus tard ; l’historique de la commande le montre. Le bon de livraison imprime l’adresse, le transporteur et le numéro.
 
 **Livrée en partie ou en entier.** La livraison partielle est autorisée tant que vous ne dites rien d'autre. Interdisez-la pour toute l'entreprise dans les réglages, sous **Livrer les commandes en plusieurs fois**, ou choisissez **Livraison partielle** sur un groupe de clients, un client, une commande ou une de ses lignes : **Autorisée**, **Interdite : livraison complète**, ou hérité. Le niveau le plus proche l'emporte : la ligne avant la commande, la commande avant le client, le client avant son groupe, le groupe avant l'entreprise ; un choix hérité dit d'où il vient, par exemple « Hérité : interdite (groupe de clients) ». Quand une ligne est interdite de livraison partielle, **Livrer** inscrit tout ce qu'il en reste, verrouille la quantité et dit pourquoi. Si seule cette ligne est concernée, vous pouvez la laisser pour une livraison ultérieure ; si c'est la commande elle-même, tout ce qui reste à livrer part ensemble, sauf les lignes qui autorisent les parties. Ce que disent la commande et ses lignes est figé à la confirmation ; ce que disent le client, son groupe et l'entreprise est lu le jour de la livraison. Les clients et les groupes sont réglés par qui gère les clients de facturation.
 
@@ -5218,7 +5249,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Sur une séance de **Les miennes** encore à venir, touchez **Demander un remplaçant** si vous ne pouvez pas l'assurer. Ajoutez une note si vous le souhaitez et touchez **Envoyer la demande** : les personnes qui planifient les séances la reçoivent une fois et en décident (règle de validation **Remplaçant pour une séance**). Vous restez l'intervenant de la séance jusqu'à ce que la planification le change ; tant qu'une demande est ouverte, une seconde pour la même séance est refusée.
 - Au-dessus des personnes d'une séance figure sa **Note de la séance** : une courte note logistique (la salle a changé, les tapis à apporter), de 500 caractères au plus. Touchez **Écrire une note** ou **Modifier la note**, puis **Enregistrer la note** ; la note indique qui l'a écrite en dernier et quand, et une note vide la supprime. L'intervenant de la séance et les personnes qui réservent pour tout intervenant la lisent et l'écrivent ; un autre intervenant n'en voit rien. La santé d'un client ou les détails de son dossier n'y figurent jamais : ils relèvent du dossier client.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
-- Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
+- Une personne sans réservation prend une place de la séance, et l'absence de carte n'arrête personne à la porte : une séance payante prend ce que la personne possède et, s'il n'y a rien à prendre, la place reste **à régler**. Il en va de même quand vous réservez une séance pour quelqu'un d'autre. Une personne qui réserve ou s'ajoute elle-même a besoin d'une carte, comme avant, de même que toute personne ajoutée par votre assistant.
+- Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
@@ -5249,6 +5281,30 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 - Si la connexion tombe, touchez à nouveau **Réserver** : la salle n'est réservée qu'une fois.
 
 **Voir aussi:** [Liste d'appel](#liste-dappel) · [Emploi du temps](#emploi-du-temps)
+
+<!-- anchor: user.sessions.room-hire -->
+### Louer une salle pour ses propres clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un intervenant qui réserve une salle pour ses propres clients en paie le prix. Il le lit avant de confirmer et le retrouve ensuite dans la réservation.
+
+**Étapes**
+
+1. Dans la liste des salles, touchez **Prix de location** sur une salle et fixez ce que coûte une heure, une demi-journée ou une journée, pour tous les intervenants ou pour l'un d'eux.
+2. Ouvrez un intervenant et touchez **Choisir le client** : ses salles sont facturées à ce client. Sans lui, il ne peut pas réserver une salle pour ses propres clients.
+3. Quand un intervenant réserve une salle pour **Les clients de l’intervenant lui-même**, le formulaire montre le prix, son calcul et jusqu'à quand l'annulation est gratuite. Rien n'est envoyé avant que le prix soit lu.
+4. Touchez la réservation pour lire son prix, ce qui est facturé et la facture. **Annuler la réservation** dit d'abord ce que coûte l'annulation.
+5. Un intervenant qui ne voit pas la liste d'appel ouvre **Mes salles** dans le menu ou dans le calendrier de **Moi**.
+
+**Bon à savoir**
+
+- Le prix est lu par l'intervenant et par qui peut voir les finances. Qui gère seulement les services lit qu'un prix s'applique.
+- Le prix est gardé à la réservation : changer les prix ensuite n'y change rien. S'il change pendant que le formulaire est ouvert, vous regardez d'abord le nouveau.
+- Annuler trop tard coûte la part fixée par l'entreprise. Cela ne coûte rien quand l'entreprise annule, ou quand elle a elle-même réservé ou déplacé la salle.
+- Quand l'entreprise réserve une salle pour un intervenant ou déplace sa réservation, il en est averti. L'avis nomme la salle et l'heure, pas le prix, et ouvre la réservation.
+
+**Voir aussi:** [Réserver une salle](#réserver-une-salle)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Demandes de participation
@@ -6644,6 +6700,8 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 #### Proposée en séance
 
 Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+
+Un cours collectif du planning coûte ce que coûte sa prestation, TVA comprise : une carte, un abonnement ou un essai paie la place. Un nouveau prix vaut pour les cours à venir que personne n'a réservés ; un cours réservé garde le prix auquel il a été réservé. Un cours à 0 est gratuit, et une séance d'un cycle n'a pas de prix à elle.
 
 Avec la fonction **Cours sur demande** active, un cours ou un cycle a aussi une **Manière de participer** : **Comme le fixe l’entreprise** (le réglage Cours : manière de participer, **Réserver une place** sauf si vous le changez), **Réserver une place** ou **Sur demande**. Sur demande, une personne envoie une demande et qui réserve pour tous l’accepte ou la refuse ; une demande acceptée réserve la place en vérifiant de nouveau les règles du cours, et une demande en attente ne retient aucune place. Un rendez-vous se réserve toujours. Les réglages disent quand les demandes se clôturent avant le début (24 heures sauf si vous le changez), la longueur du message d’une demande, qui décide (aussi l’intervenant, pour ses séances, si vous le souhaitez) et ce que fait l’acceptation quand le cours est complet.
 
@@ -8277,6 +8335,7 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 **Bon à savoir**
 
 - Les comptes s’appliquent dès le début de l’année de votre premier document. S’ils commencent plus tard, la page compte les documents oubliés et propose de les appliquer dès ce jour. Une période clôturée n’est jamais modifiée.
+- Les marchandises et les services peuvent avoir leurs propres comptes. Dès que **Ventes de marchandises** et **Achats de marchandises à revendre** ont un compte, les lignes de facture qui vendent des marchandises et les achats marqués **Marchandises à revendre** y vont ; sans compte, ils restent dans les produits et les stocks.
 - Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
 - Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
 - Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.

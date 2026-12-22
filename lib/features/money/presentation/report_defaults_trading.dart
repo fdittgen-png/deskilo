@@ -117,7 +117,10 @@ ReportBands _deliveryNoteBands(AppLocalizations l10n) {
     header:
         '# {{ workspace }}\n{{ workspace_address }}\n${reportSellerNumbers(l10n)}\n---\n'
         '{{ client_name }}\n{{ client_address }}\n---\n'
-        "# $title\n> ${l10n.deliveryNoteDeliveredOn('{{ delivered }}')} · ${l10n.deliveryNoteFor('{{ source }}')}",
+        "# $title\n> ${l10n.deliveryNoteDeliveredOn('{{ delivered }}')} · ${l10n.deliveryNoteFor('{{ source }}')}"
+        "{% if ship_to != nil and ship_to != \"\" %}\n> {{ ship_to }}{% endif %}"
+        "{% if carrier != nil and carrier != \"\" %}\n> {{ carrier }}{% endif %}"
+        "{% if tracking_code != nil and tracking_code != \"\" %}\n> {{ tracking_code }}{% endif %}",
     continuation: '{{ workspace }} — $title {{ source }}\n---',
     body:
         '{% for line in lines %}{{ line.label }} | {{ line.qty }} · '

@@ -287,6 +287,14 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('purchase-submit')));
       await _settle(tester);
+      // their own bill waits for another person, until the business lets one person decide up to an amount
+      expect(find.byKey(const ValueKey('purchase-approve')), findsNothing);
+      expect(find.byKey(const ValueKey('purchase-waiting-for')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('purchase-allow-limit')));
+      await _settle(tester);
+      await tester.enterText(find.byKey(const ValueKey('setting-value')), '200');
+      await tester.tap(find.byKey(const ValueKey('setting-save')));
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('purchase-approve')));
       await _settle(tester);
       container.invalidate(supplierBalancesProvider('ws-1'));

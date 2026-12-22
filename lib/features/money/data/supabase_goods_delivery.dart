@@ -4,6 +4,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../domain/document_handover.dart';
 import '../domain/goods_delivery.dart';
 
 /// #4561 -- the deliveries of an invoice or a quote, read from their tables (members who issue invoices or see the
@@ -42,7 +43,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
       table: 'goods_deliveries',
       build: () => _client
           .from('goods_deliveries')
-          .select('id, delivered_at')
+          .select('id, delivered_at, delivery_mode, ship_to, carrier_name, tracking_code')
           .eq('workspace_id', workspaceId)
           .inFilter('source_id', sources)
           .order('delivered_at', ascending: true)
@@ -76,9 +77,20 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
             id: r.string('id'),
             deliveredAt: r.dateTime('delivered_at'),
             lines: byDelivery[r.string('id')] ?? const {},
+            handover: _handoverOf(r),
+            carriage: DeliveryCarriage(
+              carrier: r.stringOrNull('carrier_name') ?? '',
+              trackingCode: r.stringOrNull('tracking_code') ?? '',
+            ),
           ),
     ];
   }
+
+  /// How the goods of the delivery [r] changed hands and where they went, in the shape a document's header has.
+  static DocumentHandover _handoverOf(JsonReader r) => DocumentHandover.of({
+    DocumentHandover.modeKey: r.stringOrNull('delivery_mode'),
+    if (r.raw('ship_to') case final Map<Object?, Object?> to) DocumentHandover.addressesKey: {'delivery': to},
+  });
 
   /// The other documents of [sourceId]'s chain whose deliveries count for it (1125's goods_delivered): an invoice's
   /// order; an order's quote and invoice.
@@ -143,6 +155,20 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
           'p_request_id': requestId,
         },
       ),
+    );
+  }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {
+    // a refusal goes to the caller as the server sent it, as a delivery's does
+    await _client.rpc<Object?>(
+      'set_delivery_tracking_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_delivery_id': deliveryId,
+        'p_carrier_name': carriage.carrier,
+        'p_tracking_code': carriage.trackingCode,
+      },
     );
   }
 }

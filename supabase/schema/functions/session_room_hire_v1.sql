@@ -7,9 +7,10 @@ CREATE OR REPLACE FUNCTION public.session_room_hire_v1(p_workspace_id uuid, p_re
  SET search_path TO 'public'
 AS $function$
 declare
+  v_me uuid := public.session_caller_member(p_workspace_id);
   v_r public.session_room_reservations;
 begin
-  if public.session_caller_member(p_workspace_id) is null then
+  if v_me is null then
     perform public.refuse('DKN01', null, 'not allowed to read the price of a reservation');
   end if;
   select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
@@ -26,6 +27,8 @@ begin
     'charge', (select jsonb_build_object('kind', c.kind, 'amount_minor', c.amount_minor, 'currency', c.currency,
         'service_date', c.service_date, 'invoice_id', c.invoice_id, 'invoice_number', i.number, 'held_reason', c.held_reason)
         from public.session_room_hire_charges c left join public.invoices i on i.id = c.invoice_id
-       where c.workspace_id = p_workspace_id and c.reservation_id = v_r.id));
+       where c.workspace_id = p_workspace_id and c.reservation_id = v_r.id),
+    'cancel_now_minor', case when v_r.state <> 'cancelled' and v_r.ends_at > now()
+                             then public.session_room_hire_late_due(v_r, v_me) end);
 end;
 $function$

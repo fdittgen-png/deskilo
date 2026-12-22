@@ -21,6 +21,9 @@ begin
   if p_n.kind = 'session_pass_ending' then
     return public.session_pass_ending_drop_reason(p_n);
   end if;
+  if p_n.room_reservation_id is not null then
+    return public.session_room_notice_drop_reason(p_n);
+  end if;
   select * into v_s from public.sessions s where s.workspace_id = p_n.workspace_id and s.id = p_n.session_id;
   select * into v_b from public.session_bookings b where b.workspace_id = p_n.workspace_id and b.id = p_n.booking_id;
   if p_n.kind in ('session_booked_late', 'session_cancelled_late', 'session_below_minimum')

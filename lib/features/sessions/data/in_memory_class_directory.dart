@@ -59,7 +59,7 @@ class InMemoryClassDirectory implements ClassDirectory {
       if (!manager && audience == ClassAudience.off && mine == null) continue;
       rows.add(ClassListing(
         id: s.id, workspace: ws, name: name(ws), service: s.serviceName, start: s.startsAt, end: s.endsAt,
-        capacity: s.capacity, left: s.capacity - s.taken, public: enabled && teacher, audience: audience,
+        capacity: s.capacity, left: s.placesLeft, public: enabled && teacher, audience: audience,
         booking: mine?.id, state: mine?.state ?? SessionBookingState.unknown, deadline: mine?.cancelDeadline,
         serviceId: s.serviceId.isEmpty ? null : s.serviceId, level: s.level.isEmpty ? null : s.level,
         teacher: named, practitioner: named == null ? null : s.practitionerId, timeZone: zoneOf?.call(ws),

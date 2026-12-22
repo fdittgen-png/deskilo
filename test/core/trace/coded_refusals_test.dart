@@ -37,6 +37,8 @@ void main() {
     );
     // #5287 -- a new workspace in a withdrawn currency (1218).
     expect(knownRefusalOf(_refused(DkCode.dkr04)), KnownRefusal.currencyWithdrawn);
+    // A payout of a credit note on which nothing is to be paid back.
+    expect(knownRefusalOf(_refused(DkCode.dki11)), KnownRefusal.creditNoteNothingToRefund);
   });
 
   test('they say what they mean in the five languages', () {
@@ -58,6 +60,9 @@ void main() {
       final withdrawn = knownRefusalText(l10n, _refused(DkCode.dkr04));
       expect(withdrawn, l10n.refusalCurrencyWithdrawn, reason: language);
       expect(withdrawn, isNotEmpty, reason: language);
+      final nothing = knownRefusalText(l10n, _refused(DkCode.dki11));
+      expect(nothing, l10n.refusalNothingToRefund, reason: language);
+      expect(nothing, isNotEmpty, reason: language);
     }
   });
 

@@ -6988,12 +6988,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerConsumer => 'Particular';
 
   @override
-  String get billingCustomerCountry => 'Código de país';
-
-  @override
-  String get billingCustomerCountryHint => 'Dos letras, por ejemplo ES';
-
-  @override
   String get billingCustomerCountryInvalid => 'Use dos letras, por ejemplo ES.';
 
   @override
@@ -8192,7 +8186,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookRolePrepayments => 'Gastos anticipados';
 
   @override
+  String get bookRolePurchasesGoods => 'Compra de mercancías para reventa';
+
+  @override
   String get bookRoleRevenue => 'Ingresos';
+
+  @override
+  String get bookRoleRevenueGoods => 'Venta de mercancías';
 
   @override
   String get bookRoleStock => 'Existencias (mercaderías)';
@@ -12035,6 +12035,53 @@ class AppLocalizationsEs extends AppLocalizations {
       'Adjuntar los PDF de las facturas y enlazarlos desde cada línea (Beleglink)';
 
   @override
+  String get decideAllowLimit => 'Permitírselo hasta un importe';
+
+  @override
+  String decideAloneAction(String action) {
+    return '$action (usted es la única persona que puede)';
+  }
+
+  @override
+  String decideHistoryLine(String what, String amount) {
+    return '$what · $amount';
+  }
+
+  @override
+  String get decideHistoryTitle => 'Decidido por la única persona que podía';
+
+  @override
+  String get decideNobody =>
+      'Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.';
+
+  @override
+  String decidePeopleAnd(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas más',
+      one: '1 persona más',
+    );
+    return '$names y $_temp0';
+  }
+
+  @override
+  String decidePeopleUnnamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'otras $count personas',
+      one: '1 otra persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String decideWaitingFor(String who) {
+    return 'A la espera de: $who';
+  }
+
+  @override
   String get decisionSurfaceEmpty => 'Nada le espera';
 
   @override
@@ -12071,6 +12118,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get defaultPeriodTitle => 'Período de reserva predeterminado';
 
   @override
+  String get deliveryCarrierField => 'Transportista';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Transportista: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Entregado el $date';
   }
@@ -12093,6 +12148,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Por entregar';
+
+  @override
+  String get deliveryTrackingField => 'Número de seguimiento';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Número de seguimiento: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'El transportista y el número no se guardaron. Inténtelo de nuevo.';
+
+  @override
+  String get deliveryTrackingSaved => 'La entrega está actualizada.';
+
+  @override
+  String get deliveryTrackingTitle => 'Transportista y número de seguimiento';
 
   @override
   String get demoEntryAction => 'Explorar el espacio de demostración';
@@ -15895,9 +15968,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventSessionRoomLine(String room, String when) {
+    return '$room, $when';
+  }
+
+  @override
+  String get eventSessionRoomMoved => 'Se ha movido su reserva de sala';
+
+  @override
   String eventSessionRoomReservationLine(String actor, String room) {
     return '$actor pide reservar $room';
   }
+
+  @override
+  String get eventSessionRoomReserved => 'Se ha reservado una sala para usted';
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15913,6 +15997,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'other': 'el informe difiere de lo registrado',
     });
     return '$settlement: $_temp0. No se contabilizó nada; espera revisión.';
+  }
+
+  @override
+  String eventSoleDecision(String actor, String what, String amount) {
+    return '$actor ha decidido por ser la única persona que podía: $what · $amount';
   }
 
   @override
@@ -16112,6 +16201,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSettlementReview => 'Liquidación por revisar';
+
+  @override
+  String get eventTypeSoleDecision => 'Decidido a solas';
 
   @override
   String get eventTypeSpaceReservation => 'Reservas de espacios enteros';
@@ -19928,11 +20020,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverNegative => 'Una cantidad entregada no es negativa.';
 
   @override
+  String get goodsDeliverNoAddress => 'Sin dirección de entrega';
+
+  @override
   String get goodsDeliverNothing =>
       'Escriba una cantidad en al menos una línea.';
 
   @override
   String get goodsDeliverQuantity => 'Cantidad entregada ahora';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'Las líneas van a direcciones distintas. Cada dirección recibe su propia entrega.';
 
   @override
   String get goodsDeliverSheetTitle => 'Entregar mercancías';
@@ -19963,6 +20062,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Una línea cuyas piezas están nombradas se entrega entera.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'Estas líneas van a direcciones distintas, y una entrega va a una sola dirección. Entregue por separado las líneas de cada dirección.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'El nombre del transportista o el número de seguimiento es demasiado largo o contiene un salto de línea.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'Esta entrega ya no existe. Abra la página de nuevo.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -27453,6 +27564,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String get lineAddressAsDocument => 'La misma que todo el documento';
+
+  @override
+  String get lineAddressField => 'Dirección de entrega de esta línea';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line va a $address';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Del presupuesto $quote, línea $line';
   }
@@ -32577,6 +32699,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEventOther => 'Modificado';
 
   @override
+  String get orderEventTracked =>
+      'Transportista o número de seguimiento de una entrega actualizado';
+
+  @override
   String orderEventWhenWho(String when, String who) {
     return '$when · $who';
   }
@@ -37033,7 +37159,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderCancelReason => '¿Por qué se anula?';
 
   @override
+  String get purchaseOrderColumnInStock => 'En existencias';
+
+  @override
+  String get purchaseOrderColumnOrdered => 'Pedido';
+
+  @override
+  String get purchaseOrderColumnPrice => 'Precio sin IVA';
+
+  @override
+  String get purchaseOrderColumnReceived => 'Recibido';
+
+  @override
+  String get purchaseOrderColumnTotal => 'Total sin IVA';
+
+  @override
   String get purchaseOrderDescription => 'Qué se pide';
+
+  @override
+  String purchaseOrderDraftOf(String day, int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines líneas',
+      one: '$lines línea',
+    );
+    return 'Borrador del $day · $_temp0 · $total';
+  }
+
+  @override
+  String purchaseOrderDraftUndated(int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines líneas',
+      one: '$lines línea',
+    );
+    return 'Borrador · $_temp0 · $total';
+  }
 
   @override
   String get purchaseOrderEdit => 'Editar el pedido';
@@ -37062,11 +37225,6 @@ class AppLocalizationsEs extends AppLocalizations {
     String ordered,
   ) {
     return '$description: $received de $ordered recibidos';
-  }
-
-  @override
-  String purchaseOrderLineRejected(String rejected) {
-    return '$rejected rechazados';
   }
 
   @override
@@ -37124,6 +37282,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderNew => 'Nuevo pedido';
 
   @override
+  String get purchaseOrderNoDay => 'sin día indicado';
+
+  @override
   String get purchaseOrderNote => 'Nota para el proveedor';
 
   @override
@@ -37149,9 +37310,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderReceive => 'Registrar una entrega';
 
   @override
-  String purchaseOrderReceiveLine(String description, String left) {
-    return '$description ($left por llegar)';
+  String purchaseOrderReceiveAccepted(String accepted) {
+    return '$accepted aceptado';
   }
+
+  @override
+  String get purchaseOrderReceiveArrived => 'Llegado';
+
+  @override
+  String get purchaseOrderReceiveDifferent => 'Algo es diferente';
 
   @override
   String get purchaseOrderReceiveNote => 'Nota (opcional)';
@@ -37161,14 +37328,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique lo que llegó de al menos una línea';
 
   @override
-  String purchaseOrderReceiveRejected(String description) {
-    return '$description: rechazados';
+  String purchaseOrderReceiveOrdered(String ordered, String left) {
+    return '$ordered pedido, $left por llegar';
   }
 
   @override
-  String purchaseOrderReceiveRejectedIn(String description, String unit) {
-    return '$description: rechazado, en $unit';
-  }
+  String get purchaseOrderReceiveRejected => 'Rechazado';
+
+  @override
+  String get purchaseOrderReceiveRejectedTooMany => 'Más rechazado que llegado';
 
   @override
   String get purchaseOrderReceiveRejectionReason => 'Motivo del rechazo';
@@ -37178,12 +37346,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique por qué se rechazan estas mercancías';
 
   @override
+  String get purchaseOrderReceiveSubmit => 'Registrar la entrega';
+
+  @override
   String purchaseOrderReceiveTitle(String reference) {
     return 'Entrega de $reference';
   }
 
   @override
   String get purchaseOrderReceiveTooMany => 'Más de lo que queda de esta línea';
+
+  @override
+  String get purchaseOrderReceiveUsual => 'Todo llegó como se pidió';
 
   @override
   String get purchaseOrderReceivedOn => 'Llegó el';
@@ -37418,11 +37592,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'No se aplicó. Otra persona distinta de quien la registró debe aplicarla a una factura aprobada del mismo proveedor que aún deba al menos ese importe.';
+      'No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.';
 
   @override
   String get purchasesDecisionRefused =>
-      'No se registró. Debe decidir otra persona distinta de quien la envió, y la factura debe seguir pendiente.';
+      'No se registró nada. La factura cambió entretanto, o tiene que decidirlo otra persona.';
 
   @override
   String get purchasesDescription => 'Descripción';
@@ -38960,6 +39134,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta moneda se retiró y ya no tiene curso legal. Elija la moneda en uso hoy.';
 
   @override
+  String get refusalDecideOwn =>
+      'Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.';
+
+  @override
+  String refusalDecideOwnWho(String who) {
+    return 'Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: $who.';
+  }
+
+  @override
   String get refusalExpenseCategory =>
       'Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.';
 
@@ -38990,6 +39173,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.';
 
   @override
+  String get refusalNothingToRefund =>
+      'No hay nada que devolver por esta nota de crédito: reduce lo que aún se debe de su factura.';
+
+  @override
   String get refusalOpenStock => 'Abrir las existencias';
 
   @override
@@ -38999,10 +39186,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalPayableRelease =>
       'La factura retenida no se ha liberado: indique por qué puede pagarse.';
-
-  @override
-  String get refusalPayableReleaseSelf =>
-      'Otra persona libera una factura retenida que usted registró o envió a aprobación.';
 
   @override
   String get refusalPaymentTermProfile =>
@@ -39047,6 +39230,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalRetentionHold =>
       'Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.';
+
+  @override
+  String get refusalRosterNothingOpen => 'Esta plaza no debe nada.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Esta plaza se está pagando en línea. Espere a que termine ese pago.';
 
   @override
   String get refusalServiceCategory =>
@@ -42228,6 +42422,104 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String rosterCannotInvoice(String what) {
+    return 'Esta clase aún no se puede facturar. Falta: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Cobrar esta clase';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: factura $number emitida, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Sin bono · $price pendiente';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pendientes',
+      one: '$count pendiente',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Sin pagar · $price pendiente';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Cobrado · factura $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Cobrado · factura $number, abonada';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Suscripción';
+
+  @override
+  String get rosterPaidOnline => 'Pago en línea en curso';
+
+  @override
+  String get rosterPaidOther => 'Pagado';
+
+  @override
+  String get rosterPaidPass => 'Bono';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bono · quedan $count',
+      one: 'Bono · queda $count',
+      zero: 'Bono · agotado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Clase de prueba';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Bono vendido a $person. Cuando la factura esté pagada, elija «Usar un bono» para pagar esta clase.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: el bono ha pagado esta clase.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Pago de $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount IVA incluido';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'La respuesta no ha llegado: no se sabe si esta clase está pagada. Puede volver a intentarlo, nada se cobra dos veces.';
+
+  @override
+  String get rosterUsePass => 'Usar un bono';
+
+  @override
   String get saftContactIntro =>
       'El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.';
 
@@ -43694,6 +43986,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionJoinModeSession => 'Forma de participar en esta sesión';
 
   @override
+  String get sessionMyRoomsGone =>
+      'Esta reserva ya no está: se canceló o se movió a otra semana.';
+
+  @override
+  String get sessionMyRoomsNone => 'No tiene ninguna sala esta semana.';
+
+  @override
+  String get sessionMyRoomsTitle => 'Mis salas';
+
+  @override
+  String get sessionMyRoomsWeekAfter => 'Semana siguiente';
+
+  @override
+  String get sessionMyRoomsWeekBefore => 'Semana anterior';
+
+  @override
   String get sessionNameRequired => 'Dale un nombre.';
 
   @override
@@ -44271,6 +44579,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionRoomCancelCosts(String amount) {
+    return 'Es demasiado tarde para cancelar gratis. Cancelar ahora cuesta $amount.';
+  }
+
+  @override
+  String get sessionRoomCancelForThem =>
+      'El profesional no paga nada cuando cancela la empresa.';
+
+  @override
+  String get sessionRoomCancelFree => 'Cancelar ahora no cuesta nada.';
+
+  @override
+  String get sessionRoomCancelFreeBusiness =>
+      'Cancelar no cuesta nada, porque la empresa fijó esta hora.';
+
+  @override
   String get sessionRoomCancelKeep => 'Mantenerla';
 
   @override
@@ -44283,6 +44607,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionRoomCancelled =>
       'La reserva está cancelada. La sala vuelve a estar libre.';
+
+  @override
+  String get sessionRoomCancelledLate =>
+      'La reserva está cancelada. Se cobra una parte de su precio por cancelar tarde.';
+
+  @override
+  String sessionRoomCancelledLateAmount(String amount) {
+    return 'La reserva está cancelada. Se cobran $amount por cancelar tarde.';
+  }
 
   @override
   String sessionRoomCancelledLeft(int count) {
@@ -44361,6 +44694,100 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRoomEdit => 'Editar la sala';
 
   @override
+  String get sessionRoomHireChanged =>
+      'El precio ha cambiado desde que lo leyó. Mire el nuevo y confirme otra vez.';
+
+  @override
+  String sessionRoomHireCharged(String amount) {
+    return 'Cobrado: $amount';
+  }
+
+  @override
+  String sessionRoomHireChargedLate(String amount) {
+    return 'Cobrado por cancelar tarde: $amount';
+  }
+
+  @override
+  String get sessionRoomHireCustomerChoose => 'Elegir el cliente';
+
+  @override
+  String get sessionRoomHireCustomerGone =>
+      'El cliente elegido ya no está en la lista. Elija otro.';
+
+  @override
+  String get sessionRoomHireCustomerNobody => 'Nadie';
+
+  @override
+  String get sessionRoomHireCustomerNone =>
+      'Aún sin cliente: este profesional no puede reservar una sala para sus propios clientes.';
+
+  @override
+  String get sessionRoomHireCustomerTitle =>
+      'El alquiler de salas se factura a';
+
+  @override
+  String get sessionRoomHireCustomerWhy =>
+      'Las salas que este profesional alquila para sus propios clientes van en las facturas de este cliente.';
+
+  @override
+  String sessionRoomHireEarlier(String amount) {
+    return 'Antes de moverla: $amount';
+  }
+
+  @override
+  String sessionRoomHireFreeUntil(String when, String percent) {
+    return 'La cancelación es gratuita hasta $when. Después cuesta el $percent del precio.';
+  }
+
+  @override
+  String get sessionRoomHireFreeUntilStart =>
+      'La cancelación es gratuita hasta que empiece la reserva.';
+
+  @override
+  String get sessionRoomHireHidden =>
+      'Se aplica un precio. Lo leen el profesional y quienes pueden ver las finanzas.';
+
+  @override
+  String sessionRoomHireHow(String units, String price, String unit) {
+    return '$units × $price ($unit)';
+  }
+
+  @override
+  String get sessionRoomHireHowWhole => 'Un solo precio para todo el tiempo';
+
+  @override
+  String sessionRoomHireInvoice(String number) {
+    return 'En la factura $number';
+  }
+
+  @override
+  String get sessionRoomHireInvoiceHeld =>
+      'La factura espera: falta algo que la empresa debe completar.';
+
+  @override
+  String sessionRoomHireLateNow(String percent) {
+    return 'Es demasiado tarde para cancelar gratis: cancelar cuesta el $percent del precio.';
+  }
+
+  @override
+  String get sessionRoomHireNotInvoiced => 'Aún sin factura';
+
+  @override
+  String get sessionRoomHireNothing => 'Esta reserva no cuesta nada.';
+
+  @override
+  String sessionRoomHirePrice(String amount) {
+    return 'Precio: $amount';
+  }
+
+  @override
+  String get sessionRoomHireRates => 'Precios de alquiler';
+
+  @override
+  String get sessionRoomHireUnread =>
+      'El precio aún no se conoce, por eso no se ha enviado nada.';
+
+  @override
   String get sessionRoomHoldTaken => 'Ocupada';
 
   @override
@@ -44380,6 +44807,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se compara con el tipo que pide un servicio; vacío para cualquiera.';
 
   @override
+  String get sessionRoomMadeByBusiness => 'Reservada por la empresa';
+
+  @override
+  String sessionRoomMadeByFor(String name) {
+    return 'Reservada por la empresa: $name';
+  }
+
+  @override
   String get sessionRoomMoveAction => 'Mover la reserva';
 
   @override
@@ -44392,6 +44827,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sessionRoomMoved(String when) {
     return 'La reserva se ha movido: $when.';
+  }
+
+  @override
+  String get sessionRoomMovedByBusiness => 'Movida por la empresa';
+
+  @override
+  String sessionRoomMovedByFor(String name) {
+    return 'Movida por la empresa: $name';
   }
 
   @override
@@ -45463,7 +45906,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Una factura de proveedor inferior a este importe puede ser aprobada por quien la redactó o la envió, si puede aprobar gastos. 0 mantiene la regla de que otra persona apruebe cada factura. Rechazar siempre requiere a otra persona.';
+      'Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -46206,7 +46649,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Facturas que una sola persona puede aprobar por debajo de (unidades monetarias)';
+      'Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -49105,9 +49548,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteCity => 'Ciudad';
 
   @override
-  String get siteCountry => 'País (código)';
-
-  @override
   String get siteDelete => 'Eliminar esta sede';
 
   @override
@@ -49183,6 +49623,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String smallBusinessPassedNextYear(String turnover, String limit) {
     return 'Su facturación neta de este año ($turnover) ha superado el límite de franquicia de $limit: la exención acaba con este año, repercuta el IVA desde el año nuevo.';
+  }
+
+  @override
+  String soleDecisionWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'billApproved': 'Factura aprobada',
+      'billRejected': 'Factura rechazada',
+      'holdReleased': 'Factura retenida liberada',
+      'creditApplied': 'Nota de crédito aplicada',
+      'claimOffset': 'Reembolso propio compensado',
+      'claimPaid': 'Reembolso propio pagado',
+      'paymentReversed': 'Pago del reembolso propio anulado',
+      'billPaid': 'Factura pagada',
+      'other': 'Decidido',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -50775,7 +51231,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockGoodsNone =>
-      'No hay mercancías vinculadas (nada registrado no es lo mismo que ninguna).';
+      'No hay mercancías almacenadas registradas para él.';
 
   @override
   String stockGoodsRow(String item, String entered, String stored) {
@@ -50787,6 +51243,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockGoodsUnavailable => 'No se le muestran las mercancías.';
+
+  @override
+  String stockInStockAs(String entered, String stored) {
+    return '$entered ($stored en existencias)';
+  }
 
   @override
   String get stockItemAddButton => 'Añadir un artículo';
@@ -51097,6 +51558,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockNoLot => 'Sin lote';
 
   @override
+  String get stockOrderNothingInStock =>
+      'Nada de este pedido está en existencias.';
+
+  @override
   String get stockPlaceActive => 'En uso';
 
   @override
@@ -51203,16 +51668,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vacío: todo lo que esta entrega trae de esta línea.';
 
   @override
-  String get stockPutAwayAlso => 'Colocar también en existencias';
+  String get stockPutAwayAlso => 'Poner la mercancía en existencias';
 
   @override
   String get stockPutAwayCheck => 'Comprobar';
 
   @override
-  String get stockPutAwayCost => 'Coste de estas mercancías';
+  String get stockPutAwayCost => 'Lo que cuesta la mercancía, sin IVA';
 
   @override
   String get stockPutAwayCostEntered => 'Un total que introduzco';
+
+  @override
+  String stockPutAwayCostForeign(String orderCurrency, String currency) {
+    return 'El pedido está en $orderCurrency: introduzca el total en $currency.';
+  }
 
   @override
   String get stockPutAwayCostOrder => 'El precio del pedido';
@@ -51227,6 +51697,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockPutAwayCostUnknown => 'Desconocido';
+
+  @override
+  String get stockPutAwayDifferent => 'Otro lugar, lote o coste';
 
   @override
   String get stockPutAwayDone => 'Colocado.';
@@ -51250,6 +51723,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockPutAwayNothing => 'No queda nada por colocar.';
 
   @override
+  String get stockPutAwayOwnPlaces => 'Cada artículo a su lugar';
+
+  @override
   String stockPutAwayPieceProblem(int piece, String problem) {
     return 'Pieza $piece: $problem';
   }
@@ -51268,7 +51744,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayRemaining => 'Colocar lo que falta';
+  String stockPutAwayRemainingOf(String day) {
+    return 'Colocar lo que falta del $day';
+  }
 
   @override
   String stockPutAwayTagAllRead(int needed) {
@@ -51332,7 +51810,24 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stockPutAwayUsual(String where, String place, String cost) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'one': 'a $place',
+      'own': 'cada artículo a su lugar',
+      'other': 'elija un lugar',
+    });
+    String _temp1 = intl.Intl.selectLogic(cost, {
+      'order': 'al precio del pedido',
+      'other': 'coste desconocido',
+    });
+    return 'Todo llegó como se pidió · $_temp0 · $_temp1';
+  }
+
+  @override
   String get stockPutAwayVariant => 'Variante';
+
+  @override
+  String get stockPutAwayWholePlace => 'Lugar para toda la entrega';
 
   @override
   String stockQuantityPieces(int count, String quantity) {
@@ -53278,9 +53773,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contacto';
-
-  @override
-  String get suppliersFieldCountry => 'País (2 letras)';
 
   @override
   String get suppliersFieldGroup => 'Es un identificador de grupo de IVA';

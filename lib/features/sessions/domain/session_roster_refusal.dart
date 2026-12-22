@@ -30,6 +30,10 @@ enum SessionRosterRefusal {
   note('note'),
   // #5253 (1230) -- a session note of another practitioner's session, without the booking rights
   notAssigned('not_assigned'),
+  // a class place settled: paid already in another way, owing nothing, or being paid online at this moment
+  settled('settled'),
+  nothingOpen('nothing_open'),
+  purchaseRunning('purchase_running'),
   refused('');
 
   const SessionRosterRefusal(this.wire);

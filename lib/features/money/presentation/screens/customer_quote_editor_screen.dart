@@ -41,10 +41,10 @@ import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../quotes/draft_lines_summary.dart';
 import '../quotes/quote_editor_form.dart';
+import '../quotes/quote_line_fields.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_pricing.dart';
-import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../widgets/document_handover_field.dart';
 import '../widgets/seller_facts_way.dart';
@@ -355,13 +355,13 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
               ..wantedOn = d.date
               ..changed(),
           ),
-          // the day each line is wanted by, locked while the quote's own day is set
-          lineFields: (i, line) => LineWantedField(
-            key: ValueKey('quote-line-$i-wanted-by'),
+          // the day each line is wanted by, locked while the quote's own day is set, and where its goods go
+          lineFields: (i, line) => QuoteLineFields(
+            key: ValueKey('quote-line-$i-fields'),
+            index: i,
             line: line,
-            fieldKey: 'quote-line-$i-wanted-by-field',
-            documentDay: _form.wantedOn,
-            lockedReason: l10n.quoteLineDateSetByQuote,
+            workspaceId: workspaceId,
+            quote: (subjectId: doc.subject, wantedOn: _form.wantedOn, handover: _form.handover),
             locked: locked,
             onChanged: _form.changed,
           ),

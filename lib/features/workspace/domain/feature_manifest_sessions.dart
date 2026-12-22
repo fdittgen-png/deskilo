@@ -33,6 +33,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.sessionRoomReservations,
     defaultOn: false,
-    since: 1283,
+    since: 1286,
   ),
 };

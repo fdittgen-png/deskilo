@@ -17,6 +17,8 @@ import '../domain/workspace_event.dart';
 import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
 import 'event_session_request_line.dart';
+import 'event_session_room_line.dart';
+import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
@@ -171,6 +173,7 @@ String eventLine(
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
     (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
+    (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => sessionRoomNoticeLine(l10n, event, format),
     (EventType.sessionRequestAccepted || EventType.sessionRequestDeclined || EventType.sessionJoinRequest, _) =>
       sessionRequestLine(l10n, event, actor),
     _ => _otherLine(l10n, event, actor, names, currency, target),
@@ -277,6 +280,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.einvoiceOutcomeUnknown ||
       event.type == EventType.billingPartyLinkRequested ||
       event.type == EventType.supplierPartyLink ||
+      event.type == EventType.soleDecision ||
       event.type == EventType.memberRolesLeft ||
       event.type == EventType.partyLinkRequested) {
     return false;
@@ -308,10 +312,9 @@ String _otherLine(
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
   EventType.billingPartyLinkRequested => _billingPartyLinkLine(l10n, event),
-  EventType.supplierPartyLink => supplierPartyLinkedFromJson(event.payload)
-      ? l10n.eventSupplierPartyLinked(actor)
-      : l10n.eventSupplierPartyUnlinked(actor),
+  EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
+  EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
   EventType.partyLinkRequested => _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,
@@ -325,6 +328,12 @@ String _otherLine(
       : l10n.eventSessionCalledOff,
   _ => _noticeOrFallbackLine(l10n, event, actor),
 };
+
+/// The line of a supplier linked to a member, or no longer linked.
+String _supplierPartyLine(AppLocalizations l10n, WorkspaceEvent event, String actor) =>
+    supplierPartyLinkedFromJson(event.payload)
+    ? l10n.eventSupplierPartyLinked(actor)
+    : l10n.eventSupplierPartyUnlinked(actor);
 
 /// The line of a notice that ends: as it is while open, then with [ended]
 /// after it once its payload says it ended.

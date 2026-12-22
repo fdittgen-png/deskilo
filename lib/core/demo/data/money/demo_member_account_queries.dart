@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:math';
+
 import 'package:deskilo/features/money/domain/member_account.dart';
 import 'package:deskilo/features/money/domain/member_account_queries.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
@@ -8,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../demo_money.dart';
 import 'demo_member_statement.dart';
+import 'demo_payment_apply.dart' show demoAccountLeft, demoKeptCredit;
 
 /// #2591 — a member's account, statement, ledger and usage reads, in the demo:
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -93,20 +96,15 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
         continue;
       }
       final match = _m.invoiceMatchesStore[invoice.id];
-      final settledPartial =
-          match != null &&
-          !match.pending &&
-          match.settles == MatchResolution.underAccepted &&
-          match.writeoffAt == null;
-      if (match != null && !match.pending && !settledPartial) continue;
-      final paid = settledPartial ? match.paidCents : 0;
+      final left = demoAccountLeft(invoice, match, kept: demoKeptCredit(_m, invoice.id));
+      if (left == 0) continue;
       open.add((
         invoiceId: invoice.id,
         number: invoice.number,
         period: invoice.period ?? '',
         totalCents: invoice.totalCents,
-        paidCents: paid,
-        remainingCents: invoice.totalCents - paid,
+        paidCents: match?.paidCents ?? 0,
+        remainingCents: left,
       ));
     }
     final openTotal = open.fold(0, (sum, o) => sum + o.remainingCents);
@@ -115,10 +113,13 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
           (i) =>
               i.memberId == memberId &&
               !i.isVoided &&
-              i.totalCents < 0 &&
-              _m.invoiceMatchesStore[i.id] == null,
+              i.totalCents < 0,
         )
-        .fold(0, (sum, i) => sum - i.totalCents);
+        // A payout that awaits its approval counts as paid back, as on the server.
+        .fold(0, (sum, i) {
+          final paidBack = _m.invoiceMatchesStore[i.id]?.paidCents.abs() ?? 0;
+          return sum + max(0, -i.totalCents - paidBack);
+        });
     return MemberAccount(
       creditCents: credit,
       openInvoices: open,

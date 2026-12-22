@@ -28,6 +28,7 @@ class BookStepsLayout extends StatelessWidget {
   final Widget child;
 
   /// From this width on the steps stand beside the body.
+  // content-fit: the steps, the gap and a body wide enough for a field
   static const _twoColumns = 600.0;
 
   /// The width of the steps beside the body.
@@ -65,6 +66,7 @@ class BookStepsLayout extends StatelessWidget {
       final steps = SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [for (final s in BookStep.values) _tile(context, s)]),
       );
+      // content-fit: the list of steps and the open step side by side
       if (box.maxWidth >= _twoColumns) {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
