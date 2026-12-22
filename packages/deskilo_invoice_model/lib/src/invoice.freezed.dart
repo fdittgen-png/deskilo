@@ -1888,7 +1888,7 @@ mixin _$Invoice {
 /// Null on an invoice issued before 0349: legacy, evidence unknown.
 /// Read it through [legalClauses].
  Map<String, Object?>? get legalSnapshot;/// #3850 (0753), #3852 (0768) -- the language, its `fr_CH` pair and the paper (`A4` | `Letter`) frozen at issue; null before them or on a draft (A4). #3853 (0772) -- whether a stored original is kept: false before it.
- String? get documentLanguage; String? get formatLocale; String? get paper; bool get keepsOriginal;/// How the order behind the invoice will be paid, as the server wrote it at issue: a word of its list of payment methods, '' when none is known. Outside the signed content.
+ String? get documentLanguage; String? get formatLocale; String? get paper; bool get keepsOriginal;/// How it will be paid, a word of the server's payment methods written at issue, outside the signed content; '' when none is known.
  String get paymentMethod;/// #992 — the server's stamp on this row.
  SystemColumns get system;
 /// Create a copy of Invoice
@@ -2258,7 +2258,7 @@ class _Invoice extends Invoice {
 @override final  String? formatLocale;
 @override final  String? paper;
 @override@JsonKey() final  bool keepsOriginal;
-/// How the order behind the invoice will be paid, as the server wrote it at issue: a word of its list of payment methods, '' when none is known. Outside the signed content.
+/// How it will be paid, a word of the server's payment methods written at issue, outside the signed content; '' when none is known.
 @override@JsonKey() final  String paymentMethod;
 /// #992 — the server's stamp on this row.
 @override@JsonKey() final  SystemColumns system;
