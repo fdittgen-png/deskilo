@@ -4,7 +4,7 @@
 // back and the credit note. The customer, a business of its own, records that invoice as its supplier's bill. A second
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
-import { createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
+import { addCustomer, createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
 
@@ -53,30 +53,14 @@ async function credit(seller, t, { text, quantity, credited, owed }) {
   await seller.expectAmount(settled, owed);
 }
 
-/** The customer of both sales, a business with an address and a VAT number. */
-async function addCustomer(seller, t) {
-  await seller.step('adds the customer', async (app) => {
-    await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
-    await app.tap(t('billingCustomersAdd'));
-    await app.fill(t('billingCustomerCompany'), CUSTOMER);
-    await app.fill(t('billingCustomerStreet'), '5 rue de Rivoli');
-    await app.fill(t('personalInfoPostalCode'), '75004');
-    await app.fill(t('billingCustomerCity'), 'Paris');
-    // a click does not leave the cursor in this field, the key does; the list of countries opens then
-    await app.press('Tab');
-    await app.tap('France');
-    await app.fill(t('billingCustomerVatId'), 'FR96552100554');
-    await app.tap(t('commonSave'));
-    await app.see(CUSTOMER);
-  });
-}
-
 /** The goods, their customer and what lies on the shelves before the first sale. */
 async function openShop(seller, t) {
   await switchOn(seller, t, ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
     'featureStockCountsTitle', 'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle']);
   await registerForVat(seller, t);
-  await addCustomer(seller, t);
+  await addCustomer(seller, t, {
+    name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
+  });
   for (const item of GOODS) {
     await seller.step('adds the item "' + item.name + '"', async (app) => {
       await open(app, [t('permModuleStock')], t('stockItemsTitle'));

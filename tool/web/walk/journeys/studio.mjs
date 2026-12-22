@@ -3,7 +3,10 @@
 // A yoga studio sells two passes, a membership and a trial, is paid through the bank, reads its VAT, cancels a place too
 // late and checks two clients in to a class that their pass and their trial pay.
 import { fixedWords } from '../guard.mjs';
-import { becomeStudio, createBusiness, open, registerForVat, SAVE, signIn, startOver, switchOn } from '../ways.mjs';
+import {
+  addBankAccount, becomeStudio, clock, createBusiness, expectVatReturn, invoiceNumber, open, pickTime, readStatement, reference,
+  registerForVat, SAVE, signIn, startOver, switchOn,
+} from '../ways.mjs';
 
 const TEACHER = 'Mila Soler';
 const ROOM = 'Garden room';
@@ -32,18 +35,6 @@ const READS_LEFT = 'reads what the pass and the trial still hold after one class
 
 const nameOf = (client) => client.first + ' ' + client.last;
 
-/** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
-function clock(at = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long', hour: '2-digit',
-    minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(at).map((p) => [p.type, p.value]));
-  return {
-    date: parts.year + '-' + parts.month + '-' + parts.day, year: parts.year, weekday: parts.weekday,
-    minute: Number(parts.hour) * 60 + Number(parts.minute),
-  };
-}
-
 /**
  * When the three classes start. People can be checked in from 30 minutes before a class until 30 minutes after its
  * end, and a place given back less than 12 hours before the start is given back late. So the first class is just over,
@@ -60,24 +51,6 @@ function timetable() {
     { service: SECOND, duration: '60', ...at(first + 30) },
     { service: LATER, duration: '60', ...at(first + 200) },
   ];
-}
-
-/** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
-async function pickTime(app, minute) {
-  await app.tap('Switch to text input mode');
-  const hour = Math.floor(minute / 60);
-  const twelve = await app.has('AM');
-  await app.fill('Hour', String(twelve ? hour % 12 || 12 : hour));
-  await app.fill('Minute', String(minute % 60).padStart(2, '0'));
-  if (twelve) await app.tap(hour < 12 ? 'AM' : 'PM');
-  await app.tap('OK');
-}
-
-/** The reference a bank takes along with the payment of invoice [number] (ISO 11649): "RF", two check digits, the number. */
-function reference(number) {
-  const body = number.replaceAll('-', '');
-  const digits = [...body + 'RF00'].map((c) => parseInt(c, 36)).join('');
-  return 'RF' + String(98n - BigInt(digits) % 97n).padStart(2, '0') + body;
 }
 
 /** What is offered, by whom, where and when. */
@@ -190,34 +163,14 @@ async function sellPasses(owner, t) {
 
 /** The four invoices are paid into the bank; the statement comes as a spreadsheet, each line with its reference. */
 async function bePaid(owner, t) {
-  const money = [t('uxNavFinance')];
-  const { date, year } = clock();
   // The first invoices of a new business are numbered 0001 to 0004, in the order of the sales.
   const lines = SALES.map(({ price }, i) => {
-    const number = 'INV-' + year + '-000' + (i + 1);
-    return [date, price, number + ' ' + reference(number)].join(',');
+    const number = invoiceNumber(i + 1);
+    return { amount: price, text: number + ' ' + reference(number) };
   });
-  await owner.step('adds the bank account', async (app) => {
-    await open(app, money, t('bankStatementsTitle'));
-    await app.tap(t('bankAccountsTitle'));
-    await app.tap(t('bankAccountAdd'));
-    await app.fill(t('bankAccountName'), 'Current account');
-    await app.tap(SAVE);
-    await app.see('Current account');
-  });
+  await addBankAccount(owner, t);
   await startOver(owner, t); // the page of the bank does not know the invoices of the desk yet
-  await owner.step('reads the bank statement in', async (app) => {
-    await open(app, money, t('bankStatementsTitle'));
-    await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...lines, ''].join('\n'));
-    await app.tap(t('bankFormatCsv'));
-    await app.tap(t('bankFormatRead'));
-    await app.see(t('bankCsvTitle'));
-    await app.choose(t('bankCsvDate'), 'Date');
-    await app.choose(t('bankCsvAmount'), 'Amount');
-    await app.choose(t('bankCsvRemittance'), 'Text');
-    await app.tap(t('bankFormatRead'));
-    await app.see(t('bankImported', { created: 4 }).split(',')[0]); // "Imported: 4 new entries"
-  });
+  await readStatement(owner, t, lines);
   await owner.step('confirms that the four payments settle the four invoices', async (app) => {
     const confirm = t('bankConfirmReferences', { count: 4 });
     await app.tap(confirm);
@@ -230,18 +183,6 @@ async function bePaid(owner, t) {
     await app.see(t('deskCustomersSessionsLeft', { name: PASS, left: 10 }));
     await app.see(t('deskCustomersSessionsLeft', { name: TRIAL, left: 1 }));
   });
-}
-
-/** In France VAT on services falls due when they are paid: the return of this period holds the four sales. */
-async function readVat(owner, t) {
-  await owner.step('prepares the VAT return', async (app) => {
-    await open(app, [t('uxNavFinance')], t('vatDeclTitle'));
-    await app.tap(t('vatDeclGenerate'));
-    await app.see(fixedWords(t('vatDeclNetAmount')));
-  });
-  const [net, vat] = t('vatDeclTotalsLine').split(/\{\w+\}/).map((s) => s.trim()); // "Totals:" and "· VAT"
-  await owner.expectAmount(net, NET);
-  await owner.expectAmount(vat, VAT);
 }
 
 /** Only who booked can cancel late; what the desk cancels for a client never is. So the owner books a place. */
@@ -275,7 +216,8 @@ export default {
     await openStudio(owner, t);
     await sellPasses(owner, t);
     await bePaid(owner, t);
-    await readVat(owner, t);
+    // In France VAT on services falls due when they are paid: the return of this period holds the four sales.
+    await expectVatReturn(owner, t, { net: NET, vat: VAT });
     await cancelLate(owner, t);
     const [camille, , , theo] = SALES;
     await walkIn(owner, t, SECOND, camille, false);

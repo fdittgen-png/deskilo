@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Ways through the app that several journeys take: signing in, creating a business, the menu, switching a feature on,
-// and what a French business sets up before its first invoice.
+// what a French business sets up before its first invoice, a customer, an invoice made of a quote, the bank and the
+// VAT return.
+import { fixedWords } from './guard.mjs';
 
 // Words the app takes from Flutter itself; they are not in its own file of words.
 export const SAVE = 'Save';
@@ -138,4 +140,143 @@ export async function registerForVat(person, t) {
     await app.tap(t('commonSave'));
     await app.see(t('vatSaved'));
   });
+}
+
+/**
+ * Adds a customer, a business named [name] with an address in France and, for one with a VAT number, [vatId]. They are
+ * no member and have no account.
+ */
+export async function addCustomer(person, t, { name, street, postalCode, city, vatId }) {
+  await person.step('adds the customer "' + name + '"', async (app) => {
+    await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
+    await app.tap(t('billingCustomersAdd'));
+    await app.fill(t('billingCustomerCompany'), name);
+    await app.fill(t('billingCustomerStreet'), street);
+    await app.fill(t('personalInfoPostalCode'), postalCode);
+    await app.fill(t('billingCustomerCity'), city);
+    // a click does not leave the cursor in this field, the key does; the list of countries opens then
+    await app.press('Tab');
+    await app.tap('France');
+    if (vatId) await app.fill(t('billingCustomerVatId'), vatId);
+    await app.tap(t('commonSave'));
+    await app.see(name);
+  });
+}
+
+/**
+ * Offers [lines] to [customer], records that they accepted and issues the invoice of the quote, which is [total] cents.
+ * A line is {text, quantity, price} with the price before VAT, at the usual rate. It is the way to an invoice for a
+ * customer who is no member; the feature for customer quotes is on, the one for sales orders off. It ends on the page
+ * of the invoice.
+ */
+export async function invoiceByQuote(person, t, { customer, lines, total }) {
+  await person.step('starts a quote for "' + customer + '"', async (app) => {
+    await open(app, [t('uxNavSales')], t('quotesTitle'));
+    await app.tap(t('quotesNew'));
+    await app.choose(t('invoicingColCustomer'), customer);
+  });
+  for (const [i, line] of lines.entries()) {
+    await person.step('offers "' + line.text + '"', async (app) => {
+      if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
+      await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
+      await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
+      await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
+      await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+    });
+  }
+  await person.step('sends the quote and records that the customer accepted', async (app) => {
+    await app.tap(t('quoteSend'));
+    await app.see(t('quoteRecordAnswer'));
+    await app.tap(t('quoteRecordAnswer'));
+    await app.see(t('quoteAnswerAccepted'));
+    await app.tap(t('quoteRecordAnswer')); // the sheet's own button says the same
+    await app.see(t('quoteStatusAccepted'));
+  });
+  await person.step('checks the invoice of the quote', async (app) => {
+    await app.tap(t('quoteConvert'));
+    await app.tap(t('quoteConvertCheck'));
+  });
+  await person.expectAmount(fixedWords(t('quoteConvertWouldBe')), total);
+  await person.step('issues the invoice of the quote', async (app) => {
+    await app.tap(t('quoteConvertIssue'));
+    await app.tap(t('quoteConvertOpenInvoice'));
+  });
+  await person.expectAmount(fixedWords(t('invoicePageOpenOf')), total);
+}
+
+/** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
+export function clock(at = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long', hour: '2-digit',
+    minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(at).map((p) => [p.type, p.value]));
+  return {
+    date: parts.year + '-' + parts.month + '-' + parts.day, year: parts.year, weekday: parts.weekday,
+    minute: Number(parts.hour) * 60 + Number(parts.minute),
+  };
+}
+
+/** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
+export async function pickTime(app, minute) {
+  await app.tap('Switch to text input mode');
+  const hour = Math.floor(minute / 60);
+  const twelve = await app.has('AM');
+  await app.fill('Hour', String(twelve ? hour % 12 || 12 : hour));
+  await app.fill('Minute', String(minute % 60).padStart(2, '0'));
+  if (twelve) await app.tap(hour < 12 ? 'AM' : 'PM');
+  await app.tap('OK');
+}
+
+/** The reference a bank takes along with the payment of invoice [number] (ISO 11649): "RF", two check digits, the number. */
+export function reference(number) {
+  const body = number.replaceAll('-', '');
+  const digits = [...body + 'RF00'].map((c) => parseInt(c, 36)).join('');
+  return 'RF' + String(98n - BigInt(digits) % 97n).padStart(2, '0') + body;
+}
+
+/** The number of the invoice at place [nth] among those a new business issued this year: "INV-2026-0001". */
+export const invoiceNumber = (nth) => 'INV-' + clock().year + '-' + String(nth).padStart(4, '0');
+
+/** Adds the bank account of the business, which its statements are read into. */
+export async function addBankAccount(person, t) {
+  await person.step('adds the bank account', async (app) => {
+    await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+    await app.tap(t('bankAccountsTitle'));
+    await app.tap(t('bankAccountAdd'));
+    await app.fill(t('bankAccountName'), 'Current account');
+    await app.tap(SAVE);
+    await app.see('Current account');
+  });
+}
+
+/**
+ * Reads a bank statement in, which comes as a spreadsheet. A line of [lines] is {amount, text} of today; money that
+ * left the account has a minus.
+ */
+export async function readStatement(person, t, lines) {
+  await person.step('reads the bank statement in', async (app) => {
+    await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+    const rows = lines.map(({ amount, text }) => [clock().date, amount, text].join(','));
+    await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...rows, ''].join('\n'));
+    await app.tap(t('bankFormatCsv'));
+    await app.tap(t('bankFormatRead'));
+    await app.see(t('bankCsvTitle'));
+    await app.choose(t('bankCsvDate'), 'Date');
+    await app.choose(t('bankCsvAmount'), 'Amount');
+    await app.choose(t('bankCsvRemittance'), 'Text');
+    await app.tap(t('bankFormatRead'));
+    await app.see(t('bankImported', { created: lines.length }).split(',')[0]); // "Imported: 4 new entries"
+  });
+}
+
+/** Prepares the VAT return of this period and compares its two totals: [net] is what was sold before VAT, [vat] its VAT. */
+export async function expectVatReturn(person, t, { net, vat }) {
+  await person.step('prepares the VAT return', async (app) => {
+    await open(app, [t('uxNavFinance')], t('vatDeclTitle'));
+    await app.tap(t('vatDeclGenerate'));
+    await app.see(fixedWords(t('vatDeclNetAmount')));
+  });
+  const [netLabel, vatLabel] = t('vatDeclTotalsLine').split(/\{\w+\}/).map((s) => s.trim()); // "Totals:" and "· VAT"
+  await person.expectAmount(netLabel, net);
+  await person.expectAmount(vatLabel, vat);
 }
