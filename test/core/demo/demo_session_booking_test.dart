@@ -43,4 +43,24 @@ void main() {
     final b = await later.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     expect((await later.cancel('ws-1', requestId: 'r2', bookingId: b.bookingId)).late, isTrue);
   });
+
+  test('a class nobody booked follows its service\'s price; a booked one, a course and an appointment keep theirs', () async {
+    var price = 2000;
+    final demo = DemoSessionBooking(() => now, priceOf: (id) => id == 'yin' ? price : 0);
+    BookableSession yin(String id, {String? course, bool appointment = false}) => BookableSession(id: id,
+        serviceName: 'Yin yoga', serviceId: 'yin', startsAt: now.add(const Duration(days: 2)),
+        endsAt: now.add(const Duration(days: 2, hours: 1)), capacity: 12, courseSeriesId: course,
+        appointment: appointment);
+    for (final s in [yin('open'), yin('booked'), yin('course', course: 'c-1'), yin('massage', appointment: true)]) {
+      demo.put(s);
+    }
+    Future<Map<String, bool>> priced() async => {
+      for (final s in await demo.upcoming('ws-1', from: now, to: now.add(const Duration(days: 3))))
+        if (s.serviceId == 'yin') s.id: s.priced,
+    };
+    expect(await priced(), {'open': true, 'booked': true, 'course': false, 'massage': false});
+    await demo.book('ws-1', requestId: 'r1', sessionId: 'booked', memberId: 'm-3');
+    price = 0;
+    expect(await priced(), {'open': false, 'booked': true, 'course': false, 'massage': false});
+  });
 }

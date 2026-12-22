@@ -21585,6 +21585,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Für diesen Platz ist nichts offen.",
+  "refusalRosterPlaceSettled": "Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.",
+  "refusalRosterPurchaseRunning": "Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.",
   "refusalServiceCategory": "Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24043,6 +24046,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCharge": "Diese Stunde berechnen",
+  "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
+  "rosterOpenNoPass": "Keine Karte · {price} offen",
+  "rosterOpenTotal": "{count, plural, one{{count} offen} other{{count} offen}} · {amount}",
+  "rosterOpenUnpaid": "Nicht bezahlt · {price} offen",
+  "rosterPaidInvoice": "Berechnet · Rechnung {number}",
+  "rosterPaidInvoiceCredited": "Berechnet · Rechnung {number}, gutgeschrieben",
+  "rosterPaidMembership": "Mitgliedschaft",
+  "rosterPaidOnline": "Wird gerade online bezahlt",
+  "rosterPaidOther": "Bezahlt",
+  "rosterPaidPass": "Karte",
+  "rosterPaidPassLeft": "{count, plural, =0{Karte · aufgebraucht} one{Karte · noch {count}} other{Karte · noch {count}}}",
+  "rosterPaidTrial": "Probestunde",
+  "rosterPassSoldPays": "Karte an {person} verkauft. Sobald die Rechnung bezahlt ist, wählen Sie „Karte verwenden“, um diese Stunde zu bezahlen.",
+  "rosterPassUsed": "{person}: Die Karte hat diese Stunde bezahlt.",
+  "rosterPaymentActions": "Bezahlung von {person}",
+  "rosterPriceVat": "{amount} inkl. MwSt.",
+  "rosterSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
+  "rosterUsePass": "Karte verwenden",
   "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
   "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
   "saftContactIntro": "Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.",

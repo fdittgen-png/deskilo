@@ -37,7 +37,8 @@ begin
                or now() < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
     select * into v_s from public.sessions s where s.id = v_s.id for update;
     continue when v_s.state <> 'scheduled'
-               or (select count(*) from public.session_bookings b where b.session_id = v_s.id and b.state in ('booked', 'held'))
+               or (select count(*) from public.session_bookings b where b.session_id = v_s.id
+                                                                       and b.state in ('booked', 'held', 'attended'))
                   >= (v_rules ->> 'min_participants')::int;
     update public.sessions set state = 'cancelled', state_reason = 'below_minimum' where id = v_s.id;
     for v_b in select * from public.session_bookings b

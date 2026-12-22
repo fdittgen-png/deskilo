@@ -195,6 +195,9 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.asked => l10n.refusalSessionSubstituteAsked,
   SessionRosterRefusal.note => l10n.refusalSessionSubstituteNote,
   SessionRosterRefusal.notAssigned => l10n.refusalSessionNoteNotAssigned,
+  SessionRosterRefusal.settled => l10n.refusalRosterPlaceSettled,
+  SessionRosterRefusal.nothingOpen => l10n.refusalRosterNothingOpen,
+  SessionRosterRefusal.purchaseRunning => l10n.refusalRosterPurchaseRunning,
   SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
 };
 
