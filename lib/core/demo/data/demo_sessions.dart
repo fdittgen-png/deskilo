@@ -18,6 +18,7 @@
 // taken: Ellie's, given by her accepted request (the Demo counts the others, it does not name them); the requests
 // themselves are kept by DemoSessionJoinRequests, at the end of this file.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -75,6 +76,11 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     ),
   ),
   sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
+  // what those classes cost the person who looks, and what their passes pay
+  classPricePortProvider.overrideWith((ref) => InMemoryClassPrices(
+    ref.watch(sessionBookingPortProvider),
+    (ws, s) => _demoClassPrice(ref, money(ref), ws, s),
+  )),
   // the requests to join a class, in the same book: whoever books for anyone decides them
   sessionJoinRequestPortProvider.overrideWith((ref) => DemoSessionJoinRequests(
     _demoSessionBookingOf(money(ref), money(ref).clock),
@@ -773,10 +779,40 @@ DemoSessionBooking _demoSessionBookingOf(
   DateTime Function() now,
 ) => _books[owner] ??= DemoSessionBooking(
   now,
-  priceOf: (id) => owner.services
-      .where((s) => s.id == id && s.session.offeredAs?.wire == 'class')
-      .fold(0, (_, s) => s.priceCents),
+  priceOf: (id) => _demoPriceOf(owner, id),
 );
+
+/// What a class of the service [serviceId] costs: its price in [owner]'s catalogue when it is offered there as a class,
+/// else the Demo's own (`demoClassPrices`), 0 for a free one.
+int _demoPriceOf(DemoMoney owner, String serviceId) =>
+    owner.services
+        .where((s) => s.id == serviceId && s.session.offeredAs?.wire == 'class')
+        .map((s) => s.priceCents)
+        .firstOrNull ??
+    demoClassPrices[serviceId] ??
+    0;
+
+/// The price of [s] for the person of the Demo, as the server answers it: null for a free class, with the business's own
+/// VAT, and covered when something they hold on the day of the class pays for it. What the passes of the Demo do not
+/// cover ([demoClassesOutsidePasses]) keeps its price.
+Future<ClassPrice?> _demoClassPrice(Ref ref, DemoMoney owner, String workspaceId, BookableSession s) async {
+  final minor = _demoPriceOf(owner, s.serviceId);
+  if (minor == 0) return null;
+  final workspace = await ref.read(currentWorkspaceProvider.future);
+  final member = await ref.read(myMemberProvider.future);
+  final charged = vatRegimeFromWire(workspace?.vatRegime ?? '') == VatRegime.vatRegistered;
+  final held = member == null || demoClassesOutsidePasses.contains(s.serviceId)
+      ? const SessionHoldings()
+      : await ref.read(sessionHoldingsPortProvider).holdingsOf(workspaceId, member.id);
+  return ClassPrice(
+    sessionId: s.id,
+    priceMinor: minor,
+    currency: workspace?.currencyCode ?? 'EUR',
+    vatCharged: charged,
+    vatPercent: charged ? owner.vatRates.where((r) => r.isDefault).firstOrNull?.percent : null,
+    covered: held.entitlements.any((e) => e.paysOn(demoDateOf(s.startsAt))),
+  );
+}
 
 // The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
 // and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one

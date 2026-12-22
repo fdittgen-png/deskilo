@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase pendiente de cobro, {amount}} other{{count} plazas de clase pendientes de cobro, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Enviar 1 recordatorio a mano} other{Enviar {count} recordatorios a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} openClassPlaces{No se han podido leer las plazas de clase pendientes de cobro} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Ninguna clase coincide con estos filtros.",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
+  "classPriceBuyPlace": "Comprar esta plaza",
+  "classPriceCovered": "Cubierta por su bono",
+  "classPriceRefused": "{reason} Esta clase cuesta {price}.",
+  "classPriceVat": "{amount} IVA del {rate} incluido",
+  "classPricesUnread": "No se han podido leer los precios de las clases.",
   "classPublishInMe": "Publicar en Mi espacio",
   "classRequiresPass": "Se necesita un pase válido",
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",

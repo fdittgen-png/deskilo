@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} posto a lezione da pagare, {amount}} other{{count} posti a lezione da pagare, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Inviare 1 sollecito a mano} other{Inviare {count} solleciti a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} openClassPlaces{Non è stato possibile leggere i posti a lezione da pagare} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Nessun corso corrisponde a questi filtri.",
   "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
+  "classPriceBuyPlace": "Acquista questo posto",
+  "classPriceCovered": "Coperta dal Suo abbonamento",
+  "classPriceRefused": "{reason} Questa lezione costa {price}.",
+  "classPriceVat": "{amount} IVA {rate} inclusa",
+  "classPricesUnread": "Non è stato possibile leggere i prezzi delle lezioni.",
   "classPublishInMe": "Pubblica in Il mio spazio",
   "classRequiresPass": "È necessario un pass valido",
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",

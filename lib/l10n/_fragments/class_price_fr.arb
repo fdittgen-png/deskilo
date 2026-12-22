@@ -1,0 +1,8 @@
+{
+  "@@locale": "fr",
+  "classPriceVat": "{amount} TTC, TVA {rate}",
+  "classPriceCovered": "Couvert par votre abonnement",
+  "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
+  "classPriceRefused": "{reason} Ce cours coûte {price}.",
+  "classPriceBuyPlace": "Acheter cette place"
+}

@@ -43,9 +43,11 @@ import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart';
 import '../domain/studio_pages.dart';
+import '../providers/class_price_providers.dart';
 import '../providers/session_booking_providers.dart';
 import '../providers/session_join_request_providers.dart';
 import 'appointment_book_button.dart';
+import 'class_price_words.dart';
 import 'session_booking_act.dart';
 import 'session_join_request_acts.dart';
 import 'session_notices_dialog.dart';
@@ -192,6 +194,10 @@ class _SessionsState extends ConsumerState<_Sessions> {
       counts.update(dateOf(s), (n) => n + 1, ifAbsent: () => 1);
     }
     final days = counts.keys.toList()..sort();
+    final read = ref.watch(classPricesProvider(workspaceId));
+    // a read that failed says no price at all, whatever was read before: what a pass covers may have changed
+    final prices = read.hasError ? null : read.value;
+    String? priceOf(BookableSession s) => classPriceText(l10n, format, prices?[s.id]);
     final selected = counts.containsKey(_day) ? _day : null;
     SessionBookingAct act(BookableSession s) => SessionBookingAct(
       session: s,
@@ -231,6 +237,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
               ],
             ),
           ),
+        if (read.hasError) ClassPricesUnread(onRetry: () => ref.invalidate(classPricesProvider(workspaceId))),
         const FormGap(),
         Expanded(
           child: RecordsTable<BookableSession>(
@@ -254,26 +261,33 @@ class _SessionsState extends ConsumerState<_Sessions> {
             onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
             cardBuilder: (context, s) =>
-                _SessionTile(session: s, mine: mine[s.id], teacher: teachers[s.practitionerId], join: joins[s.id]),
+                _SessionTile(
+                  session: s,
+                  mine: mine[s.id],
+                  teacher: teachers[s.practitionerId],
+                  join: joins[s.id],
+                  price: priceOf(s),
+                ),
             // #4951 -- the act outside the card's merged words: its own button, naming its class
             cardAction: (_, s) => act(s),
             // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
             rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId], joins[s.id])],
-            columns: _columns(context, sessions, mine, teachers, joins, act),
+            columns: _columns(context, sessions, mine, teachers, joins, (act: act, priceOf: priceOf)),
           ),
         ),
       ],
     );
   }
 
-  /// The table's columns (#5233: time, room and teacher measured by their longest value); [act] draws a class's act.
+  /// The table's columns (#5233: time, room and teacher measured by their longest value); [row] draws a class's
+  /// act and says what the class costs.
   List<RecordColumn<BookableSession>> _columns(
     BuildContext context,
     List<BookableSession> sessions,
     Map<String, MySessionBooking> mine,
     Map<String, String> teachers,
     Map<String, _Join> joins,
-    Widget Function(BookableSession s) act,
+    ({Widget Function(BookableSession s) act, String? Function(BookableSession s) priceOf}) row,
   ) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
@@ -300,8 +314,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             flex: 3,
             hideable: false,
             sortKey: (s) => s.serviceName.toLowerCase(),
-            cell: (_, s) =>
-                Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis),
+            cell: (context, s) => _classCell(context, s, row.priceOf(s)),
           ),
           RecordColumn(
             id: 'room',
@@ -342,13 +355,27 @@ class _SessionsState extends ConsumerState<_Sessions> {
             flex: 3,
             cell: (context, s) => _placesCell(context, s, mine[s.id], joins[s.id]),
           ),
-          RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
+          RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => row.act(s)),
     ];
   }
 
   /// #5233 -- the longest of [values], the sample its column is measured by; null when there is none.
   static String? _widest(Iterable<String> values) =>
       values.fold<String?>(null, (widest, v) => v.length > (widest?.length ?? 0) ? v : widest);
+
+  /// The class's name and, under it, what it costs: the price wraps rather than being cut short.
+  static Widget _classCell(BuildContext context, BookableSession s, String? price) {
+    final name = Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis);
+    if (price == null) return name;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        name,
+        Text(price, key: ValueKey('session-price-${s.id}'), style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
 
   /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
   static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine, _Join? join) => Column(
@@ -412,7 +439,7 @@ typedef _Join = ({bool onRequest, JoinRequest? request});
 /// A class as a card on a phone: what, when, where and with whom, and where it stands for the person. Its act follows the
 /// card (the table's cardAction): a wide one (leave the waiting list) never squeezes the words.
 class _SessionTile extends StatelessWidget {
-  const _SessionTile({required this.session, required this.mine, this.teacher, this.join});
+  const _SessionTile({required this.session, required this.mine, this.teacher, this.join, this.price});
 
   final BookableSession session;
   final MySessionBooking? mine;
@@ -420,6 +447,9 @@ class _SessionTile extends StatelessWidget {
 
   /// How the class is joined, where it is joined on request.
   final _Join? join;
+
+  /// What the class costs or that it is covered; null when there is nothing to say.
+  final String? price;
 
   @override
   Widget build(BuildContext context) {
@@ -433,6 +463,7 @@ class _SessionTile extends StatelessWidget {
         [
           format.datesAndTime(DateShape.weekdayDate, session.startsAt),
           if (where.isNotEmpty) where,
+          ?price,
           sessionPlacesText(context.l10n, session),
           if (join?.onRequest ?? false) context.l10n.sessionRequestOnRequest,
           ?sessionMineText(context, session, mine, request: join?.request),
