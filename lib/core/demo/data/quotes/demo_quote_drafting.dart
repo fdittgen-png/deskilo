@@ -48,9 +48,7 @@ class DemoQuoteDrafting {
     // as the server: each line keeps the address it had unless another is chosen for it
     final addressed =
         _b.handover?.linesStored(
-          workspaceId,
-          q.subjectId,
-          header.handover.toWire(),
+          (workspaceId: workspaceId, subjectId: q.subjectId, header: header.handover.toWire()),
           _b.withIds(dated),
           before: rev.lines,
           refuse: (fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]),

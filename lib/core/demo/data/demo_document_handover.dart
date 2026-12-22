@@ -67,11 +67,10 @@ class DemoDocumentHandover {
 /// The address each line of a document keeps: the copy it had unless another one was chosen, and none where no goods are
 /// delivered.
 extension DemoLineAddresses on DemoDocumentHandover {
-  /// The lines [sent] of a document of [subjectId] with the addresses they keep.
+  /// The lines [sent] of [document], which had the lines [before], with the addresses they keep. With [partyTyped] the
+  /// customer's own address was typed with the document, so the copies of it are taken again.
   List<StandaloneLine> linesStored(
-    String workspaceId,
-    String subjectId,
-    Map<String, Object?> header,
+    ({String workspaceId, String subjectId, Map<String, Object?> header}) document,
     List<StandaloneLine> sent, {
     required List<StandaloneLine> before,
     required DemoHandoverRefusal refuse,
@@ -79,10 +78,10 @@ extension DemoLineAddresses on DemoDocumentHandover {
   }) => [
     for (final (i, line) in sent.indexed)
       line.withDeliveryAddress(switch (line.deliveryAddress) {
-        final chosen? when header[DocumentHandover.modeKey] == DeliveryMode.delivered.wire && line.suppliesGoods =>
+        final chosen? when document.header[DocumentHandover.modeKey] == DeliveryMode.delivered.wire && line.suppliesGoods =>
           chosen.taken && !(partyTyped && chosen.addressId == null)
               ? before.where((l) => l.lineId == line.lineId).firstOrNull?.deliveryAddress ?? chosen
-              : _taken(workspaceId, subjectId, chosen.addressId) ??
+              : _taken(document.workspaceId, document.subjectId, chosen.addressId) ??
                   refuse('line_${i + 1}_${DocumentHandover.addressFact}'),
         _ => null,
       }),

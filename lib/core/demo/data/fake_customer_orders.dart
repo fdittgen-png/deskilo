@@ -300,7 +300,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final rev = o.revisions.last;
     final header = {...rev.header, DocumentHandover.modeKey: DeliveryMode.delivered.wire};
     rev.header = rules.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover);
-    rev.lines = rules.linesStored(workspaceId, o.subjectId, rev.header, rev.lines, before: const [], refuse: _refuseHandover);
+    rev.lines = rules.linesStored(
+      (workspaceId: workspaceId, subjectId: o.subjectId, header: rev.header),
+      rev.lines,
+      before: const [],
+      refuse: _refuseHandover,
+    );
     _freeze(rev);
   }
 
@@ -471,7 +476,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     // as the server: each line keeps the address it had unless another is chosen for it
     final entered = _withIds(input.lines);
     final addressed =
-        handover?.linesStored(workspaceId, o.subjectId, header, entered,
+        handover?.linesStored((workspaceId: workspaceId, subjectId: o.subjectId, header: header), entered,
             before: rev.lines, refuse: _refuseHandover, partyTyped: party != null) ??
         entered;
     // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
