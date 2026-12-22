@@ -136,6 +136,8 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
+The work runs as three parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races) and the instance lifecycle (`quality · database lifecycle`).
+
 | Discipline / step | Evidence it supplies |
 | --- | --- |
 | Migration safety | Every checked-in migration can replay from empty |

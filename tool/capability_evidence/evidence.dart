@@ -111,7 +111,8 @@ String? ceiling(String ref, Context ctx) {
   if (ref.startsWith('ci:')) {
     final job = ctx.ciJobs[ref.substring(3)];
     if (job == null) return null;
-    // Both database jobs (`database`, `database-lifecycle`) run on a replay.
+    // Every database job (`database`, `database-races`,
+    // `database-lifecycle`) runs on a replay.
     final replayed = job == 'database' || job.startsWith('database-');
     return scopes[replayed ? 1 : 0];
   }

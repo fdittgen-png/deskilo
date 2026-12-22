@@ -57,6 +57,12 @@ begin
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u, true, true) returning id into m;
 
+  -- The bulk rows go in without their row triggers. This file measures plans
+  -- and reads, and the triggers (one place at a time, usage, credits, the
+  -- event log) look at all earlier rows for every new one: they took 160 of
+  -- the 164 seconds this file ran for, with every other file already done.
+  set local session_replication_role = replica;
+
   -- Five-hour spacing so the blocks do not overlap: `enforce_one_place`
   -- allows a member one reservation at a time, and 5 000 overlapping
   -- rows is not a shape this app can ever hold.
@@ -89,6 +95,8 @@ begin
   select ws, 'payment', 'created', m, m, 'applied',
          now() - (i || ' minutes')::interval
     from generate_series(1, 5000) i;
+
+  set local session_replication_role = origin;
 
   analyze public.reservations;
   analyze public.ledger_entries;

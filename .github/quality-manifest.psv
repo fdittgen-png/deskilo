@@ -16,9 +16,9 @@
 #                 run without coverage only: a dispatched train/* or check/*
 #                 run (TEST_COVERAGE=off, decided by the workflow from the
 #                 event and the ref). On a pull request or master it is red.
-#   job:          the job that writes the row; `database-lifecycle` is the
-#                 second database job, stood down by the same `database`
-#                 verdict as `database` (a job `<discipline>-<part>` follows
+#   job:          the job that writes the row; `database-races` and
+#                 `database-lifecycle` are the other database jobs, stood
+#                 down by the same `database` verdict as `database` (a job `<discipline>-<part>` follows
 #                 its discipline's verdict)
 Tests|code|step|||the whole Flutter suite, one run, exit code and stream agree
 Architecture|code|tests||test/lint/layering_test.dart,test/lint/file_length_test.dart,test/lint/route_registry_test.dart,test/lint/feature_registry_test.dart|layering, coupling volume, route and feature registries
@@ -32,13 +32,13 @@ Country coverage|code|step|coverage||every changed country-code line of lib/ run
 Migration safety|database|step|||every migration replayed from empty
 Tenant isolation|database|step|conditional||workspace-scoped tables swept for read, update and delete, both roles
 Financial invariants|database|step|conditional||append-only ledger, reconciliation, webhook idempotency
-Concurrency|database|step|conditional||two sessions race for one seat, exactly one wins
-Conditional writes|database|step|conditional||two owners decide on one feature map, the second is refused under the lock
+Concurrency|database-races|step|conditional||two sessions race for one seat, exactly one wins
+Conditional writes|database-races|step|conditional||two owners decide on one feature map, the second is refused under the lock
 Query budgets|database|step|conditional||indexes exist, the planner uses them at 5 000 rows
 Policy drift|database|step|conditional||live policies equal the set the migrations build
 Effective contract|database|step|conditional||routines, grants, constraints and triggers of the replay equal the committed contract; the data dictionary is read from its catalogues (drift is a warning, refreshed after the merge)
 Restore drill|database|step|conditional||seeded, dumped, restored into a fresh database, counts equal and reconciled
-MCP races|database|step|conditional||two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP
+MCP races|database-races|step|conditional||two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP
 Payments|database|step|conditional||the real payment handler opens the caller's intent; strangers and no token refused
 Payment settlement|database|step|conditional||Stripe: paid credits once, unpaid does not, async success once, failure and expiry mark failed, bad signature and wrong amount refused, duplicate and concurrent delivery credit once, a lost webhook stays pending, reconciliation clean
 PayPal settlement|database|step|conditional||PayPal: approval is not money; one capture per order, refusals before capture, lost reply and reordered callbacks credit once
