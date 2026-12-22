@@ -6,6 +6,7 @@
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
 import 'session_request_setting_words.dart';
+import 'session_room_setting_words.dart';
 import 'settings_labels.dart';
 
 /// Formats an amount in minor units as money in the business's currency.
@@ -31,7 +32,7 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('counter.commissioning_mode', 'enforce') => l10n.settingChoiceCounterCommissioningModeEnforce,
   ('counter.fiscal_obligation', 'none') => l10n.settingChoiceCounterFiscalObligationNone, // #5230
   ('counter.fiscal_obligation', 'register_required') => l10n.settingChoiceCounterFiscalObligationRegister,
-  _ => sessionRequestChoiceLabel(l10n, key, value) ?? value,
+  _ => sessionRequestChoiceLabel(l10n, key, value) ?? sessionRoomChoiceLabel(l10n, key, value) ?? value,
 };
 
 /// "Now: …" of [d]: an amount as money, a choice by its name, anything else as [shown] with its unit.

@@ -10724,9 +10724,9 @@
   "@bookingPastError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
   },
-  "bookingPlaceHoldsClass": "This place holds a class at that time.",
+  "bookingPlaceHoldsClass": "A class or a reservation of the room takes this place at that time.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingPriceCarnet": "Carnet",
   "@bookingPriceCarnet": {
@@ -20514,6 +20514,18 @@
       }
     }
   },
+  "eventSessionRoomReservationLine": "{actor} asks to reserve {room}",
+  "@eventSessionRoomReservationLine": {
+    "description": "a practitioner asks for a room reservation to be approved",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
   "eventSessionSubstituteLine": "{actor} asks for a substitute for {service}",
   "@eventSessionSubstituteLine": {
     "description": "#5255 events feed: which practitioner asks for a substitute for which class",
@@ -20802,6 +20814,10 @@
   "eventTypeSessionRequestDeclined": "Request declined",
   "@eventTypeSessionRequestDeclined": {
     "description": "the type of an account entry: a request to join a class was declined"
+  },
+  "eventTypeSessionRoomReservation": "Room reservation",
+  "@eventTypeSessionRoomReservation": {
+    "description": "name of the request: a room reservation to approve"
   },
   "eventTypeSessionSubstitute": "Substitute for a session",
   "@eventTypeSessionSubstitute": {
@@ -23629,6 +23645,14 @@
   "featureSessionRequestsTitle": "Classes on request",
   "@featureSessionRequestsTitle": {
     "description": "name of the feature: classes and courses joined on request"
+  },
+  "featureSessionRoomReservationsDesc": "A practitioner reserves a room for a time: for the business’s sessions, or for their own work where you open the room to it. The room is then taken for everyone else. You set the hours, how far ahead, the shortest and longest time and whether you approve it, for the business and per room. Off: only you decide what takes a room, on the timetable.",
+  "@featureSessionRoomReservationsDesc": {
+    "description": "description of the feature: a practitioner reserves a room"
+  },
+  "featureSessionRoomReservationsTitle": "Room reservations",
+  "@featureSessionRoomReservationsTitle": {
+    "description": "name of the feature: a practitioner reserves a room"
   },
   "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
   "@featureSessionsDesc": {
@@ -36166,6 +36190,14 @@
   "@mcpConfirmRefuse": {
     "description": "#1619 mcp_confirmation"
   },
+  "mcpConfirmRoomForBusiness": "For the sessions of the business",
+  "@mcpConfirmRoomForBusiness": {
+    "description": "The purpose of a room reservation an assistant asks for, on the page where the person confirms it"
+  },
+  "mcpConfirmRoomOwnWork": "For your own work",
+  "@mcpConfirmRoomOwnWork": {
+    "description": "The purpose of a room reservation an assistant asks for, on the page where the person confirms it"
+  },
   "mcpConfirmShareFrom": "New subscription share: {pct} from {date}",
   "@mcpConfirmShareFrom": {
     "description": "#3937 mcp_confirmation: the share and the day it applies from",
@@ -37001,6 +37033,10 @@
   "mcpOpReservationDeletion": "Ask to delete a booking that has started",
   "@mcpOpReservationDeletion": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_reservation_deletion)"
+  },
+  "mcpOpReserveRoom": "Reserve a room for you, after your confirmation",
+  "@mcpOpReserveRoom": {
+    "description": "#2394 generated from contracts/mcp/operations.json (reserve_room)"
   },
   "mcpOpRespond": "Answer a validation request",
   "@mcpOpRespond": {
@@ -43983,6 +44019,10 @@
   "@permAllowsRecordOutgoingPayments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsReserveRooms": "Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.",
+  "@permAllowsReserveRooms": {
+    "description": "what the permission reserveRooms allows"
+  },
   "permAllowsUseMessages": "Use conversations, the alerts feed and notifications.",
   "@permAllowsUseMessages": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -44206,6 +44246,10 @@
   "permRecordOutgoingPayments": "Record payments to members",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
+  },
+  "permReserveRooms": "Reserve rooms",
+  "@permReserveRooms": {
+    "description": "name of the permission reserveRooms"
   },
   "permUseMessages": "Use the messenger",
   "@permUseMessages": {
@@ -50486,6 +50530,174 @@
   "refusalSessionRoomRequired": "A session on site needs its room.",
   "@refusalSessionRoomRequired": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomRequired"
+  },
+  "refusalSessionRoomReserveCancelClosed": "{hours, plural, one{A reservation is cancelled at least {hours} hour before it starts} other{A reservation is cancelled at least {hours} hours before it starts}}",
+  "@refusalSessionRoomReserveCancelClosed": {
+    "description": "cancelling a room reservation refused: too late",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveHours": "This room may be reserved for one’s own work from {from} to {until}",
+  "@refusalSessionRoomReserveHours": {
+    "description": "a room reservation refused: outside the times the room is open to own work",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomReserveNotLive": "This reservation no longer holds the room",
+  "@refusalSessionRoomReserveNotLive": {
+    "description": "cancelling a room reservation refused: it no longer holds the room"
+  },
+  "refusalSessionRoomReserveNotOwn": "You reserve a room only for yourself, as a practitioner of this business",
+  "@refusalSessionRoomReserveNotOwn": {
+    "description": "a room reservation refused: made for somebody else, or by nobody who practises here"
+  },
+  "refusalSessionRoomReserveNoteLong": "{max, plural, one{The note holds at most {max} character} other{The note holds at most {max} characters}}",
+  "@refusalSessionRoomReserveNoteLong": {
+    "description": "a room reservation refused: its note is too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveOver": "This reservation is over",
+  "@refusalSessionRoomReserveOver": {
+    "description": "cancelling a room reservation refused: it is over"
+  },
+  "refusalSessionRoomReserveOwnWorkClosed": "This room is not open to practitioners’ own work",
+  "@refusalSessionRoomReserveOwnWorkClosed": {
+    "description": "a room reservation refused: the room is not open to own work"
+  },
+  "refusalSessionRoomReservePast": "This time has passed",
+  "@refusalSessionRoomReservePast": {
+    "description": "a room reservation refused: the time has passed"
+  },
+  "refusalSessionRoomReservePeopleBooked": "{people, plural, one{{people} person is booked — move or call off the sessions first} other{{people} people are booked — move or call off the sessions first}}",
+  "@refusalSessionRoomReservePeopleBooked": {
+    "description": "cancelling a room reservation refused: people are booked in its sessions",
+    "placeholders": {
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveRefused": "This room cannot be reserved like this",
+  "@refusalSessionRoomReserveRefused": {
+    "description": "a room reservation refused for a reason this app does not know"
+  },
+  "refusalSessionRoomReserveTakenAppointment": "Room taken {from}–{until} by an appointment",
+  "@refusalSessionRoomReserveTakenAppointment": {
+    "description": "a room reservation refused: an appointment holds the room",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTakenBooking": "Room taken {from}–{until} by a booking of its place",
+  "@refusalSessionRoomReserveTakenBooking": {
+    "description": "a room reservation refused: the place the room stands on is booked",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTakenClass": "Room taken {from}–{until} by a class",
+  "@refusalSessionRoomReserveTakenClass": {
+    "description": "a room reservation refused: a class holds the room, its times as HH:MM",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTakenReservation": "Room taken {from}–{until} by a reservation",
+  "@refusalSessionRoomReserveTakenReservation": {
+    "description": "a room reservation refused: another reservation holds the room",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTimes": "A reservation ends after it starts, within 24 hours",
+  "@refusalSessionRoomReserveTimes": {
+    "description": "a room reservation refused: it does not end after it starts, or is longer than a day"
+  },
+  "refusalSessionRoomReserveTooEarly": "{days, plural, one{Reserve at most {days} day ahead} other{Reserve at most {days} days ahead}}",
+  "@refusalSessionRoomReserveTooEarly": {
+    "description": "a room reservation refused: too far ahead",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTooLateHours": "{hours, plural, one{Reserve at least {hours} hour ahead} other{Reserve at least {hours} hours ahead}}",
+  "@refusalSessionRoomReserveTooLateHours": {
+    "description": "a room reservation refused: too short notice, in whole hours",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTooLateMinutes": "{minutes, plural, one{Reserve at least {minutes} minute ahead} other{Reserve at least {minutes} minutes ahead}}",
+  "@refusalSessionRoomReserveTooLateMinutes": {
+    "description": "a room reservation refused: too short notice, in minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTooLong": "{minutes, plural, one{Reserve this room for at most {minutes} minute} other{Reserve this room for at most {minutes} minutes}}",
+  "@refusalSessionRoomReserveTooLong": {
+    "description": "a room reservation refused: too long a time",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Reserve this room for at least {minutes} minute} other{Reserve this room for at least {minutes} minutes}}",
+  "@refusalSessionRoomReserveTooShort": {
+    "description": "a room reservation refused: too short a time",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSessionRoomReserveUnknown": "This room or reservation is no longer there",
+  "@refusalSessionRoomReserveUnknown": {
+    "description": "a room reservation refused: the room, the practitioner or the reservation is not there"
+  },
+  "refusalSessionRoomReserved": "The room is reserved then",
+  "@refusalSessionRoomReserved": {
+    "description": "a class refused: the room is reserved then"
   },
   "refusalSessionRoomTaken": "The room is already taken at that time.",
   "@refusalSessionRoomTaken": {
@@ -57055,6 +57267,18 @@
   "@settingChoiceSessionsRequestWhenFullWaiting": {
     "description": "choice of sessions.request_when_full: the person goes on the waiting list"
   },
+  "settingChoiceSessionsRoomReserveApprovalAlways": "All of them",
+  "@settingChoiceSessionsRoomReserveApprovalAlways": {
+    "description": "choice of sessions.room_reserve_approval"
+  },
+  "settingChoiceSessionsRoomReserveApprovalNone": "None",
+  "@settingChoiceSessionsRoomReserveApprovalNone": {
+    "description": "choice of sessions.room_reserve_approval"
+  },
+  "settingChoiceSessionsRoomReserveApprovalOwnWork": "Those for their own work",
+  "@settingChoiceSessionsRoomReserveApprovalOwnWork": {
+    "description": "choice of sessions.room_reserve_approval"
+  },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
     "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
@@ -57752,6 +57976,42 @@
   "settingHintSessionsRequestWhenFull": "What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.",
   "@settingHintSessionsRequestWhenFull": {
     "description": "hint of the setting sessions.request_when_full"
+  },
+  "settingHintSessionsRoomReserveAheadDays": "How many days ahead a practitioner may reserve a room. A room may set its own.",
+  "@settingHintSessionsRoomReserveAheadDays": {
+    "description": "hint of the setting sessions.room_reserve_ahead_days"
+  },
+  "settingHintSessionsRoomReserveApproval": "Which reservations made by practitioners wait for your approval. The room is kept while one waits. A room may set its own.",
+  "@settingHintSessionsRoomReserveApproval": {
+    "description": "hint of the setting sessions.room_reserve_approval"
+  },
+  "settingHintSessionsRoomReserveCancelHours": "Until how many hours before the start a practitioner may cancel their reservation. You can always cancel it. A room may set its own.",
+  "@settingHintSessionsRoomReserveCancelHours": {
+    "description": "hint of the setting sessions.room_reserve_cancel_hours"
+  },
+  "settingHintSessionsRoomReserveFromMinute": "From when a practitioner may reserve a room for their own work, in minutes after midnight: 480 is 08:00. A room may set its own.",
+  "@settingHintSessionsRoomReserveFromMinute": {
+    "description": "hint of the setting sessions.room_reserve_from_minute"
+  },
+  "settingHintSessionsRoomReserveMaxMinutes": "The longest time a practitioner may reserve a room for. A room may set its own.",
+  "@settingHintSessionsRoomReserveMaxMinutes": {
+    "description": "hint of the setting sessions.room_reserve_max_minutes"
+  },
+  "settingHintSessionsRoomReserveMinMinutes": "The shortest time a practitioner may reserve a room for. A room may set its own.",
+  "@settingHintSessionsRoomReserveMinMinutes": {
+    "description": "hint of the setting sessions.room_reserve_min_minutes"
+  },
+  "settingHintSessionsRoomReserveNoticeMinutes": "How long before it starts a practitioner reserves a room at the latest. A room may set its own.",
+  "@settingHintSessionsRoomReserveNoticeMinutes": {
+    "description": "hint of the setting sessions.room_reserve_notice_minutes"
+  },
+  "settingHintSessionsRoomReserveOwnWork": "Whether practitioners may reserve rooms for their own work. A room may set its own.",
+  "@settingHintSessionsRoomReserveOwnWork": {
+    "description": "hint of the setting sessions.room_reserve_own_work"
+  },
+  "settingHintSessionsRoomReserveUntilMinute": "Until when a practitioner may reserve a room for their own work, in minutes after midnight: 1200 is 20:00. A room may set its own.",
+  "@settingHintSessionsRoomReserveUntilMinute": {
+    "description": "hint of the setting sessions.room_reserve_until_minute"
   },
   "settingHintSessionsSelfCheckInMinutes": "How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.",
   "@settingHintSessionsSelfCheckInMinutes": {
@@ -58461,6 +58721,42 @@
   "settingLabelSessionsRequestWhenFull": "Classes: accepting a request when full",
   "@settingLabelSessionsRequestWhenFull": {
     "description": "label of the setting sessions.request_when_full"
+  },
+  "settingLabelSessionsRoomReserveAheadDays": "Rooms: how far ahead",
+  "@settingLabelSessionsRoomReserveAheadDays": {
+    "description": "label of the setting sessions.room_reserve_ahead_days"
+  },
+  "settingLabelSessionsRoomReserveApproval": "Rooms: approval",
+  "@settingLabelSessionsRoomReserveApproval": {
+    "description": "label of the setting sessions.room_reserve_approval"
+  },
+  "settingLabelSessionsRoomReserveCancelHours": "Rooms: cancelling",
+  "@settingLabelSessionsRoomReserveCancelHours": {
+    "description": "label of the setting sessions.room_reserve_cancel_hours"
+  },
+  "settingLabelSessionsRoomReserveFromMinute": "Rooms: own work from",
+  "@settingLabelSessionsRoomReserveFromMinute": {
+    "description": "label of the setting sessions.room_reserve_from_minute"
+  },
+  "settingLabelSessionsRoomReserveMaxMinutes": "Rooms: longest reservation",
+  "@settingLabelSessionsRoomReserveMaxMinutes": {
+    "description": "label of the setting sessions.room_reserve_max_minutes"
+  },
+  "settingLabelSessionsRoomReserveMinMinutes": "Rooms: shortest reservation",
+  "@settingLabelSessionsRoomReserveMinMinutes": {
+    "description": "label of the setting sessions.room_reserve_min_minutes"
+  },
+  "settingLabelSessionsRoomReserveNoticeMinutes": "Rooms: notice",
+  "@settingLabelSessionsRoomReserveNoticeMinutes": {
+    "description": "label of the setting sessions.room_reserve_notice_minutes"
+  },
+  "settingLabelSessionsRoomReserveOwnWork": "Rooms: open to a practitioner’s own work",
+  "@settingLabelSessionsRoomReserveOwnWork": {
+    "description": "label of the setting sessions.room_reserve_own_work"
+  },
+  "settingLabelSessionsRoomReserveUntilMinute": "Rooms: own work until",
+  "@settingLabelSessionsRoomReserveUntilMinute": {
+    "description": "label of the setting sessions.room_reserve_until_minute"
   },
   "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
   "@settingLabelSessionsSelfCheckInMinutes": {

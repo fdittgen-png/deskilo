@@ -181,6 +181,10 @@ enum EventType {
   /// read and decide it; the session keeps its practitioner until a planner changes it (1221).
   sessionSubstitute('session_substitute'),
 
+  /// A practitioner's room reservation that waits for a validation: the room is held meanwhile, kept when it is accepted
+  /// and free again when it is refused or left unanswered.
+  sessionRoomReservation('session_room_reservation'),
+
   /// What whoever teaches a session is told, in their own account only: somebody took a place after the cancellation
   /// deadline, somebody cancelled their own place after it, or the session was called off because fewer people booked
   /// than its smallest number (that one names no booking). The entry leads to the session's people. Nobody decides it.

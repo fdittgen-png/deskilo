@@ -36,7 +36,8 @@ ValidationWorkflow workflowOf(EventType type) => switch (type) {
       EventType.reservationDelete ||
       EventType.quota ||
       EventType.sessionLateCheckIn ||
-      EventType.sessionSubstitute =>
+      EventType.sessionSubstitute ||
+      EventType.sessionRoomReservation =>
         ValidationWorkflow.bookings,
       _ => ValidationWorkflow.people,
     };

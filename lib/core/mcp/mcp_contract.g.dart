@@ -66,6 +66,7 @@ enum McpOperationId {
   createClient('create_client'),
   requestToJoinSession('request_to_join_session'),
   withdrawJoinRequest('withdraw_join_request'),
+  reserveRoom('reserve_room'),
   ;
 
   const McpOperationId(this.id);

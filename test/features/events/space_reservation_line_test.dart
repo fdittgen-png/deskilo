@@ -33,4 +33,21 @@ void main() {
     );
     expect(line, 'Bruno Kessler asked to book the whole of Meeting room');
   });
+
+  test('a room reservation names who asks, the room and whom it is for when somebody else asks', () async {
+    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    String line(String actor) => eventLine(
+      en,
+      _request().copyWith(
+        type: EventType.sessionRoomReservation,
+        actorMemberId: actor,
+        payload: const {'room': 'Quiet room'},
+      ),
+      const {'bruno': 'Bruno Kessler', 'ada': 'Ada Lind'},
+      const {},
+      MoneyFormat('EUR', locale: null),
+    );
+    expect(line('bruno'), 'Bruno Kessler asks to reserve Quiet room');
+    expect(line('ada'), allOf(startsWith('Ada Lind asks to reserve Quiet room'), contains('Bruno Kessler')));
+  });
 }
