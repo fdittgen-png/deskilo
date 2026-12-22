@@ -16,6 +16,7 @@ class RequestWaits {
     this.required = 1,
     this.able = 0,
     this.canWithdraw = false,
+    this.away = false,
     this.waits = noDecisionWaits,
   });
 
@@ -26,6 +27,7 @@ class RequestWaits {
     required: row.intOrNull('required') ?? 1,
     able: row.intOrNull('able') ?? 0,
     canWithdraw: row.boolOr('can_withdraw', fallback: false),
+    away: row.boolOr('away', fallback: false),
     waits: decisionWaitsOf(row),
   );
 
@@ -43,6 +45,9 @@ class RequestWaits {
 
   /// The reader asked for it and can take it back here.
   final bool canWithdraw;
+
+  /// It waits for the person it is about, who has an account but is not active at the moment.
+  final bool away;
 
   /// Whose decision is missing: names where the reader may see the members, a number otherwise.
   final DecisionWaits waits;

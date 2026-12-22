@@ -108,6 +108,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns the caller''s own movement and the invoices it still pays, or a refusal about it'),
   ('vat_input_amounts(uuid,date,date)',
    'callable by the service role only'),
+  ('cancel_reservation(uuid)',
+   'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
   ('withdraw_payment_declaration(uuid)',
    'returns only the caller''s own events, none of a restricted type'),
   ('withdraw_event_v1(uuid,uuid,uuid)',

@@ -23210,6 +23210,7 @@
   "requestFigureShare": "{figure} del tempo pieno",
   "requestFiguresFrom": "{figures}, dal {date}",
   "requestIgnore": "Ignora",
+  "requestPersonAway": "La persona interessata al momento non è attiva. La richiesta attende che lo sia, o che la ritiri chi l'ha fatta.",
   "requestRuleStuck": "Con la sua regola, al momento nessuno può completarla.",
   "requestSince": "In attesa da: {when}",
   "requestWithdraw": "Ritira",
