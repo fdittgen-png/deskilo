@@ -13,7 +13,9 @@ import '../../features/money/providers/business_receivables_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
+import '../../features/money/providers/goods_delivery_providers.dart' show goodsDeliveryPortProvider;
 import '../../features/money/providers/line_price_provider.dart';
+import '../../features/money/providers/money_providers.dart' show goodsOnDeliveryProvider;
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
@@ -34,6 +36,7 @@ import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
+import 'data/money/demo_goods_delivery.dart' show demoDeliveriesSeeded, demoGoodsLeaveWithInvoice;
 import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
@@ -132,6 +135,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4623 — each space reads its own sales orders.
     customerOrderRepositoryProvider.overrideWith(
       (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))
+        // with deliveries switched off, an invoice takes the goods out itself
+        ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
+        // the seed's deliveries are part of what an order says was delivered
+        ..deliveriesSeeded = demoDeliveriesSeeded(ref.watch(goodsDeliveryPortProvider))
         ..linePrices = ref.watch(linePriceReaderProvider)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),

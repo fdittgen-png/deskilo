@@ -105,6 +105,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// What the space's deliveries took out of an order's lines; unset, nothing left yet.
   DemoDeliveredOf deliveredOf = (_, _) => const {};
 
+  /// What the space's seed still delivers: a read of the orders waits for it. Unset, nothing.
+  Future<void>? deliveriesSeeded;
+
   /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
   PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
 
@@ -130,11 +133,16 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// What the order [orderId] delivered and what is left: what its next delivery is held to.
-  OrderDelivery? deliveryOf(String workspaceId, String orderId) => _delivery(_find(workspaceId, orderId));
+  OrderDelivery? deliveryOf(String workspaceId, String orderId) =>
+      switch (_of(workspaceId).where((o) => o.id == orderId).firstOrNull) {
+        final o? => _delivery(o),
+        null => null,
+      };
 
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
     _check('backlog');
+    if (deliveriesSeeded case final seeded?) await seeded;
     return demoOrderBacklog([for (final o in _of(workspaceId)) (order: o, delivery: _delivery(o))]);
   }
 
@@ -292,6 +300,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     bool late = false,
   }) async {
     _check('orders');
+    if (deliveriesSeeded case final seeded?) await seeded;
     typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
     final shown = [for (final o in all) if (status == null || o.status == status) _view(o)];
@@ -310,6 +319,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<CustomerOrder> orderById(String workspaceId, String orderId) async {
     _check('order');
+    if (deliveriesSeeded case final seeded?) await seeded;
     return _view(_find(workspaceId, orderId));
   }
 

@@ -36,6 +36,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// What an order delivered and what is left, with the stops its next delivery is held to; unset, nothing is stopped.
   OrderDelivery? Function(String workspaceId, String orderId) orderDelivery = (_, _) => null;
+
+  /// What the Demo's seed still delivers; whoever says what is left waits for it.
+  Future<void> seeded = Future.value();
   final Map<String, DeliveryMade> _requests = {};
 
   /// What the deliveries of [invoiceId] took out of [lineId].
@@ -118,7 +121,6 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     final made = await deliveries(workspaceId, GoodsDeliverySource.order, orderId);
     final open = deliverableLines(goodsLinesOfQuote(entered), made);
     if (open.isEmpty || lines.isEmpty) throw _refused(DkCode.dkj02);
-    if (demoDeliveryStopped(orderDelivery(workspaceId, orderId), lines) case final code?) throw _refused(code);
     final sold = <({String itemId, ExactQuantity quantity})>[];
     for (final MapEntry(:key, :value) in lines.entries) {
       final line = open.where((l) => l.lineId == key).firstOrNull;
@@ -148,6 +150,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     }
     if (source == GoodsDeliverySource.order) {
+      if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines) case final code?) throw _refused(code);
       return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now());
     }
     final invoice = source == GoodsDeliverySource.invoice
@@ -202,6 +205,12 @@ DemoStandaloneInvoiceCommands demoDeliveringCommands(
   ..goodsOnDelivery = onDelivery
   ..namedTerms = namedTerms
   ..deliveredOf = demoGoodsDeliveryOf(money, () => goods, money.clock).deliveredOf;
+
+/// Whether an invoice takes the goods out itself: only while deliveries of their own are not [on].
+bool Function() demoGoodsLeaveWithInvoice({required bool on}) => () => !on;
+
+/// What the seed still delivers through [port]; null for a port of a test.
+Future<void>? demoDeliveriesSeeded(GoodsDeliveryPort port) => port is DemoGoodsDelivery ? port.seeded : null;
 
 /// The deliveries port of the open business: its money and the goods ledger it sells from.
 Override demoGoodsDeliveryPort(DemoMoney Function(Ref ref) money, DemoInvoiceGoods Function(Ref ref) goods) =>
