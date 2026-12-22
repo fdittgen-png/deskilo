@@ -192,7 +192,7 @@ $o$,
     and not (v_event.type = 'payment' and exists (
       select 1 from public.members m where m.id = v_event.subject_member_id and m.user_id is null));
 $n$);
-  if v_def is null then raise exception '1283: the respond_to_event anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1284: the respond_to_event anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -205,4 +205,4 @@ insert into public.export_tables (table_name, required_permission) values
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1283);
+select public.set_deskilo_schema_version(1284);
