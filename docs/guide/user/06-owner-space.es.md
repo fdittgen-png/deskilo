@@ -1894,7 +1894,8 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 1. Active **Sedes** en [Funciones](app:/features).
 2. Abra [Sedes](app:/settings/sites) y toque **Añadir una sede**.
-3. Rellene **Nombre de la sede**, **Calle**, **Código postal**, **Ciudad** y las plantas que le pertenecen.
+3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. Solo el nombre es obligatorio, y el país empieza con el suyo.
+4. Guarde y elija después las plantas que le pertenecen.
 
 **Conviene saber**
 

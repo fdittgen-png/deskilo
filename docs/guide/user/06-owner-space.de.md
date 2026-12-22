@@ -1894,7 +1894,8 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 1. Schalten Sie **Standorte** in [Funktionen](app:/features) ein.
 2. Öffnen Sie [Standorte](app:/settings/sites) und tippen Sie auf **Standort hinzufügen**.
-3. Füllen Sie **Name des Standorts**, **Straße**, **Postleitzahl**, **Ort** und die Etagen aus, die dazugehören.
+3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Nur der Name ist Pflicht, und das Land beginnt mit Ihrem eigenen.
+4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
 
 **Gut zu wissen**
 

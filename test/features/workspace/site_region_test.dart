@@ -20,9 +20,10 @@ const _brera = Site(
   countryCode: 'IT',
 );
 
-Future<List<SiteEditResult?>> _open(WidgetTester tester, Site site) async {
+/// Opens the dialog on [site], or on a new one, in an Italian workspace; what it closes with is in the list.
+Future<List<SiteEditResult?>> _open(WidgetTester tester, Site? site, {Size size = const Size(900, 1600)}) async {
   final results = <SiteEditResult?>[];
-  tester.view.physicalSize = const Size(900, 1600);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -116,5 +117,54 @@ void main() {
     await tester.pumpAndSettle();
     expect(again, isEmpty);
     expect(find.text('This is not in the list: pick one'), findsOneWidget);
+  });
+
+  testWidgets('a new site asks as a customer does, starts in the workspace\'s country and needs only its name', (
+    tester,
+  ) async {
+    final results = await _open(tester, null);
+    final labels = [
+      for (final field in tester.widgetList<TextField>(
+        find.descendant(of: find.byType(SiteEditDialog), matching: find.byType(TextField)),
+      ))
+        field.decoration?.labelText,
+    ];
+    expect(labels.take(6), ['VAT number', 'Site name', 'Street and number', 'Postal code', 'City', 'Country']);
+    expect(find.byKey(const ValueKey('site-delete')), findsNothing, reason: 'there is nothing to delete yet');
+
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    expect(results, isEmpty);
+    expect(find.text('A site needs a name.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('site-name')), 'Annexe');
+    await tester.pumpAndSettle();
+    expect(find.text('A site needs a name.'), findsNothing);
+    await tester.enterText(find.byKey(const ValueKey('site-vat')), 'IT01234567890');
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    final draft = results.single?.draft;
+    expect((draft?.name, draft?.vatId, draft?.countryCode), ('Annexe', 'IT01234567890', 'IT'));
+  });
+
+  testWidgets('the default site has no VAT number of its own: the business keeps it', (tester) async {
+    final results = await _open(tester, const Site(
+      id: 's0',
+      workspaceId: 'ws-1',
+      name: 'Milano',
+      countryCode: 'IT',
+      vatId: 'IT01234567890',
+      isDefault: true,
+    ));
+    expect(find.byKey(const ValueKey('site-vat')), findsNothing);
+    expect(find.byKey(const ValueKey('site-exemption')), findsNothing);
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    expect(results.single?.draft.vatId, 'IT01234567890', reason: 'what is stored stays');
+  });
+
+  testWidgets('the form fits a phone', (tester) async {
+    await _open(tester, _brera, size: const Size(360, 640));
+    expect(tester.takeException(), isNull);
   });
 }

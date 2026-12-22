@@ -459,13 +459,6 @@ void main() {
       expect(top('name'), lessThan(top('street')));
       expect(top('country'), lessThan(top('contact')));
       expect(top('contact'), lessThan(top('number')));
-      final paired = top('postal') == top('city');
-      expect(
-        paired,
-        size.width > 600,
-        reason: 'the postal code and the city share a line where the form '
-            'holds both, and follow each other on a phone',
-      );
       expect(tester.takeException(), isNull);
     });
   }

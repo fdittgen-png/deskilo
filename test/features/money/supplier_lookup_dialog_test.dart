@@ -125,7 +125,7 @@ void main() {
       await tester.tap(find.byKey(_add));
       await _settle(tester);
       expect(find.byKey(_findDetails), findsOneWidget);
-      expect(find.text('Rechercher la société'), findsOneWidget);
+      expect(find.text('Rechercher par numéro de TVA'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('supplier-name')),
         findsOneWidget,
@@ -339,7 +339,7 @@ void main() {
       await tester.enterText(find.byKey(_identifier), '11223344556');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pump();
-      expect(find.text("Choose the supplier's country."), findsOneWidget);
+      expect(find.text('Choose the country of the business.'), findsOneWidget);
       expect(world.lookups.requests, isEmpty);
 
       await tester.enterText(find.byKey(_identifier), 'FR11223344556');
