@@ -118,7 +118,8 @@ class RosterPlacePayment extends ConsumerWidget {
           OutlinedButton(
             key: ValueKey('roster-pay-$id-${a.id}'),
             onPressed: a.onSelected,
-            child: Text(a.label),
+            // several rows carry the same buttons: a screen reader hears whose each one is
+            child: Text(a.label, semanticsLabel: '${a.label}, ${place.person}'),
           ),
       ],
     );

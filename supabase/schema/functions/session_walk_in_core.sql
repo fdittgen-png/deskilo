@@ -36,7 +36,8 @@ begin
    where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = v_member
      and b.state in ('booked', 'held', 'attended', 'no_show');
   if v_b.id is null then
-    v_b := public.session_book_core(p_workspace_id, p_session_id, v_member, false, true, p_may_owe => true);
+    v_b := public.session_book_core(p_workspace_id, p_session_id, v_member, false, true,
+                                   p_may_owe => public.session_may_leave_open(p_workspace_id, v_member));
   end if;
   v_in := public.session_check_in_core(p_workspace_id, md5(p_request_id::text || ':in')::uuid, v_b.id, 'roster');
   return public.session_request_end(p_workspace_id, p_request_id, (v_in - 'replayed') || jsonb_build_object(

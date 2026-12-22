@@ -22,6 +22,7 @@ import 'package:deskilo/features/sessions/providers/session_roster_providers.dar
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -208,6 +209,19 @@ void main() {
     expect(find.textContaining('Pass'), findsNothing);
     expect(_key('roster-open-total'), findsNothing);
     expect(_key('roster-pay-more-${_bookingOf(s, 'walter')}'), findsNothing);
+  });
+
+  testWidgets('the buttons name the person to a screen reader, and work from the keyboard', (tester) async {
+    final handle = tester.ensureSemantics();
+    final s = await _pump(tester, size: _wide);
+    final walter = _bookingOf(s, 'walter');
+    expect(find.bySemanticsLabel('Charge this class, Walter Pohl'), findsOneWidget);
+    Focus.of(tester.element(find.text('Charge this class'))).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(_payment(tester, walter), startsWith('Charged · invoice'));
+    handle.dispose();
   });
 
   testWidgets('a business without passes charges the class, and is not told of a pass', (tester) async {

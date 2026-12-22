@@ -24,7 +24,7 @@ class _Port implements PlaceSettlementPort {
     sent.add('$bookingId ${how.wire} $requestId');
     final answer = answers.removeAt(0);
     if (answer is PlacePaidBy) return answer;
-    throw answer;
+    return Future.error(answer);
   }
 }
 
@@ -56,9 +56,9 @@ void main() {
   test('a place without payment facts is not a place that owes nothing', () {
     const base = {'booking_id': 'b', 'member_id': 'm', 'person': 'Ada', 'state': 'attended'};
     expect(RosterPlace.fromJson(base).payment, isNull);
-    final open = RosterPlace.fromJson({...base, 'open_minor': 2000, 'currency': 'EUR', 'paid_by': null, 'pass_held': true}).payment!;
+    final open = RosterPlace.fromJson(const {...base, 'open_minor': 2000, 'currency': 'EUR', 'paid_by': null, 'pass_held': true}).payment!;
     expect((open.openMinor, open.currency, open.paidBy, open.passHeld), (2000, 'EUR', null, true));
-    final paid = RosterPlace.fromJson({
+    final paid = RosterPlace.fromJson(const {
       ...base,
       'open_minor': null,
       'currency': 'EUR',
