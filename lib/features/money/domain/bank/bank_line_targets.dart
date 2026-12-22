@@ -210,6 +210,16 @@ class DeclaredPayment {
     );
   }
 
+  /// This payment with its customer shown as [payer].
+  DeclaredPayment withPayer(String payer) => DeclaredPayment(
+    id: id,
+    memberId: memberId,
+    payer: payer,
+    amountCents: amountCents,
+    paidOn: paidOn,
+    invoiceNumbers: invoiceNumbers,
+  );
+
   /// The payment's credit (ledger_entries.id).
   final String id;
   final String memberId;

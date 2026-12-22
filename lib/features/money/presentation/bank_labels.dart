@@ -55,7 +55,7 @@ String bankLineStatusLabel(
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
       // BK1 (#5213) -- attached to a payment a customer declared: who, and how many invoices it settled.
       BankLineStatus.recorded || BankLineStatus.matched when line.declaredPayment != null => l10n.bankLineDeclared(
-        _payerOf(line.declaredPayment!, names),
+        _payerOf(l10n, line.declaredPayment!, names),
         line.declaredPayment!.invoiceNumbers.length,
       ),
       // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
@@ -113,7 +113,8 @@ String _openLabel(AppLocalizations l10n, StoredBankLine line, String Function(in
 }
 
 /// BK1 (#5213) -- the customer who declared [p]: the server's name, else the member's.
-String _payerOf(DeclaredPayment p, Map<String, String> names) => p.payer.isEmpty ? (names[p.memberId] ?? '') : p.payer;
+String _payerOf(AppLocalizations l10n, DeclaredPayment p, Map<String, String> names) =>
+    customerNameText(l10n, p.payer.isEmpty ? names[p.memberId] : p.payer);
 
 /// The names the payment providers give themselves, in every language (as the event lines name them).
 const _payoutProviderNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 'PayPal'};
@@ -194,8 +195,8 @@ String bankCsvDateExample(BankCsvDatePattern p) => switch (p) {
   BankCsvDatePattern.monthDayYearSlash => '01/31/2026',
 };
 
-/// Who paid [line]: the name the lists show, which a recording hides, else the one the server wrote with the line; whoever
-/// has neither is said to have no name.
+/// Who paid [line]: the name the lists show, else the one the server wrote with the line; whoever has neither is said to
+/// have no name. A recording has replaced both before they come here.
 String bankPayerName(AppLocalizations l10n, StoredBankLine line, Map<String, String> names) {
   final shown = names[line.paymentMemberId] ?? '';
   return customerNameText(l10n, shown.trim().isEmpty ? line.paymentMemberName : shown);

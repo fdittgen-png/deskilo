@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Pro
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/unreadable_rows.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/settings/active_settings.dart';
 import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
@@ -18,6 +19,7 @@ import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import 'credit_providers.dart';
 import 'money_providers.dart';
+import 'recorded_bank_lines.dart';
 
 // Shared workspace context needed by bank report consumers.
 export '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
@@ -62,9 +64,15 @@ Future<List<StoredBankStatement>> bankStatements(Ref ref, String workspaceId) =>
     ref.watch(bankStatementRepositoryProvider).fetchStatements(workspaceId);
 
 /// The movements of one statement, in the file's order.
+///
+/// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+/// the repository and keeps the server's own words.
 @riverpod
-Future<List<StoredBankLine>> bankStatementLines(Ref ref, String statementId) =>
-    ref.watch(bankStatementRepositoryProvider).fetchLines(statementId);
+Future<List<StoredBankLine>> bankStatementLines(Ref ref, String statementId) async {
+  final recording = ref.watch(recordingPrivacyProvider);
+  final lines = await ref.watch(bankStatementRepositoryProvider).fetchLines(statementId);
+  return recording ? [for (final line in lines) recordingBankLine(line)] : lines;
+}
 
 /// The work list of one statement: its movements with what each may
 /// settle, matched once per load against the space's open invoices.
