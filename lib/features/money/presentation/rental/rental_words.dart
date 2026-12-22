@@ -5,13 +5,21 @@
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/codes/pg_code.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/rented_floor_refusal.dart';
 import '../../domain/space_rental.dart';
 
-/// The words of [refusal] for a rental or its prices.
-String rentalRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refusal.code) {
+/// The words of [refusal] for a rental of [place] (its name) or its prices; a day it names is written by [format].
+String rentalRefusalText(
+  AppLocalizations l10n,
+  Refusal refusal, {
+  required String place,
+  required AppFormat format,
+}) => switch (refusal.code) {
+  DkCode.dkk48 => _rentedFloorText(l10n, rentedFloorRefusalOf(refusal), place, format),
   DkCode.dkk38 => l10n.spaceRentalNoFee,
   DkCode.dkk39 => l10n.spaceRentalCustomerGone,
   DkCode.dkk40 => l10n.spaceRentalOff,
@@ -21,6 +29,18 @@ String rentalRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refu
   PgCode.exclusionViolation => l10n.spaceRentalTaken,
   _ => knownRefusalText(l10n, refusal) ?? l10n.bookChartRefused,
 };
+
+/// What a rented floor's [refusal] of [place] says; a rule this version does not know, or one without its day, is said in
+/// general: the business's own lease does not allow the rental.
+String _rentedFloorText(AppLocalizations l10n, RentedFloorRefusal? refusal, String place, AppFormat format) =>
+    switch (refusal) {
+      (rule: RentedFloorRule.wholeLevel, day: _) => l10n.spaceRentalFloorWhole,
+      (rule: RentedFloorRule.notLeased, day: _) => l10n.spaceRentalFloorNotLeased(place),
+      (rule: RentedFloorRule.notYetAvailable, :final day?) => l10n.spaceRentalLeaseStarts(place, format.isoDay(day)),
+      (rule: RentedFloorRule.noLongerAvailable, :final day?) => l10n.spaceRentalLeaseEnds(place, format.isoDay(day)),
+      (rule: RentedFloorRule.notOpenToCustomer, day: _) => l10n.spaceRentalRoomMembersOnly(place),
+      _ => l10n.spaceRentalLeaseRefuses(place),
+    };
 
 /// The name of one [unit].
 String priceUnitLabel(AppLocalizations l10n, PriceUnit unit) => switch (unit) {

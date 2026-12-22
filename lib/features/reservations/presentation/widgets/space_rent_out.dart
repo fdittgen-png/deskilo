@@ -28,12 +28,14 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/billing_customer.dart';
 import '../../../money/domain/price_units.dart';
+import '../../../money/domain/rented_floor_refusal.dart';
 import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../../money/providers/billing_customer_providers.dart';
 import '../../../money/providers/space_rental_providers.dart';
 import 'booking_range_text.dart';
 import 'booking_sheet.dart';
+import 'rent_out_help.dart';
 
 /// The business a place is in: its id, name, time zone and currency, and how it counts a length: its booking
 /// granularity (by its wire name) and its working day.
@@ -143,6 +145,9 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   /// The unit a length is chosen in; null: the time as picked.
   PriceUnit? _unit;
 
+  /// Whether the last answer was that the place's floor is rented and the place has no active lease.
+  bool _leaseMissing = false;
+
   int? get _units => _unit == null ? null : int.tryParse(_count.text.trim());
 
   /// Where the rental ends: as picked, or after the length chosen, by the business's own clock and rules.
@@ -163,6 +168,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
 
   Future<String?> _rent() async {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final customer = _customer!;
     final outcome = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
       requestId: _requestId,
@@ -173,6 +179,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       unit: _unit,
       units: _units,
     ));
+    final leaseMissing =
+        outcome is CommandRefused<SpaceRented> &&
+        rentedFloorRefusalOf(outcome.refusal)?.rule == RentedFloorRule.notLeased;
+    if (mounted) setState(() => _leaseMissing = leaseMissing);
     switch (outcome) {
       case CommandDone():
         final name = (ref.read(billingCustomersProvider(widget.business.id)).value ?? const <BillingParty>[]) // empty-ok: words the snack only
@@ -182,7 +192,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         if (mounted) AppSnack.success(context, l10n.spaceRentalDone(name ?? ''));
         return null;
       case CommandRefused(:final refusal):
-        return rentalRefusalText(l10n, refusal);
+        return rentalRefusalText(l10n, refusal, place: widget.title, format: format);
       case CommandHeld() || CommandUnreached():
         return l10n.bookChartRefused;
     }
@@ -211,17 +221,6 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         if (!c.archived) c,
     ];
     final end = _end();
-    final quote = end == null || !end.isAfter(widget.startsAt)
-        ? null
-        : ref.watch(
-            rentalQuoteProvider((
-              workspaceId: widget.business.id,
-              place: widget.place,
-              from: widget.startsAt,
-              to: end,
-              unit: _unit,
-            )),
-          );
     return AppFormSheet(
       title: l10n.spaceRentalTaskTitle(widget.title),
       submitLabel: l10n.spaceRentalRentOut,
@@ -282,15 +281,23 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
           ],
         ),
         const FormGap(),
-        Text(
-          switch (quote) {
-            null => l10n.spaceRentalNoFee,
-            AsyncValue(isLoading: true, hasValue: false) => '',
-            AsyncValue(:final value, hasValue: true) when value != null => _chargedText(l10n, money, value),
-            _ => l10n.spaceRentalNoFee,
-          },
-          key: const ValueKey('space-rent-out-quote'),
-        ),
+        // no count typed yet is no length to price: the count's own field says so when the rental is asked for
+        if (end != null && end.isAfter(widget.startsAt))
+          RentalPriceLine(
+            ask: (
+              workspaceId: widget.business.id,
+              place: widget.place,
+              from: widget.startsAt,
+              to: end,
+              unit: _unit,
+            ),
+            currency: widget.business.currency,
+            charged: (quote) => _chargedText(l10n, money, quote),
+          ),
+        if (_leaseMissing) ...[
+          const FormGap(),
+          RentedFloorActions(workspaceId: widget.business.id),
+        ],
       ],
     );
   }
