@@ -14,11 +14,15 @@
 //              test/a11y/ and test/ux/ (lint, tool, i18n, perf and anything a new
 //              root folder adds)
 //   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit) and
-//              test/app/desk_measures_test.dart (moved from core)
-//   money      test/features/money/ files named a..m
+//              test/app/desk_measures_test.dart (moved from core), except the
+//              desk page guards below
+//   money      test/features/money/ files named a..m, and the desk guards of the
+//              money pages (test/ux/desk_guard_money_pages*)
 //   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
 //              30-minute limit three times on 9 Dec 2026), test/a11y/ and
-//              test/app/shell/ (moved from core by measured weight)
+//              test/app/shell/ (moved from core by measured weight), and the desk
+//              guards of the other feature pages and the settings pages
+//              (test/ux/desk_guard_rest_pages*, desk_guard_settings_pages*)
 //   money2     test/features/money/ files named n..z, and me/ and auth/
 //   workspace  test/features/workspace/
 //   rest       the other feature folders (a new one lands here)

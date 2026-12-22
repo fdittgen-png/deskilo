@@ -129,6 +129,9 @@ const Set<String> validationRuleKeys = {
   'session_cancelled_late',
   'session_below_minimum',
   'session_pass_ending',
+  'session_request_accepted',
+  'session_request_declined',
+  'session_join_request',
 };
 
 /// The validation rule that applies when a type has none of its own.

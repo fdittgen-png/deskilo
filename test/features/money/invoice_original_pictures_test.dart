@@ -88,6 +88,7 @@ Future<void> _go(
         }),
       ],
       child: MaterialApp(
+        builder: sessionListened,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -108,10 +109,8 @@ Future<void> _go(
     ),
   );
   await tester.pump();
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(const ValueKey('go')));
-    await untilReal(() => done, what: 'the invoice document');
-  });
+  await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('go'))));
+  await untilRealAndPumped(tester, () => done, what: 'the invoice document');
 }
 
 void main() {

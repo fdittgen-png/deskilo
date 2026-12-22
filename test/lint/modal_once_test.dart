@@ -6,14 +6,29 @@
 // there only through openModal, so a repeated tap, a double click or a held
 // Enter answers the modal already open instead of pushing another. A dialog is opened with showAppDialog, a sheet with
 // showAppSheet (or showAppFormSheet, showTask), a picker with showAppDatePicker,
-// showAppDateRangePicker or showAppTimePicker. The count stays at zero.
+// showAppDateRangePicker or showAppTimePicker, a row's menu with RowMenu. The
+// count stays at zero. A popup route of the app's own, or one of Flutter's
+// built by hand, is a modal too: only the files of [_popupRoutes] have one.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 import 'literal_ratchet.dart' show codeLines;
 
 /// The files that may call a modal opener of Flutter, each only inside [openModal].
-const _gates = {'lib/core/ui/open_modal.dart', 'lib/core/ui/app_sheet.dart', 'lib/core/ui/app_date_picker.dart'};
+const _gates = {
+  'lib/core/ui/open_modal.dart',
+  'lib/core/ui/app_sheet.dart',
+  'lib/core/ui/app_date_picker.dart',
+  'lib/core/ui/kit/row_menu.dart',
+};
+
+/// The files that may declare or build a popup route, each with its reason;
+/// each must go through [openModal].
+const _popupRoutes = {
+  'lib/core/ui/adaptive/task_surface.dart':
+      'a task keeps one route while its container changes with the window; without a session key it opens through '
+      'the gate, with one the open task is returned',
+};
 
 /// The raw openers of a gate file not opened through openModal (on the line or the two above).
 List<String> ungated(List<String> lines) => [
@@ -24,8 +39,24 @@ List<String> ungated(List<String> lines) => [
 
 final _raw = RegExp(
   r'(?<![\w.])(showDialog|showModalBottomSheet|showGeneralDialog|showAdaptiveDialog|showCupertinoDialog|'
-  r'showCupertinoModalPopup|showDatePicker|showDateRangePicker|showTimePicker)(<[^>]*>)?\(',
+  r'showCupertinoModalPopup|showDatePicker|showDateRangePicker|showTimePicker|showMenu)'
+  // the bracket alone: a type argument may itself hold brackets or a record
+  r'\s*[<(]',
 );
+
+/// Flutter's popup routes, by name.
+const _popup =
+    'PopupRoute|RawDialogRoute|DialogRoute|ModalBottomSheetRoute|CupertinoDialogRoute|CupertinoModalPopupRoute';
+
+/// A class that is a popup route, or a call that builds one of Flutter's. A
+/// type test (`route is PopupRoute`) is neither.
+final _popupRoute = RegExp('\\bextends\\s+($_popup)\\b|(?<![\\w.])($_popup)(?:<.*>)?\\(');
+
+/// The popup routes declared or built in [lines], as `line: name`.
+List<String> popupRoutes(Iterable<String> lines) => [
+  for (final (i, line) in lines.indexed)
+    for (final m in _popupRoute.allMatches(line)) '${i + 1}: ${m.group(1) ?? m.group(2)}',
+];
 
 /// The raw modal openers called in [lines], as `line: name`.
 List<String> rawOpeners(Iterable<String> lines) => [
@@ -39,6 +70,34 @@ void main() {
     expect(rawOpeners(['showTimePicker(context: c, initialTime: t);']), ['1: showTimePicker']);
     expect(rawOpeners(['await showAppDialog<bool>(context: c, builder: b);']), isEmpty);
     expect(rawOpeners(['x.showDialog(c);']), isEmpty);
+    expect(rawOpeners(['showDialog<Map<String, int>>(context: c, builder: b);']), ['1: showDialog']);
+    expect(rawOpeners(['showDialog<({List<String> cards, bool standard})>(']), ['1: showDialog']);
+    expect(rawOpeners(['await showMenu<int>(context: c, items: i);']), ['1: showMenu']);
+  });
+
+  test('a planted popup route is found, declared or built; a type test is not', () {
+    expect(popupRoutes(['class _Mine<T> extends PopupRoute<T> {']), ['1: PopupRoute']);
+    expect(popupRoutes(['navigator.push(DialogRoute<Map<String, int>>(context: c, builder: b));']), ['1: DialogRoute']);
+    expect(popupRoutes(['return ModalBottomSheetRoute(builder: b);']), ['1: ModalBottomSheetRoute']);
+    expect(popupRoutes(['if (route is PopupRoute) return;', 'route is! RawDialogRoute);']), isEmpty);
+    expect(popupRoutes(['final List<PopupRoute<Object?>> _open = [];']), isEmpty);
+  });
+
+  test('no file but the listed ones has a popup route, and those go through openModal', () {
+    final code = {for (final f in handWrittenDartFiles('lib')) f.path.replaceAll(r'\', '/'): codeLines(f)};
+    expect(
+      [
+        for (final MapEntry(key: path, value: lines) in code.entries)
+          if (!_popupRoutes.containsKey(path))
+            for (final hit in popupRoutes(lines)) '$path:$hit',
+      ],
+      isEmpty,
+      reason: 'open a modal with showTask, showAppDialog or showAppSheet: a popup route pushed by hand opens twice',
+    );
+    for (final path in _popupRoutes.keys) {
+      expect(popupRoutes(code[path] ?? const []), isNotEmpty, reason: '$path has no popup route: remove its entry');
+      expect(code[path]!.any((l) => l.contains('openModal<')), isTrue, reason: '$path does not use the gate');
+    }
   });
 
   test('a gate file opens through openModal; a raw call outside it is found', () {

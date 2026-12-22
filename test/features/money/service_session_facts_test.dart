@@ -16,6 +16,8 @@ void main() {
       'offered_as': 'class', 'usual_capacity': 12, 'level': 'Beginners', 'room_kind': 'yoga', 'delivery': 'on_site',
       // #3637 -- a class keeps no appointment times of its own
       'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null, 'session_deposit_percent': null,
+      // a class with no way to join of its own follows the business
+      'session_join': null,
     });
   });
 
@@ -25,7 +27,8 @@ void main() {
     expect(facts.offered, isFalse);
     expect(const ServiceSessionFacts(level: 'x', usualCapacity: 3).toRow(),
         {'offered_as': null, 'usual_capacity': null, 'level': null, 'room_kind': null, 'delivery': null,
-         'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null, 'session_deposit_percent': null});
+         'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null, 'session_deposit_percent': null,
+         'session_join': null});
   });
 
   test('an offer or a delivery a newer server sends reads as unknown and is never written back', () {
@@ -55,5 +58,19 @@ void main() {
     expect(const AppointmentTimes(bufferAfter: 241).valid, isFalse);
     expect(const AppointmentTimes(step: 4).valid, isFalse);
     expect(AppointmentTimes.business.valid, isTrue);
+  });
+
+  // a class or a course is joined as the business sets it, by booking, or on request; an appointment always books
+  test('a class keeps its way to join; an appointment writes none; a way a newer server names is kept', () {
+    final klass = ServiceSessionFacts.fromRow(const {'offered_as': 'class', 'session_join': 'request'});
+    expect(klass.join, ServiceJoin.request);
+    expect(klass.toRow(), containsPair('session_join', 'request'));
+    final course = ServiceSessionFacts.fromRow(const {'offered_as': 'course', 'session_join': 'direct'});
+    expect(course.toRow(), containsPair('session_join', 'direct'));
+    final appointment = ServiceSessionFacts.fromRow(const {'offered_as': 'appointment', 'session_join': 'request'});
+    expect(appointment.toRow(), containsPair('session_join', null), reason: 'an appointment is a time picked, never requested');
+    final newer = ServiceSessionFacts.fromRow(const {'offered_as': 'class', 'session_join': 'invitation'});
+    expect(newer.join, ServiceJoin.unknown);
+    expect(newer.toRow().containsKey('session_join'), isFalse);
   });
 }

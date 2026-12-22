@@ -7,10 +7,15 @@
 // form from a one-line field, Ctrl+Enter any form, never a multi-line
 // field's Return or a word being composed; Escape asks before a changed task
 // is dropped and closes an unchanged one at once.
+import 'dart:async';
+
 import 'package:deskilo/core/ui/adaptive/task_surface.dart';
+import 'package:deskilo/core/ui/app_date_picker.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/core/ui/help_row.dart';
 import 'package:deskilo/core/ui/master_data_field.dart';
+import 'package:deskilo/core/ui/open_modal.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -121,7 +126,204 @@ Future<void> _ctrlEnter(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// A page whose one button, focused, runs [onPressed] with the button's context.
+Future<_Probe> _openerPage(WidgetTester tester, void Function(BuildContext context) onPressed) async {
+  _window(tester, _desk);
+  final probe = _Probe();
+  await tester.pumpWidget(
+    MaterialApp(
+      navigatorObservers: [_RouteCounter(probe)],
+      home: Scaffold(
+        body: Builder(
+          builder: (context) =>
+              TextButton(autofocus: true, onPressed: () => onPressed(context), child: const Text('open')),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  return probe;
+}
+
+/// Lets a route come in or go: longer than any of their transitions.
+Future<void> _settle(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump();
+}
+
+/// A task body with one button, [label], that runs [onPressed].
+Widget _body(String label, void Function(BuildContext context) onPressed) => Material(
+  child: Builder(
+    builder: (context) => TextButton(onPressed: () => onPressed(context), child: Text(label)),
+  ),
+);
+
+/// Runs the button [label]'s action twice at once, as a screen reader or a
+/// shortcut can: Flutter drops a second pointer itself while a route comes in.
+void _pressTwice(WidgetTester tester, String label) {
+  final press = tester.widget<TextButton>(find.widgetWithText(TextButton, label)).onPressed!;
+  press();
+  press();
+}
+
+/// The ways to ask twice for the same task before a frame is drawn.
+final _twice = <String, Future<void> Function(WidgetTester)>{
+  'two activations': (t) async => _pressTwice(t, 'open'),
+  'two taps': (t) async {
+    await t.tap(find.text('open'));
+    await t.tap(find.text('open'));
+  },
+  'two clicks': (t) async {
+    for (var i = 0; i < 2; i++) {
+      final mouse = await t.startGesture(t.getCenter(find.text('open')), kind: PointerDeviceKind.mouse);
+      await mouse.up();
+    }
+  },
+  'a held Enter': (t) async {
+    await t.sendKeyDownEvent(LogicalKeyboardKey.enter);
+    await t.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.enter);
+  },
+};
+
 void main() {
+  group('a task opens once', () {
+    for (final MapEntry(key: way, value: ask) in _twice.entries) {
+      testWidgets('$way: one task, its answer heard once, and it opens again', (tester) async {
+        var asked = 0;
+        final answers = <bool?>[];
+        final probe = await _openerPage(tester, (context) async {
+          asked++;
+          answers.add(
+            await showTask<bool>(
+              context,
+              size: TaskSize.standard,
+              builder: (_) => _body('yes', (context) => Navigator.of(context).pop(true)),
+            ),
+          );
+        });
+        await ask(tester);
+        await _settle(tester);
+        // a second tap or click may be dropped before it reaches the opener; the others must reach it
+        expect(asked, way == 'two taps' || way == 'two clicks' ? greaterThanOrEqualTo(1) : 2);
+        expect(probe.routes, hasLength(2));
+        expect(answers, isEmpty);
+        await tester.tap(find.text('yes'));
+        await _settle(tester);
+        expect(probe.routes, hasLength(1));
+        // one submit authorises one save: the repeat hears a cancelled task
+        expect(answers, unorderedEquals([true, for (var i = 1; i < asked; i++) null]));
+
+        await tester.tap(find.text('open'));
+        await _settle(tester);
+        expect(probe.routes, hasLength(2));
+      });
+    }
+
+    testWidgets('a form sheet asked for twice opens once', (tester) async {
+      final probe = await _openerPage(
+        tester,
+        (context) => unawaited(
+          showAppFormSheet(
+            context,
+            AppFormSheet(
+              title: 'New thing',
+              submitLabel: 'Save',
+              onSubmit: () async => null,
+              builder: (context, refresh) => const [],
+            ),
+          ),
+        ),
+      );
+      _pressTwice(tester, 'open');
+      await _settle(tester);
+      expect(find.byType(AppFormSheet), findsOneWidget);
+      expect(probe.routes, hasLength(2));
+    });
+
+    testWidgets('a date picker, a confirmation and a second task open from inside a task, each once', (tester) async {
+      // the page's context, as a sheet that closes over it uses it: the hardest to tell from a repeat
+      late BuildContext page;
+      final inside = <String, void Function()>{
+        'date': () => unawaited(
+          showAppDatePicker(
+            context: page,
+            initialDate: DateTime(2026, 5, 4),
+            firstDate: DateTime(2026),
+            lastDate: DateTime(2027),
+          ),
+        ),
+        'confirm': () => unawaited(
+          showAppDialog<bool>(context: page, builder: (_) => const AlertDialog(title: Text('Sure?'))),
+        ),
+        'task': () => unawaited(
+          showTask<void>(page, size: TaskSize.short, builder: (_) => _body('second', (_) {})),
+        ),
+      };
+      final probe = await _openerPage(tester, (context) {
+        page = context;
+        unawaited(
+          showTask<void>(
+            context,
+            size: TaskSize.standard,
+            builder: (_) => Material(
+              child: Column(
+                children: [
+                  for (final MapEntry(:key, :value) in inside.entries)
+                    TextButton(onPressed: value, child: Text(key)),
+                ],
+              ),
+            ),
+          ),
+        );
+      });
+      await tester.tap(find.text('open'));
+      await _settle(tester);
+      for (final name in inside.keys) {
+        _pressTwice(tester, name);
+        await _settle(tester);
+        expect(probe.routes, hasLength(3), reason: name);
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await _settle(tester);
+        expect(probe.routes, hasLength(2), reason: name);
+      }
+    });
+
+    testWidgets('a task that closes itself and opens the next in one step gets the next', (tester) async {
+      await _openerPage(tester, (page) {
+        unawaited(
+          showTask<void>(
+            page,
+            size: TaskSize.standard,
+            builder: (_) => _body('next', (context) {
+              Navigator.of(context).pop();
+              unawaited(showTask<void>(page, size: TaskSize.standard, builder: (_) => _body('second', (_) {})));
+            }),
+          ),
+        );
+      });
+      await tester.tap(find.text('open'));
+      await _settle(tester);
+      await tester.tap(find.text('next'));
+      await _settle(tester);
+      expect(find.text('next'), findsNothing);
+      expect(find.text('second'), findsOneWidget);
+    });
+
+    testWidgets('two openers asked in one frame open two tasks', (tester) async {
+      final probe = await _openerPage(tester, (context) {
+        // the button's context and the page's own are two openers
+        for (final opener in [context, Scaffold.of(context).context]) {
+          unawaited(showTask<void>(opener, size: TaskSize.standard, builder: (_) => _body('task', (_) {})));
+        }
+      });
+      await tester.tap(find.text('open'));
+      await _settle(tester);
+      expect(probe.routes, hasLength(3));
+    });
+  });
+
   group('the container follows the window class', () {
     for (final (size, window, shown, bound) in [
       (TaskSize.short, _phone, _sheet, _phone.width),
