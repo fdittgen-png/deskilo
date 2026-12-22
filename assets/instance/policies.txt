@@ -208,6 +208,7 @@ public.credit_products.mcp_delegated_deny
 public.currency_reference.currency_reference_select
 public.currency_reference.mcp_delegated_deny
 public.currency_reference.personal_native_session
+public.customer_addresses.mcp_delegated_deny
 public.customer_contacts.customer_contacts_select
 public.customer_contacts.mcp_delegated_deny
 public.customer_groups.mcp_delegated_deny
