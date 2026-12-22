@@ -3269,13 +3269,14 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 **Steps**
 
 1. Open **Invoices** and choose **A customer invoice without a month**.
-2. Choose the customer, then the service date and the due date.
+2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
 3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
 **Good to know**
 
+- The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
