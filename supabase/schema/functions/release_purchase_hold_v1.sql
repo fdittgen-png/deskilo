@@ -13,6 +13,8 @@ declare
   o public.purchase_obligations;
   d public.purchase_documents;
   v_result jsonb;
+  v_rule text;
+  v_gross bigint;
 begin
   v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
     'releasing a held payable is not available', 'releasing a held payable is not available');
@@ -38,18 +40,24 @@ begin
   if o.revision <> coalesce(p_revision, 0) then
     raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', o.revision)::text;
   end if;
-  -- four eyes, as decide_purchase_v1: the person who captured or sent the bill does not release it, unless its gross
-  -- is below purchase.single_approval_below_units
+  -- four eyes, as decide_purchase_v1: whoever captured or sent the bill releases it only below the amount the business
+  -- allows, or while nobody else may
   select * into d from public.purchase_documents where id = o.purchase_id and workspace_id = p_workspace_id;
-  if (d.submitter_member_id = v_me or d.submitted_by_member_id = v_me)
-     and not ((select coalesce(sum(l.gross_cents), 0) from public.purchase_lines l where l.purchase_id = d.id)
-              < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100) then
-    perform public.refuse('DKX11', '{"problem": "self"}'::jsonb, 'another person releases a bill you submitted');
+  if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
+    select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person releases a bill you submitted');
+    end if;
   end if;
   update public.purchase_obligations
      set state = 'open', release_reason = left(btrim(p_reason), 300), released_by_member_id = v_me,
          released_at = now(), revision = revision + 1
    where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'hold_released', v_gross, d.currency, d.id);
+  end if;
   select jsonb_build_object('obligation', public.purchase_obligation_json(po)) into v_result
     from public.purchase_obligations po where po.id = o.id;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'release_hold', v_digest, v_result);

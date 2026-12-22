@@ -18,5 +18,13 @@
   "purchaseOrderReceiveArrived": "Angekommen",
   "purchaseOrderReceiveRejected": "Abgelehnt",
   "purchaseOrderReceiveAccepted": "{accepted} angenommen",
-  "purchaseOrderReceiveRejectedTooMany": "Mehr abgelehnt als angekommen"
+  "purchaseOrderReceiveRejectedTooMany": "Mehr abgelehnt als angekommen",
+  "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
+  "purchaseOrderDraftUndated": "Entwurf · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
+  "purchaseOrderNoDay": "kein Tag angegeben",
+  "purchaseOrderColumnOrdered": "Bestellt",
+  "purchaseOrderColumnReceived": "Erhalten",
+  "purchaseOrderColumnInStock": "Im Lager",
+  "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnTotal": "Summe vor MwSt."
 }

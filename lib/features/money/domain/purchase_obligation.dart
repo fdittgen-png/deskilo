@@ -118,13 +118,15 @@ class PurchaseObligation {
     this.paidCents = 0,
     this.revision = 1,
     this.mine = false,
+    ObligationOwn? own,
     this.creditorName,
     this.allocations = const [],
     this.state = ObligationState.open,
     this.dueOn,
     this.appliedInvoice,
     this.hold = const ObligationHold(),
-  });
+    // a claim of the reader with nothing said about it is another person's to settle
+  }) : own = own ?? (mine ? const ObligationOwn() : null);
 
   factory PurchaseObligation.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'purchase obligation');
@@ -143,6 +145,10 @@ class PurchaseObligation {
       paidCents: r.integer('paid_cents'),
       revision: r.integer('revision'),
       mine: r.boolOr('mine', fallback: false),
+      own: switch (r.objectOrNull('own')) {
+        final own? => ObligationOwn.fromJson(own),
+        null => null,
+      },
       creditorName: r.stringOrNull('creditor_name'),
       allocations: [
         for (final a in r.list('allocations')) SettlementAllocation.fromJson(a),
@@ -177,9 +183,21 @@ class PurchaseObligation {
   /// The version a payment is recorded against; a stale one is refused.
   final int revision;
 
-  /// The signed-in person is the creditor (they cannot record their own
-  /// payment).
+  /// The signed-in person is the creditor.
   final bool mine;
+
+  /// Set when the next step on it is a decision on what is the reader's own: whether they may take it, or for whom it
+  /// waits. Null: any person with the right takes it.
+  final ObligationOwn? own;
+
+  /// The reader may take the next step (a payment, or the release of a held one) as far as it is their own.
+  bool get stepAllowed => own == null || own!.rule != null;
+
+  /// The reader may set it off against an invoice as far as it is their own.
+  bool get offsetAllowed => own == null || own!.offsetRule != null;
+
+  /// The reader may reverse a payment recorded on it: only a claim owed to them is their own there.
+  bool get reversalAllowed => !mine || stepAllowed;
 
   /// A supplier creditor's name (a member's is read from the members).
   final String? creditorName;

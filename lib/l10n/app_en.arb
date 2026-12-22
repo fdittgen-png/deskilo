@@ -15838,6 +15838,69 @@
   "@datevVoucherLinks": {
     "description": "DATEV export dialog (#2375): include the invoice PDFs, linked from each row"
   },
+  "decideAllowLimit": "Allow yourself up to an amount",
+  "@decideAllowLimit": {
+    "description": "Opens the amount below which one person decides their own"
+  },
+  "decideAloneAction": "{action} (you are the only one who can)",
+  "@decideAloneAction": {
+    "description": "A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "decideHistoryLine": "{what} · {amount}",
+  "@decideHistoryLine": {
+    "description": "What was decided alone, for how much (amount arrives formatted)",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "decideHistoryTitle": "Decided by the only person who could",
+  "@decideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document"
+  },
+  "decideNobody": "Nobody can decide this at the moment. The owner gives the right under Roles.",
+  "@decideNobody": {
+    "description": "No member holds the right"
+  },
+  "decidePeopleAnd": "{names} and {count, plural, one{1 more person} other{{count} more people}}",
+  "@decidePeopleAnd": {
+    "description": "Names, and how many more people",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decidePeopleUnnamed": "{count, plural, one{1 other person} other{{count} other people}}",
+  "@decidePeopleUnnamed": {
+    "description": "People without a name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decideWaitingFor": "Waiting for: {who}",
+  "@decideWaitingFor": {
+    "description": "For whom a decision waits",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "decisionSurfaceEmpty": "Nothing needs you",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -21108,6 +21171,21 @@
       }
     }
   },
+  "eventSoleDecision": "{actor} decided as the only person who could: {what} · {amount}",
+  "@eventSoleDecision": {
+    "description": "Line of that event (amount arrives formatted)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "eventSourceNotFound": "No purchase document was filed for this request, or you may not see it.",
   "@eventSourceNotFound": {
     "description": "#2573 open the purchase an expense request was filed as"
@@ -21384,6 +21462,10 @@
   "eventTypeSettlementReview": "Settlement to review",
   "@eventTypeSettlementReview": {
     "description": "#3510 the alert that a settlement report waits for review"
+  },
+  "eventTypeSoleDecision": "Decided alone",
+  "@eventTypeSoleDecision": {
+    "description": "Event type: a decision on one's own by the only person who can"
   },
   "eventTypeSpaceReservation": "Whole-space reservations",
   "@eventTypeSpaceReservation": {
@@ -48663,9 +48745,56 @@
   "@purchaseOrderCancelReason": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderColumnInStock": "In stock",
+  "@purchaseOrderColumnInStock": {
+    "description": "Column of an order's lines: the quantity put away into stock"
+  },
+  "purchaseOrderColumnOrdered": "Ordered",
+  "@purchaseOrderColumnOrdered": {
+    "description": "Column of an order's lines: the quantity ordered"
+  },
+  "purchaseOrderColumnPrice": "Price before VAT",
+  "@purchaseOrderColumnPrice": {
+    "description": "Column of an order's lines: the price of one unit before VAT"
+  },
+  "purchaseOrderColumnReceived": "Received",
+  "@purchaseOrderColumnReceived": {
+    "description": "Column of an order's lines: the quantity accepted so far"
+  },
+  "purchaseOrderColumnTotal": "Total before VAT",
+  "@purchaseOrderColumnTotal": {
+    "description": "Column of an order's lines: the total of the line before VAT"
+  },
   "purchaseOrderDescription": "What is ordered",
   "@purchaseOrderDescription": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderDraftOf": "Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftOf": {
+    "description": "What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderDraftUndated": "Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftUndated": {
+    "description": "The same for a draft whose day is not known",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderEdit": "Edit the order",
   "@purchaseOrderEdit": {
@@ -48707,15 +48836,6 @@
         "type": "String"
       },
       "ordered": {
-        "type": "String"
-      }
-    }
-  },
-  "purchaseOrderLineRejected": "{rejected} rejected",
-  "@purchaseOrderLineRejected": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "rejected": {
         "type": "String"
       }
     }
@@ -48794,6 +48914,10 @@
   "purchaseOrderNew": "New order",
   "@purchaseOrderNew": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderNoDay": "no day given",
+  "@purchaseOrderNoDay": {
+    "description": "Stands after Expected delivery when the order names no day"
   },
   "purchaseOrderNote": "Note to the supplier",
   "@purchaseOrderNote": {
@@ -49231,11 +49355,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.",
+  "purchasesCreditRefused": "It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.",
+  "purchasesDecisionRefused": "It was not recorded. The bill changed meanwhile, or another person has to decide it.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -51210,6 +51334,19 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.",
+  "@refusalDecideOwn": {
+    "description": "A decision on one's own refused, nobody named"
+  },
+  "refusalDecideOwnWho": "Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.",
+  "@refusalDecideOwnWho": {
+    "description": "A decision on one's own refused, with who can take it",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "refusalExpenseCategory": "This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -51264,10 +51401,6 @@
   },
   "refusalPayableRelease": "The held bill was not released: say why it may be paid.",
   "@refusalPayableRelease": {
-    "description": "#4968 purchase controls"
-  },
-  "refusalPayableReleaseSelf": "Another person releases a held bill you captured or sent for approval.",
-  "@refusalPayableReleaseSelf": {
     "description": "#4968 purchase controls"
   },
   "refusalPaymentTermProfile": "This payment-term profile cannot be used: pick an active one of the business.",
@@ -59412,7 +59545,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Bills of the space's supplier below this amount may be approved by the person who drafted or sent them, if that person may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.",
+  "settingHintPurchaseSingleApproval": "Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business's own currency are measured. 0 keeps the rule that another person decides. Rejecting one's own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -60185,7 +60318,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Bills one person may approve below (currency units)",
+  "settingLabelPurchaseSingleApproval": "Amount below which one person may decide their own bills and reimbursements (currency units)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -63845,6 +63978,15 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}",
+  "@soleDecisionWhat": {
+    "description": "What was decided alone",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "spaceAlreadyCheckedInHere": "You are already checked in here. Choose Check out to leave the seat.",
   "@spaceAlreadyCheckedInHere": {
     "description": "Shown as the text in space act sheet (reservations), and 1 other place."
@@ -65914,7 +66056,7 @@
   "@stockGoodsMore": {
     "description": "#4173 the goods put away against a document"
   },
-  "stockGoodsNone": "No goods are linked to it (nothing is recorded, which is not the same as none).",
+  "stockGoodsNone": "No goods put away are recorded for it.",
   "@stockGoodsNone": {
     "description": "#4173 the goods put away against a document"
   },
@@ -65940,6 +66082,18 @@
   "stockGoodsUnavailable": "The goods are not shown to you.",
   "@stockGoodsUnavailable": {
     "description": "#4173 the goods put away against a document"
+  },
+  "stockInStockAs": "{entered} ({stored})",
+  "@stockInStockAs": {
+    "description": "A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit",
+    "placeholders": {
+      "entered": {
+        "type": "String"
+      },
+      "stored": {
+        "type": "String"
+      }
+    }
   },
   "stockItemAddButton": "Add an item",
   "@stockItemAddButton": {
@@ -66346,6 +66500,10 @@
   "@stockNoLot": {
     "description": "#4161 an on-hand row with no lot"
   },
+  "stockOrderNothingInStock": "Nothing of this order is in stock.",
+  "@stockOrderNothingInStock": {
+    "description": "On a purchase order none of whose goods were put away"
+  },
   "stockPlaceActive": "In use",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -66608,9 +66766,14 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Put away what remains",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
+  "stockPutAwayRemainingOf": "Put away what remains of {day}",
+  "@stockPutAwayRemainingOf": {
+    "description": "Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayTagAllRead": "{needed, plural, one{The {needed} piece of this line already has a tag.} other{All {needed} pieces of this line already have a tag.}}",
   "@stockPutAwayTagAllRead": {

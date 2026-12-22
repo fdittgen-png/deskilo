@@ -8,6 +8,7 @@ import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
+import 'own_decision_words.dart';
 
 /// Registers the bank's and the accounting connection's words.
 void registerMoneyRefusals() => FeatureRefusals.register(_moneyWords);
@@ -57,9 +58,9 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
 String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
-  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details).release) {
-    PayableReleaseProblem.self => l10n.refusalPayableReleaseSelf,
-    PayableReleaseProblem.other => l10n.refusalPayableRelease,
+  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details)) {
+    (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits),
+    _ => l10n.refusalPayableRelease,
   },
   DkCode.dkx12 => _receiptLineWords(l10n, purchaseRefusalDetailFromJson(details)),
   // #5203 (1216): a contract the business pays itself, a value of it refused (the detail names the field).

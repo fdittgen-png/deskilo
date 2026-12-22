@@ -18223,6 +18223,54 @@ abstract class AppLocalizations {
   /// **'Include the invoice PDFs and link them from each row (Beleglink)'**
   String get datevVoucherLinks;
 
+  /// Opens the amount below which one person decides their own
+  ///
+  /// In en, this message translates to:
+  /// **'Allow yourself up to an amount'**
+  String get decideAllowLimit;
+
+  /// A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} (you are the only one who can)'**
+  String decideAloneAction(String action);
+
+  /// What was decided alone, for how much (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {amount}'**
+  String decideHistoryLine(String what, String amount);
+
+  /// Heading of the decisions taken alone on a document
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by the only person who could'**
+  String get decideHistoryTitle;
+
+  /// No member holds the right
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can decide this at the moment. The owner gives the right under Roles.'**
+  String get decideNobody;
+
+  /// Names, and how many more people
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count, plural, one{1 more person} other{{count} more people}}'**
+  String decidePeopleAnd(String names, int count);
+
+  /// People without a name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 other person} other{{count} other people}}'**
+  String decidePeopleUnnamed(int count);
+
+  /// For whom a decision waits
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who}'**
+  String decideWaitingFor(String who);
+
   /// #1247: decisionSurfaceEmpty
   ///
   /// In en, this message translates to:
@@ -24379,6 +24427,12 @@ abstract class AppLocalizations {
   /// **'{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.'**
   String eventSettlementReview(String settlement, String reason);
 
+  /// Line of that event (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what} · {amount}'**
+  String eventSoleDecision(String actor, String what, String amount);
+
   /// #2573 open the purchase an expense request was filed as
   ///
   /// In en, this message translates to:
@@ -24744,6 +24798,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settlement to review'**
   String get eventTypeSettlementReview;
+
+  /// Event type: a decision on one's own by the only person who can
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get eventTypeSoleDecision;
 
   /// Event/validation domain: whole desk/office/level reservations (0059)
   ///
@@ -57747,11 +57807,53 @@ abstract class AppLocalizations {
   /// **'Why is it cancelled?'**
   String get purchaseOrderCancelReason;
 
+  /// Column of an order's lines: the quantity put away into stock
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get purchaseOrderColumnInStock;
+
+  /// Column of an order's lines: the quantity ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get purchaseOrderColumnOrdered;
+
+  /// Column of an order's lines: the price of one unit before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get purchaseOrderColumnPrice;
+
+  /// Column of an order's lines: the quantity accepted so far
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get purchaseOrderColumnReceived;
+
+  /// Column of an order's lines: the total of the line before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get purchaseOrderColumnTotal;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'What is ordered'**
   String get purchaseOrderDescription;
+
+  /// What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43
+  ///
+  /// In en, this message translates to:
+  /// **'Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftOf(String day, int lines, String total);
+
+  /// The same for a draft whose day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftUndated(int lines, String total);
 
   /// #3307 purchase orders
   ///
@@ -57798,12 +57900,6 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'{rejected} rejected'**
-  String purchaseOrderLineRejected(String rejected);
 
   /// #3307 purchase order e-mail
   ///
@@ -57892,6 +57988,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get purchaseOrderNew;
+
+  /// Stands after Expected delivery when the order names no day
+  ///
+  /// In en, this message translates to:
+  /// **'no day given'**
+  String get purchaseOrderNoDay;
 
   /// #3307 purchase orders
   ///
@@ -58400,13 +58502,13 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
   ///
   /// In en, this message translates to:
-  /// **'It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.'**
+  /// **'It was not recorded. The bill changed meanwhile, or another person has to decide it.'**
   String get purchasesDecisionRefused;
 
   /// #2573 purchases
@@ -60947,6 +61049,18 @@ abstract class AppLocalizations {
   /// **'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.'**
   String get refusalCurrencyWithdrawn;
 
+  /// A decision on one's own refused, nobody named
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.'**
+  String get refusalDecideOwn;
+
+  /// A decision on one's own refused, with who can take it
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
+  String refusalDecideOwnWho(String who);
+
   /// #4512 expense categories: refusalExpenseCategory
   ///
   /// In en, this message translates to:
@@ -61006,12 +61120,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The held bill was not released: say why it may be paid.'**
   String get refusalPayableRelease;
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Another person releases a held bill you captured or sent for approval.'**
-  String get refusalPayableReleaseSelf;
 
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
@@ -70925,7 +71033,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills of the space\'s supplier below this amount may be approved by the person who drafted or sent them, if that person may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.'**
+  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -72077,7 +72185,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills one person may approve below (currency units)'**
+  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -76705,6 +76813,12 @@ abstract class AppLocalizations {
   /// **'Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.'**
   String smallBusinessPassedNextYear(String turnover, String limit);
 
+  /// What was decided alone
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  String soleDecisionWhat(String what);
+
   /// Shown as the text in space act sheet (reservations), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -79204,7 +79318,7 @@ abstract class AppLocalizations {
   /// #4173 the goods put away against a document
   ///
   /// In en, this message translates to:
-  /// **'No goods are linked to it (nothing is recorded, which is not the same as none).'**
+  /// **'No goods put away are recorded for it.'**
   String get stockGoodsNone;
 
   /// #4173 the goods put away against a document
@@ -79224,6 +79338,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods are not shown to you.'**
   String get stockGoodsUnavailable;
+
+  /// A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} ({stored})'**
+  String stockInStockAs(String entered, String stored);
 
   /// #4350 adding an item, and the first-run stock page
   ///
@@ -79795,6 +79915,12 @@ abstract class AppLocalizations {
   /// **'No lot'**
   String get stockNoLot;
 
+  /// On a purchase order none of whose goods were put away
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this order is in stock.'**
+  String get stockOrderNothingInStock;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -80125,11 +80251,11 @@ abstract class AppLocalizations {
   /// **'Quantity to put away ({unit})'**
   String stockPutAwayQuantity(String unit);
 
-  /// #4171 receiving into stock: a label or message
+  /// Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived
   ///
   /// In en, this message translates to:
-  /// **'Put away what remains'**
-  String get stockPutAwayRemaining;
+  /// **'Put away what remains of {day}'**
+  String stockPutAwayRemainingOf(String day);
 
   /// #4379 G13b put-away by piece
   ///

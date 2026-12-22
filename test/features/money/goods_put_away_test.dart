@@ -18,10 +18,12 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo/features/stock/presentation/order_goods.dart';
 import 'package:deskilo/features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -204,6 +206,28 @@ class _BrokenRead extends DemoStockReceivingCommands {
   }
 }
 
+/// Beans that arrived as two boxes and are kept by the kilo.
+class _InBoxes extends DemoStockReceivingCommands {
+  _InBoxes(_World w) : super('ws-1', w.repo, w.config, w.ledger);
+
+  @override
+  Future<List<ReceiptAllocation>> allocationsOfOrder(String workspaceId, String orderId) async => [
+    ReceiptAllocation(
+      id: 'a',
+      receiptLineId: 'l',
+      itemId: 'demo-item-beans',
+      variantId: null,
+      lotId: 'lot',
+      locationId: 'place',
+      movementId: 'm',
+      enteredQuantity: ExactQuantity.parse('2'),
+      inventoryQuantity: ExactQuantity.parse('12'),
+      lineNo: 1,
+      enteredUnit: 'box',
+    ),
+  ];
+}
+
 Future<void> _openWith(WidgetTester tester, _World w, Size size, StockReceivingCommands receiving) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -214,7 +238,37 @@ Future<void> _openWith(WidgetTester tester, _World w, Size size, StockReceivingC
   await _settle(tester);
 }
 
+/// What the page says of line [line] of the order, [text] by itself.
+Finder _ofLine(int line, String text) =>
+    find.descendant(of: find.byKey(ValueKey('purchase-order-line-2026-0001-$line')), matching: find.text(text));
+
+/// The quantity in stock of line [line], when it reads [text].
+Finder _inStock(int line, String text) =>
+    find.descendant(of: find.byKey(ValueKey('purchase-order-goods-2026-0001-$line')), matching: find.text(text));
+
 void main() {
+  testWidgets('on a page of its own the lines are one table: each heading once, the goods in stock in their row', (tester) async {
+    final w = await _world();
+    await _open(tester, w, const Size(900, 1400), _buyer);
+    await _tap(tester, 'purchase-order-receive-2026-0001');
+    await _tap(tester, 'purchase-order-receive-confirm');
+    for (final heading in [
+      _en.expenseSupplyItem,
+      _en.purchaseOrderColumnOrdered,
+      _en.purchaseOrderColumnReceived,
+      _en.purchaseOrderReceiveRejected,
+      _en.purchaseOrderColumnInStock,
+      _en.purchaseOrderColumnPrice,
+      _en.purchaseOrderColumnTotal,
+    ]) {
+      final lines = find.byKey(const ValueKey('purchase-order-lines-2026-0001'));
+      expect(find.descendant(of: lines, matching: find.text(heading)), findsOneWidget, reason: heading);
+    }
+    expect(_inStock(1, '40 kg'), findsOneWidget);
+    expect(_ofLine(2, '–'), findsOneWidget, reason: 'paper towels are not stock');
+    expect(tester.takeException(), isNull);
+  });
+
   for (final (name, size) in [('phone', const Size(390, 2400)), ('desk', const Size(1440, 2400))]) {
     group('on a $name', () {
       testWidgets('a partial delivery is recorded and put away in one go; the free-text line is named, not dropped', (tester) async {
@@ -230,8 +284,11 @@ void main() {
         expect(receipt.lines, {1: ExactQuantity.parse('20')}, reason: 'the delivery was recorded');
         final rows = await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id);
         expect(rows.map((a) => (a.lineNo, a.enteredQuantity.text, a.enteredUnit)), [(1, '20', 'kg')]);
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
-        expect(find.textContaining('Coffee beans: 20 kg of 40 kg received'), findsOneWidget, reason: 'received and put away read side by side');
+        expect(_ofLine(1, '40 kg'), findsOneWidget, reason: 'ordered');
+        expect(_ofLine(1, '20 kg'), findsNWidgets(2), reason: 'received and in stock stand side by side');
+        expect(_inStock(1, '20 kg'), findsOneWidget);
+        expect(find.byKey(const ValueKey('purchase-order-goods-2026-0001-2')), findsNothing, reason: 'paper towels are not stock');
+        expect(find.text('Coffee beans'), findsOneWidget, reason: 'each item stands on the page once');
       });
 
       testWidgets('after 6, 2 and 12 put away the page says so and offers no put-away', (tester) async {
@@ -243,10 +300,11 @@ void main() {
         await _open(tester, w, size, _buyer);
         await _tap(tester, 'purchase-order-receive-2026-0001');
         await _tap(tester, 'purchase-order-receive-confirm');
-        for (final (line, quantity) in [('Espresso', '6'), ('Decaf', '2'), ('Filter', '12')]) {
-          expect(find.text(_en.stockPutAwayProgress(line, quantity, '0')), findsOneWidget);
+        for (final (line, quantity) in [(1, '6 kg'), (2, '2 kg'), (3, '12 kg')]) {
+          expect(_inStock(line, quantity), findsOneWidget);
         }
-        expect(find.text(_en.stockPutAwayRemaining), findsNothing, reason: 'nothing is left to put away');
+        expect(find.text(_en.stockOrderNothingInStock), findsNothing);
+        expect(find.textContaining(_en.stockPutAwayRemainingOf('')), findsNothing, reason: 'nothing is left to put away');
       });
 
       testWidgets('a failed read of what is put away says so with "Try again", and offers no put-away until it is read', (tester) async {
@@ -262,7 +320,8 @@ void main() {
         final id = w.repo.receipts.single.id;
         expect(find.byKey(const ValueKey('purchase-order-putaway-failed')), findsOneWidget);
         expect(find.byKey(ValueKey('purchase-order-putaway-2026-0001-$id')), findsNothing);
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '0', '20')), findsNothing, reason: 'an unread list is not "none"');
+        expect(find.text(_en.stockOrderNothingInStock), findsNothing, reason: 'an unread list is not "nothing"');
+        expect(find.text(_en.purchaseOrderColumnInStock), findsNothing, reason: 'no figure is claimed for it');
         receiving.broken = false;
         await _tap(tester, 'purchase-order-putaway-retry');
         expect(find.byKey(const ValueKey('purchase-order-putaway-failed')), findsNothing);
@@ -289,7 +348,7 @@ void main() {
         expect(find.byKey(const ValueKey('purchase-order-receive-confirm')), findsNothing, reason: 'the repeated request is answered');
         expect(receiving.requests.toSet(), hasLength(1));
         expect(w.repo.receipts, hasLength(1), reason: 'recorded once');
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
+        expect(_inStock(1, '20 kg'), findsOneWidget);
       });
 
       // the sheet of showPutAwaySheet, which has its own form
@@ -308,7 +367,7 @@ void main() {
         await _tap(tester, 'putaway-confirm');
         expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
         await _tap(tester, 'putaway-check');
-        expect(tester.widget<Text>(find.byKey(ValueKey('putaway-check-2026-0001-$id-1'))).data, _en.stockPutAwayProgress('Coffee beans', '20', '0'));
+        expect(tester.widget<Text>(find.byKey(ValueKey('putaway-check-2026-0001-$id-1'))).data, _en.stockPutAwayProgress('Coffee beans', '20 kg', '0 kg'));
       });
 
       testWidgets('what remains is put away later, in parts, and never more than arrived', (tester) async {
@@ -322,9 +381,10 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
         final id = w.repo.receipts.single.id;
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '0', '20')), findsOneWidget);
+        expect(find.text(_en.stockOrderNothingInStock), findsOneWidget);
         // 30 is more than arrived
         await _tap(tester, 'purchase-order-putaway-2026-0001-$id');
+        expect(find.text(_en.stockPutAwayTitle(w.repo.orders.single.shownNumber!)), findsOneWidget, reason: 'the number the order shows');
         await tester.enterText(find.byKey(const ValueKey('putaway-1-qty')), '30');
         await _tap(tester, 'putaway-confirm');
         expect(find.text(_en.stockReasonOverAllocated), findsOneWidget, reason: 'said under the field; nothing is put away');
@@ -332,18 +392,56 @@ void main() {
         // 12, then the 8 that remain
         await tester.enterText(find.byKey(const ValueKey('putaway-1-qty')), '12');
         await _tap(tester, 'putaway-confirm');
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '12', '8')), findsOneWidget);
+        expect(_inStock(1, '12 kg'), findsOneWidget);
         await _tap(tester, 'purchase-order-putaway-2026-0001-$id');
         expect(tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('putaway-1-qty')), matching: find.byType(TextField))).controller!.text, '8',
             reason: 'what is left is the default');
         await _tap(tester, 'putaway-confirm');
-        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
+        expect(_inStock(1, '20 kg'), findsOneWidget, reason: 'both parts in one figure');
         expect(find.byKey(ValueKey('purchase-order-putaway-2026-0001-$id')), findsNothing, reason: 'nothing is left to put away');
         final rows = await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id);
         expect(rows.length, 2, reason: 'each part is its own allocation');
       });
 
       // #5226 -- every quantity of the delivery says its unit: what is to come, what is rejected, what arrived.
+      testWidgets('goods the stock keeps in another unit than the order show both, that one in brackets', (tester) async {
+        final w = await _world();
+        await _openWith(tester, w, size, _InBoxes(w));
+        expect(_inStock(1, '2 box (12 kg)'), findsOneWidget);
+      });
+
+      testWidgets('the movement chosen among several is the one that opens', (tester) async {
+        final w = await _world();
+        await _open(tester, w, size, _buyer);
+        final chosen = chooseGoodsMovement(tester.element(find.byType(PurchaseOrderRecord)), {'m-1': '12 kg', 'm-2': '8 kg'});
+        await _settle(tester);
+        await _tap(tester, 'purchase-order-goods-m-2');
+        expect(await chosen, 'm-2');
+      });
+
+      testWidgets('two deliveries still to put away name their day each; goods put away in two goes let the reader choose the movement', (tester) async {
+        final w = await _world();
+        await _open(tester, w, size, _buyer);
+        for (final arrived in ['12', '20']) {
+          await _tap(tester, 'purchase-order-receive-2026-0001');
+          await _tap(tester, 'purchase-order-receive-different');
+          await _tap(tester, 'purchase-order-receive-also');
+          await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), arrived);
+          await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+          await _tap(tester, 'purchase-order-receive-confirm');
+        }
+        expect(find.textContaining(_en.stockPutAwayRemainingOf('')), findsNWidgets(2));
+        for (final delivery in w.repo.receipts.toList()) {
+          await _tap(tester, 'purchase-order-putaway-2026-0001-${delivery.id}');
+          await _tap(tester, 'putaway-confirm');
+        }
+        expect(_inStock(1, '32 kg'), findsOneWidget);
+        await _tap(tester, 'purchase-order-goods-2026-0001-1');
+        for (final a in await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id)) {
+          expect(find.byKey(ValueKey('purchase-order-goods-${a.movementId}')), findsOneWidget);
+        }
+      });
+
       testWidgets('#5226 the delivery names the line\'s unit on what is to come, rejected and received', (tester) async {
         final w = await _world();
         await _open(tester, w, size, _buyer);
@@ -359,7 +457,9 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
-        expect(find.textContaining('Coffee beans: 36 kg of 40 kg received · ${_en.purchaseOrderLineRejected('4 kg')}'), findsOneWidget);
+        for (final quantity in ['40 kg', '36 kg', '4 kg']) {
+          expect(_ofLine(1, quantity), findsWidgets, reason: 'ordered, received or rejected: $quantity');
+        }
       });
 
       // #5227 -- a total cost is an amount of the valuation currency in the member's format, made minor units once: never

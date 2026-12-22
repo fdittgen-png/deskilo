@@ -166,6 +166,20 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     for (final m in otherMembers)
       if (m.isManaged) m.id: m.managedIdentity.fullName,
   };
+  /// The people with a login who hold rights in [workspace], each with the wire names of the rights they hold now;
+  /// [granted] is what the business's own roles add for a member. Somebody not active holds none.
+  List<({String id, String name, Set<String> rights})> deciders(
+    Workspace? workspace,
+    Set<WorkspacePermission> Function(String memberId) granted,
+  ) => [
+    for (final m in [myMember, ...otherMembers])
+      if (!m.isManaged)
+        (
+          id: m.id,
+          name: memberNames[m.id] ?? '',
+          rights: {for (final p in effectivePermissions(m, workspace, custom: granted(m.id))) p.wireName},
+        ),
+  ];
   @override
   Future<Map<String, String>> fetchMemberEmails(String workspaceId) async =>
       (myMember.isAdmin || myMember.isOwner) &&

@@ -71,7 +71,7 @@ Future<List<PurchaseDetail>> demoPurchaseDocuments(
   String workspaceId,
 ) async => [
   for (final s in await purchases.fetchPurchases(workspaceId))
-    await purchases.fetchDetail(workspaceId, s.id),
+    purchases.document(workspaceId, s.id),
 ];
 
 class DemoCostKpiRepository implements CostKpiRepository {

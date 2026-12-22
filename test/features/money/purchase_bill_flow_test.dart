@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/application/purchase_commands.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -170,6 +171,7 @@ void main() {
           ),
           [
             purchaseRepositoryProvider.overrideWithValue(repo),
+            purchaseDecisionReadsProvider.overrideWithValue(repo),
             memberLabelsProvider.overrideWithValue({}),
           ],
         ),
@@ -223,6 +225,7 @@ void main() {
         const PurchasesView(workspaceId: 'ws', canCapture: false, canPay: true),
         [
           purchaseRepositoryProvider.overrideWithValue(repo),
+          purchaseDecisionReadsProvider.overrideWithValue(repo),
           memberLabelsProvider.overrideWithValue({}),
         ],
       ),
@@ -258,6 +261,7 @@ void main() {
           ),
           [
             purchaseRepositoryProvider.overrideWithValue(repo),
+            purchaseDecisionReadsProvider.overrideWithValue(repo),
             memberLabelsProvider.overrideWithValue({}),
           ],
         ),

@@ -118,6 +118,10 @@ PurchaseOrderReceiptDraft _delivery(
   quantities: {for (final e in quantities.entries) e.key: ExactQuantity.parse('${e.value}')},
 );
 
+/// What the order's page says of its line [line]: [text] by itself.
+Finder _ofLine(int line, String text) =>
+    find.descendant(of: find.byKey(ValueKey('purchase-order-line-2026-0001-$line')), matching: find.text(text));
+
 void main() {
   group('a delivery is checked first', () {
     test(
@@ -288,7 +292,8 @@ void main() {
       await settle(tester);
       // #3842 — at the desk the order's receipt is in its record.
       await openOrder(tester, '2026-0001');
-      expect(find.text('Capsules: 0 of 100 received'), findsOneWidget);
+      expect(_ofLine(1, '100'), findsOneWidget, reason: 'ordered');
+      expect(_ofLine(1, '0'), findsNWidgets(2), reason: 'neither received nor rejected');
       await tester.tap(
         find.byKey(const ValueKey('purchase-order-receive-2026-0001')),
       );
@@ -319,7 +324,8 @@ void main() {
       await settle(tester);
       expect(repo.receipts.single.lines, {1: ExactQuantity.parse('60')});
       expect(repo.orders.single.state, PurchaseOrderState.partlyReceived);
-      expect(find.text('Capsules: 60 of 100 received'), findsOneWidget);
+      expect(_ofLine(1, '100'), findsOneWidget, reason: 'ordered');
+      expect(_ofLine(1, '60'), findsOneWidget, reason: 'received');
     });
 
     testWidgets('a finance reader reads what arrived and records nothing', (
@@ -331,7 +337,8 @@ void main() {
       );
       await settle(tester);
       await openOrder(tester, '2026-0001');
-      expect(find.text('Rolls: 0 of 12 received'), findsOneWidget);
+      expect(_ofLine(2, '12'), findsOneWidget, reason: 'ordered');
+      expect(_ofLine(2, '0'), findsNWidgets(2), reason: 'neither received nor rejected');
       expect(
         find.byKey(const ValueKey('purchase-order-receive-2026-0001')),
         findsNothing,

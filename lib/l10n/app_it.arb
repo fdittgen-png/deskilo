@@ -6451,6 +6451,14 @@
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Allegare i PDF delle fatture e collegarli da ogni riga (Beleglink)",
+  "decideAllowLimit": "Consentirselo fino a un importo",
+  "decideAloneAction": "{action} (Lei è l'unica persona che può farlo)",
+  "decideHistoryLine": "{what} · {amount}",
+  "decideHistoryTitle": "Deciso dall'unica persona che poteva",
+  "decideNobody": "Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli.",
+  "decidePeopleAnd": "{names} e {count, plural, one{1 altra persona} other{altre {count} persone}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 altra persona} other{altre {count} persone}}",
+  "decideWaitingFor": "In attesa di: {who}",
   "decisionSurfaceEmpty": "Niente la aspetta",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -9103,6 +9111,7 @@
   },
   "eventSessionSubstituteLine": "{actor} chiede un sostituto per {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
+  "eventSoleDecision": "{actor} ha deciso essendo l'unica persona che poteva: {what} · {amount}",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
   "eventSpaceReservationRequested": "{actor} chiede di prenotare tutto {place}",
   "eventStockCountOverdue": "L’inventario ciclico «{plan}» è ancora aperto dopo la scadenza.",
@@ -9194,6 +9203,7 @@
   "eventTypeSessionRoomReservation": "Prenotazione di una sala",
   "eventTypeSessionSubstitute": "Sostituto per una sessione",
   "eventTypeSettlementReview": "Liquidazione da verificare",
+  "eventTypeSoleDecision": "Deciso da soli",
   "eventTypeSpaceReservation": "Prenotazioni di spazi interi",
   "eventTypeStockCountOverdue": "Inventario ciclico in ritardo",
   "eventTypeStockLow": "Scorta bassa",
@@ -20324,7 +20334,14 @@
   "purchaseOrderBadVatRate": "Un’aliquota IVA da 0 a 99",
   "purchaseOrderCancel": "Annulla l’ordine",
   "purchaseOrderCancelReason": "Perché viene annullato?",
+  "purchaseOrderColumnInStock": "A magazzino",
+  "purchaseOrderColumnOrdered": "Ordinato",
+  "purchaseOrderColumnPrice": "Prezzo senza IVA",
+  "purchaseOrderColumnReceived": "Ricevuto",
+  "purchaseOrderColumnTotal": "Totale senza IVA",
   "purchaseOrderDescription": "Cosa si ordina",
+  "purchaseOrderDraftOf": "Bozza del {day} · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
+  "purchaseOrderDraftUndated": "Bozza · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
   "purchaseOrderEdit": "Modifica l’ordine",
   "purchaseOrderEmail": "Indirizzo e-mail a cui inviarlo",
   "purchaseOrderExpected": "Consegna prevista",
@@ -20332,7 +20349,6 @@
   "purchaseOrderItem": "Articolo del catalogo",
   "purchaseOrderLine": "Riga {n}",
   "purchaseOrderLineReceived": "{description}: {received} di {ordered} ricevuti",
-  "purchaseOrderLineRejected": "{rejected} respinti",
   "purchaseOrderMailInvalid": "Un indirizzo del mittente, un nome senza < > o virgolette e, al primo salvataggio, la chiave API",
   "purchaseOrderMailKey": "Chiave API di Resend",
   "purchaseOrderMailKeyKept": "Una chiave è salvata. Lascia vuoto per mantenerla; non viene più mostrata.",
@@ -20361,6 +20377,7 @@
   "purchaseOrderNeedsQuantity": "Una quantità maggiore di zero",
   "purchaseOrderNeedsSupplier": "Scegli il fornitore",
   "purchaseOrderNew": "Nuovo ordine",
+  "purchaseOrderNoDay": "nessun giorno indicato",
   "purchaseOrderNote": "Nota per il fornitore",
   "purchaseOrderPickDate": "Scegli la data di consegna prevista",
   "purchaseOrderPriceElsewhere": "Il prezzo del fornitore è {price}. Questo ordine è in {currency}: il prezzo non viene convertito.",
@@ -20526,11 +20543,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "Non applicata. Un'altra persona rispetto a chi l'ha registrata deve applicarla a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo.",
+  "purchasesCreditRefused": "Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore con un residuo almeno pari, oppure deve applicarla un'altra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "Non è stato registrato. Deve decidere una persona diversa da chi l'ha inviata e la fattura deve essere ancora in attesa.",
+  "purchasesDecisionRefused": "Non è stato registrato nulla. Nel frattempo la fattura è cambiata, oppure deve decidere un'altra persona.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -21498,6 +21515,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
+  "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -21542,7 +21561,6 @@
   },
   "refusalPayableHeld": "Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.",
   "refusalPayableRelease": "La fattura bloccata non è stata sbloccata: indicate perché può essere pagata.",
-  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che Lei ha registrato o inviato in approvazione.",
   "refusalPaymentTermProfile": "Questo profilo di pagamento non si può usare: scelga uno attivo dell'azienda.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -25711,7 +25729,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Una fattura fornitore inferiore a questo importo può essere approvata da chi l'ha redatta o inviata, se può approvare le spese. 0 mantiene la regola per cui un'altra persona approva ogni fattura. Respingere richiede sempre un'altra persona.",
+  "settingHintPurchaseSingleApproval": "Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio rimborso. Salvo l'approvazione di una fattura, si misurano solo gli importi nella valuta dell'azienda. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona. Chi è l'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26089,7 +26107,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Fatture che una sola persona può approvare sotto (unità monetarie)",
+  "settingLabelPurchaseSingleApproval": "Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -27343,6 +27361,7 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",
@@ -28337,10 +28356,11 @@
   "stockFirstRunPlace": "Aggiungi la sua prima posizione",
   "stockFirstRunTitle": "Il suo magazzino è vuoto",
   "stockGoodsMore": "Mostra altro",
-  "stockGoodsNone": "Nessuna merce è collegata (nulla di registrato non equivale a nessuna).",
+  "stockGoodsNone": "Non risulta registrata merce messa a magazzino.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Merce messa a magazzino",
   "stockGoodsUnavailable": "La merce non le viene mostrata.",
+  "stockInStockAs": "{entered} ({stored} a magazzino)",
   "stockItemAddButton": "Aggiungi un articolo",
   "stockItemAddIntro": "Oppure tenga in magazzino un servizio che ha già: ne scelga uno e le sue impostazioni di magazzino si aprono con l’impostazione già attiva.",
   "stockItemAddNone": "Tutti i servizi sono già tenuti in magazzino, oppure non ce n’è ancora nessuno. Aggiunga prima un servizio, poi torni.",
@@ -28532,6 +28552,7 @@
   "stockMovementTitle": "Movimento",
   "stockMovementsEmpty": "Ancora nessun movimento.",
   "stockNoLot": "Senza lotto",
+  "stockOrderNothingInStock": "Nulla di questo ordine è a magazzino.",
   "stockPlaceActive": "In uso",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28732,10 +28753,7 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Collocare il resto",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
+  "stockPutAwayRemainingOf": "Collocare il resto del {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{L'unico pezzo di questa riga ({needed}) ha già un tag.} other{Tutti i {needed} pezzi di questa riga hanno già un tag.}}",
   "stockPutAwayTagField": "Tag del pezzo successivo",
   "stockPutAwayTagRemove": "Rimuovere il tag {code}",
