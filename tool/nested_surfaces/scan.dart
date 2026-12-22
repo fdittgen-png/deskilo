@@ -112,6 +112,44 @@ List<NestedSurface> scanNestedSurfaces(String root) {
   ];
 }
 
+/// The class (or null at the top level) and the member [node] is written in, and what a test calls to open it: the
+/// public top-level function around it, or `Class.member` for a public static member of a public class.
+(String?, String, String?) enclosingMember(AstNode node) {
+  String? owner;
+  String? member;
+  var static = false;
+  for (AstNode? n = node.parent; n != null; n = n.parent) {
+    switch (n) {
+      case MethodDeclaration(:final name, :final isStatic) when member == null:
+        member = name.lexeme;
+        static = isStatic;
+      case ConstructorDeclaration(:final name) when member == null:
+        member = name?.lexeme ?? 'new';
+      case FunctionDeclaration(:final name) when n.parent is CompilationUnit:
+        member ??= name.lexeme;
+      case VariableDeclaration(:final name) when member == null && n.parent?.parent is FieldDeclaration:
+        member = name.lexeme;
+      case VariableDeclaration(:final name) when member == null && n.parent?.parent is TopLevelVariableDeclaration:
+        member = name.lexeme;
+      case ClassDeclaration(:final namePart):
+        owner = namePart.typeName.lexeme;
+      case MixinDeclaration(:final name):
+        owner = name.lexeme;
+      case ExtensionDeclaration(:final name):
+        owner = name?.lexeme ?? 'extension';
+      case EnumDeclaration(:final namePart):
+        owner = namePart.typeName.lexeme;
+    }
+  }
+  final public = member != null && !member.startsWith('_');
+  final opener = switch (owner) {
+    null when public => member,
+    final o? when public && static && !o.startsWith('_') => '$o.$member',
+    _ => null,
+  };
+  return (owner, member ?? 'top', opener);
+}
+
 class _Finder extends RecursiveAstVisitor<void> {
   _Finder(this.path, this.declared);
 
@@ -127,10 +165,10 @@ class _Finder extends RecursiveAstVisitor<void> {
   }
 
   void _add(MethodInvocation node, String launcher) {
-    final (owner, member, opener) = _enclosing(node);
+    final (owner, member, opener) = enclosingMember(node);
     // The kit's own launchers call one another inside their definitions: those calls are the kit, not a surface.
     if (owner == null && surfaceLaunchers.contains(member)) return;
-    final builds = _builtWidget(launcher, node.argumentList);
+    final builds = builtWidget(launcher, node.argumentList, declared);
     found.add(
       NestedSurface(
         path: path,
@@ -141,57 +179,19 @@ class _Finder extends RecursiveAstVisitor<void> {
       ),
     );
   }
+}
 
-  /// The class (or null at the top level), the member the call is written in, and what a test calls to open it: the
-  /// public top-level function around it, or `Class.member` for a public static member of a public class.
-  (String?, String, String?) _enclosing(AstNode node) {
-    String? owner;
-    String? member;
-    var static = false;
-    for (AstNode? n = node.parent; n != null; n = n.parent) {
-      switch (n) {
-        case MethodDeclaration(:final name, :final isStatic) when member == null:
-          member = name.lexeme;
-          static = isStatic;
-        case ConstructorDeclaration(:final name) when member == null:
-          member = name?.lexeme ?? 'new';
-        case FunctionDeclaration(:final name) when n.parent is CompilationUnit:
-          member ??= name.lexeme;
-        case VariableDeclaration(:final name) when member == null && n.parent?.parent is FieldDeclaration:
-          member = name.lexeme;
-        case VariableDeclaration(:final name) when member == null && n.parent?.parent is TopLevelVariableDeclaration:
-          member = name.lexeme;
-        case ClassDeclaration(:final namePart):
-          owner = namePart.typeName.lexeme;
-        case MixinDeclaration(:final name):
-          owner = name.lexeme;
-        case ExtensionDeclaration(:final name):
-          owner = name?.lexeme ?? 'extension';
-        case EnumDeclaration(:final namePart):
-          owner = namePart.typeName.lexeme;
-      }
-    }
-    final public = member != null && !member.startsWith('_');
-    final opener = switch (owner) {
-      null when public => member,
-      final o? when public && static && !o.startsWith('_') => '$o.$member',
-      _ => null,
-    };
-    return (owner, member ?? 'top', opener);
-  }
-
-  /// The first widget of the app the surface's body builds, in reading order: its `builder`, or the form a form-sheet
-  /// opener is given. A picker or a menu builds nothing of the app.
-  String? _builtWidget(String launcher, ArgumentList arguments) {
-    final body = switch (launcher) {
-      'showAppFormSheet' || 'showScopedFormSheet' => arguments.arguments.where((a) => a is! NamedArgument).skip(1).firstOrNull,
-      _ => arguments.arguments.whereType<NamedArgument>().where((a) => a.name.lexeme == 'builder').firstOrNull,
-    };
-    if (body == null) return null;
-    final collector = _Built(declared);
-    body.accept(collector);
-    return collector.first;
-  }
+/// The first widget of the app the surface's body builds, in reading order: its `builder`, or the form a form-sheet
+/// opener is given. A picker or a menu builds nothing of the app.
+String? builtWidget(String launcher, ArgumentList arguments, bool Function(String name) declared) {
+  final body = switch (launcher) {
+    'showAppFormSheet' || 'showScopedFormSheet' => arguments.arguments.where((a) => a is! NamedArgument).skip(1).firstOrNull,
+    _ => arguments.arguments.whereType<NamedArgument>().where((a) => a.name.lexeme == 'builder').firstOrNull,
+  };
+  if (body == null) return null;
+  final collector = _Built(declared);
+  body.accept(collector);
+  return collector.first;
 }
 
 class _Built extends RecursiveAstVisitor<void> {
