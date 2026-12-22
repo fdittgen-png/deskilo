@@ -6,8 +6,9 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
-import { assertLocal, failureReport, faultsOf, fixedWords, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { assertLocal, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
+import { enterBusiness } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -82,6 +83,42 @@ await test('a refusal is a fault unless the step announced it; an answer of 500 
   assert.deepEqual(faultsOf({ errors: [], calls }, announced), ['POST /rest/v1/rpc/book answered 500']);
 });
 
+await test('a refusal the app counts on is known by its call and its message; any other one of that call is a fault', () => {
+  const said = (path, says, status = 400) => faultsOf({ errors: [], calls: [{ method: 'POST', path, status, says }] });
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'not a member of the workspace'), []);
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'no such setting'), ['POST /rest/v1/rpc/my_settings answered 400 "no such setting"']);
+  assert.equal(said('/rest/v1/rpc/my_settings', 'not a member of the workspace', 403).length, 1);
+  assert.equal(said('/rest/v1/rpc/book', 'not a member of the workspace').length, 1);
+  assert.deepEqual([messageIn('{"code":"P0001","message":"no"}'), messageIn('{}'), messageIn('<html>')], ['no', '', '']);
+});
+
+await test('a refused call is kept with what the server says, and counts as open until that is read', async () => {
+  const owner = someone({});
+  const on = {};
+  owner.listen({ on: (event, act) => { on[event] = act; } }, 'http://127.0.0.1:1');
+  const request = { url: () => 'http://127.0.0.1:1/rest/v1/rpc/book?key=k', method: () => 'POST' };
+  on.request(request);
+  const read = on.response({ request: () => request, status: () => 400, text: async () => '{"message":"the seat is taken"}' });
+  assert.equal(owner.pending, 1);
+  await read;
+  assert.equal(owner.pending, 0);
+  assert.deepEqual([owner.calls[0].path, owner.calls[0].says], ['/rest/v1/rpc/book', 'the seat is taken']);
+});
+
+await test('after a reload the business is entered only when the page is not in it already', async () => {
+  const t = (key) => key;
+  const page = (words) => {
+    const tapped = [];
+    const see = async (asked) => { if (!words.includes(asked)) throw new Error('no'); };
+    return { tapped, see, tap: async (asked) => { tapped.push(asked); }, sleep: async () => {} };
+  };
+  const [inside, outside] = [page(['spaceBackToMe']), page(['meTestBusiness'])];
+  await enterBusiness(inside, t);
+  await enterBusiness(outside, t);
+  assert.deepEqual([inside.tapped, outside.tapped], [[], ['meTestBusiness']]);
+  await assert.rejects(enterBusiness(page([]), t, { timeout: 0 }), /neither the business nor the way into it/);
+});
+
 await test('a wrong figure names the person, the label, the expected and the seen amount', async () => {
   const owner = someone({ amount: async () => 373600 });
   await assert.rejects(owner.expectAmount('Total', 373680), { message: 'owner reads "Total": expected 3,736.80, seen 3,736.00' });
@@ -135,6 +172,9 @@ await test('a control is found by its whole name first, by the name of a field w
   const menu = [node('Sales', 0), node('Setup\n3', 50), node('Cash', 100), node('Setup\n2', 150), node('Workspace setup', 200)];
   assert.deepEqual(controlOf(menu, 'Setup', { below: 'Cash' }).map((n) => n.y), [150]);
   assert.deepEqual(controlOf(menu.slice(2), 'Setup', { below: 'Workspace setup' }), []);
+  const order = [node('To deliver 1', 0, { role: 'checkbox' }), node('Deliver', 90)];
+  assert.deepEqual(controlOf(order, 'Deliver', { exact: true }).map((n) => n.y), [90]);
+  assert.deepEqual(controlOf(order.slice(0, 1), 'Deliver', { exact: true }), []);
   const talked = [node('Overview of Stock', 0, { role: 'cell' }), node('More', 0), node('Stock and its places', 50, { role: 'cell' }), node('More', 50)];
   assert.deepEqual(controlOf(talked, 'More', { beside: 'Stock' }).map((n) => n.y), [50]);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];

@@ -73,14 +73,27 @@ export async function open(app, [group, fold], page) {
 
 /**
  * Loads the page again and goes back into the business. A page hears of what was made on another one by a live update,
- * and the local server sends none, so it would go on without it. The app starts over at the person's own page.
+ * and the local server sends none, so it would go on without it.
  */
 export async function startOver(person, t) {
   await person.step('loads the page again and enters the business', async (app) => {
     await app.reload();
-    await app.tap(t('meTestBusiness')); // each of these businesses is one for practice
+    await enterBusiness(app, t);
     await app.see(t('uxNavSales'));
   });
+}
+
+/**
+ * Enters the business after the page was loaded again. The app opens the address it was at: some pages come back inside
+ * the business, others lead to the person's own page first. The way back to that one is only offered inside.
+ */
+export async function enterBusiness(app, t, { timeout = 20000 } = {}) {
+  const says = (words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
+  for (const end = Date.now() + timeout; ; await app.sleep(250)) {
+    if (await says(t('spaceBackToMe'))) return;
+    if (await says(t('meTestBusiness'))) return app.tap(t('meTestBusiness')); // each of these businesses is for practice
+    if (Date.now() >= end) throw new Error('the page shows neither the business nor the way into it');
+  }
 }
 
 /** Opens [page] from the settings of the business. */

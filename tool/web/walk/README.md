@@ -12,7 +12,8 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 ```
 
 - After every step the runner fails on an error of the page or its console, on a server answer from 500 on, on an
-  answer from 400 on that the step did not announce, and on a spinner that is left after 10 seconds.
+  answer from 400 on that the step did not announce, and on a spinner that is left after 10 seconds. The few refusals
+  the app itself counts on are listed in `guard.mjs` (`HANDLED`), each with the server's message and the reason.
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
   A journey is told (`live`): what another person does then shows after a reload. To see it arrive by itself, start the
   stack with `enabled = true` under `[realtime]`, and leave that change out of the commit.

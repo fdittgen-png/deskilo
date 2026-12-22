@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { appDriver, serve } from '../app_driver.mjs';
 import { assertLocal, failureReport, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
+import { enterBusiness } from './ways.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -71,7 +72,8 @@ const ENOUGH = 12;
 
 /**
  * Goes on after a failed step of [person]: [report] is told and the next step starts on the page as it is. When that
- * one fails too, the page may be covered or another one: it is loaded again and the step taken once more.
+ * one fails too, the page may be covered or another one: it is loaded again and the step taken once more. When that
+ * fails as well both reasons are told: the first attempt may have done half of it, and then the second fails for that.
  */
 function goingOn(person, t, report) {
   let last = 0;
@@ -80,13 +82,14 @@ function goingOn(person, t, report) {
     last = person.taken;
     if (!inARow) return report(failure);
     await person.app.reload().catch(() => {});
-    await person.app.tap(t('meTestBusiness'), { timeout: 8000 }).catch(() => {}); // who is in no business stays where they are
+    await enterBusiness(person.app, t, { timeout: 8000 }).catch(() => {}); // who is in no business stays where they are
     try {
       const result = await again();
       last = 0;
       return result;
     } catch (e) {
-      return report(e);
+      if (e.message !== failure.message) failure.message += '; once more on the page loaded again, ' + e.message;
+      return report(failure);
     }
   };
 }

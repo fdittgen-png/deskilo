@@ -24,16 +24,40 @@ export function stackOf(status) {
 }
 
 /**
+ * Refusals the app counts on in every journey: it asks, the server says no, and the app has its answer for that. Each
+ * names the call and what the server says, so that another refusal of the same call stays a fault. An entry needs the
+ * place in the app that handles it; a refusal that leaves a page empty or shows a message is not one of these.
+ */
+const NOT_A_MEMBER = 'not a member of the workspace';
+const NOT_THE_CONFIGURER = 'only someone who configures this workspace sees how ready it is';
+export const HANDLED = [
+  // Who joined and waits to be let in has the business open and is no member yet. The app then takes the settings that
+  // come with it (BundledFallbackSettingsSource in lib/core/settings/settings.dart); the page says that one waits.
+  { status: 400, path: /\/rpc\/my_settings$/, says: NOT_A_MEMBER },
+  // The page "Reserve" asks for every administrator how far the business is set up. One whose role does not configure it
+  // is refused, and the page leaves the card out (getting_started_card.dart: "a refusal reads as no answer").
+  { status: 400, path: /\/rpc\/workspace_setup_status$/, says: NOT_THE_CONFIGURER },
+  { status: 400, path: /\/rpc\/workspace_readiness$/, says: NOT_THE_CONFIGURER },
+];
+
+/**
  * The faults among what a page met during one step: errors of the page, and server answers from 500 on or from 400 on
- * that the step did not announce. [announced] is a list of {status, path}, the path a regular expression.
+ * that neither the step announced nor the app counts on (HANDLED). [announced] is a list of {status, path, says}: the
+ * path a regular expression, and says, where given, the whole message of the server.
  */
 export function faultsOf({ errors, calls }, announced = []) {
-  const expected = (c) => announced.some((a) => a.status === c.status && a.path.test(c.path));
+  const expected = (c) => [...HANDLED, ...announced]
+    .some((a) => a.status === c.status && a.path.test(c.path) && (a.says == null || a.says === c.says));
   return [
     ...errors,
     ...calls.filter((c) => c.status >= 400 && !(c.status < 500 && expected(c)))
-      .map((c) => c.method + ' ' + c.path + ' answered ' + c.status),
+      .map((c) => c.method + ' ' + c.path + ' answered ' + c.status + (c.says ? ' "' + c.says + '"' : '')),
   ];
+}
+
+/** The message in [body], the answer of the server to a refused call; empty when it holds none. */
+export function messageIn(body) {
+  try { return String(JSON.parse(body).message ?? ''); } catch { return ''; }
 }
 
 /**
