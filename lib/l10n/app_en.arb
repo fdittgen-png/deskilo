@@ -64960,6 +64960,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Check",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Cost of these goods",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -65000,6 +65004,10 @@
   "stockPutAwayLot": "Lot code",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "The delivery may be saved. Check the order before you try again.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line}: not a stock item, so it stays unallocated. Keep it in stock from the catalogue to put it away.",
   "@stockPutAwayNotStock": {

@@ -28,7 +28,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonShapeException;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,7 +48,7 @@ const _workspace = Workspace(
 
 /// A sent order to Alpha: 40 kg of the shop's coffee beans (a stock item) and a
 /// line of paper towels (free text, not stock).
-Future<(FakePurchaseOrderRepository, FakeSupplierRepository)> _orders() async {
+Future<(FakePurchaseOrderRepository, FakeSupplierRepository)> _orders([List<PurchaseOrderLineDraft>? lines]) async {
   final suppliers = FakeSupplierRepository();
   final alpha = await suppliers.save('ws-1', const SupplierDraft(name: 'Alpha'));
   final repo = FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => _today);
@@ -57,7 +57,7 @@ Future<(FakePurchaseOrderRepository, FakeSupplierRepository)> _orders() async {
     'seed',
     PurchaseOrderDraft(
       supplierId: alpha,
-      lines: const [
+      lines: lines ?? const [
         PurchaseOrderLineDraft(serviceId: 'demo-item-beans', description: 'Coffee beans', quantity: 40, unit: 'kg', unitPriceCents: 900),
         PurchaseOrderLineDraft(description: 'Paper towels', quantity: 12, unit: 'roll', unitPriceCents: 150),
       ],
@@ -77,8 +77,8 @@ class _World {
   final DemoStockLedger ledger;
 }
 
-Future<_World> _world() async {
-  final (repo, suppliers) = await _orders();
+Future<_World> _world([List<PurchaseOrderLineDraft>? lines]) async {
+  final (repo, suppliers) = await _orders(lines);
   final config = DemoStockConfigCommands('ws-1');
   final ledger = DemoStockLedger('ws-1', config);
   return _World(repo, suppliers, config, DemoStockReceivingCommands('ws-1', repo, config, ledger), ledger);
@@ -143,6 +143,42 @@ class _Spy extends DemoStockReceivingCommands {
   }
 }
 
+/// Receiving whose server saves and whose first answer cannot be read; the request ids it was asked under.
+class _Unreadable extends DemoStockReceivingCommands {
+  _Unreadable(_World w) : super('ws-1', w.repo, w.config, w.ledger);
+
+  final requests = <String>[];
+
+  /// What [write] answered, lost the first time it is asked.
+  Future<PutAwayResult> _lostOnce(String requestId, Future<PutAwayResult> write) async {
+    requests.add(requestId);
+    final answer = await write;
+    if (requests.length == 1) throw const JsonShapeException('answer', 'entered_quantity', 'String', 'int');
+    return answer;
+  }
+
+  @override
+  Future<PutAwayResult> recordAndPutAway(String workspaceId, DeliveryDraft delivery, List<PutAwayAllocation> allocations, String requestId) =>
+      _lostOnce(requestId, super.recordAndPutAway(workspaceId, delivery, allocations, requestId));
+
+  @override
+  Future<PutAwayResult> putAway(String workspaceId, String receiptId, List<PutAwayAllocation> allocations, String requestId) =>
+      _lostOnce(requestId, super.putAway(workspaceId, receiptId, allocations, requestId));
+}
+
+/// Receiving whose list of what is put away cannot be read while [broken].
+class _BrokenRead extends DemoStockReceivingCommands {
+  _BrokenRead(_World w) : super('ws-1', w.repo, w.config, w.ledger);
+
+  bool broken = true;
+
+  @override
+  Future<List<ReceiptAllocation>> allocationsOfOrder(String workspaceId, String orderId) async {
+    if (broken) throw StateError('unread');
+    return super.allocationsOfOrder(workspaceId, orderId);
+  }
+}
+
 Future<void> _openWith(WidgetTester tester, _World w, Size size, StockReceivingCommands receiving) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -171,6 +207,79 @@ void main() {
         expect(rows.map((a) => (a.lineNo, a.enteredQuantity.text, a.enteredUnit)), [(1, '20', 'kg')]);
         expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
         expect(find.textContaining('Coffee beans: 20 kg of 40 kg received'), findsOneWidget, reason: 'received and put away read side by side');
+      });
+
+      testWidgets('after 6, 2 and 12 put away the page says so and offers no put-away', (tester) async {
+        final w = await _world(const [
+          PurchaseOrderLineDraft(serviceId: 'demo-item-beans', description: 'Espresso', quantity: 6, unit: 'kg', unitPriceCents: 900),
+          PurchaseOrderLineDraft(serviceId: 'demo-item-beans', description: 'Decaf', quantity: 2, unit: 'kg', unitPriceCents: 950),
+          PurchaseOrderLineDraft(serviceId: 'demo-item-beans', description: 'Filter', quantity: 12, unit: 'kg', unitPriceCents: 800),
+        ]);
+        await _open(tester, w, size, _buyer);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-also');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        for (final (line, quantity) in [('Espresso', '6'), ('Decaf', '2'), ('Filter', '12')]) {
+          expect(find.text(_en.stockPutAwayProgress(line, quantity, '0')), findsOneWidget);
+        }
+        expect(find.text(_en.stockPutAwayRemaining), findsNothing, reason: 'nothing is left to put away');
+      });
+
+      testWidgets('a failed read of what is put away says so with "Try again", and offers no put-away until it is read', (tester) async {
+        final w = await _world();
+        final receiving = _BrokenRead(w);
+        await _openWith(tester, w, size, receiving);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        final id = w.repo.receipts.single.id;
+        expect(find.byKey(const ValueKey('purchase-order-putaway-failed')), findsOneWidget);
+        expect(find.byKey(ValueKey('purchase-order-putaway-2026-0001-$id')), findsNothing);
+        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '0', '20')), findsNothing, reason: 'an unread list is not "none"');
+        receiving.broken = false;
+        await _tap(tester, 'purchase-order-putaway-retry');
+        expect(find.byKey(const ValueKey('purchase-order-putaway-failed')), findsNothing);
+        expect(find.byKey(ValueKey('purchase-order-putaway-2026-0001-$id')), findsOneWidget);
+      });
+
+      testWidgets('a delivery whose answer cannot be read may be saved: "Check" reads the order, the request id stays', (tester) async {
+        final w = await _world();
+        final receiving = _Unreadable(w);
+        await _openWith(tester, w, size, receiving);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+        await _tap(tester, 'purchase-order-receive-also');
+        expect(find.byKey(const ValueKey('putaway-check')), findsNothing);
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
+        expect(find.text(_en.stockEditNotSaved), findsNothing);
+        await _tap(tester, 'putaway-check');
+        final id = w.repo.receipts.single.id;
+        expect(tester.widget<Text>(find.byKey(const ValueKey('putaway-check-received-1'))).data, 'Coffee beans: 20 kg of 40 kg received');
+        expect(find.byKey(ValueKey('putaway-check-2026-0001-$id-1')), findsOneWidget, reason: 'the delivery is there, put away');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.byKey(const ValueKey('purchase-order-receive-confirm')), findsNothing, reason: 'the repeated request is answered');
+        expect(receiving.requests.toSet(), hasLength(1));
+        expect(w.repo.receipts, hasLength(1), reason: 'recorded once');
+        expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
+      });
+
+      testWidgets('a put-away of what remains whose answer cannot be read offers the same check', (tester) async {
+        final w = await _world();
+        final receiving = _Unreadable(w);
+        await _openWith(tester, w, size, receiving);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        final id = w.repo.receipts.single.id;
+        await _tap(tester, 'purchase-order-putaway-2026-0001-$id');
+        await _tap(tester, 'putaway-confirm');
+        expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
+        await _tap(tester, 'putaway-check');
+        expect(tester.widget<Text>(find.byKey(ValueKey('putaway-check-2026-0001-$id-1'))).data, _en.stockPutAwayProgress('Coffee beans', '20', '0'));
       });
 
       testWidgets('what remains is put away later, in parts, and never more than arrived', (tester) async {

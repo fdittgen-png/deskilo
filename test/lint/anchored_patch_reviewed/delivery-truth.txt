@@ -1,0 +1,4 @@
+# restates stock_put_away_apply (last whole in 0840, patched by 0847, 0854, 0889 and 0972) from its function snapshot of
+# supabase/schema/functions, which carries every one of those patches. Against it the change is the answer's two
+# quantities as JSON text. pgTAP 490 reads their type; 495, 496, 517, 579 and 584 keep their answers.
+stock_put_away_apply@1287

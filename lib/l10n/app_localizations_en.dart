@@ -49926,6 +49926,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPutAwayAlso => 'Also put it away into stock';
 
   @override
+  String get stockPutAwayCheck => 'Check';
+
+  @override
   String get stockPutAwayCost => 'Cost of these goods';
 
   @override
@@ -49953,6 +49956,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayLot => 'Lot code';
+
+  @override
+  String get stockPutAwayMayBeSaved =>
+      'The delivery may be saved. Check the order before you try again.';
 
   @override
   String stockPutAwayNotStock(String line) {

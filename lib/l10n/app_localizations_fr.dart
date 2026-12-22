@@ -50540,6 +50540,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPutAwayAlso => 'Ranger aussi en stock';
 
   @override
+  String get stockPutAwayCheck => 'Vérifier';
+
+  @override
   String get stockPutAwayCost => 'Coût de ces marchandises';
 
   @override
@@ -50567,6 +50570,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockPutAwayLot => 'Code du lot';
+
+  @override
+  String get stockPutAwayMayBeSaved =>
+      'La livraison est peut-être enregistrée. Vérifiez la commande avant de réessayer.';
 
   @override
   String stockPutAwayNotStock(String line) {

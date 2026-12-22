@@ -138,6 +138,7 @@ class ReceiptAllocation {
     this.lineText = '',
   });
 
+  /// Reads a stored allocation or one part of a put-away's answer; anything that is no allocation throws.
   factory ReceiptAllocation.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'stock_receipt_allocations');
     return ReceiptAllocation(
@@ -148,14 +149,23 @@ class ReceiptAllocation {
       lotId: r.string('lot_id'),
       locationId: r.string('location_id'),
       movementId: r.string('movement_id'),
-      enteredQuantity: ExactQuantity.parse(r.string('entered_quantity')),
-      inventoryQuantity: ExactQuantity.parse(r.string('inventory_quantity')),
+      enteredQuantity: _quantity(r, 'entered_quantity'),
+      inventoryQuantity: _quantity(r, 'inventory_quantity'),
       lineNo: r.objectOrNull('purchase_order_lines')?.integer('line_no') ?? 0,
       enteredUnit: r.stringOr('entered_unit'),
       orderReference: r.stringOr('order_reference'),
       supplierName: r.stringOr('supplier_name'),
       lineText: r.stringOr('line_text'),
     );
+  }
+
+  /// The quantity at [key], exactly: the server sends a text; a server from before that, and an answer it kept from
+  /// then, send a number. A number is read by its shortest text, which is the text it was sent as, so nothing is
+  /// rounded here: one that is no quantity of the ledger is refused.
+  static ExactQuantity _quantity(JsonReader r, String key) {
+    final sent = r.raw(key);
+    final text = sent is num ? '$sent' : r.string(key);
+    return ExactQuantity.tryParse(text).value ?? (throw JsonShapeException(r.context, key, 'quantity', text));
   }
 
   final String id;

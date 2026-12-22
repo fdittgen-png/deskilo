@@ -78355,6 +78355,12 @@ abstract class AppLocalizations {
   /// **'Also put it away into stock'**
   String get stockPutAwayAlso;
 
+  /// Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get stockPutAwayCheck;
+
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
@@ -78408,6 +78414,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lot code'**
   String get stockPutAwayLot;
+
+  /// Under a delivery or put-away form whose answer was lost or could not be read: it may be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery may be saved. Check the order before you try again.'**
+  String get stockPutAwayMayBeSaved;
 
   /// #4171 receiving into stock: a label or message
   ///
