@@ -50,7 +50,8 @@ void main() {
       authOptions: const AuthClientOptions(autoRefreshToken: false),
     );
     final homes = await SupabaseStockConfigCommands(client).homes('ws-1', ['i-1', 'i-2']);
-    expect((homes.items, homes.variants), ({'i-1': 'shelf'}, {'v-1': 'rail'}));
+    expect(homes.items, {'i-1': 'shelf'});
+    expect(homes.variants, {'v-1': 'rail'});
     expect(asked, hasLength(2));
     asked.clear();
     await SupabaseStockConfigCommands(client).homes('ws-1', const []);

@@ -2794,6 +2794,29 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
 
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
 ### The category of a supplier bill
 
 **Audience:** Administrator · Owner

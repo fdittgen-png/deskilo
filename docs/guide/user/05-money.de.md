@@ -444,7 +444,7 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 <!-- anchor: user.money.purchases.delivery -->
 ### Eine Lieferung erfassen
 
-**Zielgruppe:** Wer Einkäufe verwalten darf
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekommen ist, und sie im Lager haben.
 

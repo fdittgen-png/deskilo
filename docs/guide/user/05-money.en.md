@@ -444,7 +444,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 <!-- anchor: user.money.purchases.delivery -->
 ### Record a delivery
 
-**Audience:** Whoever may manage purchases
+**Audience:** Owner · Administrator with the permission
 
 The goods of an order have come and you want to say what arrived, and have it in stock.
 

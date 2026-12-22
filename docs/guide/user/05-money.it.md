@@ -444,7 +444,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 <!-- anchor: user.money.purchases.delivery -->
 ### Registrare una consegna
 
-**Destinatari:** Chi può gestire gli acquisti
+**Destinatari:** Proprietario · Amministratore con il permesso
 
 La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo a magazzino.
 

@@ -444,7 +444,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 <!-- anchor: user.money.purchases.delivery -->
 ### Enregistrer une livraison
 
-**Public:** Qui peut gérer les achats
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
 Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est arrivé et l’avoir en stock.
 

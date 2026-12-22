@@ -2922,6 +2922,30 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Registrare una consegna
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo a magazzino.
+
+**Passaggi**
+
+1. Apri l’ordine inviato e tocca **Registra una consegna**.
+2. Se tutto è arrivato come ordinato, controlla il giorno in **Arrivato il** e tocca **Registra la consegna**. È tutto.
+3. Altrimenti tocca **Qualcosa è diverso**. Ogni riga mostra ciò che è stato ordinato; inserisci in **Arrivato** ciò che è arrivato e in **Rifiutato** ciò che ne hai rifiutato, con il motivo.
+4. Per un altro posto, un lotto o un altro costo di una riga, tocca **Altro posto, lotto o costo**.
+
+**Da sapere**
+
+- È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
+- **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
+- Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
+- Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
 

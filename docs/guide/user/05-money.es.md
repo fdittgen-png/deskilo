@@ -444,7 +444,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 <!-- anchor: user.money.purchases.delivery -->
 ### Registrar una entrega
 
-**Público:** Quien puede gestionar las compras
+**Público:** Propietario · Administrador/a con el permiso
 
 La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en existencias.
 

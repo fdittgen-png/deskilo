@@ -2794,6 +2794,29 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 
 **Voir aussi:** [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
 
+### Enregistrer une livraison
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est arrivé et l’avoir en stock.
+
+**Étapes**
+
+1. Ouvrez la commande envoyée et touchez **Enregistrer une réception**.
+2. Si tout est arrivé comme commandé, vérifiez le jour sous **Arrivé le** et touchez **Enregistrer la livraison**. C’est tout.
+3. Sinon, touchez **Quelque chose est différent**. Chaque ligne montre ce qui a été commandé ; saisissez sous **Arrivé** ce qui est arrivé et sous **Refusé** ce que vous en avez refusé, avec la raison.
+4. Pour un autre emplacement, un lot ou un autre coût d’une ligne, touchez **Autre emplacement, lot ou coût**.
+
+**Bon à savoir**
+
+- Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
+- **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
+- **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
+- Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
+- Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
+
 ### La catégorie d'une facture fournisseur
 
 **Public:** Administrateur·rice · Propriétaire
