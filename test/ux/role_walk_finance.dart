@@ -112,10 +112,14 @@ final financeWalks = [
 
 /// Declares the tests of the role. They run from the test file of the same name, because the coverage test reads the table
 /// above and a test file must not import another one.
-void walkFinance() => walkRole(
+void walkFinance() => walkRole('finance', _walker, financeWalks);
+
+/// Declares the write of the role. It has a test file of its own: every app a file starts stays in memory until the file
+/// ends, and the walks above already start one each.
+void writeFinance() => walkRole(
   'finance',
   _walker,
-  financeWalks,
+  const [],
   writes: const [
     SurfaceWrite(
       'a supplier added is the same from the purchases',
