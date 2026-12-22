@@ -14,7 +14,6 @@ import '../../helpers/screens/validation_settings.dart';
 /// The rule everything falls back to, for [required] people.
 ValidationPolicy _rule({int required = 1}) => ValidationPolicy(
   workspaceId: 'ws-1',
-  eventType: null,
   requiredCount: required,
   adminsMayValidate: true,
   eligibleAdminIds: const [],

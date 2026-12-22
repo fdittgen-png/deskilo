@@ -8,7 +8,6 @@ import '../../../core/data/sweep_throttle.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
-import '../domain/request_waits_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 

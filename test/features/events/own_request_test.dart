@@ -95,8 +95,8 @@ Future<(_Events, FakeWorkspaceRepository)> _pump(
     ..policies.add(
       ValidationPolicy(
         workspaceId: 'ws-1',
-        eventType: null,
         requiredCount: required,
+        adminsMayValidate: true,
         eligibleAdminIds: const [],
         ownerRequired: false,
       ),
