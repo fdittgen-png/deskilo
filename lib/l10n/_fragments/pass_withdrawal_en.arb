@@ -89,7 +89,7 @@
   },
   "withdrawReceived": "Withdrawal notice received on {date} at {time}: {pass}, invoice {number}.",
   "@withdrawReceived": {
-    "description": "Withdrawing from a pass bought online: withdrawReceived",
+    "description": "Withdrawing from a pass bought online: withdrawReceived; date and time arrive formatted, number is the invoice's reference",
     "placeholders": {
       "date": {
         "type": "String"
@@ -134,7 +134,7 @@
   },
   "withdrawCredited": "{amount} credited, credit note {number}.",
   "@withdrawCredited": {
-    "description": "Withdrawing from a pass bought online: withdrawCredited",
+    "description": "Withdrawing from a pass bought online: withdrawCredited; amount arrives formatted, number is the credit note's reference",
     "placeholders": {
       "amount": {
         "type": "String"

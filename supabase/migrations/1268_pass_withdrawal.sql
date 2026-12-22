@@ -53,7 +53,7 @@ $a$, $b$    when 'withdrawal_period' then
       end;
     when 'taxability' then
 $b$);
-  if v_def is null then raise exception 'tax_reference_valid: the anchor moved'; end if;
+  -- a moved anchor leaves null, and execute refuses null: the migration stops here
   execute v_def;
 end $patch$;
 
@@ -367,7 +367,8 @@ revoke execute on function public.invoice_credit_note_lines_core(uuid, uuid, uui
   from public, anon, authenticated;
 
 -- A credit note of [p_lines] of an invoice, by a member who may issue invoices, where credit notes are on.
--- restates 1217
+-- The live body, with every later change patched into it, moved whole into the function above.
+-- restates 1050
 create or replace function public.issue_invoice_credit_note_v1(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -396,7 +397,7 @@ begin
                                            'withdrawal', public.class_withdrawal_terms(
                                              public.member_issuer_country(p_workspace, v_who),
                                              public.workspace_today(p_workspace), p.sessions) - 'rule_id')$b$);
-  if v_def is null then raise exception 'class_buy_offer_v1: the anchor moved'; end if;
+  -- a moved anchor leaves null, and execute refuses null: the migration stops here
   execute v_def;
 end $patch$;
 

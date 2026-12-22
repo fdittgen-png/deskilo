@@ -136,7 +136,7 @@ class _VersionForm {
         'national_channel_required':
             v is IssuingGateValue && v.nationalChannelRequired,
         'customer_language': v is DocumentLanguageValue && v.customerLanguage,
-        'dated_class_excepted': v is! WithdrawalPeriodValue || v.datedClassExcepted,
+        datedClassSwitch: v is! WithdrawalPeriodValue || v.datedClassExcepted,
       };
 
   List<String> _groupList(String k) => [
@@ -391,7 +391,7 @@ class _VersionForm {
         TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _codeOrText('papers', l10n.taxRefPapers)],
         TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _codeOrText(f.key, f.label)],
         TaxDomain.withdrawalPeriod => [for (final f in withdrawalFieldsOf(l10n)) _codeOrText(f.key, f.label),
-            _switch('dated_class_excepted', l10n.taxRefDatedClassExcepted, refresh)],
+            _switch(datedClassSwitch, l10n.taxRefDatedClassExcepted, refresh)],
         TaxDomain.documentLanguage => [_codeOrText('languages', l10n.taxRefLanguages),
             _switch('customer_language', l10n.taxRefCustomerLanguage, refresh), _codeOrText('required_languages', l10n.taxRefRequiredLanguages)],
         TaxDomain.rateComponent => [

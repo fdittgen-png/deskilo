@@ -6,6 +6,9 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 
+/// The form's switch: a class of a fixed date bought singly is left out.
+const datedClassSwitch = 'dated_class_excepted';
+
 /// The fields of the form in the order it shows them, with their labels.
 List<({String key, String label})> withdrawalFieldsOf(AppLocalizations l10n) => [
   (key: 'withdrawal_days', label: l10n.taxRefWithdrawalDays),
@@ -30,7 +33,7 @@ FieldErrors withdrawalFieldErrors(AppLocalizations l10n, FormControllers fields)
 /// The value the form stands for.
 WithdrawalPeriodValue withdrawalValueOf(FormControllers fields, Map<String, bool> flag) => WithdrawalPeriodValue(
   days: int.tryParse(fields.text('withdrawal_days').trim()) ?? 0,
-  datedClassExcepted: flag['dated_class_excepted']!,
+  datedClassExcepted: flag[datedClassSwitch]!,
   confirmedBy: fields.text('confirmed_by').trim(),
   confirmedOn: fields.text('confirmed_on').trim(),
 );

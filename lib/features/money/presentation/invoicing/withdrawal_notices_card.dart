@@ -22,7 +22,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/member_display_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 import '../../providers/withdrawal_providers.dart';
 import '../widgets/withdrawal_words.dart';
 
@@ -162,6 +162,7 @@ class _NoticeLine extends ConsumerWidget {
 }
 
 /// Asks what to tell the person; pops the text, and only once there is one.
+@visibleForTesting
 class WithdrawalNoteDialog extends StatefulWidget {
   const WithdrawalNoteDialog({super.key, required this.title});
 
