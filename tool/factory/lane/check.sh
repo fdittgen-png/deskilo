@@ -5,13 +5,16 @@
 #   1 the generated files and the code health (regen.sh)    2 no attribution line, no secret, no silent undo of the base
 #   3 the analyzer over the whole project                   4 test/lint, test/i18n, the changed tests, the tests that import
 #     or name a changed tool, lane_map.txt's picks and the extras, bundled (tests.sh)     5 the suites of touched packages
-#   6 with SQL: every changed file parses, and snapshots, digests and migrations agree (sql_check.sh)
+#   6 with SQL: every changed file parses (sql_check.sh); the migrations, the snapshots and the whole pgTAP suite on this
+#     Mac's own database, beside 3 and 4 (db.py; the same SQL is not run twice)
 # 3 and 4 always run to their end, so every red is in one answer. "CHECK GREEN <sha>" is the READY evidence of an item that
 # gets a merge run of its own (a migration, or WIDE): it needs no lint preview. An item that merges without a merge run
 # still needs preview.sh. Not covered: build_runner output (the codegen gate of the merge run checks it).
 # This Mac runs one long test list at a time. When somebody has that slot or waits for it, or the list is longer than 450
 # files, 3 and 4 go to CI instead of into the queue: the answer is then "CHECK IN CI <sha>" with a LINT-PREVIEW run, and
 # that run, once green, is the same evidence.
+# The source rules run here all the same, on plain Dart and without that slot (rules.py, started by preview.sh): a red one
+# is told after two to three minutes and the CI run is stopped.
 # Exit: 0 green; 1 red; 2 wrong use; 4 generated files were rebuilt: commit them and run it again; 6 in CI.
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
@@ -31,7 +34,29 @@ if ! python3 scripts/worktree_prepare.py > "$work/prepare" 2>&1; then
   python3 scripts/worktree_prepare.py --resolve > "$work/prepare" 2>&1 || { tail -5 "$work/prepare"; echo "CHECK RED ${sha:0:10}: [packages cannot be resolved]"; exit 1; }
 fi
 
-bash "$T/regen.sh" "$mb" || { [[ $? == 1 ]] && exit 4; exit 1; }
+# The snapshots first: the generators read what they write (contract, policies, functions).
+dbsaid=""; wrote=0; suite=""
+if grep -qE '^supabase/|^assets/instance/(contract|policies)|^scripts/(contract_check|function_snapshot)' "$work/changed"; then
+  python3 "$T/db.py" --snapshots > "$work/db" 2>&1; x=$?
+  grep '^db: WRITTEN' "$work/db" && wrote=1
+  if [[ $x == 1 ]]; then red+=("database"); head -40 "$work/db"
+  elif [[ $x == 0 ]]; then suite=1
+  else dbsaid="; NO DATABASE VERDICT here ($(tail -1 "$work/db" | cut -c1-120)): it needs a green db-preview"; fi
+fi
+bash "$T/regen.sh" "$mb"; x=$?
+if [[ $x == 1 || ( $x == 0 && $wrote == 1 ) ]]; then
+  [[ ${#red[@]} -gt 0 ]] && echo "check: and the database is red, see above"
+  echo "check: commit what was written, then run this again"; exit 4
+fi
+[[ $x == 0 ]] || exit 1
+if [[ -n "$suite" ]]; then DB_PROCESSES=${DB_PROCESSES:-2} python3 "$T/db.py" --no-write > "$work/db" 2>&1 & suite=$!; trap 'kill $suite 2>/dev/null; rm -rf "$work"' EXIT; fi
+suite_said() { # waits for the pgTAP suite and keeps its verdict
+  [[ -n "$suite" ]] || return 0
+  wait "$suite"; local x=$?; suite=""
+  if [[ $x == 0 ]]; then dbsaid="; database green here"
+  elif [[ $x == 1 ]]; then red+=("database"); head -80 "$work/db"
+  else dbsaid="; NO DATABASE VERDICT here ($(tail -1 "$work/db" | cut -c1-120)): it needs a green db-preview"; fi
+}
 
 BASE=$mb HEAD=$sha bash scripts/tool_lines_check.sh > "$work/lines" 2>&1 || { red+=("attribution line in a commit message"); head -8 "$work/lines"; }
 if gl=$(command -v gitleaks); then
@@ -56,7 +81,8 @@ busy() {
   for t in /tmp/deskilo-guard-queue/*; do [[ -e "$t" ]] && kill -0 "${t##*-}" 2>/dev/null && return 0; done
   return 1
 }
-picks=$( { grep -E '^test/.*_test\.dart$' "$work/changed" | grep -vE '^test/(lint|i18n|browser|topology)/'
+picks=$( { python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"
+           grep -E '^test/.*_test\.dart$' "$work/changed" | grep -vE '^test/(lint|i18n|browser|topology)/'
            python3 "$T/tool_picks.py" "$work/changed"
            python3 "$T/lane_map_picks.py" "$T/lane_map.txt" "$work/changed"
            printf '%s\n' "$@"; } | awk 'NF' | sort -u | while read -r p; do [[ -e "$p" ]] && echo "$p"; done)
@@ -69,8 +95,10 @@ if [[ "$files" -gt ${CHECK_LOCAL_FILES:-450} ]] || busy; then
     printf 'CHECK RED %s:' "${sha:0:10}"; printf ' [%s]' "${red[@]}"; echo '; the analyzer and the tests have not run'; exit 1
   fi
   echo "check: $files test files, and the long test slot of this Mac is $(busy && echo taken || echo free): the analyzer and the tests run in CI"
-  PREVIEW_NOREGEN=1 PREVIEW_FORCE=1 bash "$T/preview.sh" "$int" || exit 1
-  echo "CHECK IN CI ${sha:0:10}: everything checked here is green; the LINT-PREVIEW above, once green, is the rest of the READY evidence"; exit 6
+  PREVIEW_NOREGEN=1 PREVIEW_FORCE=1 bash "$T/preview.sh" "$int" || { echo "CHECK RED ${sha:0:10}: [what preview.sh names above]"; exit 1; }
+  suite_said
+  [[ ${#red[@]} -gt 0 ]] && { echo "CHECK RED ${sha:0:10}: [database]; the LINT-PREVIEW above says the rest"; exit 1; }
+  echo "CHECK IN CI ${sha:0:10}: everything checked here is green$dbsaid; the LINT-PREVIEW above, once green, is the rest of the READY evidence"; exit 6
 fi
 # The analyzer has a slot of its own on this Mac, the tests have theirs: side by side they cost no more than one of them.
 ( bash "$T/analyze.sh" > "$work/analyze" 2>&1; echo $? > "$work/analyze.exit" ) &
@@ -80,8 +108,9 @@ tail -60 "$work/tests"
 wait
 [[ "$(cat "$work/analyze.exit" 2>/dev/null)" == 0 ]] || { red+=("analyze"); tail -20 "$work/analyze"; }
 
+suite_said
 took="$((SECONDS - start)) s"
 if [[ ${#red[@]} -gt 0 ]]; then
   printf 'CHECK RED %s after %s:' "${sha:0:10}" "$took"; printf ' [%s]' "${red[@]}"; echo; exit 1
 fi
-echo "CHECK GREEN ${sha:0:10} in $took (base $int)"
+echo "CHECK GREEN ${sha:0:10} in $took (base $int)$dbsaid"

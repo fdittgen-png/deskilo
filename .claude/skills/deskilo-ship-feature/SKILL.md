@@ -115,7 +115,7 @@ needs the deployment entity registry (reference.md "Flags").
 ```bash
 python3 scripts/worktree_prepare.py          # check-only; do not hide unresolved packages
 ~/.claude/lane-tools/tests.sh <your tests>   # while working: only the touched tests (up to 5 files: the guarded runner)
-~/.claude/lane-tools/sql_check.sh            # a migration, before each database preview: seconds, no database
+python3 ~/.claude/lane-tools/db.py 961 341   # a migration or pgTAP: replays, writes the snapshots, runs these files; seconds
 # done and committed: ONE of these two, on the final head
 ~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: about 6 minutes;
                                              # exit 6: this Mac is busy, the LINT-PREVIEW it names runs the tests
@@ -151,8 +151,8 @@ grep the whole repo (skills, commands, workflow comments) for its old wording.
   remains, the files, the next step. `Closes #a and #b` closes only `#a`.
 - No tool or AI mention in commits, issues or code; no co-author trailer.
 - READY only on a green verdict for the committed sha: push `refs/ready/<branch>` with
-  the evidence in the READY note, `CHECK GREEN <sha>` and the database preview's run id
-  for a migration, the lint-preview run id for any other item. The merge
+  the evidence in the READY note, `CHECK GREEN <sha>` (with `database green here`
+  for a migration), the lint-preview run id for any other item. The merge
   queue trains it and autopilot batches it; there is no pull request, watcher or
   auto-merge step. A migration item pushes `refs/mig/N` with it (`deskilo-supabase-migration` §1).
 - **int moved under your item: rebase onto the int tip once before the READY push.**

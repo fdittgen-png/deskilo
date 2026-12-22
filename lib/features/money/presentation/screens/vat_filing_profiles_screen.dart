@@ -159,7 +159,6 @@ List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh)
     CountryField(
       key: const ValueKey('vat-filer-country'),
       controller: d.country,
-      label: l10n.workspaceCountryLabel,
       list: CountryList.filing,
       onPicked: (_) => refresh(),
     ),

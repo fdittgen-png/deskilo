@@ -194,7 +194,7 @@ suite's fakes behind the repositories:
 | `owner_first_booking` | the suggested set-up → Create → the Get started card → a first booking the repository holds |
 | `byo_signin` | an organisation's server code → verified by a probe → saved → restart → a native sign-in there |
 | `pending_leave_return` | a pending member leaves the waiting room for Profiles, and asks for then gives up assistant eligibility by link → back in the waiting room each time |
-| `wizard_keyboard_back_edit` | the creation wizard with the soft keyboard up, Escape back, an edit, forward → both answers in the space created |
+| `wizard_keyboard_back_edit` | the creation wizard with the soft keyboard up, Escape to close the open list and again to go back, an edit, forward → both answers in the space created |
 
 **A run is a success only after the recipe asserted its authorized
 screen or domain result** — the booking row, the saved server, the

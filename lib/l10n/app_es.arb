@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Ciudad",
   "billingCustomerCompany": "Empresa",
   "billingCustomerConsumer": "Particular",
-  "billingCustomerCountry": "Código de país",
-  "billingCustomerCountryHint": "Dos letras, por ejemplo ES",
   "billingCustomerCountryInvalid": "Use dos letras, por ejemplo ES.",
   "billingCustomerCourtesy": "Tratamiento",
   "billingCustomerEditTitle": "Editar cliente facturado",
@@ -4223,7 +4221,9 @@
   "bookRoleFixedAssets": "Inmovilizado (equipos)",
   "bookRoleMappedUnreadable": "Asignado a una cuenta que esta versión de la aplicación no puede leer.",
   "bookRolePrepayments": "Gastos anticipados",
+  "bookRolePurchasesGoods": "Compra de mercancías para reventa",
   "bookRoleRevenue": "Ingresos",
+  "bookRoleRevenueGoods": "Venta de mercancías",
   "bookRoleStock": "Existencias (mercaderías)",
   "bookRoleSuppliers": "Proveedores",
   "bookRoleVatInput": "IVA soportado",
@@ -21603,6 +21603,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Esta plaza no debe nada.",
+  "refusalRosterPlaceSettled": "Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.",
+  "refusalRosterPurchaseRunning": "Esta plaza se está pagando en línea. Espere a que termine ese pago.",
   "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24047,6 +24050,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Esta clase aún no se puede facturar. Falta: {what}.",
+  "rosterCharge": "Cobrar esta clase",
+  "rosterCharged": "{person}: factura {number} emitida, {amount}.",
+  "rosterOpenNoPass": "Sin bono · {price} pendiente",
+  "rosterOpenTotal": "{count, plural, one{{count} pendiente} other{{count} pendientes}} · {amount}",
+  "rosterOpenUnpaid": "Sin pagar · {price} pendiente",
+  "rosterPaidInvoice": "Cobrado · factura {number}",
+  "rosterPaidInvoiceCredited": "Cobrado · factura {number}, abonada",
+  "rosterPaidMembership": "Suscripción",
+  "rosterPaidOnline": "Pago en línea en curso",
+  "rosterPaidOther": "Pagado",
+  "rosterPaidPass": "Bono",
+  "rosterPaidPassLeft": "{count, plural, =0{Bono · agotado} one{Bono · queda {count}} other{Bono · quedan {count}}}",
+  "rosterPaidTrial": "Clase de prueba",
+  "rosterPassSoldPays": "Bono vendido a {person}. Cuando la factura esté pagada, elija «Usar un bono» para pagar esta clase.",
+  "rosterPassUsed": "{person}: el bono ha pagado esta clase.",
+  "rosterPaymentActions": "Pago de {person}",
+  "rosterPriceVat": "{amount} IVA incluido",
+  "rosterSettleLost": "La respuesta no ha llegado: no se sabe si esta clase está pagada. Puede volver a intentarlo, nada se cobra dos veces.",
+  "rosterUsePass": "Usar un bono",
   "saftContactIntro": "El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.",
   "saftContactTitle": "Contacto para este archivo",
   "saftDocumentsOnly": "Solo documentos",
@@ -27267,10 +27290,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "País (código)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Eliminar esta sede",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -30028,10 +30047,6 @@
   },
   "suppliersFieldContact": "Contacto",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "País (2 letras)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "Es un identificador de grupo de IVA",

@@ -7018,12 +7018,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerConsumer => 'Particulier';
 
   @override
-  String get billingCustomerCountry => 'Code pays';
-
-  @override
-  String get billingCustomerCountryHint => 'Deux lettres, par exemple FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Utilisez deux lettres, par exemple FR.';
 
@@ -8227,7 +8221,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookRolePrepayments => 'Charges constatées d\'avance';
 
   @override
+  String get bookRolePurchasesGoods => 'Achats de marchandises à revendre';
+
+  @override
   String get bookRoleRevenue => 'Produits';
+
+  @override
+  String get bookRoleRevenueGoods => 'Ventes de marchandises';
 
   @override
   String get bookRoleStock => 'Stocks (marchandises)';
@@ -28240,7 +28240,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get masterDataUnknownCode =>
-      'Ce n\'est pas une entrée valide. Choisissez-en une dans la liste.';
+      'Entrée non valide. Choisissez-en une dans la liste.';
 
   @override
   String get masterDataUnlisted =>
@@ -39493,6 +39493,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
 
   @override
+  String get refusalRosterNothingOpen => 'Rien n\'est dû pour cette place.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Cette place a été réglée autrement entre-temps. Rien n\'a été facturé.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.';
+
+  @override
   String get refusalServiceCategory =>
       'Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.';
 
@@ -42685,6 +42696,104 @@ class AppLocalizationsFr extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'À partir du $from, sans date de fin';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Cette séance ne peut pas encore être facturée. Il manque : $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Facturer cette séance';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person : facture $number émise, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Sans carte · $price à régler';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count à régler',
+      one: '$count à régler',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Non réglé · $price à régler';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Facturé · facture $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Facturé · facture $number, avoir émis';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Abonnement';
+
+  @override
+  String get rosterPaidOnline => 'Paiement en ligne en cours';
+
+  @override
+  String get rosterPaidOther => 'Réglé';
+
+  @override
+  String get rosterPaidPass => 'Carte';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Carte · $count restantes',
+      one: 'Carte · $count restante',
+      zero: 'Carte · plus aucune séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Séance d\'essai';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Carte vendue à $person. Une fois sa facture réglée, choisissez « Utiliser une carte » pour régler cette séance.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person : la carte a réglé cette séance.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Règlement de $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount TTC';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'La réponse n\'est pas arrivée : on ne sait pas si cette séance est réglée. Vous pouvez réessayer, rien n\'est facturé deux fois.';
+
+  @override
+  String get rosterUsePass => 'Utiliser une carte';
 
   @override
   String get saftContactIntro =>
@@ -49728,9 +49837,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteCity => 'Ville';
 
   @override
-  String get siteCountry => 'Pays (code)';
-
-  @override
   String get siteDelete => 'Supprimer ce site';
 
   @override
@@ -53963,9 +54069,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Pays (2 lettres)';
 
   @override
   String get suppliersFieldGroup => 'C’est un identifiant de groupe TVA';

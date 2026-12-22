@@ -21,8 +21,6 @@
   "billingCustomerIdentity": "Identité",
   "billingCustomerLinkSection": "Lien entreprise",
   "billingCustomerManage": "Gérer",
-  "billingCustomerCountry": "Code pays",
-  "billingCustomerCountryHint": "Deux lettres, par exemple FR",
   "billingCustomerVatId": "Numéro de TVA",
   "billingCustomerLegalId": "Numéro d'immatriculation",
   "billingCustomerEmail": "E-mail de facturation",

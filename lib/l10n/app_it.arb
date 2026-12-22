@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Città",
   "billingCustomerCompany": "Azienda",
   "billingCustomerConsumer": "Privato",
-  "billingCustomerCountry": "Codice paese",
-  "billingCustomerCountryHint": "Due lettere, per esempio IT",
   "billingCustomerCountryInvalid": "Usare due lettere, per esempio IT.",
   "billingCustomerCourtesy": "Titolo",
   "billingCustomerEditTitle": "Modificare il cliente fatturato",
@@ -4223,7 +4221,9 @@
   "bookRoleFixedAssets": "Immobilizzazioni (attrezzature)",
   "bookRoleMappedUnreadable": "Associato a un conto che questa versione dell'app non può leggere.",
   "bookRolePrepayments": "Risconti attivi",
+  "bookRolePurchasesGoods": "Acquisto di merci per la rivendita",
   "bookRoleRevenue": "Ricavi",
+  "bookRoleRevenueGoods": "Vendita di merci",
   "bookRoleStock": "Rimanenze (merci)",
   "bookRoleSuppliers": "Fornitori",
   "bookRoleVatInput": "IVA a credito",
@@ -21603,6 +21603,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Per questo posto non è dovuto nulla.",
+  "refusalRosterPlaceSettled": "Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.",
+  "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento.",
   "refusalServiceCategory": "Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24047,6 +24050,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Questa lezione non può ancora essere fatturata. Manca: {what}.",
+  "rosterCharge": "Addebita questa lezione",
+  "rosterCharged": "{person}: fattura {number} emessa, {amount}.",
+  "rosterOpenNoPass": "Nessuna tessera · {price} da pagare",
+  "rosterOpenTotal": "{count, plural, one{{count} da pagare} other{{count} da pagare}} · {amount}",
+  "rosterOpenUnpaid": "Non pagato · {price} da pagare",
+  "rosterPaidInvoice": "Addebitato · fattura {number}",
+  "rosterPaidInvoiceCredited": "Addebitato · fattura {number}, stornata con nota di credito",
+  "rosterPaidMembership": "Abbonamento",
+  "rosterPaidOnline": "Pagamento online in corso",
+  "rosterPaidOther": "Pagato",
+  "rosterPaidPass": "Tessera",
+  "rosterPaidPassLeft": "{count, plural, =0{Tessera · esaurita} one{Tessera · {count} rimasta} other{Tessera · {count} rimaste}}",
+  "rosterPaidTrial": "Lezione di prova",
+  "rosterPassSoldPays": "Tessera venduta a {person}. Quando la fattura è pagata, scelga «Usa una tessera» per pagare questa lezione.",
+  "rosterPassUsed": "{person}: la tessera ha pagato questa lezione.",
+  "rosterPaymentActions": "Pagamento di {person}",
+  "rosterPriceVat": "{amount} IVA inclusa",
+  "rosterSettleLost": "La risposta non è arrivata: non si sa se questa lezione è pagata. Può riprovare, nulla viene addebitato due volte.",
+  "rosterUsePass": "Usa una tessera",
   "saftContactIntro": "Il file dell’amministrazione indica una persona di contatto, e quello del Lussemburgo anche un telefono. Viene scritta solo in questo file.",
   "saftContactTitle": "Contatto per questo file",
   "saftDocumentsOnly": "Solo documenti",
@@ -27267,10 +27290,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Paese (codice)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Elimina questa sede",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -30028,10 +30047,6 @@
   },
   "suppliersFieldContact": "Contatto",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Paese (2 lettere)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "È un identificativo di gruppo IVA",

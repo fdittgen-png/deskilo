@@ -15,7 +15,8 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  v_b := public.session_book_core(p_workspace_id, p_session_id, p_member_id, true);
+  v_b := public.session_book_core(p_workspace_id, p_session_id, p_member_id, true,
+                                   p_may_owe => public.session_desk_books(p_workspace_id, p_member_id));
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id, 'state', v_b.state,
     'waiting_position', v_b.waiting_position, 'rule_version', v_b.rule_version, 'cancel_deadline', v_b.cancel_deadline,
     'paid_ref', v_b.paid_ref, 'replayed', false));

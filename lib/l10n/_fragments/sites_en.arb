@@ -44,10 +44,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Country (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteLegalId": "Establishment registration (SIRET)",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"

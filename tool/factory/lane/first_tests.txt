@@ -1,0 +1,8 @@
+# first_tests.txt -- the inventory tests a change has to be entered in, by changed path; preview.sh and check.sh run them
+# on this Mac beside the source rules, before anything is dispatched (at most five files: the small test lane).
+# Why (22 Dec): of the 13 red previews of a day that no source rule explained, 9 were such a list: a new route missing in the
+# route golden, the walk list and the recorder manifest, or a migration missing in the upgrade fixtures or the export.
+# Same format as lane_map.txt: <path prefix, * allowed> <test file> [...]. Only tests that hold a list belong here.
+lib/*route  test/app/route_outcomes_golden_test.dart test/lint/route_walk_coverage_test.dart test/features/task_recorder/coverage_manifest_test.dart
+supabase/migrations/  test/lint/master_upgrade_fixtures_test.dart test/lint/workspace_export_coverage_test.dart
+assets/instance/policies.txt  test/lint/policy_manifest_test.dart

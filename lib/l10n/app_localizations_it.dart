@@ -6999,12 +6999,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerConsumer => 'Privato';
 
   @override
-  String get billingCustomerCountry => 'Codice paese';
-
-  @override
-  String get billingCustomerCountryHint => 'Due lettere, per esempio IT';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Usare due lettere, per esempio IT.';
 
@@ -8204,7 +8198,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookRolePrepayments => 'Risconti attivi';
 
   @override
+  String get bookRolePurchasesGoods => 'Acquisto di merci per la rivendita';
+
+  @override
   String get bookRoleRevenue => 'Ricavi';
+
+  @override
+  String get bookRoleRevenueGoods => 'Vendita di merci';
 
   @override
   String get bookRoleStock => 'Rimanenze (merci)';
@@ -39386,6 +39386,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.';
 
   @override
+  String get refusalRosterNothingOpen => 'Per questo posto non è dovuto nulla.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Questo posto è in corso di pagamento online. Attenda la fine del pagamento.';
+
+  @override
   String get refusalServiceCategory =>
       'Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
 
@@ -42573,6 +42584,104 @@ class AppLocalizationsIt extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'Dal $from, senza data di fine';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Questa lezione non può ancora essere fatturata. Manca: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Addebita questa lezione';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: fattura $number emessa, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Nessuna tessera · $price da pagare';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count da pagare',
+      one: '$count da pagare',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Non pagato · $price da pagare';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Addebitato · fattura $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Addebitato · fattura $number, stornata con nota di credito';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Abbonamento';
+
+  @override
+  String get rosterPaidOnline => 'Pagamento online in corso';
+
+  @override
+  String get rosterPaidOther => 'Pagato';
+
+  @override
+  String get rosterPaidPass => 'Tessera';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tessera · $count rimaste',
+      one: 'Tessera · $count rimasta',
+      zero: 'Tessera · esaurita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Lezione di prova';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Tessera venduta a $person. Quando la fattura è pagata, scelga «Usa una tessera» per pagare questa lezione.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: la tessera ha pagato questa lezione.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Pagamento di $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount IVA inclusa';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'La risposta non è arrivata: non si sa se questa lezione è pagata. Può riprovare, nulla viene addebitato due volte.';
+
+  @override
+  String get rosterUsePass => 'Usa una tessera';
 
   @override
   String get saftContactIntro =>
@@ -49577,9 +49686,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get siteCity => 'Città';
 
   @override
-  String get siteCountry => 'Paese (codice)';
-
-  @override
   String get siteDelete => 'Elimina questa sede';
 
   @override
@@ -53805,9 +53911,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contatto';
-
-  @override
-  String get suppliersFieldCountry => 'Paese (2 lettere)';
 
   @override
   String get suppliersFieldGroup => 'È un identificativo di gruppo IVA';
