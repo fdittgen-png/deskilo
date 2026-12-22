@@ -12866,7 +12866,7 @@
   "invoiceGapMissingSellerCity": "die Stadt der Workspace-Adresse",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",
   "invoiceGapMissingSellerPostalCode": "die Postleitzahl der Workspace-Adresse",
-  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — ein steuerbefreiter Verkäufer muss sie angeben.",
+  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapNoChargeLines": "Diese Rechnung hat keine Belastungsposition — ihr Monat war vollständig durch Zahlungen gedeckt, es gibt nichts zu übermitteln.",
   "invoiceGapPublicSectorRefs": "Für eine öffentliche Plattform bestimmt, ohne Auftragsnummer und ohne Dienststellencode — Chorus Pro lehnt die meisten Einreichungen ohne eines von beiden ab.",
   "@invoiceGapPublicSectorRefs": {

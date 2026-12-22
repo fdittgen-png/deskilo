@@ -12866,7 +12866,7 @@
   "invoiceGapMissingSellerCity": "la ciudad de la dirección del espacio",
   "invoiceGapMissingSellerCountry": "Falta el país del espacio.",
   "invoiceGapMissingSellerPostalCode": "el código postal de la dirección del espacio",
-  "invoiceGapMissingVatId": "Falta el número de IVA — un vendedor exento debe indicarlo.",
+  "invoiceGapMissingVatId": "Falta el número de IVA — una empresa que cobra IVA debe indicarlo.",
   "invoiceGapNoChargeLines": "Esta factura no tiene ninguna línea de cargo — su mes quedó cubierto por los pagos, así que no hay nada que enviar.",
   "invoiceGapPublicSectorRefs": "Destinada a una plataforma pública sin número de compromiso ni código de servicio — Chorus Pro rechaza la mayoría de los depósitos sin uno de los dos.",
   "@invoiceGapPublicSectorRefs": {

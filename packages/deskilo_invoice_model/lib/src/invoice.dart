@@ -211,6 +211,10 @@ sealed class InvoiceParty with _$InvoiceParty {
     /// #2358 — BT-39 / BT-54, the country subdivision: the ISO 3166-2
     /// county a CIUS-RO address must name ('RO-B'), the Italian province.
     @Default('') String subdivision,
+
+    /// BG-11 — who answers for the seller's VAT in the country it sells in;
+    /// null when it has nobody. Seller only.
+    TaxRepresentative? taxRepresentative,
   }) = _InvoiceParty;
 
   /// Reads one party out of the invoice's `parties` jsonb. Named away
@@ -239,8 +243,23 @@ sealed class InvoiceParty with _$InvoiceParty {
     endpointId: JsonReader.of(json).stringOr('endpoint_id'),
     endpointScheme: JsonReader.of(json).stringOr('endpoint_scheme'),
     subdivision: JsonReader.of(json).stringOr('subdivision'),
+    taxRepresentative: _representativeOf(json['tax_representative']),
   );
 }
+
+/// The seller's tax representative (BG-11): its name (BT-62), its VAT number
+/// (BT-63) and the country of its address (BT-69), the three facts the norm
+/// makes mandatory.
+typedef TaxRepresentative = ({String name, String vatId, String country});
+
+/// The representative a frozen party names; null when it names none.
+TaxRepresentative? _representativeOf(Object? json) => json is! Map
+    ? null
+    : (
+        name: json['name'] as String? ?? '',
+        vatId: json['vat_id'] as String? ?? '',
+        country: json['country'] as String? ?? '',
+      );
 
 /// One invoice folded into a settlement (#804), snapshotted when it was
 /// regrouped — number, period, kind, total AND its positions, so the

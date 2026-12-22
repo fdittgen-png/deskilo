@@ -23314,7 +23314,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Falta el número de IVA — un vendedor exento debe indicarlo.';
+      'Falta el número de IVA — una empresa que cobra IVA debe indicarlo.';
 
   @override
   String get invoiceGapNoChargeLines =>

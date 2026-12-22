@@ -289,7 +289,7 @@
   "invoiceEInvoiceBlockedTitle": "Un validador rechazaría este archivo:",
   "invoiceEInvoiceIncompleteTitle": "Válido, pero los perfiles nacionales estrictos piden además:",
   "invoiceGapVatNotSupported": "El espacio cobra IVA pero esta factura no lleva ningún tipo: añada sus tipos de IVA y vuelva a emitirla.",
-  "invoiceGapMissingVatId": "Falta el número de IVA — un vendedor exento debe indicarlo.",
+  "invoiceGapMissingVatId": "Falta el número de IVA — una empresa que cobra IVA debe indicarlo.",
   "invoiceGapMissingLegalId": "Falta el número de registro (SIREN, HRB, CIF…) — nada le identifica en la factura.",
   "invoiceGapMissingExemptionReason": "Falta el motivo por el que no se cobra IVA.",
   "invoiceGapMissingSellerCountry": "Falta el país del espacio.",

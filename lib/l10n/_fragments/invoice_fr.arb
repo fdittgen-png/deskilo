@@ -289,7 +289,7 @@
   "invoiceEInvoiceBlockedTitle": "Un validateur rejetterait ce fichier :",
   "invoiceEInvoiceIncompleteTitle": "Valide, mais les profils nationaux stricts demandent aussi :",
   "invoiceGapVatNotSupported": "L'espace facture la TVA mais cette facture ne porte aucun taux — ajoutez vos taux de TVA, puis émettez-la à nouveau.",
-  "invoiceGapMissingVatId": "Le numéro de TVA manque — un vendeur exonéré doit l'indiquer.",
+  "invoiceGapMissingVatId": "Le numéro de TVA manque — une entreprise qui facture la TVA doit l'indiquer.",
   "invoiceGapMissingLegalId": "Le numéro d'immatriculation manque (SIREN, HRB, CIF…) — rien ne vous identifie sur la facture.",
   "invoiceGapMissingExemptionReason": "Le motif de non-assujettissement à la TVA manque.",
   "invoiceGapMissingSellerCountry": "Le pays de l'espace manque.",

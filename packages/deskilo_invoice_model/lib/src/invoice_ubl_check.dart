@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'e_invoice_totals.dart' show sellerTaxRegistrationOf;
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
@@ -21,12 +22,13 @@ enum EInvoiceGap {
   /// replacement clears it.
   vatNotSupported,
 
-  /// Category `E` or `S` without the seller VAT identifier (BR-E-02 /
-  /// BR-S-02).
+  /// Category `S` without the seller VAT identifier (BR-S-02).
   missingVatId,
 
-  /// Category `O` without a company registration number — nothing would
-  /// identify the seller (BR-CO-26), and BR-O-02 forbids the VAT id.
+  /// The company registration number is missing where nothing else identifies
+  /// the seller: category `O` (BR-CO-26, and BR-O-02 forbids the VAT id), or
+  /// category `E` with neither a VAT number nor a tax representative
+  /// (BR-E-02), where the registration number is stated as BT-32.
   missingLegalId,
 
   /// Category `E` with neither a VATEX code nor a written reason
@@ -152,6 +154,14 @@ bool _qrIbanGap(PaymentAccount account, Invoice invoice) =>
       rules: account.rules,
     );
 
+/// BR-E-02 — whether an exempt [seller] states one of the three identifiers the
+/// norm accepts: its VAT number (BT-31), its registration number (BT-32) or the
+/// VAT number of its tax representative (BT-63).
+bool _statesTaxIdentity(InvoiceParty seller) =>
+    seller.vatId.isNotEmpty ||
+    sellerTaxRegistrationOf(seller).isNotEmpty ||
+    (seller.taxRepresentative?.vatId ?? '').isNotEmpty;
+
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -173,7 +183,8 @@ EInvoiceReadiness checkEInvoiceReadiness({
       EInvoiceGap.vatNotSupported,
     if (regime.requiresVatId && seller.vatId.isEmpty)
       EInvoiceGap.missingVatId,
-    if (regime.forbidsVatId && seller.legalId.isEmpty)
+    if (regime.forbidsVatId && seller.legalId.isEmpty ||
+        regime.acceptsTaxRegistration && !_statesTaxIdentity(seller))
       EInvoiceGap.missingLegalId,
     if (regime == VatRegime.exempt && !hasExemptionReason)
       EInvoiceGap.missingExemptionReason,

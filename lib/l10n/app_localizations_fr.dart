@@ -23429,7 +23429,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Le numéro de TVA manque — un vendeur exonéré doit l\'indiquer.';
+      'Le numéro de TVA manque — une entreprise qui facture la TVA doit l\'indiquer.';
 
   @override
   String get invoiceGapNoChargeLines =>

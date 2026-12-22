@@ -289,7 +289,7 @@
   "invoiceEInvoiceBlockedTitle": "Ein Validator würde diese Datei ablehnen:",
   "invoiceEInvoiceIncompleteTitle": "Gültig, doch die strengen nationalen Profile wollen zusätzlich:",
   "invoiceGapVatNotSupported": "Der Space verlangt Mehrwertsteuer, diese Rechnung trägt aber keinen Satz — Sätze anlegen und die Rechnung neu ausstellen.",
-  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — ein steuerbefreiter Verkäufer muss sie angeben.",
+  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapMissingLegalId": "Die Registernummer fehlt (SIREN, HRB, CIF…) — nichts identifiziert Sie auf der Rechnung.",
   "invoiceGapMissingExemptionReason": "Der Grund für die Steuerbefreiung fehlt.",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",

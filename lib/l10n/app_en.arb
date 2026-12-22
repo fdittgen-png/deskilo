@@ -30496,9 +30496,9 @@
   "@invoiceGapMissingSellerPostalCode": {
     "description": "Gap: seller post code (national CIUS / Peppol)"
   },
-  "invoiceGapMissingVatId": "The VAT number is missing — an exempt seller must state one.",
+  "invoiceGapMissingVatId": "The VAT number is missing — a business that charges VAT must state it.",
   "@invoiceGapMissingVatId": {
-    "description": "Gap: BR-E-02 — exempt seller without a VAT identifier"
+    "description": "Gap: BR-S-02 — a seller that charges VAT without its VAT number"
   },
   "invoiceGapNoChargeLines": "This invoice has no charge line — its month was fully covered by payments, so there is no invoice to send.",
   "@invoiceGapNoChargeLines": {

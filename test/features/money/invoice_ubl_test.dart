@@ -5,7 +5,7 @@
 // payments are PrepaidAmount (BT-113), the payable amount is the solde
 // (BT-115) — and it obeys the norm's FATAL rules, which differ per tax
 // category: BR-CO-26 (a seller identifier exists at all), BR-O-02/05 (no
-// tax id and no rate outside the scope of VAT), BR-E-02/05/10 (VAT id,
+// tax id and no rate outside the scope of VAT), BR-E-02/05/10 (a tax id,
 // zero rate and an exemption reason when exempt).
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
@@ -277,11 +277,11 @@ void main() {
       expect(readiness.blocking, contains(EInvoiceGap.missingLegalId));
     });
 
-    test('exempt without a VAT id blocks the export (BR-E-02)', () {
+    test('exempt with neither a VAT id nor a registration number blocks the export (BR-E-02)', () {
       final readiness = check(
         seller: _sellerO.copyWith(vatRegime: 'exempt', legalId: ''),
       );
-      expect(readiness.blocking, contains(EInvoiceGap.missingVatId));
+      expect(readiness.blocking, contains(EInvoiceGap.missingLegalId));
     });
 
     test('a VAT-charging workspace cannot export at all', () {

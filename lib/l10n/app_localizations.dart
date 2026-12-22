@@ -36125,10 +36125,10 @@ abstract class AppLocalizations {
   /// **'the post code of the workspace address'**
   String get invoiceGapMissingSellerPostalCode;
 
-  /// Gap: BR-E-02 — exempt seller without a VAT identifier
+  /// Gap: BR-S-02 — a seller that charges VAT without its VAT number
   ///
   /// In en, this message translates to:
-  /// **'The VAT number is missing — an exempt seller must state one.'**
+  /// **'The VAT number is missing — a business that charges VAT must state it.'**
   String get invoiceGapMissingVatId;
 
   /// Gap: BR-16 — an invoice needs at least one line

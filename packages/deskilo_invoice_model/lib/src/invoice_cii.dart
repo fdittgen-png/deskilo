@@ -260,6 +260,7 @@ class _CiiWriter {
       if (buyer.reference.isNotEmpty) ram('BuyerReference', buyer.reference);
       party('SellerTradeParty', seller, isSeller: true);
       party('BuyerTradeParty', buyer, isSeller: false);
+      taxRepresentative();
       // #4736 — BT-14, the seller's sales order, precedes the buyer's
       // purchase order in CII's element order.
       if (seller.orderReference.isNotEmpty) {
@@ -291,11 +292,31 @@ class _CiiWriter {
       }
       final showVat =
           p.vatId.isNotEmpty && (!isSeller || !totals.regime.forbidsVatId);
-      if (showVat) {
-        builder.element('ram:SpecifiedTaxRegistration', nest: () {
-          ram('ID', p.vatId, {'schemeID': 'VA'});
-        });
-      }
+      if (showVat) taxRegistration(p.vatId, 'VA');
+      // BT-32 — the registration number of an exempt seller without a VAT number.
+      final registration = isSeller ? sellerTaxRegistrationOf(p) : '';
+      if (registration.isNotEmpty) taxRegistration(registration, 'FC');
+    });
+  }
+
+  /// One tax identifier of a party: `VA` a VAT number, `FC` a tax registration.
+  void taxRegistration(String id, String scheme) {
+    builder.element('ram:SpecifiedTaxRegistration', nest: () {
+      ram('ID', id, {'schemeID': scheme});
+    });
+  }
+
+  /// BG-11 — the seller's tax representative, after both parties in CII's order.
+  /// A seller outside the scope of VAT names none (BR-O-02).
+  void taxRepresentative() {
+    final representative = seller.taxRepresentative;
+    if (representative == null || totals.regime.forbidsVatId) return;
+    builder.element('ram:SellerTaxRepresentativeTradeParty', nest: () {
+      ram('Name', representative.name);
+      builder.element('ram:PostalTradeAddress', nest: () {
+        ram('CountryID', representative.country.toUpperCase());
+      });
+      taxRegistration(representative.vatId, 'VA');
     });
   }
 

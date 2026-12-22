@@ -23348,7 +23348,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Manca la partita IVA — un venditore esente deve indicarla.';
+      'Manca la partita IVA — un\'azienda che applica l\'IVA deve indicarla.';
 
   @override
   String get invoiceGapNoChargeLines =>
