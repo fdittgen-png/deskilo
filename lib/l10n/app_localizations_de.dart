@@ -14625,7 +14625,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'Die Plattform hat das Testdokument angenommen: Dieser Bereich stellt Rechnungen aus.';
+      'Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14644,7 +14644,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'Die nationale Plattform muss ein Dokument dieses Bereichs annehmen, bevor er hier Rechnungen ausstellt. Senden Sie ihr ein Testdokument: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
+      'Senden Sie der nationalen Plattform ein Testdokument, um die Verbindung zu prüfen: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
 
   @override
   String get einvoiceTestMember => 'Mitglied, dessen Proforma gesendet wird';
@@ -14685,8 +14685,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Testdokument gesendet. Fragen Sie die Plattform in einigen Minuten nach ihrem Urteil.';
 
   @override
-  String get einvoiceTestTitle =>
-      'Die Ausstellung mit einem Testdokument öffnen';
+  String get einvoiceTestTitle => 'Die Plattform mit einem Testdokument prüfen';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -31409,6 +31408,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myVisitsTitle => 'Meine Besuche';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Produktivzulassung: erfasst. Echte Rechnungen werden ausgestellt.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Produktivzulassung: nicht mehr gültig. Die Verbindung hat sich seit der Erfassung geändert; der Betreiber der Installation erfasst sie neu.';
+
+  @override
+  String get nationalChannelsDay => 'Tag der Zulassung';
+
+  @override
+  String get nationalChannelsDayNeeded =>
+      'Geben Sie den Tag ein, heute oder früher.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'Kein Betrieb dieser Installation ist mit einem nationalen Kanal verbunden.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Referenz $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'Für $name ($taxNumbers) und die aktuelle Verbindung. Eine neue Verbindung oder andere Steuernummern brauchen eine neue Erfassung.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Wo das Gesetz jede Rechnung über eine nationale Plattform leitet, stellt ein Betrieb echte Rechnungen aus, sobald Sie seine Produktivzulassung erfassen. Ein von der Plattform angenommener Test öffnet die echte Ausstellung nicht.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Produktivzulassung: fehlt. Rechnungen werden wie bisher ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
+  String get nationalChannelsNotSaved => 'Die Zulassung wurde nicht erfasst.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: mit den aktuellen Einstellungen noch keiner angenommen.';
+
+  @override
+  String get nationalChannelsRecord => 'Zulassung erfassen';
+
+  @override
+  String get nationalChannelsReference => 'Referenz der Zulassung';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'Die Nummer oder das Aktenzeichen der Behörde. Nie ein Passwort oder ein Schlüssel.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Geben Sie die Referenz ein.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'Die Zulassung wurde nicht erfasst: Der Aussteller oder seine Verbindung hat sich geändert, oder die Referenz oder der Tag ist ungültig. Öffnen Sie die Liste erneut.';
+
+  @override
+  String get nationalChannelsTested => 'Test: von der Plattform angenommen.';
+
+  @override
+  String get nationalChannelsTitle => 'Nationale E-Rechnungskanäle';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Produktivzulassung: fehlt. Es wird keine echte Rechnung ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
   String get navBookClass => 'Kurs buchen';
 
   @override
@@ -46501,7 +46571,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt Rechnungen aus, sobald die Plattform ein Dokument dieses Bereichs angenommen hat.';
+      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt echte Rechnungen aus, sobald der Betreiber der Installation die Produktivzulassung erfasst hat.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {

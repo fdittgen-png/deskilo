@@ -4,6 +4,7 @@
 // (lib/core/trace/feature_refusals.dart). Composed here, where the features
 // are; installed by main.dart before the first screen, and by the tests'
 // own configuration (test/flutter_test_config.dart).
+import '../features/mcp/presentation/national_channel_refusal_words.dart';
 import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
 import '../features/money/presentation/till_commissioning_refusal_words.dart';
@@ -21,4 +22,5 @@ void registerFeatureRefusals() {
   registerStockRefusals();
   registerAppAvailabilityRefusals();
   registerSessionRefusals();
+  registerNationalChannelRefusals();
 }

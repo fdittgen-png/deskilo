@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3883 — opening the issuing gate of a workspace whose country routes every
-// invoice through its national channel: the platform must accept one of its
-// documents first, and nothing can be issued before that. The card sends a
+// #3883 — the test of a workspace whose country routes every invoice through
+// its national channel: an accepted one says it is ready to go live, and opens
+// no live issuing (the operator's recorded authorisation does). The card sends a
 // sandbox test document (the proforma of a member's month to invoice, with a
 // test number: nothing issued or booked), says where the latest one stands,
 // and asks the platform for its verdict. Shown only where the configured

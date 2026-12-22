@@ -14575,7 +14575,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'La plataforma aceptó el documento de prueba: este espacio emite facturas.';
+      'La plataforma aceptó el documento de prueba: este espacio está listo para pasar a real. Las facturas reales esperan la autorización de producción.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14594,7 +14594,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'La plataforma nacional debe aceptar un documento de este espacio antes de que emita facturas aquí. Envíele un documento de prueba: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.';
+      'Envíe a la plataforma nacional un documento de prueba para comprobar la conexión: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.';
 
   @override
   String get einvoiceTestMember => 'Miembro cuya proforma se envía';
@@ -14636,7 +14636,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Documento de prueba enviado. Pida el veredicto de la plataforma en unos minutos.';
 
   @override
-  String get einvoiceTestTitle => 'Abrir la emisión con un documento de prueba';
+  String get einvoiceTestTitle =>
+      'Probar la plataforma con un documento de prueba';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -31303,6 +31304,77 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myVisitsTitle => 'Mis visitas';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Autorización de producción: registrada. Se emiten facturas reales.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Autorización de producción: ya no es válida. La conexión cambió desde que se registró; el operador de la instalación la registra de nuevo.';
+
+  @override
+  String get nationalChannelsDay => 'Día de la autorización';
+
+  @override
+  String get nationalChannelsDayNeeded => 'Introduzca el día, hoy o antes.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'Ningún negocio de esta instalación está conectado a un canal nacional.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Referencia $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'Para $name ($taxNumbers) y su conexión actual. Una conexión nueva u otros números fiscales requieren un nuevo registro.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Donde la ley envía cada factura por una plataforma nacional, un negocio emite facturas reales cuando usted registra su autorización de producción. Una prueba aceptada por la plataforma no abre la emisión real.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Autorización de producción: falta. Las facturas se emiten como antes hasta que el operador de la instalación la registre.';
+
+  @override
+  String get nationalChannelsNotSaved => 'La autorización no se registró.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Prueba: ninguna aceptada con los ajustes actuales.';
+
+  @override
+  String get nationalChannelsRecord => 'Registrar la autorización';
+
+  @override
+  String get nationalChannelsReference => 'Referencia de la autorización';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'El número o la referencia que dio la autoridad. Nunca una contraseña ni una clave.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Introduzca la referencia.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'La autorización no se registró: el emisor o su conexión cambió, o la referencia o el día no es válido. Abra la lista de nuevo.';
+
+  @override
+  String get nationalChannelsTested => 'Prueba: aceptada por la plataforma.';
+
+  @override
+  String get nationalChannelsTitle =>
+      'Canales nacionales de factura electrónica';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Autorización de producción: falta. No se emite ninguna factura real hasta que el operador de la instalación la registre.';
+
+  @override
   String get navBookClass => 'Reservar una clase';
 
   @override
@@ -46371,7 +46443,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas una vez que la plataforma ha aceptado un documento de este espacio.';
+      'Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas reales cuando el operador de la instalación ha registrado la autorización de producción.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {

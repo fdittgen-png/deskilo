@@ -19080,7 +19080,7 @@
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
   },
-  "einvoiceTestAccepted": "The platform accepted the test document: this workspace issues invoices.",
+  "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19100,7 +19100,7 @@
   "@einvoiceTestFailed": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestIntro": "The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
+  "einvoiceTestIntro": "Send the national platform a test document to check the connection: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
   "@einvoiceTestIntro": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19149,7 +19149,7 @@
   "@einvoiceTestSent": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestTitle": "Open issuing with a test document",
+  "einvoiceTestTitle": "Try the platform with a test document",
   "@einvoiceTestTitle": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -41136,6 +41136,98 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Production authorisation: recorded. Live invoices are issued.",
+  "@nationalChannelsAuthorised": {
+    "description": "National e-invoicing channel: nationalChannelsAuthorised"
+  },
+  "nationalChannelsChanged": "Production authorisation: no longer valid. The connection changed since it was recorded; the installation's operator records it again.",
+  "@nationalChannelsChanged": {
+    "description": "National e-invoicing channel: nationalChannelsChanged"
+  },
+  "nationalChannelsDay": "Day of the authorisation",
+  "@nationalChannelsDay": {
+    "description": "National e-invoicing channel: nationalChannelsDay"
+  },
+  "nationalChannelsDayNeeded": "Enter the day, today or earlier.",
+  "@nationalChannelsDayNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsDayNeeded"
+  },
+  "nationalChannelsEmpty": "No business of this installation is connected to a national channel.",
+  "@nationalChannelsEmpty": {
+    "description": "National e-invoicing channel: nationalChannelsEmpty"
+  },
+  "nationalChannelsEvidence": "Reference {reference}, {day}",
+  "@nationalChannelsEvidence": {
+    "description": "National e-invoicing channel: nationalChannelsEvidence",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsFormIntro": "For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.",
+  "@nationalChannelsFormIntro": {
+    "description": "National e-invoicing channel: nationalChannelsFormIntro",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "taxNumbers": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsIntro": "Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.",
+  "@nationalChannelsIntro": {
+    "description": "National e-invoicing channel: nationalChannelsIntro"
+  },
+  "nationalChannelsKeptOpen": "Production authorisation: missing. Invoices are issued as before until the installation's operator records it.",
+  "@nationalChannelsKeptOpen": {
+    "description": "National e-invoicing channel: nationalChannelsKeptOpen"
+  },
+  "nationalChannelsNotSaved": "The authorisation was not recorded.",
+  "@nationalChannelsNotSaved": {
+    "description": "National e-invoicing channel: nationalChannelsNotSaved"
+  },
+  "nationalChannelsNotTested": "Test: none accepted with the present settings.",
+  "@nationalChannelsNotTested": {
+    "description": "National e-invoicing channel: nationalChannelsNotTested"
+  },
+  "nationalChannelsRecord": "Record the authorisation",
+  "@nationalChannelsRecord": {
+    "description": "National e-invoicing channel: nationalChannelsRecord"
+  },
+  "nationalChannelsReference": "Reference of the authorisation",
+  "@nationalChannelsReference": {
+    "description": "National e-invoicing channel: nationalChannelsReference"
+  },
+  "nationalChannelsReferenceHelper": "The number or file reference the authority gave. Never a password or a key.",
+  "@nationalChannelsReferenceHelper": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceHelper"
+  },
+  "nationalChannelsReferenceNeeded": "Enter the reference.",
+  "@nationalChannelsReferenceNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceNeeded"
+  },
+  "nationalChannelsRefused": "The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.",
+  "@nationalChannelsRefused": {
+    "description": "National e-invoicing channel: nationalChannelsRefused"
+  },
+  "nationalChannelsTested": "Test: accepted by the platform.",
+  "@nationalChannelsTested": {
+    "description": "National e-invoicing channel: nationalChannelsTested"
+  },
+  "nationalChannelsTitle": "National e-invoicing channels",
+  "@nationalChannelsTitle": {
+    "description": "National e-invoicing channel: nationalChannelsTitle"
+  },
+  "nationalChannelsWaiting": "Production authorisation: missing. No live invoice is issued until the installation's operator records it.",
+  "@nationalChannelsWaiting": {
+    "description": "National e-invoicing channel: nationalChannelsWaiting"
+  },
   "navBookClass": "Book a class",
   "@navBookClass": {
     "description": "#4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same"
@@ -59866,7 +59958,7 @@
   "@setupGrowDocumentsSaved": {
     "description": "#2875 setup grow steps: setupGrowDocumentsSaved"
   },
-  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues invoices once the platform has accepted a document of this workspace.",
+  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues live invoices once the installation's operator has recorded the production authorisation.",
   "@setupGrowEinvoicingChannel": {
     "description": "#2875 setup grow steps: setupGrowEinvoicingChannel"
   },

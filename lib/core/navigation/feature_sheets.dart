@@ -21,6 +21,9 @@ enum FeatureSheet {
   /// The installation's own features, switched by the platform owner (#4735), owned by the workspace.
   installationFeatures,
 
+  /// The national e-invoicing channels of the installation's businesses, owned by the operator's pages.
+  nationalChannels,
+
   /// #4766 -- the business's invoice layout, owned by money, opened from the workspace's reports settings.
   invoiceTemplate,
 
