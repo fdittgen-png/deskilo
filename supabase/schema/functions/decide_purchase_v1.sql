@@ -15,6 +15,7 @@ declare
   v_supplier jsonb;
   v_obligation uuid;
   v_result jsonb;
+  v_rule text;
 begin
   -- Hold the authorization rows for the entire decision transaction. A
   -- revocation and this command serialize on the rows they both update.
@@ -63,11 +64,14 @@ begin
   if d.kind <> 'bill' then raise exception 'only a supplier bill is decided here'; end if;
   if d.state <> 'pending' then raise exception 'only a purchase awaiting approval is decided'; end if;
   if d.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if (d.submitter_member_id = v_me or d.submitted_by_member_id = v_me)
-     and not (coalesce(p_approve, false)
-              and (select coalesce(sum(l.gross_cents), 0) from public.purchase_lines l where l.purchase_id = d.id)
-                  < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint) then
-    raise exception 'another person must decide a purchase you submitted';
+  if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
+    select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
+    -- the amount the business allows covers an approval alone: rejecting one's own is for whoever is alone
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, case when p_approve then v_gross end);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person must decide a purchase you submitted');
+    end if;
   end if;
   if p_approve is null then raise exception 'approve or reject'; end if;
   if not p_approve and btrim(coalesce(p_reason, '')) = '' then
@@ -103,6 +107,9 @@ begin
        set state = 'rejected', decided_by_member_id = v_me, decided_at = now(),
            decision_reason = left(btrim(p_reason), 300)
      where id = d.id;
+  end if;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, case when p_approve then 'bill_approved' else 'bill_rejected' end, v_gross, d.currency, d.id);
   end if;
   v_result := jsonb_build_object('purchase_id', d.id,
     'state', case when p_approve then 'approved' else 'rejected' end,

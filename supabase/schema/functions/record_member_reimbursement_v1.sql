@@ -18,6 +18,7 @@ declare
   v_ledger uuid;
   v_alloc uuid;
   v_result jsonb;
+  v_rule text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select m.id into v_me from public.members m
@@ -41,8 +42,13 @@ begin
   if o.creditor_kind <> 'member' then
     raise exception 'a supplier is paid once its bill can be submitted';
   end if;
+  -- the amount compared is the whole claim, so that a payment in parts is judged as one
   if o.creditor_member_id = v_me then
-    raise exception 'another person must record the payment of your own claim';
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
+        'another person must record the payment of your own claim');
+    end if;
   end if;
   if o.state <> 'open' then raise exception 'this claim is not open'; end if;
   if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
@@ -89,6 +95,9 @@ begin
           p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'claim_paid', p_amount_cents, o.currency, o.purchase_id);
+  end if;
 
   select public.purchase_obligation_json(po) into v_result
     from public.purchase_obligations po where po.id = o.id;

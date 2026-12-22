@@ -78,7 +78,9 @@ insert into public.suppliers (id, workspace_id, supplier_number, name) values (p
 
 -- the second person is there with every right (a co-owner), is there as an administrator with what the matrix gives, or is gone
 create function pg_temp.second(p text) returns void language sql security definer as $$
-  update public.members set status = case when p = 'gone' then 'exited' else 'active' end,
+  -- who left comes back through an invitation, which this setting stands for
+  select set_config('deskilo.member_return', id::text, true) from public.members where user_id = pg_temp.u('a2') and workspace_id = pg_temp.ws();
+  update public.members set is_admin = true, status = case when p = 'gone' then 'exited' else 'active' end,
          co_owner = case when p = 'co-owner' then 'active' else 'none' end
    where user_id = pg_temp.u('a2') and workspace_id = pg_temp.ws();
 $$;

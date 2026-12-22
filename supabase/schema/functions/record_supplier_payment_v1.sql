@@ -16,6 +16,7 @@ declare
   v_payment uuid;
   v_alloc uuid;
   v_result jsonb;
+  v_rule text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select m.id into v_me from public.members m
@@ -47,7 +48,12 @@ begin
      and o.amount_cents >= (public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint
      and exists (select 1 from public.purchase_documents pd
                   where pd.id = o.purchase_id and pd.decided_by_member_id = v_me) then
-    raise exception 'another person than the approver records the payments of a payable this size';
+    -- the business's own rule: the amount somebody may approve alone does not lift it, being the only one who can does
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
+        'another person than the approver records the payments of a payable this size', p_limit_counts => false);
+    end if;
   end if;
   if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
   if coalesce(p_amount_cents, 0) <= 0 then raise exception 'the amount must be positive'; end if;
@@ -78,6 +84,9 @@ begin
   values (o.workspace_id, o.id, v_payment, 'payment', p_amount_cents, p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'bill_paid', p_amount_cents, o.currency, o.purchase_id);
+  end if;
 
   select public.purchase_obligation_json(po) into v_result
     from public.purchase_obligations po where po.id = o.id;

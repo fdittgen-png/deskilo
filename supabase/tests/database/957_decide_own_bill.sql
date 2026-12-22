@@ -170,7 +170,9 @@ select ok(not has_function_privilege('authenticated', 'public.may_decide_own(uui
 -- ── 3. a second person joins ────────────────────────────────────────────
 select set_config('t.n', pg_temp.alone(), true);
 select set_config('t.b2', pg_temp.pending('F-112', 5000), true);
-update public.members set status = 'active' where id = pg_temp.u('c2');
+-- who left comes back through an invitation, which this setting stands for
+select set_config('deskilo.member_return', pg_temp.u('c2')::text, true);
+update public.members set status = 'active', is_admin = true where id = pg_temp.u('c2');
 select is(pg_temp.refused('a1', pg_temp.decide(current_setting('t.b2'))),
   '{"code": "DKX11", "words": "another person must decide a purchase you submitted",
     "detail": {"problem": "self", "who": ["Marc"], "more": 0, "limit": 0}}'::jsonb,
