@@ -18,6 +18,7 @@ import 'package:flutter/widgets.dart';
 
 /// Hands the platform's reports about the keyboard on to the framework, one
 /// that arrives while a frame is drawn as soon as that frame is complete.
+@visibleForTesting
 class ViewFocusAfterFrame {
   ViewFocusAfterFrame(this._deliver);
 
