@@ -14,6 +14,9 @@ import 'invoice_preview_decoder.dart';
 import 'invoice_reminder_fold.dart';
 import 'workspace_timezone_read.dart';
 
+/// The payment of a match row, read beside it: the row points at the ledger twice, so the key names which entry.
+const _partPayment = 'ledger_entries!invoice_match_payments_payment_ledger_id_fkey';
+
 /// #2591 C1 — the invoice reads, with their own client. The bodies are the
 /// ones that lived in the money repository's part files.
 class SupabaseInvoiceQueries implements InvoiceQueries {
@@ -76,22 +79,24 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
   Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async {
     final seen = <String>{};
     var id = creditLedgerId;
-    // Up to the payment no match made: each step reads the one part that made this credit. A repeated id ends it.
+    ReceiptDay? day;
+    // Up to the payment no match made: each step reads the one part that made this credit, and the days of what paid
+    // it. A repeated id ends it.
     while (seen.add(id)) {
       final made = await _client
           .from('invoice_match_payments')
-          .select('payment_ledger_id')
+          .select('payment_ledger_id, payment:$_partPayment(occurred_on, created_at)')
           .eq('workspace_id', workspaceId)
           .eq('credit_ledger_id', id)
           .limit(1);
       if (made.isEmpty) break;
       id = made.first['payment_ledger_id'] as String;
+      final payment = made.first['payment'];
+      if (payment == null) return null;
+      final entry = JsonReader.of(payment, context: 'payment of a credit');
+      day = (occurredOn: entry.dateTimeOrNull('occurred_on'), createdAt: entry.dateTime('created_at'));
     }
-    if (id == creditLedgerId) return null;
-    final row = await _client.from('ledger_entries').select('occurred_on, created_at').eq('id', id).maybeSingle();
-    if (row == null) return null;
-    final entry = JsonReader(row, context: 'ledger_entries');
-    return (occurredOn: entry.dateTimeOrNull('occurred_on'), createdAt: entry.dateTime('created_at'));
+    return day;
   }
 
   @override
