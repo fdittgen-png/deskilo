@@ -2414,6 +2414,12 @@
       "capabilities": []
     },
     {
+      "key": "sessionRequests",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "sessions",
       "maturity": "beta",
       "lifecycle": "active",
