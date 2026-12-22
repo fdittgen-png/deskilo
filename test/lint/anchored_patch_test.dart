@@ -31,8 +31,9 @@ import 'lint_sources.dart';
 const _reviewed = {
   // 1260 restates join_workspace (whole in 0200, patched by 0201, 0221, 0781 and 0782, past the ceiling) from its
   // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
-  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it
-  // (6 lines, migration_share). pgTAP 890 claims a managed profile through it; 441 and 438 keep their answers.
+  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it, and
+  // its refusals keep their words and gain codes (11 lines, migration_share). pgTAP 890 claims managed profiles
+  // through it; 441 and 438 keep their answers.
   'join_workspace@1260',
   // 1256 restates create_order_from_quote_v1 (1122, patched by 1243 and 1248) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the order's currency, the

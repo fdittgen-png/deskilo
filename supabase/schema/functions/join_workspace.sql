@@ -21,7 +21,7 @@ declare
   v_defaults jsonb;
   v_returning uuid;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   v_code := upper(trim(p_invite_code));
   select id into ws_id from public.workspaces where invite_code = v_code;
   if ws_id is null then
@@ -32,15 +32,15 @@ begin
        and expires_at > now()
     returning workspace_id, is_admin, member_id, also_prod into ws_id, v_admin, v_bound, v_also_prod;
   end if;
-  if ws_id is null then raise exception 'invalid invite code'; end if;
+  if ws_id is null then raise exception 'invalid invite code' using errcode = 'DKH01'; end if;
 
   if v_bound is not null then
     select * into v_target from public.members where id = v_bound for update;
-    if not found then raise exception 'invalid invite code'; end if;
-    if v_target.user_id is not null then raise exception 'profile already claimed'; end if;
+    if not found then raise exception 'invalid invite code' using errcode = 'DKH01'; end if;
+    if v_target.user_id is not null then raise exception 'profile already claimed' using errcode = 'DKH01'; end if;
     if exists (select 1 from public.members
                 where workspace_id = ws_id and user_id = auth.uid()) then
-      raise exception 'already a member of this workspace';
+      raise exception 'already a member of this workspace' using errcode = 'DKH01';
     end if;
     select coalesce(mi.identity, '{}'::jsonb) into v_mi
       from public.managed_identities mi where mi.member_id = v_bound;

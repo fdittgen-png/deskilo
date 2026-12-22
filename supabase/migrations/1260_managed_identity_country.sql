@@ -56,9 +56,11 @@ create trigger managed_identity_country_known before insert or update of identit
 
 -- ── claiming a managed profile ─────────────────────────────────────────────────────────────────────────────────────
 -- Joins the business an invitation or invite code names; with an invitation bound to a managed profile, claims it and
--- copies its identity into the empty fields of the person's profile. The one change: a country the postal list does not
--- hold is not copied.
--- restates 0200: 6 of 153 lines change
+-- copies its identity into the empty fields of the person's profile. The change: a country the postal list does not
+-- hold is not copied. Its refusals keep their words and gain the codes every migration's refusals now carry: not signed
+-- in is DKN01, and a code that names nothing, a profile already claimed or a person already a member is DKH01 (this
+-- invitation cannot be used), the code the invitations of billing customers give for the same refusal.
+-- restates 0200: 11 of 153 lines change
 create or replace function public.join_workspace(p_invite_code text)
 returns uuid
 language plpgsql
@@ -80,7 +82,7 @@ declare
   v_defaults jsonb;
   v_returning uuid;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   v_code := upper(trim(p_invite_code));
   select id into ws_id from public.workspaces where invite_code = v_code;
   if ws_id is null then
@@ -91,15 +93,15 @@ begin
        and expires_at > now()
     returning workspace_id, is_admin, member_id, also_prod into ws_id, v_admin, v_bound, v_also_prod;
   end if;
-  if ws_id is null then raise exception 'invalid invite code'; end if;
+  if ws_id is null then raise exception 'invalid invite code' using errcode = 'DKH01'; end if;
 
   if v_bound is not null then
     select * into v_target from public.members where id = v_bound for update;
-    if not found then raise exception 'invalid invite code'; end if;
-    if v_target.user_id is not null then raise exception 'profile already claimed'; end if;
+    if not found then raise exception 'invalid invite code' using errcode = 'DKH01'; end if;
+    if v_target.user_id is not null then raise exception 'profile already claimed' using errcode = 'DKH01'; end if;
     if exists (select 1 from public.members
                 where workspace_id = ws_id and user_id = auth.uid()) then
-      raise exception 'already a member of this workspace';
+      raise exception 'already a member of this workspace' using errcode = 'DKH01';
     end if;
     select coalesce(mi.identity, '{}'::jsonb) into v_mi
       from public.managed_identities mi where mi.member_id = v_bound;
@@ -212,5 +214,7 @@ begin
   return ws_id;
 end;
 $function$;
+-- unchanged: the person joining calls it, nobody signed out does
+revoke execute on function public.join_workspace(text) from public, anon;
 
 select public.set_deskilo_schema_version(1260);
