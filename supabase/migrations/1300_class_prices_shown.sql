@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two new reads; no table, no write and no function of the release before changes)
+-- (two new reads and one rule read the same way twice; no table and no write)
 --
 -- Where the price of a class is read. Two questions a client could not answer from what it reads today:
 --
@@ -13,7 +13,34 @@
 --     session_place_open_minor decides each one, so the number is the sum of what the rosters show, past days included.
 --     A single roster answers one class only, and no client may read what the others owe.
 --
+--   * session_entitlement_covers says what session_entitlement_take would do: a pass bought with a class place pays for
+--     nothing before it is paid itself, so it covers nothing until then either.
+--
 -- Every amount is gross, the VAT inside, as the price of a class is written.
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.session_entitlement_covers(uuid, uuid, uuid)'::regprocedure),
+    $o$where f.entitlement_id = e.id and c.day between f.from_date and f.to_date)$o$,
+    $n$where f.entitlement_id = e.id and c.day between f.from_date and f.to_date)
+       and not exists (select 1 from public.session_place_purchases pp where pp.entitlement_id = e.id and pp.state <> 'paid')$n$);
+  if v_def is null then
+    raise exception 'the session_entitlement_covers anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
 
 -- What each priced class of [p_workspace_id] starting in [p_from, p_to) costs the caller, an active member: its price in
 -- minor units of its currency, whether the business charges VAT and at how many percent on the day of the class (null when

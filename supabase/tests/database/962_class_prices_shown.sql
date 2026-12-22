@@ -3,7 +3,7 @@
 -- pays them; and the class places nobody paid for, which are the sum of what every roster shows, past days included, and
 -- are gone once settled. Rolled back.
 begin;
-select plan(35);
+select plan(37);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009622' || lpad(n::text, 4, '0'))::uuid;
@@ -200,6 +200,15 @@ select is(has_function_privilege('anon', 'public.session_open_places_v1(uuid)', 
 select is(pg_temp.settle(1101, pg_temp.u(804), 'invoice'), '{"paid_by', 'the oldest place is charged');
 select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 3 6500 711', 'one less, and the next class is the oldest');
 select is(pg_temp.sums(), pg_temp.rosters(), 'as the rosters show it');
+-- a pass bought with a class place, its invoice not paid yet
+insert into public.session_place_purchases (workspace_id, session_id, booking_id, entitlement_id, invoice_id, request_id, amount_minor,
+                                            currency, hold_until)
+select pg_temp.u(101), pg_temp.u(711), pg_temp.u(803), e.id, (select paid_ref from public.session_bookings where id = pg_temp.u(804)),
+       pg_temp.u(1150), 16000, 'EUR', now() + interval '1 hour' from public.session_entitlements e
+ where e.member_id = pg_temp.u(202) and e.unit = 'session';
+select is(pg_temp.prices(2), '701 2000 EUR 20%, 702 2500 EUR 5.5%', 'a pass still being paid covers no class');
+delete from public.session_place_purchases where entitlement_id in (select id from public.session_entitlements where member_id = pg_temp.u(202));
+select is(pg_temp.prices(2), '701 2000 EUR 20% covered, 702 2500 EUR 5.5% covered', 'and does without a purchase that runs');
 do $$ begin perform pg_temp.run_as(1, format('select public.void_invoice(%L)::text',
   (select paid_ref from public.session_bookings where id = pg_temp.u(804)))); end $$;
 select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 4 9000 712', 'a voided invoice opens the place again');
