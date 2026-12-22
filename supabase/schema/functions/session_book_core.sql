@@ -78,8 +78,7 @@ begin
     perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb, 'this session is paid for and nothing here pays for it');
   end if;
   -- a person checked in holds their place: once people come in (from the check-in's opening on), they count
-  select count(*)::int into v_live from public.session_bookings b
-   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered', 'attended');
+  v_live := public.session_places_taken(v_s.id);
   if v_live >= v_s.capacity then
     if not p_may_wait or not (v_rules ->> 'waiting_list')::boolean then
       perform public.refuse('DKO08', '{"reason": "full"}'::jsonb, 'this session is full');

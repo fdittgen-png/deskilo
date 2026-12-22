@@ -4685,7 +4685,7 @@ routine public.class_buy_cancel_v1(p_workspace uuid, p_purchase uuid) -> jsonb |
 routine public.class_buy_offer_v1(p_workspace uuid, p_session uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0c4eaa735e3b
 routine public.class_buy_v1(p_workspace uuid, p_request_id uuid, p_session uuid, p_product uuid, p_buyer jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:137558614def
 routine public.class_buyer_of(p_workspace uuid, p_account uuid) -> members | function | definer | stable | exec:service_role | body:75bb49b53273
-routine public.class_feed_v1(p_workspace uuid, p_offset integer, p_booking uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8b27ccab7d55
+routine public.class_feed_v1(p_workspace uuid, p_offset integer, p_booking uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bc3a469ba15f
 routine public.class_guest_of(p_workspace uuid, p_account uuid) -> uuid | function | definer | stable | exec:service_role | body:3c95f5642023
 routine public.class_open_v1(s sessions) -> boolean | function | definer | stable | exec:service_role | body:4b478cb16015
 routine public.class_passes_v1(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a55ed9784420
@@ -6301,7 +6301,7 @@ routine public.services_tax_guard() -> trigger | function | definer | volatile |
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.session_appointment_times(p_workspace_id uuid, p_service_id uuid) -> TABLE(duration_minutes integer, buffer_before integer, buffer_after integer, step integer) | function | definer | stable | exec:service_role | body:bc92762fa9d8
 routine public.session_attendance_close_tick() -> integer | function | definer | volatile | exec:service_role | body:d347fae5ff20
-routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean, p_hold_until timestamp with time zone) -> session_bookings | function | definer | volatile | exec:service_role | body:71339d765e30
+routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean, p_hold_until timestamp with time zone) -> session_bookings | function | definer | volatile | exec:service_role | body:94d180ef4c7c
 routine public.session_book_for_client_options_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:249d343ead90
 routine public.session_book_once_core(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b27c4e0fa747
 routine public.session_booked_call_off(p_s sessions) -> integer | function | definer | volatile | exec:service_role | body:283314cc0442
@@ -6364,7 +6364,7 @@ routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expect
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d6082b3300d2
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:dbedbc4a3c3d
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
-routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:064426e80f81
+routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:8103a4d20263
 routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:013fe6d00347
 routine public.session_given_by(p_session_id uuid) -> TABLE(practitioner_id uuid, engagement_id uuid, role text, "position" integer) | function | definer | stable | exec:service_role | body:f2310c1831a2
 routine public.session_horizon(p_workspace_id uuid) -> date | function | invoker | stable | exec:authenticated,service_role | body:a80bf4c57e72
@@ -6415,7 +6415,8 @@ routine public.session_place_purchase_late(p_purchase uuid, p_kind text, p_ref u
 routine public.session_place_purchases_follow(p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:a0288ffb4468
 routine public.session_place_purchases_on_capture() -> trigger | function | definer | volatile | exec:service_role | body:7c89db082a2c
 routine public.session_place_purchases_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:b3d5c9990004
-routine public.session_places_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:service_role | body:b5a09bf80b27
+routine public.session_places_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:service_role | body:8915e812d818
+routine public.session_places_taken(p_session_id uuid) -> integer | function | definer | stable | exec:service_role | body:da6ee6e047a6
 routine public.session_places_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:authenticated,service_role | body:b293ea69ec73
 routine public.session_practitioner_away(p_workspace_id uuid, p_practitioner_id uuid, p_span tstzrange) -> tstzmultirange | function | definer | stable | exec:service_role | body:a3d005c01c6d
 routine public.session_practitioner_engagement_link_rule() -> trigger | function | invoker | volatile | exec:service_role | body:e2ae1557d83e
@@ -6429,7 +6430,8 @@ routine public.session_practitioner_services_rule() -> trigger | function | invo
 routine public.session_practitioner_taken(p_workspace_id uuid, p_practitioner_id uuid, p_span tstzrange, p_except uuid) -> boolean | function | definer | stable | exec:service_role | body:4efbd52b79b9
 routine public.session_practitioner_works(p_workspace_id uuid, p_practitioner_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:1be1f70d7f7e
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a9aeab4a4e68
-routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
+routine public.session_prices_follow(p_workspace_id uuid, p_service_id uuid, p_entry_id uuid) -> integer | function | definer | volatile | exec:service_role | body:52444b935dd7
+routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:ae5b52ad46f2
 routine public.session_publish_list(p_ids uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:fa7b7c12dda3
 routine public.session_reminder_enqueue(p_b session_bookings) -> void | function | definer | volatile | exec:service_role | body:348eea6f3e08
 routine public.session_reminder_occasion(p_s sessions) -> text | function | invoker | stable | exec:service_role | body:fe77bad5897b
@@ -6481,6 +6483,7 @@ routine public.session_withdrawal_settle_v1(p_workspace_id uuid, p_notice_id uui
 routine public.session_withdrawal_state(p_notice uuid) -> text | function | definer | stable | exec:service_role | body:9dbd0825675e
 routine public.session_withdrawals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:56ae92e7e18a
 routine public.sessions_engagement() -> trigger | function | definer | volatile | exec:service_role | body:5c0fae18309b
+routine public.sessions_follow_service_price() -> trigger | function | definer | volatile | exec:service_role | body:298b3a23c6e2
 routine public.sessions_notices() -> trigger | function | definer | volatile | exec:service_role | body:15b9dd88259b
 routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9684b6e2e59d
 routine public.set_account_group_admin(p_group uuid, p_user uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:05f3d09fb508
@@ -7728,6 +7731,7 @@ trigger services.services_stock_ledger_before CREATE TRIGGER services_stock_ledg
 trigger services.services_tax_guard CREATE TRIGGER services_tax_guard BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_tax_guard()
 trigger services.services_till_category_known CREATE TRIGGER services_till_category_known BEFORE INSERT OR UPDATE OF till_category ON public.services FOR EACH ROW EXECUTE FUNCTION till_category_known()
 trigger services.services_units_known CREATE TRIGGER services_units_known BEFORE INSERT OR UPDATE OF inventory_unit, default_sale_unit, default_purchase_unit, default_receive_unit, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION services_units_known()
+trigger services.sessions_follow_service_price CREATE TRIGGER sessions_follow_service_price AFTER UPDATE ON public.services FOR EACH ROW WHEN ((old.price_cents IS DISTINCT FROM new.price_cents)) EXECUTE FUNCTION sessions_follow_service_price()
 trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.services FOR EACH ROW EXECUTE FUNCTION stock_home_check()
 trigger services.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -7801,7 +7805,7 @@ trigger session_withdrawal_steps.zz_system_columns_stamp CREATE TRIGGER zz_syste
 trigger sessions.appointment_session_completed CREATE TRIGGER appointment_session_completed AFTER UPDATE OF state ON public.sessions FOR EACH ROW WHEN (((new.state = 'completed'::text) AND (old.state IS DISTINCT FROM 'completed'::text) AND (new.origin = 'appointment'::text))) EXECUTE FUNCTION appointment_session_completed()
 trigger sessions.sessions_engagement CREATE TRIGGER sessions_engagement BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_engagement()
 trigger sessions.sessions_notices CREATE TRIGGER sessions_notices AFTER UPDATE OF state ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_notices()
-trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()
+trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE OF workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, buffer_before_minutes, buffer_after_minutes, occupied, capacity, state ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()
 trigger sessions.sessions_shared_room_guard CREATE TRIGGER sessions_shared_room_guard BEFORE INSERT OR UPDATE OF room_id, starts_at, ends_at, buffer_before_minutes, buffer_after_minutes, state ON public.sessions FOR EACH ROW EXECUTE FUNCTION session_shared_room_guard()
 trigger sessions.sessions_shared_room_reservation CREATE TRIGGER sessions_shared_room_reservation BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION session_room_reservation_guard()
 trigger sessions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

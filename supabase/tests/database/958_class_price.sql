@@ -49,8 +49,9 @@ create function pg_temp.cancel(n int, p_req int, p_session uuid) returns text la
   select pg_temp.run_as(n, format('select public.cancel_session_booking(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
     (select id from public.session_bookings where session_id = p_session and member_id = pg_temp.u(200 + n) and state <> 'cancelled')))
 $f$;
+-- the classes left on what person [n] holds (a member also holds their share of the places, counted in half-days)
 create function pg_temp.left_on(n int) returns int language sql stable as $f$
-  select sessions_left from public.session_entitlements where member_id = pg_temp.u(200 + n)
+  select sessions_left from public.session_entitlements where member_id = pg_temp.u(200 + n) and unit = 'session'
 $f$;
 -- a service's price as its owner writes it
 create function pg_temp.reprice(p_service int, p_cents int) returns text language sql as $f$

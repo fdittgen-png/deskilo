@@ -113,7 +113,7 @@ echo "booking: the new price waited for the booking and left its class at $(pric
 race price "$(reprice 2400)" "$(book "$raced")"
 expect "the class booked after the change has the new price" "$(price "$raced")" "2400 EUR"
 expect "the class booked before still has its own" "$(price "$booked")" "2000 EUR"
-expect "each booking took one class from the pass" "$(q "select sessions_left from public.session_entitlements where member_id = '$person'")" "8"
+expect "each booking took one class from the pass" "$(q "select sessions_left from public.session_entitlements where member_id = '$person' and unit = 'session'")" "8"
 echo "price: the booking waited for the new price and was made at $(price "$raced")"
 
 # (G) the timetable under way, then the price

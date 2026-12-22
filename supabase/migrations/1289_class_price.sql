@@ -43,7 +43,7 @@ AS $function$
 $function$;
 revoke execute on function public.session_places_core(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
--- restates 1169
+-- restates 1265
 CREATE OR REPLACE FUNCTION public.class_feed_v1(p_workspace uuid DEFAULT NULL::uuid, p_offset integer DEFAULT 0, p_booking uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
