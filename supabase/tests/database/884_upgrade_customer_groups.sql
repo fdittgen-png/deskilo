@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The members and customers of a business from before the customer groups go through 1281's own upgrade: a member at
+-- The members and customers of a business from before the customer groups go through 1283's own upgrade: a member at
 -- work, one that paused, one that left, a customer, a customer met once and a customer of another business. Each row
 -- keeps everything it said and is in no group; then a customer is put in a group of its own business and in no other,
 -- and a member in none.
--- The blocks between the UPGRADE markers are 1281's own text. Rolled back.
+-- The blocks between the UPGRADE markers are 1283's own text. Rolled back.
 --
 -- The rows from before are written with the ordinary triggers off, their company and their person set by hand, as a restore writes them:
 -- this file writes them, changes the table's shape and updates them in one transaction, which no installation does.
@@ -14,7 +14,7 @@ create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00507501' || lpad(n::text, 4, '0'))::uuid;
 $$;
 
--- the shape before 1281: the column takes its index and its two constraints with it
+-- the shape before 1283: the column takes its index and its two constraints with it
 drop trigger members_customer_group_rules on public.members;
 alter table public.members drop column customer_group_id;
 
@@ -41,7 +41,7 @@ set local session_replication_role = origin;
 create temp table before_upgrade as
   select m.id, to_jsonb(m) as said from public.members m where m.workspace_id in (pg_temp.u(101), pg_temp.u(102));
 
--- BEGIN UPGRADE 1281_customer_groups_partial_delivery.sql
+-- BEGIN UPGRADE 1283_customer_groups_partial_delivery.sql
 alter table public.members
   add column if not exists customer_group_id uuid,
   add constraint members_customer_group_id_fkey
@@ -51,7 +51,7 @@ alter table public.members
 alter function public.system_columns_stamp() cost 100;
 create index members_customer_group on public.members (workspace_id, customer_group_id) where customer_group_id is not null;
 -- END UPGRADE
--- BEGIN UPGRADE 1281_customer_groups_partial_delivery.sql
+-- BEGIN UPGRADE 1283_customer_groups_partial_delivery.sql
 create trigger members_customer_group_rules
   before update of status, customer_group_id on public.members
   for each row execute function public.members_customer_group_rules();
