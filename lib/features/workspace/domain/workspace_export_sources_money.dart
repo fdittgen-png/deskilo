@@ -60,3 +60,7 @@ const List<ExportSource> workspaceMoneyExportSources = [
     partial: 'the last sending time of each invoice only',
   ),
 ];
+
+/// The sales orders' sources written after the others: the days the seller promised to ship each order and line.
+/// [workspaceExportSources] spreads them at its end, so no earlier sheet moves.
+const List<ExportSource> workspaceOrderExportSources = [ExportSource.everyColumn('customer_order_ship_dates')];

@@ -134,6 +134,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
+          builder: sessionListened,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -161,13 +162,12 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('go')));
-      await untilReal(
-        () => document != null || failed != null,
-        what: 'the credit note document',
-      );
-    });
+    await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('go'))));
+    await untilRealAndPumped(
+      tester,
+      () => document != null || failed != null,
+      what: 'the credit note document',
+    );
     expect(failed, isNull, reason: 'the credit note opens, never an error');
     expect(String.fromCharCodes(document!.bytes.take(5)), '%PDF-');
   });

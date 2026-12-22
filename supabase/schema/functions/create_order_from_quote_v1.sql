@@ -36,9 +36,14 @@ begin
   values (p_workspace_id, v_q.subject_member_id, v_q.id)
   returning * into v_o;
   insert into public.customer_order_revisions
-    (order_id, workspace_id, revision, ordered_on, buyer_reference, notes, lines, payment_term_profile_id, header)
+    (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, payment_term_profile_id,
+     header)
   values (v_o.id, p_workspace_id, 1, public.workspace_today(p_workspace_id),
-          coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes, public.customer_order_lines_from_quote(v_rev),
+          -- the quote's day wanted, unless it is already past on the order's date
+          (select d from (select public.document_day(v_rev.header ->> 'requested_on') d) x
+            where x.d >= public.workspace_today(p_workspace_id)),
+          coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes,
+          public.document_lines_past_dropped(public.customer_order_lines_from_quote(v_rev), public.workspace_today(p_workspace_id)),
           v_rev.payment_term_profile_id,
           public.customer_order_header_defaults(p_workspace_id, v_q.subject_member_id)
             || jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)))

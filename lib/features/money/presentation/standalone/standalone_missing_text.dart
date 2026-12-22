@@ -31,6 +31,8 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.lineNoRange => l.lineNumberOutOfRange,
   StandaloneLineFact.lineNoTaken => l.lineNumberTaken,
   StandaloneLineFact.origin => l.lineOriginKept,
+  StandaloneLineFact.requestedOn => l.orderFieldRequestedOn,
+  StandaloneLineFact.shipConfirmedOn => l.orderFieldShipsOn,
   _ => null,
 };
 
@@ -85,6 +87,7 @@ String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
     switch ((SalesDocumentFact.fromWire(k), wholeLineMissing(k))) {
       (SalesDocumentFact.validUntil, _) => l.quoteFieldValidUntil,
       (SalesDocumentFact.requestedOn, _) => l.orderFieldRequestedOn,
+      (SalesDocumentFact.shipConfirmedOn, _) => l.orderFieldShipsOn,
       (SalesDocumentFact.decidedOn, _) => l.quoteFieldDecidedOn,
       (_, final line?) => l.documentLineIncomplete(line),
       _ => _text(l, k),

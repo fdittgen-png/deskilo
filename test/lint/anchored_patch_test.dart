@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // 1258 restates customer_order_json (1243, patched by 1248 and 1256) from its snapshot (supabase/schema/functions,
+  // pg_get_functiondef of the replayed schema), which carries both patches (the payment, the line origins); against it
+  // the change is the line days of each revision (1 line) and the order's ship day, its version and whether it is late
+  // (4 lines). pgTAP 853 to 856 run it; 850, 872 to 882 keep their answers.
+  'customer_order_json@1258',
   // 1256 restates create_order_from_quote_v1 (1122, patched by 1243 and 1248) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the order's currency, the
   // customer's usual method); against it the change is the lines, each naming the quote line it came from (1 line).
@@ -576,7 +581,6 @@ const _foundWhenWidened = {
   'upsert_site@0789',
   // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
   // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
-  'customer_quote_line_clean@0996',
   'mcp_execute_v1@0739',
   'mcp_execute_v1@0742',
   'mcp_execute_v1@0745',

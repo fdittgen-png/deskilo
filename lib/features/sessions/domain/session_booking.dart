@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'session_join_requests.dart' show SessionJoinMode;
+
 /// The state of one booking (1065, 1078). [unknown] answers a state this app does not know.
 enum SessionBookingState {
   booked('booked'),
@@ -53,10 +55,15 @@ class BookableSession {
     this.serviceId = '',
     this.level = '',
     this.appointment = false,
+    this.join,
   });
 
   final String id;
   final String serviceName;
+
+  /// How the session is joined where it or its service says so (the session's own way first); null follows the
+  /// business. Read with the classes on request off too, where every class is booked whatever it says.
+  final SessionJoinMode? join;
 
   /// #3637 -- a session made for one person's appointment (origin `appointment`): it is moved, not only cancelled.
   final bool appointment;
@@ -100,6 +107,7 @@ class BookableSession {
     serviceId: serviceId,
     level: level,
     appointment: appointment,
+    join: join,
   );
 }
 

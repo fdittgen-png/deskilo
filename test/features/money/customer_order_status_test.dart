@@ -74,8 +74,8 @@ class _CountingServer extends FakeCustomerOrderRepository {
   int cancelledElsewhere = 0;
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async {
-    final read = await super.orders(workspaceId, status: status, type: type);
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false}) async {
+    final read = await super.orders(workspaceId, status: status, type: type, late: late);
     final c = read.counts!;
     return CustomerOrderList(
       orders: read.orders,

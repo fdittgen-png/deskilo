@@ -21,6 +21,8 @@
 | Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
+| Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on` |
+| Ship day | The day the seller promises to ship the order, or one line: the seller's, set without a new revision | `customer_order_ship_dates` (`line_id` `''` the order's own), `customer_orders.ship_dates_version` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -102,6 +104,12 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | Line numbers may change freely within the numbering rules; neither a new number nor a new place touches a line's identity or origin | `document_lines_numbered`, `save_customer_order_draft_v1` |
 | An amendment copies every origin and the confirmation freezes them with the lines as entered | `amend_customer_order_v1`, `confirm_customer_order_v1` (`frozen.lines_input`) |
 | The quote an order was made from never changes | trigger `customer_orders_origin_kept` (DKQ05) |
+| The order's day wanted replaces the days of its lines: set, every line is stored with it; empty, each line keeps its own, and a line that sends none keeps the day stored for it | `document_lines_dated`, called by `save_customer_order_draft_v1` and `save_customer_quote_draft_v1` |
+| A day wanted, or a ship day, before the order's date is refused | DKQ06 `line_<n>_requested_on`, `ship_confirmed_on`, `line_<n>_ship_confirmed_on` |
+| Ship days change at their own version, never a revision, on any order but a cancelled one, under the right that saves the order; the order's day replaces the lines' as the day wanted does; a line must be the draft's or the revision in force's | `set_order_ship_dates_v1` (DKQ02 stale, DKQ03 cancelled, DKQ06 `line_<n>_line_id`) |
+| The confirmation of an amendment removes the ship days of the lines it removed | `confirm_customer_order_v1` |
+| A ship day after the day wanted is kept and said (`late_vs_requested`); an order is late when goods are left to deliver on a line whose ship day, else its day wanted, is before today | `customer_order_line_dates`, `customer_order_late`, `customer_orders_v1` (`p_late`) |
+| An order made from a quote carries the quote's day wanted and its lines' days, but none already before the order's date | `create_order_from_quote_v1` |
 | The order's JSON gives each revision's line origins by line identity with the quote's number and the quote line's own number; an order made before the lines named their origin is read through the accepted revision of its quote, and no row is rewritten for it | `customer_order_line_origins`, read by `customer_order_json` |
 
 ## Processing
@@ -140,6 +148,11 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   kept through renumbering and reordering, and read for an order made before.
 - `supabase/tests/database/851_order_line_origin_kept.sql`: a changed or new origin refused, a line removed, the
   origins through amendment and confirmation, and the order's quote that never changes.
+- `supabase/tests/database/853_order_requested_dates.sql`: the day wanted of the order replacing its lines', kept and
+  cleared, and carried from a quote.
+- `supabase/tests/database/854_order_ship_dates.sql`: the ship days set, replaced, refused, at their version, by whom.
+- `supabase/tests/database/855_order_ship_dates_amended.sql`: the ship day of a line an amendment removed.
+- `supabase/tests/database/856_order_late_filter.sql`: the late orders, listed while goods are left to deliver.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
@@ -147,6 +160,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   editor, and the list's totals per currency.
 - `test/features/money/customer_order_contact_test.dart`: the contacts in the customer's record, the contact picker
   of the order, Save as contact, and the address the confirmation is shared to.
+- `test/features/money/order_dates_test.dart`: the line days read, the line fields locked while the order's day is set,
+  the ship days and the late list, and the print of both days.
 - `test/features/money/order_line_origin_test.dart`: the quote line each line names in the editor and on the order's
   page, through a move and Renumber.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new

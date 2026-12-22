@@ -18,6 +18,7 @@ AS $function$
         'issued_on', r.issued_on, 'valid_until', r.valid_until,
         'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
         'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
         'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
         -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
         'line_numbers', public.document_line_numbers(r.lines),

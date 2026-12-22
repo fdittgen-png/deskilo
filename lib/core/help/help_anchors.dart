@@ -305,6 +305,9 @@ abstract final class HelpAnchor {
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
   static const clientRecords = 'user.members.client-records'; // #4182
   static const sessionRoster = 'user.sessions.roster'; // #3635
+  /// A class joined on request: asking to join it, and the staff's accepting or declining.
+  static const sessionRequests = 'user.sessions.requests';
+  static const sessionRequestsDecide = 'user.sessions.requests.decide';
   static const sessionBookForClient = 'user.sessions.book-for-client'; // #4356
   /// The studio's customers table.
   static const sessionCustomers = 'user.sessions.customers';

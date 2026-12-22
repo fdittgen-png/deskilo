@@ -18,14 +18,21 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
 
   final SupabaseClient _client;
 
-  /// Asks for the counts too, so the list and its chips are one answer of the server; the kind filters both.
+  /// Asks for the counts too, so the list and its chips are one answer of the server; the kind filters both. The late
+  /// filter is sent only when asked, so the call stays the one an older server answers.
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async =>
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false}) async =>
       CustomerOrderList.fromJson(
         await _asRefusal(
           () => _client.rpc<Object?>(
             'customer_orders_v1',
-            params: {'p_workspace_id': workspaceId, 'p_status': status?.name, 'p_counts': true, 'p_type': type?.wire},
+            params: {
+              'p_workspace_id': workspaceId,
+              'p_status': status?.name,
+              'p_counts': true,
+              'p_type': type?.wire,
+              if (late) 'p_late': true,
+            },
           ),
         ),
       );
@@ -73,7 +80,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_requested_on': input.requestedOn == null ? null : isoDay(input.requestedOn!),
           'p_buyer_reference': input.buyerReference,
           'p_notes': input.notes,
-          'p_lines': [for (final l in input.lines) l.toWire()],
+          'p_lines': [for (final l in input.lines) l.toDatedWire()],
           'p_header': input.header?.toWire(),
           // a customer met once: sent only then, so every other save stays the call an older server answers
           if (input.oneTimeParty case final party?) 'p_one_time_party': party.toWire(),
@@ -138,6 +145,29 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         params: {'p_workspace_id': workspaceId, 'p_order_id': orderId, 'p_reason': reason},
       ),
     );
+  }
+
+  /// Sets the ship days through `set_order_ship_dates_v1` (1258); the answer is the ship days' new version.
+  @override
+  Future<int> setShipDates(
+    String workspaceId,
+    String orderId, {
+    required int expectedVersion,
+    required OrderShipDatesInput input,
+  }) async {
+    final answer = await _asRefusal(
+      () => _client.rpc<Object?>(
+        'set_order_ship_dates_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_order_id': orderId,
+          'p_expected_version': expectedVersion,
+          'p_header_date': input.orderDay == null ? null : isoDay(input.orderDay!),
+          'p_lines': input.orderDay == null ? input.linesWire() : const <Object?>[],
+        },
+      ),
+    );
+    return JsonReader.of(answer, context: 'set_order_ship_dates_v1').integer('ship_dates_version');
   }
 
   @override
