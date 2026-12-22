@@ -117,6 +117,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | The server chooses the price at every save of a draft, a quote's too; of what is sent only `manual` is taken, and such a price is never replaced | `document_lines_priced`, called by `save_customer_order_draft_v1` and `save_customer_quote_draft_v1` |
 | A line that does not say where its price comes from keeps the stored source while nothing its price was given for changed; else it is `manual` | `document_lines_priced` |
 | A price the customer accepted is kept: an unchanged line of the order made from a quote, and a line of a return order at the price of the order returned | `document_line_agreed` |
+| An amendment keeps the confirmed price and source of each line whose item, variant and unit are those of the revision in force; a new or changed line takes the configured price of the day, and a kept one only when it is asked for | `document_line_agreed`, `document_lines_priced` |
+| An accepted price that a save replaced does not come back: it is kept only while the draft still stores it, and the draft's JSON names the lines that keep theirs (`accepted_lines`) | `document_lines_priced`, `document_lines_accepted` |
 | A document is not confirmed or sent while a configured price differs from the one saved; the refusal names the line with both prices, and a new save takes the new price | `document_prices_current`, called by `confirm_customer_order_v1` and `send_customer_quote_v1` (DKQ13 `line_<n>_unit_price:<saved>:<now>`) |
 | The order confirmation says the list price, and the percentage, only of a price below it | the order's print |
 
@@ -163,8 +165,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - `supabase/tests/database/856_order_late_filter.sql`: the late orders, listed while goods are left to deliver.
 - `supabase/tests/database/893_order_line_price.sql`: the price configured for a line, by customer, date, unit, variant,
   currency and feature.
-- `supabase/tests/database/894_order_line_prices_kept.sql`: the prices a save takes and keeps, the accepted ones, and the
-  confirmation and sending refused when one moved.
+- `supabase/tests/database/894_order_line_prices_kept.sql`: the prices a save takes and keeps, the accepted ones, those an
+  amendment keeps, and the confirmation and sending refused when one moved.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
