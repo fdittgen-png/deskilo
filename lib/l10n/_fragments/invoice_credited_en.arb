@@ -39,7 +39,7 @@
   },
   "invoicingYouOwe": "You owe {amount}",
   "@invoicingYouOwe": {
-    "description": "A customer the business owes money to, in the list of customers",
+    "description": "A customer the business owes money to, in the list of customers; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -53,7 +53,7 @@
   },
   "creditStoryCredited": "Credit note {number}: {amount}",
   "@creditStoryCredited": {
-    "description": "The invoice's story: a credit note was issued for it",
+    "description": "The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document",
     "placeholders": {
       "number": {
         "type": "String",
@@ -67,7 +67,7 @@
   },
   "creditStoryInvoice": "For invoice {number}",
   "@creditStoryInvoice": {
-    "description": "The credit note's story: the invoice it credits",
+    "description": "The credit note's story: the invoice it credits; number is the reference of the document",
     "placeholders": {
       "number": {
         "type": "String",
@@ -77,7 +77,7 @@
   },
   "creditStoryToPayBack": "{amount} to pay back",
   "@creditStoryToPayBack": {
-    "description": "What is still to be paid back on a credit note",
+    "description": "What is still to be paid back on a credit note; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -87,7 +87,7 @@
   },
   "creditStoryPaidBack": "{amount} paid back",
   "@creditStoryPaidBack": {
-    "description": "What was paid back on a credit note",
+    "description": "What was paid back on a credit note; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -97,7 +97,7 @@
   },
   "creditStoryPayBackWaits": "{amount} to pay back, waiting for a second approval",
   "@creditStoryPayBackWaits": {
-    "description": "A refund recorded that awaits its second approval",
+    "description": "A refund recorded that awaits its second approval; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",

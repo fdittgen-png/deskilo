@@ -17179,31 +17179,31 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
-  /// The invoice's story: a credit note was issued for it
+  /// The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document
   ///
   /// In en, this message translates to:
   /// **'Credit note {number}: {amount}'**
   String creditStoryCredited(String number, String amount);
 
-  /// The credit note's story: the invoice it credits
+  /// The credit note's story: the invoice it credits; number is the reference of the document
   ///
   /// In en, this message translates to:
   /// **'For invoice {number}'**
   String creditStoryInvoice(String number);
 
-  /// What was paid back on a credit note
+  /// What was paid back on a credit note; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} paid back'**
   String creditStoryPaidBack(String amount);
 
-  /// A refund recorded that awaits its second approval
+  /// A refund recorded that awaits its second approval; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} to pay back, waiting for a second approval'**
   String creditStoryPayBackWaits(String amount);
 
-  /// What is still to be paid back on a credit note
+  /// What is still to be paid back on a credit note; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} to pay back'**
@@ -39101,7 +39101,7 @@ abstract class AppLocalizations {
   /// **'Customers'**
   String get invoicingViewCustomers;
 
-  /// A customer the business owes money to, in the list of customers
+  /// A customer the business owes money to, in the list of customers; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'You owe {amount}'**
