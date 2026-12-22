@@ -81,9 +81,11 @@ void wireDecisionEffects(
     return id;
   }
 
+  // a proposal taken back ends as a refused one does
+  events.onWithdrawn = (e) => _endDeal(e, money, accepted: false);
+
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 
-  events.onWithdrawn = (e) => _endDeal(e, money, accepted: false);
   events.onDecided = (e, {required accepted}) async {
     _endDeal(e, money, accepted: accepted);
     if (!accepted) {

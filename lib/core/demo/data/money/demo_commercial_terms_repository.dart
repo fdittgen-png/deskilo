@@ -167,14 +167,13 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     return updated;
   }
 
+  /// The prices of a member without a deal of their own.
+  static const _tariff = PriceNegotiation(defaultFeeCents: 25000, defaultOverageFeeCents: 1200);
+
   @override
   Future<PriceNegotiation> fetchPriceNegotiation(String memberId) async {
     _m.negotiationReads++;
-    return _m.negotiations[memberId] ??
-        const PriceNegotiation(
-          defaultFeeCents: 25000,
-          defaultOverageFeeCents: 1200,
-        );
+    return _m.negotiations[memberId] ?? _tariff;
   }
 
   @override
@@ -198,11 +197,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       items: items,
     ));
     _m.negotiations[memberId] =
-        (_m.negotiations[memberId] ??
-                const PriceNegotiation(
-                  defaultFeeCents: 25000,
-                  defaultOverageFeeCents: 1200,
-                ))
+        (_m.negotiations[memberId] ?? _tariff)
             .copyWith(
               pending: NegotiationDeal(
                 feeCents: feeCents,

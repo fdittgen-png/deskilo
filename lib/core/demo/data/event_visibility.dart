@@ -6,7 +6,6 @@
 // event repository asks it with the persona's effective permissions, so an
 // administrator whose matrix lacks viewFinances and issueInvoices reads
 // nobody else's payment there either.
-import 'package:deskilo/features/workspace/domain/feature_resolution.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';

@@ -16,16 +16,26 @@ import '../../../workspace/providers/workspace_providers.dart';
 /// The waiting record of the price deal proposed for [memberId]; nothing while no request for one is in the feed the
 /// reader receives.
 class NegotiationWaiting extends ConsumerWidget {
-  const NegotiationWaiting({required this.memberId, required this.currency, this.onDone, super.key});
+  const NegotiationWaiting({
+    required this.memberId,
+    required this.currency,
+    this.proposed = true,
+    this.onDone,
+    super.key,
+  });
 
   final String memberId;
   final MoneyFormat currency;
+
+  /// Whether the member's prices, as read, have a deal that waits; without one there is no request to look for.
+  final bool proposed;
 
   /// Called once the request was taken back or decided here.
   final VoidCallback? onDone;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!proposed) return const SizedBox.shrink();
     // the page has said that prices wait: a feed that cannot be read adds nothing to it
     final event = ref
         .watch(eventsProvider)

@@ -89,6 +89,11 @@ class ValidationSettingsScreen extends ConsumerWidget {
 
 
 
+  /// Reads the rules again, and with them for whom each request waits.
+  void _readRulesAgain(WidgetRef ref) => ref
+    ..invalidate(validationPoliciesProvider)
+    ..invalidate(decisionOverviewProvider);
+
   Future<void> _edit(
     BuildContext context,
     WidgetRef ref, {
@@ -173,9 +178,7 @@ class ValidationSettingsScreen extends ConsumerWidget {
       );
       return;
     }
-    ref
-      ..invalidate(validationPoliciesProvider)
-      ..invalidate(decisionOverviewProvider);
+    _readRulesAgain(ref);
     if (!context.mounted) return;
     AppSnack.success(
       context,

@@ -65,7 +65,7 @@ void main() {
     ];
     final subject = others.firstWhere((m) => !m.isAdmin && !m.isOwner).id;
     Future<WorkspaceEvent> proposed() async {
-      await terms.proposePriceNegotiation(memberId: subject, feeCents: 18000, note: '');
+      await terms.proposePriceNegotiation(memberId: subject, feeCents: 18000);
       return (await events.fetchEvents('ws-1')).firstWhere(
         (e) => e.isPending && e.type == EventType.priceNegotiation && e.subjectMemberId == subject,
       );
@@ -124,7 +124,7 @@ void main() {
       'ws-1',
     )).firstWhere((m) => m.id != me && m.status == MemberStatus.active && !m.isAdmin && !m.isOwner).id;
     final before = (await terms.fetchPriceNegotiation(subject)).active?.feeCents;
-    await terms.proposePriceNegotiation(memberId: subject, feeCents: 17000, note: '');
+    await terms.proposePriceNegotiation(memberId: subject, feeCents: 17000);
     final all = await events.fetchEvents('ws-1');
     final mine = all.firstWhere((e) => e.isPending && e.payload['fee_cents'] == 17000);
 
@@ -141,7 +141,7 @@ void main() {
 
     // decided meanwhile: said, and the decision stands
     final decided = all.firstWhere((e) => e.type == EventType.priceNegotiation && e.id == mine.id);
-    await terms.proposePriceNegotiation(memberId: subject, feeCents: 16000, note: '');
+    await terms.proposePriceNegotiation(memberId: subject, feeCents: 16000);
     final next = (await events.fetchEvents('ws-1')).firstWhere((e) => e.isPending && e.payload['fee_cents'] == 16000);
     expect(next.id, isNot(decided.id));
     await expectLater(events.withdraw('ws-1', next.id, requestId: 'back-1'), _refuses(DkCode.dkg30));

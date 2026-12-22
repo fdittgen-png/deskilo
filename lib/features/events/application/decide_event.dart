@@ -39,6 +39,11 @@ Future<String?> decideEvent(WidgetRef ref, String eventId,
 Future<void> withdrawEvent(WidgetRef ref, {required String workspaceId, required String eventId, required String requestId}) =>
     ref.read(eventRepositoryProvider).withdraw(workspaceId, eventId, requestId: requestId);
 
+/// Records this member's decision on [eventId]. A refusal is thrown as the server gave it: the caller's guarded action says
+/// it, and refreshes the pages itself.
+Future<void> answerEvent(WidgetRef ref, String eventId, {required bool accept}) =>
+    ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
+
 /// #3587 — records this member's decision on [eventId] and reads the event
 /// back, because a quorum may keep it pending after this member's yes:
 /// [approved] once its effect happened, [pending] while it waits for other

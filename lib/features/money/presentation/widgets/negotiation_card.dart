@@ -115,16 +115,13 @@ class NegotiationCard extends ConsumerWidget {
                 )),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              deal == null
-                  ? (pending != null
-                      ? (l10n.negotiationPending)
-                      : (l10n.negotiationOnTariff))
-                  : (l10n.negotiationActiveSince(
-                          monthFormat.format(deal.validFrom))),
+              deal != null
+                  ? l10n.negotiationActiveSince(monthFormat.format(deal.validFrom))
+                  : pending != null ? l10n.negotiationPending : l10n.negotiationOnTariff,
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-            if (pending != null) NegotiationWaiting(memberId: memberId, currency: currency),
+            NegotiationWaiting(memberId: memberId, currency: currency, proposed: pending != null),
             const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(builder: (context, constraints) => compact(constraints)
                 ? const SizedBox.shrink() : Row(children: [
@@ -283,11 +280,8 @@ Future<void> showPriceNegotiationSheet(
           ),
           if (current.pending != null) ...[
             const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.negotiationPending,
-              key: const ValueKey('negotiation-sheet-pending'),
-              style: TextStyle(color: Theme.of(sheetContext).colorScheme.error),
-            ),
+            Text(l10n.negotiationPending, key: const ValueKey('negotiation-sheet-pending'),
+              style: TextStyle(color: Theme.of(sheetContext).colorScheme.error)),
             // what this sheet read is over once the request is: it closes
             NegotiationWaiting(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
           ],

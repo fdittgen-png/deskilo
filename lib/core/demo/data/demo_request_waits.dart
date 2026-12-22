@@ -78,41 +78,64 @@ class DemoRequestRules {
   bool _subjectDecides(WorkspaceEvent e) =>
       e.subjectDecides && !(e.type == EventType.payment && (_member(e.subjectMemberId)?.isManaged ?? false));
 
+  /// Whether [rule] names [m], with or without a login. The owner always is.
+  static bool _names(ValidationPolicy rule, Member m) =>
+      m.isOwner ||
+      switch (rule.validatorScope) {
+        'members' => true,
+        'listed' => rule.eligibleAdminIds.contains(m.id),
+        'admins' =>
+          m.isAdmin && rule.adminsMayValidate && (rule.eligibleAdminIds.isEmpty || rule.eligibleAdminIds.contains(m.id)),
+        _ => false,
+      };
+
+  /// Whether [p], whom the rule names, has a login and may give a yes to [e] that counts.
+  bool _mayAnswer(DemoPerson p, WorkspaceEvent e, ValidationPolicy rule) {
+    if (p.member.isManaged) return false;
+    if (p.member.isOwner) return true;
+    // a rule for one person that asks for the owner's yes is the owner's to decide: no other yes completes it
+    if (rule.ownerRequired && rule.requiredCount <= 1) return false;
+    return demoReadsEvent(p.member, p.rights, e, rule, ownCounts: e.type != EventType.memberJoin);
+  }
+
   /// The people other than whoever asked who can answer [e] now.
   Set<String> deciders(WorkspaceEvent e) {
     final rule = _rule(e);
-    // a rule for one person that asks for the owner's yes is the owner's to decide: no other yes completes it
-    final ownerOnly = rule.ownerRequired && rule.requiredCount <= 1;
-    // whoever the rule names, with or without a login
     final named = [
       for (final p in people)
-        if (p.member.status == MemberStatus.active &&
-            p.member.id != e.actorMemberId &&
-            (p.member.isOwner ||
-                switch (rule.validatorScope) {
-                  'members' => true,
-                  'listed' => rule.eligibleAdminIds.contains(p.member.id),
-                  'admins' =>
-                    p.member.isAdmin &&
-                        rule.adminsMayValidate &&
-                        (rule.eligibleAdminIds.isEmpty || rule.eligibleAdminIds.contains(p.member.id)),
-                  _ => false,
-                }))
-          p,
+        if (p.member.status == MemberStatus.active && p.member.id != e.actorMemberId && _names(rule, p.member)) p,
     ];
     final bySubject = _subjectDecides(e);
     final subject = _member(e.subjectMemberId);
-    final othersNamed = named.any((p) => p.member.id != e.subjectMemberId);
+    // the person it is about answers for the rule only when it names nobody else
+    final subjectForRule = !bySubject && named.every((p) => p.member.id == e.subjectMemberId);
     return {
       for (final p in named)
-        if (!p.member.isManaged &&
-            (p.member.isOwner ||
-                (!ownerOnly &&
-                    demoReadsEvent(p.member, p.rights, e, rule, ownCounts: e.type != EventType.memberJoin))) &&
-            // the person it is about answers for the rule only when it names nobody else
-            (p.member.id != e.subjectMemberId || (!bySubject && !othersNamed)))
-          p.member.id,
+        if (_mayAnswer(p, e, rule) && (p.member.id != e.subjectMemberId || subjectForRule)) p.member.id,
       if (bySubject && subject != null && !subject.isManaged && subject.status == MemberStatus.active) subject.id,
+    };
+  }
+
+  /// Whether [e] cannot be completed with the people in [yes], who gave a yes or could: too few of them, or without the
+  /// owner or the person it is about where theirs is asked for.
+  bool _short(WorkspaceEvent e, ValidationPolicy rule, Set<String> yes) =>
+      yes.length < rule.requiredCount ||
+      (rule.ownerRequired && !yes.any((id) => _member(id)?.isOwner ?? false)) ||
+      (_subjectDecides(e) && !yes.contains(e.subjectMemberId));
+
+  /// Of the people [able] to answer [e], those [reader] is told it waits for.
+  Set<String> _missing(WorkspaceEvent e, Set<String> able, String reader, {required bool isAlone}) {
+    final rule = _rule(e);
+    final decided = {for (final d in decisions) if (d.eventId == e.id) d.memberId};
+    // of one yes, that of the person it is about when theirs is the one that counts
+    final onlySubject = _subjectDecides(e) && rule.requiredCount <= 1 && !rule.ownerRequired && !isAlone;
+    return {
+      for (final id in able)
+        if (!decided.contains(id) &&
+            // never the reader's own request waiting for the reader
+            (id != reader || reader != e.actorMemberId) &&
+            (!onlySubject || id == e.subjectMemberId))
+          id,
     };
   }
 
@@ -135,33 +158,19 @@ class DemoRequestRules {
     // the owner's own yes counts where the rule lets the owner decide their own, or where nobody else can
     final ownYes = rule.ownerMaySelfValidate && (asked?.isOwner ?? false) && asked!.status == MemberStatus.active;
     final able = {...deciders(e), if (isAlone || ownYes) e.actorMemberId};
-    final decided = {for (final d in decisions) if (d.eventId == e.id) d.memberId};
     final yes = {
       ...able,
       for (final d in decisions)
         if (d.eventId == e.id && d.accept) ?d.memberId,
     };
-    final bySubject = _subjectDecides(e);
-    final missing = {
-      for (final id in able)
-        if (!decided.contains(id) &&
-            // never the reader's own request waiting for the reader
-            (id != me.member.id || me.member.id != e.actorMemberId) &&
-            (!bySubject || rule.requiredCount > 1 || rule.ownerRequired || isAlone || id == e.subjectMemberId))
-          id,
-    };
     return RequestWaits(
       eventId: e.id,
       alone: isAlone,
-      short:
-          !isAlone &&
-          (yes.length < rule.requiredCount ||
-              (rule.ownerRequired && !yes.any((id) => _member(id)?.isOwner ?? false)) ||
-              (bySubject && !yes.contains(e.subjectMemberId))),
+      short: !isAlone && _short(e, rule, yes),
       required: rule.requiredCount,
       able: yes.length,
       canWithdraw: e.actorMemberId == me.member.id && demoWithdrawable(e),
-      waits: _said(missing, me),
+      waits: _said(_missing(e, able, me.member.id, isAlone: isAlone), me),
     );
   }
 

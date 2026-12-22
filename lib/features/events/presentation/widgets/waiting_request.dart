@@ -133,7 +133,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       domain: 'events',
       message: 'decide own request failed',
       errorText: l10n.workspaceGenericError,
-      action: () => ref.read(eventRepositoryProvider).respond(_event.id, accept: accept),
+      action: () => answerEvent(ref, _event.id, accept: accept),
     );
     if (!mounted) return;
     if (done) {
@@ -157,7 +157,10 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       decisionWaitingText(l10n, waits.waits, filming: ref.watch(recordingPrivacyProvider)),
     if (waits.short)
       // enough people and still stuck: the yes the rule names (the owner's, the person's own) cannot be given
-      waits.able < waits.required ? l10n.setupApprovalsRuleShort(waits.required, waits.able) : l10n.requestRuleStuck,
+      if (waits.able < waits.required)
+        l10n.setupApprovalsRuleShort(waits.required, waits.able)
+      else
+        l10n.requestRuleStuck,
   ];
 
   @override
