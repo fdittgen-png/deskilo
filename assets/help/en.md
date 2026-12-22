@@ -3210,7 +3210,7 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
@@ -5873,7 +5873,8 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street**, **Post code**, **City** and the levels that belong to it.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+4. Save, then choose the levels that belong to it.
 
 **Good to know**
 

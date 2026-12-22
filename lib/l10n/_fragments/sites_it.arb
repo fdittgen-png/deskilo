@@ -32,17 +32,13 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
+  "siteNameMissing": "Una sede ha bisogno di un nome.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
+  },
   "siteStreet": "Via",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "sitePostalCode": "CAP",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
-  },
-  "siteCity": "Città",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
   },
   "siteLegalId": "Registrazione dell'unità locale",
   "@siteLegalId": {

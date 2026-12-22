@@ -168,7 +168,6 @@
     "lib/features/money/presentation/widgets/saft_contact_dialog.dart::showTask>_SafTContactDialog": 1,
     "lib/features/money/presentation/widgets/settlement_review_list.dart::showAppDialog>_HandleDialog": 1,
     "lib/features/money/presentation/widgets/supplier_contacts_dialog.dart::showTask>_SupplierContactsDialog": 1,
-    "lib/features/money/presentation/widgets/supplier_lookup_dialog.dart::showAppDialog>_SupplierLookupDialog": 1,
     "lib/features/money/presentation/widgets/supplier_party_member_card.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/tax_reference_history_sheet.dart::showAppDialog>_WithdrawDialog": 1,
     "lib/features/money/presentation/widgets/tax_reference_history_sheet.dart::showTask>_WithdrawDialog": 1,

@@ -91,8 +91,12 @@ class AppTextField extends StatelessWidget {
   /// #4662 -- the lines a field starts with when it may grow to [maxLines].
   final int? minLines;
 
-  /// #4662 -- whether a field with a [maxLength] shows its count; false where the cap is a safety net, not a guide.
+  /// Whether a field with a [maxLength] counts its characters once the text nears it ([counterFrom]); false where the
+  /// cap is a safety net that says nothing even then.
   final bool counter;
+
+  /// The share of [maxLength], in percent, from which the count shows: before it, the count tells nobody anything.
+  static const int counterFrom = 90;
 
   /// #4795 -- the check of a field inside a `Form` whose screen validates the form as a whole; null for every other
   /// field (a form sheet checks through [fieldKey]).
@@ -130,6 +134,22 @@ class AppTextField extends StatelessWidget {
     (final a?, null) => a,
     (null, final h) => h,
   };
+
+  /// The count under the field, or null while the text is far from its limit. The text field asks for it at every
+  /// change of its text, typed or not.
+  static Widget? _count(
+    BuildContext context, {
+    required int currentLength,
+    required int? maxLength,
+    required bool isFocused,
+  }) {
+    if (maxLength == null || currentLength * 100 < maxLength * counterFrom) return null;
+    return Text(
+      '$currentLength/$maxLength',
+      style: Theme.of(context).textTheme.bodySmall,
+      semanticsLabel: MaterialLocalizations.of(context).remainingTextFieldCharacterCount(maxLength - currentLength),
+    );
+  }
 
   InputDecoration _decoration(String? shown) => InputDecoration(
     labelText: label.isEmpty ? null : label,
@@ -183,6 +203,7 @@ class AppTextField extends StatelessWidget {
         maxLines: obscureText ? 1 : maxLines,
         minLines: obscureText ? null : minLines,
         maxLength: maxLength,
+        buildCounter: _count,
         validator: check,
         onSaved: onSaved,
         onChanged: changed,
@@ -210,6 +231,7 @@ class AppTextField extends StatelessWidget {
       maxLines: obscureText ? 1 : maxLines,
       minLines: obscureText ? null : minLines,
       maxLength: maxLength,
+      buildCounter: _count,
       onChanged: changed,
       onSubmitted: onSubmitted,
       decoration: _decoration(shown),

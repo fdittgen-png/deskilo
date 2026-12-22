@@ -55,7 +55,7 @@ begin
     update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
      where e.id = v_n.entitlement_id and e.state <> 'revoked';
   exception when raise_exception or integrity_constraint_violation or data_exception or sqlstate 'DKI01' or sqlstate 'DKI03'
-              or sqlstate 'DKN01' or sqlstate 'DKO03' or sqlstate 'DKO08' or sqlstate 'DKO10' then
+              or sqlstate 'DKN01' or sqlstate 'DKO03' or sqlstate 'DKO08' or sqlstate 'DKO09' or sqlstate 'DKO10' then
     insert into public.session_withdrawal_steps (workspace_id, notice_id, account_id, step, reason)
     values (v_n.workspace_id, v_n.id, v_n.account_id, 'credit_open', 'failed');
     return;

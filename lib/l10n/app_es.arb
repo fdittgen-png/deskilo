@@ -27261,10 +27261,6 @@
   "shortcutViewDay": "Mostrar un día",
   "shortcutViewMonth": "Mostrar un mes",
   "shortcutViewWeek": "Mostrar una semana",
-  "siteCity": "Ciudad",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
   "siteDelete": "Eliminar esta sede",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27285,9 +27281,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Código postal",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Una sede necesita un nombre.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Solo si la sede es una entidad jurídica distinta — normalmente eso es un espacio aparte. Vacío: se aplican los números del espacio.",
   "@siteRegistrationHint": {
@@ -27300,10 +27296,6 @@
   "siteStreet": "Calle",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "Número de IVA (esta entidad)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Añadir una sede",
   "@sitesAdd": {
@@ -29754,7 +29746,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Elija el país del proveedor.",
+  "supplierLookupCountryMissing": "Elija el país de la empresa.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29771,12 +29763,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Buscar los datos de la empresa",
+  "supplierLookupFind": "Buscar por número de IVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "NIF-IVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Con o sin prefijo de país; los espacios, puntos y guiones se ignoran.",
@@ -29791,7 +29779,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Introduzca el NIF-IVA del proveedor. El registro responde con lo que tiene; usted revisa todo antes de guardar.",
+  "supplierLookupIntro": "Introduzca el número de IVA de la empresa. El registro responde con lo que tiene; usted revisa todo antes de guardar.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29801,10 +29789,6 @@
   },
   "supplierLookupMalformed": "No se pudo leer la respuesta del registro. Reintente, o continúe manualmente.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "O introduzca usted los datos a continuación.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "El registro no conoce este NIF-IVA. Compruebe el número y el país, o continúe manualmente.",
@@ -29823,7 +29807,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La búsqueda fue rechazada: usted no gestiona proveedores aquí, o la verificación del IVA está desactivada.",
+  "supplierLookupRefused": "La búsqueda fue rechazada: usted no puede usarla aquí, o la verificación del IVA está desactivada.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -30016,10 +30000,6 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ciudad",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contacto",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
@@ -30039,18 +30019,6 @@
   "suppliersFieldNumberHelp": "Déjelo vacío para el siguiente número libre.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Código postal",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Identificador fiscal",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "NIF-IVA con prefijo de país.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En espera: {amount}",
   "@suppliersHeld": {
@@ -30155,10 +30123,6 @@
   },
   "suppliersSavedOpen": "Abrir",
   "suppliersSearch": "Buscar por nombre, número o NIF",
-  "suppliersSectionCompany": "Empresa",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Impuestos",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"

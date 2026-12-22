@@ -174,6 +174,9 @@ final RegExp _country = RegExp(r'^[A-Za-z]{2}$');
 final RegExp _vat = RegExp(r'^[A-Za-z]{2}[A-Za-z0-9+*.]{2,14}$');
 final RegExp _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
+/// Where [validateBillingParty] reports a missing name, a company's or a person's.
+const billingPartyNameProblem = 'company';
+
 /// The rules a draft passes before it is sent. Pure: nothing here asks the
 /// server. A VAT number is checked for shape only; it is never treated as
 /// verified.
@@ -182,7 +185,7 @@ Map<String, BillingPartyProblem> validateBillingParty(BillingPartyDraft d) {
   if (d.company.trim().isEmpty &&
       d.firstName.trim().isEmpty &&
       d.lastName.trim().isEmpty) {
-    problems['company'] = BillingPartyProblem.nameMissing;
+    problems[billingPartyNameProblem] = BillingPartyProblem.nameMissing;
   }
   final country = d.countryCode.trim();
   if (country.isNotEmpty && !_country.hasMatch(country)) {

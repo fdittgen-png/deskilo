@@ -1,0 +1,5 @@
+# restates both functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carry every patch made before; the change is two refusals and when the invoice of a place is credited. pgTAP 679, 784,
+# 942, 943, 958, 959 and 963 run them.
+session_cancel_core@1300
+session_place_invoice_back@1300
