@@ -290,14 +290,5 @@
   "mcpConfirmRoomOwnWork": "For your own work",
   "@mcpConfirmRoomOwnWork": {
     "description": "The purpose of a room reservation an assistant asks for, on the page where the person confirms it"
-  },
-  "sessionRoomClashReserved": "{when}, while the room is reserved",
-  "@sessionRoomClashReserved": {
-    "description": "one clash under a class room: when the booking is, while a reservation holds the room",
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
   }
 }

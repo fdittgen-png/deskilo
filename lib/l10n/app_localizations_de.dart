@@ -43544,26 +43544,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String sessionRoomClashReserved(String when) {
-    return '$when, während der Raum reserviert ist';
-  }
-
-  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, während $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Verschieben oder stornieren Sie jede Buchung oder den Kurs oder die Reservierung, die sie trifft.';
+      'Verschieben oder stornieren Sie jede Buchung oder den Kurs.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Buchungen treffen seine Kurse oder Reservierungen',
-      one: '1 Buchung trifft seine Kurse oder Reservierungen',
+      other: '$count Buchungen treffen seine Kurse',
+      one: '1 Buchung trifft seine Kurse',
     );
     return '$_temp0';
   }

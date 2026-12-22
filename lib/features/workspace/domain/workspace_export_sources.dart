@@ -9,6 +9,7 @@
 import 'package:meta/meta.dart';
 
 import 'workspace_export_sources_money.dart';
+import 'workspace_export_sources_sessions.dart';
 
 /// One table the workbook reads.
 class ExportSource {
@@ -421,25 +422,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('counter_receipts'), ExportSource.everyColumn('counter_receipt_lines'), ExportSource.everyColumn('counter_tenders'), ExportSource.everyColumn('counter_refunds'), ExportSource.everyColumn('counter_payment_reversals'),
   ExportSource.everyColumn('counter_tills'), ExportSource.everyColumn('counter_till_sessions'), ExportSource.everyColumn('counter_cash_entries'), ExportSource.everyColumn('counter_day_closes'), ExportSource.everyColumn('counter_offline_sales'), ExportSource.everyColumn('counter_receipt_copies'),
   ExportSource.everyColumn('counter_discount_approvals'), // #4575 -- who approved a discount above the limit
-  // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings
-  ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_practitioners'),
-  ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'), ExportSource.everyColumn('session_practitioner_engagements'), ExportSource.everyColumn('session_practitioner_engagement_members'), ExportSource.everyColumn('session_practitioner_engagement_suppliers'), ExportSource.everyColumn('session_practitioner_engagement_services'), // #4352
-  ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
-  ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
-  // #4997 -- whether the business publishes its classes, and which classes it lists in the class directory
-  ExportSource.everyColumn('class_public_workspaces'), ExportSource.everyColumn('class_listings'),
-  // #3632 — the rules a booking was made under, its requests and what each person was told.
-  ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'), ExportSource.everyColumn('session_notes'), ExportSource.everyColumn('session_join_requests'), // #5253; the requests to join a class
-  ExportSource.everyColumn('session_room_reservations'), // the rooms practitioners reserved, and the blocked ones
-  ExportSource.everyColumn('session_notices'), ExportSource.everyColumn('session_notice_choices'), ExportSource.everyColumn('session_notice_deliveries'), ExportSource.everyColumn('session_notice_attempts'), // #3639 the choices and deliveries
-  // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
-  ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
-  ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
-  ExportSource.everyColumn('session_subscriptions'), ExportSource.everyColumn('session_subscription_periods'), ExportSource.everyColumn('session_place_purchases'),
-  ExportSource.everyColumn('session_subscription_changes'), ExportSource.everyColumn('session_deposits'), // #3637
-  // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
-  ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
-  ExportSource.everyColumn('session_settings'),
+  ...workspaceSessionExportSources, // the studio's rooms, practitioners, classes, bookings and timetable
   // #4362 — the tags bound to items, places and pieces, and the named pieces.
   ExportSource.everyColumn('stock_tags'), ExportSource.everyColumn('stock_tagged_units'),
   ExportSource.everyColumn('stock_handling_units'), ExportSource.everyColumn('stock_handling_unit_lines'), ExportSource.everyColumn('stock_handling_unit_pieces'), // #4435

@@ -6386,7 +6386,7 @@ routine public.session_request_end(p_workspace_id uuid, p_request_id uuid, p_out
 routine public.session_request_outcome(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:54cc3b6b356e
 routine public.session_resource_next_revision() -> trigger | function | invoker | volatile | exec:service_role | body:b386a260664a
 routine public.session_room_lock(p_workspace_id uuid, p_room_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:7b992f8efbf9
-routine public.session_room_place_clashes_v1(p_workspace_id uuid, p_room_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b09ffb5c9106
+routine public.session_room_place_clashes_v1(p_workspace_id uuid, p_room_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e1b48e532e78
 routine public.session_room_reservation_answer(p_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:d6115feb3400
 routine public.session_room_reservation_ask(p_id uuid, p_request_id uuid, p_asker_id uuid) -> void | function | definer | volatile | exec:service_role | body:353636b786fe
 routine public.session_room_reservation_check(p_workspace_id uuid, p_room_id uuid, p_purpose text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_occupied tstzrange, p_any boolean) -> boolean | function | definer | stable | exec:service_role | body:e44698033a1b

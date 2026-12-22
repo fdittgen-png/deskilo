@@ -56360,15 +56360,6 @@
       }
     }
   },
-  "sessionRoomClashReserved": "{when}, while the room is reserved",
-  "@sessionRoomClashReserved": {
-    "description": "one clash under a class room: when the booking is, while a reservation holds the room",
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
   "sessionRoomClashWhen": "{when}, during {className}",
   "@sessionRoomClashWhen": {
     "description": "#4719 one clash under a class room: when the booking is, and the class it meets",
@@ -56381,11 +56372,11 @@
       }
     }
   },
-  "sessionRoomClashesHint": "Move or cancel each booking, or the class or reservation it meets.",
+  "sessionRoomClashesHint": "Move or cancel each booking, or the class.",
   "@sessionRoomClashesHint": {
     "description": "#4719 the rooms list, under the clashes of a class room: what the owner does about them"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}",
+  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}",
   "@sessionRoomClashesTitle": {
     "description": "#4719 the rooms list, under a class room: how many bookings of its place meet its planned classes",
     "placeholders": {

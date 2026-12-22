@@ -8093,7 +8093,6 @@ const List<String> uiKeyPatterns = [
   'session-request-decline-{}',
   'session-request-message-{}',
   'session-request-{}',
-  'session-room-clash-reserved-{}-{}-{}',
   'session-room-clash-{}-{}',
   'session-room-clashes-{}',
   'session-room-open-{}',

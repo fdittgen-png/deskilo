@@ -43596,28 +43596,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String sessionRoomClashReserved(String when) {
-    return '$when, pendant que la salle est réservée';
-  }
-
-  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, pendant $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Déplacez ou annulez chaque réservation, ou le cours ou la réservation de la salle qu’elle croise.';
+      'Déplacez ou annulez chaque réservation, ou le cours.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count réservations de l\'espace croisent ses cours ou ses réservations',
-      one:
-          '$count réservation de l\'espace croise ses cours ou ses réservations',
+      other: '$count réservations croisent ses cours',
+      one: '$count réservation croise ses cours',
     );
     return '$_temp0';
   }

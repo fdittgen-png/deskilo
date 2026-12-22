@@ -67562,12 +67562,6 @@ abstract class AppLocalizations {
   /// **'{person} · {place}'**
   String sessionRoomClashBooking(String person, String place);
 
-  /// one clash under a class room: when the booking is, while a reservation holds the room
-  ///
-  /// In en, this message translates to:
-  /// **'{when}, while the room is reserved'**
-  String sessionRoomClashReserved(String when);
-
   /// #4719 one clash under a class room: when the booking is, and the class it meets
   ///
   /// In en, this message translates to:
@@ -67577,13 +67571,13 @@ abstract class AppLocalizations {
   /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
   ///
   /// In en, this message translates to:
-  /// **'Move or cancel each booking, or the class or reservation it meets.'**
+  /// **'Move or cancel each booking, or the class.'**
   String get sessionRoomClashesHint;
 
   /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}'**
+  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
   String sessionRoomClashesTitle(int count);
 
   /// #3630 the rooms and practitioners editors: sessionRoomEdit

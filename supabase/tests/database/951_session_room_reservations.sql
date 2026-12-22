@@ -12,7 +12,7 @@
 -- refused the commands and reserves for its person through reserve_room, once the person confirmed it. With the feature
 -- off nobody reserves, and what is reserved still holds and can be cancelled. Rolled back.
 begin;
-select plan(133);
+select plan(132);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -535,14 +535,6 @@ select is(pg_temp.reserve(2, 9082, 401, 'business', 21, '09:00', '10:00'), 'ERR 
 select is(pg_temp.move(2, 9083, 9130, 8, '15:00', '16:00') || '/' || pg_temp.f(pg_temp.cancel(2, 9084, 9062), 'state'), 'ERR DKN01/cancelled',
   'nor moves one, but gives his own up');
 select is(pg_temp.ask(2, 9207, 'Treatment room', 'own_work', 27, '10:00', '11:00'), 'denied:not_exposed', 'and his assistant puts nothing to him');
-
--- ── a room given its place while it is reserved ───────────────────────────────────────────────────────────────────
-insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at)
-values (pg_temp.u(101), pg_temp.u(204), pg_temp.u(602), pg_temp.at(15, '09:30'), pg_temp.at(15, '11:00'));
-update public.session_rooms set place_kind = 'level', place_id = pg_temp.u(601) where id = pg_temp.u(403);
-select is(pg_temp.run_as(1, format('select string_agg(concat_ws(%L, c ->> %L, c ->> %L, coalesce(c ->> %L, %L), to_char((c ->> %L)::timestamptz at time zone %L, %L)), %L) from jsonb_array_elements(public.session_room_place_clashes_v1(%L, %L)) c',
-            '|', 'place', 'class', 'session_id', 'none', 'class_starts_at', 'Europe/Paris', 'HH24:MI', ',', pg_temp.u(101), pg_temp.u(403))),
-  'Studio A||none|09:00', 'the booking that meets a reservation of the room is listed, with no class to name');
 
 select * from finish();
 rollback;

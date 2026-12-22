@@ -1057,7 +1057,7 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}",
+  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}",
   "@sessionRoomClashesTitle": {
     "description": "#4719 the rooms list, under a class room: how many bookings of its place meet its planned classes",
     "placeholders": {
@@ -1066,7 +1066,7 @@
       }
     }
   },
-  "sessionRoomClashesHint": "Move or cancel each booking, or the class or reservation it meets.",
+  "sessionRoomClashesHint": "Move or cancel each booking, or the class.",
   "@sessionRoomClashesHint": {
     "description": "#4719 the rooms list, under the clashes of a class room: what the owner does about them"
   },

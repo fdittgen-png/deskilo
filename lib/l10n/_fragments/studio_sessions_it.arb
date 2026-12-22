@@ -427,8 +427,8 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{1 prenotazione dello spazio si sovrappone alle sue lezioni o prenotazioni} other{{count} prenotazioni dello spazio si sovrappongono alle sue lezioni o prenotazioni}}",
-  "sessionRoomClashesHint": "Sposta o annulla ogni prenotazione, oppure la lezione o la prenotazione della sala con cui si sovrappone.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 prenotazione si sovrappone alle sue lezioni} other{{count} prenotazioni si sovrappongono alle sue lezioni}}",
+  "sessionRoomClashesHint": "Sposta o annulla ogni prenotazione, oppure la lezione.",
   "sessionRoomClashBooking": "{person} · {place}",
   "sessionRoomClashWhen": "{when}, durante {className}",
   "sessionTimetableSkipped": "{count, plural, one{1 lezione non è stata creata: lo spazio della sala è prenotato il {dates}.} other{{count} lezioni non sono state create: lo spazio della sala è prenotato il {dates}.}}",

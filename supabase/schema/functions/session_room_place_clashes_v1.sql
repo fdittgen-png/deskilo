@@ -27,23 +27,18 @@ begin
                                (select x.name from public.offices x where k.kind = 'office' and x.id = k.id),
                                (select x.name from public.levels x where k.kind = 'level' and x.id = k.id), ''),
              'starts_at', r.starts_at, 'ends_at', r.ends_at,
-             'session_id', h.session_id, 'class', h.name, 'class_starts_at', h.starts_at)
-           order by r.starts_at, h.starts_at, r.id, h.session_id)
-      from (select s.id as session_id, coalesce(sv.name, '') as name, s.starts_at, s.occupied
-              from public.sessions s
-              left join public.services sv on sv.id = s.service_id
-             where s.workspace_id = p_workspace_id and s.room_id = p_room_id and public.session_state_occupies(s.state)
-            union all
-            select null::uuid, '', x.starts_at, x.occupied
-              from public.session_room_reservations x
-             where x.workspace_id = p_workspace_id and x.room_id = p_room_id and x.state in ('requested', 'reserved')) h
-      join public.reservations r on r.workspace_id = p_workspace_id
+             'session_id', s.id, 'class', coalesce(sv.name, ''), 'class_starts_at', s.starts_at)
+           order by r.starts_at, s.starts_at, r.id, s.id)
+      from public.sessions s
+      join public.reservations r on r.workspace_id = s.workspace_id
       cross join lateral (
         select case when r.seat_id is not null then 'seat' when r.desk_id is not null then 'desk'
                     when r.office_id is not null then 'office' else 'level' end as kind,
                coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id) as id) k
       left join public.members m on m.id = r.member_id
-     where r.status in ('reserved', 'checked_in') and tstzrange(r.starts_at, r.ends_at) && h.occupied
+      left join public.services sv on sv.id = s.service_id
+     where s.workspace_id = p_workspace_id and s.room_id = p_room_id and public.session_state_occupies(s.state)
+       and r.status in ('reserved', 'checked_in') and tstzrange(r.starts_at, r.ends_at) && s.occupied
        and k.id is not null and public.places_meet(k.kind, k.id, v_kind, v_place)
        and public.reservation_place_visible(p_workspace_id, r.member_id, r.seat_id, r.desk_id, r.office_id, r.level_id,
                                             r.removed_place_hidden)), '[]'::jsonb);
