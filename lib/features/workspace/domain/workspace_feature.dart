@@ -6,7 +6,6 @@ import 'feature_manifest_mid.dart';
 import 'feature_manifest_stock.dart';
 export 'feature_countries.dart';
 export 'feature_manifest_entry.dart';
-export 'feature_requirements.dart';
 export 'feature_resolution.dart';
 
 /// Per-workspace toggleable features (#146), switched by the owner and applied by every member's client on connect.
