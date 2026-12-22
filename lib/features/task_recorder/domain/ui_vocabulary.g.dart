@@ -9340,6 +9340,7 @@ const Set<String> uiRoutes = {
   '/sessions/appointment',
   '/sessions/appointment/client',
   '/sessions/roster',
+  '/sessions/my-rooms',
   '/sessions/roster/:sessionId',
   '/sessions/customers',
   '/money/payment-term-profiles',
