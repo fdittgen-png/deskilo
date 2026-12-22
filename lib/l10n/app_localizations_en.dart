@@ -7761,7 +7761,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This site has no accounts yet. Start from the suggested chart, or add your own.';
 
   @override
-  String get bookChartPageTitle => 'Chart of accounts';
+  String get bookChartPageTitle => 'Books';
 
   @override
   String get bookChartRefused =>
@@ -7796,8 +7796,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.';
+  String bookChartSuggestedIntro(String day) {
+    return 'These accounts will be added, each with the kind of entry it is for, from $day. You can change any of them afterwards.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8390,6 +8391,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingWalkUpTodayError => 'A walk-up check-in must start today.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Apply the accounts from $day';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'Files for $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · the year starts on $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Complete the accounts';
+
+  @override
+  String get booksFixKeeper => 'Say who keeps the books';
+
+  @override
+  String get booksKeeperAccountant => 'My accountant does';
+
+  @override
+  String get booksKeeperMe => 'I do, here';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents before $day have no accounts',
+      one: '1 document before $day has no accounts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText => 'Who keeps the books, the accounts and the files';
+
+  @override
+  String get booksNeedAccounts =>
+      'Add the accounts first: this country has no complete suggested list.';
+
+  @override
+  String get booksNoSite =>
+      'The books need the address of your business, and none could be read.';
+
+  @override
+  String get booksQuestion => 'Who keeps your books?';
+
+  @override
+  String get booksStepDone => 'Ready';
+
+  @override
+  String get booksStepExport => 'Journals and export';
+
+  @override
+  String get booksStepKeeper => 'Who keeps the books';
+
+  @override
+  String get booksStepNotNeeded => 'Not needed';
+
+  @override
+  String get booksStepOpen => 'To do';
 
   @override
   String get bootFailedBody =>
@@ -24955,7 +25023,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Map these roles in the book chart first: $roles';
+    return 'These kinds of entry have no account yet: $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'These documents could not be booked: $documents';
   }
 
   @override
@@ -24975,11 +25048,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'The journal is posted from a local book: set up the issuer\'s book chart first.';
+      'The journal needs books kept here: first say who keeps them.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents of the year are not in the books, so no file was made.',
+      one: '1 document of the year is not in the books, so no file was made.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25010,6 +25095,19 @@ class AppLocalizationsEn extends AppLocalizations {
       other:
           'The books hold $count entries this version of the app does not know, so nothing is exported. Update the app first.',
       one: 'The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents belong to no address of your business, the first is $first. Nothing was written.',
+      one:
+          '1 document belongs to no address of your business: $first. Nothing was written.',
     );
     return '$_temp0';
   }

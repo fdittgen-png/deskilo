@@ -7847,7 +7847,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce site n’a pas encore de comptes. Partez du plan proposé, ou ajoutez les vôtres.';
 
   @override
-  String get bookChartPageTitle => 'Plan comptable';
+  String get bookChartPageTitle => 'Comptabilité';
 
   @override
   String get bookChartRefused =>
@@ -7882,8 +7882,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'Ces comptes seront ajoutés, chacun avec le type d’écriture qu’il reçoit dès aujourd’hui. Vous pourrez les modifier ensuite.';
+  String bookChartSuggestedIntro(String day) {
+    return 'Ces comptes seront ajoutés, chacun avec son type d’écriture, à partir du $day. Vous pourrez les modifier ensuite.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8484,6 +8485,74 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookingWalkUpTodayError =>
       'Un check-in spontané doit commencer aujourd\'hui.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Appliquer les comptes dès le $day';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'Fichiers pour $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · l’année commence le $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Compléter les comptes';
+
+  @override
+  String get booksFixKeeper => 'Indiquer qui tient les comptes';
+
+  @override
+  String get booksKeeperAccountant => 'Mon comptable';
+
+  @override
+  String get booksKeeperMe => 'Moi, ici';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents avant le $day n’ont pas de comptes',
+      one: '$count document avant le $day n’a pas de comptes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText =>
+      'Qui tient les comptes, le plan comptable et les fichiers';
+
+  @override
+  String get booksNeedAccounts =>
+      'Ajoutez d’abord les comptes : ce pays n’a pas de liste proposée complète.';
+
+  @override
+  String get booksNoSite =>
+      'La comptabilité a besoin de l’adresse de votre entreprise, et aucune n’a pu être lue.';
+
+  @override
+  String get booksQuestion => 'Qui tient votre comptabilité ?';
+
+  @override
+  String get booksStepDone => 'Prêt';
+
+  @override
+  String get booksStepExport => 'Journaux et export';
+
+  @override
+  String get booksStepKeeper => 'Qui tient les comptes';
+
+  @override
+  String get booksStepNotNeeded => 'Inutile ici';
+
+  @override
+  String get booksStepOpen => 'À faire';
 
   @override
   String get bootFailedBody =>
@@ -25251,7 +25320,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Associez d\'abord ces rôles dans le plan de comptes : $roles';
+    return 'Ces types d’écriture n’ont pas encore de compte : $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'Ces documents n’ont pas pu être comptabilisés : $documents';
   }
 
   @override
@@ -25271,11 +25345,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'Le journal est tiré d\'une comptabilité tenue ici : configurez d\'abord le plan de comptes de l\'émetteur.';
+      'Le journal demande une comptabilité tenue ici : indiquez d’abord qui la tient.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'Ces achats sont dans une autre devise que celle de l’espace et n’ont pas de taux de change enregistré ; rien n’a été écrit. Enregistrez d’abord le taux de chacun : $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents de l’année ne sont pas dans les comptes, aucun fichier n’a été créé.',
+      one:
+          '$count document de l’année n’est pas dans les comptes, aucun fichier n’a été créé.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25307,6 +25394,19 @@ class AppLocalizationsFr extends AppLocalizations {
           'Les livres contiennent $count écritures que cette version de l\'application ne connaît pas : rien n\'est exporté. Mettez d\'abord l\'application à jour.',
       one:
           'Les livres contiennent $count écriture que cette version de l\'application ne connaît pas : rien n\'est exporté. Mettez d\'abord l\'application à jour.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents n’appartiennent à aucune adresse de votre entreprise, le premier est $first. Rien n’a été écrit.',
+      one:
+          '$count document n’appartient à aucune adresse de votre entreprise : $first. Rien n’a été écrit.',
     );
     return '$_temp0';
   }

@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -35,11 +36,11 @@ class SuggestedChartTask extends ConsumerWidget {
     required this.missing,
     required this.accounts,
     required this.mappings,
-    required this.today,
+    required this.start,
   });
 
-  /// The business's day: what the suggested entry kinds book from.
-  final DateTime today;
+  /// The day the suggested kinds of entry book from.
+  final DateTime start;
 
   final List<SuggestedAccount> missing;
   final List<BookAccount> accounts;
@@ -53,7 +54,7 @@ class SuggestedChartTask extends ConsumerWidget {
     final l10n = context.l10n;
     final outcome = await ref.read(bookProfileCommandsProvider).adoptSuggested(
       missing,
-      effectiveFrom: today,
+      effectiveFrom: start,
       current: mappings,
       existing: accounts,
     );
@@ -75,7 +76,7 @@ class SuggestedChartTask extends ConsumerWidget {
       submitKey: const ValueKey('book-chart-suggest-add'),
       onSubmit: () => _add(context, ref),
       builder: (context, refresh) => [
-        Text(l10n.bookChartSuggestedIntro),
+        Text(l10n.bookChartSuggestedIntro(appFormatOf(context).date(start))),
         const FormGap(),
         for (final s in missing)
           ListTile(

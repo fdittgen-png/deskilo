@@ -11713,7 +11713,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'Chart of accounts'**
+  /// **'Books'**
   String get bookChartPageTitle;
 
   /// #4645 chart of accounts page
@@ -11749,8 +11749,8 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.'**
-  String get bookChartSuggestedIntro;
+  /// **'These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.'**
+  String bookChartSuggestedIntro(String day);
 
   /// #4645 chart of accounts page
   ///
@@ -12693,6 +12693,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A walk-up check-in must start today.'**
   String get bookingWalkUpTodayError;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the accounts from {day}'**
+  String booksApplyFrom(String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Files for {year}'**
+  String booksExportYear(String year);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{issuer} · {currency} · the year starts on {day}'**
+  String booksFacts(String issuer, String currency, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the accounts'**
+  String get booksFixAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Say who keeps the books'**
+  String get booksFixKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'My accountant does'**
+  String get booksKeeperAccountant;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'I do, here'**
+  String get booksKeeperMe;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}'**
+  String booksLeftOut(int count, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books, the accounts and the files'**
+  String get booksLinkText;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Add the accounts first: this country has no complete suggested list.'**
+  String get booksNeedAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'The books need the address of your business, and none could be read.'**
+  String get booksNoSite;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps your books?'**
+  String get booksQuestion;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get booksStepDone;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Journals and export'**
+  String get booksStepExport;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books'**
+  String get booksStepKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get booksStepNotNeeded;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get booksStepOpen;
 
   /// #2015 Bounded start-up: bootFailedBody
   ///
@@ -38838,8 +38940,14 @@ abstract class AppLocalizations {
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
-  /// **'Map these roles in the book chart first: {roles}'**
+  /// **'These kinds of entry have no account yet: {roles}.'**
   String journalBlocked(String roles);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'These documents could not be booked: {documents}'**
+  String journalBlockedDocuments(String documents);
 
   /// FEC export (#2376): foreign-currency documents without a recorded rate
   ///
@@ -38862,7 +38970,7 @@ abstract class AppLocalizations {
   /// Shown as a text in accounting export journal (money).
   ///
   /// In en, this message translates to:
-  /// **'The journal is posted from a local book: set up the issuer\'s book chart first.'**
+  /// **'The journal needs books kept here: first say who keeps them.'**
   String get journalNeedsLocalBook;
 
   /// #3031 Posted export: purchases in another currency without a recorded rate.
@@ -38870,6 +38978,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: {documents}'**
   String journalNeedsRates(String documents);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}'**
+  String journalNothingPosted(int count);
 
   /// SAF-T Financial export (#2379): the postings before the fiscal year could not be read, with the period and the reason
   ///
@@ -38900,6 +39014,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.} other{The books hold {count} entries this version of the app does not know, so nothing is exported. Update the app first.}}'**
   String journalUnreadableEntries(int count);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}'**
+  String journalWithoutIssuer(int count, String first);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {date} (String).
   ///

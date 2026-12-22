@@ -4,6 +4,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/money/presentation/accounting_export_refusals.dart' show BookStep;
 import '../../features/money/presentation/books/chart_of_accounts_screen.dart';
 import '../../features/money/presentation/screens/accounting_exports_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -24,7 +25,7 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
     ),
     builder: (context, state) => SpaceRentalScreen(rent: spaceRentalRentsOut(state.uri)),
   ),
-  // #4645 — the chart of accounts, a page of its own.
+  // The books: who keeps them, the accounts, the files.
   GoRoute(
     path: Routes.bookChart,
     redirect: env.guard(
@@ -34,7 +35,10 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
       ),
     ),
     builder: (context, state) =>
-        ChartOfAccountsScreen(siteId: state.uri.queryParameters[ChartOfAccountsScreen.siteQuery]),
+        ChartOfAccountsScreen(
+          siteId: state.uri.queryParameters[ChartOfAccountsScreen.siteQuery],
+          step: BookStep.values.asNameMap()[state.uri.queryParameters[ChartOfAccountsScreen.stepQuery]],
+        ),
   ),
   // #3616 — the files handed to the accountant, as records.
   GoRoute(
