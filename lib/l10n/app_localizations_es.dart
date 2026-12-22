@@ -41648,6 +41648,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestIgnore => 'Ignorar';
 
   @override
+  String get requestPersonAway =>
+      'La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.';
+
+  @override
   String get requestRuleStuck =>
       'Con su regla, nadie puede completarla por el momento.';
 

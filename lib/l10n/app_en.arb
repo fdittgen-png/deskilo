@@ -54330,6 +54330,10 @@
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestPersonAway": "The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.",
+  "@requestPersonAway": {
+    "description": "Under a waiting request about a person with an account who is paused or has left"
+  },
   "requestRuleStuck": "Under its rule nobody can complete it at the moment.",
   "@requestRuleStuck": {
     "description": "The rule of a waiting request asks for a yes nobody can give now"
