@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async' show FutureOr;
+
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -8,12 +10,15 @@ import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
 import 'purchase_receipt_line.dart';
 import 'purchases/demo_inbox_evidence.dart';
+import 'purchases/demo_own_decisions.dart';
 import 'purchases/demo_purchase_book.dart';
 import 'purchases/demo_purchase_documents.dart';
 import 'purchases/demo_purchase_reads.dart';
 import 'purchases/demo_purchase_rules.dart';
 import 'purchases/demo_purchase_settlements.dart';
 import 'purchases/demo_purchases_domain.dart';
+
+export 'purchases/demo_own_decisions.dart' show DemoDecider, DemoDecisionFacts, DemoSoleRecord;
 
 /// #4968 -- the order a Demo bill charges: its id, what its accepted goods come to, and its currency.
 typedef DemoBillOrder = ({String orderId, int acceptedCents, String currency});
@@ -30,7 +35,8 @@ class FakePurchaseRepository extends DemoPurchaseBook
         DemoInboxEvidence,
         DemoPurchasePlaces,
         DemoPurchaseExchangeRates,
-        DemoPurchaseMakerTracking
+        DemoPurchaseMakerTracking,
+        DemoOwnDecisions
     implements PurchaseRepository {
   FakePurchaseRepository({
     super.actor,
@@ -151,29 +157,94 @@ class FakePurchaseRepository extends DemoPurchaseBook
     return [for (final p in all) if (mine(p.id)) p];
   }
 
+  /// The document [purchaseId] as it is kept, without what its reader may do with it: for the figures and the books, which
+  /// ask nobody's rights.
+  PurchaseDetail document(String workspaceId, String purchaseId) => _reads.detail(workspaceId, purchaseId);
+
   @override
   Future<PurchaseDetail> fetchDetail(
     String workspaceId,
     String purchaseId,
-  ) async => _reads.detail(workspaceId, purchaseId);
+  ) async {
+    final d = _reads.detail(workspaceId, purchaseId);
+    if (d.obligations.isEmpty) return d;
+    return demoWithObligations(d, [for (final o in d.obligations) await obligationFor(workspaceId, o)]);
+  }
 
   @override
   Future<List<PayableRow>> fetchPayables(
     String workspaceId, {
     CreditorKind? kind,
-  }) async => _reads.payables(workspaceId, kind);
+  }) async => [
+    for (final r in _reads.payables(workspaceId, kind))
+      PayableRow(obligation: await obligationFor(workspaceId, r.obligation), purchase: r.purchase),
+  ];
+
+  /// Does [act] on the claim [obligationId], by the rule on one's own; an answered request answers the same again.
+  Future<PurchaseObligation> _onClaim(
+    String workspaceId,
+    String obligationId,
+    String requestId, {
+    required FutureOr<DemoOwnStep?> Function(PurchaseObligation claim) step,
+    required ({SoleDecisionKind what, int? cents, String refusal}) decision,
+    required PurchaseObligation Function() act,
+  }) async {
+    final i = row(obligationId);
+    if (i < 0 || settled.containsKey(requestId)) return act();
+    final o = payables[i].obligation;
+    return decideOwn(
+      workspaceId,
+      await step(o),
+      message: decision.refusal,
+      record: () => (
+        what: decision.what,
+        amountCents: decision.cents ?? o.amountCents,
+        currency: o.currency,
+        purchaseId: o.purchaseId,
+        reference: payables[i].purchase.reference,
+      ),
+      act: act,
+    );
+  }
 
   @override
   Future<PurchaseObligation> recordReimbursement(
     String workspaceId,
     ReimbursementCommand command,
-  ) async => _settlements.reimburse(command);
+  ) => _onClaim(
+    workspaceId,
+    command.obligationId,
+    command.requestId,
+    step: (o) async => claimStep(o) ?? await supplierPaymentStep(workspaceId, o),
+    decision: (
+      what: _isClaim(command.obligationId) ? SoleDecisionKind.claimPaid : SoleDecisionKind.billPaid,
+      cents: command.amountCents,
+      refusal: 'another person must record this payment',
+    ),
+    act: () => _settlements.reimburse(command),
+  );
+
+  bool _isClaim(String obligationId) {
+    final i = row(obligationId);
+    return i >= 0 && payables[i].obligation.creditorKind == CreditorKind.member;
+  }
 
   @override
   Future<PurchaseObligation> offsetClaim(
     String workspaceId,
     ClaimOffset offset,
-  ) async => _settlements.offset(offset);
+  ) => _onClaim(
+    workspaceId,
+    offset.obligationId,
+    offset.requestId,
+    step: (o) => claimStep(o, offset: true),
+    decision: (
+      what: SoleDecisionKind.claimOffset,
+      cents: offset.amountCents,
+      refusal: 'another person must offset your own claim',
+    ),
+    act: () => _settlements.offset(offset),
+  );
 
   @override
   Future<PurchaseState> submitBill(
@@ -197,10 +268,31 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required String requestId,
   }) async {
     requireDemoDecisionAccess(workspaceId);
-    final state = _documents.decide(purchaseId, revision, approve: approve);
-    if (approve) _holdOnVariance(purchaseId);
-    return state;
+    final i = doc(purchaseId);
+    return decideOwn(
+      workspaceId,
+      i < 0 ? null : billStep(held[i], approve: approve),
+      message: 'another person must decide a purchase you submitted',
+      record: () => _recordOf(held[i], approve ? SoleDecisionKind.billApproved : SoleDecisionKind.billRejected),
+      act: () {
+        final state = _documents.decide(purchaseId, revision, approve: approve);
+        if (approve) {
+          billDecider[purchaseId] = actor();
+          _holdOnVariance(purchaseId);
+        }
+        return state;
+      },
+    );
   }
+
+  /// The document [d] as a decision taken alone names it.
+  DemoSoleRecord _recordOf(PurchaseDetail d, SoleDecisionKind what) => (
+    what: what,
+    amountCents: d.grossCents,
+    currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
+    purchaseId: d.summary.id,
+    reference: d.summary.reference,
+  );
 
   /// #4968 -- the Demo's `purchase.variance_tolerance_percent`.
   int varianceTolerancePercent = SettingDefaults.purchaseVarianceTolerancePercent;
@@ -245,7 +337,16 @@ class FakePurchaseRepository extends DemoPurchaseBook
     String purchaseId,
     int revision,
     String requestId,
-  ) async => _settlements.applyCreditNote(purchaseId, revision);
+  ) {
+    final i = doc(purchaseId);
+    return decideOwn(
+      workspaceId,
+      i < 0 ? null : creditStep(held[i]),
+      message: 'another person must apply a credit note you captured',
+      record: () => _recordOf(held[i], SoleDecisionKind.creditApplied),
+      act: () => _settlements.applyCreditNote(purchaseId, revision),
+    );
+  }
 
   @override
   Future<PurchaseObligation> reverseAllocation(
@@ -254,12 +355,30 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required int revision,
     required String reason,
     required String requestId,
-  }) async => _settlements.reverse(
-    allocationId: allocationId,
-    revision: revision,
-    reason: reason,
-    requestId: requestId,
-  );
+  }) {
+    final payment = [
+      for (final r in payables)
+        for (final a in r.obligation.allocations)
+          if (a.id == allocationId) (claim: r.obligation.id, cents: a.amountCents),
+    ].firstOrNull;
+    return _onClaim(
+      workspaceId,
+      payment?.claim ?? '',
+      requestId,
+      step: claimStep,
+      decision: (
+        what: SoleDecisionKind.paymentReversed,
+        cents: payment?.cents,
+        refusal: 'another person must reverse the payment of your own claim',
+      ),
+      act: () => _settlements.reverse(
+        allocationId: allocationId,
+        revision: revision,
+        reason: reason,
+        requestId: requestId,
+      ),
+    );
+  }
 
   @override
   Future<PurchaseObligation> releaseHold(
@@ -270,15 +389,18 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required String requestId,
   }) async {
     requireDemoDecisionAccess(workspaceId);
-    // four eyes, as the server: the maker of the bill releases it only below the single-approval amount
-    final i = row(obligationId);
-    if (i >= 0 && settled[requestId] == null) {
-      final o = payables[i].obligation;
-      if (isDemoMaker(o.purchaseId) && o.amountCents >= singleApprovalBelowUnits * 100) {
-        throw demoRefused(DkCode.dkx11, 'another person releases a bill you submitted');
-      }
-    }
-    return _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId);
+    return _onClaim(
+      workspaceId,
+      obligationId,
+      requestId,
+      step: releaseStep,
+      decision: (
+        what: SoleDecisionKind.holdReleased,
+        cents: null,
+        refusal: 'another person releases a bill you submitted',
+      ),
+      act: () => _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId),
+    );
   }
 
   /// #4968 -- a supplier bill the demo space approved against an order whose accepted goods it exceeds: its payable
@@ -352,7 +474,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
     );
     if (added && line != null) sourceLines[id] = line;
     if (saved == null) return id;
-    if (added && saved.summary.kind == PurchaseKind.bill) {
+    if (added && saved.summary.kind != PurchaseKind.memberReceipt) {
       billMaker[id] = actor();
     }
     if (draft case PurchaseBillDraft(:final exchangeRate?)) {

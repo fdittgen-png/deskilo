@@ -22,7 +22,7 @@ import '../../features/money/domain/space_rental.dart';
 import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/providers/space_rental_providers.dart';
 import '../../l10n/app_localizations.dart';
-import 'space_rental_screen.dart' show RentablePlace;
+import 'rentable_places.dart';
 
 /// The units a place's line may be in: every unit but the catalogue's session.
 final _lineUnits = [for (final u in PriceUnit.values) if (u != PriceUnit.session) u];
@@ -46,6 +46,27 @@ class _LineDraft {
     price.dispose();
   }
 }
+
+/// The task that edits the card of [p], from [all] the business's lines and the places in [fallbacks] that take their
+/// parent's prices; [people] are who may have a price of their own for a studio room.
+RateCardTask rateCardOf(
+  RentablePlace p,
+  List<PriceRuleLine> all,
+  Set<String> fallbacks,
+  List<({String id, String name})> people, {
+  required String workspaceId,
+  required String currency,
+}) => RateCardTask(
+  workspaceId: workspaceId,
+  currency: currency,
+  place: p,
+  lines: [
+    for (final l in all)
+      if (l.place.id == p.place.id) l,
+  ],
+  fallback: fallbacks.contains(p.place.id),
+  practitioners: p.place.kind == RentalPlaceKind.sessionRoom ? people : const [],
+);
 
 /// The rate card of one place, or of a studio room for everyone and for each of [practitioners].
 class RateCardTask extends ConsumerStatefulWidget {

@@ -2909,14 +2909,16 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 1. In **Acquisti**, tocchi **Aggiungi fattura fornitore**, oppure usi **Aggiungi acquisto / spesa**.
 2. Scelga il **Fornitore** e inserisca il **Numero di fattura**, le righe e il **Totale**. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»
 3. Tocchi **Invia all'approvazione**.
-4. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo.
+4. Un'altra persona apre [Fatture fornitori da approvare](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) e tocca **Approva**, oppure **Rifiuta** indicando il motivo. Lavora da solo? La apra Lei.
 5. Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.
 
 **Da sapere**
 
 - Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.
 - Scelga l'**Ordine di acquisto** della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata** mentre registra la fattura.
-- Chi ha inviato una fattura non può deciderla. Nelle impostazioni dello spazio, **Fatture che una sola persona può approvare sotto (unità monetarie)** permette a quella persona di approvare le fatture piccole, se può approvare le spese. 0 mantiene la regola che un'altra persona approva ogni fattura. Il rifiuto richiede sempre un'altra persona.
+- Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
+- Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
+- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Ogni documento mostra separatamente la sua approvazione, il suo saldo (**Non pagato**, **Saldato in parte**, **Saldato**, **Nulla di dovuto**) e il suo stato contabile.
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
@@ -2964,8 +2966,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito viene applicata da una persona diversa da chi l'ha registrata, a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo.
-- Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto **Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
+- Nelle impostazioni dello spazio, **Pagamenti registrati da una seconda persona a partire da (unità monetarie)** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](#la-pagina-cassa)
@@ -5248,6 +5250,30 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 - Se la connessione cade, tocchi di nuovo **Prenota**: la sala viene prenotata una sola volta.
 
 **Vedi anche:** [Elenco presenze](#elenco-presenze) · [Orario](#orario)
+
+<!-- anchor: user.sessions.room-hire -->
+### Noleggiare una sala per i propri clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista che prenota una sala per i propri clienti ne paga il prezzo. Lo legge prima di confermare e poi lo ritrova nella prenotazione.
+
+**Passaggi**
+
+1. Nell'elenco delle sale, tocchi **Prezzi di noleggio** su una sala e fissi quanto costa un'ora, una mezza giornata o una giornata, per tutti i professionisti o per uno di loro.
+2. Apra un professionista e tocchi **Scegli il cliente**: le sue sale sono fatturate a questo cliente. Senza non può prenotare una sala per i propri clienti.
+3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
+4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
+5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+
+**Da sapere**
+
+- Il prezzo è letto dal professionista e da chi può vedere le finanze. Chi gestisce solo i servizi legge che si applica un prezzo.
+- Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
+- Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
+- Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+
+**Vedi anche:** [Prenotare una sala](#prenotare-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Richieste di partecipazione

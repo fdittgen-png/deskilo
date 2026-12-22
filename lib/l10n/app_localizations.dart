@@ -18121,6 +18121,54 @@ abstract class AppLocalizations {
   /// **'Include the invoice PDFs and link them from each row (Beleglink)'**
   String get datevVoucherLinks;
 
+  /// Opens the amount below which one person decides their own
+  ///
+  /// In en, this message translates to:
+  /// **'Allow yourself up to an amount'**
+  String get decideAllowLimit;
+
+  /// A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} (you are the only one who can)'**
+  String decideAloneAction(String action);
+
+  /// What was decided alone, for how much (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {amount}'**
+  String decideHistoryLine(String what, String amount);
+
+  /// Heading of the decisions taken alone on a document
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by the only person who could'**
+  String get decideHistoryTitle;
+
+  /// No member holds the right
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can decide this at the moment. The owner gives the right under Roles.'**
+  String get decideNobody;
+
+  /// Names, and how many more people
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count, plural, one{1 more person} other{{count} more people}}'**
+  String decidePeopleAnd(String names, int count);
+
+  /// People without a name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 other person} other{{count} other people}}'**
+  String decidePeopleUnnamed(int count);
+
+  /// For whom a decision waits
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who}'**
+  String decideWaitingFor(String who);
+
   /// #1247: decisionSurfaceEmpty
   ///
   /// In en, this message translates to:
@@ -24199,11 +24247,29 @@ abstract class AppLocalizations {
   /// **'Your request was not accepted: {reason}'**
   String eventSessionRequestDeclinedReason(String reason);
 
+  /// the room and the time a notice about a room speaks of
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {when}'**
+  String eventSessionRoomLine(String room, String when);
+
+  /// notice to a practitioner: the business moved their reservation
+  ///
+  /// In en, this message translates to:
+  /// **'Your room reservation was moved'**
+  String get eventSessionRoomMoved;
+
   /// a practitioner asks for a room reservation to be approved
   ///
   /// In en, this message translates to:
   /// **'{actor} asks to reserve {room}'**
   String eventSessionRoomReservationLine(String actor, String room);
+
+  /// notice to a practitioner: the business reserved a room for them
+  ///
+  /// In en, this message translates to:
+  /// **'A room was reserved for you'**
+  String get eventSessionRoomReserved;
 
   /// #5255 events feed: which practitioner asks for a substitute for which class
   ///
@@ -24216,6 +24282,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.'**
   String eventSettlementReview(String settlement, String reason);
+
+  /// Line of that event (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what} · {amount}'**
+  String eventSoleDecision(String actor, String what, String amount);
 
   /// #2573 open the purchase an expense request was filed as
   ///
@@ -24582,6 +24654,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settlement to review'**
   String get eventTypeSettlementReview;
+
+  /// Event type: a decision on one's own by the only person who can
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get eventTypeSoleDecision;
 
   /// Event/validation domain: whole desk/office/level reservations (0059)
   ///
@@ -58136,13 +58214,13 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
   ///
   /// In en, this message translates to:
-  /// **'It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.'**
+  /// **'It was not recorded. The bill changed meanwhile, or another person has to decide it.'**
   String get purchasesDecisionRefused;
 
   /// #2573 purchases
@@ -60683,6 +60761,18 @@ abstract class AppLocalizations {
   /// **'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.'**
   String get refusalCurrencyWithdrawn;
 
+  /// A decision on one's own refused, nobody named
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.'**
+  String get refusalDecideOwn;
+
+  /// A decision on one's own refused, with who can take it
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
+  String refusalDecideOwnWho(String who);
+
   /// #4512 expense categories: refusalExpenseCategory
   ///
   /// In en, this message translates to:
@@ -60748,12 +60838,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The held bill was not released: say why it may be paid.'**
   String get refusalPayableRelease;
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Another person releases a held bill you captured or sent for approval.'**
-  String get refusalPayableReleaseSelf;
 
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
@@ -67869,6 +67953,36 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// the reservation a notice leads to is not there any more
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is no longer there: it was cancelled or moved to another week.'**
+  String get sessionMyRoomsGone;
+
+  /// its reader holds no room in the week shown
+  ///
+  /// In en, this message translates to:
+  /// **'You have no room this week.'**
+  String get sessionMyRoomsNone;
+
+  /// the page of the rooms its reader holds
+  ///
+  /// In en, this message translates to:
+  /// **'My rooms'**
+  String get sessionMyRoomsTitle;
+
+  /// button: the week after
+  ///
+  /// In en, this message translates to:
+  /// **'Week after'**
+  String get sessionMyRoomsWeekAfter;
+
+  /// button: the week before
+  ///
+  /// In en, this message translates to:
+  /// **'Week before'**
+  String get sessionMyRoomsWeekBefore;
+
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
   /// In en, this message translates to:
@@ -68708,6 +68822,30 @@ abstract class AppLocalizations {
   /// **'{room}, {when}. The room is free again for everyone.'**
   String sessionRoomCancelBody(String room, String when);
 
+  /// what cancelling a hired room now costs; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to cancel free. Cancelling now costs {amount}.'**
+  String sessionRoomCancelCosts(String amount);
+
+  /// the business cancels the room of a practitioner, who then owes nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The practitioner pays nothing when the business cancels.'**
+  String get sessionRoomCancelForThem;
+
+  /// cancelling a hired room costs nothing now
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling now costs nothing.'**
+  String get sessionRoomCancelFree;
+
+  /// cancelling costs nothing since the business reserved or moved the room
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling costs nothing, because the business set this time.'**
+  String get sessionRoomCancelFreeBusiness;
+
   /// the question before a room reservation is cancelled: leaves it as it is
   ///
   /// In en, this message translates to:
@@ -68731,6 +68869,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The reservation is cancelled. The room is free again.'**
   String get sessionRoomCancelled;
+
+  /// a hired room was cancelled too late to be free
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is cancelled. A share of its price is charged for cancelling late.'**
+  String get sessionRoomCancelledLate;
+
+  /// a hired room was cancelled too late to be free: what is charged; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is cancelled. {amount} is charged for cancelling late.'**
+  String sessionRoomCancelledLateAmount(String amount);
 
   /// said once a room reservation is cancelled: the sessions given inside it stay
   ///
@@ -68798,6 +68948,144 @@ abstract class AppLocalizations {
   /// **'Edit the room'**
   String get sessionRoomEdit;
 
+  /// the price of a room changed between reading it and confirming
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed since you read it. Look at the new one, then confirm again.'**
+  String get sessionRoomHireChanged;
+
+  /// what is charged for a room hired; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Charged: {amount}'**
+  String sessionRoomHireCharged(String amount);
+
+  /// what is charged for cancelling a room too late; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Charged for cancelling late: {amount}'**
+  String sessionRoomHireChargedLate(String amount);
+
+  /// button: choose the customer a practitioner’s room hire is invoiced to
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the customer'**
+  String get sessionRoomHireCustomerChoose;
+
+  /// the customer chosen for a practitioner’s room hire is no longer on the list
+  ///
+  /// In en, this message translates to:
+  /// **'The customer chosen is no longer on the list. Choose another.'**
+  String get sessionRoomHireCustomerGone;
+
+  /// choice: room hire is invoiced to nobody
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get sessionRoomHireCustomerNobody;
+
+  /// no customer is chosen for a practitioner’s room hire
+  ///
+  /// In en, this message translates to:
+  /// **'No customer yet: this practitioner cannot reserve a room for their own clients.'**
+  String get sessionRoomHireCustomerNone;
+
+  /// the customer a practitioner’s room hire is invoiced to
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire is invoiced to'**
+  String get sessionRoomHireCustomerTitle;
+
+  /// why a customer is chosen for a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms this practitioner hires for their own clients go on the invoices of this customer.'**
+  String get sessionRoomHireCustomerWhy;
+
+  /// the price of a room before its reservation was moved; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Before it was moved: {amount}'**
+  String sessionRoomHireEarlier(String amount);
+
+  /// until when a room is cancelled for nothing, and what is owed after that
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling is free until {when}. After that it costs {percent} of the price.'**
+  String sessionRoomHireFreeUntil(String when, String percent);
+
+  /// a room is cancelled for nothing until its reservation starts
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling is free until the reservation starts.'**
+  String get sessionRoomHireFreeUntilStart;
+
+  /// a price applies to a room, and its reader may not read which
+  ///
+  /// In en, this message translates to:
+  /// **'A price applies. The practitioner and whoever may see the finances read it.'**
+  String get sessionRoomHireHidden;
+
+  /// how the price of a room came about: how many units at which price
+  ///
+  /// In en, this message translates to:
+  /// **'{units} × {price} ({unit})'**
+  String sessionRoomHireHow(String units, String price, String unit);
+
+  /// the price of a room is one price, whatever the length
+  ///
+  /// In en, this message translates to:
+  /// **'One price for the whole time'**
+  String get sessionRoomHireHowWhole;
+
+  /// the invoice a hired room is on; number is the reference of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'On invoice {number}'**
+  String sessionRoomHireInvoice(String number);
+
+  /// the invoice of a hired room cannot be made until the business completes something
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice waits: something is missing that the business has to complete.'**
+  String get sessionRoomHireInvoiceHeld;
+
+  /// the moment to cancel a room for nothing has passed; what cancelling it costs now
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to cancel free: cancelling costs {percent} of the price.'**
+  String sessionRoomHireLateNow(String percent);
+
+  /// a hired room is charged and on no invoice yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet'**
+  String get sessionRoomHireNotInvoiced;
+
+  /// a room reserved for a practitioner’s own work costs nothing
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation costs nothing.'**
+  String get sessionRoomHireNothing;
+
+  /// what a room reserved for a practitioner’s own work costs; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {amount}'**
+  String sessionRoomHirePrice(String amount);
+
+  /// opens the prices of a room practitioners hire
+  ///
+  /// In en, this message translates to:
+  /// **'Hire prices'**
+  String get sessionRoomHireRates;
+
+  /// a room is not reserved while its price is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The price is not known yet, so nothing was sent.'**
+  String get sessionRoomHireUnread;
+
   /// a room held, for a reader who may not know by whom or what for
   ///
   /// In en, this message translates to:
@@ -68834,6 +69122,18 @@ abstract class AppLocalizations {
   /// **'Matched with the kind a service asks for; leave empty for any.'**
   String get sessionRoomKindHint;
 
+  /// a room was reserved for a practitioner by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved by the business'**
+  String get sessionRoomMadeByBusiness;
+
+  /// a room was reserved for a practitioner by the business, and by whom
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved by the business: {name}'**
+  String sessionRoomMadeByFor(String name);
+
   /// the button that moves a room reservation, and the title of its sheet
   ///
   /// In en, this message translates to:
@@ -68857,6 +69157,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The reservation is moved: {when}.'**
   String sessionRoomMoved(String when);
+
+  /// the reservation of a practitioner was moved by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by the business'**
+  String get sessionRoomMovedByBusiness;
+
+  /// the reservation of a practitioner was moved by the business, and by whom
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by the business: {name}'**
+  String sessionRoomMovedByFor(String name);
 
   /// said once a reservation is moved and waits for an approval
   ///
@@ -70439,7 +70751,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills of the space\'s supplier below this amount may be approved by the person who drafted or sent them, if that person may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.'**
+  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -71591,7 +71903,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills one person may approve below (currency units)'**
+  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -76218,6 +76530,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.'**
   String smallBusinessPassedNextYear(String turnover, String limit);
+
+  /// What was decided alone
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
   ///

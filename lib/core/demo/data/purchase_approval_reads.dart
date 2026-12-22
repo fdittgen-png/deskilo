@@ -28,11 +28,13 @@ class FakePurchaseApprovalReads implements PurchaseApprovalReads {
     // the purchases they submitted
     final rows = purchases.allPurchases(workspaceId);
     final threshold = await thresholdUnits?.call(workspaceId) ?? 0;
+    // whoever is the only one who can decide sees their own bills in the queue too
+    final alone = await purchases.decidesBillsAlone(workspaceId);
     return [
       for (final d in rows)
         if (d.kind == PurchaseKind.bill &&
             d.state == PurchaseState.pending &&
-            (!purchases.isDemoMaker(d.id) || d.grossCents < threshold * 100))
+            (alone || !purchases.isDemoMaker(d.id) || d.grossCents < threshold * 100))
           d,
     ]..sort((a, b) => b.id.compareTo(a.id));
   }
@@ -107,7 +109,7 @@ class FakePurchaseApprovalReads implements PurchaseApprovalReads {
       fx: fx,
       detail: detail,
       canApprove: true,
-      canReject: !purchases.isDemoMaker(purchaseId),
+      canReject: !purchases.isDemoMaker(purchaseId) || await purchases.decidesBillsAlone(workspaceId),
     );
   }
 }

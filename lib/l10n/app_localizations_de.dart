@@ -12018,6 +12018,54 @@ class AppLocalizationsDe extends AppLocalizations {
       'Rechnungs-PDFs beilegen und aus jeder Buchung verlinken (Beleglink)';
 
   @override
+  String get decideAllowLimit => 'Sich selbst bis zu einem Betrag erlauben';
+
+  @override
+  String decideAloneAction(String action) {
+    return '$action (nur Sie können das)';
+  }
+
+  @override
+  String decideHistoryLine(String what, String amount) {
+    return '$what · $amount';
+  }
+
+  @override
+  String get decideHistoryTitle =>
+      'Entschieden von der einzigen Person, die es konnte';
+
+  @override
+  String get decideNobody =>
+      'Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.';
+
+  @override
+  String decidePeopleAnd(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Personen',
+      one: '1 weitere Person',
+    );
+    return '$names und $_temp0';
+  }
+
+  @override
+  String decidePeopleUnnamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andere Personen',
+      one: '1 andere Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String decideWaitingFor(String who) {
+    return 'Wartet auf: $who';
+  }
+
+  @override
   String get decisionSurfaceEmpty => 'Nichts wartet auf Sie';
 
   @override
@@ -15888,9 +15936,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventSessionRoomLine(String room, String when) {
+    return '$room, $when';
+  }
+
+  @override
+  String get eventSessionRoomMoved => 'Ihre Raumreservierung wurde verschoben';
+
+  @override
   String eventSessionRoomReservationLine(String actor, String room) {
     return '$actor möchte $room reservieren';
   }
+
+  @override
+  String get eventSessionRoomReserved => 'Für Sie wurde ein Raum reserviert';
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15909,6 +15968,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'other': 'Die Meldung weicht vom Erfassten ab',
     });
     return '$settlement: $_temp0. Nichts davon wurde gebucht; sie wartet auf Prüfung.';
+  }
+
+  @override
+  String eventSoleDecision(String actor, String what, String amount) {
+    return '$actor hat als einzige dazu berechtigte Person entschieden: $what · $amount';
   }
 
   @override
@@ -16109,6 +16173,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSettlementReview => 'Zu prüfende Abrechnung';
+
+  @override
+  String get eventTypeSoleDecision => 'Allein entschieden';
 
   @override
   String get eventTypeSpaceReservation => 'Ganzraum-Reservierungen';
@@ -37453,11 +37520,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.';
+      'Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.';
 
   @override
   String get purchasesDecisionRefused =>
-      'Es wurde nicht erfasst. Eine andere Person als die einreichende muss entscheiden, und die Rechnung muss noch auf Genehmigung warten.';
+      'Es wurde nichts gespeichert. Die Rechnung hat sich inzwischen geändert, oder eine andere Person muss entscheiden.';
 
   @override
   String get purchasesDescription => 'Beschreibung';
@@ -38994,6 +39061,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.';
 
   @override
+  String get refusalDecideOwn =>
+      'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.';
+
+  @override
+  String refusalDecideOwnWho(String who) {
+    return 'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: $who.';
+  }
+
+  @override
   String get refusalExpenseCategory =>
       'Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
@@ -39037,10 +39113,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalPayableRelease =>
       'Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.';
-
-  @override
-  String get refusalPayableReleaseSelf =>
-      'Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.';
 
   @override
   String get refusalPaymentTermProfile =>
@@ -43729,6 +43801,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionJoinModeSession => 'Art der Teilnahme an dieser Einheit';
 
   @override
+  String get sessionMyRoomsGone =>
+      'Diese Reservierung ist nicht mehr da: Sie wurde storniert oder in eine andere Woche verschoben.';
+
+  @override
+  String get sessionMyRoomsNone => 'Sie haben diese Woche keinen Raum.';
+
+  @override
+  String get sessionMyRoomsTitle => 'Meine Räume';
+
+  @override
+  String get sessionMyRoomsWeekAfter => 'Woche danach';
+
+  @override
+  String get sessionMyRoomsWeekBefore => 'Woche davor';
+
+  @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
 
   @override
@@ -44306,6 +44394,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomCancelCosts(String amount) {
+    return 'Für eine kostenlose Stornierung ist es zu spät. Eine Stornierung kostet jetzt $amount.';
+  }
+
+  @override
+  String get sessionRoomCancelForThem =>
+      'Die Fachkraft zahlt nichts, wenn der Betrieb storniert.';
+
+  @override
+  String get sessionRoomCancelFree => 'Eine Stornierung kostet jetzt nichts.';
+
+  @override
+  String get sessionRoomCancelFreeBusiness =>
+      'Die Stornierung kostet nichts, weil der Betrieb diese Zeit festgelegt hat.';
+
+  @override
   String get sessionRoomCancelKeep => 'Behalten';
 
   @override
@@ -44318,6 +44422,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionRoomCancelled =>
       'Die Reservierung ist storniert. Der Raum ist wieder frei.';
+
+  @override
+  String get sessionRoomCancelledLate =>
+      'Die Reservierung ist storniert. Für die späte Stornierung wird ein Anteil des Preises berechnet.';
+
+  @override
+  String sessionRoomCancelledLateAmount(String amount) {
+    return 'Die Reservierung ist storniert. Für die späte Stornierung werden $amount berechnet.';
+  }
 
   @override
   String sessionRoomCancelledLeft(int count) {
@@ -44396,6 +44509,99 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomEdit => 'Raum bearbeiten';
 
   @override
+  String get sessionRoomHireChanged =>
+      'Der Preis hat sich geändert, seit Sie ihn gelesen haben. Sehen Sie sich den neuen an und bestätigen Sie dann noch einmal.';
+
+  @override
+  String sessionRoomHireCharged(String amount) {
+    return 'Berechnet: $amount';
+  }
+
+  @override
+  String sessionRoomHireChargedLate(String amount) {
+    return 'Für die späte Stornierung berechnet: $amount';
+  }
+
+  @override
+  String get sessionRoomHireCustomerChoose => 'Kunden wählen';
+
+  @override
+  String get sessionRoomHireCustomerGone =>
+      'Der gewählte Kunde steht nicht mehr in der Liste. Wählen Sie einen anderen.';
+
+  @override
+  String get sessionRoomHireCustomerNobody => 'Niemand';
+
+  @override
+  String get sessionRoomHireCustomerNone =>
+      'Noch kein Kunde: Diese Fachkraft kann keinen Raum für eigene Kunden reservieren.';
+
+  @override
+  String get sessionRoomHireCustomerTitle => 'Raummiete geht an';
+
+  @override
+  String get sessionRoomHireCustomerWhy =>
+      'Die Räume, die diese Fachkraft für eigene Kunden mietet, stehen auf den Rechnungen dieses Kunden.';
+
+  @override
+  String sessionRoomHireEarlier(String amount) {
+    return 'Vor dem Verschieben: $amount';
+  }
+
+  @override
+  String sessionRoomHireFreeUntil(String when, String percent) {
+    return 'Stornieren ist kostenlos bis $when. Danach kostet es $percent des Preises.';
+  }
+
+  @override
+  String get sessionRoomHireFreeUntilStart =>
+      'Stornieren ist kostenlos, bis die Reservierung beginnt.';
+
+  @override
+  String get sessionRoomHireHidden =>
+      'Es gilt ein Preis. Ihn lesen die Fachkraft und wer die Finanzen sehen darf.';
+
+  @override
+  String sessionRoomHireHow(String units, String price, String unit) {
+    return '$units × $price ($unit)';
+  }
+
+  @override
+  String get sessionRoomHireHowWhole => 'Ein Preis für die ganze Zeit';
+
+  @override
+  String sessionRoomHireInvoice(String number) {
+    return 'Auf Rechnung $number';
+  }
+
+  @override
+  String get sessionRoomHireInvoiceHeld =>
+      'Die Rechnung wartet: Es fehlt etwas, das der Betrieb ergänzen muss.';
+
+  @override
+  String sessionRoomHireLateNow(String percent) {
+    return 'Für eine kostenlose Stornierung ist es zu spät: Stornieren kostet $percent des Preises.';
+  }
+
+  @override
+  String get sessionRoomHireNotInvoiced => 'Noch nicht in Rechnung gestellt';
+
+  @override
+  String get sessionRoomHireNothing => 'Diese Reservierung kostet nichts.';
+
+  @override
+  String sessionRoomHirePrice(String amount) {
+    return 'Preis: $amount';
+  }
+
+  @override
+  String get sessionRoomHireRates => 'Mietpreise';
+
+  @override
+  String get sessionRoomHireUnread =>
+      'Der Preis ist noch nicht bekannt, deshalb wurde nichts gesendet.';
+
+  @override
   String get sessionRoomHoldTaken => 'Belegt';
 
   @override
@@ -44415,6 +44621,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wird mit der Raumart einer Leistung verglichen; leer für jede.';
 
   @override
+  String get sessionRoomMadeByBusiness => 'Vom Betrieb reserviert';
+
+  @override
+  String sessionRoomMadeByFor(String name) {
+    return 'Vom Betrieb reserviert: $name';
+  }
+
+  @override
   String get sessionRoomMoveAction => 'Reservierung verschieben';
 
   @override
@@ -44427,6 +44641,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String sessionRoomMoved(String when) {
     return 'Die Reservierung ist verschoben: $when.';
+  }
+
+  @override
+  String get sessionRoomMovedByBusiness => 'Vom Betrieb verschoben';
+
+  @override
+  String sessionRoomMovedByFor(String name) {
+    return 'Vom Betrieb verschoben: $name';
   }
 
   @override
@@ -45500,7 +45722,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Lieferantenrechnungen unter diesem Betrag darf die Person freigeben, die sie erfasst oder gesendet hat, wenn sie Ausgaben freigeben darf. 0 behält die Regel bei, dass jede Rechnung eine andere Person freigibt. Ablehnen erfordert immer eine andere Person.';
+      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -46228,7 +46450,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Rechnungen, die eine Person freigeben darf, unter (Währungseinheiten)';
+      'Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -49208,6 +49430,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String smallBusinessPassedNextYear(String turnover, String limit) {
     return 'Ihr Nettoumsatz in diesem Jahr ($turnover) hat die Kleinunternehmergrenze von $limit überschritten: Die Befreiung endet mit diesem Jahr, weisen Sie ab dem neuen Jahr Umsatzsteuer aus.';
+  }
+
+  @override
+  String soleDecisionWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'billApproved': 'Rechnung genehmigt',
+      'billRejected': 'Rechnung abgelehnt',
+      'holdReleased': 'Gesperrte Rechnung freigegeben',
+      'creditApplied': 'Gutschrift angewendet',
+      'claimOffset': 'Eigene Erstattung verrechnet',
+      'claimPaid': 'Eigene Erstattung bezahlt',
+      'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
+      'billPaid': 'Rechnung bezahlt',
+      'other': 'Entschieden',
+    });
+    return '$_temp0';
   }
 
   @override

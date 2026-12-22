@@ -30,6 +30,7 @@ begin
     'mine', exists (select 1 from public.members m
                      where m.workspace_id = p_ob.workspace_id and m.id = p_ob.creditor_member_id
                        and m.user_id = auth.uid()),
+    'own', public.purchase_obligation_own(p_ob),
     'applied_cents', v_applied,
     'remaining_cents', case when p_ob.state = 'cancelled' then 0
                             else p_ob.amount_cents - v_paid - v_applied end,

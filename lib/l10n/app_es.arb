@@ -6434,6 +6434,14 @@
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Adjuntar los PDF de las facturas y enlazarlos desde cada línea (Beleglink)",
+  "decideAllowLimit": "Permitírselo hasta un importe",
+  "decideAloneAction": "{action} (usted es la única persona que puede)",
+  "decideHistoryLine": "{what} · {amount}",
+  "decideHistoryTitle": "Decidido por la única persona que podía",
+  "decideNobody": "Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.",
+  "decidePeopleAnd": "{names} y {count, plural, one{1 persona más} other{{count} personas más}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 otra persona} other{otras {count} personas}}",
+  "decideWaitingFor": "A la espera de: {who}",
   "decisionSurfaceEmpty": "Nada le espera",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -9054,9 +9062,32 @@
   "eventSessionRequestAcceptedWaiting": "Su solicitud fue aceptada: está en la lista de espera",
   "eventSessionRequestDeclined": "Su solicitud no fue aceptada",
   "eventSessionRequestDeclinedReason": "Su solicitud no fue aceptada: {reason}",
+  "eventSessionRoomLine": "{room}, {when}",
+  "@eventSessionRoomLine": {
+    "description": "the room and the time a notice about a room speaks of",
+    "placeholders": {
+      "room": {
+        "type": "String",
+        "description": "the name of the room"
+      },
+      "when": {
+        "type": "String",
+        "description": "the day and the hours, already formatted"
+      }
+    }
+  },
+  "eventSessionRoomMoved": "Se ha movido su reserva de sala",
+  "@eventSessionRoomMoved": {
+    "description": "notice to a practitioner: the business moved their reservation"
+  },
   "eventSessionRoomReservationLine": "{actor} pide reservar {room}",
+  "eventSessionRoomReserved": "Se ha reservado una sala para usted",
+  "@eventSessionRoomReserved": {
+    "description": "notice to a practitioner: the business reserved a room for them"
+  },
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
+  "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
   "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
   "eventStockCountOverdue": "El recuento cíclico «{plan}» sigue abierto después de su fecha.",
@@ -9148,6 +9179,7 @@
   "eventTypeSessionRoomReservation": "Reserva de sala",
   "eventTypeSessionSubstitute": "Sustituto para una sesión",
   "eventTypeSettlementReview": "Liquidación por revisar",
+  "eventTypeSoleDecision": "Decidido a solas",
   "eventTypeSpaceReservation": "Reservas de espacios enteros",
   "eventTypeStockCountOverdue": "Recuento cíclico vencido",
   "eventTypeStockLow": "Existencias bajas",
@@ -20463,11 +20495,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "No se aplicó. Otra persona distinta de quien la registró debe aplicarla a una factura aprobada del mismo proveedor que aún deba al menos ese importe.",
+  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "No se registró. Debe decidir otra persona distinta de quien la envió, y la factura debe seguir pendiente.",
+  "purchasesDecisionRefused": "No se registró nada. La factura cambió entretanto, o tiene que decidirlo otra persona.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -21435,6 +21467,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.",
+  "refusalDecideOwnWho": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: {who}.",
   "refusalExpenseCategory": "Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -21483,7 +21517,6 @@
   },
   "refusalPayableHeld": "Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.",
   "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
-  "refusalPayableReleaseSelf": "Otra persona libera una factura retenida que usted registró o envió a aprobación.",
   "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -24732,6 +24765,26 @@
   "sessionJoinModeFollows": "Como lo fija su servicio ({mode})",
   "sessionJoinModeSaved": "Forma de participar: {mode}",
   "sessionJoinModeSession": "Forma de participar en esta sesión",
+  "sessionMyRoomsGone": "Esta reserva ya no está: se canceló o se movió a otra semana.",
+  "@sessionMyRoomsGone": {
+    "description": "the reservation a notice leads to is not there any more"
+  },
+  "sessionMyRoomsNone": "No tiene ninguna sala esta semana.",
+  "@sessionMyRoomsNone": {
+    "description": "its reader holds no room in the week shown"
+  },
+  "sessionMyRoomsTitle": "Mis salas",
+  "@sessionMyRoomsTitle": {
+    "description": "the page of the rooms its reader holds"
+  },
+  "sessionMyRoomsWeekAfter": "Semana siguiente",
+  "@sessionMyRoomsWeekAfter": {
+    "description": "button: the week after"
+  },
+  "sessionMyRoomsWeekBefore": "Semana anterior",
+  "@sessionMyRoomsWeekBefore": {
+    "description": "button: the week before"
+  },
   "sessionNameRequired": "Dale un nombre.",
   "sessionNoteEdit": "Modificar la nota",
   "sessionNoteField": "Nota",
@@ -24871,10 +24924,46 @@
   "sessionRoomAdd": "Añadir una sala",
   "sessionRoomCancelAction": "Cancelar la reserva",
   "sessionRoomCancelBody": "{room}, {when}. La sala vuelve a quedar libre para todos.",
+  "sessionRoomCancelCosts": "Es demasiado tarde para cancelar gratis. Cancelar ahora cuesta {amount}.",
+  "@sessionRoomCancelCosts": {
+    "description": "what cancelling a hired room now costs; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomCancelForThem": "El profesional no paga nada cuando cancela la empresa.",
+  "@sessionRoomCancelForThem": {
+    "description": "the business cancels the room of a practitioner, who then owes nothing"
+  },
+  "sessionRoomCancelFree": "Cancelar ahora no cuesta nada.",
+  "@sessionRoomCancelFree": {
+    "description": "cancelling a hired room costs nothing now"
+  },
+  "sessionRoomCancelFreeBusiness": "Cancelar no cuesta nada, porque la empresa fijó esta hora.",
+  "@sessionRoomCancelFreeBusiness": {
+    "description": "cancelling costs nothing since the business reserved or moved the room"
+  },
   "sessionRoomCancelKeep": "Mantenerla",
   "sessionRoomCancelLost": "No llegó ninguna respuesta. Vuelva a cancelarla: nada se cancela dos veces.",
   "sessionRoomCancelTitle": "¿Cancelar esta reserva?",
   "sessionRoomCancelled": "La reserva está cancelada. La sala vuelve a estar libre.",
+  "sessionRoomCancelledLate": "La reserva está cancelada. Se cobra una parte de su precio por cancelar tarde.",
+  "@sessionRoomCancelledLate": {
+    "description": "a hired room was cancelled too late to be free"
+  },
+  "sessionRoomCancelledLateAmount": "La reserva está cancelada. Se cobran {amount} por cancelar tarde.",
+  "@sessionRoomCancelledLateAmount": {
+    "description": "a hired room was cancelled too late to be free: what is charged; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
   "sessionRoomCancelledLeft": "{count, plural, one{La reserva está cancelada. {count} sesión prevista en ella sigue en el horario.} other{La reserva está cancelada. {count} sesiones previstas en ella siguen en el horario.}}",
   "sessionRoomCapacity": "Capacidad",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} persona} other{{capacity} personas}}",
@@ -24886,16 +24975,196 @@
   "sessionRoomClashesTitle": "{count, plural, one{1 reserva del espacio coincide con sus clases o reservas} other{{count} reservas del espacio coinciden con sus clases o reservas}}",
   "sessionRoomCopyHeld": "{count, plural, one{{count} clase no se copió: su sala está reservada a esa hora.} other{{count} clases no se copiaron: su sala está reservada a esa hora.}}",
   "sessionRoomEdit": "Editar la sala",
+  "sessionRoomHireChanged": "El precio ha cambiado desde que lo leyó. Mire el nuevo y confirme otra vez.",
+  "@sessionRoomHireChanged": {
+    "description": "the price of a room changed between reading it and confirming"
+  },
+  "sessionRoomHireCharged": "Cobrado: {amount}",
+  "@sessionRoomHireCharged": {
+    "description": "what is charged for a room hired; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireChargedLate": "Cobrado por cancelar tarde: {amount}",
+  "@sessionRoomHireChargedLate": {
+    "description": "what is charged for cancelling a room too late; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireCustomerChoose": "Elegir el cliente",
+  "@sessionRoomHireCustomerChoose": {
+    "description": "button: choose the customer a practitioner’s room hire is invoiced to"
+  },
+  "sessionRoomHireCustomerGone": "El cliente elegido ya no está en la lista. Elija otro.",
+  "@sessionRoomHireCustomerGone": {
+    "description": "the customer chosen for a practitioner’s room hire is no longer on the list"
+  },
+  "sessionRoomHireCustomerNobody": "Nadie",
+  "@sessionRoomHireCustomerNobody": {
+    "description": "choice: room hire is invoiced to nobody"
+  },
+  "sessionRoomHireCustomerNone": "Aún sin cliente: este profesional no puede reservar una sala para sus propios clientes.",
+  "@sessionRoomHireCustomerNone": {
+    "description": "no customer is chosen for a practitioner’s room hire"
+  },
+  "sessionRoomHireCustomerTitle": "El alquiler de salas se factura a",
+  "@sessionRoomHireCustomerTitle": {
+    "description": "the customer a practitioner’s room hire is invoiced to"
+  },
+  "sessionRoomHireCustomerWhy": "Las salas que este profesional alquila para sus propios clientes van en las facturas de este cliente.",
+  "@sessionRoomHireCustomerWhy": {
+    "description": "why a customer is chosen for a practitioner"
+  },
+  "sessionRoomHireEarlier": "Antes de moverla: {amount}",
+  "@sessionRoomHireEarlier": {
+    "description": "the price of a room before its reservation was moved; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireFreeUntil": "La cancelación es gratuita hasta {when}. Después cuesta el {percent} del precio.",
+  "@sessionRoomHireFreeUntil": {
+    "description": "until when a room is cancelled for nothing, and what is owed after that",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "the day and time, already formatted"
+      },
+      "percent": {
+        "type": "String",
+        "description": "the share in percent, already formatted with its sign"
+      }
+    }
+  },
+  "sessionRoomHireFreeUntilStart": "La cancelación es gratuita hasta que empiece la reserva.",
+  "@sessionRoomHireFreeUntilStart": {
+    "description": "a room is cancelled for nothing until its reservation starts"
+  },
+  "sessionRoomHireHidden": "Se aplica un precio. Lo leen el profesional y quienes pueden ver las finanzas.",
+  "@sessionRoomHireHidden": {
+    "description": "a price applies to a room, and its reader may not read which"
+  },
+  "sessionRoomHireHow": "{units} × {price} ({unit})",
+  "@sessionRoomHireHow": {
+    "description": "how the price of a room came about: how many units at which price",
+    "placeholders": {
+      "units": {
+        "type": "String",
+        "description": "how many units, already formatted"
+      },
+      "price": {
+        "type": "String",
+        "description": "the price of one unit, already formatted"
+      },
+      "unit": {
+        "type": "String",
+        "description": "the name of the unit, such as hour or half day"
+      }
+    }
+  },
+  "sessionRoomHireHowWhole": "Un solo precio para todo el tiempo",
+  "@sessionRoomHireHowWhole": {
+    "description": "the price of a room is one price, whatever the length"
+  },
+  "sessionRoomHireInvoice": "En la factura {number}",
+  "@sessionRoomHireInvoice": {
+    "description": "the invoice a hired room is on; number is the reference of the invoice",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the invoice"
+      }
+    }
+  },
+  "sessionRoomHireInvoiceHeld": "La factura espera: falta algo que la empresa debe completar.",
+  "@sessionRoomHireInvoiceHeld": {
+    "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireLateNow": "Es demasiado tarde para cancelar gratis: cancelar cuesta el {percent} del precio.",
+  "@sessionRoomHireLateNow": {
+    "description": "the moment to cancel a room for nothing has passed; what cancelling it costs now",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "description": "the share in percent, already formatted with its sign"
+      }
+    }
+  },
+  "sessionRoomHireNotInvoiced": "Aún sin factura",
+  "@sessionRoomHireNotInvoiced": {
+    "description": "a hired room is charged and on no invoice yet"
+  },
+  "sessionRoomHireNothing": "Esta reserva no cuesta nada.",
+  "@sessionRoomHireNothing": {
+    "description": "a room reserved for a practitioner’s own work costs nothing"
+  },
+  "sessionRoomHirePrice": "Precio: {amount}",
+  "@sessionRoomHirePrice": {
+    "description": "what a room reserved for a practitioner’s own work costs; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireRates": "Precios de alquiler",
+  "@sessionRoomHireRates": {
+    "description": "opens the prices of a room practitioners hire"
+  },
+  "sessionRoomHireUnread": "El precio aún no se conoce, por eso no se ha enviado nada.",
+  "@sessionRoomHireUnread": {
+    "description": "a room is not reserved while its price is not known"
+  },
   "sessionRoomHoldTaken": "Ocupada",
   "sessionRoomHoldWaits": "Pendiente de aprobación",
   "sessionRoomHoldsMine": "Mis salas de esta semana",
   "sessionRoomHoldsTitle": "Salas reservadas",
   "sessionRoomKind": "Tipo de sala",
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
+  "sessionRoomMadeByBusiness": "Reservada por la empresa",
+  "@sessionRoomMadeByBusiness": {
+    "description": "a room was reserved for a practitioner by the business"
+  },
+  "sessionRoomMadeByFor": "Reservada por la empresa: {name}",
+  "@sessionRoomMadeByFor": {
+    "description": "a room was reserved for a practitioner by the business, and by whom",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "the person who reserved it"
+      }
+    }
+  },
   "sessionRoomMoveAction": "Mover la reserva",
   "sessionRoomMoveSubmit": "Mover",
   "sessionRoomMoveWaits": "Esta reserva está pendiente de aprobación. Si la mueve, decide otra persona, no usted.",
   "sessionRoomMoved": "La reserva se ha movido: {when}.",
+  "sessionRoomMovedByBusiness": "Movida por la empresa",
+  "@sessionRoomMovedByBusiness": {
+    "description": "the reservation of a practitioner was moved by the business"
+  },
+  "sessionRoomMovedByFor": "Movida por la empresa: {name}",
+  "@sessionRoomMovedByFor": {
+    "description": "the reservation of a practitioner was moved by the business, and by whom",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "the person who moved it"
+      }
+    }
+  },
   "sessionRoomMovedWaits": "La reserva se ha movido: {when}. Ahora decide otra persona.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
   "sessionRoomNeeded": "Elija una sala libre.",
@@ -25416,7 +25685,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Una factura de proveedor inferior a este importe puede ser aprobada por quien la redactó o la envió, si puede aprobar gastos. 0 mantiene la regla de que otra persona apruebe cada factura. Rechazar siempre requiere a otra persona.",
+  "settingHintPurchaseSingleApproval": "Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -25794,7 +26063,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Facturas que una sola persona puede aprobar por debajo de (unidades monetarias)",
+  "settingLabelPurchaseSingleApproval": "Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -27048,6 +27317,7 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",

@@ -3,9 +3,10 @@
 -- category, dates, hours and budget under the same rules as the create. The assertions read a change that is filed, a kept
 -- text that names no category staying as typed when no category is picked, and the refusals: a category of another
 -- business, a project of another business, a member without the right to issue invoices, and a period that would leave
--- entries outside it, which names how many. A refused change leaves the project as it was. Rolled back.
+-- entries outside it, which names how many. A refused change leaves the project as it was. An event that is no longer there
+-- when it is turned into time is refused as changed. Rolled back.
 begin;
-select plan(10);
+select plan(11);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005011' || lpad(n::text, 4, '0'))::uuid;
@@ -84,6 +85,12 @@ select throws_ok($$select pg_temp.edit(101, 401, 301, 'Coaching')$$,
 do $$ begin perform pg_temp.act_as(1); end $$;
 select ok((pg_temp.project(401)).ends = '2026-06-30' and (pg_temp.project(401)).category_id = pg_temp.u(302),
   'a refused change leaves the project as it was');
+
+-- ── an event turned into time ──
+select throws_ok(format($$select public.project_work_v1(%L, 'convert', jsonb_build_object('project', %L, 'id', %L,
+  'kind', 'Time', 'label', 'Talk', 'day', '2026-03-11', 'minutes', 60, 'sell', 50))$$,
+  pg_temp.u(101), pg_temp.u(401), pg_temp.u(501)),
+  'DK409', 'the event changed', 'an event that is no longer there is refused as changed, and nothing is filed for it');
 
 select * from finish();
 rollback;

@@ -19,6 +19,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/radio_row.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/session_room_hire.dart' show RoomHireAsk;
 import '../domain/session_room_reservations.dart';
 import '../providers/session_providers.dart' show sessionPractitionersProvider;
 import '../providers/session_room_reservation_providers.dart';
@@ -74,6 +75,7 @@ class RoomReserveDraft {
   static const dayField = 'roomDay';
   static const timesField = 'roomTimes';
   static const roomField = 'roomRoom';
+  static const priceField = 'roomPrice';
 
   /// The reservation moved; null for a new one.
   final String? movingId;
@@ -122,6 +124,21 @@ class RoomReserveDraft {
     (final p?, final s?) => (workspaceId: workspaceId, purpose: p, from: s.from, to: s.to, movingId: movingId),
     _ => null,
   };
+
+  /// The question what it would cost its practitioner; null while there is none to ask: another purpose, or the room, the
+  /// practitioner or the time still to choose.
+  RoomHireAsk? hire(String workspaceId, WorkspaceCalendar calendar) =>
+      switch ((purpose, roomId, span(calendar), movingId ?? practitionerId)) {
+        (RoomPurpose.ownWork, final room?, final s?, final _?) => (
+          workspaceId: workspaceId,
+          roomId: room,
+          from: s.from,
+          to: s.to,
+          practitionerId: practitionerId,
+          reservationId: movingId,
+        ),
+        _ => null,
+      };
 }
 
 /// Why [room] cannot be chosen, in the words a reservation of it would be refused with.

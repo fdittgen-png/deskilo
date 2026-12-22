@@ -192,6 +192,8 @@ Future<Set<String>> _recordIds(ProviderContainer container, String id) async =>
     };
 
 void main() {
+  // the page of a document says what its reader may do with it, which reads the settings the app ships with
+  TestWidgetsFlutterBinding.ensureInitialized();
   final fixture = DemoFixture.build();
 
   test('Leipzig keeps its own books: a period closed there, its book profile '

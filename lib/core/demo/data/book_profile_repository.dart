@@ -210,7 +210,10 @@ class FakeBookProfileRepository implements BookProfileRepository {
         ? const <PurchaseDetail>[]
         : [
             for (final s in await p.fetchPurchases(workspaceId))
-              await p.fetchDetail(workspaceId, s.id),
+              if (p is FakePurchaseRepository)
+                p.document(workspaceId, s.id)
+              else
+                await p.fetchDetail(workspaceId, s.id),
           ];
     // A purchase in another currency is booked at its recorded rate, as the
     // server books it.
