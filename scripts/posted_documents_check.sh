@@ -10,7 +10,8 @@
 # scripts/posted_documents_probe.sql: on every posted-document table that
 # holds a posted row it tries an UPDATE of every column, a DELETE, a TRUNCATE
 # and a forged INSERT, as the owner under row-level security, as the same
-# owner through a delegated token and as the server's own role. So the
+# owner through a delegated token and as the server's own role, and as the
+# server's role each allowed change together with every other column. So the
 # fixtures are the ones already proven by the suite, and a table is covered as
 # soon as any swept file posts into it.
 #
@@ -161,6 +162,12 @@ if new:
     status = 1
 if gone:
     print('  listed as allowed and no longer getting through (remove the line): ' + ', '.join(' '.join(g) for g in gone))
+# An allowed change that was never made says nothing about what it may carry along.
+if 'invoices' in required:
+    unmade = [c for c in ('void', 'settle', 'unsettle') if c not in got[('invoices', 'server', 'same')]]
+    if unmade:
+        print('::error::posted documents: no swept invoice could take the allowed change: ' + ', '.join(unmade))
+        status = 1
 missing = [t for t in required if t not in tables]
 if missing:
     print('::error::posted documents: no swept file posted into: ' + ', '.join(missing))
