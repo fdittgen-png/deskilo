@@ -69,3 +69,7 @@ fastlane/metadata/ios/review_information/phone_number.txt
 /snapshots.jsonl
 /supabase/.temp/
 /.claude/settings.local.json
+
+# Logs of the local test guard and of the worktree setup
+/.guard_lint.log
+/.prep.log
