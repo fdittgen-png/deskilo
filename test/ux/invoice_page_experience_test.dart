@@ -78,6 +78,7 @@ const _declaredFacts = (
   journey: (
     declaredCents: 42000,
     recordedForMemberCents: 0,
+    memberHasLogin: true,
     registeredCents: 0,
     writeoffPending: false,
     credits: <Invoice>[],

@@ -33166,7 +33166,7 @@
   "@journeyHowClosedWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -33464,6 +33464,15 @@
   "journeyValidatorsMatch": "Payment matched — awaiting the validators' decision",
   "@journeyValidatorsMatch": {
     "description": "Shown as a text in invoice journey view (money)."
+  },
+  "journeyValidatorsPayment": "A payment of {amount} was recorded — awaiting the validators' confirmation",
+  "@journeyValidatorsPayment": {
+    "description": "the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "journeyValidatorsWriteoff": "Write-off of the remainder requested — awaiting the validators",
   "@journeyValidatorsWriteoff": {
@@ -42228,9 +42237,49 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "@orderAdvanceHint": {
+    "description": "at the top of the form that records a payment received before the order is invoiced"
+  },
+  "orderAdvancePending": "{amount} recorded in advance, awaiting confirmation",
+  "@orderAdvancePending": {
+    "description": "on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceReceived": "{amount} received in advance: a credit on the customer's account",
+  "@orderAdvanceReceived": {
+    "description": "on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceTooHigh": "The payments of an order never pass its total. {amount} can still be recorded.",
+  "@orderAdvanceTooHigh": {
+    "description": "the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderAssignAdvance": "Assign {amount} to this invoice",
+  "@orderAssignAdvance": {
+    "description": "the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderCancelAction": "Cancel the order",
   "@orderCancelAction": {
@@ -51650,7 +51699,7 @@
   "@registerPaymentDone": {
     "description": "Shown as a text in register payment sheet (money)."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },

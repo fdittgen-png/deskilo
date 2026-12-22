@@ -25384,7 +25384,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos.';
+      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos, si tiene cuenta.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25583,6 +25583,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Pago conciliado — a la espera de la decisión de los validadores';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Se registró un pago de $amount: espera la confirmación de los validadores';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -32150,8 +32155,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos espacios con el mismo nombre: uno para probar, otro que es real. Ambos son suyos.';
 
   @override
+  String get orderAdvanceHint =>
+      'Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount registrados por adelantado, a la espera de confirmación';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount recibidos por adelantado: un saldo a favor en la cuenta del cliente';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Los pagos de un pedido nunca superan su total. Aún se pueden registrar $amount.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Los importes se calculan al confirmar el pedido, según su propia configuración fiscal.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Asignar $amount a esta factura';
+  }
 
   @override
   String get orderCancelAction => 'Cancelar el pedido';
@@ -39555,7 +39584,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: el socio lo confirma y luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
