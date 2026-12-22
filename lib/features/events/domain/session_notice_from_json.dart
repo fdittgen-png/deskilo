@@ -34,3 +34,33 @@ DateTime? noticePassEndOf(WorkspaceEvent event) => switch (event.payload['valid_
   final String day => DateTime.tryParse(day),
   _ => null,
 };
+
+/// What a decision on a request to join a class gave: a place, a waiting entry, a refusal, a lapse unanswered; [unknown]
+/// for a word a newer server writes.
+enum SessionRequestAnswer { booked, waiting, declined, lapsed, unknown }
+
+/// The decision a request's [event] records, and the reason given when it was declined (null when none was). The
+/// person's notice carries it under `request` and its kind says accepted or declined; the staff's audit entry carries
+/// the request's final `state` and `outcome` at the top of its payload.
+({SessionRequestAnswer answer, String? reason}) sessionRequestAnswerOf(WorkspaceEvent event) {
+  final Map<String, Object?> facts = switch (event.payload['request']) {
+    final Map<String, Object?> request => request,
+    _ => event.payload,
+  };
+  final waiting = facts['outcome'] == 'waiting';
+  final answer = switch (event.type) {
+    EventType.sessionRequestAccepted => waiting ? SessionRequestAnswer.waiting : SessionRequestAnswer.booked,
+    EventType.sessionRequestDeclined => SessionRequestAnswer.declined,
+    _ => switch (facts['state']) {
+      'accepted' => waiting ? SessionRequestAnswer.waiting : SessionRequestAnswer.booked,
+      'declined' => SessionRequestAnswer.declined,
+      'lapsed' => SessionRequestAnswer.lapsed,
+      _ => SessionRequestAnswer.unknown,
+    },
+  };
+  final reason = switch (facts['reason']) {
+    final String text when text.trim().isNotEmpty => text.trim(),
+    _ => null,
+  };
+  return (answer: answer, reason: reason);
+}

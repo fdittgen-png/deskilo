@@ -51,6 +51,19 @@ void main() {
     }
   });
 
+  test('a file that compares sequence positions runs serially', () {
+    // Another file beside it takes numbers from the same sequences, and a
+    // rollback does not give them back.
+    final split = _list();
+    final reads = files.where(
+      (f) => File(f).readAsStringSync().contains('pg_sequences'),
+    );
+    expect(reads, isNotEmpty);
+    for (final f in reads) {
+      expect(split[f], 'serial', reason: f);
+    }
+  });
+
   test('PGTAP_JOBS=1 runs every file serially', () {
     final split = _list(env: {'PGTAP_JOBS': '1'});
     expect(split.values.toSet(), {'serial'});

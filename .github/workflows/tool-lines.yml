@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       # #3763 -- an edit of a MERGED pull request checks out the base branch,
       # and the head of a squash-merged, deleted branch is on no branch: the
       # range BASE..HEAD would not resolve and the script would refuse. The

@@ -61,6 +61,7 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.sessionPasses, // #3630, #3633 the sessions a studio gives its services as
       WorkspaceFeature.sessionNotices, // #3639 and what a person who booked is told
       WorkspaceFeature.sessionAppointments, // #3637 and the appointments booked in a practitioner's free time
+      WorkspaceFeature.sessionRequests, // and the classes one joins on request
     },
   ),
 ];

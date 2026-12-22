@@ -15,7 +15,8 @@
 # (test/lint/local_stack_harness_test.dart), so a file never sees another's
 # rows or catalogue changes. What two concurrent transactions CAN do is wait
 # on each other: DDL, a trigger toggled or a grant on a shared table or
-# function, an advisory lock, a sleep or a timeout, a sequence, and the same
+# function, an advisory lock, a sleep or a timeout, a sequence (taken from, or
+# only read: another file moves it, and no rollback moves it back), and the same
 # literal key (a fixed uuid, an e-mail) inserted by two files. Two such
 # waits in opposite order are a deadlock, which Postgres resolves by failing
 # one file. So a file with any of those runs in the serial batch; the rule
@@ -42,7 +43,7 @@ files=("$DIR"/*.sql)
 
 # A file waits on another, or makes one wait, when it holds any of these
 # (comment lines ignored, case-insensitive).
-LOCKS='\b(alter[[:space:]]+(table|function|view|type|policy|sequence|role)|drop[[:space:]]+(table|function|policy|trigger|index|view|type|schema|extension|sequence|role)|create[[:space:]]+(or[[:space:]]+replace[[:space:]]+)?(function|procedure|view|trigger|policy|role)[[:space:]]+public\.|create[[:space:]]+(table|index|unique[[:space:]]+index)[[:space:]]+(if[[:space:]]+not[[:space:]]+exists[[:space:]]+)?public\.|create[[:space:]]+trigger|truncate[[:space:]]+(table[[:space:]]+)?public\.|disable[[:space:]]+trigger|session_replication_role|pg_sleep|lock_timeout|statement_timeout|advisory|cron\.|nextval|setval|lock[[:space:]]+table|(grant|revoke)[[:space:]].*[[:space:]]on[[:space:]]+(function[[:space:]]+|table[[:space:]]+|all[[:space:]]+tables[[:space:]]+in[[:space:]]+schema[[:space:]]+)?(public|storage|auth)\b)'
+LOCKS='\b(alter[[:space:]]+(table|function|view|type|policy|sequence|role)|drop[[:space:]]+(table|function|policy|trigger|index|view|type|schema|extension|sequence|role)|create[[:space:]]+(or[[:space:]]+replace[[:space:]]+)?(function|procedure|view|trigger|policy|role)[[:space:]]+public\.|create[[:space:]]+(table|index|unique[[:space:]]+index)[[:space:]]+(if[[:space:]]+not[[:space:]]+exists[[:space:]]+)?public\.|create[[:space:]]+trigger|truncate[[:space:]]+(table[[:space:]]+)?public\.|disable[[:space:]]+trigger|session_replication_role|pg_sleep|lock_timeout|statement_timeout|advisory|cron\.|nextval|setval|pg_sequences|last_value|lock[[:space:]]+table|(grant|revoke)[[:space:]].*[[:space:]]on[[:space:]]+(function[[:space:]]+|table[[:space:]]+|all[[:space:]]+tables[[:space:]]+in[[:space:]]+schema[[:space:]]+)?(public|storage|auth)\b)'
 # Fixture keys: a literal uuid (the nil uuid is a placeholder, never a key)
 # and a literal e-mail.
 KEYS="'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'|'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+'"
