@@ -2,4 +2,4 @@
 # supabase/schema/functions, which carries every one of those patches. Against it the change is the answer's two
 # quantities as JSON text and its four catch-alls named (DKG02, DKG04, DKG05 of a unit; the errors of a date; DKG22, DKG23,
 # DKG25, DKG26 of the pieces). pgTAP 490 reads their type; 495, 496, 517, 579 and 584 keep their answers.
-stock_put_away_apply@1289
+stock_put_away_apply@1292
