@@ -21,22 +21,21 @@ import 'rentable_places.dart';
 /// Gives the studio's rooms their rate card, for whoever prices the rooms practitioners hire.
 final Override openRoomRateCardFromApp = openRoomRateCardProvider.overrideWith(
   (ref) => pricesHiredRooms(ref.watch(enabledFeaturesSyncProvider).contains, ref.watch(myPermissionsProvider))
-      ? openRoomRateCard
+      ? RoomRateCard.open
       : null,
 );
 
-/// Opens the rate card of [room].
-Future<void> openRoomRateCard(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom room) async {
-  await showTask<bool>(
+/// The room's card once everything it shows is read.
+@visibleForTesting
+class RoomRateCard extends ConsumerWidget {
+  const RoomRateCard({required this.workspaceId, required this.roomId, super.key});
+
+  /// Opens the rate card of [room].
+  static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom room) => showTask<bool>(
     context,
     size: TaskSize.standard,
-    builder: (_) => _RoomRateCard(workspaceId: workspaceId, roomId: room.id),
+    builder: (_) => RoomRateCard(workspaceId: workspaceId, roomId: room.id),
   );
-}
-
-/// The room's card once everything it shows is read.
-class _RoomRateCard extends ConsumerWidget {
-  const _RoomRateCard({required this.workspaceId, required this.roomId});
 
   final String workspaceId;
   final String roomId;

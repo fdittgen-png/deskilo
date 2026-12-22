@@ -43933,9 +43933,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomHireCustomerChoose => 'Choose the customer';
 
   @override
-  String get sessionRoomHireCustomerField => 'Customer';
-
-  @override
   String get sessionRoomHireCustomerGone =>
       'The customer chosen is no longer on the list. Choose another.';
 

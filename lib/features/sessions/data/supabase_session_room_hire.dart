@@ -5,6 +5,7 @@
 // one, and is not.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/retry.dart';
 import '../domain/session_room_hire.dart';
 
@@ -37,12 +38,13 @@ class SupabaseSessionRoomHire implements SessionRoomHirePort {
 
   @override
   Future<Map<String, String>> customers(String workspaceId) async {
-    final rows = await retryTransient(
-      'session_practitioner_billing_customers',
-      () => _client
+    final rows = await fetchConfigurationList(
+      table: 'session_practitioner_billing_customers',
+      build: () => _client
           .from('session_practitioner_billing_customers')
           .select('practitioner_id, member_id')
-          .eq('workspace_id', workspaceId),
+          .eq('workspace_id', workspaceId)
+          .order('practitioner_id', ascending: true),
     );
     return {for (final row in rows) '${row['practitioner_id']}': '${row['member_id']}'};
   }

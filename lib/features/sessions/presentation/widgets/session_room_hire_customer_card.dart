@@ -106,11 +106,13 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
     final offered = [for (final c in all) if (!c.archived || c.subjectId == held) c]
       ..sort((a, b) => compareNames(a.displayName, b.displayName));
     var chosen = offered.any((c) => c.subjectId == held) ? held! : _nobody;
-    await showScopedFormSheet(context, (ref) {
-      final l10n = context.l10n;
-      return AppFormSheet(
+    final l10n = context.l10n;
+    final save = MaterialLocalizations.of(context).saveButtonLabel;
+    await showScopedFormSheet(
+      context,
+      (ref) => AppFormSheet(
         title: name,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: save,
         submitKey: const ValueKey('room-hire-customer-save'),
         onSubmit: () async {
           try {
@@ -131,7 +133,7 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
           const FormGap(),
           AppDropdownField<String>(
             key: const ValueKey('room-hire-customer-field'),
-            label: l10n.sessionRoomHireCustomerField,
+            label: l10n.invoicingColCustomer,
             value: chosen,
             items: [(_nobody, l10n.sessionRoomHireCustomerNobody), for (final c in offered) (c.subjectId, c.displayName)],
             itemKey: (id) => ValueKey('room-hire-customer-${id == _nobody ? 'nobody' : id}'),
@@ -141,7 +143,7 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
             },
           ),
         ],
-      );
-    });
+      ),
+    );
   }
 }

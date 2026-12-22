@@ -2,7 +2,7 @@
  "@@locale": "es",
  "sessionRoomHirePrice": "Precio: {amount}",
  "@sessionRoomHirePrice": {
-  "description": "what a room reserved for a practitioner’s own work costs",
+  "description": "what a room reserved for a practitioner’s own work costs; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -78,7 +78,7 @@
  },
  "sessionRoomHireEarlier": "Antes de moverla: {amount}",
  "@sessionRoomHireEarlier": {
-  "description": "the price of a room before its reservation was moved",
+  "description": "the price of a room before its reservation was moved; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -88,7 +88,7 @@
  },
  "sessionRoomHireCharged": "Cobrado: {amount}",
  "@sessionRoomHireCharged": {
-  "description": "what is charged for a room hired",
+  "description": "what is charged for a room hired; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -98,7 +98,7 @@
  },
  "sessionRoomHireChargedLate": "Cobrado por cancelar tarde: {amount}",
  "@sessionRoomHireChargedLate": {
-  "description": "what is charged for cancelling a room too late",
+  "description": "what is charged for cancelling a room too late; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -108,7 +108,7 @@
  },
  "sessionRoomHireInvoice": "En la factura {number}",
  "@sessionRoomHireInvoice": {
-  "description": "the invoice a hired room is on",
+  "description": "the invoice a hired room is on; number is the reference of the invoice",
   "placeholders": {
    "number": {
     "type": "String",
@@ -166,7 +166,7 @@
  },
  "sessionRoomCancelCosts": "Es demasiado tarde para cancelar gratis. Cancelar ahora cuesta {amount}.",
  "@sessionRoomCancelCosts": {
-  "description": "what cancelling a hired room now costs",
+  "description": "what cancelling a hired room now costs; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -180,7 +180,7 @@
  },
  "sessionRoomCancelledLateAmount": "La reserva está cancelada. Se cobran {amount} por cancelar tarde.",
  "@sessionRoomCancelledLateAmount": {
-  "description": "a hired room was cancelled too late to be free: what is charged",
+  "description": "a hired room was cancelled too late to be free: what is charged; amount arrives formatted",
   "placeholders": {
    "amount": {
     "type": "String",
@@ -207,10 +207,6 @@
  "sessionRoomHireCustomerChoose": "Elegir el cliente",
  "@sessionRoomHireCustomerChoose": {
   "description": "button: choose the customer a practitioner’s room hire is invoiced to"
- },
- "sessionRoomHireCustomerField": "Cliente",
- "@sessionRoomHireCustomerField": {
-  "description": "field: the customer room hire is invoiced to"
  },
  "sessionRoomHireCustomerNobody": "Nadie",
  "@sessionRoomHireCustomerNobody": {

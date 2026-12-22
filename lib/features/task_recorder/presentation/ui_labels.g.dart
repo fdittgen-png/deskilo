@@ -3775,7 +3775,6 @@ Map<String, _Getter> _part6() => {
   'sessionPlannerRoomBooked': (l) => l.sessionPlannerRoomBooked,
   'sessionRequestSent': (l) => l.sessionRequestSent,
   'sessionRoomHireChanged': (l) => l.sessionRoomHireChanged,
-  'sessionRoomHireCustomerField': (l) => l.sessionRoomHireCustomerField,
   'sessionRoomReserveLost': (l) => l.sessionRoomReserveLost,
   'sessionRoomTimesOrder': (l) => l.sessionRoomTimesOrder,
   'sessionRosterNone': (l) => l.sessionRosterNone,

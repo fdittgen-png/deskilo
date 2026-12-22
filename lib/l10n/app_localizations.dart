@@ -68642,7 +68642,7 @@ abstract class AppLocalizations {
   /// **'{room}, {when}. The room is free again for everyone.'**
   String sessionRoomCancelBody(String room, String when);
 
-  /// what cancelling a hired room now costs
+  /// what cancelling a hired room now costs; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'It is too late to cancel free. Cancelling now costs {amount}.'**
@@ -68696,7 +68696,7 @@ abstract class AppLocalizations {
   /// **'The reservation is cancelled. A share of its price is charged for cancelling late.'**
   String get sessionRoomCancelledLate;
 
-  /// a hired room was cancelled too late to be free: what is charged
+  /// a hired room was cancelled too late to be free: what is charged; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'The reservation is cancelled. {amount} is charged for cancelling late.'**
@@ -68774,13 +68774,13 @@ abstract class AppLocalizations {
   /// **'The price has changed since you read it. Look at the new one, then confirm again.'**
   String get sessionRoomHireChanged;
 
-  /// what is charged for a room hired
+  /// what is charged for a room hired; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Charged: {amount}'**
   String sessionRoomHireCharged(String amount);
 
-  /// what is charged for cancelling a room too late
+  /// what is charged for cancelling a room too late; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Charged for cancelling late: {amount}'**
@@ -68791,12 +68791,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the customer'**
   String get sessionRoomHireCustomerChoose;
-
-  /// field: the customer room hire is invoiced to
-  ///
-  /// In en, this message translates to:
-  /// **'Customer'**
-  String get sessionRoomHireCustomerField;
 
   /// the customer chosen for a practitioner’s room hire is no longer on the list
   ///
@@ -68828,7 +68822,7 @@ abstract class AppLocalizations {
   /// **'The rooms this practitioner hires for their own clients go on the invoices of this customer.'**
   String get sessionRoomHireCustomerWhy;
 
-  /// the price of a room before its reservation was moved
+  /// the price of a room before its reservation was moved; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Before it was moved: {amount}'**
@@ -68864,7 +68858,7 @@ abstract class AppLocalizations {
   /// **'One price for the whole time'**
   String get sessionRoomHireHowWhole;
 
-  /// the invoice a hired room is on
+  /// the invoice a hired room is on; number is the reference of the invoice
   ///
   /// In en, this message translates to:
   /// **'On invoice {number}'**
@@ -68894,7 +68888,7 @@ abstract class AppLocalizations {
   /// **'This reservation costs nothing.'**
   String get sessionRoomHireNothing;
 
-  /// what a room reserved for a practitioner’s own work costs
+  /// what a room reserved for a practitioner’s own work costs; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Price: {amount}'**

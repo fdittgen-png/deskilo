@@ -681,7 +681,7 @@ List<KeptRoomReservation> demoStudioHiredRooms(DateTime now) {
       endsAt: _hiredAt(day, until),
       practitionerId: _emilsId,
       practitioner: 'Emil Brandt',
-      madeBy: byStudio ? const RoomActor(name: 'Ada', business: true) : const RoomActor(name: 'Emil Brandt', business: false),
+      madeBy: RoomActor(name: byStudio ? 'Ada' : 'Emil Brandt', business: byStudio),
     ),
   );
   return [
@@ -705,7 +705,9 @@ RoomHireStore demoStudioHire(DateTime now) {
       amountMinor: units * rate.priceMinor,
       currency: 'GBP',
       // what the studio set itself is cancelled free until it starts
-      cancelUntil: byStudio ? starts : starts.subtract(const Duration(hours: SettingDefaults.sessionsRoomReserveCancelHours)),
+      cancelUntil: starts.subtract(
+        Duration(hours: byStudio ? 0 : SettingDefaults.sessionsRoomReserveCancelHours),
+      ),
       lateSharePercent: SettingDefaults.sessionsRoomHireLateShare,
     );
   }

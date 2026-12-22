@@ -18901,7 +18901,6 @@ const Set<String> uiLabelKeys = {
   'sessionRoomEdit',
   'sessionRoomHireChanged',
   'sessionRoomHireCustomerChoose',
-  'sessionRoomHireCustomerField',
   'sessionRoomHireCustomerGone',
   'sessionRoomHireCustomerNobody',
   'sessionRoomHireCustomerNone',

@@ -24893,7 +24893,7 @@
   "sessionRoomCancelBody": "{room}, {when}. La sala torna libera per tutti.",
   "sessionRoomCancelCosts": "È troppo tardi per annullare gratis. Annullare ora costa {amount}.",
   "@sessionRoomCancelCosts": {
-    "description": "what cancelling a hired room now costs",
+    "description": "what cancelling a hired room now costs; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -24923,7 +24923,7 @@
   },
   "sessionRoomCancelledLateAmount": "La prenotazione è annullata. Per l’annullamento tardivo sono addebitati {amount}.",
   "@sessionRoomCancelledLateAmount": {
-    "description": "a hired room was cancelled too late to be free: what is charged",
+    "description": "a hired room was cancelled too late to be free: what is charged; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -24948,7 +24948,7 @@
   },
   "sessionRoomHireCharged": "Addebitato: {amount}",
   "@sessionRoomHireCharged": {
-    "description": "what is charged for a room hired",
+    "description": "what is charged for a room hired; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -24958,7 +24958,7 @@
   },
   "sessionRoomHireChargedLate": "Addebitato per l’annullamento tardivo: {amount}",
   "@sessionRoomHireChargedLate": {
-    "description": "what is charged for cancelling a room too late",
+    "description": "what is charged for cancelling a room too late; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -24969,10 +24969,6 @@
   "sessionRoomHireCustomerChoose": "Scegli il cliente",
   "@sessionRoomHireCustomerChoose": {
     "description": "button: choose the customer a practitioner’s room hire is invoiced to"
-  },
-  "sessionRoomHireCustomerField": "Cliente",
-  "@sessionRoomHireCustomerField": {
-    "description": "field: the customer room hire is invoiced to"
   },
   "sessionRoomHireCustomerGone": "Il cliente scelto non è più nell’elenco. Ne scelga un altro.",
   "@sessionRoomHireCustomerGone": {
@@ -24996,7 +24992,7 @@
   },
   "sessionRoomHireEarlier": "Prima dello spostamento: {amount}",
   "@sessionRoomHireEarlier": {
-    "description": "the price of a room before its reservation was moved",
+    "description": "the price of a room before its reservation was moved; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -25050,7 +25046,7 @@
   },
   "sessionRoomHireInvoice": "Nella fattura {number}",
   "@sessionRoomHireInvoice": {
-    "description": "the invoice a hired room is on",
+    "description": "the invoice a hired room is on; number is the reference of the invoice",
     "placeholders": {
       "number": {
         "type": "String",
@@ -25082,7 +25078,7 @@
   },
   "sessionRoomHirePrice": "Prezzo: {amount}",
   "@sessionRoomHirePrice": {
-    "description": "what a room reserved for a practitioner’s own work costs",
+    "description": "what a room reserved for a practitioner’s own work costs; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
