@@ -21,6 +21,7 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import 'negotiation_waiting.dart';
 
 /// #739 — the member's own prices against the workspace tariff, on the
 /// Documents face: what everyone pays, what I pay, since when — and who
@@ -123,6 +124,7 @@ class NegotiationCard extends ConsumerWidget {
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
+            if (pending != null) NegotiationWaiting(memberId: memberId, currency: currency),
             const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(builder: (context, constraints) => compact(constraints)
                 ? const SizedBox.shrink() : Row(children: [
@@ -286,6 +288,8 @@ Future<void> showPriceNegotiationSheet(
               key: const ValueKey('negotiation-sheet-pending'),
               style: TextStyle(color: Theme.of(sheetContext).colorScheme.error),
             ),
+            // what this sheet read is over once the request is: it closes
+            NegotiationWaiting(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
           ],
           const SizedBox(height: AppSpacing.md),
           AppDropdownField<int?>(
