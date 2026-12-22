@@ -44,6 +44,14 @@ const _timeouts = {
   coreShard: '40',
 };
 
+/// The jobs one database verdict stands down together.
+const _databaseJobs = [
+  'database',
+  'database_races',
+  'database_lifecycle',
+  'database_topology',
+];
+
 YamlMap _jobs() =>
     (loadYaml(File('.github/workflows/quality.yml').readAsStringSync())
             as YamlMap)['jobs']
@@ -191,11 +199,10 @@ void main() {
     for (final id in [
       ..._shardJobs.values,
       'static',
+      'packages',
       'scope',
       'classify',
-      'database',
-      'database_races',
-      'database_lifecycle',
+      ..._databaseJobs,
     ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
     }
@@ -223,10 +230,10 @@ void main() {
     // #3475 -- the static gates job is a job of the run, not a test shard
     expect(
       (code['needs'] as YamlList).toSet(),
-      {..._shardJobs.values, 'static', 'tested', 'scope'},
+      {..._shardJobs.values, 'static', 'packages', 'tested', 'scope'},
     );
     final gate = _run(code).split('scripts/job_gate.sh').last;
-    for (final id in [..._shardJobs.values, 'static']) {
+    for (final id in [..._shardJobs.values, 'static', 'packages']) {
       expect(gate, contains('needs.$id.result'));
     }
     for (final step in const ['plan', 'rows', 'lcov', 'coverage', 'countrycov']) {
@@ -244,10 +251,10 @@ void main() {
     final report = _jobs()['report'] as YamlMap;
     expect(
       report['needs'] as YamlList,
-      containsAll([..._shardJobs.values, 'static']),
+      containsAll([..._shardJobs.values, 'static', 'packages']),
     );
     final gate = _run(report);
-    for (final id in [..._shardJobs.values, 'static']) {
+    for (final id in [..._shardJobs.values, 'static', 'packages']) {
       expect(gate, contains('needs.$id.result'));
     }
   });
@@ -297,6 +304,7 @@ void main() {
             'quality-database',
             'quality-database-races',
             'quality-database-lifecycle',
+            'quality-database-topology',
             'quality-timings',
             'quality-report',
             'test-inventory',
@@ -334,7 +342,7 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and the three '
+    test('the report reads exactly classification, code and the four '
         'database jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
@@ -342,6 +350,7 @@ void main() {
         'quality-database$_attempt',
         'quality-database-races$_attempt',
         'quality-database-lifecycle$_attempt',
+        'quality-database-topology$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
       for (final id in const [
@@ -350,6 +359,7 @@ void main() {
         'dl_database',
         'dl_database_races',
         'dl_database_lifecycle',
+        'dl_database_topology',
       ]) {
         expect(gate, contains('steps.$id.outcome'));
         expect(gate, contains('steps.earlier.outputs.$id'));
@@ -357,7 +367,7 @@ void main() {
     });
 
     test('each database job reads this attempt\'s classification', () {
-      for (final id in const ['database', 'database_races', 'database_lifecycle']) {
+      for (final id in _databaseJobs) {
         expect(downloads(id), ['quality-classification$_attempt'], reason: id);
       }
     });
@@ -367,14 +377,14 @@ void main() {
       final report = _jobs()['report'] as YamlMap;
       expect(
         report['needs'] as YamlList,
-        containsAll(const ['database', 'database_races', 'database_lifecycle']),
+        containsAll(_databaseJobs),
       );
       final gate = _run(report);
-      expect(gate, contains('needs.database.result'));
-      expect(gate, contains('needs.database_races.result'));
-      expect(gate, contains('needs.database_lifecycle.result'));
+      for (final id in _databaseJobs) {
+        expect(gate, contains('needs.$id.result'));
+      }
       // All stand down on the one database verdict, and only with it.
-      for (final id in const ['database', 'database_races', 'database_lifecycle']) {
+      for (final id in _databaseJobs) {
         final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
         expect(
           env['DB_REQUIRED'],
@@ -383,6 +393,26 @@ void main() {
         );
       }
     });
+  });
+
+  // The merge run repeats every cross-cutting folder; a preview runs them only
+  // for an item that merges without one, and never in place of the lint jobs.
+  test('the lint preview runs the cross-cutting folders on request only', () {
+    final preview = loadYaml(
+      File('.github/workflows/lint-preview.yml').readAsStringSync(),
+    ) as YamlMap;
+    final inputs = ((preview['on'] as YamlMap)['workflow_dispatch']
+        as YamlMap)['inputs'] as YamlMap;
+    expect((inputs['crosscut'] as YamlMap)['type'], 'boolean');
+    expect((inputs['crosscut'] as YamlMap)['default'], isFalse);
+    final jobs = preview['jobs'] as YamlMap;
+    for (final MapEntry(key: id, value: job) in jobs.entries) {
+      expect(
+        '${(job as YamlMap)['if'] ?? ''}'.contains('inputs.crosscut'),
+        id == 'crosscut',
+        reason: '$id',
+      );
+    }
   });
 
   // A dispatcher must never be able to narrow a queue run: the scope is
