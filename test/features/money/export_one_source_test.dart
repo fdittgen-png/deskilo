@@ -169,7 +169,22 @@ class _Books implements BookProfileRepository {
     DateTime t,
   ) async {
     reads.once('postings', '${isoDay(f)}..${isoDay(t)}');
-    return const PostingSet([], []);
+    // One entry: a year without any is refused while the register has documents.
+    final zero = AccountingAmount('EUR', 0);
+    final amount = AccountingAmount('EUR', 100);
+    return PostingSet([
+      Posting(
+        journal: PostingJournal.other,
+        date: f,
+        kind: PostingKind.writeOff,
+        documentId: 'w1',
+        documentNumber: 'W-1',
+        lines: [
+          PostingLine(role: BookRole.writeOff, accountCode: '654000', debit: amount, credit: zero),
+          PostingLine(role: BookRole.customers, accountCode: '411000', debit: zero, credit: amount),
+        ],
+      ),
+    ], const []);
   }
 
   @override

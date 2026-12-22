@@ -8272,6 +8272,7 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 **Bon à savoir**
 
 - Les comptes s’appliquent dès le début de l’année de votre premier document. S’ils commencent plus tard, la page compte les documents oubliés et propose de les appliquer dès ce jour. Une période clôturée n’est jamais modifiée.
+- Les marchandises et les services peuvent avoir leurs propres comptes. Dès que **Ventes de marchandises** et **Achats de marchandises à revendre** ont un compte, les lignes de facture qui vendent des marchandises et les achats marqués **Marchandises à revendre** y vont ; sans compte, ils restent dans les produits et les stocks.
 - Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
 - Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
 - Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
