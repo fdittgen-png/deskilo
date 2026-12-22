@@ -3772,6 +3772,10 @@
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
+  "billingCustomerGroup": "Kundengruppe",
+  "billingCustomerGroupArchived": "{name} (archiviert)",
+  "billingCustomerGroupNone": "Keine Gruppe",
+  "billingCustomerGroupNotSaved": "Der Kunde wurde gespeichert, seine Gruppe aber nicht. {reason}",
   "billingCustomerIdentity": "Identität",
   "billingCustomerLastName": "Nachname",
   "billingCustomerLegalId": "Handelsregisternummer",
@@ -3791,6 +3795,7 @@
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
+  "billingCustomerPartialDeliveryNotSaved": "Der Kunde wurde gespeichert, seine Teillieferung nicht. Speichern Sie noch einmal.",
   "billingCustomerPaymentMethod": "Übliche Zahlungsart",
   "billingCustomerPaymentMethodHelper": "Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.",
   "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen.",
@@ -6112,6 +6117,23 @@
   "customerContactStale": "Jemand hat diesen Kontakt inzwischen geändert. Er wurde neu gelesen: Bitte erneut versuchen.",
   "customerContactTooLong": "Funktion, Telefon oder Notiz ist zu lang.",
   "customerContactsNone": "Noch kein Kontakt.",
+  "customerGroupAdd": "Neue Gruppe",
+  "customerGroupArchivedRefused": "Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.",
+  "customerGroupCode": "Gruppencode",
+  "customerGroupCodeHint": "Ein eigener kurzer Code, zum Beispiel HANDEL",
+  "customerGroupCodeInvalid": "{max, plural, one{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.}}",
+  "customerGroupCodeTaken": "Eine andere Kundengruppe hat diesen Code bereits.",
+  "customerGroupEditTitle": "Kundengruppe bearbeiten",
+  "customerGroupName": "Gruppenname",
+  "customerGroupNameInvalid": "{max, plural, one{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.}}",
+  "customerGroupNewTitle": "Neue Kundengruppe",
+  "customerGroupPartialDeliveryNotSaved": "Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.",
+  "customerGroupSaveFailed": "Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "customerGroupStale": "Diese Kundengruppe hat sich geändert, seit Sie sie geöffnet haben. Schließen und öffnen Sie sie erneut; nichts wurde gespeichert.",
+  "customerGroupUnknown": "Diese Kundengruppe gehört nicht mehr zu Ihren.",
+  "customerGroupsEmpty": "Noch keine Kundengruppen.",
+  "customerGroupsSubtitle": "Die Gruppen, in die Sie Ihre Rechnungskunden einteilen",
+  "customerGroupsTitle": "Kundengruppen",
   "customerLinksColumnAsked": "Angefragt am",
   "customerLinksColumnCode": "Verknüpfungscode",
   "customerLinksColumnRequest": "Anfrage",
@@ -11246,6 +11268,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Jetzt liefern: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Geben Sie eine Menge ein, etwa 2 oder 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11279,6 +11310,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.",
   "goodsDeliveryRefusalMoreThanLeft": "Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11291,6 +11323,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
   "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11319,6 +11352,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "nur vollständig ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -17996,6 +18038,18 @@
   "orderCurrencyField": "Währung",
   "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
   "orderCurrencyLine": "Währung: {currency}",
+  "orderDeliveryColumn": "Lieferung",
+  "orderDeliveryComplete": "Geliefert",
+  "orderDeliveryPartial": "Teilweise geliefert",
+  "orderDeliveryUnknown": "Unbekannter Lieferstatus: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "Auf einen Auftrag sind höchstens {percent} erlaubt.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18196,6 +18250,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Neuer Auftrag",
+  "ordersRemainingEmpty": "Es ist nichts mehr zu liefern.",
+  "ordersRemainingLeft": "Offen",
+  "ordersRemainingLine": "Zeile",
+  "ordersRemainingOf": "{left} von {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Noch zu liefern",
   "ordersTitle": "Kundenaufträge",
   "ordersToDeliver": "Zu liefern",
   "@ordersToDeliver": {
@@ -18386,6 +18456,43 @@
       }
     }
   },
+  "partialDeliveryAllow": "Erlaubt",
+  "partialDeliveryField": "Teillieferung",
+  "partialDeliveryInherit": "Übernommen",
+  "partialDeliveryInheritedAllowed": "Übernommen: erlaubt ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Übernommen: gesperrt ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "Kunde",
+  "partialDeliverySourceDefault": "Standard",
+  "partialDeliverySourceGroup": "Kundengruppe",
+  "partialDeliverySourceLine": "diese Zeile",
+  "partialDeliverySourceOrder": "Auftrag",
+  "partialDeliverySourceUnknown": "unbekannte Ebene: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "Unternehmen",
+  "partialDeliveryStop": "Gesperrt: nur vollständig",
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
   "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
   "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
@@ -25281,10 +25388,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Wie viele Scans innerhalb des Sperrzeitraums von einem Ort kommen dürfen, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Wie oft ein Badge innerhalb des Sperrzeitraums gescannt werden darf, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeLockoutFailures": "Wie viele falsche PIN-Eingaben an einem Badge innerhalb der Sperrzeit erlaubt sind. Kann nur verringert werden.",
@@ -25653,10 +25762,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
   "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Aufträge in Teilen liefern",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans von einem Ort",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Scans eines Badges",
   "settingLabelSecurityBadgeLockoutFailures": "PIN-Versuche am Badge vor der Sperre",

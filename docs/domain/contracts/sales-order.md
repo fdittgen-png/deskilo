@@ -145,6 +145,34 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - The return orders of one order are checked one after the other: each check takes the returned order's row lock.
 - Each command takes the order's row lock first, so two commands on one order run one after the other.
 
+## Partial delivery
+
+Whether a part of an order line may leave is one policy, `partial_delivery`, said at five levels. The first level of this
+list that says something wins; nothing said anywhere is allowed.
+
+| Level | Where it is kept | Read |
+|---|---|---|
+| Line | the line key `policies` of `customer_order_revisions.lines` | from the revision in force |
+| Order | the header key `policies` of `customer_order_revisions.header` | from the revision in force |
+| Customer | `sales_policy_overrides`, scope `customer` | on the day of the delivery |
+| Customer group | `sales_policy_overrides`, scope `group` | on the day of the delivery |
+| Business | the setting `sales.partial_delivery` | on the day of the delivery |
+
+| Rule | Enforcement |
+|---|---|
+| The level that wins is named with the answer: `line`, `order`, `customer`, `group`, `workspace` or `default` | `sales_policy_effective` |
+| A stopped line leaves with all that is left of it, or not at all | `order_delivery_policy_check`, called by `deliver_goods_v1` (DKJ05 `<line>:<left>`) |
+| When the order's own value, said by itself or inherited, is stop, one delivery takes every goods line with something left, except the lines that allow parts themselves | `order_delivery_policy_check` (DKJ06, the lines missing) |
+| The check reads what is left under the order's row lock, so two deliveries of one order take turns; the same request sent again gives the first answer | `deliver_goods_v1` |
+| The rule holds for deliveries of an order only: a quote and an invoice deliver as before | `deliver_goods_v1` |
+| A policy is on, off or not said; another key or value is refused, and an empty one is removed | `customer_order_header_clean` (DKQ06 `policies`), `customer_quote_line_clean` (`line_<n>_policies`) |
+| A save that does not name a line's policies keeps the stored ones | `document_lines_dated` |
+| A customer's and a group's policy is set by whoever manages the billing customers, and read by whoever reads them | `set_sales_policy_v1`, `sales_policies_v1` |
+| The order's JSON says `none`, `partial` or `complete`, and per goods line what was ordered, delivered and is left, whether a part may leave and which level says so; an order that delivers no goods has none | `customer_order_delivery`, read by `customer_order_json` |
+| An order invoiced while the invoice took the goods out is complete, and stands in no backlog | `order_goods_left` |
+| The backlog is one row per line of a confirmed or invoiced order with something left | `order_backlog_v1` |
+| `delivery_charges` is accepted at the same levels and used by nothing yet | `sales_policies_valid` |
+
 ## Evidence
 
 - `supabase/tests/database/872_order_status_transitions.sql`: the whole transition table.
@@ -183,6 +211,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   amendment keeps, and the confirmation and sending refused when one moved.
 - `supabase/tests/database/896_order_discount.sql`: the discount on the order in place of the negotiated price, taken off
   once through saves, amendments and confirmations, its rounding, shape and maximum, the totals and the invoice.
+- `supabase/tests/database/895_partial_delivery.sql`: the policy at its five levels, the stopped line and the stopped
+  order, a delivery sent again, what is left, the backlog and who may read and set a policy.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
@@ -201,6 +231,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   a price that cannot be read, and a changed price seen before anything is confirmed or sent.
 - `test/features/money/order_discount_test.dart`: the discount read, typed, sent, refused, asked for with the lines'
   prices and printed, and what the negotiated price would be.
+- `test/features/money/order_partial_delivery_test.dart`: the control at its levels, the locked line of the delivery
+  sheet, the list's filter and what is left to deliver, and none of it without goods deliveries.
 - `test/core/demo/demo_line_prices_test.dart`: the Demo's prices by the same rules.
 - `test/core/demo/demo_order_discount_test.dart`: the Demo's discount on an order by the same rules.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new

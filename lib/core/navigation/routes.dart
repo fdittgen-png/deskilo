@@ -71,6 +71,7 @@ abstract final class Routes {
   static const spaceRental = '/money/space-rental'; // #4690
   static const moneyCash = '/money/cash';
   static const moneyCustomers = '/money/customers';
+  static const moneyCustomerGroups = '/money/customer-groups';
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012

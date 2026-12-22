@@ -743,6 +743,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // whether a billing customer was made by an order for one sale: a mark of that billing identity, which travels with
     // it like the usual payment method above; the customer's row and party are exported as any customer's
     'one_time',
+    // the group a billing customer is sorted into: a mark of the same billing identity, which travels with it; the groups
+    // themselves are exported whole
+    'customer_group_id',
   },
   'services': {
     // #4293 — the place an item belongs at: this installation's own place row. The places of a

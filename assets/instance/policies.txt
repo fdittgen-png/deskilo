@@ -210,6 +210,7 @@ public.currency_reference.mcp_delegated_deny
 public.currency_reference.personal_native_session
 public.customer_contacts.customer_contacts_select
 public.customer_contacts.mcp_delegated_deny
+public.customer_groups.mcp_delegated_deny
 public.customer_order_invoicings.customer_order_invoicings_select
 public.customer_order_invoicings.mcp_delegated_deny
 public.customer_order_revisions.customer_order_revisions_select
@@ -648,6 +649,7 @@ public.room_rental_fees.mcp_delegated_deny
 public.room_rental_fees.room_rental_fees_select
 public.room_rentals.mcp_delegated_deny
 public.room_rentals.room_rentals_select
+public.sales_policy_overrides.mcp_delegated_deny
 public.sample_data_batches.mcp_delegated_deny
 public.sample_data_batches.sample_data_batches_configurers
 public.sample_data_records.mcp_delegated_deny

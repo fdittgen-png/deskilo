@@ -1,0 +1,23 @@
+{
+  "@@locale": "fr",
+  "customerGroupsTitle": "Groupes de clients",
+  "customerGroupsSubtitle": "Les groupes dans lesquels vous classez vos clients facturés",
+  "customerGroupsEmpty": "Aucun groupe de clients pour le moment.",
+  "customerGroupAdd": "Nouveau groupe",
+  "customerGroupNewTitle": "Nouveau groupe de clients",
+  "customerGroupEditTitle": "Modifier le groupe de clients",
+  "customerGroupCode": "Code du groupe",
+  "customerGroupCodeHint": "Un code court de votre choix, par exemple REVENTE",
+  "customerGroupName": "Nom",
+  "customerGroupCodeInvalid": "{max, plural, one{Donnez au groupe un code de {max} caractère au plus.} other{Donnez au groupe un code de {max} caractères au plus.}}",
+  "customerGroupNameInvalid": "{max, plural, one{Donnez au groupe un nom de {max} caractère au plus.} other{Donnez au groupe un nom de {max} caractères au plus.}}",
+  "customerGroupCodeTaken": "Un autre groupe de clients a déjà ce code.",
+  "customerGroupUnknown": "Ce groupe de clients ne fait plus partie des vôtres.",
+  "customerGroupArchivedRefused": "Ce groupe de clients est archivé : aucun autre client ne peut y être placé.",
+  "customerGroupStale": "Ce groupe de clients a changé depuis que vous l’avez ouvert. Fermez-le et rouvrez-le ; rien n’a été enregistré.",
+  "customerGroupSaveFailed": "Le groupe de clients n’a pas pu être enregistré. Réessayez.",
+  "billingCustomerGroup": "Groupe de clients",
+  "billingCustomerGroupNone": "Aucun groupe",
+  "billingCustomerGroupArchived": "{name} (archivé)",
+  "billingCustomerGroupNotSaved": "Le client a été enregistré, mais pas son groupe. {reason}"
+}

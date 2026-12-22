@@ -40,6 +40,7 @@ const Map<String, List<String>> _masterTables = {
   'suppliers': ['suppliers'],
   'supplierContactRoles': ['supplier_contact_roles'],
   'customers': ['members'],
+  'customerGroups': ['customer_groups'],
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms'], // #3630
@@ -93,6 +94,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // the customers and members from before keep their rows and start in no group
+  '1283_customer_groups_partial_delivery.sql': _Fixture(
+    'supabase/tests/database/884_upgrade_customer_groups.sql',
+  ),
   '1280_national_channel_authorisation.sql': _Fixture(
     'supabase/tests/database/955_national_channel_authorisation.sql',
   ),

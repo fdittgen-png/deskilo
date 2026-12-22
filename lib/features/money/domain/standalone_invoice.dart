@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'line_price.dart';
 import 'previewed_document.dart';
+import 'sales_policy.dart';
 
 export 'line_price.dart';
 
@@ -34,6 +35,7 @@ class StandaloneLine {
     this.lineNo,
     this.requestedOn,
     this.price,
+    this.policies = const SalesPolicies(),
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -80,6 +82,9 @@ class StandaloneLine {
   /// Where [unitPrice] comes from, on a quotation or an order line; null on an invoice line and from a server that does
   /// not say.
   final LinePrice? price;
+
+  /// Whether a part of the line may be delivered, on a quotation or an order line; nothing said: the order's word.
+  final SalesPolicies policies;
 
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
@@ -153,14 +158,15 @@ class StandaloneLine {
 
   /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
   /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day),
-  /// and with where its price comes from, when that is known: the server keeps a price sent as typed and works any
-  /// other out again.
+  /// with its policies, said as none in the same way, and with where its price comes from, when that is known: the server
+  /// keeps a price sent as typed and works any other out again.
   Map<String, Object?> toDatedWire() => {
     ...toWire(),
     'requested_on': switch (requestedOn) {
       final day? => isoDay(day),
       null => null,
     },
+    SalesPolicies.key: policies.toWire(),
     if (price case final p?) 'price_source': p.source.wire,
   };
 
@@ -182,6 +188,9 @@ class StandaloneLine {
 
   /// The same line with where its price comes from (null: not said).
   StandaloneLine withPrice(LinePrice? price) => _copy((c) => c.price = price);
+
+  /// The same line with [policies] as its own word on being delivered in parts.
+  StandaloneLine withPolicies(SalesPolicies policies) => _copy((c) => c.policies = policies);
 
   factory StandaloneLine.fromJson(JsonReader r) {
     final u = r.objectOrNull('unit');
@@ -205,6 +214,7 @@ class StandaloneLine {
         final day? => DateTime.tryParse(day),
         null => null,
       },
+      policies: SalesPolicies.fromJson(r.raw(SalesPolicies.key)),
       pieceTags: [
         for (final u in r.objects('units', (u) => u.stringOr('tag')))
           if (u.isNotEmpty) u,
@@ -231,7 +241,8 @@ class _LineCopy {
       variantId = _from.variantId,
       lineNo = _from.lineNo,
       requestedOn = _from.requestedOn,
-      price = _from.price;
+      price = _from.price,
+      policies = _from.policies;
 
   final StandaloneLine _from;
   String? lineId;
@@ -249,6 +260,7 @@ class _LineCopy {
   String? lineNo;
   DateTime? requestedOn;
   LinePrice? price;
+  SalesPolicies policies;
 
   /// The line as set.
   StandaloneLine get line => StandaloneLine(
@@ -270,6 +282,7 @@ class _LineCopy {
     lineNo: lineNo,
     requestedOn: requestedOn,
     price: price,
+    policies: policies,
   );
 }
 
