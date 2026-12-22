@@ -19,7 +19,7 @@
   "overviewCurrentState": "Heutiger Wert: für einen vergangenen Zeitraum wird kein Verlauf gespeichert.",
   "overviewPendingActions": "Wartet auf eine Entscheidung",
   "overviewPendingActionsDefinition": "Die Anträge, über die die Prüfer des Raums noch nicht entschieden haben, und die Personen, die beitreten möchten, heute.",
-  "overviewPendingInSpace": "{count, plural, =0{Im Raum wartet nichts auf eine Entscheidung.} one{Im Raum wartet 1 Anfrage auf eine Entscheidung.} other{Im Raum warten {count} Anfragen auf eine Entscheidung.}}",
+  "overviewPendingInSpace": "{count, plural, one{Im Raum wartet 1 Anfrage auf eine Entscheidung.} other{Im Raum warten {count} Anfragen auf eine Entscheidung.}}",
   "overviewToday": "Heute",
   "overviewTodayBookings": "Buchungen heute",
   "overviewTodayAll": "Alle",
