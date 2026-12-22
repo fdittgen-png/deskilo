@@ -82,6 +82,8 @@ Future<void> _pump(
   tester.view.physicalSize = const Size(1440, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  // a page opened after another starts over, with its own providers
+  await tester.pumpWidget(const SizedBox.shrink());
   await pumpApp(
     tester,
     null,
@@ -193,7 +195,7 @@ void main() {
 
     await _tap(tester, const ValueKey('order-line-0-partial-delivery'));
     await _tap(tester, const ValueKey('order-line-0-partial-delivery-stop'));
-    await _tap(tester, const ValueKey('order-save'));
+    await _tap(tester, const ValueKey('order-save-draft'));
     final saved = (await orders.orderById(_ws, 'order-2')).draft!;
     expect(saved.header.policies.partialDelivery, isTrue);
     expect(saved.lines.single.policies.partialDelivery, isFalse);
@@ -213,7 +215,7 @@ void main() {
 
     customers.policies.say(SalesPolicyScope.customer, 'c-1', allowed: null);
     await _pump(tester, const CustomerGroupsScreen(), customers: customers);
-    await _tap(tester, const ValueKey('customer-group-row-g-1'));
+    await _tap(tester, const ValueKey('customer-group-open-g-1'));
     await _tap(tester, const ValueKey('group-partial-delivery'));
     await _tap(tester, const ValueKey('group-partial-delivery-inherit'));
     await _tap(tester, const ValueKey('customer-group-save'));
@@ -280,7 +282,7 @@ void main() {
     expect(find.byKey(const ValueKey('records-chip-part-delivered')), findsNothing);
 
     await _pump(tester, const CustomerGroupsScreen(), customers: customers, deliveries: false);
-    await _tap(tester, const ValueKey('customer-group-row-g-1'));
+    await _tap(tester, const ValueKey('customer-group-open-g-1'));
     expect(find.byKey(const ValueKey('customer-group-save')), findsOneWidget);
     expect(find.byKey(const ValueKey('group-partial-delivery')), findsNothing);
   });
