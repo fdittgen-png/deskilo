@@ -6318,6 +6318,24 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get bankUndoConfirm;
 
+  /// What undoing one part does, in that dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.'**
+  String get bankUndoPartBody;
+
+  /// Title of the dialog that undoes what a movement paid on one of its invoices. amount is formatted, number is the invoice's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {amount} on {number}?'**
+  String bankUndoPartTitle(String amount, String number);
+
+  /// Tooltip of the undo button beside one invoice a movement paid. number is the invoice's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo what was paid on {number}'**
+  String bankUndoPartTooltip(String number);
+
   /// #2380 Undo dialog: the label of the required reason field.
   ///
   /// In en, this message translates to:

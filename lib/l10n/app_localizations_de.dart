@@ -4272,6 +4272,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankUndoConfirm => 'Rückgängig machen';
 
   @override
+  String get bankUndoPartBody =>
+      'Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für eine andere Rechnung desselben Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return '$amount auf $number rückgängig machen?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Zahlung auf $number rückgängig machen';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Grund der Rücknahme';
 
   @override

@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
@@ -27,7 +26,7 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
-        DemoBankLineReturns, DemoBankLineExpected
+        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineSplit
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
@@ -346,23 +345,7 @@ class FakeBankStatementRepository
     if (invoice.currency != line.currency) {
       throw StateError('the invoice is in another currency');
     }
-    final payment = paymentsByLine.putIfAbsent(lineId, () {
-      final id = newId('payment');
-      money.ledger.add(
-        LedgerEntry(
-          id: id,
-          memberId: invoice.memberId,
-          kind: LedgerKind.credit,
-          category: LedgerCategory.payment,
-          amountCents: line.amountCents,
-          description: line.reference.isNotEmpty ? line.reference : line.remittance,
-          period: yearMonth(line.valueDate.year, line.valueDate.month),
-          createdAt: today,
-          occurredOn: line.valueDate,
-        ),
-      );
-      return id;
-    });
+    final payment = bookReceipt(line, invoice.memberId);
     final before = money.invoiceMatchesStore[invoiceId];
     await money.invoiceCommands.matchInvoice(
       invoiceId: invoiceId,
@@ -462,8 +445,11 @@ class FakeBankStatementRepository
     return dropPart(lineId, part);
   }
 
+  @override
   final unmatches = <String, DemoUnmatch>{}; // #2380, by request id
+  @override
   DateTime? booksClosedThrough; // #2380, the last day the books are closed
+  @override
   String Function() actingMemberId = () => 'member-1'; // the active persona
   @override
   bool Function() mayUnmatch = () => true; // issueInvoices
@@ -492,6 +478,6 @@ class FakeBankStatementRepository
     demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);
     unmatches[requestId] = (lineId: lineId, invoiceId: target.invoice.id,
         paymentId: target.payment.id, reason: why);
-    return setLine(lineId, BankLineStatus.recorded, invoice: (id: null, number: null));
+    return lineAfterUndo(lineId, target.invoice.id);
   }
 }

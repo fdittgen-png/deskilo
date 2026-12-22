@@ -4222,6 +4222,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankUndoConfirm => 'Undo';
 
   @override
+  String get bankUndoPartBody =>
+      'Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return 'Undo $amount on $number?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Undo what was paid on $number';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Why it is undone';
 
   @override
