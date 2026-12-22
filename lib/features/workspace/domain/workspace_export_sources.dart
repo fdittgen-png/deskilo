@@ -430,6 +430,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('class_public_workspaces'), ExportSource.everyColumn('class_listings'),
   // #3632 — the rules a booking was made under, its requests and what each person was told.
   ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'), ExportSource.everyColumn('session_notes'), ExportSource.everyColumn('session_join_requests'), // #5253; the requests to join a class
+  ExportSource.everyColumn('session_room_reservations'), // the rooms practitioners reserved, and the blocked ones
   ExportSource.everyColumn('session_notices'), ExportSource.everyColumn('session_notice_choices'), ExportSource.everyColumn('session_notice_deliveries'), ExportSource.everyColumn('session_notice_attempts'), // #3639 the choices and deliveries
   // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),

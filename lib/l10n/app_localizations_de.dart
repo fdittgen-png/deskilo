@@ -8283,7 +8283,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookingPlaceHoldsClass =>
-      'Dieser Platz ist zu dieser Zeit von einem Kurs belegt.';
+      'Dieser Platz ist zu dieser Zeit durch einen Kurs oder eine Reservierung des Raums belegt.';
 
   @override
   String get bookingPriceCarnet => 'Mehrfachkarte';
@@ -43544,21 +43544,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashReserved(String when) {
+    return '$when, während der Raum reserviert ist';
+  }
+
+  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, während $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Verschieben oder stornieren Sie jede Buchung oder den Kurs.';
+      'Verschieben oder stornieren Sie jede Buchung oder den Kurs oder die Reservierung, die sie trifft.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Buchungen treffen seine Kurse',
-      one: '1 Buchung trifft seine Kurse',
+      other: '$count Buchungen treffen seine Kurse oder Reservierungen',
+      one: '1 Buchung trifft seine Kurse oder Reservierungen',
     );
     return '$_temp0';
   }

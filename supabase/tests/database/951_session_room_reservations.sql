@@ -12,7 +12,7 @@
 -- refused the commands and reserves for its person through reserve_room, once the person confirmed it. With the feature
 -- off nobody reserves, and what is reserved still holds and can be cancelled. Rolled back.
 begin;
-select plan(132);
+select plan(133);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -94,8 +94,17 @@ create function pg_temp.clocks(p_month int, p_time text) returns timestamptz lan
   select (d - extract(dow from d)::int + p_time::time) at time zone 'Europe/Paris'
     from (select make_date(extract(year from now())::int + 1, p_month, 31) as d) x
 $f$;
+-- What a statement asks of a request it makes itself is read by a volatile function: the statement's own snapshot is
+-- older than what it wrote.
+-- how long the reservation of request [p_req] lasts, and how the approvals asked under that id stand
+create function pg_temp.lasts(p_req int) returns interval language sql as $f$
+  select ends_at - starts_at from public.session_room_reservations where id = pg_temp.rid(p_req)
+$f$;
+create function pg_temp.asked(p_req int) returns text language sql as $f$
+  select coalesce(string_agg(status, ',' order by status), 'none') from public.events where payload ->> 'request_id' = pg_temp.u(p_req)::text
+$f$;
 -- when the reservation of request [p_req] holds its room: number of the room, day from today and wall times
-create function pg_temp.held(p_req int) returns text language sql stable as $f$
+create function pg_temp.held(p_req int) returns text language sql as $f$
   select r.name || ' ' || ((x.starts_at at time zone 'Europe/Paris')::date - (now() at time zone 'Europe/Paris')::date)
          || ' ' || to_char(x.starts_at at time zone 'Europe/Paris', 'HH24:MI') || '-' || to_char(x.ends_at at time zone 'Europe/Paris', 'HH24:MI')
     from public.session_room_reservations x join public.session_rooms r on r.id = x.room_id where x.id = pg_temp.rid(p_req)
@@ -273,7 +282,7 @@ select is(pg_temp.f(pg_temp.reserve_at(2, 9110, 404, 'own_work', pg_temp.clocks(
 select is(pg_temp.f(pg_temp.reserve_at(2, 9112, 404, 'business', pg_temp.clocks(10, '01:00'), pg_temp.clocks(10, '04:00')), 'minutes'),
   'DKO17 too_long 180', 'one to four lasts four hours that night, more than the longest time');
 select is(pg_temp.f(pg_temp.reserve_at(2, 9113, 404, 'business', pg_temp.clocks(3, '01:00'), pg_temp.clocks(3, '04:00')), 'state') || '/'
-          || (select ends_at - starts_at from public.session_room_reservations where id = pg_temp.rid(9113)),
+          || pg_temp.lasts(9113),
   'reserved/02:00:00', 'and two hours in the night they go forward');
 update public.session_rooms set retired_at = now() where id = pg_temp.u(404);
 select is(pg_temp.f(pg_temp.reserve(1, 9114, 404, 'business', 18, '09:00', '10:00', 501), 'x'), 'DKO17 room_unknown',
@@ -282,14 +291,15 @@ select is(pg_temp.f(pg_temp.reserve(1, 9114, 404, 'business', 18, '09:00', '10:0
 -- ── sessions and reservations ─────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.session(710, 502, 402, 7, '09:00', '10:00'), 'DKO15 room_reserved',
   'another practitioner gives no class in a room held for Emil');
+-- asked before any class of his is in the reservation, whose own time would refuse it first
+select is(pg_temp.session(717, 501, 402, 7, '08:30', '09:10'), 'DKO15 room_reserved',
+  'one that starts before the reservation does not lie in it and is refused');
 select is(pg_temp.session(711, 501, 402, 7, '09:15', '09:45', 15, 15), 'made',
   'Emil gives his own class in it, its first buffer starting with the reservation');
 select is(pg_temp.session(712, 501, 402, 7, '10:15', '10:45', 15, 15, 302), 'made',
   'and an appointment right after, the buffers touching');
 select is(pg_temp.session(713, 501, 402, 7, '11:15', '11:55', 0, 15), 'made',
   'one whose last buffer runs past the end is given, the room being free after it');
-select is(pg_temp.session(717, 501, 402, 7, '08:30', '09:10'), 'DKO15 room_reserved',
-  'one that starts before the reservation does not lie in it and is refused');
 select is(public.session_room_taken(pg_temp.u(101), pg_temp.u(402), tstzrange(pg_temp.at(7, '09:00'), pg_temp.at(7, '09:10')))::text || '/'
           || public.session_room_taken(pg_temp.u(101), pg_temp.u(402), tstzrange(pg_temp.at(7, '11:00'), pg_temp.at(7, '11:10')), null, pg_temp.u(502)) || '/'
           || public.session_room_taken(pg_temp.u(101), pg_temp.u(402), tstzrange(pg_temp.at(7, '11:00'), pg_temp.at(7, '11:10')), null, pg_temp.u(501)),
@@ -342,17 +352,17 @@ select is(pg_temp.f(pg_temp.reserve(2, 9062, 403, 'business', 14, '10:00', '11:0
 select is((select status || ':' || action || ':' || subject_member_id || ':' || (payload ->> 'room') from public.events
             where type = 'session_room_reservation' and payload ->> 'request_id' = pg_temp.u(9060)::text),
   'pending:submitted:' || pg_temp.u(202) || ':Quiet room', 'the request waits in the validations, naming the room');
-select unlike(pg_temp.run_as(1, format('select public.respond_to_event(e.id, true)::text from public.events e where e.payload ->> %L = %L',
+select unalike(pg_temp.run_as(1, format('select public.respond_to_event(e.id, true)::text from public.events e where e.payload ->> %L = %L',
             'request_id', pg_temp.u(9060))), 'ERR%', 'the owner accepts');
 select is(pg_temp.state_of(9060), 'reserved', 'the reservation stands');
 select is(pg_temp.f(pg_temp.reserve(2, 9063, 403, 'own_work', 15, '09:00', '10:00'), 'state'), 'requested', 'he asks again');
-select unlike(pg_temp.run_as(1, format('select public.respond_to_event(e.id, false)::text from public.events e where e.payload ->> %L = %L',
+select unalike(pg_temp.run_as(1, format('select public.respond_to_event(e.id, false)::text from public.events e where e.payload ->> %L = %L',
             'request_id', pg_temp.u(9063))), 'ERR%', 'the owner refuses');
 select is(pg_temp.state_of(9063) || '/' || pg_temp.f(pg_temp.reserve(3, 9064, 403, 'business', 15, '09:00', '10:00'), 'state'),
   'cancelled declined/reserved', 'refused, the room is free again and the reservation says why');
 select is(pg_temp.f(pg_temp.reserve(2, 9065, 403, 'own_work', 16, '09:00', '10:00'), 'state'), 'requested', 'a third request');
 select is(pg_temp.f(pg_temp.cancel(2, 9066, 9065), 'state') || '/'
-          || (select status from public.events where payload ->> 'request_id' = pg_temp.u(9065)::text), 'cancelled/expired',
+          || pg_temp.asked(9065), 'cancelled/expired',
   'withdrawn by him, nobody decides on it any more');
 
 -- ── moving ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -390,15 +400,15 @@ select is((select actor_member_id || '/' || subject_member_id from public.events
 select is(split_part(pg_temp.answer(1, 9134, true), ' ', 2) || '/' || pg_temp.state_of(9133), 'DKN01/requested',
   'the owner, who moved it, does not accept it');
 select is(split_part(pg_temp.answer(2, 9134, true), ' ', 2) || '/' || pg_temp.state_of(9133), 'DKN01/requested', 'nor does Emil, whom it is for');
-select unlike(pg_temp.answer(6, 9134, true), 'ERR%', 'Ada, another validator, does');
+select unalike(pg_temp.answer(6, 9134, true), 'ERR%', 'Ada, another validator, does');
 select is(pg_temp.outcome(2, 9134) || '/' || pg_temp.outcome(3, 9134), 'confirmed/null',
   'Emil reads the decision on his reservation, whoever moved it; Dalia does not');
 select is(pg_temp.state_of(9133) || '/' || pg_temp.f(pg_temp.move(2, 9135, 9133, 24, '11:00', '12:00'), 'state'), 'reserved/requested',
   'once accepted, a move by Emil asks again');
-select unlike(pg_temp.answer(1, 9135, false), 'ERR%', 'which the owner decides, not having asked for it');
+select unalike(pg_temp.answer(1, 9135, false), 'ERR%', 'which the owner decides, not having asked for it');
 select is(pg_temp.outcome(2, 9135) || '/' || pg_temp.state_of(9133), 'rejected/cancelled declined', 'Emil reads that it is refused');
 select is(pg_temp.f(pg_temp.reserve(1, 9140, 403, 'own_work', 23, '09:00', '10:00', 501), 'state') || '/'
-          || (select count(*) from public.events where payload ->> 'request_id' = pg_temp.u(9140)::text), 'reserved/0',
+          || pg_temp.asked(9140), 'reserved/none',
   'what the owner reserves for Emil needs no approval and puts none to anybody');
 -- were it to wait for one, it would not be the owner's to give
 update public.session_room_reservations set state = 'requested' where id = pg_temp.rid(9140);
@@ -406,7 +416,7 @@ select lives_ok(format('select public.session_room_reservation_ask(%L, %L, %L)',
   'a request the owner makes for Emil');
 select is(split_part(pg_temp.answer(1, 9141, true), ' ', 2) || '/' || pg_temp.state_of(9140), 'DKN01/requested',
   'is not accepted by the owner, who asked');
-select unlike(pg_temp.answer(6, 9141, true), 'ERR%', 'another validator accepts it');
+select unalike(pg_temp.answer(6, 9141, true), 'ERR%', 'another validator accepts it');
 select is(pg_temp.outcome(2, 9141) || '/' || pg_temp.state_of(9140), 'confirmed/reserved', 'and Emil reads that he has the room');
 
 -- ── cancelling ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -525,6 +535,14 @@ select is(pg_temp.reserve(2, 9082, 401, 'business', 21, '09:00', '10:00'), 'ERR 
 select is(pg_temp.move(2, 9083, 9130, 8, '15:00', '16:00') || '/' || pg_temp.f(pg_temp.cancel(2, 9084, 9062), 'state'), 'ERR DKN01/cancelled',
   'nor moves one, but gives his own up');
 select is(pg_temp.ask(2, 9207, 'Treatment room', 'own_work', 27, '10:00', '11:00'), 'denied:not_exposed', 'and his assistant puts nothing to him');
+
+-- ── a room given its place while it is reserved ───────────────────────────────────────────────────────────────────
+insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at)
+values (pg_temp.u(101), pg_temp.u(204), pg_temp.u(602), pg_temp.at(15, '09:30'), pg_temp.at(15, '11:00'));
+update public.session_rooms set place_kind = 'level', place_id = pg_temp.u(601) where id = pg_temp.u(403);
+select is(pg_temp.run_as(1, format('select string_agg(concat_ws(%L, c ->> %L, c ->> %L, coalesce(c ->> %L, %L), to_char((c ->> %L)::timestamptz at time zone %L, %L)), %L) from jsonb_array_elements(public.session_room_place_clashes_v1(%L, %L)) c',
+            '|', 'place', 'class', 'session_id', 'none', 'class_starts_at', 'Europe/Paris', 'HH24:MI', ',', pg_temp.u(101), pg_temp.u(403))),
+  'Studio A||none|09:00', 'the booking that meets a reservation of the room is listed, with no class to name');
 
 select * from finish();
 rollback;

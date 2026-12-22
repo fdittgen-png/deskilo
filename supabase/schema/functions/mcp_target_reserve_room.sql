@@ -12,7 +12,8 @@ declare
 begin
   if not public.feature_effective(p_workspace_id, 'sessionRoomReservations')
      or not (public.has_permission(p_workspace_id, 'reserveRooms') or public.has_permission(p_workspace_id, 'manageServices')) then
-    raise exception 'no room is reserved here' using errcode = '42501';
+    -- the confirmation reads this condition as an operation that is not offered here
+    raise exception 'no room is reserved here' using errcode = 'insufficient_privilege';
   end if;
   v_room := public.mcp_room_asked(p_workspace_id, p_args);
   if v_room.id is null then

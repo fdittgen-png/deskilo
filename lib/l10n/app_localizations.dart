@@ -12436,10 +12436,10 @@ abstract class AppLocalizations {
   /// **'This booking lies entirely in the past.'**
   String get bookingPastError;
 
-  /// #4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then
+  /// DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then
   ///
   /// In en, this message translates to:
-  /// **'This place holds a class at that time.'**
+  /// **'A class or a reservation of the room takes this place at that time.'**
   String get bookingPlaceHoldsClass;
 
   /// #3843 A booking paid from a carnet of half-days
@@ -67562,6 +67562,12 @@ abstract class AppLocalizations {
   /// **'{person} · {place}'**
   String sessionRoomClashBooking(String person, String place);
 
+  /// one clash under a class room: when the booking is, while a reservation holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, while the room is reserved'**
+  String sessionRoomClashReserved(String when);
+
   /// #4719 one clash under a class room: when the booking is, and the class it meets
   ///
   /// In en, this message translates to:
@@ -67571,13 +67577,13 @@ abstract class AppLocalizations {
   /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
   ///
   /// In en, this message translates to:
-  /// **'Move or cancel each booking, or the class.'**
+  /// **'Move or cancel each booking, or the class or reservation it meets.'**
   String get sessionRoomClashesHint;
 
   /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
+  /// **'{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}'**
   String sessionRoomClashesTitle(int count);
 
   /// #3630 the rooms and practitioners editors: sessionRoomEdit

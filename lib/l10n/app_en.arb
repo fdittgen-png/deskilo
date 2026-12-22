@@ -10724,9 +10724,9 @@
   "@bookingPastError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
   },
-  "bookingPlaceHoldsClass": "This place holds a class at that time.",
+  "bookingPlaceHoldsClass": "A class or a reservation of the room takes this place at that time.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingPriceCarnet": "Carnet",
   "@bookingPriceCarnet": {
@@ -56360,6 +56360,15 @@
       }
     }
   },
+  "sessionRoomClashReserved": "{when}, while the room is reserved",
+  "@sessionRoomClashReserved": {
+    "description": "one clash under a class room: when the booking is, while a reservation holds the room",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRoomClashWhen": "{when}, during {className}",
   "@sessionRoomClashWhen": {
     "description": "#4719 one clash under a class room: when the booking is, and the class it meets",
@@ -56372,11 +56381,11 @@
       }
     }
   },
-  "sessionRoomClashesHint": "Move or cancel each booking, or the class.",
+  "sessionRoomClashesHint": "Move or cancel each booking, or the class or reservation it meets.",
   "@sessionRoomClashesHint": {
     "description": "#4719 the rooms list, under the clashes of a class room: what the owner does about them"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}",
+  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}",
   "@sessionRoomClashesTitle": {
     "description": "#4719 the rooms list, under a class room: how many bookings of its place meet its planned classes",
     "placeholders": {

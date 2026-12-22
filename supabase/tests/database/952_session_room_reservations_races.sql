@@ -171,7 +171,7 @@ select is(pg_temp.f(pg_temp.reserve(2, 9040, 403, 'own_work', 8, '09:00', '10:00
                pg_temp.u(9041), pg_temp.rid(9040), pg_temp.at(8, '14:00'), pg_temp.at(8, '15:00'))), 'state'), 'requested/requested',
   'he asks for a morning and moves it to the afternoon');
 select is(left(pg_temp.answer(9040, true), 3) || '/' || pg_temp.state_of(9040), 'ERR/requested', 'an approval of the morning decides nothing');
-select unlike(pg_temp.answer(9041, true), 'ERR%', 'one of the afternoon does');
+select unalike(pg_temp.answer(9041, true), 'ERR%', 'one of the afternoon does');
 select is(pg_temp.state_of(9040), 'reserved', 'and the reservation stands');
 
 select * from finish();

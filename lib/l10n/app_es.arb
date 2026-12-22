@@ -4295,9 +4295,9 @@
   "bookingOutsideWalkUpError": "Fuera del horario de apertura solo es posible un check-in espontáneo, no una reserva por adelantado.",
   "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
   "bookingPastError": "Esta reserva está completamente en el pasado.",
-  "bookingPlaceHoldsClass": "Este espacio acoge una clase a esa hora.",
+  "bookingPlaceHoldsClass": "Una clase o una reserva de la sala ocupa este espacio a esa hora.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingPriceCarnet": "Bono",
   "bookingPriceCharge": "Cargo {amount}",
@@ -24398,9 +24398,10 @@
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} persona} other{{capacity} personas}}",
   "sessionRoomCapacityRange": "Una capacidad de 1 a {max}.",
   "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashReserved": "{when}, mientras la sala está reservada",
   "sessionRoomClashWhen": "{when}, durante {className}",
-  "sessionRoomClashesHint": "Mueva o anule cada reserva, o la clase.",
-  "sessionRoomClashesTitle": "{count, plural, one{1 reserva coincide con sus clases} other{{count} reservas coinciden con sus clases}}",
+  "sessionRoomClashesHint": "Mueva o anule cada reserva, o la clase o la reserva de la sala con la que coincide.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 reserva del espacio coincide con sus clases o reservas} other{{count} reservas del espacio coinciden con sus clases o reservas}}",
   "sessionRoomEdit": "Editar la sala",
   "sessionRoomKind": "Tipo de sala",
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",

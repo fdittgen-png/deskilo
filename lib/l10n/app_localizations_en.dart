@@ -8196,7 +8196,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingPastError => 'This booking lies entirely in the past.';
 
   @override
-  String get bookingPlaceHoldsClass => 'This place holds a class at that time.';
+  String get bookingPlaceHoldsClass =>
+      'A class or a reservation of the room takes this place at that time.';
 
   @override
   String get bookingPriceCarnet => 'Carnet';
@@ -43088,21 +43089,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashReserved(String when) {
+    return '$when, while the room is reserved';
+  }
+
+  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, during $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Move or cancel each booking, or the class.';
+      'Move or cancel each booking, or the class or reservation it meets.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bookings meet its classes',
-      one: '1 booking meets its classes',
+      other: '$count bookings meet its classes or reservations',
+      one: '1 booking meets its classes or reservations',
     );
     return '$_temp0';
   }

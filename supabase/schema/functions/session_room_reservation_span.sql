@@ -9,7 +9,7 @@ AS $function$
 begin
   if p_starts_at is null or p_ends_at is null or p_starts_at >= p_ends_at
      or not isfinite(p_starts_at) or not isfinite(p_ends_at)
-     or p_ends_at - p_starts_at > (case when p_purpose = 'not_bookable' then interval '31 days' else interval '24 hours' end) then
+     or p_ends_at - p_starts_at > (case when p_purpose = 'not_bookable' then make_interval(days => 31) else make_interval(hours => 24) end) then
     perform public.refuse('DKO17', '{"reason": "times"}'::jsonb, 'a reservation ends after it starts, within a day');
   end if;
   if p_buffer_before is null or p_buffer_after is null or p_buffer_before not between 0 and 240
