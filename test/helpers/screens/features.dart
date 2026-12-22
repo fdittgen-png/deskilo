@@ -4,6 +4,7 @@
 // the accessibility matrix, the locale walk and the other suites that
 // reuse it import this helper instead of a whole test file.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,31 +33,22 @@ Future<FakeWorkspaceRepository> pumpSettings(
   return workspace;
 }
 
+/// A surface tall enough to build a tile for every feature: the lazy list drops what is below the surface. A tile with its
+/// notes takes about 170 pixels, so the height follows the registry and a new feature needs no edit here.
+Size get everyFeatureSurface => Size(800, featureManifest.length * 200);
+
+/// Opens the Features screen from the settings, on its list of switches unless [switches] is false.
 Future<FakeWorkspaceRepository> pumpFeatures(
   WidgetTester tester, {
   Map<String, dynamic> featureFlags = const {},
-  // #1339 — the responsive matrix asks for a narrow surface. Every
-  // other caller keeps the tall one this file has always used, so
-  // nothing existing changes.
-  // 2026-09-16 — 103 manifest features (#1274) outgrow 17000 px, and a
-  // lazy list simply stops building the tail.
-  // 2026-09-25 — 114 manifest features (#1654) outgrow 18000 px.
-  // 2026-10-01 — #1850 gave every tile a maturity line; 20000 px dropped
-  // the tail.
-  Size size = const Size(800, 35800), // #4621, #4731, #4735, the classes on request and the reserved rooms: one more feature each
+  // The responsive matrix asks for a narrow surface; every other caller gets one that holds the whole list.
+  Size? size,
   // #1327 — the screen opens on the process overview. Every caller of
   // this helper pins the switches, so it opens that view unless asked
   // not to.
   bool switches = true,
 }) async {
-  // Ten manifest features no longer fit the default 800×600 surface and
-  // the lazy list drops off-screen tiles; keep every switch mounted.
-  // #759 lengthened four descriptions, so the list outgrew 5600 px.
-  // #800 gave every tile a second note line, and #802 added two more
-  // features — 7200 px stopped fitting the last two switches. #821–#831
-  // added five more with long descriptions; 9600 px dropped the last.
-  // 2026-09-05 — 82 manifest features (#874) outgrow 12000 px.
-  tester.view.physicalSize = size;
+  tester.view.physicalSize = size ?? everyFeatureSurface;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   // #3619 — at the desk the features open on a records table, which reads

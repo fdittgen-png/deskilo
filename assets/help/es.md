@@ -7409,6 +7409,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**.
+- **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
 **Véase también:** [Compartir los recordatorios](help:user.invoicing.reminders) · [Conciliar un pago recibido](help:user.invoicing.payments)
 

@@ -561,6 +561,12 @@ const _reviewed = {
   // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
   // pgTAP 475 and 640 prove the body.
   'who_can_access_me@1034',
+  // 1264 restates join_workspace (whole in 0200, patched by 0201, 0221, 0781 and 0782, past the ceiling) from its
+  // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
+  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it, and
+  // its refusals keep their words and gain codes (11 lines, migration_share). pgTAP 890 claims managed profiles
+  // through it; 441 and 438 keep their answers.
+  'join_workspace@1264',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`
@@ -632,7 +638,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_params': 3,
   'item_group_save_core': 3,
   'join_by_invitation': 3,
-  'join_workspace': 4,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'kiosk_act': 6,
   'preview_my_erasure': 4,

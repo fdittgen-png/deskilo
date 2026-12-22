@@ -13,7 +13,7 @@
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 551,
+      "lib/features/workspace/domain/workspace_feature.dart": 549,
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 

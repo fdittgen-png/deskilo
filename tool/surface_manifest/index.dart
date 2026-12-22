@@ -21,6 +21,10 @@ const extraLaunchers = {
   'getDirectoryPath',
 };
 
+/// The kit's row of tabs. It opens nothing over the page, but each tab holds content a page-level screenshot never shows,
+/// so every place that builds one is a site of its own, reached by its tabs.
+const tabBars = {'AppTabBar'};
+
 /// Providers whose value opens a platform picker: a read of one is a launch site.
 const pickerSeams = {'filePickerProvider'};
 
@@ -159,6 +163,10 @@ SurfaceIndex indexSources(
       if (!name.startsWith('_')) {
         (index._public[name] ??= {}).add('$path::$name');
       }
+      final provider = _providerName(d, name);
+      if (provider != null) {
+        (index._public[provider] ??= {}).add('$path::$name');
+      }
       final widget = _stateOf(d);
       if (widget != null) index.states['$path::$name'] = widget;
       final collector = _Calls();
@@ -181,6 +189,7 @@ SurfaceIndex indexSources(
   final launchers = {
     ...surfaceLaunchers,
     ...extraLaunchers,
+    ...tabBars,
     ...index.kitLaunchers,
   };
   for (final path in sources.keys) {
@@ -229,6 +238,14 @@ String? _declName(CompilationUnitMember d) => switch (d) {
     variables.variables.first.name.lexeme,
   _ => null,
 };
+
+/// The provider generated for a declaration marked `@riverpod`: `saver` is read as `saverProvider`. The generated file
+/// is not a source of the index, so without this name the walk up from what a provider opens would end at the provider.
+String? _providerName(CompilationUnitMember d, String name) {
+  final marked = d.metadata.any((a) => a.name.name.toLowerCase() == 'riverpod');
+  if (!marked || name.startsWith('_')) return null;
+  return '${name[0].toLowerCase()}${name.substring(1)}Provider';
+}
 
 /// The widget a `State<W>` class is the state of: its body counts as the widget's.
 String? _stateOf(CompilationUnitMember d) {
@@ -334,6 +351,14 @@ class _Indexer extends RecursiveAstVisitor<void> {
   final _routePaths = <String>[];
   final _siteStack = <int>[];
 
+  /// The names the file imports a library under (`import '...' as impl`): `impl.save()` calls a declaration of that
+  /// library, not a member of an object.
+  final _prefixes = <String>{};
+
+  /// Whether [node] names an imported library rather than an object.
+  bool _isPrefix(AstNode node) =>
+      node is SimpleIdentifier && _prefixes.contains(node.name);
+
   void _use(String name) {
     if (_owners.isEmpty) return;
     for (final d in index.resolve(name, path)) {
@@ -343,6 +368,9 @@ class _Indexer extends RecursiveAstVisitor<void> {
 
   @override
   void visitCompilationUnit(CompilationUnit node) {
+    for (final d in node.directives.whereType<ImportDirective>()) {
+      if (d.prefix case final prefix?) _prefixes.add(prefix.name);
+    }
     for (final d in node.declarations) {
       final name = _declName(d);
       if (name == null) continue;
@@ -358,11 +386,15 @@ class _Indexer extends RecursiveAstVisitor<void> {
     if (target is SimpleIdentifier && _shellMakers.contains(target.name)) {
       return _route(node, node.argumentList, shell: true);
     }
+    // `AppTabBar.bottom(...)` builds the same row of tabs as the constructor, sized for a bar.
+    if (target is SimpleIdentifier && tabBars.contains(target.name)) {
+      return _call(node, target.name, node.argumentList, isTargeted: false);
+    }
     _call(
       node,
       node.methodName.name,
       node.argumentList,
-      isTargeted: target != null,
+      isTargeted: target != null && !_isPrefix(target),
     );
   }
 
@@ -409,7 +441,9 @@ class _Indexer extends RecursiveAstVisitor<void> {
     final parent = node.parent;
     // A member read through a target (`x.name`) names that member, not a top-level declaration of the same name.
     final selected =
-        (parent is PrefixedIdentifier && parent.identifier == node) ||
+        (parent is PrefixedIdentifier &&
+            parent.identifier == node &&
+            !_isPrefix(parent.prefix)) ||
         (parent is PropertyAccess && parent.propertyName == node) ||
         (parent is MethodInvocation && parent.methodName == node);
     if (!selected) {

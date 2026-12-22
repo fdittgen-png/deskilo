@@ -13706,6 +13706,13 @@
   "invoiceTabArchive": "Archives",
   "invoiceTabOpen": "En cours",
   "invoiceTabToInvoice": "À facturer",
+  "invoiceTaxRuleFirstVersion": "{rule}, première version, lue au {on}",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, première version, lue au {on}, fait générateur de la facture corrigée",
+  "invoiceTaxRuleIssuing": "Règles de facturation ({country})",
+  "invoiceTaxRuleRate": "Taux de {rate} ({country})",
+  "invoiceTaxRuleVersion": "{rule}, version du {from}, lue au {on}",
+  "invoiceTaxRuleVersionCorrected": "{rule}, version du {from}, lue au {on}, fait générateur de la facture corrigée",
+  "invoiceTaxRulesTitle": "Règles fiscales appliquées",
   "invoiceTemplateBodyLabel": "Bande de corps (les lignes de la facture)",
   "invoiceTemplateDocReminder": "Relance {level}",
   "invoiceTemplateDocStatement": "Relevé",
@@ -22244,6 +22251,10 @@
   "reportFieldMeaningStatusTo": "Le dernier jour de la période de situation",
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
+  },
+  "reportFieldMeaningTaxRules": "Les règles fiscales datées figées à l’émission, une ligne par règle",
+  "@reportFieldMeaningTaxRules": {
+    "description": "Report guide: meaning of tax_rules"
   },
   "reportFieldMeaningTotal": "Le montant dû, tout compris",
   "@reportFieldMeaningTotal": {

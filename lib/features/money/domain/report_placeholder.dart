@@ -167,7 +167,10 @@ enum ReportPlaceholder {
   credited('credited', ReportFieldGroup.money),
   remainingToPay('remaining_to_pay', ReportFieldGroup.money),
   // #5209 — the invoice's own payment reference, frozen at issue.
-  invoiceReference('invoice_reference', ReportFieldGroup.bank);
+  invoiceReference('invoice_reference', ReportFieldGroup.bank),
+  // The dated tax rules the document froze at issue, each a `line`. No shipped
+  // design reads it: naming them on paper is the business's own choice.
+  taxRules('tax_rules', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 
