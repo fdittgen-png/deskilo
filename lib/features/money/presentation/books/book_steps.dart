@@ -30,6 +30,9 @@ class BookStepsLayout extends StatelessWidget {
   /// From this width on the steps stand beside the body.
   static const _twoColumns = 600.0;
 
+  /// The width of the steps beside the body.
+  static const _stepsWidth = 240.0;
+
   Widget _tile(BuildContext context, BookStep step) {
     final l10n = context.l10n;
     final state = states[step]!;
@@ -66,7 +69,7 @@ class BookStepsLayout extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 240, child: steps),
+            SizedBox(width: _stepsWidth, child: steps),
             const SizedBox(width: AppSpacing.lg),
             Expanded(child: child),
           ],
