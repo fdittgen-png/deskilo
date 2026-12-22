@@ -105,3 +105,19 @@ const McpOperationSpec mcpOpCreateClient = McpOperationSpec(
   },
   output: ['created', 'member_id', 'name'], group: 'sessions',
 );
+
+const McpOperationSpec mcpOpReserveRoom = McpOperationSpec(
+  id: 'reserve_room', rpc: null, handler: true, dispatch: true,
+  authority: McpAuthority.member, permission: null, features: ['mcpAccess', 'sessionRoomReservations'],
+  scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: true,
+  fields: {
+    'request_id': McpField(McpFieldType.uuid, required: true, param: 'p_client_request_id'),
+    'workspace_id': McpField(McpFieldType.uuid, required: true),
+    'room': McpField(McpFieldType.text, required: true, maxLength: 120),
+    'purpose': McpField(McpFieldType.enum_, required: true, values: ['business', 'own_work']),
+    'starts_at': McpField(McpFieldType.datetime, required: true),
+    'ends_at': McpField(McpFieldType.datetime, required: true),
+    'note': McpField(McpFieldType.text, maxLength: 200),
+  },
+  output: ['reservation_id', 'state', 'pending', 'room', 'purpose', 'starts_at', 'ends_at', 'replayed', 'by', 'from', 'until', 'minutes', 'days', 'max'], group: 'sessions',
+);

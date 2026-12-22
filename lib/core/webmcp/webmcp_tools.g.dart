@@ -774,4 +774,17 @@ const List<WebMcpToolSpec> webMcpTools = [
     readOnly: false,
     destructive: false,
   ),
+  WebMcpToolSpec(
+    id: "reserve_room",
+    name: "deskilo_reserve_room",
+    title: "Reserve a room",
+    description: "Reserves a room of a business that gives classes, for the person and only for them, as one of its practitioners. Ask the person for the room, the times and the purpose; never guess the purpose: business holds the room for the sessions they give for the business, own_work for work of their own. The person confirms it in the DesKilo app before anything is reserved: the answer is requires_confirmation, then call again with the same request_id and arguments. pending_validation means the room is held while the business decides. The same rules as in the app apply; a refusal names its reason: room_taken with from, until and by (class, appointment, reservation or booking), own_work_closed, hours with from and until, too_late or too_short or too_long with minutes, too_early with days, not_own when the person is not a practitioner here. Needs the right to reserve rooms.",
+    inputSchema: "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"request_id\":{\"type\":\"string\",\"format\":\"uuid\",\"description\":\"A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.\",\"examples\":[\"6b1d3f0e-0000-4000-8000-000000000001\"]},\"workspace_id\":{\"type\":\"string\",\"format\":\"uuid\",\"description\":\"The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.\",\"examples\":[\"00000000-0000-4000-8000-0000000000a1\"]},\"room\":{\"type\":\"string\",\"maxLength\":120,\"description\":\"The room's name as the business calls it, as the person said it or as deskilo_list_roster_sessions names it. A name no room carries is answered with not_found.\",\"examples\":[\"Studio A\"]},\"purpose\":{\"type\":\"string\",\"enum\":[\"business\",\"own_work\"],\"description\":\"What the person needs the room for: business (the sessions they give for the business) or own_work (work of their own). Ask when they did not say.\",\"examples\":[\"own_work\"]},\"starts_at\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"(Z|[+-]\\\\d{2}:\\\\d{2})\$\",\"description\":\"When the reservation starts, ISO 8601 with an explicit offset.\",\"examples\":[\"2026-10-05T10:00:00+02:00\"]},\"ends_at\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"(Z|[+-]\\\\d{2}:\\\\d{2})\$\",\"description\":\"When it ends, ISO 8601 with an explicit offset.\",\"examples\":[\"2026-10-05T10:00:00+02:00\"]},\"note\":{\"type\":\"string\",\"maxLength\":200,\"description\":\"A short note for whoever plans the rooms, in the person's own words. Omit when they gave none.\"}},\"required\":[\"request_id\",\"workspace_id\",\"room\",\"purpose\",\"starts_at\",\"ends_at\"]}",
+    mutation: "write",
+    confirmation: "native",
+    scope: "own",
+    features: ["mcpAccess", "sessionRoomReservations"],
+    readOnly: false,
+    destructive: false,
+  ),
 ];

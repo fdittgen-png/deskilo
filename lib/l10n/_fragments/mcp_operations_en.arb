@@ -234,5 +234,9 @@
   "mcpOpWithdrawJoinRequest": "Withdraw your request to join a class",
   "@mcpOpWithdrawJoinRequest": {
     "description": "#2394 generated from contracts/mcp/operations.json (withdraw_join_request)"
+  },
+  "mcpOpReserveRoom": "Reserve a room for you, after your confirmation",
+  "@mcpOpReserveRoom": {
+    "description": "#2394 generated from contracts/mcp/operations.json (reserve_room)"
   }
 }
