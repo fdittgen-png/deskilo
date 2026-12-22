@@ -72,7 +72,7 @@ async function walk(browser, stack, base, journey, words, out) {
   let failure = null;
   try {
     for (const who of journey.people) opened.push(await open(browser, stack, base, { who, journey: journey.name }));
-    await journey.run({ t: words, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
+    await journey.run({ t: words, live: stack.live, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
   } catch (e) {
     failure = e instanceof StepFailure
       ? { step: e.step, text: e.message }

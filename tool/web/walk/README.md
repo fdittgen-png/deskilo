@@ -14,6 +14,8 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 - After every step the runner fails on an error of the page or its console, on a server answer from 500 on, on an
   answer from 400 on that the step did not announce, and on a spinner that is left after 10 seconds.
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
+  A journey is told (`live`): what another person does then shows after a reload. To see it arrive by itself, start the
+  stack with `enabled = true` under `[realtime]`, and leave that change out of the commit.
 - A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, and the words each page showed
   at that moment, without what stood in its fields) and per person a picture, the
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
