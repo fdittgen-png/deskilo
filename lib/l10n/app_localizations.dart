@@ -67730,6 +67730,48 @@ abstract class AppLocalizations {
   /// **'Add a room'**
   String get sessionRoomAdd;
 
+  /// the button that cancels a room reservation, on the reservation and in the question
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the reservation'**
+  String get sessionRoomCancelAction;
+
+  /// the question before a room reservation is cancelled: which one
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {when}. The room is free again for everyone.'**
+  String sessionRoomCancelBody(String room, String when);
+
+  /// the question before a room reservation is cancelled: leaves it as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get sessionRoomCancelKeep;
+
+  /// no answer came to the cancelling of a room reservation: asking again is safe
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Cancel it again: nothing is cancelled twice.'**
+  String get sessionRoomCancelLost;
+
+  /// the question before a room reservation is cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this reservation?'**
+  String get sessionRoomCancelTitle;
+
+  /// said once a room reservation is cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is cancelled. The room is free again.'**
+  String get sessionRoomCancelled;
+
+  /// said once a room reservation is cancelled: the sessions given inside it stay
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The reservation is cancelled. {count} session planned in it stays on the timetable.} other{The reservation is cancelled. {count} sessions planned in it stay on the timetable.}}'**
+  String sessionRoomCancelledLeft(int count);
+
   /// #3630 the rooms and practitioners editors: sessionRoomCapacity
   ///
   /// In en, this message translates to:
@@ -67754,6 +67796,12 @@ abstract class AppLocalizations {
   /// **'{person} · {place}'**
   String sessionRoomClashBooking(String person, String place);
 
+  /// one clash under a class room: when the booking is, while a reservation holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, while the room is reserved'**
+  String sessionRoomClashReserved(String when);
+
   /// #4719 one clash under a class room: when the booking is, and the class it meets
   ///
   /// In en, this message translates to:
@@ -67763,20 +67811,50 @@ abstract class AppLocalizations {
   /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
   ///
   /// In en, this message translates to:
-  /// **'Move or cancel each booking, or the class.'**
+  /// **'Move or cancel each booking, or the class or reservation it meets.'**
   String get sessionRoomClashesHint;
 
   /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
+  /// **'{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}'**
   String sessionRoomClashesTitle(int count);
+
+  /// copying last week in the planner: the classes left out because somebody holds their room then
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class was not copied: its room is reserved then.} other{{count} classes were not copied: their room is reserved then.}}'**
+  String sessionRoomCopyHeld(int count);
 
   /// #3630 the rooms and practitioners editors: sessionRoomEdit
   ///
   /// In en, this message translates to:
   /// **'Edit the room'**
   String get sessionRoomEdit;
+
+  /// a room held, for a reader who may not know by whom or what for
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get sessionRoomHoldTaken;
+
+  /// a reservation, or a free room in the sheet, that waits for an approval
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for an approval'**
+  String get sessionRoomHoldWaits;
+
+  /// the day page, one’s own: the heading over the rooms the reader holds this week
+  ///
+  /// In en, this message translates to:
+  /// **'My rooms this week'**
+  String get sessionRoomHoldsMine;
+
+  /// the day page and the planner: the heading over the rooms held that day
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms reserved'**
+  String get sessionRoomHoldsTitle;
 
   /// #3630 the rooms and practitioners editors: sessionRoomKind
   ///
@@ -67790,11 +67868,47 @@ abstract class AppLocalizations {
   /// **'Matched with the kind a service asks for; leave empty for any.'**
   String get sessionRoomKindHint;
 
+  /// the button that moves a room reservation, and the title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Move the reservation'**
+  String get sessionRoomMoveAction;
+
+  /// the button that moves the reservation
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get sessionRoomMoveSubmit;
+
+  /// moving a reservation that waits for an approval: whoever moves it does not decide it
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation waits for an approval. Once you move it, somebody else than you decides on it.'**
+  String get sessionRoomMoveWaits;
+
+  /// said once a reservation is moved
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is moved: {when}.'**
+  String sessionRoomMoved(String when);
+
+  /// said once a reservation is moved and waits for an approval
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is moved: {when}. Somebody else now decides on it.'**
+  String sessionRoomMovedWaits(String when);
+
   /// #3630 a room's name is unique among the rooms in use
   ///
   /// In en, this message translates to:
   /// **'Another room in use already has this name.'**
   String get sessionRoomNameTaken;
+
+  /// the sheet that reserves a room: no room was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room that is free.'**
+  String get sessionRoomNeeded;
 
   /// #3630 the rooms and practitioners editors: sessionRoomNew
   ///
@@ -67819,6 +67933,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
+
+  /// the button on a reservation for the sessions of the business: opens the class form inside it
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a class here'**
+  String get sessionRoomPlanClass;
+
+  /// under the button that plans a class in a reservation: who sees what until it is published
+  ///
+  /// In en, this message translates to:
+  /// **'It goes into the planner’s draft: customers see nothing until you publish it.'**
+  String get sessionRoomPlanClassHint;
+
+  /// a purpose of a room reservation: the sessions of the business, given by the practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions of the business'**
+  String get sessionRoomPurposeBusiness;
+
+  /// the sheet that reserves a room: nothing was chosen under the purpose
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the room is for.'**
+  String get sessionRoomPurposeNeeded;
+
+  /// a purpose of a room reservation that blocks the room for nobody, and what such a block is called in the planner
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning or maintenance'**
+  String get sessionRoomPurposeNotBookable;
+
+  /// a purpose of a room reservation: the practitioner’s own clients
+  ///
+  /// In en, this message translates to:
+  /// **'The practitioner’s own clients'**
+  String get sessionRoomPurposeOwnWork;
+
+  /// the sheet that reserves a room: the question what the room is for
+  ///
+  /// In en, this message translates to:
+  /// **'What is the room for?'**
+  String get sessionRoomPurposeTitle;
+
+  /// said once a reservation that waits for an approval was asked for
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for: {when}. The room is kept for you until it is decided.'**
+  String sessionRoomRequested(String when);
+
+  /// the button that opens the sheet to reserve a room, and the title of that sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a room'**
+  String get sessionRoomReserveAction;
+
+  /// the sheet that reserves a room: the label of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionRoomReserveDay;
+
+  /// before another reservation is sent: the one confirmed before, whose answer was lost, had been made
+  ///
+  /// In en, this message translates to:
+  /// **'Your reservation from before was made after all: {when}. Tap Reserve again if you want this one too.'**
+  String sessionRoomReserveEarlier(String when);
+
+  /// a room could not be reserved, moved or cancelled, for a reason the app has no words for
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed.'**
+  String get sessionRoomReserveFailed;
+
+  /// the button with the start of a room reservation; a tap changes it
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String sessionRoomReserveFrom(String time);
+
+  /// the sheet that reserves a room: what a reservation does
+  ///
+  /// In en, this message translates to:
+  /// **'While it is reserved, the room is taken: nobody else is given a class, an appointment or a booking there.'**
+  String get sessionRoomReserveLead;
+
+  /// no answer came to a reservation or a move: sending it again is safe
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Tap the button again: it is made only once.'**
+  String get sessionRoomReserveLost;
+
+  /// the sheet that reserves a room: the business has no room in use
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room yet: add one under Session rooms.'**
+  String get sessionRoomReserveNoRooms;
+
+  /// the sheet that reserves a room: the label of the note
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get sessionRoomReserveNote;
+
+  /// the sheet that reserves a room: who reads the note
+  ///
+  /// In en, this message translates to:
+  /// **'Read by the practitioner it is for and by whoever manages the services.'**
+  String get sessionRoomReserveNoteHelper;
+
+  /// the sheet that reserves a room: the heading over the rooms at the chosen time
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get sessionRoomReserveRooms;
+
+  /// the sheet that reserves a room: the rooms are listed once the purpose and the time are known
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the room is for and the time to see which rooms are free.'**
+  String get sessionRoomReserveRoomsLater;
+
+  /// the button that reserves the room
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get sessionRoomReserveSubmit;
+
+  /// the button with the end of a room reservation; a tap changes it
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String sessionRoomReserveUntil(String time);
+
+  /// said once a room is reserved
+  ///
+  /// In en, this message translates to:
+  /// **'The room is reserved: {when}.'**
+  String sessionRoomReserved(String when);
+
+  /// the sheet that reserves a room: the end is not after the start
+  ///
+  /// In en, this message translates to:
+  /// **'The end comes after the start.'**
+  String get sessionRoomTimesOrder;
 
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty
   ///

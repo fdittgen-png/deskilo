@@ -22,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
@@ -34,6 +35,7 @@ import '../routing/demo_routing_features.dart'
     show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
+import 'demo_room_reservations.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
@@ -148,6 +150,20 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
+  // the rooms reserved, beside the classes of the same timetable
+  sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomReservations(
+    caller: (ws) {
+      final held = ref.read(myPermissionsProvider);
+      return (
+        manages: held.contains(WorkspacePermission.manageServices),
+        reserves: held.contains(WorkspacePermission.reserveRooms),
+        practitionerId: demoPractitionerOf(ws, ref.read(myMemberProvider).value?.id),
+      );
+    },
+    now: money(ref).clock,
+    wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
+    classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
+  )),
   // #3639 -- the notices the Demo's person gets: every one, until they turn one off
   // the reference business sells session passes: the end of one is offered too
   sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
@@ -156,6 +172,14 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     final now = money(ref).clock();
     return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
   }),
+];
+
+/// The classes of [plan] that take a room of the business between [from] and [to]: one started up to a day before may
+/// still be going on.
+Future<List<RoomClass>> _demoRoomClasses(SessionPlanReader plan, String workspaceId, DateTime from, DateTime to) async => [
+  for (final s in await plan.sessions(workspaceId, from: from.subtract(_oneDay), to: to))
+    if (s.roomId case final roomId? when s.state != PlannedSessionState.cancelled && s.endsAt.isAfter(from))
+      (roomId: roomId, startsAt: s.startsAt, endsAt: s.endsAt, appointment: false, people: s.booked),
 ];
 
 class DemoSessionBooking implements SessionBookingPort {

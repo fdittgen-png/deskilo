@@ -43585,6 +43585,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRoomAdd => 'Aggiungi una sala';
 
   @override
+  String get sessionRoomCancelAction => 'Annulla la prenotazione';
+
+  @override
+  String sessionRoomCancelBody(String room, String when) {
+    return '$room, $when. La sala torna libera per tutti.';
+  }
+
+  @override
+  String get sessionRoomCancelKeep => 'Mantienila';
+
+  @override
+  String get sessionRoomCancelLost =>
+      'Non è arrivata nessuna risposta. La annulli di nuovo: nulla viene annullato due volte.';
+
+  @override
+  String get sessionRoomCancelTitle => 'Annullare questa prenotazione?';
+
+  @override
+  String get sessionRoomCancelled =>
+      'La prenotazione è annullata. La sala è di nuovo libera.';
+
+  @override
+  String sessionRoomCancelledLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'La prenotazione è annullata. $count sessioni previste in quell’orario restano nell’orario.',
+      one:
+          'La prenotazione è annullata. $count sessione prevista in quell’orario resta nell’orario.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomCapacity => 'Capienza';
 
   @override
@@ -43609,27 +43644,58 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashReserved(String when) {
+    return '$when, mentre la sala è prenotata';
+  }
+
+  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, durante $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Sposta o annulla ogni prenotazione, oppure la lezione.';
+      'Sposta o annulla ogni prenotazione, oppure la lezione o la prenotazione della sala con cui si sovrappone.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count prenotazioni si sovrappongono alle sue lezioni',
-      one: '1 prenotazione si sovrappone alle sue lezioni',
+      other:
+          '$count prenotazioni dello spazio si sovrappongono alle sue lezioni o prenotazioni',
+      one: '1 prenotazione dello spazio si sovrappone alle sue lezioni o prenotazioni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionRoomCopyHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lezioni non sono state copiate: la loro sala è prenotata in quell’orario.',
+      one:
+          '$count lezione non è stata copiata: la sua sala è prenotata in quell’orario.',
     );
     return '$_temp0';
   }
 
   @override
   String get sessionRoomEdit => 'Modifica la sala';
+
+  @override
+  String get sessionRoomHoldTaken => 'Occupata';
+
+  @override
+  String get sessionRoomHoldWaits => 'In attesa di approvazione';
+
+  @override
+  String get sessionRoomHoldsMine => 'Le mie sale questa settimana';
+
+  @override
+  String get sessionRoomHoldsTitle => 'Sale prenotate';
 
   @override
   String get sessionRoomKind => 'Tipo di sala';
@@ -43639,8 +43705,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.';
 
   @override
+  String get sessionRoomMoveAction => 'Sposta la prenotazione';
+
+  @override
+  String get sessionRoomMoveSubmit => 'Sposta';
+
+  @override
+  String get sessionRoomMoveWaits =>
+      'Questa prenotazione attende un’approvazione. Se la sposta, decide un’altra persona, non lei.';
+
+  @override
+  String sessionRoomMoved(String when) {
+    return 'La prenotazione è spostata: $when.';
+  }
+
+  @override
+  String sessionRoomMovedWaits(String when) {
+    return 'La prenotazione è spostata: $when. Ora decide un’altra persona.';
+  }
+
+  @override
   String get sessionRoomNameTaken =>
       'Un\'altra sala in uso ha già questo nome.';
+
+  @override
+  String get sessionRoomNeeded => 'Scelga una sala libera.';
 
   @override
   String get sessionRoomNew => 'Nuova sala';
@@ -43654,6 +43743,95 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionRoomPlaceNotice =>
       'Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
+
+  @override
+  String get sessionRoomPlanClass => 'Pianifica una lezione qui';
+
+  @override
+  String get sessionRoomPlanClassHint =>
+      'Va nella bozza del planning: i clienti non vedono nulla finché non la pubblica.';
+
+  @override
+  String get sessionRoomPurposeBusiness => 'Sessioni dell’attività';
+
+  @override
+  String get sessionRoomPurposeNeeded => 'Scelga a cosa serve la sala.';
+
+  @override
+  String get sessionRoomPurposeNotBookable => 'Pulizia o manutenzione';
+
+  @override
+  String get sessionRoomPurposeOwnWork => 'Clienti propri del professionista';
+
+  @override
+  String get sessionRoomPurposeTitle => 'A cosa serve la sala?';
+
+  @override
+  String sessionRoomRequested(String when) {
+    return 'Richiesta: $when. La sala resta riservata fino alla decisione.';
+  }
+
+  @override
+  String get sessionRoomReserveAction => 'Prenota una sala';
+
+  @override
+  String get sessionRoomReserveDay => 'Giorno';
+
+  @override
+  String sessionRoomReserveEarlier(String when) {
+    return 'La sua prenotazione precedente è stata fatta: $when. Tocchi di nuovo Prenota se vuole anche questa.';
+  }
+
+  @override
+  String get sessionRoomReserveFailed =>
+      'Non ha funzionato. Nulla è stato modificato.';
+
+  @override
+  String sessionRoomReserveFrom(String time) {
+    return 'Dalle $time';
+  }
+
+  @override
+  String get sessionRoomReserveLead =>
+      'Finché è prenotata, la sala è occupata: nessun altro vi riceve una lezione, un appuntamento o una prenotazione.';
+
+  @override
+  String get sessionRoomReserveLost =>
+      'Non è arrivata nessuna risposta. Tocchi di nuovo il pulsante: viene fatta una sola volta.';
+
+  @override
+  String get sessionRoomReserveNoRooms =>
+      'Non c’è ancora nessuna sala: ne aggiunga una in Sale delle sessioni.';
+
+  @override
+  String get sessionRoomReserveNote => 'Nota (facoltativa)';
+
+  @override
+  String get sessionRoomReserveNoteHelper =>
+      'La leggono il professionista a cui serve e chi gestisce i servizi.';
+
+  @override
+  String get sessionRoomReserveRooms => 'Sala';
+
+  @override
+  String get sessionRoomReserveRoomsLater =>
+      'Scelga a cosa serve la sala e l’orario per vedere le sale libere.';
+
+  @override
+  String get sessionRoomReserveSubmit => 'Prenota';
+
+  @override
+  String sessionRoomReserveUntil(String time) {
+    return 'Fino alle $time';
+  }
+
+  @override
+  String sessionRoomReserved(String when) {
+    return 'La sala è prenotata: $when.';
+  }
+
+  @override
+  String get sessionRoomTimesOrder => 'La fine viene dopo l’inizio.';
 
   @override
   String get sessionRoomsEmpty => 'Ancora nessuna sala.';

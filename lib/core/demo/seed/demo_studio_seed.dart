@@ -10,7 +10,7 @@ import '../data/workspace_repository.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_business_shell.dart';
-import 'demo_session_seed.dart' show demoStudioDaliaMemberId;
+import 'demo_session_seed.dart' show demoStudioDaliaMemberId, demoStudioEmilMemberId;
 
 /// The business as its owner set it up: British, in pounds, on London's clock, configured through its kind (#3641: the
 /// studio's profile, its sessions and passes), with its appointments and its classes on request on.
@@ -33,13 +33,15 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   ...demoKindProfile('studio'),
   'sessionAppointments': true, // #5348: the desk's appointments, handed over
   'sessionRequests': true, // Advanced inversions is joined on request
+  'sessionRoomReservations': true, // Emil and Dalia reserve its rooms
 });
 
 /// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer. #4352: Dalia, who
-/// teaches here, is a member too, the employee her engagement names.
+/// teaches here, is a member too, the employee her engagement names; and so is Emil, who reserves a room for himself.
 void seedStudioPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(
   space,
   demoStudioSpaceId,
   DemoPersona.owner.person,
-  const [('brighton-customer-hughes', 'Ellie Hughes'), (demoStudioDaliaMemberId, 'Dalia Okafor')],
+  const [('brighton-customer-hughes', 'Ellie Hughes'), (demoStudioDaliaMemberId, 'Dalia Okafor'),
+    (demoStudioEmilMemberId, 'Emil Brandt')],
 );

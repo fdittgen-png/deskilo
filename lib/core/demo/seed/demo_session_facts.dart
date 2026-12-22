@@ -35,6 +35,13 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
 /// #4352 -- the member Dalia is in Studio Brighton, whom her engagement as an employee names.
 const demoStudioDaliaMemberId = 'brighton-teacher-dalia';
 
+/// The member Emil is in Studio Brighton: who reserves the Treatment room for his own clients.
+const demoStudioEmilMemberId = 'brighton-teacher-emil';
+
+/// Studio Brighton's two rooms: where its classes are given, and where Emil gives his massages.
+const demoStudioARoomId = 'demo-studio-room-a';
+const demoTreatmentRoomId = 'demo-studio-room-treatment';
+
 /// #4352 -- the supplier Emil's own studio is, whom his engagement as an independent contractor names.
 const demoStudioEmilSupplier = Supplier(
   id: 'demo-studio-supplier-emil',
