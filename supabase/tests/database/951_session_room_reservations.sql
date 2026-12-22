@@ -5,13 +5,14 @@
 -- A reservation takes the room from every class, appointment, reservation and booking of its place, half-open and with
 -- buffers of its own; inside one held for the business its practitioner gives their own sessions, inside one for their
 -- own work nobody does. The hours are wall times on the days the clocks change. An approval holds the room while it
--- waits; accepted it stands, refused or unanswered it frees the room. Moving is judged like reserving, and moving and
+-- waits; accepted it stands, refused or unanswered it frees the room.
+-- Whoever asks for it, by reserving or by moving, does not decide it, and whom the room is for reads the decision. Moving is judged like reserving, and moving and
 -- cancelling are refused while people are booked, and too late for the practitioner. The same request id answers again.
 -- Nobody writes the table directly; whoever may only see the room reads that it is taken, not for whom. An assistant is
 -- refused the commands and reserves for its person through reserve_room, once the person confirmed it. With the feature
 -- off nobody reserves, and what is reserved still holds and can be cancelled. Rolled back.
 begin;
-select plan(121);
+select plan(132);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -126,6 +127,14 @@ begin
   perform set_config('request.jwt.claims', '', true);
   return v;
 end $f$;
+-- person [p_who] answers the approval asked under request [p_req], and what they read of its decision
+create function pg_temp.answer(p_who int, p_req int, p_accept boolean) returns text language sql as $f$
+  select pg_temp.run_as(p_who, format('select public.respond_to_event(%L, %L)::text',
+    (select e.id from public.events e where e.payload ->> 'request_id' = pg_temp.u(p_req)::text), p_accept))
+$f$;
+create function pg_temp.outcome(p_who int, p_req int) returns text language sql as $f$
+  select pg_temp.run_as(p_who, format('select max(e.status) from public.events e where e.payload ->> %L = %L', 'request_id', pg_temp.u(p_req)))
+$f$;
 create function pg_temp.state_of(p_req int) returns text language sql as $f$
   select state || coalesce(' ' || state_reason, '') from public.session_room_reservations where id = pg_temp.rid(p_req)
 $f$;
@@ -133,13 +142,14 @@ grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rooms9511-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 5) n;
+       '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Studio Rooms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
    '{"mcpAccess": true, "services": true, "sessions": true, "sessionRoomReservations": true}', '{"member": ["makeReservations", "reserveRooms"]}');
--- 201 the owner; 202 Emil and 203 Dalia practise; 204 Carl is a member who practises nothing; user 5 is a stranger
+-- 201 the owner; 202 Emil and 203 Dalia practise; 204 Carl is a member who practises nothing; user 5 is a stranger;
+-- 206 Ada, an administrator, validates beside the owner
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
-select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 4) n;
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n in (1, 6), 'active', '2026-01-01' from unnest(array[1, 2, 3, 4, 6]) n;
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
   (pg_temp.u(301), pg_temp.u(101), 'Yoga', 0, 60, 'class', 6, 'on_site'),
   (pg_temp.u(302), pg_temp.u(101), 'Massage', 0, 60, 'appointment', 1, 'on_site');
@@ -375,10 +385,29 @@ select is(pg_temp.f(pg_temp.reserve(2, 9133, 403, 'own_work', 24, '09:00', '10:0
   'whoever manages the services moves a request without deciding it');
 select is((select string_agg(status, ',' order by status) from public.events
             where payload ->> 'request_id' in (pg_temp.u(9133)::text, pg_temp.u(9134)::text)), 'expired,pending', 'and only its new time is put to the validators');
-select unlike(pg_temp.run_as(1, format('select public.respond_to_event(e.id, true)::text from public.events e where e.payload ->> %L = %L',
-            'request_id', pg_temp.u(9134))), 'ERR%', 'the owner accepts it');
+select is((select actor_member_id || '/' || subject_member_id from public.events where payload ->> 'request_id' = pg_temp.u(9134)::text),
+  pg_temp.u(201) || '/' || pg_temp.u(202), 'the owner is the one who asks now, for Emil');
+select is(split_part(pg_temp.answer(1, 9134, true), ' ', 2) || '/' || pg_temp.state_of(9133), 'DKN01/requested',
+  'the owner, who moved it, does not accept it');
+select is(split_part(pg_temp.answer(2, 9134, true), ' ', 2) || '/' || pg_temp.state_of(9133), 'DKN01/requested', 'nor does Emil, whom it is for');
+select unlike(pg_temp.answer(6, 9134, true), 'ERR%', 'Ada, another validator, does');
+select is(pg_temp.outcome(2, 9134) || '/' || pg_temp.outcome(3, 9134), 'confirmed/null',
+  'Emil reads the decision on his reservation, whoever moved it; Dalia does not');
 select is(pg_temp.state_of(9133) || '/' || pg_temp.f(pg_temp.move(2, 9135, 9133, 24, '11:00', '12:00'), 'state'), 'reserved/requested',
   'once accepted, a move by Emil asks again');
+select unlike(pg_temp.answer(1, 9135, false), 'ERR%', 'which the owner decides, not having asked for it');
+select is(pg_temp.outcome(2, 9135) || '/' || pg_temp.state_of(9133), 'rejected/cancelled declined', 'Emil reads that it is refused');
+select is(pg_temp.f(pg_temp.reserve(1, 9140, 403, 'own_work', 23, '09:00', '10:00', 501), 'state') || '/'
+          || (select count(*) from public.events where payload ->> 'request_id' = pg_temp.u(9140)::text), 'reserved/0',
+  'what the owner reserves for Emil needs no approval and puts none to anybody');
+-- were it to wait for one, it would not be the owner's to give
+update public.session_room_reservations set state = 'requested' where id = pg_temp.rid(9140);
+select lives_ok(format('select public.session_room_reservation_ask(%L, %L, %L)', pg_temp.rid(9140), pg_temp.u(9141), pg_temp.u(201)),
+  'a request the owner makes for Emil');
+select is(split_part(pg_temp.answer(1, 9141, true), ' ', 2) || '/' || pg_temp.state_of(9140), 'DKN01/requested',
+  'is not accepted by the owner, who asked');
+select unlike(pg_temp.answer(6, 9141, true), 'ERR%', 'another validator accepts it');
+select is(pg_temp.outcome(2, 9141) || '/' || pg_temp.state_of(9140), 'confirmed/reserved', 'and Emil reads that he has the room');
 
 -- ── cancelling ────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.f(pg_temp.cancel(3, 9070, 9001), 'x'), 'DKO17 unknown', 'another practitioner''s reservation is not hers to cancel');

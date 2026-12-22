@@ -68,7 +68,7 @@ begin
           p_starts_at, p_ends_at, p_buffer_before, p_buffer_after, v_span, v_note, v_me)
   returning * into v_r;
   if v_waits then
-    perform public.session_room_reservation_ask(v_r.id, p_request_id);
+    perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;
   return public.session_request_end(p_workspace_id, p_request_id, public.session_room_reservation_answer(v_r.id));
 end;

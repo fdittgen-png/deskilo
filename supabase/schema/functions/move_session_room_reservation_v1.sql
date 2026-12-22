@@ -55,7 +55,7 @@ begin
   -- nobody decides on the time it left; untied first, so that this does not cancel the reservation
   update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';
   if v_waits then
-    perform public.session_room_reservation_ask(v_r.id, p_request_id);
+    perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;
   return public.session_request_end(p_workspace_id, p_request_id, public.session_room_reservation_answer(v_r.id));
 end;

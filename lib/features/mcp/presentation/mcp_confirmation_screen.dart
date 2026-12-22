@@ -309,7 +309,10 @@ String _roomReservation(AppLocalizations l10n, AppFormat format, Map<String, Obj
   String at(DateTime wall) => '${format.calendarDay(wall)} ${format.wallTime(wall)}';
   return [
     if (starts != null && ends != null)
-      DateUtils.isSameDay(starts, ends) ? '${at(starts)}–${format.wallTime(ends)}' : '${at(starts)} – ${at(ends)}',
+      if (DateUtils.isSameDay(starts, ends))
+        '${at(starts)}–${format.wallTime(ends)}'
+      else
+        '${at(starts)} – ${at(ends)}',
     if (target['purpose'] == _purposeBusiness) l10n.mcpConfirmRoomForBusiness,
     if (target['purpose'] == _purposeOwnWork) l10n.mcpConfirmRoomOwnWork,
     if ('${target['note'] ?? ''}'.isNotEmpty) '${target['note']}',

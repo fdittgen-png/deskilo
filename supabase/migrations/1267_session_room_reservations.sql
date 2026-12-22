@@ -25,7 +25,8 @@
 --     cancelling, and approval. The opening and its times bind own work only; the others bind both purposes.
 --   * Approval is a validation domain of its own (session_room_reservation). The room is held while the request waits;
 --     refused or unanswered, the reservation is cancelled with that as its reason and the room is free again. No session
---     is given inside a reservation that still waits.
+--     is given inside a reservation that still waits. Whoever asks, by reserving or by moving, does not decide; whom the
+--     room is for reads the decision.
 --   * Moving and cancelling are refused while people are booked in a session inside, and say how many. Sessions inside
 --     that nobody has booked stay on the timetable, holding the room themselves: nothing cascades.
 --   * A weekly class that meets a reservation made before its session exists is skipped that week and reported, as it is
@@ -263,6 +264,7 @@ revoke execute on function public.session_room_takers(uuid, uuid, tstzrange, uui
 -- Whether [p_room_id] is held over [p_span]: the one answer to "is this room taken", read from what session_room_takers
 -- names, with the same arguments.
 drop function if exists public.session_room_taken(uuid, uuid, tstzrange, uuid);
+-- restates 1263
 create or replace function public.session_room_taken(
   p_workspace_id uuid, p_room_id uuid, p_span tstzrange, p_except uuid default null, p_practitioner_id uuid default null,
   p_time tstzrange default null)
@@ -439,7 +441,7 @@ begin
     $n$                                and not public.session_room_taken(p_workspace_id, r.id, v_occ, null, p.id,
                                                                      tstzrange(w.instant, v_end, '[)'))$n$);
   if v_def is null then
-    raise exception '1267: session_free_times_core anchor is not found exactly once' using errcode = 'P0001';
+    raise exception 'session_free_times_core anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -453,7 +455,7 @@ $o$,
               case when v_detail = 'room_reserved' then 'room_reserved' else 'room_place_booked' end);
 $n$);
   if v_def is null then
-    raise exception '1267: session_generate anchor is not found exactly once' using errcode = 'P0001';
+    raise exception 'session_generate anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -628,16 +630,21 @@ end;
 $fn$;
 revoke execute on function public.session_room_reservation_free(uuid, uuid, tstzrange, uuid) from public, anon, authenticated;
 
--- Puts reservation [p_id] to the validators and ties it to its request; the room stays held meanwhile.
-create or replace function public.session_room_reservation_ask(p_id uuid, p_request_id uuid)
+-- Puts reservation [p_id] to the validators and ties it to its request; the room stays held meanwhile. [p_asker_id] is the
+-- member who asks now: the one who reserves, or who moves it. They never decide on what they ask. The event is about
+-- whom the room is for, who so reads the decision whoever asked; about the asker when that practitioner has no account.
+create or replace function public.session_room_reservation_ask(p_id uuid, p_request_id uuid, p_asker_id uuid)
 returns void language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_r public.session_room_reservations;
+  v_for uuid;
   v_event uuid;
 begin
   select * into v_r from public.session_room_reservations x where x.id = p_id;
+  select p.member_id into v_for from public.session_practitioners p
+   where p.workspace_id = v_r.workspace_id and p.id = v_r.practitioner_id;
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
-  values (v_r.workspace_id, 'session_room_reservation', 'submitted', v_r.reserved_by, v_r.reserved_by,
+  values (v_r.workspace_id, 'session_room_reservation', 'submitted', p_asker_id, coalesce(v_for, p_asker_id),
           jsonb_strip_nulls(jsonb_build_object('room_id', v_r.room_id,
             'room', (select r.name from public.session_rooms r where r.id = v_r.room_id), 'purpose', v_r.purpose,
             'starts_at', v_r.starts_at, 'ends_at', v_r.ends_at, 'note', v_r.note, 'request_id', p_request_id)),
@@ -646,7 +653,7 @@ begin
   update public.session_room_reservations set event_id = v_event where id = p_id;
 end;
 $fn$;
-revoke execute on function public.session_room_reservation_ask(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.session_room_reservation_ask(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- Reserves a room for the person signed in, whoever calls it: the app's command and, once the person confirmed it, the
 -- assistant's operation. The right is asked first, before any replay: a person who lost it learns nothing from a request
@@ -717,7 +724,7 @@ begin
           p_starts_at, p_ends_at, p_buffer_before, p_buffer_after, v_span, v_note, v_me)
   returning * into v_r;
   if v_waits then
-    perform public.session_room_reservation_ask(v_r.id, p_request_id);
+    perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;
   return public.session_request_end(p_workspace_id, p_request_id, public.session_room_reservation_answer(v_r.id));
 end;
@@ -886,7 +893,7 @@ begin
   -- nobody decides on the time it left; untied first, so that this does not cancel the reservation
   update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';
   if v_waits then
-    perform public.session_room_reservation_ask(v_r.id, p_request_id);
+    perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;
   return public.session_request_end(p_workspace_id, p_request_id, public.session_room_reservation_answer(v_r.id));
 end;

@@ -43,7 +43,7 @@ Future<void> _pumpScreen(
   await pumpApp(
     tester,
     FeaturesScreen(assessments: assessments ?? featureAssessments),
-    size: const Size(800, 35600), // the list grows with the features (#4369, #4561, #3633, #4371, #4621, #4731, #4735): the tail must be built
+    size: const Size(800, 35800), // the list grows with the features (#4369, #4561, #3633, #4371, #4621, #4731, #4735): the tail must be built
     overrides: standardTestOverrides(
       workspace: FakeWorkspaceRepository.withWorkspace(
         featureFlags: featureFlags,
