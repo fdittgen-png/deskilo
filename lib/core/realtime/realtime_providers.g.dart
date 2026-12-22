@@ -8,13 +8,26 @@ part of 'realtime_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The feed of the selected workspace, on its own installation's client.
+///
+/// A refused client gets a silent feed: a channel asked of it would only
+/// throw, and the shell would hold a failed feed instead of a quiet one.
 
 @ProviderFor(realtimeSync)
 final realtimeSyncProvider = RealtimeSyncProvider._();
 
+/// The feed of the selected workspace, on its own installation's client.
+///
+/// A refused client gets a silent feed: a channel asked of it would only
+/// throw, and the shell would hold a failed feed instead of a quiet one.
+
 final class RealtimeSyncProvider
     extends $FunctionalProvider<RealtimeSync, RealtimeSync, RealtimeSync>
     with $Provider<RealtimeSync> {
+  /// The feed of the selected workspace, on its own installation's client.
+  ///
+  /// A refused client gets a silent feed: a channel asked of it would only
+  /// throw, and the shell would hold a failed feed instead of a quiet one.
   RealtimeSyncProvider._()
     : super(
         from: null,
@@ -48,7 +61,7 @@ final class RealtimeSyncProvider
   }
 }
 
-String _$realtimeSyncHash() => r'28506283d0993cd2e85a83ccf4fef9583c8303b1';
+String _$realtimeSyncHash() => r'b6f4d5c44578821086b2b6caa70b85d4c264a963';
 
 /// #2564 O5 — the account target's feed, on the personal home's client.
 

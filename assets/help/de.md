@@ -7409,6 +7409,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**.
+- **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
 
 **Siehe auch:** [Mahnungen teilen](help:user.invoicing.reminders) · [Eine eingegangene Zahlung zuordnen](help:user.invoicing.payments)
 

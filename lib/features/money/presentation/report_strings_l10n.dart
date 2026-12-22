@@ -60,6 +60,16 @@ ReportStrings reportStringsOf(
     termsDiscount: (pct, days) => l10n.paymentTermsClauseDiscount(pct, days),
     termsLatePenalty: l10n.paymentTermsClauseLatePenalty,
     termsRecovery: l10n.paymentTermsClauseRecovery,
+    taxRuleIssuing: l10n.invoiceTaxRuleIssuing,
+    taxRuleRate: l10n.invoiceTaxRuleRate,
+    // Four whole sentences rather than joined pieces: the order of the days
+    // belongs to each language.
+    taxRuleRead: (rule, from, on, {required ofCorrected}) => switch ((from.isEmpty, ofCorrected)) {
+      (false, false) => l10n.invoiceTaxRuleVersion(rule, from, on),
+      (true, false) => l10n.invoiceTaxRuleFirstVersion(rule, on),
+      (false, true) => l10n.invoiceTaxRuleVersionCorrected(rule, from, on),
+      (true, true) => l10n.invoiceTaxRuleFirstVersionCorrected(rule, on),
+    },
     percentText: (pct) => ratePercentText(pct, locale: formatLocale),
     moneyText: (minor, currency) =>
         documentMoneyFormat(currency, locale: formatLocale).formatMinor(minor),
