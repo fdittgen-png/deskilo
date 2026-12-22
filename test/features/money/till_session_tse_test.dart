@@ -9,6 +9,8 @@ import 'package:deskilo/features/money/domain/till_sale_cancel.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/until_true.dart';
+
 /// A server pricing every line at 1.00 and selling for cash; the sales let go are kept.
 class _Port implements TillPort, TillSaleCancelPort {
   final emptiedSales = <String>[];
@@ -58,7 +60,7 @@ void main() {
     final s = _session(port);
     await s.add(itemId: 'bread', name: 'Bread', unit: 'piece');
     await s.remove(0);
-    await pumpEventQueue();
+    await untilTrue(() => port.emptiedSales.isNotEmpty, reason: 'the sale was never let go');
     expect(port.emptiedSales, ['r-1']);
     await s.add(itemId: 'bread', name: 'Bread', unit: 'piece');
     expect(s.state.value.draft?.receiptId, 'r-2', reason: 'the next line starts a sale of its own');
@@ -69,7 +71,7 @@ void main() {
     final s = _session(port);
     await s.add(itemId: 'bread', name: 'Bread', unit: 'piece');
     s.next();
-    await pumpEventQueue();
+    await untilTrue(() => port.emptiedSales.isNotEmpty, reason: 'the sale was never let go');
     expect(port.emptiedSales, ['r-1']);
   });
 

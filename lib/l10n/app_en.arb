@@ -15049,6 +15049,31 @@
       }
     }
   },
+  "customerSupplierLink": "Link to a supplier",
+  "@customerSupplierLink": {
+    "description": "the billing customer record: the button that links the customer to a supplier"
+  },
+  "customerSupplierOwed": "You owe this supplier: {amount}",
+  "@customerSupplierOwed": {
+    "description": "the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerSupplierPickTitle": "Which supplier is this customer?",
+  "@customerSupplierPickTitle": {
+    "description": "the billing customer record: the title of the choice of supplier"
+  },
+  "customerSupplierQuestion": "Is this customer also one of your suppliers?",
+  "@customerSupplierQuestion": {
+    "description": "the billing customer record: asks whether the customer is also a supplier"
+  },
+  "customerSupplierSuggested": "Same name as the customer",
+  "@customerSupplierSuggested": {
+    "description": "the billing customer record: why a supplier is offered first"
+  },
   "dashboardTrendDown": "Down",
   "@dashboardTrendDown": {
     "description": "Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with."
@@ -67581,13 +67606,26 @@
   "@supplierPartyChanged": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
+  "supplierPartyCustomerTag": "Billing customer",
+  "@supplierPartyCustomerTag": {
+    "description": "the choice of whom a supplier is: the row is a billing customer, not a member"
+  },
   "supplierPartyFailed": "The link could not be changed. Try again.",
   "@supplierPartyFailed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyGone": "This supplier or member is no longer here.",
+  "supplierPartyGone": "This supplier, member or customer is no longer here.",
   "@supplierPartyGone": {
     "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyIsCustomer": "Also a billing customer: {name}",
+  "@supplierPartyIsCustomer": {
+    "description": "the supplier record: the billing customer it also is",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "supplierPartyIsMember": "Also a member: {name}",
   "@supplierPartyIsMember": {
@@ -67596,7 +67634,7 @@
       "name": {}
     }
   },
-  "supplierPartyLink": "Link to a member",
+  "supplierPartyLink": "Link to a member or customer",
   "@supplierPartyLink": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
@@ -67608,15 +67646,15 @@
   "@supplierPartyNoNetting": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyNotAllowed": "Linking a supplier to a member needs the purchases and billing customers rights.",
+  "supplierPartyNotAllowed": "Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.",
   "@supplierPartyNotAllowed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyPickTitle": "Which member is this supplier?",
+  "supplierPartyPickTitle": "Which member or billing customer is this supplier?",
   "@supplierPartyPickTitle": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyQuestion": "Is this supplier also one of your members?",
+  "supplierPartyQuestion": "Is this supplier also one of your members or billing customers?",
   "@supplierPartyQuestion": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
