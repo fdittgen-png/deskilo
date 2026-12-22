@@ -9,7 +9,7 @@
 -- by the spelling the server gives back, answers as the server's own list does, and leaves the session's zone alone.
 -- Rolled back.
 begin;
-select plan(46);
+select plan(48);
 
 -- ── the bodies as they stood: only the names of the copies differ ──
 create function pg_temp.old_feature_raw(p_flags jsonb, p_key text)
@@ -248,6 +248,9 @@ select is(public.feature_effective_in('{"noSuchFeature": true}'::jsonb, 'noSuchF
 select is(public.feature_effective_in('{"moneyTab": "false"}'::jsonb, 'moneyTab'), true, 'a value that is not true or false counts as not chosen');
 select is(public.feature_effective_in('{"probeGone": true}'::jsonb, 'probeOrphan'), true, 'a parent without a row follows what is stored for it');
 select is(public.feature_effective_in('{}'::jsonb, 'probeOrphan'), false, 'and is off when nothing is');
+select is(public.feature_effective_in('{}'::jsonb, null), false, 'no key names no feature: off');
+select is((select bool_or(coalesce(public.feature_effective(w.id, null), true)) from public.workspaces w), false,
+  'and off in every business');
 
 -- ── a circle and a chain that is too long ──
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeLoopA')$$),
