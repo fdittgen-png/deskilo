@@ -48,6 +48,7 @@ import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
 import '../period_label.dart';
+import '../screens/money_view_data.dart';
 import '../widgets/e_invoice_sheet.dart';
 import '../widgets/einvoice_gaps_warning.dart';
 import '../widgets/seller_facts_sheet.dart';
@@ -191,7 +192,9 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   /// The facts the short sheet can ask are entered here, over the flow; the others on their own page.
   Future<void> _fixBusiness(List<String> missing) async {
-    await (sellerFactsCanAnswer(missing) ? showSellerFactsSheet(context, ref, missing) : widget.onFixBusiness());
+    await (sellerFactsCanAnswer(missing)
+        ? showSellerFactsSheet(context, MoneyViewData.storedSeller(ref), missing)
+        : widget.onFixBusiness());
     if (mounted) await _read([for (final e in widget.entries) e.memberId]);
   }
 

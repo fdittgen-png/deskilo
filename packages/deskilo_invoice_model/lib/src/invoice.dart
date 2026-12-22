@@ -243,7 +243,7 @@ sealed class InvoiceParty with _$InvoiceParty {
     endpointId: JsonReader.of(json).stringOr('endpoint_id'),
     endpointScheme: JsonReader.of(json).stringOr('endpoint_scheme'),
     subdivision: JsonReader.of(json).stringOr('subdivision'),
-    taxRepresentative: taxRepresentativeFromSnapshot(json['tax_representative']),
+    taxRepresentative: taxRepresentativeFromSnapshot(JsonReader.of(json).objectOrNull('tax_representative')),
   );
 }
 

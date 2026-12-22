@@ -45,7 +45,7 @@ SellerFactsWay sellerFactsWayOf(
   return (
     label: l10n.sellerFactsEnter,
     open: () async {
-      if (await showSellerFactsSheet(context, ref, missing)) onFilled();
+      if (await showSellerFactsSheet(context, MoneyViewData.storedSeller(ref), missing)) onFilled();
     },
     note: null,
   );

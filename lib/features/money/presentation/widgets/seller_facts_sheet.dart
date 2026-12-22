@@ -19,9 +19,9 @@ import 'legal_identity_sections.dart';
 import 'usual_vat_rates.dart';
 import 'vat_answer_fields.dart';
 
-/// Opens the sheet over the business's [missing] facts; true when they were saved.
-Future<bool> showSellerFactsSheet(BuildContext context, WidgetRef ref, List<String> missing) async {
-  final seller = MoneyViewData.storedSeller(ref);
+/// Opens the sheet over the [missing] facts of [seller], the business as stored; true when they were saved. Without a
+/// seller (no workspace is loaded) there is nothing to ask.
+Future<bool> showSellerFactsSheet(BuildContext context, StoredSeller? seller, List<String> missing) async {
   if (seller == null) return false;
   final l10n = context.l10n;
   final form = _SellerFactsForm(seller, missing);

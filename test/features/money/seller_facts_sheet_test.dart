@@ -4,6 +4,7 @@
 // missing, refuses an empty required field under it, saves with everything else unchanged, keeps what was typed when
 // the save fails, and is not offered to a person who may not change the business.
 import 'package:deskilo/features/money/domain/invoice_issue_readiness.dart';
+import 'package:deskilo/features/money/presentation/screens/money_view_data.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_banner.dart';
 import 'package:deskilo/features/money/presentation/widgets/master_data_pickers.dart';
 import 'package:deskilo/features/money/presentation/widgets/seller_facts_sheet.dart';
@@ -232,7 +233,8 @@ void main() {
             // a document's form holds its workspace long before anything is refused
             ref.watch(currentWorkspaceProvider);
             return TextButton(
-              onPressed: () async => saved = await showSellerFactsSheet(context, ref, const ['seller_address']),
+              onPressed: () async =>
+                  saved = await showSellerFactsSheet(context, MoneyViewData.storedSeller(ref), const ['seller_address']),
               child: const Text('open'),
             );
           },
