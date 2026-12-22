@@ -13196,6 +13196,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "La situación de la empresa respecto al IVA: abra la identidad legal y elija una de las tres respuestas",
   "invoiceMissingSellerRegion": "La región de la dirección de la empresa: la provincia en Italia, el distrito en Rumanía, el estado o la provincia de un vendedor en Estados Unidos o Canadá — indíquela en la identidad legal, en «Dirección de facturación electrónica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -15631,7 +15632,7 @@
   "ledgerCategoryExpense": "Reembolso de gasto",
   "ledgerCategoryOverage": "Exceso",
   "ledgerCategorySubscription": "Suscripción",
-  "legalIdentityAssociationRegime": "Una asociación sin actividad lucrativa no está sujeta al IVA: elija «Fuera del ámbito del IVA», no «Exento». El régimen de exención exige un número de IVA que no tiene, y la factura electrónica sería rechazada. Fuera del ámbito, su número de registro identifica a la asociación.",
+  "legalIdentityAssociationRegime": "Una asociación sin actividad lucrativa no está sujeta al IVA: elija «Nuestra actividad está fuera del IVA (asociación, organismo público)», no «Exento». El régimen de exención exige un número de IVA que no tiene, y la factura electrónica sería rechazada. Fuera del ámbito, su número de registro identifica a la asociación.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15639,12 +15640,9 @@
   "legalIdentityExemptionReason": "Motivo por el que no se cobra IVA",
   "legalIdentityIntro": "Lo que una factura electrónica EN 16931 debe indicar sobre usted. Las facturas ya emitidas conservan la identidad con la que se firmaron.",
   "legalIdentityLegalId": "Número de registro",
+  "legalIdentityLegalIdNamed": "Número de registro de la empresa ({name})",
   "legalIdentityPostalCode": "Código postal",
-  "legalIdentityRegime": "Régimen de IVA",
-  "legalIdentityRegimeExempt": "Exento de IVA (régimen de franquicia)",
-  "legalIdentityRegimeHint": "El régimen decide qué número exige la norma: un número de registro fuera del ámbito del IVA, un número de IVA si está exento.",
   "legalIdentityRegimeNotSubject": "Fuera del ámbito del IVA",
-  "legalIdentityRegimeVatRegistered": "Sujeto a IVA (cobra IVA)",
   "legalIdentitySaved": "Identidad legal guardada.",
   "legalIdentitySubtitle": "Régimen de IVA, identificadores y las condiciones de pago por defecto del espacio",
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
@@ -32772,6 +32770,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Cobramos IVA",
+  "vatAnswerOtherText": "Usar otro texto",
+  "vatAnswerOutside": "Nuestra actividad está fuera del IVA (asociación, organismo público)",
+  "vatAnswerPrints": "Sin IVA, sus facturas indican: {text}",
+  "vatAnswerQuestion": "¿Cobra IVA?",
+  "vatAnswerSmall": "Estamos por debajo del límite de las pequeñas empresas",
   "vatChangeByLaw": "Cambio por ley",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"

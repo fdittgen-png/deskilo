@@ -23491,6 +23491,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The business\'s QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)';
 
   @override
+  String get invoiceMissingSellerRegime =>
+      'How the business stands towards VAT: open the legal identity and choose one of the three answers';
+
+  @override
   String get invoiceMissingSellerRegion =>
       'The region of the business\'s address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”';
 
@@ -26739,7 +26743,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
+      'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
 
   @override
   String get legalIdentityCity => 'City';
@@ -26755,23 +26759,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalIdentityLegalId => 'Company registration number';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Company registration number ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Post code';
 
   @override
-  String get legalIdentityRegime => 'VAT regime';
-
-  @override
-  String get legalIdentityRegimeExempt => 'VAT-exempt (small-business scheme)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Outside the scope of VAT';
-
-  @override
-  String get legalIdentityRegimeVatRegistered => 'VAT-registered (charges VAT)';
 
   @override
   String get legalIdentitySaved => 'Legal identity saved.';
@@ -58536,6 +58532,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Tax';
+
+  @override
+  String get vatAnswerCharges => 'We charge VAT';
+
+  @override
+  String get vatAnswerOtherText => 'Use another text';
+
+  @override
+  String get vatAnswerOutside =>
+      'Our activity is outside VAT (association, public body)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Without VAT, your invoices print: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Do you charge VAT?';
+
+  @override
+  String get vatAnswerSmall => 'We are below the limit for small businesses';
 
   @override
   String get vatChangeByLaw => 'Change by law';

@@ -86,7 +86,7 @@ void main() {
       'Amtsgericht Berlin HRB 4711',
     );
     expect(_field(tester, 'legal-identity-city'), 'Berlin');
-    expect(find.byKey(const ValueKey('setup-legal-legal-id')), findsNothing);
+    expect(_field(tester, 'setup-legal-legal-id'), 'HRB 4711');
 
     // The header band as the invoice prints it: name, form, address, VAT.
     expect(_inPreview(find.text('Test Space')), findsWidgets);
@@ -142,9 +142,9 @@ void main() {
     await _pump(tester, repo);
     await tester.tap(find.byKey(const ValueKey('setup-legal-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Outside the scope of VAT').last);
+    await tester.tap(find.text('Our activity is outside VAT (association, public body)').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('setup-legal-vat-id')), findsNothing);
+    expect(_field(tester, 'setup-legal-vat-id'), 'DE123456789');
     expect(_field(tester, 'setup-legal-legal-id'), 'HRB 4711');
     expect(repo.workspaces.first.vatRegime, 'vat_registered');
 
@@ -153,7 +153,7 @@ void main() {
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('lock-confirm-body'))).data,
       'Every invoice keeps the VAT regime it is issued with, for good: '
-      '“Outside the scope of VAT” applies from the next invoice on, and '
+      '“Our activity is outside VAT (association, public body)” applies from the next invoice on, and '
       'invoices already issued do not change.',
     );
     await tester.tap(find.byKey(const ValueKey('lock-confirm-cancel')));

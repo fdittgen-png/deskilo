@@ -119,5 +119,21 @@
   "invoiceMissingSellerQstNumber": "The business's QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)",
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
-  }
+  },
+  "vatAnswerPrints": "Without VAT, your invoices print: {text}",
+  "@vatAnswerPrints": {"description": "The question about VAT on the legal identity form: vatAnswerPrints", "placeholders": {"text": {"type": "String"}}},
+  "vatAnswerOtherText": "Use another text",
+  "@vatAnswerOtherText": {"description": "The question about VAT on the legal identity form: vatAnswerOtherText"},
+  "legalIdentityLegalIdNamed": "Company registration number ({name})",
+  "@legalIdentityLegalIdNamed": {"description": "The question about VAT on the legal identity form: legalIdentityLegalIdNamed", "placeholders": {"name": {"type": "String"}}},
+  "invoiceMissingSellerRegime": "How the business stands towards VAT: open the legal identity and choose one of the three answers",
+  "@invoiceMissingSellerRegime": {"description": "The question about VAT on the legal identity form: invoiceMissingSellerRegime"},
+  "vatAnswerQuestion": "Do you charge VAT?",
+  "@vatAnswerQuestion": {"description": "The question about VAT on the legal identity form: vatAnswerQuestion"},
+  "vatAnswerOutside": "Our activity is outside VAT (association, public body)",
+  "@vatAnswerOutside": {"description": "The question about VAT on the legal identity form: vatAnswerOutside"},
+  "vatAnswerSmall": "We are below the limit for small businesses",
+  "@vatAnswerSmall": {"description": "The question about VAT on the legal identity form: vatAnswerSmall"},
+  "vatAnswerCharges": "We charge VAT",
+  "@vatAnswerCharges": {"description": "The question about VAT on the legal identity form: vatAnswerCharges"}
 }

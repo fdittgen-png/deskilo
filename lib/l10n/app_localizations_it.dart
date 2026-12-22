@@ -23698,6 +23698,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il numero di registrazione QST dell\'attività, di Revenu Québec, nel formato 1234567890 TQ0001, nell\'identità legale (la fattura applica la QST)';
 
   @override
+  String get invoiceMissingSellerRegime =>
+      'La posizione dell’impresa rispetto all’IVA: aprite l’identità legale e scegliete una delle tre risposte';
+
+  @override
   String get invoiceMissingSellerRegion =>
       'La regione dell\'indirizzo dell\'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell\'identità legale, in «Indirizzo di fatturazione elettronica»';
 
@@ -26968,7 +26972,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Un\'associazione senza attività commerciale non è soggetta a IVA: scelga «Fuori campo IVA», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l\'associazione.';
+      'Un\'associazione senza attività commerciale non è soggetta a IVA: scelga «La nostra attività è fuori campo IVA (associazione, ente pubblico)», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l\'associazione.';
 
   @override
   String get legalIdentityCity => 'Città';
@@ -26985,24 +26989,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get legalIdentityLegalId => 'Numero di registrazione';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Numero di registrazione dell’impresa ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Codice postale';
-
-  @override
-  String get legalIdentityRegime => 'Regime IVA';
-
-  @override
-  String get legalIdentityRegimeExempt => 'Esente IVA (regime forfettario)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Il regime decide quale numero richiede la norma: un numero di registrazione fuori campo IVA, una partita IVA se esente.';
 
   @override
   String get legalIdentityRegimeNotSubject =>
       'Fuori dal campo di applicazione dell\'IVA';
-
-  @override
-  String get legalIdentityRegimeVatRegistered => 'Soggetto IVA (applica IVA)';
 
   @override
   String get legalIdentitySaved => 'Identità legale salvata.';
@@ -59091,6 +59087,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Imposta';
+
+  @override
+  String get vatAnswerCharges => 'Addebitiamo l’IVA';
+
+  @override
+  String get vatAnswerOtherText => 'Usare un altro testo';
+
+  @override
+  String get vatAnswerOutside =>
+      'La nostra attività è fuori campo IVA (associazione, ente pubblico)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Senza IVA, le vostre fatture riportano: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Addebitate l’IVA?';
+
+  @override
+  String get vatAnswerSmall => 'Siamo sotto il limite delle piccole imprese';
 
   @override
   String get vatChangeByLaw => 'Modifica per legge';

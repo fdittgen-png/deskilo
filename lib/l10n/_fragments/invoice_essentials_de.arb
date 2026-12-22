@@ -101,5 +101,13 @@
   "invoiceMissingSellerQstNumber": "Die QST-Registrierungsnummer des Betriebs von Revenu Québec im Format 1234567890 TQ0001 in der rechtlichen Identität (die Rechnung erhebt QST)",
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
-  }
+  },
+  "vatAnswerPrints": "Ohne Umsatzsteuer steht auf Ihren Rechnungen: {text}",
+  "vatAnswerOtherText": "Anderen Text verwenden",
+  "legalIdentityLegalIdNamed": "Registernummer des Unternehmens ({name})",
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten",
+  "vatAnswerQuestion": "Berechnen Sie Umsatzsteuer?",
+  "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",
+  "vatAnswerSmall": "Wir liegen unter der Grenze für Kleinunternehmer",
+  "vatAnswerCharges": "Wir berechnen Umsatzsteuer"
 }

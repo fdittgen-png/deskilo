@@ -101,5 +101,13 @@
   "invoiceMissingSellerQstNumber": "Il numero di registrazione QST dell'attività, di Revenu Québec, nel formato 1234567890 TQ0001, nell'identità legale (la fattura applica la QST)",
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
-  }
+  },
+  "vatAnswerPrints": "Senza IVA, le vostre fatture riportano: {text}",
+  "vatAnswerOtherText": "Usare un altro testo",
+  "legalIdentityLegalIdNamed": "Numero di registrazione dell’impresa ({name})",
+  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: aprite l’identità legale e scegliete una delle tre risposte",
+  "vatAnswerQuestion": "Addebitate l’IVA?",
+  "vatAnswerOutside": "La nostra attività è fuori campo IVA (associazione, ente pubblico)",
+  "vatAnswerSmall": "Siamo sotto il limite delle piccole imprese",
+  "vatAnswerCharges": "Addebitiamo l’IVA"
 }

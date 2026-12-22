@@ -36659,6 +36659,12 @@ abstract class AppLocalizations {
   /// **'The business\'s QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)'**
   String get invoiceMissingSellerQstNumber;
 
+  /// The question about VAT on the legal identity form: invoiceMissingSellerRegime
+  ///
+  /// In en, this message translates to:
+  /// **'How the business stands towards VAT: open the legal identity and choose one of the three answers'**
+  String get invoiceMissingSellerRegime;
+
   /// #4105 a missing essential: the seller's region, which the country's invoices require
   ///
   /// In en, this message translates to:
@@ -41549,7 +41555,7 @@ abstract class AppLocalizations {
   /// #919 association regime: legalIdentityAssociationRegime
   ///
   /// In en, this message translates to:
-  /// **'A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.'**
+  /// **'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.'**
   String get legalIdentityAssociationRegime;
 
   /// City field label
@@ -41576,41 +41582,23 @@ abstract class AppLocalizations {
   /// **'Company registration number'**
   String get legalIdentityLegalId;
 
+  /// The question about VAT on the legal identity form: legalIdentityLegalIdNamed
+  ///
+  /// In en, this message translates to:
+  /// **'Company registration number ({name})'**
+  String legalIdentityLegalIdNamed(String name);
+
   /// Post code field label
   ///
   /// In en, this message translates to:
   /// **'Post code'**
   String get legalIdentityPostalCode;
 
-  /// VAT regime dropdown label
-  ///
-  /// In en, this message translates to:
-  /// **'VAT regime'**
-  String get legalIdentityRegime;
-
-  /// VAT regime option: category E
-  ///
-  /// In en, this message translates to:
-  /// **'VAT-exempt (small-business scheme)'**
-  String get legalIdentityRegimeExempt;
-
-  /// Explains that the regime drives which id is required
-  ///
-  /// In en, this message translates to:
-  /// **'The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.'**
-  String get legalIdentityRegimeHint;
-
   /// VAT regime option: category O
   ///
   /// In en, this message translates to:
   /// **'Outside the scope of VAT'**
   String get legalIdentityRegimeNotSubject;
-
-  /// VAT regime option: charges VAT
-  ///
-  /// In en, this message translates to:
-  /// **'VAT-registered (charges VAT)'**
-  String get legalIdentityRegimeVatRegistered;
 
   /// Snackbar after saving the legal identity
   ///
@@ -92056,6 +92044,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tax'**
   String get vatAnnualSummaryTax;
+
+  /// The question about VAT on the legal identity form: vatAnswerCharges
+  ///
+  /// In en, this message translates to:
+  /// **'We charge VAT'**
+  String get vatAnswerCharges;
+
+  /// The question about VAT on the legal identity form: vatAnswerOtherText
+  ///
+  /// In en, this message translates to:
+  /// **'Use another text'**
+  String get vatAnswerOtherText;
+
+  /// The question about VAT on the legal identity form: vatAnswerOutside
+  ///
+  /// In en, this message translates to:
+  /// **'Our activity is outside VAT (association, public body)'**
+  String get vatAnswerOutside;
+
+  /// The question about VAT on the legal identity form: vatAnswerPrints
+  ///
+  /// In en, this message translates to:
+  /// **'Without VAT, your invoices print: {text}'**
+  String vatAnswerPrints(String text);
+
+  /// The question about VAT on the legal identity form: vatAnswerQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Do you charge VAT?'**
+  String get vatAnswerQuestion;
+
+  /// The question about VAT on the legal identity form: vatAnswerSmall
+  ///
+  /// In en, this message translates to:
+  /// **'We are below the limit for small businesses'**
+  String get vatAnswerSmall;
 
   /// #985 VAT versions and counterparty: vatChangeByLaw
   ///

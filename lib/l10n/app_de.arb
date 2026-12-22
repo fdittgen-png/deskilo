@@ -13196,6 +13196,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten",
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -15631,7 +15632,7 @@
   "ledgerCategoryExpense": "Auslagenerstattung",
   "ledgerCategoryOverage": "Mehrnutzung",
   "ledgerCategorySubscription": "Abo",
-  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Nicht steuerbar“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
+  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15639,12 +15640,9 @@
   "legalIdentityExemptionReason": "Grund der Steuerbefreiung",
   "legalIdentityIntro": "Was eine EN-16931-E-Rechnung über Sie aussagen muss. Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden.",
   "legalIdentityLegalId": "Registernummer",
+  "legalIdentityLegalIdNamed": "Registernummer des Unternehmens ({name})",
   "legalIdentityPostalCode": "Postleitzahl",
-  "legalIdentityRegime": "Steuerregime",
-  "legalIdentityRegimeExempt": "Umsatzsteuerfrei (Kleinunternehmerregelung)",
-  "legalIdentityRegimeHint": "Das Regime entscheidet, welche Nummer die Norm verlangt: eine Registernummer außerhalb der Umsatzsteuer, eine USt-IdNr. bei Steuerbefreiung.",
   "legalIdentityRegimeNotSubject": "Nicht der Umsatzsteuer unterliegend",
-  "legalIdentityRegimeVatRegistered": "Umsatzsteuerpflichtig (berechnet USt.)",
   "legalIdentitySaved": "Rechtliche Identität gespeichert.",
   "legalIdentitySubtitle": "USt-Regime, Registernummern und die Standard-Zahlungsbedingungen des Space",
   "legalIdentityTitle": "Rechtliche Identität & E-Rechnung",
@@ -32772,6 +32770,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Wir berechnen Umsatzsteuer",
+  "vatAnswerOtherText": "Anderen Text verwenden",
+  "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",
+  "vatAnswerPrints": "Ohne Umsatzsteuer steht auf Ihren Rechnungen: {text}",
+  "vatAnswerQuestion": "Berechnen Sie Umsatzsteuer?",
+  "vatAnswerSmall": "Wir liegen unter der Grenze für Kleinunternehmer",
   "vatChangeByLaw": "Änderung per Gesetz",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"

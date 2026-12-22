@@ -23776,6 +23776,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le numéro d\'inscription à la TVQ de l\'entreprise délivré par Revenu Québec, sous la forme 1234567890 TQ0001, dans l\'identité légale (la facture perçoit la TVQ)';
 
   @override
+  String get invoiceMissingSellerRegime =>
+      'La situation de l’entreprise au regard de la TVA : ouvrez l’identité légale et choisissez l’une des trois réponses';
+
+  @override
   String get invoiceMissingSellerRegion =>
       'La région de l\'adresse de l\'entreprise : la province en Italie, le județ en Roumanie, l\'État ou la province d\'un vendeur aux États-Unis ou au Canada — à saisir dans l\'identité légale, sous « Adresse de facturation électronique »';
 
@@ -27053,7 +27057,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Hors du champ de la TVA », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
+      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Notre activité est hors du champ de la TVA (association, organisme public) », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
 
   @override
   String get legalIdentityCity => 'Ville';
@@ -27070,24 +27074,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get legalIdentityLegalId => 'Numéro d\'immatriculation';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Numéro d’immatriculation ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Code postal';
 
   @override
-  String get legalIdentityRegime => 'Régime de TVA';
-
-  @override
-  String get legalIdentityRegimeExempt => 'Exonéré de TVA (franchise en base)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Le régime détermine le numéro exigé par la norme : un numéro d’immatriculation hors champ de la TVA, un numéro de TVA en franchise.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Hors du champ de la TVA';
-
-  @override
-  String get legalIdentityRegimeVatRegistered =>
-      'Assujetti à la TVA (facture la TVA)';
 
   @override
   String get legalIdentitySaved => 'Identité légale enregistrée.';
@@ -59265,6 +59260,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Taxe';
+
+  @override
+  String get vatAnswerCharges => 'Nous facturons la TVA';
+
+  @override
+  String get vatAnswerOtherText => 'Utiliser un autre texte';
+
+  @override
+  String get vatAnswerOutside =>
+      'Notre activité est hors du champ de la TVA (association, organisme public)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Sans TVA, vos factures indiquent : $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Facturez-vous la TVA ?';
+
+  @override
+  String get vatAnswerSmall =>
+      'Nous sommes sous le seuil des petites entreprises (franchise en base)';
 
   @override
   String get vatChangeByLaw => 'Changement par la loi';

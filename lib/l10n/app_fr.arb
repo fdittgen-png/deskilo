@@ -13196,6 +13196,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : ouvrez l’identité légale et choisissez l’une des trois réponses",
   "invoiceMissingSellerRegion": "La région de l'adresse de l'entreprise : la province en Italie, le județ en Roumanie, l'État ou la province d'un vendeur aux États-Unis ou au Canada — à saisir dans l'identité légale, sous « Adresse de facturation électronique »",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -15631,7 +15632,7 @@
   "ledgerCategoryExpense": "Remboursement de dépense",
   "ledgerCategoryOverage": "Dépassement",
   "ledgerCategorySubscription": "Abonnement",
-  "legalIdentityAssociationRegime": "Une association sans activité lucrative n'est pas assujettie à la TVA : choisissez « Hors du champ de la TVA », pas « Franchise ». La franchise exige un numéro de TVA que vous n'avez pas, et la facture électronique serait rejetée. Hors du champ, c'est votre SIRET qui identifie l'association.",
+  "legalIdentityAssociationRegime": "Une association sans activité lucrative n'est pas assujettie à la TVA : choisissez « Notre activité est hors du champ de la TVA (association, organisme public) », pas « Franchise ». La franchise exige un numéro de TVA que vous n'avez pas, et la facture électronique serait rejetée. Hors du champ, c'est votre SIRET qui identifie l'association.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15639,12 +15640,9 @@
   "legalIdentityExemptionReason": "Motif de non-application de la TVA",
   "legalIdentityIntro": "Ce qu'une facture électronique EN 16931 doit indiquer à votre sujet. Les factures déjà émises conservent l'identité avec laquelle elles ont été signées.",
   "legalIdentityLegalId": "Numéro d'immatriculation",
+  "legalIdentityLegalIdNamed": "Numéro d’immatriculation ({name})",
   "legalIdentityPostalCode": "Code postal",
-  "legalIdentityRegime": "Régime de TVA",
-  "legalIdentityRegimeExempt": "Exonéré de TVA (franchise en base)",
-  "legalIdentityRegimeHint": "Le régime détermine le numéro exigé par la norme : un numéro d’immatriculation hors champ de la TVA, un numéro de TVA en franchise.",
   "legalIdentityRegimeNotSubject": "Hors du champ de la TVA",
-  "legalIdentityRegimeVatRegistered": "Assujetti à la TVA (facture la TVA)",
   "legalIdentitySaved": "Identité légale enregistrée.",
   "legalIdentitySubtitle": "Régime de TVA, identifiants légaux et conditions de paiement par défaut de l'espace",
   "legalIdentityTitle": "Identité légale et facturation électronique",
@@ -32772,6 +32770,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Nous facturons la TVA",
+  "vatAnswerOtherText": "Utiliser un autre texte",
+  "vatAnswerOutside": "Notre activité est hors du champ de la TVA (association, organisme public)",
+  "vatAnswerPrints": "Sans TVA, vos factures indiquent : {text}",
+  "vatAnswerQuestion": "Facturez-vous la TVA ?",
+  "vatAnswerSmall": "Nous sommes sous le seuil des petites entreprises (franchise en base)",
   "vatChangeByLaw": "Changement par la loi",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"

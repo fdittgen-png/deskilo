@@ -7,7 +7,6 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/clause_rules.dart' show automaticClausesOf;
@@ -338,40 +337,6 @@ class LegalPartyFields extends StatelessWidget {
               ),
         ),
         const FormGap(),
-      ],
-    );
-  }
-}
-
-/// The VAT regime the business declares, with its help (#4644: a widget of its own, the first field of the legal
-/// identity page's VAT status).
-class LegalRegimeField extends StatelessWidget {
-  const LegalRegimeField({super.key, required this.value, required this.onChanged});
-
-  final VatRegime value;
-  final ValueChanged<VatRegime> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(
-          // #4704 -- the kit's dropdown
-          child: AppDropdownField<VatRegime>(
-            key: const ValueKey('legal-identity-regime'),
-            label: l10n.legalIdentityRegime,
-            helper: l10n.legalIdentityRegimeHint,
-            value: value,
-            items: [
-              (VatRegime.notSubject, l10n.legalIdentityRegimeNotSubject),
-              (VatRegime.exempt, l10n.legalIdentityRegimeExempt),
-              (VatRegime.vatRegistered, l10n.legalIdentityRegimeVatRegistered),
-            ],
-            onChanged: (picked) => onChanged(picked ?? value),
-          ),
-        ),
-        HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatRegime),
       ],
     );
   }

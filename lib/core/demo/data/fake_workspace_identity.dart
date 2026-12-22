@@ -83,11 +83,11 @@ mixin FakeWorkspaceIdentity on FakeWorkspaceState
   }) async {
     final i = workspaces.indexWhere((w) => w.id == workspaceId);
     if (i < 0) return;
-    // One copyWith, like the server's one row update: the identity and
-    // the mentions that go on the invoice with it move together or not
-    // at all (#1532).
+    // One copyWith, like the server's one row update: the identity and the mentions that go on the invoice with it
+    // move together or not at all.
     workspaces[i] = workspaces[i].copyWith(
       vatRegime: vatRegime,
+      vatRegimeConfirmedAt: DateTime.utc(2026), // the save confirms the answer, as the server's does
       vatId: vatId.trim(),
       legalId: legalId.trim(),
       taxExemptionReason: taxExemptionReason.trim(),

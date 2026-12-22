@@ -21,24 +21,25 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/lock_confirm.dart';
 import '../../../../core/ui/setup_draft_form.dart';
 import '../../../../core/ui/setup_step_layout.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/jurisdiction/installed_coverage.dart' show CoverageOperation;
 import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
+import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import 'country_coverage_notice.dart';
 import 'legal_form_field.dart';
 import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
 import 'setup_sample_invoice.dart';
+import 'usual_vat_rates.dart';
+import 'vat_answer_fields.dart';
 
 class SetupLegalIdentityStep extends ConsumerStatefulWidget {
   const SetupLegalIdentityStep({
@@ -141,7 +142,7 @@ class _SetupLegalIdentityStepState
     final l10n = context.l10n;
     return confirmBeforeLock(
       context,
-      l10n.setupLockRegimeConfirm(_regimeLabel(l10n, regime)),
+      l10n.setupLockRegimeConfirm(vatAnswerLabel(l10n, regime)),
     );
   }
 
@@ -162,7 +163,7 @@ class _SetupLegalIdentityStepState
         vatRegime: _draft.vatRegime,
         vatId: _draft.vatId,
         legalId: _draft.legalId,
-        taxExemptionReason: stored.taxExemptionReason,
+        taxExemptionReason: _regime.value == VatRegime.vatRegistered ? '' : stored.taxExemptionReason,
         street: _fields.text('street'),
         city: _fields.text('city'),
         postalCode: _fields.text('postalCode'),
@@ -176,8 +177,9 @@ class _SetupLegalIdentityStepState
           shareCapitalCurrency: stored.currencyCode,
         ),
         addressWindow: template.addressWindow,
-      ), currentTemplate: template),
+      ), currentTemplate: template, usualRates: usualVatRatesOf(ref, stored.countryCode)),
     );
+    ref.invalidate(vatRatesProvider);
     widget.onSaved();
     if (!mounted) return;
     _busy.value = false;
@@ -224,32 +226,20 @@ class _SetupLegalIdentityStepState
               builder: (context, regime, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // #4704 -- the kit's dropdown
-                  AppDropdownField<VatRegime>(
-                    key: const ValueKey('setup-legal-regime'),
-                    label: l10n.legalIdentityRegime,
-                    helper: l10n.legalIdentityRegimeHint,
+                  VatAnswerFields(
+                    keyPrefix: 'setup-legal',
                     value: regime,
-                    items: [
-                      for (final value in const [VatRegime.notSubject, VatRegime.exempt, VatRegime.vatRegistered])
-                        (value, _regimeLabel(l10n, value)),
-                    ],
-                    onChanged: (value) => _regime.value = value ?? regime,
+                    onChanged: (value) => _regime.value = value,
+                    country: _stored?.countryCode ?? '',
+                    reference: watchWorkspaceTaxReference(ref),
                   ),
                   const FormGap(),
-                  // Only the number the regime needs, as on the full screen.
-                  if (regime.requiresVatId)
-                    AppTextField(
-                      key: const ValueKey('setup-legal-vat-id'),
-                      controller: _fields['vatId'],
-                      label: l10n.legalIdentityVatId,
-                    )
-                  else
-                    AppTextField(
-                      key: const ValueKey('setup-legal-legal-id'),
-                      controller: _fields['legalId'],
-                      label: l10n.legalIdentityLegalId,
-                    ),
+                  SellerNumberFields(
+                    keyPrefix: 'setup-legal',
+                    country: _stored?.countryCode ?? '',
+                    legalId: _fields['legalId'],
+                    vatId: _fields['vatId'],
+                  ),
                 ],
               ),
             ),
@@ -324,13 +314,6 @@ class _SetupLegalIdentityStepState
     );
   }
 }
-
-String _regimeLabel(AppLocalizations l10n, VatRegime regime) =>
-    switch (regime) {
-      VatRegime.notSubject => l10n.legalIdentityRegimeNotSubject,
-      VatRegime.exempt => l10n.legalIdentityRegimeExempt,
-      VatRegime.vatRegistered => l10n.legalIdentityRegimeVatRegistered,
-    };
 
 /// What to ask an accountant before filling the step in.
 class _AskYourAccountant extends StatelessWidget {

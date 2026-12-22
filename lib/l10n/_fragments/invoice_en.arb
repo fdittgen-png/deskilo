@@ -676,25 +676,9 @@
   "@legalIdentityIntro": {
     "description": "Screen intro paragraph"
   },
-  "legalIdentityRegime": "VAT regime",
-  "@legalIdentityRegime": {
-    "description": "VAT regime dropdown label"
-  },
   "legalIdentityRegimeNotSubject": "Outside the scope of VAT",
   "@legalIdentityRegimeNotSubject": {
     "description": "VAT regime option: category O"
-  },
-  "legalIdentityRegimeExempt": "VAT-exempt (small-business scheme)",
-  "@legalIdentityRegimeExempt": {
-    "description": "VAT regime option: category E"
-  },
-  "legalIdentityRegimeVatRegistered": "VAT-registered (charges VAT)",
-  "@legalIdentityRegimeVatRegistered": {
-    "description": "VAT regime option: charges VAT"
-  },
-  "legalIdentityRegimeHint": "The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.",
-  "@legalIdentityRegimeHint": {
-    "description": "Explains that the regime drives which id is required"
   },
   "legalIdentityVatId": "VAT number",
   "@legalIdentityVatId": {

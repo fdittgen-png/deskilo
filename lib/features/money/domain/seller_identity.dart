@@ -66,3 +66,12 @@ String _grouped(String number) {
   if (groups == null) return number;
   return [for (var i = 1; i <= 4; i++) groups[i]!].where((g) => g.isNotEmpty).join(' ');
 }
+
+/// The name [country] gives a business's registration number (`SIREN`), empty where the app knows none.
+String sellerRegistrationNameOf(String country) {
+  final resolution = resolveInvoiceMentions(LegalContext(countryCode: country), installedInvoiceMentions);
+  if (resolution is! ResolvedMentions) return '';
+  // The scheme is told from the number's length; nine digits are the business itself, more are one of its places.
+  final scheme = easSchemeOf(resolution.contribution.legalIdScheme('0' * 9));
+  return scheme == null ? '' : scheme.name.replaceFirst(RegExp(r'\s*\([A-Z]{2}\)$'), '');
+}

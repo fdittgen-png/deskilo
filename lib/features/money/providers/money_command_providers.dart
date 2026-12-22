@@ -72,4 +72,5 @@ Expenses expenses(Ref ref) => Expenses(ref.watch(expenseRepositoryProvider));
 LegalIdentity legalIdentity(Ref ref) => LegalIdentity(
   ref.watch(reportTemplateRepositoryProvider),
   ref.watch(workspaceRepositoryProvider),
+  ref.watch(taxReportingRepositoryProvider),
 );

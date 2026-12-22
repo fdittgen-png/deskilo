@@ -23744,6 +23744,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die QST-Registrierungsnummer des Betriebs von Revenu Québec im Format 1234567890 TQ0001 in der rechtlichen Identität (die Rechnung erhebt QST)';
 
   @override
+  String get invoiceMissingSellerRegime =>
+      'Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten';
+
+  @override
   String get invoiceMissingSellerRegion =>
       'Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen';
 
@@ -27011,7 +27015,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Nicht steuerbar“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.';
+      'Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.';
 
   @override
   String get legalIdentityCity => 'Stadt';
@@ -27027,26 +27031,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get legalIdentityLegalId => 'Registernummer';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Registernummer des Unternehmens ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Postleitzahl';
-
-  @override
-  String get legalIdentityRegime => 'Steuerregime';
-
-  @override
-  String get legalIdentityRegimeExempt =>
-      'Umsatzsteuerfrei (Kleinunternehmerregelung)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Das Regime entscheidet, welche Nummer die Norm verlangt: eine Registernummer außerhalb der Umsatzsteuer, eine USt-IdNr. bei Steuerbefreiung.';
 
   @override
   String get legalIdentityRegimeNotSubject =>
       'Nicht der Umsatzsteuer unterliegend';
-
-  @override
-  String get legalIdentityRegimeVatRegistered =>
-      'Umsatzsteuerpflichtig (berechnet USt.)';
 
   @override
   String get legalIdentitySaved => 'Rechtliche Identität gespeichert.';
@@ -59184,6 +59178,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Steuer';
+
+  @override
+  String get vatAnswerCharges => 'Wir berechnen Umsatzsteuer';
+
+  @override
+  String get vatAnswerOtherText => 'Anderen Text verwenden';
+
+  @override
+  String get vatAnswerOutside =>
+      'Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Ohne Umsatzsteuer steht auf Ihren Rechnungen: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Berechnen Sie Umsatzsteuer?';
+
+  @override
+  String get vatAnswerSmall =>
+      'Wir liegen unter der Grenze für Kleinunternehmer';
 
   @override
   String get vatChangeByLaw => 'Änderung per Gesetz';
