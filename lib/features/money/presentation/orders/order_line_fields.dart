@@ -52,8 +52,8 @@ class OrderLineFields extends ConsumerWidget {
       ),
       // only goods are delivered
       if (line.itemId != null && MoneyViewData.gates(ref).goodsDeliveryOn)
-        // recorder-key-exempt: hands the callback on; the menu inside carries its key
         LinePartialDeliveryField(
+          key: ValueKey('order-line-$index-partial-delivery-field'),
           index: index,
           workspaceId: workspaceId,
           subjectId: order.subjectId,

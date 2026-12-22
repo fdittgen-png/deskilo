@@ -45,10 +45,10 @@ final customerOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
 enum OrderListView { orders, remaining }
 
 /// The view of the order list; forgotten when the list closes, so it opens on the orders.
-final orderListViewProvider = NotifierProvider.autoDispose<OrderListViewChoice, OrderListView>(OrderListViewChoice.new);
+final orderListViewProvider = NotifierProvider.autoDispose<_OrderListViewChoice, OrderListView>(_OrderListViewChoice.new);
 
 /// The view the person chose above the order list.
-class OrderListViewChoice extends Notifier<OrderListView> {
+class _OrderListViewChoice extends Notifier<OrderListView> {
   @override
   OrderListView build() => OrderListView.orders;
 

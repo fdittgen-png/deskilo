@@ -70,6 +70,7 @@ Future<void> showCustomerGroupSheet(BuildContext context, {required String works
         ..._fields(l10n, fields),
         if (MoneyViewData.gates(ref) case final gates when gates.salesOrdersOn && gates.goodsDeliveryOn)
           PartyPartialDeliveryField(
+            key: const ValueKey('group-partial-delivery-field'),
             workspaceId: workspaceId,
             party: (scope: SalesPolicyScope.group, id: group?.id),
             above: (scope: SalesPolicyScope.workspace, id: null),
