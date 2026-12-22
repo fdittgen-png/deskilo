@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "classPriceVat": "{amount} incl. VAT {rate}",
+  "@classPriceVat": {
+    "description": "Classes: what a class costs with the VAT inside. amount arrives formatted with its currency, rate formatted with its percent sign.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "classPriceCovered": "Covered by your pass",
+  "@classPriceCovered": {
+    "description": "Classes: in place of the price, when a pass or a membership the person holds pays for the class"
+  },
+  "classPricesUnread": "The prices of the classes could not be read.",
+  "@classPricesUnread": {
+    "description": "Classes: above the list, when the prices could not be read; the classes are still listed and booked"
+  },
+  "classPriceRefused": "{reason} This class costs {price}.",
+  "@classPriceRefused": {
+    "description": "Classes: a booking refused because nothing pays for it. reason is the refusal as a whole sentence, price arrives formatted, with or without the words for VAT.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "classPriceBuyPlace": "Buy this place",
+  "@classPriceBuyPlace": {
+    "description": "Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place"
+  }
+}

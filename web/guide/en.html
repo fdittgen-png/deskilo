@@ -1067,7 +1067,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.</li>
-<li>Nobody confirms their own request: it waits for another person, or for the rule's exception (<a href="#user.validation.overview">validation rules</a>).</li>
+<li>Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it (<a href="#user.validation.overview">validation rules</a>).</li>
+<li>Your own waiting request says what was proposed and <strong>Waiting for:</strong> with the names. Where it shows <strong>Withdraw</strong>, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.</li>
+<li>If you are the owner and nobody else can decide, the request offers <strong>Decide it yourself</strong>, and <strong>What needs you</strong> lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.</li>
 <li>After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.</li>
 <li>A row can show progress such as &quot;1/2 validations&quot; when the rule asks for several.</li>
 </ul>
@@ -1083,7 +1085,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>This screen exists only when your workspace has switched on the <strong>What needs you</strong> feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.</li>
 <li>One line stands for one kind of work: &quot;Admit 2 people asking to join&quot; is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says <strong>Nothing needs you</strong>.</li>
-<li>You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing &quot;To do&quot;), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).</li>
+<li>You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing &quot;To do&quot;), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).</li>
 <li><strong>Yours</strong> is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.</li>
 <li>When a part of the list could not be read, a line above the headings says so (&quot;1 part could not be read, so something may be missing&quot;); tap the line of that part to read it again. The rest of the list still shows.</li>
 <li>It also lists configuration that is not done: &quot;Set up: …&quot; for each required area of the setup list that is not ready (only for someone who configures the space), and &quot;… switched-on features wait for “…”&quot; when a switched-off feature holds others back. A tap opens the screen where it is set up, or <strong>Features</strong>.</li>
@@ -1102,7 +1104,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.</li>
 <li>Every decision is an event: who decided, when, and on what. Nothing is validated silently.</li>
-<li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>.</li>
+<li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>. An owner who is the only person able to decide does so, and it is recorded.</li>
+<li>Each card says who can decide under it now: <strong>Can decide now:</strong> with the names, or <strong>Only you: you decide your own</strong>. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example &quot;2 approvals, but only 1 person can approve&quot;.</li>
 <li>You need the permission to configure validation policies; owners always have it.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.validation.required-count">Required validations</a> · <a href="#user.roles.matrix">The role matrix</a></p>
@@ -1150,7 +1153,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>At least one of the confirmations then comes from an owner, whatever the required number says. The card shows &quot;and the owner, always&quot;.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.validation.required-count">Required validations</a> · <a href="#user.validation.owner-self">An owner may confirm their own request</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.en.b8fa17aa9.jpg" alt="An owner is required"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: An owner is required">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>An owner may confirm their own request <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You run a space on your own and need to be able to settle your own requests.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.en.b8fa17aa9.jpg" alt="An owner is required"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: An owner is required">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>An owner may confirm their own request <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers <strong>Decide it yourself</strong>.</p>
 
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
@@ -1160,7 +1163,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>Off, an owner's own request waits for someone else. On, the owner settles it.</li>
+<li>Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.</li>
 <li>This is the owner's exception alone: an administrator never validates their own act.</li>
 <li>The switch appears when your workspace has the validation chain feature on.</li>
 </ul>
@@ -1912,6 +1915,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Your payment is not final when you send it. It waits as &quot;pending validation&quot; until the people the workspace has chosen confirm it, as set in <a href="#user.validation.overview">Validation rules</a>. Only then does it settle your balance.</li>
+<li>While your payment waits, it says <strong>Waiting for:</strong> with the names. If you are the owner and nobody else can decide, it offers <strong>Decide it yourself</strong>, and the decision is recorded as taken alone.</li>
 <li>Your payment date cannot be in the future. <strong>Applies to</strong> can reach one month ahead, to pay in advance.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.payments">Pay what you owe</a> · <a href="#user.money.alerts">Finance alerts</a></p>
@@ -3514,12 +3518,13 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class">Interactive example</a> · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.</p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>Open <strong>Classes</strong>. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.</li>
+<li>Open <strong>Classes</strong>. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or <strong>Covered by your pass</strong> when something you hold pays for it; a free class says nothing about money.</li>
 <li>Tap <strong>Book</strong> for a place, or <strong>Join the waiting list</strong> when the class is full.</li>
 <li>To give a place back, tap <strong>Cancel booking</strong>; on the waiting list, <strong>Leave the list</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, <strong>Buy this place</strong> stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.</li>
 <li>When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: <strong>Take the place</strong> books it; after that time it goes to the next person.</li>
 <li>A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.</li>
 <li>If the answer does not arrive, <strong>Send again</strong> is safe: nothing is booked twice.</li>
@@ -3650,6 +3655,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in <strong>Wording</strong>.</li>
 <li>A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays <strong>open</strong>. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.</li>
 <li>Whoever manages the billing or the services reads what paid under each name, <strong>Pass · 9 left</strong> or <strong>Membership</strong>, or <strong>No pass · €20.00 incl. VAT open</strong>, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: <strong>Use a pass</strong> when the person holds one, <strong>Sell a pass</strong>, whose invoice must be paid before the pass counts, or <strong>Charge this class</strong>, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.</li>
+<li>Whoever manages the billing and sees the rosters also finds the open places in <strong>What needs you</strong>: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.</li>
 <li>A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.</li>
 <li>If the connection drops, tap <strong>Add and check in</strong> again: the person is never added twice.</li>
 </ul>
@@ -4477,6 +4483,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A field left empty keeps the tariff.</li>
 <li>The deal waits for validation before it applies, as described in <a href="#user.validation.overview">Validation rules</a>.</li>
+<li>While a proposed price waits, the member's prices say what was proposed, since when and <strong>Waiting for:</strong> with the names. <strong>Withdraw</strong> takes your own proposal back. If you are the owner and nobody else can decide, <strong>Decide it yourself</strong> settles it, and it is recorded.</li>
 <li>Once active, the member sees it on their money page, with <strong>Who can see this</strong>. People who may only view negotiations see it as <strong>Read only</strong>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.billing.fee-bands">Fee bands</a></p>
@@ -4615,7 +4622,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p>When editing a service, the <strong>Active</strong> switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes <strong>Inactive</strong>.</p>
 <h4>Offered as a session</h4>
 <p>With the <strong>Classes and appointments</strong> feature on, <strong>Offered as</strong> says whether the service is <strong>A class</strong>, <strong>An appointment</strong> or <strong>A course</strong>, or <strong>Not a session</strong>. The kind of business sets which comes first: a <strong>Studio</strong> lists <strong>A class</strong> first, a <strong>Practice</strong> or a <strong>Salon</strong> <strong>An appointment</strong>. A session has a duration, and <strong>Usual capacity</strong> is between 1 and 1000. <strong>Level</strong>, <strong>Kind of room</strong> and <strong>Given online</strong> are optional. A way of offering this version does not know shows as <strong>Offered in another way</strong> and is kept as it is.</p>
-<p>A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own.</p>
+<p>A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in <strong>What needs you</strong> for whoever manages the billing.</p>
 <p>With the <strong>Classes on request</strong> feature on, a class or a course also has a <strong>Way to join</strong>: <strong>As the business sets it</strong> (the setting Classes: way to join, <strong>Book a place</strong> unless you change it), <strong>Book a place</strong>, or <strong>On request</strong>. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.</p>
 <h4>Promotion</h4>
 <p>With the <strong>Promotional prices</strong> feature on, a service or an item may carry a <strong>Promotional price</strong>, with a <strong>First day</strong> and a <strong>Last day</strong>, both optional: an empty one is no limit on that side. While your business's own date is within them, the till charges the promotional price, a quote or an invoice line picked from the catalogue takes it, and a price tag shows it with the regular price above it, struck through. A discount at the till is taken off the promotional price. The promotional price is above zero and below the regular price, and the last day is on or after the first; a regular price lowered below it is refused. A receipt or an invoice keeps the price it charged: a correction refunds that price, the promotion over or not. Empty the promotional price to end a promotion.</p>

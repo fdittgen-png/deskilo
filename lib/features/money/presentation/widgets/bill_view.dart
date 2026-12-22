@@ -11,7 +11,6 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../workspace/domain/payment_instructions.dart';
 import '../../domain/bill_sections.dart';

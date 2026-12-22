@@ -62,6 +62,7 @@ final Map<String, _Row> _inventory = {
     'the till offline review is read per till session on this device: no '
     'read for the whole business and no route',
   ),
+  'M11': _in('openClassPlaces'),
   // Stock.
   'S1': _in('stockLow'),
   'S2': _in('stockCounts'),

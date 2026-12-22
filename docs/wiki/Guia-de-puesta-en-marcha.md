@@ -1316,7 +1316,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 
 **Conviene saber**
 
-- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario.
+- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
 
@@ -1379,7 +1379,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 **Conviene saber**
 
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
-- Un propietario solo que pide algo para sí mismo está esperando a otra persona: añada un administrador, o active **La propiedad puede validar lo propio** en **Validaciones encadenadas**.
+- Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.
 
 **Resultado** Toda regla puede recibir respuesta de personas que existen.

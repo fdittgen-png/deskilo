@@ -80,7 +80,8 @@ class DemoShopData with DemoOwnStores {
       calendar: calendar,
       money: money,
     );
-    events.viewerPermissions = demoViewerPermissions(
+    wireEventPeople(
+      events,
       space,
       data.roles,
       demoShopSpaceId,

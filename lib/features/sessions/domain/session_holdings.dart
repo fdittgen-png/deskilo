@@ -149,6 +149,13 @@ class HeldEntitlement {
   /// Whether it can still pay for a session on or after [today]: active, not ended and not used up.
   bool currentOn(DateTime today) => state == HeldState.active && !endedOn(today) && !usedUp;
 
+  /// Whether it can pay for a class of [day]: [currentOn] and begun by then, not frozen that day, and its quota of that
+  /// week or month not used up.
+  bool paysOn(DateTime day) {
+    final used = usedInPeriodOf(day);
+    return currentOn(day) && !validFrom.isAfter(day) && frozenOn(day) == null && (used == null || used < quota!);
+  }
+
   /// Whether it is still to come or in use: [currentOn], or sold and waiting for its payment.
   bool heldOn(DateTime today) => currentOn(today) || (state == HeldState.pending && !endedOn(today));
 

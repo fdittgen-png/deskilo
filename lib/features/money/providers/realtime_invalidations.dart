@@ -27,7 +27,8 @@ final moneyInvalidations = [
   ),
   // #4843 -- a decided request for extra half-days (an event) and every money change move the month's allowance and
   // what a member holds: the member's statement and holdings refetch beside one's own.
-  InvalidationContribution(const ['events'], [myStatementProvider]),
+  // A decided or withdrawn price deal changes the member's prices.
+  InvalidationContribution(const ['events'], [myStatementProvider, priceNegotiationProvider]),
   InvalidationContribution(
     const ['events', 'ledger_entries', 'quota_extensions'],
     [memberStatementProvider, heldUsesProvider],

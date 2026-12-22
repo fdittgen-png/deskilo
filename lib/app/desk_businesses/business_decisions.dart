@@ -4,7 +4,7 @@
 // own rule, each on its own, so one that fails never hides the others.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../features/events/domain/workspace_event.dart' show eventsAwaitingDecisionBy;
+import '../../features/events/domain/workspace_event.dart' show eventsAwaitingDecisionBy, mayDecideAlone;
 import '../../features/events/providers/event_providers.dart' show eventRepositoryProvider;
 import '../../features/workspace/providers/workspace_providers.dart' show myMembershipsProvider;
 
@@ -16,5 +16,8 @@ final businessDecisionsProvider = FutureProvider.autoDispose.family<int, String>
   final events = await repository.fetchEvents(workspaceId);
   final policies = await repository.fetchValidationPolicies(workspaceId);
   final decisions = await repository.fetchDecisions(workspaceId, [for (final e in events) e.id]);
-  return eventsAwaitingDecisionBy(member, events, policies: policies, decisions: decisions).length;
+  final alone = mayDecideAlone(member, events)
+      ? (await repository.fetchDecisionOverview(workspaceId)).alone
+      : const <String>{};
+  return eventsAwaitingDecisionBy(member, events, policies: policies, decisions: decisions, alone: alone).length;
 });

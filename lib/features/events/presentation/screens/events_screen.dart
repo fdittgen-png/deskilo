@@ -237,6 +237,8 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     final decisions = ref.watch(eventDecisionsProvider).value ??
         const <String, List<EventDecision>>{};
     final policies = ref.watch(validationPoliciesProvider).value ?? const [];
+    // empty-ok: until the server has said who can decide, nobody is offered their own request
+    final alone = ref.watch(decisionOverviewProvider).value?.alone ?? const <String>{};
     final currency = appFormatOf(context).moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode);
     // #687 — MESSAGES ARE NOT NOTIFICATIONS ANY MORE.
     //
@@ -269,7 +271,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     EventFeedFacts? facts;
     if (eventsAsync case AsyncData(value: final all) when all.isNotEmpty || notes.isNotEmpty) {
       final pendingForMe = eventsAwaitingDecisionBy(myMember, all,
-          policies: policies, decisions: decisions);
+          policies: policies, decisions: decisions, alone: alone);
       final feed = buildNotificationFeed(
         events: all
             .where((e) => !pendingForMe.contains(e))

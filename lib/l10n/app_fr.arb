@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours à régler, {amount}} other{{count} places de cours à régler, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} openClassPlaces{Les places de cours à régler n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter} : {value}",
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classPriceBuyPlace": "Acheter cette place",
+  "classPriceCovered": "Couvert par votre carte",
+  "classPriceRefused": "{reason} Ce cours coûte {price}.",
+  "classPriceVat": "{amount} TTC, TVA {rate}",
+  "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
@@ -6443,6 +6449,7 @@
   "decideNobody": "Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles.",
   "decidePeopleAnd": "{names} et {count, plural, one{{count} autre personne} other{{count} autres personnes}}",
   "decidePeopleUnnamed": "{count, plural, one{{count} autre personne} other{{count} autres personnes}}",
+  "decideTogetherNow": "Désormais, {who} ou vous décidez des factures l'un de l'autre.",
   "decideWaitingFor": "En attente de : {who}",
   "decisionSurfaceEmpty": "Rien ne vous attend",
   "@decisionSurfaceEmpty": {
@@ -9097,6 +9104,7 @@
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSoleDecision": "{actor} a décidé, étant la seule personne à le pouvoir : {what} · {amount}",
+  "eventSoleDecisionPlain": "{actor} a décidé, étant la seule personne à le pouvoir : {what}",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
   "eventSpaceReservationRequested": "{actor} demande à réserver tout l'espace {place}",
   "eventStockCountOverdue": "L’inventaire tournant « {plan} » est toujours ouvert après son échéance.",
@@ -23192,7 +23200,23 @@
   "reportsTools": "Outils",
   "requestAccept": "Accepter",
   "requestBlock": "Bloquer",
+  "requestDecideFailed": "Votre décision n'a pas pu être enregistrée. Réessayez.",
+  "requestDecideYourself": "Décider vous-même",
+  "requestDecideYourselfHint": "Personne d'autre ne peut décider de cette demande. Votre décision est enregistrée comme prise seul.",
+  "requestFigureDiscount": "{percent} de remise",
+  "requestFigureHalfDay": "{figure} par demi-journée supplémentaire",
+  "requestFigureInstead": "{after} au lieu de {before}",
+  "requestFigureMonth": "{figure} par mois",
+  "requestFigureShare": "{figure} du temps plein",
+  "requestFiguresFrom": "{figures}, à partir du {date}",
   "requestIgnore": "Ignorer",
+  "requestRuleStuck": "Avec sa règle, personne ne peut la faire aboutir pour le moment.",
+  "requestSince": "En attente depuis : {when}",
+  "requestWithdraw": "Retirer",
+  "requestWithdrawBody": "Rien ne change, et plus personne n'est sollicité. Vous pourrez refaire la demande plus tard.",
+  "requestWithdrawFailed": "La demande n'a pas pu être retirée. Réessayez.",
+  "requestWithdrawTitle": "Retirer cette demande ?",
+  "requestWithdrawn": "Retirée : {line}",
   "reservationCalendarFileButton": "Enregistrer le fichier calendrier",
   "@reservationCalendarFileButton": {
     "description": "#1643 calendar file: reservationCalendarFileButton"
@@ -24037,6 +24061,8 @@
   "rosterPriceVat": "{amount} TTC",
   "rosterSettleLost": "La réponse n'est pas arrivée : on ne sait pas si cette séance est réglée. Vous pouvez réessayer, rien n'est facturé deux fois.",
   "rosterUsePass": "Utiliser une carte",
+  "ruleCanDecideNow": "Peuvent décider maintenant : {who}",
+  "ruleOnlyYou": "Vous seul : vous décidez des vôtres",
   "saftContactIntro": "Le fichier de l’administration nomme une personne de contact, et celui du Luxembourg aussi un téléphone. Elle n’est écrite que dans ce fichier.",
   "saftContactTitle": "Contact pour ce fichier",
   "saftDocumentsOnly": "Documents seuls",
@@ -26629,7 +26655,7 @@
   "setupApprovalsApply": "Appliquer cette règle",
   "setupApprovalsApplyFailed": "La règle d'approbation n'a pas pu être enregistrée. Réessayez.",
   "setupApprovalsFlowOutcome": "Elle s'applique",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, =0{Dès que {required} approbations sont données.} one{Dès qu'une approbation est donnée.} other{Dès que {required} approbations sont données.}} Un refus la clôt, et personne n'approuve sa propre demande.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, =0{Dès que {required} approbations sont données.} one{Dès qu'une approbation est donnée.} other{Dès que {required} approbations sont données.}} Un refus la clôt, et personne n'approuve sa propre demande, sauf un propriétaire qui est seul à le pouvoir.",
   "setupApprovalsFlowRequest": "Un membre demande",
   "setupApprovalsFlowRequestBody": "Un remboursement, la suppression d'une réservation, une dépense…",
   "setupApprovalsFlowValidators": "{required, plural, one{{required} sur {people} approuve} other{{required} sur {people} approuvent}}",
@@ -27367,7 +27393,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",
@@ -32679,14 +32705,14 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Celui qui crée un événement ne le valide jamais. Il attend quelqu'un d'autre, ou expire sans décision.",
+  "validationNoSelfDesc": "Celui qui crée un événement ne le valide jamais. Il attend quelqu'un d'autre, ou expire sans décision. Un propriétaire qui est la seule personne à pouvoir décider le fait, et c'est enregistré.",
   "validationNoSelfShort": "Jamais le sien",
   "validationNoSelfTitle": "Personne ne valide le sien",
   "validationNotEnough": "Pas assez de validateurs éligibles.",
   "validationOwnerOnly": "Propriétaire uniquement",
   "validationOwnerRequired": "Le propriétaire doit toujours valider",
   "validationOwnerSelf": "Le propriétaire peut valider le sien",
-  "validationOwnerSelfDesc": "La seule exception, et elle est au propriétaire seul : un admin ne valide jamais son propre acte.",
+  "validationOwnerSelfDesc": "Le propriétaire valide le sien même quand quelqu'un d'autre le pourrait. Un admin ne valide jamais son propre acte.",
   "validationOwnerSelfShort": "Le propriétaire peut valider le sien",
   "validationRequiredCount": "Validations requises",
   "validationSaved": "Règle de validation enregistrée.",

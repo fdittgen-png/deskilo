@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../text/collation.dart';
+import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
@@ -166,14 +167,13 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     return updated;
   }
 
+  /// The prices of a member without a deal of their own.
+  static const _tariff = PriceNegotiation(defaultFeeCents: 25000, defaultOverageFeeCents: 1200);
+
   @override
   Future<PriceNegotiation> fetchPriceNegotiation(String memberId) async {
     _m.negotiationReads++;
-    return _m.negotiations[memberId] ??
-        const PriceNegotiation(
-          defaultFeeCents: 25000,
-          defaultOverageFeeCents: 1200,
-        );
+    return _m.negotiations[memberId] ?? _tariff;
   }
 
   @override
@@ -197,11 +197,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       items: items,
     ));
     _m.negotiations[memberId] =
-        (_m.negotiations[memberId] ??
-                const PriceNegotiation(
-                  defaultFeeCents: 25000,
-                  defaultOverageFeeCents: 1200,
-                ))
+        (_m.negotiations[memberId] ?? _tariff)
             .copyWith(
               pending: NegotiationDeal(
                 feeCents: feeCents,
@@ -214,6 +210,41 @@ class DemoCommercialTerms implements CommercialTermsRepository {
                 items: items,
               ),
             );
+    _fileProposal(memberId, _m.negotiations[memberId]!);
+  }
+
+  /// Files the request that decides the deal proposed for [memberId], as
+  /// propose_price_negotiation does; nothing where no events are kept.
+  void _fileProposal(String memberId, PriceNegotiation proposed) {
+    final events = _m.eventRepository;
+    final deal = proposed.pending;
+    if (events == null || deal == null) return;
+    events.events.add(
+      WorkspaceEvent(
+        id: 'negotiation-${events.events.length + 1}',
+        workspaceId: events.workspaceId,
+        type: EventType.priceNegotiation,
+        action: EventAction.submitted,
+        actorMemberId: events.respondingMemberId,
+        subjectMemberId: memberId,
+        payload: {
+          'fee_cents': deal.feeCents,
+          'overage_fee_cents': deal.overageFeeCents,
+          'discount_percent': deal.discountPercent,
+          'subscription_pct': deal.subscriptionPct,
+          'items': deal.items,
+          'item_count': deal.items.values.fold<int>(0, (n, prices) => n + prices.length),
+          'note': deal.note,
+          'valid_from': deal.validFrom.toIso8601String().substring(0, 10),
+          'default': {
+            'fee_cents': proposed.defaultFeeCents,
+            'overage_fee_cents': proposed.defaultOverageFeeCents,
+          },
+        },
+        status: EventStatus.pending,
+        createdAt: events.now(),
+      ),
+    );
   }
 }
 
@@ -225,3 +256,28 @@ List<ServiceItem> demoShopServices(String workspaceId) => [
       // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
       ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true),
 ];
+
+/// What waits of a price deal ends with its request [e]: it applies when
+/// [accepted], and is dropped otherwise.
+void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
+  final held = e.type == EventType.priceNegotiation ? money.negotiations[e.subjectMemberId] : null;
+  final deal = held?.pending;
+  if (held == null || deal == null) return;
+  money.negotiations[e.subjectMemberId] = PriceNegotiation(
+    defaultFeeCents: held.defaultFeeCents,
+    defaultOverageFeeCents: held.defaultOverageFeeCents,
+    active: !accepted
+        ? held.active
+        : NegotiationDeal(
+            feeCents: deal.feeCents,
+            overageFeeCents: deal.overageFeeCents,
+            discountPercent: deal.discountPercent,
+            note: deal.note,
+            validFrom: deal.validFrom,
+            status: 'active',
+            subscriptionPct: deal.subscriptionPct,
+            previousSubscriptionPct: deal.previousSubscriptionPct,
+            items: deal.items,
+          ),
+  );
+}
