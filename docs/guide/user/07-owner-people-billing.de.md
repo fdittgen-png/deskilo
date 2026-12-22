@@ -27,6 +27,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 
 **Gut zu wissen**
 
+- Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
@@ -66,7 +67,7 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](app:/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.

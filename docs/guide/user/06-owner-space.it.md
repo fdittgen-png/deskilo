@@ -1381,7 +1381,9 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Da sapere**
 
-- Finché non sceglie, i nuovi membri partono al 100% con le prenotazioni bloccate una volta esaurito il diritto.
+- Finché non sceglie, chi si unisce da sé parte al 100% con le prenotazioni bloccate una volta esaurito il diritto. In uno spazio senza posti da prenotare parte senza piano.
+- Porti la percentuale a 0 e si legge **Nessun piano**: i nuovi membri non pagano allora alcun costo mensile.
+- Una persona che aggiunge Lei parte senza piano, a meno che non ne scelga uno nel modulo.
 - L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)

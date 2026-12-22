@@ -27,6 +27,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 
 **Bon à savoir**
 
+- Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -66,7 +67,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
