@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The configured prices of the Demo's quote and order lines, by the server's rules (1262): the customer's negotiated
+// The configured prices of the Demo's quote and order lines, by the server's rules (1262, and 1271 for the discount on an
+// order, which is taken off the list price in place of all of them): the customer's negotiated
 // price, else the lower of the promotion (or the list price) and the list price less the negotiated percentage; a price
 // typed by hand is kept, and one the customer accepted is not worked out again. The reader answers the editors as the
 // server's RPC does; the two repositories price their saves and check their confirmations through the functions here.
@@ -72,7 +73,30 @@ class DemoLinePrices implements LinePriceReader {
       final cents? => sold.inUnit(cents, own: false),
       null => null,
     };
-    return _chosen(list, today, percent: deal?.percent, agreed: agreed, since: deal?.validFrom);
+    final chosen = _chosen(list, today, percent: deal?.percent, agreed: agreed, since: deal?.validFrom);
+    return switch (question.orderDiscount) {
+      final percent? => _discounted(chosen, list, percent),
+      null => chosen,
+    };
+  }
+
+  /// The price under the discount on the order: [list] less [percent], a half cent rounded up as on the server, with
+  /// what the customer's deal would have given when [chosen] is the deal's price.
+  ConfiguredLinePrice _discounted(ConfiguredLinePrice chosen, int list, String percent) {
+    // in hundredths of a percent, so nothing is lost to a binary fraction
+    final off = (num.parse(percent) * 100).round();
+    return ConfiguredLinePrice(
+      unitPrice: _decimal((list * (10000 - off) + 5000) ~/ 10000),
+      price: LinePrice(
+        LinePriceSource.orderDiscount,
+        listUnitPrice: chosen.price.listUnitPrice,
+        discountPercent: percent,
+        negotiatedUnitPrice: switch (chosen.price.source) {
+          LinePriceSource.negotiatedPrice || LinePriceSource.negotiatedDiscount => chosen.unitPrice,
+          _ => null,
+        },
+      ),
+    );
   }
 
   /// What the customer's deal says of the item, when it is in force on the document's date.
@@ -120,7 +144,8 @@ class DemoLinePrices implements LinePriceReader {
 
 /// The document a line is priced for: its customer, its date, its currency (null: the business's), the line of a quote or
 /// of an order returned the customer accepted for one of its lines, when there is one, and the lines of its own revision
-/// in force, which an amendment keeps the prices of.
+/// in force, which an amendment keeps the prices of. On an order also its discount in percent (null: none) and the one its
+/// draft had before the save: while they are the same, accepted prices are kept.
 typedef DemoPricedDocument = ({
   String workspaceId,
   String memberId,
@@ -128,6 +153,8 @@ typedef DemoPricedDocument = ({
   String? currency,
   StandaloneLine? Function(StandaloneLine line) acceptedOf,
   List<StandaloneLine> inForce,
+  String? discount,
+  String? discountWas,
 });
 
 /// The catalogue item or service of [line]; null for a line of neither.
@@ -148,14 +175,25 @@ Object _facts(StandaloneLine l) => (
 Object _number(String text) => num.tryParse(text) ?? text;
 
 /// The price of the line [line] repeats as the customer accepted it, when nothing of it changed since. A line that is
-/// not [stored] in the draft is new, and repeats none of the revision in force.
-LinePrice? _agreed(StandaloneLine line, LinePriceSource source, DemoPricedDocument document, {bool stored = true}) {
+/// not [stored] in the draft is new, and repeats none of the revision in force. [percent] is the percentage the draft's
+/// line was priced with, when it says one: two percentages may round to one price.
+LinePrice? _agreed(
+  StandaloneLine line,
+  LinePriceSource source,
+  DemoPricedDocument document, {
+  bool stored = true,
+  String? percent,
+}) {
   final repeated = [
     ?document.acceptedOf(line),
     if (stored) ...document.inForce.where((l) => l.lineId == line.lineId),
   ];
   for (final accepted in repeated) {
-    if (accepted.price?.source == source && _facts(accepted) == _facts(line)) return accepted.price;
+    if (accepted.price?.source == source &&
+        (percent == null || accepted.price?.discountPercent == percent) &&
+        _facts(accepted) == _facts(line)) {
+      return accepted.price;
+    }
   }
   return null;
 }
@@ -164,7 +202,7 @@ LinePrice? _agreed(StandaloneLine line, LinePriceSource source, DemoPricedDocume
 List<String> demoAcceptedLines(List<StandaloneLine> lines, DemoPricedDocument document) => [
   for (final line in lines)
     if (line.price case final price? when price.source != LinePriceSource.manual && _soldBy(line) != null)
-      if (_agreed(line, price.source, document) != null) ?line.lineId,
+      if (_agreed(line, price.source, document, percent: price.discountPercent) != null) ?line.lineId,
 ];
 
 /// The price configured now for [line] of [document].
@@ -184,6 +222,7 @@ Future<ConfiguredLinePrice> _configured(
         quantity: line.quantity,
         onDate: document.on,
         currency: document.currency,
+        orderDiscount: document.discount,
       ),
     ) ??
     const ConfiguredLinePrice(price: LinePrice.none);
@@ -191,7 +230,8 @@ Future<ConfiguredLinePrice> _configured(
 /// The lines [sent] by a save, each with its price and where it comes from, as the server stores them; [stored] are the
 /// draft's lines before. A line that does not say where its price comes from keeps what was stored for it while nothing
 /// its price was given for changed, else its price counts as typed. An accepted price is kept only while the draft still
-/// stores it: once a save replaced it, sending it again does not bring it back.
+/// stores it: once a save replaced it, sending it again does not bring it back. A discount on the order set, changed or
+/// cleared by the save prices every line but a typed one again.
 Future<List<StandaloneLine>> demoLinesPriced(
   LinePriceReader? prices, {
   required List<StandaloneLine> sent,
@@ -205,8 +245,8 @@ Future<List<StandaloneLine>> demoLinesPriced(
     final same = had != null && _facts(had) == _facts(line);
     final kept = same ? had.price : null;
     final source = (line.price ?? kept ?? LinePrice.manual).source;
-    final accepted = had == null || kept?.source == source
-        ? _agreed(line, source, document, stored: had != null)
+    final accepted = document.discount == document.discountWas && (had == null || kept?.source == source)
+        ? _agreed(line, source, document, stored: had != null, percent: kept?.discountPercent)
         : null;
     if (_soldBy(line) == null) {
       out.add(line.withPrice(LinePrice.none));
@@ -235,7 +275,11 @@ Future<List<String>> demoPricesMoved(
   final moved = <String>[];
   for (final (i, line) in lines.indexed) {
     final source = (line.price ?? LinePrice.manual).source;
-    if (_soldBy(line) == null || source == LinePriceSource.manual || _agreed(line, source, document) != null) continue;
+    if (_soldBy(line) == null ||
+        source == LinePriceSource.manual ||
+        _agreed(line, source, document, percent: line.price?.discountPercent) != null) {
+      continue;
+    }
     final now = await _configured(prices, line, document);
     final differs = switch (now.unitPrice) {
       final price? => num.parse(price) != num.tryParse(line.unitPrice) || now.gross != line.grossPrice,
@@ -260,4 +304,5 @@ Map<String, Object?> _priceJson(LinePrice p) => {
     final day? => isoDay(day),
     null => null,
   },
+  'negotiated_unit_price': ?p.negotiatedUnitPrice,
 };

@@ -28,6 +28,11 @@ class SupabaseLinePriceReader implements LinePriceReader {
             'p_quantity': num.tryParse(question.quantity ?? ''),
             'p_on_date': question.onDate == null ? null : isoDay(question.onDate!),
             'p_currency': question.currency,
+            // named only when there is one, so a quotation asks a server without order discounts as before
+            'p_discount_percent': ?switch (question.orderDiscount) {
+              final percent? => num.parse(percent),
+              null => null,
+            },
           },
         ),
       );

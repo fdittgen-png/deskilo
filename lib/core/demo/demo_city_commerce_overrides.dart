@@ -31,6 +31,7 @@ import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
+import 'data/demo_orders_domain.dart' show orderDiscountMost;
 import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
@@ -126,7 +127,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     // #4623 — each space reads its own sales orders.
     customerOrderRepositoryProvider.overrideWith(
-      (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))..linePrices = ref.watch(linePriceReaderProvider),
+      (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))
+        ..linePrices = ref.watch(linePriceReaderProvider)
+        // the largest discount on an order, as the space's settings say
+        ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),
     ),
     // #4178 — each space reads its own engagements.
     serviceFulfilmentRepositoryProvider.overrideWith(

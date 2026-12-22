@@ -228,6 +228,8 @@ abstract final class SettingDefaults {
   static const int reportsDesignImportMaxBytes = 2097152;
   /// `retention.us_years`
   static const int retentionUsYears = 0;
+  /// `sales.max_order_discount_percent`
+  static const int salesMaxOrderDiscountPercent = 100;
   /// `security.badge_identify_per_source_limit`
   static const int securityBadgeIdentifyPerSourceLimit = 30;
   /// `security.badge_identify_per_tag_limit`

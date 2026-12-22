@@ -341,6 +341,10 @@ enum OrderRefusalKind {
   /// DKQ13: a configured price moved since the draft was saved; [OrderRefusal.missing] says which ([LinePriceChange]).
   pricesChanged,
 
+  /// DKQ14: the discount on the order is above the most the business allows, which [OrderRefusal.missing] names
+  /// ([orderDiscountMostRefused]).
+  discountTooHigh,
+
   /// DKQ10: orders are switched off in this business.
   featureOff,
 
