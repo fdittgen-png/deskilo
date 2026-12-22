@@ -6,7 +6,7 @@
 -- badge or role; a billing edit changes only the fields it names (and refuses a
 -- stale revision); the member who later joins is the same row. Rolled back.
 begin;
-select plan(53);
+select plan(66);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004164' || lpad(n::text, 4, '0'))::uuid;
@@ -196,6 +196,45 @@ update public.members set status = 'active' where id = (select id::uuid from mad
 select set_config('deskilo.customer_handover', '', true);
 select is((select status || '|' || company from public.members m join public.billing_parties b on b.member_id = m.id where m.id = (select id::uuid from made)),
   'active|Atelier Lumi', 'a customer who later becomes a member is the same row, its billing identity kept');
+
+-- ── a class guest becomes a customer, by the purchase that names its record ──
+-- 211 a guest of the classes, 212 another; 213 someone who left the business, 214 a guest record that has a login
+insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, managed_name) values
+  (pg_temp.u(211), pg_temp.u(101), null, 'exited', 'guest', 0, 'blocked', 'Guest a'),
+  (pg_temp.u(212), pg_temp.u(101), null, 'exited', 'guest', 0, 'blocked', 'Guest b');
+insert into public.members (id, workspace_id, user_id, status) values (pg_temp.u(213), pg_temp.u(101), pg_temp.u(6), 'exited');
+insert into public.members (id, workspace_id, user_id, status, origin) values (pg_temp.u(214), pg_temp.u(101), pg_temp.u(5), 'exited', 'guest');
+-- member n's status to customer with [p_also] in the same update, the purchase's marker naming member [p_marked] (null:
+-- no marker); the return guard's own marker always names n, so the answer is this trigger's
+create function pg_temp.turn(n int, p_marked int, p_also text default '') returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('deskilo.member_return', pg_temp.u(n)::text, true);
+  perform set_config('deskilo.guest_customer', coalesce(pg_temp.u(p_marked)::text, ''), true);
+  v := pg_temp.err(format('update public.members set status = ''customer''%s where id = %L', p_also, pg_temp.u(n)));
+  perform set_config('deskilo.guest_customer', '', true);
+  perform set_config('deskilo.member_return', '', true);
+  return v;
+end $f$;
+select is(pg_temp.turn(203, 203), 'DKU01', 'a member is not turned into a customer, even one the marker names');
+select is(pg_temp.turn(213, 213), 'DKU01', 'nor someone who left');
+select is(pg_temp.turn(214, 214), 'DKU01', 'nor a guest record that has a login');
+select is(pg_temp.turn(211, null), 'DKU01', 'a guest record without the marker is refused');
+select is(pg_temp.turn(211, 212), 'DKU01', 'and one whose marker names another record');
+select is(pg_temp.turn(211, 211, ', managed_name = ''X'''), 'DKU01', 'a marked one that changes a frozen column too');
+select is(pg_temp.turn(211, 211, ', is_admin = true'), 'DKU01', 'or takes a role');
+select is(pg_temp.turn(211, 211, format(', user_id = %L', pg_temp.u(4))), 'DKU01', 'or a login');
+select set_config('deskilo.guest_customer', pg_temp.u(211)::text, true);
+select is(pg_temp.err(format($s$update public.members set status = 'customer' where id = %L$s$, pg_temp.u(211))), 'DKM01',
+  'and the marker alone does not pass the guard of those who left');
+select set_config('deskilo.guest_customer', '', true);
+select is(pg_temp.turn(211, 211), 'no error', 'the marked guest record becomes a customer');
+select is((select status || ' ' || (user_id is null)::text from public.members where id = pg_temp.u(211)), 'customer true',
+  'without a login');
+select is(pg_temp.err(format($s$update public.members set user_id = %L where id = %L$s$, pg_temp.u(4), pg_temp.u(211))), 'DKU01',
+  'which it never gets afterwards');
+select is(pg_temp.err(format($s$update public.members set status = 'exited' where id = %L$s$, pg_temp.u(211))), 'DKU01',
+  'nor does it change status again');
 
 select * from finish();
 rollback;

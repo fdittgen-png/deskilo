@@ -11,6 +11,9 @@ declare
 begin
   select * into v_m from public.members m
    where m.workspace_id = p_workspace and m.user_id = p_account and m.status = 'active';
+  if v_m.id is null and public.session_rule_setting(p_workspace, 'sessions.guest_purchases') = 'true'::jsonb then
+    select * into v_m from public.members m where m.id = public.class_guest_of(p_workspace, p_account);
+  end if;
   return v_m;
 end;
 $function$

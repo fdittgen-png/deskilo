@@ -3,7 +3,7 @@
 -- #4993 — a class is seen and booked outside its business only when the business publishes, the teacher consents
 -- and the class is listed for registered accounts; a guest booking creates no access to the business.
 begin;
-select plan(15);
+select plan(19);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -97,5 +97,21 @@ select ok(pg_temp.run_as(5,format('select public.session_rule_setting(%L,%L)',pg
   'no person reaches the private booking-rule read');
 select is(public.session_rule_setting(pg_temp.u(101),'apps.promises_ios'),null::jsonb,
   'the private read answers nothing for a key that is no booking rule');
+-- a purchase makes the guest record a customer: the bookings it made as a guest stay the person's
+do $$ declare v_guest uuid := (select member_id from public.class_guest_keys where account_id = pg_temp.u(5)); begin
+  perform set_config('deskilo.guest_customer', v_guest::text, true);
+  perform set_config('deskilo.member_return', v_guest::text, true);
+  update public.members set status = 'customer' where id = v_guest;
+  perform set_config('deskilo.guest_customer', '', true);
+  perform set_config('deskilo.member_return', '', true);
+end $$;
+select is(public.class_guest_of(pg_temp.u(101), pg_temp.u(5)),
+  (select member_id from public.class_guest_keys where account_id = pg_temp.u(5)), 'a customer record is still the guest''s own');
+select is(pg_temp.sees(5),'true','the directory still shows them the class they booked');
+select is(jsonb_array_length(public.me_calendar_page(pg_temp.u(5), now(), now() + interval '10 days') -> 'items'), 1,
+  'and their calendar too');
+select is(pg_temp.run_as(5,format('select public.class_reserve_v1(%L,%L,%L)',pg_temp.u(101),pg_temp.u(701),
+    (select b.id from public.session_bookings b where b.session_id = pg_temp.u(701) and b.state = 'booked'))),
+  'cancelled','and they cancel it themselves');
 select * from finish();
 rollback;

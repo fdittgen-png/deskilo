@@ -9762,6 +9762,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classBuyAction => 'Für diesen Kurs kaufen';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'Für die Rechnung fehlt noch: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'Name oder Firma';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9778,6 +9786,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get classBuyCovered =>
       'Eine Karte, die Sie besitzen, bezahlt diesen Kurs bereits.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'Das Unternehmen stellt die Rechnung auf diese Angaben aus. Sie werden sein Kunde, kein Mitglied.';
+
+  @override
+  String get classBuyDetailsTitle => 'Ihre Angaben für die Rechnung';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9822,6 +9837,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Hier ist keine Karte im Verkauf, die diesen Kurs bezahlt.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Dieses Unternehmen kann Ihnen mit diesen Angaben keine Rechnung ausstellen. Prüfen Sie Ihre Adresse und Ihre USt-IdNr. oder fragen Sie das Unternehmen.';
 
   @override
   String get classBuyPass => 'Karte';
@@ -44603,6 +44622,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Jede angemeldete Person kann eine Karte für einen Kurs kaufen, der allen Konten offensteht. Sie bestätigt ihre Angaben für die Rechnung und wird Kunde des Unternehmens, nie Mitglied. Aus: nur Mitglieder.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Wie eine Person an einem Kurs oder einer Kursreihe teilnimmt, deren Leistung keine eigene Art festlegt: durch Buchen eines Platzes oder durch eine Anfrage, die Sie annehmen oder ablehnen. Eine Einheit kann ihre eigene festlegen.';
 
@@ -45259,6 +45282,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Kurse: Karten an Personen verkaufen, die keine Mitglieder sind';
 
   @override
   String get settingLabelSessionsJoinMode => 'Kurse: Art der Teilnahme';

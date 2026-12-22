@@ -67,6 +67,10 @@ begin
              sum((l #>> '{commercial,amounts,net_minor}')::bigint)::int as net
         from jsonb_array_elements(v_lines) l group by 1, 2) g;
   select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
+  -- no profile behind the acting record (a guest's purchase): the business's name as the corrected invoice froze it
+  if not found then
+    v_issuer_name := v_inv.workspace_name;
+  end if;
   -- #2356's rule: a credit note takes the series the owner set up for it
   v_number := public.next_document_number(p_workspace_id,
     case when public.feature_effective(p_workspace_id, 'numberSequences')

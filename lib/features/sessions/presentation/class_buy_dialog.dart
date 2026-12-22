@@ -4,12 +4,14 @@
 // seller, the pass and its total, the free cancellation and how long the place is held while it is paid. Bought, the
 // place is held and the dialog shows the purchase to pay -- its invoice, its total and the time left -- with Pay and
 // Release. A purchase still pending is read again from the server whenever the dialog opens, so it survives a reload.
-// A class the person's pass already pays for is booked from here directly. Nothing here judges a rule: the server
+// A class the person's pass already pays for is booked from here directly. A person who is no member of the business
+// first confirms who the invoice names. Nothing here judges a rule: the server
 // answers, the dialog says what it answered.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -18,8 +20,10 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
+import 'class_buyer_form.dart';
 
 /// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
 /// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)
@@ -53,6 +57,9 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   ClassPurchase? pending;
   String? chosen;
   String? problem;
+
+  /// The buyer a guest confirmed here, kept so a refused purchase asks nothing twice.
+  PersonalInfo? buyer;
 
   /// True while the server is asked something; the offer is read when the dialog opens, so it starts asking.
   bool busy = true;
@@ -101,12 +108,26 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
     chosen = next.products.firstOrNull?.id;
   }
 
-  String refusal(Object error) => knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
+  /// Why the server refused, in words; an invoice it could not issue (DKI01) is said of the buyer's details, which is
+  /// what the person can change.
+  String refusal(Object error) => refusalCodeOf(error).code == DkCode.dki01
+      ? context.l10n.classBuyNotInvoiceable
+      : knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
 
-  /// Buys [product] (null books the class with what the person holds): a direct booking closes the dialog with its
-  /// outcome, a held place stays shown here to be paid.
-  Future<void> buy(String? product) => ask('a class purchase was refused', renew: true, () async {
-    final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product, requestId: request);
+  /// Buys [pass]: a member at once, a guest once they confirmed who the invoice names. Closing that form buys nothing.
+  Future<void> confirm(ClassPassOption pass, ClassBuyOffer offer) async {
+    if (!offer.guest) return buy(pass.id);
+    final confirmed = await askClassBuyer(context, buyer ?? offer.buyer);
+    if (confirmed == null || !mounted) return;
+    buyer = confirmed;
+    await buy(pass.id, buyer: confirmed);
+  }
+
+  /// Buys [product] (null books the class with what the person holds), invoiced to [buyer] when a guest
+  /// named one: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
+  Future<void> buy(String? product, {PersonalInfo? buyer}) => ask('a class purchase was refused', renew: true, () async {
+    final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product,
+        requestId: request, buyer: buyer);
     if (!mounted) return;
     if (outcome.purchase == null) Navigator.of(context).pop(outcome);
     pending = outcome.purchase;
@@ -159,8 +180,8 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         ] else if (offer?.covered ?? false)
           FilledButton(key: const ValueKey('class-buy-book'), onPressed: busy ? null : () => unawaited(buy(null)),
               child: Text(l.sessionBookingBook))
-        else if (chosen != null)
-          FilledButton(key: const ValueKey('class-buy-confirm'), onPressed: busy ? null : () => unawaited(buy(chosen.id)),
+        else if (offer != null && chosen != null)
+          FilledButton(key: const ValueKey('class-buy-confirm'), onPressed: busy ? null : () => unawaited(confirm(chosen, offer)),
               child: Text(l.classBuyConfirm)),
       ],
     );

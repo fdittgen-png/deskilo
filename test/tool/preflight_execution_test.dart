@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/preflight.dart' as cli;
 import '../../tool/preflight/git_state.dart';
+import '../../tool/preflight/preflight.dart';
 
 void main() {
   late Directory root;
@@ -83,15 +84,13 @@ void main() {
   });
 
   test('deleted authoritative input still selects its generators', () {
-    file('lib/l10n/_fragments/fixture_en.arb').deleteSync();
-    expect(
-      git.changedPaths('HEAD'),
-      contains('lib/l10n/_fragments/fixture_en.arb'),
-    );
-    var calls = 0;
+    const fragment = 'lib/l10n/_fragments/fixture_en.arb';
+    file(fragment).deleteSync();
+    expect(git.changedPaths('HEAD'), contains(fragment));
+    final ran = <String>[];
     ProcessResult execute(String name, List<String> args, String dir) {
       if (name == 'git') return command(name, args, dir);
-      calls++;
+      ran.add([name, ...args].join(' '));
       return ProcessResult(0, 0, '', '');
     }
 
@@ -103,7 +102,10 @@ void main() {
       ),
       0,
     );
-    expect(calls, 2);
+    // the selector's own answer, so a generator added to it is expected here too
+    final selected = [for (final s in preflightSteps([fragment])) s.command];
+    expect(selected, isNotEmpty);
+    expect(ran, selected);
   });
 
   test(
