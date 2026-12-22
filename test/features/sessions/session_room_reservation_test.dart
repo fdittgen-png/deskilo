@@ -180,7 +180,7 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
+  await tester.pump();
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -399,7 +399,7 @@ void main() {
     expect(await rooms.holds('ws-1', from: _tomorrow(0), to: _tomorrow(23)), hasLength(1));
 
     final time = RoomReserveTimes.pickMinute(page, 9 * 60, 'From');
-    await tester.pumpAndSettle();
+    await tester.pump();
     Navigator.of(tester.element(find.byType(TimePickerDialog))).pop();
     expect(await time, isNull);
   });
