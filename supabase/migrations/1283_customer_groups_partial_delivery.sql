@@ -311,7 +311,7 @@ begin
                                            'group', (select public.customer_group_json(g) from public.customer_groups g
                                                       where g.id = m.customer_group_id))$n$);
   if v_def is null then
-    raise exception '1281: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1283: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -610,7 +610,7 @@ begin
   end if;
   insert into public.goods_deliveries (id, workspace_id, source_kind,$n$);
   if v_def is null then
-    raise exception '1281: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1283: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -703,7 +703,7 @@ begin
                  then jsonb_build_object('policies', public.sales_policies_clean(p_header -> 'policies'))
                  else '{}'::jsonb end;$n$);
   if v_def is null then
-    raise exception '1281: a customer_order_header_clean anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1283: a customer_order_header_clean anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -724,7 +724,7 @@ begin
     $n$    'price_source', nullif(p_line ->> 'price_source', ''),
     'policies', public.sales_policies_clean(p_line -> 'policies'))));$n$);
   if v_def is null then
-    raise exception '1281: a customer_quote_line_clean anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1283: a customer_quote_line_clean anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -748,11 +748,11 @@ begin
     end if;
     v_out := v_out || jsonb_build_array(case when v_day is null$n$);
   if v_def is null then
-    raise exception '1281: document_lines_dated anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1283: document_lines_dated anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1281);
+select public.set_deskilo_schema_version(1283);
