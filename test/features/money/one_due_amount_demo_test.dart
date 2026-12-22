@@ -103,12 +103,12 @@ final _nothingToPayBack = throwsA(
 );
 
 void main() {
-  /// 3,736.80 with 177.60 paid and a credit note of 2,000.00.
+  /// 3,736.80 with 2,000.00 paid and a credit note of 177.60.
   Future<_Books> orderWithAdvance() async {
     final books = await _Books.open();
     books.issue('A', 373680);
-    await books.pay('A', 17760, MatchResolution.underAccepted);
-    books.issue('CN', -200000, credits: 'A', day: 1);
+    await books.pay('A', 200000, MatchResolution.underAccepted);
+    books.issue('CN', -17760, credits: 'A', day: 1);
     return books;
   }
 

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
--- An invoice has one amount due and a credit note one amount to pay back. An invoice of 3,736.80 with 177.60 paid and a
--- credit note of 2,000.00 is due 1,559.20 to every reader: the bank's split, a payment link, a declared payment, the till,
+-- An invoice has one amount due and a credit note one amount to pay back. An invoice of 3,736.80 with 2,000.00 paid and a
+-- credit note of 177.60 is due 1,559.20 to every reader: the bank's split, a payment link, a declared payment, the till,
 -- the reminders and the receivables. Nothing is to be paid back on its credit note, a payout is refused (DKI11) and
 -- 1,559.20 settles it. The older figure is refused everywhere, and an app of the last release that calls the right amount
 -- a part of it settles the invoice all the same. Then: an unpaid, a partly paid and a paid invoice, two credit notes (the
@@ -124,14 +124,14 @@ $f$;
 create or replace function pg_temp.collectible(p_n int) returns text language sql as $f$
   select public.invoice_dunning_state_core(pg_temp.u(p_n), now()) ->> 'collectible_cents'
 $f$;
--- invoice 300 + p_n of 3,736.80 with 177.60 paid and credit note 400 + p_n of 2,000.00
+-- invoice 300 + p_n of 3,736.80 with 2,000.00 paid and credit note 400 + p_n of 177.60
 create or replace function pg_temp.order_with_advance(p_n int) returns void language plpgsql as $f$
 begin
   perform pg_temp.inv(300 + p_n, 373680);
-  if pg_temp.paid(300 + p_n, 17760, 'under_accepted') is distinct from '17760 under_accepted confirmed' then
+  if pg_temp.paid(300 + p_n, 200000, 'under_accepted') is distinct from '200000 under_accepted confirmed' then
     raise exception 'fixture: the advance of % is not recorded', p_n;
   end if;
-  perform pg_temp.inv(400 + p_n, -200000, 300 + p_n, 5);
+  perform pg_temp.inv(400 + p_n, -17760, 300 + p_n, 5);
 end
 $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
@@ -155,7 +155,7 @@ insert into public.setting_values (scope, workspace_id, key, value) values
 -- no rule holds a payment, until the last part adds one
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 
--- ── 3,736.80 less 177.60 less 2,000.00 ──
+-- ── 3,736.80 less a credit note of 177.60 less 2,000.00 paid ──
 select pg_temp.order_with_advance(n) from generate_series(1, 6) n;
 select is(pg_temp.says(301, 401),
           '155920 / 0', '1,559.20 is due, and nothing is to be paid back');
@@ -173,7 +173,7 @@ select is((select count(*)::int from public.ledger_entries where workspace_id = 
 select is(pg_temp.paid(301, 173680),
           'ERR DK409', '1,736.80, what a reading without the credit note asks for, does not match');
 select is(pg_temp.paid(301, 155920),
-          '173680 exact confirmed', '1,559.20 settles the invoice');
+          '355920 exact confirmed', '1,559.20 settles the invoice');
 select is(pg_temp.says(301, 401) || ', ' || pg_temp.listed(301, 401) || ', ' || pg_temp.collectible(301),
           '0 / 0, nothing, 0', 'then nothing is due, to be paid back, listed or asked for');
 select is(pg_temp.payout(401),
@@ -181,7 +181,7 @@ select is(pg_temp.payout(401),
 
 -- ── an app of the last release leaves the credit note out of what it shows ──
 select is(pg_temp.paid(302, 155920, 'under_accepted'),
-          '173680 exact confirmed', 'what it sends as a part is recorded as the payment that settles the invoice');
+          '355920 exact confirmed', 'what it sends as a part is recorded as the payment that settles the invoice');
 select pg_temp.inv(330, 5000);
 select is(pg_temp.paid(330, 5000, 'under_accepted'),
           'ERR DK409', 'without a credit note the whole amount is no part');
@@ -199,7 +199,7 @@ select is((select public.payment_claim_charge_state(p) from public.payment_inten
           'ready', 'and can be charged');
 select public.settle_online_payment('stripe', (select order_id from public.payment_intents where request_id = pg_temp.u(9002)), 'cap-one-due', 155920);
 select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matches m where m.invoice_id = pg_temp.u(303)),
-          '173680 exact', 'its capture settles the invoice');
+          '355920 exact', 'its capture settles the invoice');
 
 -- ── a declared payment, as the payer ──
 create or replace function pg_temp.declared(p_req int, p_cents int) returns text language sql as $f$
@@ -236,7 +236,7 @@ select is((select left(x.v, 9) || ' ' || (substr(x.v, 11)::jsonb ->> 'due_cents'
 select is(pg_temp.key(pg_temp.split(9010, 155920), 'status'),
           'matched', 'the receipt is given to the invoice');
 select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matches m where m.invoice_id = pg_temp.u(306)),
-          '173680 exact', 'and settles it');
+          '355920 exact', 'and settles it');
 select is(pg_temp.says(306, 406),
           '0 / 0', 'nothing is due or to be paid back after it');
 
