@@ -1,9 +1,5 @@
 {
   "@@locale": "it",
-  "_de": "\"",
-  "_en": "\"",
-  "_es": "\"",
-  "_fr": "\"",
   "a11yClearDate": "Cancella la data",
   "a11yDecrease": "Diminuisci",
   "a11yFinishEditing": "Termina la modifica",

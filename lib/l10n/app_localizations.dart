@@ -65771,7 +65771,7 @@ abstract class AppLocalizations {
   /// **'Charge this class'**
   String get rosterCharge;
 
-  /// after an open place was charged; amount arrives formatted with its currency
+  /// after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice
   ///
   /// In en, this message translates to:
   /// **'{person}: invoice {number} issued, {amount}.'**
@@ -65795,13 +65795,13 @@ abstract class AppLocalizations {
   /// **'Not paid · {price} open'**
   String rosterOpenUnpaid(String price);
 
-  /// a roster row: an invoice of the class was issued
+  /// a roster row: an invoice of the class was issued; number is the reference printed on the invoice
   ///
   /// In en, this message translates to:
   /// **'Charged · invoice {number}'**
   String rosterPaidInvoice(String number);
 
-  /// a roster row: the invoice of the class was credited whole, so nothing is owed
+  /// a roster row: the invoice of the class was credited whole, so nothing is owed; number is the reference printed on the invoice
   ///
   /// In en, this message translates to:
   /// **'Charged · invoice {number}, credited'**

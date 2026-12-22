@@ -54932,7 +54932,7 @@
   },
   "rosterCharged": "{person}: invoice {number} issued, {amount}.",
   "@rosterCharged": {
-    "description": "after an open place was charged; amount arrives formatted with its currency",
+    "description": "after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice",
     "placeholders": {
       "person": {
         "type": "String"
@@ -54977,7 +54977,7 @@
   },
   "rosterPaidInvoice": "Charged · invoice {number}",
   "@rosterPaidInvoice": {
-    "description": "a roster row: an invoice of the class was issued",
+    "description": "a roster row: an invoice of the class was issued; number is the reference printed on the invoice",
     "placeholders": {
       "number": {
         "type": "String"
@@ -54986,7 +54986,7 @@
   },
   "rosterPaidInvoiceCredited": "Charged · invoice {number}, credited",
   "@rosterPaidInvoiceCredited": {
-    "description": "a roster row: the invoice of the class was credited whole, so nothing is owed",
+    "description": "a roster row: the invoice of the class was credited whole, so nothing is owed; number is the reference printed on the invoice",
     "placeholders": {
       "number": {
         "type": "String"
