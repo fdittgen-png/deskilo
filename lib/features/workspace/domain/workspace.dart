@@ -2,6 +2,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../core/jurisdiction/installed_postal_layouts.dart';
+
 part 'workspace.freezed.dart';
 
 /// Rules for the owner-set WhatsApp group link (#231). The prefix is
@@ -214,6 +216,17 @@ abstract interface class SpaceSide {
   WorkspaceEnvironment get env;
 }
 
+extension WorkspaceAddressX on Workspace {
+  /// The business's address on one line: its street, post code and town in the
+  /// order of its country, else the free text of a business that never gave its
+  /// address in parts.
+  String get addressOnPaper {
+    final line = addressLineOf(street: street, postalCode: postalCode, city: city, country: countryCode);
+    return line.isEmpty ? address.trim() : line;
+  }
+}
+
+/// See the environment getters.
 extension WorkspaceEnvironmentX on Workspace {
   /// Shorthand for the many places that only care whether to warn.
   bool get isDevelopment => env.isDevelopment;

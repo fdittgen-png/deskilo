@@ -37487,6 +37487,12 @@ abstract class AppLocalizations {
   /// **'Issued on {date}'**
   String invoicePdfIssuedOnDate(String date);
 
+  /// A sale's day on a printed invoice, in place of the month: on 22 Dec 2026
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String invoicePdfOnDate(String date);
+
   /// PDF footer page label
   ///
   /// In en, this message translates to:
@@ -94599,6 +94605,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace address'**
   String get workspaceAddressLabel;
+
+  /// Workspace settings: in place of the address printed on documents, when the business gave none
+  ///
+  /// In en, this message translates to:
+  /// **'No address yet. The owner enters it under Legal identity.'**
+  String get workspaceAddressMissing;
 
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///

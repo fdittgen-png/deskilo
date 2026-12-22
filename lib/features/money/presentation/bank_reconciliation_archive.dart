@@ -11,6 +11,7 @@ import '../../auth/providers/auth_providers.dart';
 import '../domain/archive_bundle.dart' show textBytes;
 import '../domain/bank/bank_records.dart' show bankStatementReaders;
 import '../domain/bank/reconciliation_report.dart';
+import '../domain/seller_address.dart';
 import '../providers/bank_statement_providers.dart';
 import '../providers/money_providers.dart';
 import 'bank_reconciliation_pdf.dart';
@@ -87,7 +88,7 @@ class BankReconciliationArchive {
       final date = DateFormat.yMMMd(locale);
       final data = <String, Object?>{
         'workspace': workspace.name,
-        'workspace_address': workspace.address,
+        'workspace_address': sellerAddressOf(workspace: workspace),
         ...bankReconciliationReportData(
           report,
           words: words,
