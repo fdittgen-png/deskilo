@@ -17726,6 +17726,7 @@ const Set<String> uiLabelKeys = {
   'refusalMasterReference',
   'refusalMemberReturnsAsNew',
   'refusalMoneyLocaleLocked',
+  'refusalNothingToRefund',
   'refusalOpenStock',
   'refusalPayableHeld',
   'refusalPayableRelease',

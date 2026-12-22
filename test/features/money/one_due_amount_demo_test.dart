@@ -35,7 +35,7 @@ class _Books {
           number: id,
           totalCents: cents,
           creditOfInvoiceId: credits,
-          issuedAt: _first.issuedAt.add(Duration(days: day)),
+          issuedAt: _first.issuedAt.add(Duration(days: day - 20)),
         ),
       );
 

@@ -72,7 +72,6 @@ void seedDemoMoneyStory(
     int cents, {
     String? replaces,
     String replacesNumber = '',
-    String? creditOf,
   }) => Invoice(
     id: id,
     workspaceId: 'ws-1',
@@ -90,8 +89,7 @@ void seedDemoMoneyStory(
     workspaceAddress: demoSpaceAddress,
     issuerName: 'Ada Lindqvist',
     signature: 'demo',
-    replacesInvoiceId: replaces,
-    creditOfInvoiceId: creditOf,
+    replacesInvoiceId: replaces, creditOfInvoiceId: replaces,
     replacesNumber: replacesNumber,
     dueOn: addCalendarDays(issued, 10),
   );
@@ -120,7 +118,6 @@ void seedDemoMoneyStory(
       before,
       -2000,
       replaces: adaBefore,
-      creditOf: adaBefore,
       replacesNumber: demoInvoiceNumber(twoMonthsAgo, 1),
     ),
   ]);

@@ -50,21 +50,25 @@ const _settling = {
   MatchResolution.refunded,
 };
 
-/// The credit notes that replace [invoice]: what they give back in its
-/// currency, and how many are in another one (0331 `v_credits`, `v_foreign`).
+/// The credit notes that credit [invoice]: what they give back in its
+/// currency, less what was paid back on them, and how many are in another one
+/// (`v_credits` less `v_refunded`, `v_foreign`).
 ({int credited, int foreign}) _creditsOf(
   Invoice invoice,
   DemoMoney money,
 ) {
   var credited = 0, foreign = 0;
   for (final c in money.invoices) {
-    if (c.replacesInvoiceId != invoice.id ||
+    if (c.creditOfInvoiceId != invoice.id ||
         c.totalCents >= 0 ||
-        c.voidedAt != null) {
+        c.voidedAt != null ||
+        c.settledByInvoiceId != null) {
       continue;
     }
     if (c.currency == invoice.currency) {
-      credited -= c.totalCents;
+      final match = money.invoiceMatchesStore[c.id];
+      final refunded = match != null && !match.pending && match.settles == MatchResolution.refunded;
+      credited -= c.totalCents + (refunded ? match.paidCents.abs() : 0);
     } else {
       foreign++;
     }
