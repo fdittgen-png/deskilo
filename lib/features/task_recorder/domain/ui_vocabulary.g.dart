@@ -1900,6 +1900,7 @@ const Set<String> uiKeys = {
   'document-delete-confirm',
   'document-delivery-address',
   'document-delivery-address-retry',
+  'document-delivery-customer-retry',
   'document-delivery-mode',
   'document-handover',
   'document-handover-address',
