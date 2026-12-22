@@ -118,8 +118,8 @@ Future<Uint8List?> memberAvatar(Ref ref, String avatarPath) async {
   return ref.watch(memberProfileRepositoryProvider).fetchAvatarBytes(avatarPath);
 }
 
-/// #793 — the monogram each member's avatar shows, keyed by auth user id
-/// (what [MemberAvatar] holds) rather than member id.
+/// #793 — the monogram each member's avatar shows, keyed by member id: the
+/// auth user id is empty for everybody without an account.
 ///
 /// Computed for the whole workspace at once, because uniqueness is a
 /// property of the SET: no row can pick its own letters without knowing
@@ -137,11 +137,11 @@ Map<String, String> memberMonograms(Ref ref) {
     {
       for (final member in members)
         if ((names[member.id] ?? '').trim().isNotEmpty)
-          member.userId: names[member.id]!,
+          member.id: names[member.id]!,
     },
     // First come, first served: a member's letters never move because
     // somebody else joined later.
-    order: {for (final member in members) member.userId: member.joinedAt},
+    order: {for (final member in members) member.id: member.joinedAt},
   );
 }
 

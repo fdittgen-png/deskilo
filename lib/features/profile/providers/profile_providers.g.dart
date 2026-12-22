@@ -461,8 +461,8 @@ final class MemberAvatarFamily extends $Family
   String toString() => r'memberAvatarProvider';
 }
 
-/// #793 — the monogram each member's avatar shows, keyed by auth user id
-/// (what [MemberAvatar] holds) rather than member id.
+/// #793 — the monogram each member's avatar shows, keyed by member id: the
+/// auth user id is empty for everybody without an account.
 ///
 /// Computed for the whole workspace at once, because uniqueness is a
 /// property of the SET: no row can pick its own letters without knowing
@@ -474,8 +474,8 @@ final class MemberAvatarFamily extends $Family
 @ProviderFor(memberMonograms)
 final memberMonogramsProvider = MemberMonogramsProvider._();
 
-/// #793 — the monogram each member's avatar shows, keyed by auth user id
-/// (what [MemberAvatar] holds) rather than member id.
+/// #793 — the monogram each member's avatar shows, keyed by member id: the
+/// auth user id is empty for everybody without an account.
 ///
 /// Computed for the whole workspace at once, because uniqueness is a
 /// property of the SET: no row can pick its own letters without knowing
@@ -492,8 +492,8 @@ final class MemberMonogramsProvider
           Map<String, String>
         >
     with $Provider<Map<String, String>> {
-  /// #793 — the monogram each member's avatar shows, keyed by auth user id
-  /// (what [MemberAvatar] holds) rather than member id.
+  /// #793 — the monogram each member's avatar shows, keyed by member id: the
+  /// auth user id is empty for everybody without an account.
   ///
   /// Computed for the whole workspace at once, because uniqueness is a
   /// property of the SET: no row can pick its own letters without knowing
@@ -535,7 +535,7 @@ final class MemberMonogramsProvider
   }
 }
 
-String _$memberMonogramsHash() => r'8bb0b2fc1c4989ac46c2371d0718f664105b4f5a';
+String _$memberMonogramsHash() => r'4eec94ac1ebfcb8c86e43591667b3ce1ce8f2e6d';
 
 /// One account/workspace context for private personal preferences (#1791).
 
