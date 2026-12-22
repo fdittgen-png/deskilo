@@ -2,6 +2,7 @@
 //
 // #3632 -- the Demo holds each state of a booking: booked, waiting, given a place from the list, cancelled in time and
 // cancelled late; a full class takes the next person on its list, and a freed place goes to the first person waiting.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
@@ -53,7 +54,7 @@ void main() {
     clock = demoAt(2026, 12, 5, 9);
     await expectLater(
       demo.cancel('ws-1', requestId: 'r2', bookingId: b.bookingId),
-      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', 'DKO09')),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dko09)),
     );
     final mine = await demo.bookingsOf('ws-1', 'm-3');
     expect(mine.where((m) => m.id == b.bookingId).single.state, SessionBookingState.booked);
