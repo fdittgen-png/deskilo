@@ -15645,9 +15645,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventSessionRoomLine(String room, String when) {
+    return '$room, $when';
+  }
+
+  @override
+  String get eventSessionRoomMoved => 'Ihre Raumreservierung wurde verschoben';
+
+  @override
   String eventSessionRoomReservationLine(String actor, String room) {
     return '$actor möchte $room reservieren';
   }
+
+  @override
+  String get eventSessionRoomReserved => 'Für Sie wurde ein Raum reserviert';
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -43231,6 +43242,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionJoinModeSession => 'Art der Teilnahme an dieser Einheit';
 
   @override
+  String get sessionMyRoomsGone =>
+      'Diese Reservierung ist nicht mehr da: Sie wurde storniert oder in eine andere Woche verschoben.';
+
+  @override
+  String get sessionMyRoomsNone => 'Sie haben diese Woche keinen Raum.';
+
+  @override
+  String get sessionMyRoomsTitle => 'Meine Räume';
+
+  @override
+  String get sessionMyRoomsWeekAfter => 'Woche danach';
+
+  @override
+  String get sessionMyRoomsWeekBefore => 'Woche davor';
+
+  @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
 
   @override
@@ -43808,6 +43835,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomCancelCosts(String amount) {
+    return 'Für eine kostenlose Stornierung ist es zu spät. Eine Stornierung kostet jetzt $amount.';
+  }
+
+  @override
+  String get sessionRoomCancelForThem =>
+      'Die Fachkraft zahlt nichts, wenn der Betrieb storniert.';
+
+  @override
+  String get sessionRoomCancelFree => 'Eine Stornierung kostet jetzt nichts.';
+
+  @override
+  String get sessionRoomCancelFreeBusiness =>
+      'Die Stornierung kostet nichts, weil der Betrieb diese Zeit festgelegt hat.';
+
+  @override
   String get sessionRoomCancelKeep => 'Behalten';
 
   @override
@@ -43820,6 +43863,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionRoomCancelled =>
       'Die Reservierung ist storniert. Der Raum ist wieder frei.';
+
+  @override
+  String get sessionRoomCancelledLate =>
+      'Die Reservierung ist storniert. Für die späte Stornierung wird ein Anteil des Preises berechnet.';
+
+  @override
+  String sessionRoomCancelledLateAmount(String amount) {
+    return 'Die Reservierung ist storniert. Für die späte Stornierung werden $amount berechnet.';
+  }
 
   @override
   String sessionRoomCancelledLeft(int count) {
@@ -43898,6 +43950,102 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomEdit => 'Raum bearbeiten';
 
   @override
+  String get sessionRoomHireChanged =>
+      'Der Preis hat sich geändert, seit Sie ihn gelesen haben. Sehen Sie sich den neuen an und bestätigen Sie dann noch einmal.';
+
+  @override
+  String sessionRoomHireCharged(String amount) {
+    return 'Berechnet: $amount';
+  }
+
+  @override
+  String sessionRoomHireChargedLate(String amount) {
+    return 'Für die späte Stornierung berechnet: $amount';
+  }
+
+  @override
+  String get sessionRoomHireCustomerChoose => 'Kunden wählen';
+
+  @override
+  String get sessionRoomHireCustomerField => 'Kunde';
+
+  @override
+  String get sessionRoomHireCustomerGone =>
+      'Der gewählte Kunde steht nicht mehr in der Liste. Wählen Sie einen anderen.';
+
+  @override
+  String get sessionRoomHireCustomerNobody => 'Niemand';
+
+  @override
+  String get sessionRoomHireCustomerNone =>
+      'Noch kein Kunde: Diese Fachkraft kann keinen Raum für eigene Kunden reservieren.';
+
+  @override
+  String get sessionRoomHireCustomerTitle => 'Raummiete geht an';
+
+  @override
+  String get sessionRoomHireCustomerWhy =>
+      'Die Räume, die diese Fachkraft für eigene Kunden mietet, stehen auf den Rechnungen dieses Kunden.';
+
+  @override
+  String sessionRoomHireEarlier(String amount) {
+    return 'Vor dem Verschieben: $amount';
+  }
+
+  @override
+  String sessionRoomHireFreeUntil(String when, String percent) {
+    return 'Stornieren ist kostenlos bis $when. Danach kostet es $percent des Preises.';
+  }
+
+  @override
+  String get sessionRoomHireFreeUntilStart =>
+      'Stornieren ist kostenlos, bis die Reservierung beginnt.';
+
+  @override
+  String get sessionRoomHireHidden =>
+      'Es gilt ein Preis. Ihn lesen die Fachkraft und wer die Finanzen sehen darf.';
+
+  @override
+  String sessionRoomHireHow(String units, String price, String unit) {
+    return '$units × $price ($unit)';
+  }
+
+  @override
+  String get sessionRoomHireHowWhole => 'Ein Preis für die ganze Zeit';
+
+  @override
+  String sessionRoomHireInvoice(String number) {
+    return 'Auf Rechnung $number';
+  }
+
+  @override
+  String get sessionRoomHireInvoiceHeld =>
+      'Die Rechnung wartet: Es fehlt etwas, das der Betrieb ergänzen muss.';
+
+  @override
+  String sessionRoomHireLateNow(String percent) {
+    return 'Für eine kostenlose Stornierung ist es zu spät: Stornieren kostet $percent des Preises.';
+  }
+
+  @override
+  String get sessionRoomHireNotInvoiced => 'Noch nicht in Rechnung gestellt';
+
+  @override
+  String get sessionRoomHireNothing => 'Diese Reservierung kostet nichts.';
+
+  @override
+  String sessionRoomHirePrice(String amount) {
+    return 'Preis: $amount';
+  }
+
+  @override
+  String get sessionRoomHireRates => 'Mietpreise';
+
+  @override
+  String get sessionRoomHireUnread =>
+      'Der Preis ist noch nicht bekannt, deshalb wurde nichts gesendet.';
+
+  @override
   String get sessionRoomHoldTaken => 'Belegt';
 
   @override
@@ -43917,6 +44065,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wird mit der Raumart einer Leistung verglichen; leer für jede.';
 
   @override
+  String get sessionRoomMadeByBusiness => 'Vom Betrieb reserviert';
+
+  @override
+  String sessionRoomMadeByFor(String name) {
+    return 'Vom Betrieb reserviert: $name';
+  }
+
+  @override
   String get sessionRoomMoveAction => 'Reservierung verschieben';
 
   @override
@@ -43929,6 +44085,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String sessionRoomMoved(String when) {
     return 'Die Reservierung ist verschoben: $when.';
+  }
+
+  @override
+  String get sessionRoomMovedByBusiness => 'Vom Betrieb verschoben';
+
+  @override
+  String sessionRoomMovedByFor(String name) {
+    return 'Vom Betrieb verschoben: $name';
   }
 
   @override

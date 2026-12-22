@@ -1,0 +1,265 @@
+{
+ "@@locale": "fr",
+ "sessionRoomHirePrice": "Prix : {amount}",
+ "@sessionRoomHirePrice": {
+  "description": "what a room reserved for a practitioner’s own work costs",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomHireHow": "{units} × {price} ({unit})",
+ "@sessionRoomHireHow": {
+  "description": "how the price of a room came about: how many units at which price",
+  "placeholders": {
+   "units": {
+    "type": "String",
+    "description": "how many units, already formatted"
+   },
+   "price": {
+    "type": "String",
+    "description": "the price of one unit, already formatted"
+   },
+   "unit": {
+    "type": "String",
+    "description": "the name of the unit, such as hour or half day"
+   }
+  }
+ },
+ "sessionRoomHireHowWhole": "Un seul prix pour toute la durée",
+ "@sessionRoomHireHowWhole": {
+  "description": "the price of a room is one price, whatever the length"
+ },
+ "sessionRoomHireFreeUntil": "L’annulation est gratuite jusqu’au {when}. Ensuite, elle coûte {percent} du prix.",
+ "@sessionRoomHireFreeUntil": {
+  "description": "until when a room is cancelled for nothing, and what is owed after that",
+  "placeholders": {
+   "when": {
+    "type": "String",
+    "description": "the day and time, already formatted"
+   },
+   "percent": {
+    "type": "String",
+    "description": "the share in percent, already formatted with its sign"
+   }
+  }
+ },
+ "sessionRoomHireFreeUntilStart": "L’annulation est gratuite jusqu’au début de la réservation.",
+ "@sessionRoomHireFreeUntilStart": {
+  "description": "a room is cancelled for nothing until its reservation starts"
+ },
+ "sessionRoomHireLateNow": "Il est trop tard pour annuler gratuitement : l’annulation coûte {percent} du prix.",
+ "@sessionRoomHireLateNow": {
+  "description": "the moment to cancel a room for nothing has passed; what cancelling it costs now",
+  "placeholders": {
+   "percent": {
+    "type": "String",
+    "description": "the share in percent, already formatted with its sign"
+   }
+  }
+ },
+ "sessionRoomHireHidden": "Un prix s’applique. L’intervenant et les personnes qui voient les finances le lisent.",
+ "@sessionRoomHireHidden": {
+  "description": "a price applies to a room, and its reader may not read which"
+ },
+ "sessionRoomHireNothing": "Cette réservation ne coûte rien.",
+ "@sessionRoomHireNothing": {
+  "description": "a room reserved for a practitioner’s own work costs nothing"
+ },
+ "sessionRoomHireUnread": "Le prix n’est pas encore connu, rien n’a donc été envoyé.",
+ "@sessionRoomHireUnread": {
+  "description": "a room is not reserved while its price is not known"
+ },
+ "sessionRoomHireChanged": "Le prix a changé depuis que vous l’avez lu. Regardez le nouveau, puis confirmez à nouveau.",
+ "@sessionRoomHireChanged": {
+  "description": "the price of a room changed between reading it and confirming"
+ },
+ "sessionRoomHireEarlier": "Avant le déplacement : {amount}",
+ "@sessionRoomHireEarlier": {
+  "description": "the price of a room before its reservation was moved",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomHireCharged": "Facturé : {amount}",
+ "@sessionRoomHireCharged": {
+  "description": "what is charged for a room hired",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomHireChargedLate": "Facturé pour l’annulation tardive : {amount}",
+ "@sessionRoomHireChargedLate": {
+  "description": "what is charged for cancelling a room too late",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomHireInvoice": "Sur la facture {number}",
+ "@sessionRoomHireInvoice": {
+  "description": "the invoice a hired room is on",
+  "placeholders": {
+   "number": {
+    "type": "String",
+    "description": "the number of the invoice"
+   }
+  }
+ },
+ "sessionRoomHireNotInvoiced": "Pas encore facturé",
+ "@sessionRoomHireNotInvoiced": {
+  "description": "a hired room is charged and on no invoice yet"
+ },
+ "sessionRoomHireInvoiceHeld": "La facture attend : il manque un élément que l’entreprise doit compléter.",
+ "@sessionRoomHireInvoiceHeld": {
+  "description": "the invoice of a hired room cannot be made until the business completes something"
+ },
+ "sessionRoomMadeByBusiness": "Réservée par l’entreprise",
+ "@sessionRoomMadeByBusiness": {
+  "description": "a room was reserved for a practitioner by the business"
+ },
+ "sessionRoomMadeByFor": "Réservée par l’entreprise : {name}",
+ "@sessionRoomMadeByFor": {
+  "description": "a room was reserved for a practitioner by the business, and by whom",
+  "placeholders": {
+   "name": {
+    "type": "String",
+    "description": "the person who reserved it"
+   }
+  }
+ },
+ "sessionRoomMovedByBusiness": "Déplacée par l’entreprise",
+ "@sessionRoomMovedByBusiness": {
+  "description": "the reservation of a practitioner was moved by the business"
+ },
+ "sessionRoomMovedByFor": "Déplacée par l’entreprise : {name}",
+ "@sessionRoomMovedByFor": {
+  "description": "the reservation of a practitioner was moved by the business, and by whom",
+  "placeholders": {
+   "name": {
+    "type": "String",
+    "description": "the person who moved it"
+   }
+  }
+ },
+ "sessionRoomCancelFree": "Annuler maintenant ne coûte rien.",
+ "@sessionRoomCancelFree": {
+  "description": "cancelling a hired room costs nothing now"
+ },
+ "sessionRoomCancelFreeBusiness": "L’annulation ne coûte rien, car l’entreprise a fixé cet horaire.",
+ "@sessionRoomCancelFreeBusiness": {
+  "description": "cancelling costs nothing since the business reserved or moved the room"
+ },
+ "sessionRoomCancelForThem": "L’intervenant ne paie rien quand l’entreprise annule.",
+ "@sessionRoomCancelForThem": {
+  "description": "the business cancels the room of a practitioner, who then owes nothing"
+ },
+ "sessionRoomCancelCosts": "Il est trop tard pour annuler gratuitement. Annuler maintenant coûte {amount}.",
+ "@sessionRoomCancelCosts": {
+  "description": "what cancelling a hired room now costs",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomCancelledLate": "La réservation est annulée. Une part de son prix est facturée pour l’annulation tardive.",
+ "@sessionRoomCancelledLate": {
+  "description": "a hired room was cancelled too late to be free"
+ },
+ "sessionRoomCancelledLateAmount": "La réservation est annulée. {amount} sont facturés pour l’annulation tardive.",
+ "@sessionRoomCancelledLateAmount": {
+  "description": "a hired room was cancelled too late to be free: what is charged",
+  "placeholders": {
+   "amount": {
+    "type": "String",
+    "description": "the amount, already formatted"
+   }
+  }
+ },
+ "sessionRoomHireRates": "Prix de location",
+ "@sessionRoomHireRates": {
+  "description": "opens the prices of a room practitioners hire"
+ },
+ "sessionRoomHireCustomerTitle": "Location de salle facturée à",
+ "@sessionRoomHireCustomerTitle": {
+  "description": "the customer a practitioner’s room hire is invoiced to"
+ },
+ "sessionRoomHireCustomerNone": "Pas encore de client : cet intervenant ne peut pas réserver une salle pour ses propres clients.",
+ "@sessionRoomHireCustomerNone": {
+  "description": "no customer is chosen for a practitioner’s room hire"
+ },
+ "sessionRoomHireCustomerGone": "Le client choisi n’est plus dans la liste. Choisissez-en un autre.",
+ "@sessionRoomHireCustomerGone": {
+  "description": "the customer chosen for a practitioner’s room hire is no longer on the list"
+ },
+ "sessionRoomHireCustomerChoose": "Choisir le client",
+ "@sessionRoomHireCustomerChoose": {
+  "description": "button: choose the customer a practitioner’s room hire is invoiced to"
+ },
+ "sessionRoomHireCustomerField": "Client",
+ "@sessionRoomHireCustomerField": {
+  "description": "field: the customer room hire is invoiced to"
+ },
+ "sessionRoomHireCustomerNobody": "Personne",
+ "@sessionRoomHireCustomerNobody": {
+  "description": "choice: room hire is invoiced to nobody"
+ },
+ "sessionRoomHireCustomerWhy": "Les salles que cet intervenant loue pour ses propres clients figurent sur les factures de ce client.",
+ "@sessionRoomHireCustomerWhy": {
+  "description": "why a customer is chosen for a practitioner"
+ },
+ "sessionMyRoomsTitle": "Mes salles",
+ "@sessionMyRoomsTitle": {
+  "description": "the page of the rooms its reader holds"
+ },
+ "sessionMyRoomsNone": "Vous n’avez aucune salle cette semaine.",
+ "@sessionMyRoomsNone": {
+  "description": "its reader holds no room in the week shown"
+ },
+ "sessionMyRoomsGone": "Cette réservation n’est plus là : elle a été annulée ou déplacée à une autre semaine.",
+ "@sessionMyRoomsGone": {
+  "description": "the reservation a notice leads to is not there any more"
+ },
+ "sessionMyRoomsWeekBefore": "Semaine précédente",
+ "@sessionMyRoomsWeekBefore": {
+  "description": "button: the week before"
+ },
+ "sessionMyRoomsWeekAfter": "Semaine suivante",
+ "@sessionMyRoomsWeekAfter": {
+  "description": "button: the week after"
+ },
+ "eventSessionRoomReserved": "Une salle a été réservée pour vous",
+ "@eventSessionRoomReserved": {
+  "description": "notice to a practitioner: the business reserved a room for them"
+ },
+ "eventSessionRoomMoved": "Votre réservation de salle a été déplacée",
+ "@eventSessionRoomMoved": {
+  "description": "notice to a practitioner: the business moved their reservation"
+ },
+ "eventSessionRoomLine": "{room}, {when}",
+ "@eventSessionRoomLine": {
+  "description": "the room and the time a notice about a room speaks of",
+  "placeholders": {
+   "room": {
+    "type": "String",
+    "description": "the name of the room"
+   },
+   "when": {
+    "type": "String",
+    "description": "the day and the hours, already formatted"
+   }
+  }
+ }
+}

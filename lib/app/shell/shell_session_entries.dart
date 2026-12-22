@@ -23,6 +23,9 @@ extension SessionEntries on DrawerEntries {
       // #3635 -- the roster of the day, for whoever may read rosters (the instructors, not only the planners)
       if (may(WorkspacePermission.viewRoster))
         page('drawer-session-roster', Icons.fact_check_outlined, l10n.sessionRosterTitle, Routes.sessionRoster),
+      // the rooms a practitioner holds, also for one who reads no roster
+      if (features.contains(WorkspaceFeature.sessionRoomReservations) && may(WorkspacePermission.reserveRooms))
+        page('drawer-session-my-rooms', Icons.meeting_room_outlined, l10n.sessionMyRoomsTitle, Routes.sessionMyRooms),
       // the studio's customers, for the desk and for a practitioner: the server scopes whom and what each reads
       if (mayReadDeskCustomers(permissions))
         page('drawer-session-customers', Icons.people_alt_outlined, l10n.deskCustomersTitle, Routes.sessionCustomers),

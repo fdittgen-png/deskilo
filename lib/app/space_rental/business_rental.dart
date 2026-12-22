@@ -27,7 +27,7 @@ import '../../features/reservations/presentation/widgets/space_rent_out.dart';
 import '../../features/workspace/domain/site.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import 'space_rental_screen.dart' show RentablePlace;
+import 'rentable_places.dart' show RentablePlace;
 
 typedef _Building = ({String id, String label, Map<String, String> levels});
 

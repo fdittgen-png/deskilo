@@ -21,11 +21,14 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/operation_context_providers.dart';
 import '../application/session_room_reservation_commands.dart';
+import '../domain/session_room_hire.dart' show RoomHireAsk;
 import '../domain/session_room_reservations.dart';
+import '../providers/session_room_hire_providers.dart';
 import '../providers/session_room_reservation_providers.dart';
 import 'session_room_hold_words.dart';
 import 'session_room_reserve_fields.dart';
 import 'session_timetable_fields.dart' show timetableDayStart;
+import 'widgets/session_room_hire_lines.dart';
 
 /// The longest note a reservation carries, as the server counts it.
 const _noteMax = 200;
@@ -82,6 +85,7 @@ abstract final class RoomReserveSheet {
             draft: draft,
             refresh: refresh,
           ),
+          RoomReservePrice(ask: draft.hire(workspaceId, calendar)),
           if (moving == null) ...[
             const FormGap(),
             AppTextField(
@@ -121,8 +125,31 @@ FieldErrors _problems(WidgetRef ref, AppLocalizations l10n, String ws, RoomReser
       if (room == null)
         RoomReserveDraft.roomField: l10n.sessionRoomNeeded
       else if (!room.free)
-        RoomReserveDraft.roomField: roomNotFreeWords(l10n, room),
+        RoomReserveDraft.roomField: roomNotFreeWords(l10n, room)
+      else if (_priceUnread(ref, draft.hire(ws, calendar)))
+        RoomReserveDraft.priceField: l10n.sessionRoomHireUnread,
   };
+}
+
+/// Whether [ask] has a price to be read that is not known: nobody reserves a room before they saw what it costs.
+bool _priceUnread(WidgetRef ref, RoomHireAsk? ask) =>
+    ask != null &&
+    ref.read(roomsHiredOutProvider) &&
+    switch (ref.read(roomHireQuoteProvider(ask))) {
+      final quote => !quote.hasValue || quote.hasError || quote.isLoading,
+    };
+
+/// What to say when the price of [ask] is no longer the one that was read; null when it is. It is asked again just before
+/// the reservation is sent: the sheet may have stood open while the business changed its prices.
+Future<String?> _priceChanged(WidgetRef ref, AppLocalizations l10n, RoomHireAsk? ask) async {
+  if (ask == null || !ref.read(roomsHiredOutProvider)) return null;
+  final read = ref.read(roomHireQuoteProvider(ask)).value;
+  try {
+    final now = await ref.refresh(roomHireQuoteProvider(ask).future);
+    return read != null && read.sameAs(now) ? null : l10n.sessionRoomHireChanged;
+  } on Object catch (error) {
+    return knownRefusalText(l10n, error) ?? l10n.sessionRoomHireUnread;
+  }
 }
 
 /// The reservation or the move sent once: null when it was made, else what to say above the buttons.
@@ -135,6 +162,8 @@ Future<String?> _send(
   WorkspaceCalendar calendar,
 ) async {
   final (:from, :to) = draft.span(calendar)!;
+  final changed = await _priceChanged(ref, l10n, draft.hire(workspaceId, calendar));
+  if (changed != null || !ref.context.mounted) return changed;
   final commands = ref.read(sessionRoomReservationCommandsProvider);
   final outcome = await switch (draft.movingId) {
     final id? => commands.move(workspaceId, reservationId: id, roomId: draft.roomId!, startsAt: from, endsAt: to),
@@ -155,7 +184,8 @@ Future<String?> _send(
   // whatever was answered, the rooms and the holds read before it are old
   ref
     ..invalidate(sessionRoomHoldsProvider)
-    ..invalidate(roomAvailabilityProvider);
+    ..invalidate(roomAvailabilityProvider)
+    ..invalidate(roomHireRecordProvider);
   switch (outcome) {
     case RoomCommandDone(:final answer):
       final when = hours(answer.startsAt ?? from, answer.endsAt ?? to);

@@ -22,9 +22,13 @@ import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../application/session_room_reservation_commands.dart';
 import '../domain/session_room_reservations.dart';
+import '../providers/session_room_hire_providers.dart' show roomHireRecordProvider, sessionRoomHirePortProvider;
 import '../providers/session_room_reservation_providers.dart';
+import 'session_room_hire_words.dart' show roomSetByWords;
 import 'session_room_hold_words.dart';
 import 'session_room_reserve_sheet.dart';
+import 'widgets/room_cancel_dialog.dart';
+import 'widgets/session_room_hire_lines.dart';
 
 /// What was chosen in the sheet, done once it is closed.
 enum _HoldAct { plan, move, cancel }
@@ -38,7 +42,7 @@ abstract final class RoomHoldSheet {
     final act = await showTask<_HoldAct>(
       context,
       size: TaskSize.standard,
-      builder: (_) => _RoomHoldBody(hold: hold, details: details),
+      builder: (_) => _RoomHoldBody(workspaceId: workspaceId, hold: hold, details: details),
     );
     if (act == null || !context.mounted) return;
     switch (act) {
@@ -59,23 +63,7 @@ abstract final class RoomHoldSheet {
         dateOf: ref.read(businessDateOfProvider), day: true);
     final go = await showAppDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        key: const ValueKey('room-hold-cancel-ask'),
-        title: Text(l10n.sessionRoomCancelTitle),
-        content: Text(l10n.sessionRoomCancelBody(hold.room, hours)),
-        actions: [
-          TextButton(
-            key: const ValueKey('room-hold-keep'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(l10n.sessionRoomCancelKeep),
-          ),
-          FilledButton(
-            key: const ValueKey('room-hold-cancel-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.sessionRoomCancelAction),
-          ),
-        ],
-      ),
+      builder: (_) => RoomCancelDialog(workspaceId: workspaceId, hold: hold, details: details, hours: hours),
     );
     if (go != true || !context.mounted) return;
     final outcome = await ref
@@ -84,11 +72,16 @@ abstract final class RoomHoldSheet {
     if (!context.mounted) return;
     ref
       ..invalidate(sessionRoomHoldsProvider)
-      ..invalidate(roomAvailabilityProvider);
+      ..invalidate(roomAvailabilityProvider)
+      ..invalidate(roomHireRecordProvider);
     switch (outcome) {
       case RoomCommandDone(:final answer) || RoomCommandEarlierMade(:final answer):
-        AppSnack.success(context,
-            answer.sessionsLeft > 0 ? l10n.sessionRoomCancelledLeft(answer.sessionsLeft) : l10n.sessionRoomCancelled);
+        final said = answer.lateCharge
+            ? await _chargedWords(context, ref, workspaceId, details.reservationId)
+            : answer.sessionsLeft > 0
+            ? l10n.sessionRoomCancelledLeft(answer.sessionsLeft)
+            : l10n.sessionRoomCancelled;
+        if (context.mounted) AppSnack.success(context, said);
       case RoomCommandRefused(:final error):
         AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionRoomReserveFailed);
       case RoomCommandLost():
@@ -97,10 +90,25 @@ abstract final class RoomHoldSheet {
   }
 }
 
+/// That cancelling late is charged, with the amount the server kept. The cancelling is done whatever this read answers, so
+/// one that fails leaves the amount out rather than say that something went wrong.
+Future<String> _chargedWords(BuildContext context, WidgetRef ref, String workspaceId, String reservationId) async {
+  final l10n = context.l10n;
+  final format = businessClockFormatOf(context);
+  final charge = await ref
+      .read(sessionRoomHirePortProvider)
+      .record(workspaceId, reservationId)
+      .then((record) => record.charge, onError: (Object _) => null);
+  return charge == null
+      ? l10n.sessionRoomCancelledLate
+      : l10n.sessionRoomCancelledLateAmount(format.money(charge.amountMinor, currency: charge.currency));
+}
+
 /// What the reservation says, and what its reader may do with it.
 class _RoomHoldBody extends ConsumerWidget {
-  const _RoomHoldBody({required this.hold, required this.details});
+  const _RoomHoldBody({required this.workspaceId, required this.hold, required this.details});
 
+  final String workspaceId;
   final RoomHold hold;
   final RoomHoldDetails details;
 
@@ -133,7 +141,8 @@ class _RoomHoldBody extends ConsumerWidget {
             Text(hours, key: const ValueKey('room-hold-when')),
             const FormGap(),
             Text(roomHoldTitle(l10n, hold), style: theme.textTheme.titleMedium),
-            for (final line in roomHoldLines(l10n, hold)) Text(line),
+            for (final line in [...roomHoldLines(l10n, hold), ...roomSetByWords(l10n, details)]) Text(line),
+            RoomHoldPrice(workspaceId: workspaceId, hold: hold, details: details),
             if (plans) ...[
               const FormGap(),
               FilledButton.icon(

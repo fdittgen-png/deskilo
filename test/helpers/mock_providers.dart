@@ -176,6 +176,7 @@ import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_room_hire_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
@@ -236,6 +237,7 @@ import 'in_memory_default_level_store.dart';
 import 'in_memory_fakes.dart';
 import 'memory_recorder_log_backend.dart';
 import 'readiness_only_issue_drafts.dart';
+import 'room_hire_fake.dart';
 import 'test_clock.dart';
 import 'test_workspace_context.dart';
 import 'unavailable_kpi_repository.dart';
@@ -501,6 +503,7 @@ List<Override> standardTestOverrides({
         wall: (at) => at.toUtc(),
       ),
     ),
+    sessionRoomHirePortProvider.overrideWith((ref) => roomHireOver(ref.watch(sessionRoomReservationPortProvider))),
     // #3635 — no test reaches the server's roster by accident
     sessionRosterPortProvider.overrideWith(
       (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),
