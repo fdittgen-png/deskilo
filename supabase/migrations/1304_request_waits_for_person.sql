@@ -130,7 +130,7 @@ revoke execute on function public.request_withdrawable(text, jsonb) from public,
 -- Cancels a booking: its holder's own, or anybody's with the right to manage reservations. A cancelled booking leaves
 -- nothing to decide: the request that waits for it is taken back with it. The request is locked before the booking, in the
 -- order a decision locks them, so the two never wait for each other.
--- restates 0813
+-- restates 0082
 CREATE OR REPLACE FUNCTION public.cancel_reservation(p_reservation_id uuid)
  RETURNS void
  LANGUAGE plpgsql
