@@ -1898,7 +1898,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](app:/features).
 2. Apra [Sedi](app:/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
 4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**

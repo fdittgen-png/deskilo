@@ -6175,7 +6175,7 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](https://fdittgen-png.github.io/deskilo/#/features).
 2. Open [Sites](https://fdittgen-png.github.io/deskilo/#/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. The form starts with the address of your business: change it to the site's own. Only the name is required.
 4. Save, then choose the levels that belong to it.
 
 **Good to know**

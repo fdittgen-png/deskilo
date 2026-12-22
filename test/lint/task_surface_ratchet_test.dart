@@ -152,8 +152,9 @@ Map<String, int> rawChoicesInTasks() {
 /// #4795 slice 10 -- every direct `showAppSheet` call outside lib/core/ui, with or without a field: at the desk a
 /// detail or a confirmation is a task (`showTask`), a short choice a menu at its control. Measured on 13 Dec 2026;
 /// only falls (the phone-first flows that keep their sheet on a phone open it through `showTask` too); 104 once
-/// twenty-two form sheets open as tasks (#4795 slice 10); 99 once five more do (#4795 slice 10); 97 once the deployment's preview is a short task.
-const int _sheetCallCeiling = 97;
+/// twenty-two form sheets open as tasks (#4795 slice 10); 99 once five more do (#4795 slice 10); 97 once the deployment's preview is a short task;
+/// 96 once an agreed document is invoiced in a task.
+const int _sheetCallCeiling = 96;
 
 /// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
