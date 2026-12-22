@@ -90,9 +90,10 @@ GoRouter router(Ref ref) {
     // that one is told while the set still holds the features of before.
     ..listen(enabledFeaturesSyncProvider, (_, _) => reask())
     // The role matrix and the twin live on the business's row, whose edit
-    // does not read the membership below again.
-    ..listen(myPermissionsProvider, (_, _) => reask())
-    ..listen(currentWorkspaceProvider.select((w) => w.value?.pairId), (_, _) => reask())
+    // does not read the membership below again. The row and not the rights
+    // worked out from it: those also change while the roles are first read,
+    // when nobody is sent away yet from the page they opened.
+    ..listen(currentWorkspaceProvider.select((w) => w.value), (_, _) => reask())
     // Kiosk lock (0043): the active membership decides whether the app is
     // a wall tablet — re-evaluate when it resolves or changes.
     ..listen(myMemberProvider, (_, _) => reask())

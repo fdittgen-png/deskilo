@@ -46,6 +46,29 @@ void main() {
     expect(await answer.timeout(const Duration(seconds: 5)), 'ws-1');
   });
 
+  test('a business that could not be read is told to whoever asks for it late, '
+      'and is no error of its own before', () async {
+    final asked = Completer<void>();
+    final id = FutureProvider<String?>((ref) async {
+      final answer = currentWorkspaceId(ref);
+      await asked.future;
+      return answer;
+    });
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [currentWorkspaceProvider.overrideWith((ref) => Future<Workspace?>.error(StateError('offline')))],
+    );
+    addTearDown(container.dispose);
+    container.listen(id, (_, _) {}, onError: (_, _) {});
+    // The read fails while the provider still waits for something else.
+    for (var turn = 0; turn < 20; turn++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    asked.complete();
+    await expectLater(container.read(id.future), throwsA(anything));
+  });
+
   test('an edit of the row reads again what lives on the row, and not what '
       'needs only the id', () async {
     var business = _business('Studio');

@@ -198,7 +198,9 @@ Future<T> currentWorkspacePart<T>(Ref ref, T Function(Workspace? business) part)
   // completed once the provider is disposed, which would leave a button that
   // reads an unwatched provider waiting for ever; the business's own is.
   ref.watch(currentWorkspaceProvider.selectAsync(part)).ignore();
-  return ref.read(currentWorkspaceProvider.future).then(part);
+  // Whoever awaits it still gets a failed read. Ignored for the time before:
+  // a provider that awaits something else first has not taken it up yet.
+  return ref.read(currentWorkspaceProvider.future).then(part)..ignore();
 }
 
 /// The id of the open business, for a provider that reads something kept on
