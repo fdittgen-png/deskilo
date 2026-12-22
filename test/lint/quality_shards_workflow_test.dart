@@ -169,6 +169,9 @@ void main() {
     expect(browser['continue-on-error'], isTrue);
     final script = '${browser['run']}';
     expect(script, contains('--platform chrome'));
+    // A browser that never answers ends on a limit of its own, not on the job's.
+    expect(browser['timeout-minutes'], lessThanOrEqualTo(10));
+    expect(script, contains('timeout --kill-after='));
     expect(script, contains('test/browser/deployment_base_web_test.dart'));
     expect(script, contains('quality_browser_evidence.dart shard/browser-startup.jsonl'));
     expect(_run(gate), contains('steps.browser_startup.outcome'));

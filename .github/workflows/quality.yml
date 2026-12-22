@@ -323,12 +323,24 @@ jobs:
       # replace it.
       # The selected file also runs in the VM shard; this separate, required
       # browser execution proves the real deployment-base/startup behavior.
+      # 21 Dec 2026 -- the browser hung once for 21 minutes, until the job's own limit ended a run that was green
+      # everywhere else (three items waited for a new one). A run without an answer is tried once more; a failing test is not.
       - name: Browser startup regression
         id: browser_startup
         continue-on-error: true
+        timeout-minutes: 8
         run: |
           mkdir -p shard
-          flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
+          browser() {
+            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
+          }
+          code=0; browser || code=$?
+          if [ "$code" = 124 ] || [ "$code" = 137 ]; then
+            echo "::warning title=Browser startup::no answer within 3 minutes; tried once more"
+            pkill -f chrome || true
+            code=0; browser || code=$?
+          fi
+          [ "$code" = 0 ] || exit "$code"
           dart run tool/quality_browser_evidence.dart shard/browser-startup.jsonl
 
       - uses: actions/upload-artifact@v4
