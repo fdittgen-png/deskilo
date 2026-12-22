@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #945 / #3649 -- the dialog that edits one site: its name, its address with
-// the region its country asks for, its registration, and for a site that is
-// its own legal entity, its VAT number and exemption.
+// The dialog that edits one site: the part every business is entered in
+// (core's party_fields.dart), its registration, and for a site that is its own
+// legal entity, its VAT number and exemption.
 import 'package:flutter/material.dart';
 
-import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/address_region_field.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart' show FieldPairMetrics;
+import '../../../../core/ui/party_fields.dart';
+import '../../../../core/ui/postal_address_fields.dart';
 import '../../domain/site.dart';
 
 /// What the dialog decided: the site to save, or that it is to be deleted.
@@ -33,147 +34,155 @@ class SiteEditDialog extends StatefulWidget {
   State<SiteEditDialog> createState() => _SiteEditDialogState();
 }
 
+/// The widget keys of the part every business is entered in, as the recorder and the tests drive them here.
+const PartyKeys _partyKeys = (
+  vat: 'site-vat',
+  name: 'site-name',
+  address: (
+    street: 'site-street',
+    postalCode: 'site-postal',
+    city: 'site-city',
+    country: 'site-country',
+    region: 'site-region',
+  ),
+);
+
+/// The controllers of what only a site's form holds.
+const _legal = 'legal';
+const _exemption = 'exemption';
+
 class _SiteEditDialogState extends State<SiteEditDialog> {
   late final Site? _site = widget.site;
-  late final _name = TextEditingController(text: _site?.name ?? '');
-  late final _street = TextEditingController(text: _site?.street ?? '');
-  late final _postal = TextEditingController(text: _site?.postalCode ?? '');
-  late final _city = TextEditingController(text: _site?.city ?? '');
-  late final _country = TextEditingController(
-    text: _site?.countryCode ?? widget.workspaceCountry,
+
+  /// The site as the dialog opened with it; a new one starts in the workspace's country.
+  late final PartyValues _start = switch (_site) {
+    null => PartyValues.startingIn(widget.workspaceCountry),
+    final s => PartyValues(
+      name: s.name,
+      vatId: s.vatId,
+      address: (
+        street: s.street,
+        postalCode: s.postalCode,
+        city: s.city,
+        country: s.countryCode,
+        subdivision: s.subdivision,
+      ),
+    ),
+  };
+  late final _fields = FormControllers({
+    ...PartyFields.texts(_start),
+    _legal: _site?.legalId ?? '',
+    _exemption: _site?.taxExemptionReason ?? '',
+  });
+  late final _party = PartyFields(
+    _fields,
+    keys: _partyKeys,
+    start: _start,
+    list: CountryList.operating,
   );
-  late final _legal = TextEditingController(text: _site?.legalId ?? '');
-  late final _vat = TextEditingController(text: _site?.vatId ?? '');
-  late final _exemption = TextEditingController(
-    text: _site?.taxExemptionReason ?? '',
-  );
-  late String _region = _site?.subdivision ?? '';
-  String? _regionError;
-  String? _countryError;
+
+  /// Why the site was not saved, by field.
+  FieldErrors _errors = const {};
 
   @override
   void dispose() {
-    for (final c in [
-      _name,
-      _street,
-      _postal,
-      _city,
-      _country,
-      _legal,
-      _vat,
-      _exemption,
-    ]) {
-      c.dispose();
-    }
+    _fields.dispose();
     super.dispose();
   }
 
-  Site get _draft => Site(
-    id: _site?.id ?? '',
-    workspaceId: widget.workspaceId,
-    name: _name.text.trim(),
-    street: _street.text.trim(),
-    postalCode: _postal.text.trim(),
-    city: _city.text.trim(),
-    countryCode: _country.text.trim().toUpperCase(),
-    subdivision: regionCode(_region),
-    legalId: _legal.text.trim(),
-    vatId: _vat.text.trim(),
-    taxExemptionReason: _exemption.text.trim(),
-    isDefault: _site?.isDefault ?? false,
-    sortOrder: _site?.sortOrder ?? 0,
-  );
+  /// The site as entered.
+  Site get _draft {
+    final party = _party.read();
+    return Site(
+      id: _site?.id ?? '',
+      workspaceId: widget.workspaceId,
+      name: party.name,
+      street: party.address.street,
+      postalCode: party.address.postalCode,
+      city: party.address.city,
+      countryCode: party.address.country.toUpperCase(),
+      subdivision: party.address.subdivision,
+      legalId: _fields.text(_legal),
+      vatId: party.vatId,
+      taxExemptionReason: _fields.text(_exemption),
+      isDefault: _site?.isDefault ?? false,
+      sortOrder: _site?.sortOrder ?? 0,
+    );
+  }
 
-  /// #3649 -- the region is checked once the address is edited: a site stored
-  /// before its country asked for one keeps saving as it is.
+  /// What keeps the site from being saved, by field: a missing name, then what does not fit in its address.
+  FieldErrors _problems(Site draft) {
+    final l10n = context.l10n;
+    // a country that is picked is one of the catalogue; one stored before stays as it is until changed
+    final unlisted = draft.countryCode != _start.address.country && !isKnownOrEmptyCountry(draft.countryCode);
+    return {
+      if (draft.name.isEmpty) PartyFields.name: l10n.siteNameMissing,
+      if (unlisted) PostalAddressFields.country: l10n.masterDataUnlisted else ..._party.problems(l10n),
+    };
+  }
+
+  /// Closes with the site as entered, or shows under the fields why it cannot be saved.
   void _save() {
     final draft = _draft;
-    final before = _site;
-    final edited =
-        before == null ||
-        draft.street != before.street ||
-        draft.postalCode != before.postalCode ||
-        draft.city != before.city ||
-        draft.countryCode != before.countryCode ||
-        draft.subdivision != before.subdivision;
-    // #4501 -- a country that is picked is one of the catalogue; one stored before stays as it is until changed
-    if (draft.countryCode != (before?.countryCode ?? '') && !isKnownOrEmptyCountry(draft.countryCode)) {
-      setState(() => _countryError = context.l10n.masterDataUnlisted);
-      return;
-    }
-    final refusal = edited
-        ? postalLayoutOf(draft.countryCode).regionRefusal(draft.subdivision)
-        : null;
-    if (refusal != null) {
-      setState(() => _regionError = regionRefusalText(context.l10n, refusal));
+    final problems = _problems(draft);
+    if (problems.isNotEmpty) {
+      setState(() => _errors = problems);
       return;
     }
     Navigator.of(context).pop<SiteEditResult>((delete: false, draft: draft));
   }
 
-  Widget _field(String key, TextEditingController c, String label) =>
-      AppTextField(key: ValueKey(key), controller: c, label: label);
+  /// A field was edited: what was said under it no longer holds.
+  void _edited(String key) => setState(() => _errors = {..._errors}..remove(key));
+
+  /// One text field that only a site's form has.
+  Widget _own(ValueKey<String> widgetKey, String key, String label) =>
+      AppTextField(key: widgetKey, controller: _fields[key], label: label);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final site = _site;
-    final ownEntity = site != null && !site.isDefault;
+    // the default site stands for the business, whose numbers are kept with it
+    final ownEntity = !(site?.isDefault ?? false);
+    final hint = Theme.of(context).textTheme.bodySmall;
     return AlertDialog(
       title: Text(site == null ? l10n.sitesAdd : site.name),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _field('site-name', _name, l10n.siteName),
-            _field('site-street', _street, l10n.siteStreet),
-            _field('site-postal', _postal, l10n.sitePostalCode),
-            _field('site-city', _city, l10n.siteCity),
-            CountryField(
-              controller: _country,
-              textKey: const ValueKey('site-country'),
-              fieldKey: 'site-country',
-              label: l10n.siteCountry,
-              error: _countryError,
-              onChanged: (_) => setState(() => _countryError = null),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            ValueListenableBuilder(
-              valueListenable: _country,
-              builder: (context, country, _) => AddressRegionField(
-                key: ValueKey(
-                  'site-region-${country.text.trim().toUpperCase()}',
+      content: SizedBox(
+        // a set width: the dialog would ask the paired fields for theirs, which they only know once laid out
+        width: FieldPairMetrics.pairMinWidth,
+        child: SingleChildScrollView(
+          child: FormErrorsScope(
+            errors: _errors,
+            onEdit: _edited,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ..._party.widgets(
+                  l10n,
+                  () => setState(() {}),
+                  nameLabel: l10n.siteName,
+                  asksVat: ownEntity,
+                  slots: PartySlots(belowVat: Text(l10n.siteRegistrationHint, style: hint)),
                 ),
-                fieldKey: 'site-region',
-                country: country.text.trim().toUpperCase(),
-                value: _region,
-                error: _regionError,
-                onChanged: (v) => setState(() {
-                  _region = v;
-                  _regionError = null;
-                }),
-              ),
+                const FormGap(),
+                _own(const ValueKey('site-legal'), _legal, l10n.siteLegalId),
+                if (ownEntity) ...[
+                  const FormGap(),
+                  _own(const ValueKey('site-exemption'), _exemption, l10n.siteExemptionReason),
+                ],
+                if (ownEntity && site != null) ...[
+                  const FormGap(),
+                  Text(l10n.siteDeleteHint, style: hint),
+                ],
+              ],
             ),
-            _field('site-legal', _legal, l10n.siteLegalId),
-            if (ownEntity) ...[
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.siteRegistrationHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              _field('site-vat', _vat, l10n.siteVatId),
-              _field('site-exemption', _exemption, l10n.siteExemptionReason),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.siteDeleteHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ],
+          ),
         ),
       ),
       actions: [
-        if (ownEntity)
+        if (ownEntity && site != null)
           TextButton(
             key: const ValueKey('site-delete'),
             onPressed: () =>

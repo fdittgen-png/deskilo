@@ -18,7 +18,7 @@ import '../domain/workspace_event.dart';
 
 // #3587 — a decision on an event, for the screens that already read events
 // through these providers (the invoice page confirms a declared payment).
-export '../application/decide_event.dart' show decideEvent, decideEventAndRead;
+export '../application/decide_event.dart' show answerEvent, decideEvent, decideEventAndRead, withdrawEvent;
 
 part 'event_providers.g.dart';
 
@@ -121,15 +121,23 @@ Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
   final policies = await ref.watch(validationPoliciesProvider.future);
   final decisions = await ref.watch(eventDecisionsProvider.future);
   final all = await ref.watch(eventsProvider.future);
-  return all.where((e) {
-    final policy = policyFor(e.type.dbName, policies);
-    return e.isDecidedBy(
-      member,
-      policy: policy,
-      alreadyDecided: (decisions[e.id] ?? const [])
-          .any((d) => d.memberId == member.id),
-    );
-  }).toList();
+  // only an owner with a waiting request of their own can be alone with it: nobody else asks the server
+  final alone = mayDecideAlone(member, all)
+      ? (await ref.watch(decisionOverviewProvider.future)).alone
+      : const <String>{};
+  return eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone);
+}
+
+/// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
+/// only while something waits.
+@riverpod
+Future<DecisionOverview> decisionOverview(Ref ref) async {
+  final repository = ref.watch(eventRepositoryProvider);
+  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  if (workspace == null) return const DecisionOverview();
+  final all = await ref.watch(eventsProvider.future);
+  if (!all.any((e) => e.isPending)) return const DecisionOverview();
+  return repository.fetchDecisionOverview(workspace.id);
 }
 
 /// How many pending events await MY decision — drives the Events tab
@@ -184,6 +192,16 @@ void _invalidateTables(WidgetRef ref, List<String> tables) {
 /// The sources of names the features add to the feed's map (each reads what it needs from the
 /// [Ref]), wired by the app; none until it does.
 final eventNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(Ref ref)>>((ref) => const []);
+
+/// Who reads the requests, and the currency of the business they are about.
+final requestReaderProvider = Provider.autoDispose<({String? memberId, bool isOwner, String? currency})>((ref) {
+  final me = ref.watch(myMemberProvider).value;
+  return (
+    memberId: me?.id,
+    isOwner: me?.isOwner ?? false,
+    currency: ref.watch(currentWorkspaceProvider).value?.currencyCode,
+  );
+});
 
 /// Member names, plus what the wired sources add.
 final eventNamesProvider = FutureProvider<Map<String, String>>((ref) async {

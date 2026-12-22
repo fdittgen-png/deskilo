@@ -53,6 +53,25 @@ void main() {
       );
       expect(eventTypeLabel(l10n, EventType.soleDecision), l10n.eventTypeSoleDecision);
     });
+
+    test('$language: a request of one\'s own is named by its kind, and by its amount only when the entry tells it', () {
+      final l10n = lookupAppLocalizations(Locale(language));
+      final euros = MoneyFormat('EUR', locale: l10n.localeName);
+      WorkspaceEvent about(String type, {int? cents}) => _decided().copyWith(
+        payload: {'what': 'request_accepted', 'event_id': 'e-9', 'event_type': type, 'amount_cents': ?cents, 'currency': 'EUR'},
+      );
+      String line(WorkspaceEvent e) => eventLine(l10n, e, const {'m-1': 'Tom'}, const {}, euros);
+      final what = l10n.soleDecisionWhat('requestAccepted');
+      expect(what, isNot(l10n.soleDecisionWhat('other')));
+      expect(
+        line(about('price_negotiation')),
+        '${l10n.eventSoleDecisionPlain('Tom', what)} · ${eventTypeLabel(l10n, EventType.priceNegotiation)}',
+      );
+      expect(
+        line(about('expense', cents: 4200)),
+        '${l10n.eventSoleDecision('Tom', what, euros.formatMinor(4200))} · ${eventTypeLabel(l10n, EventType.expense)}',
+      );
+    });
   }
 
   test('it is read by whoever reads the money or approves, and opens the document', () {

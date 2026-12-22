@@ -20,6 +20,7 @@ import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
+import '../data/money/demo_payment_apply.dart' show demoSettledByPayment;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
@@ -195,15 +196,18 @@ class DemoAppointmentDeposits {
     return h.until;
   }
 
-  /// Each held appointment whose deposit invoice is paid in full is booked and its deposit handed to [outcomes]; each
-  /// whose hold ended unpaid is credited, cancelled and freed. Then each paid deposit whose appointment is over or
-  /// cancelled is concluded.
+  /// Each held appointment whose deposit invoice a payment and its credit notes settle is booked and its deposit handed
+  /// to [outcomes]; each whose hold ended unpaid is credited, cancelled and freed. Then each paid deposit whose
+  /// appointment is over or cancelled is concluded.
   Future<void> follow() async {
     for (final h in [..._holds]) {
       final d = h.deposit;
       final match = _money.invoiceMatchesStore[d.invoiceId];
       final invoice = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
-      if (invoice != null && match != null && match.status == 'confirmed' && match.paidCents >= invoice.totalCents) {
+      if (invoice != null &&
+          match != null &&
+          match.status == 'confirmed' &&
+          (match.paidCents >= invoice.totalCents || demoSettledByPayment(_money, invoice))) {
         restate(d.bookingId, 'booked');
         _holds.remove(h);
         outcomes.paid(d);

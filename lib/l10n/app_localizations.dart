@@ -3289,6 +3289,12 @@ abstract class AppLocalizations {
   /// **'Set up: {area}'**
   String attentionSetUp(String area);
 
+  /// What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class place open, {amount}} other{{count} class places open, {amount}}}'**
+  String attentionSettleClassPlaces(int count, String amount);
+
   /// What needs you: the line for reminders to share by hand
   ///
   /// In en, this message translates to:
@@ -3328,7 +3334,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
 
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
@@ -10417,18 +10423,6 @@ abstract class AppLocalizations {
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Country code'**
-  String get billingCustomerCountry;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
-  /// **'Two letters, for example FR'**
-  String get billingCustomerCountryHint;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
   /// **'Use two letters, for example FR.'**
   String get billingCustomerCountryInvalid;
 
@@ -14978,6 +14972,36 @@ abstract class AppLocalizations {
   /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
   String get classNeedsConsent;
 
+  /// Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Buy this place'**
+  String get classPriceBuyPlace;
+
+  /// Classes: in place of the price, when a pass or a membership the person holds pays for the class
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by your pass'**
+  String get classPriceCovered;
+
+  /// Classes: a booking refused because nothing pays for it. reason is the refusal as a whole sentence, price arrives formatted, with or without the words for VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} This class costs {price}.'**
+  String classPriceRefused(String reason, String price);
+
+  /// Classes: what a class costs with the VAT inside. amount arrives formatted with its currency, rate formatted with its percent sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT {rate}'**
+  String classPriceVat(String amount, String rate);
+
+  /// Classes: above the list, when the prices could not be read; the classes are still listed and booked
+  ///
+  /// In en, this message translates to:
+  /// **'The prices of the classes could not be read.'**
+  String get classPricesUnread;
+
   /// #4993 the class directory button and title for a business: publish its classes in the person space (Me).
   ///
   /// In en, this message translates to:
@@ -18276,6 +18300,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 other person} other{{count} other people}}'**
   String decidePeopleUnnamed(int count);
+
+  /// Said once when a second person gets the right to approve bills
+  ///
+  /// In en, this message translates to:
+  /// **'From now on {who} or you decide each other\'s bills.'**
+  String decideTogetherNow(String who);
 
   /// For whom a decision waits
   ///
@@ -24444,6 +24474,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{actor} decided as the only person who could: {what} · {amount}'**
   String eventSoleDecision(String actor, String what, String amount);
+
+  /// Line of a decision taken alone when its amount is not said
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what}'**
+  String eventSoleDecisionPlain(String actor, String what);
 
   /// #2573 open the purchase an expense request was filed as
   ///
@@ -61115,6 +61151,12 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
+  String get refusalNothingToRefund;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -64793,11 +64835,107 @@ abstract class AppLocalizations {
   /// **'Block'**
   String get requestBlock;
 
+  /// Said when the owner's decision on their own request failed for no reason the app can name
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision could not be saved. Try again.'**
+  String get requestDecideFailed;
+
+  /// The owner's own request that nobody else can decide
+  ///
+  /// In en, this message translates to:
+  /// **'Decide it yourself'**
+  String get requestDecideYourself;
+
+  /// Why the owner may decide it
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else can decide this request. Your decision is recorded as taken alone.'**
+  String get requestDecideYourselfHint;
+
+  /// A proposed discount (percent arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} off'**
+  String requestFigureDiscount(String percent);
+
+  /// A proposed amount for each half-day beyond the subscription
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} for each extra half-day'**
+  String requestFigureHalfDay(String figure);
+
+  /// A proposed figure against the one it replaces (both arrive formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{after} instead of {before}'**
+  String requestFigureInstead(String after, String before);
+
+  /// A proposed amount for each month; figure is the amount, or requestFigureInstead
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} a month'**
+  String requestFigureMonth(String figure);
+
+  /// The proposed share of the full time a member subscribes to, in percent
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} of full time'**
+  String requestFigureShare(String figure);
+
+  /// The proposed figures and the first day they count
+  ///
+  /// In en, this message translates to:
+  /// **'{figures}, from {date}'**
+  String requestFiguresFrom(String figures, String date);
+
   /// Shown as a text in message requests card (directory).
   ///
   /// In en, this message translates to:
   /// **'Ignore'**
   String get requestIgnore;
+
+  /// The rule of a waiting request asks for a yes nobody can give now
+  ///
+  /// In en, this message translates to:
+  /// **'Under its rule nobody can complete it at the moment.'**
+  String get requestRuleStuck;
+
+  /// Since when a request waits (a day and time)
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting since {when}'**
+  String requestSince(String when);
+
+  /// Button: takes one's own waiting request back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get requestWithdraw;
+
+  /// What taking a request back does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changes, and nobody is asked any more. You can ask again later.'**
+  String get requestWithdrawBody;
+
+  /// Said when taking a request back failed for no reason the app can name
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be withdrawn. Try again.'**
+  String get requestWithdrawFailed;
+
+  /// Title of the question before a request is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this request?'**
+  String get requestWithdrawTitle;
+
+  /// Said after a request was taken back; line is the request
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: {line}'**
+  String requestWithdrawn(String line);
 
   /// #1643 calendar file: reservationCalendarFileButton
   ///
@@ -66262,6 +66400,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use a pass'**
   String get rosterUsePass;
+
+  /// On a validation rule: the people who can decide now
+  ///
+  /// In en, this message translates to:
+  /// **'Can decide now: {who}'**
+  String ruleCanDecideNow(String who);
+
+  /// On a validation rule: the reader is the only person who can decide
+  ///
+  /// In en, this message translates to:
+  /// **'Only you: you decide your own'**
+  String get ruleOnlyYou;
 
   /// SAF-T Financial export (#2379): why the contact is asked
   ///
@@ -73559,7 +73709,7 @@ abstract class AppLocalizations {
   /// #2871 setup run steps: setupApprovalsFlowOutcomeBody
   ///
   /// In en, this message translates to:
-  /// **'{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request.'**
+  /// **'{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.'**
   String setupApprovalsFlowOutcomeBody(int required);
 
   /// #2871 setup run steps: setupApprovalsFlowRequest
@@ -76825,18 +76975,6 @@ abstract class AppLocalizations {
   /// **'Show a week'**
   String get shortcutViewWeek;
 
-  /// #945 sites: siteCity
-  ///
-  /// In en, this message translates to:
-  /// **'City'**
-  String get siteCity;
-
-  /// #945 sites: siteCountry
-  ///
-  /// In en, this message translates to:
-  /// **'Country (code)'**
-  String get siteCountry;
-
   /// #945 sites: siteDelete
   ///
   /// In en, this message translates to:
@@ -76867,11 +77005,11 @@ abstract class AppLocalizations {
   /// **'Site name'**
   String get siteName;
 
-  /// #945 sites: sitePostalCode
+  /// said under the name of a site saved without one
   ///
   /// In en, this message translates to:
-  /// **'Post code'**
-  String get sitePostalCode;
+  /// **'A site needs a name.'**
+  String get siteNameMissing;
 
   /// #948 site registrations: siteRegistrationHint
   ///
@@ -76890,12 +77028,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Street'**
   String get siteStreet;
-
-  /// #948 site registrations: siteVatId
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number (this entity)'**
-  String get siteVatId;
 
   /// #945 sites: sitesAdd
   ///
@@ -76966,7 +77098,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -83125,7 +83257,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Choose the supplier\'s country.'**
+  /// **'Choose the country of the business.'**
   String get supplierLookupCountryMissing;
 
   /// #2863 supplier lookup
@@ -83143,14 +83275,8 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Find company details'**
+  /// **'Find by VAT number'**
   String get supplierLookupFind;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number'**
-  String get supplierLookupIdentifier;
 
   /// #2863 supplier lookup
   ///
@@ -83173,7 +83299,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.'**
+  /// **'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.'**
   String get supplierLookupIntro;
 
   /// #2863 supplier lookup
@@ -83187,12 +83313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The registry\'s answer could not be read. Retry, or continue manually.'**
   String get supplierLookupMalformed;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'Or enter the details yourself below.'**
-  String get supplierLookupManualHint;
 
   /// #2863 supplier lookup
   ///
@@ -83221,7 +83341,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.'**
+  /// **'The lookup was refused: you may not use it here, or VAT verification is switched off.'**
   String get supplierLookupRefused;
 
   /// #2863 supplier lookup
@@ -83575,20 +83695,8 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'City'**
-  String get suppliersFieldCity;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
   /// **'Contact'**
   String get suppliersFieldContact;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Country (2 letters)'**
-  String get suppliersFieldCountry;
 
   /// #2567 suppliers
   ///
@@ -83613,24 +83721,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave blank for the next free number.'**
   String get suppliersFieldNumberHelp;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Postal code'**
-  String get suppliersFieldPostalCode;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Tax identifier'**
-  String get suppliersFieldTaxId;
-
-  /// #4608 the supplier form: what the tax identifier is, under its field
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number with its country prefix.'**
-  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -83745,12 +83835,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
-
-  /// #4608 the supplier form: the name of a group of its fields
-  ///
-  /// In en, this message translates to:
-  /// **'Company'**
-  String get suppliersSectionCompany;
 
   /// #4608 the supplier form: the name of a group of its fields
   ///
@@ -92300,7 +92384,7 @@ abstract class AppLocalizations {
   /// #840 - the invariant, stated where the rules are set
   ///
   /// In en, this message translates to:
-  /// **'Whoever creates an event never validates it. It waits for someone else, or expires undecided.'**
+  /// **'Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.'**
   String get validationNoSelfDesc;
 
   /// #840 - summary chip when the owner exception is off
@@ -92342,7 +92426,7 @@ abstract class AppLocalizations {
   /// #840 - subtitle under that switch
   ///
   /// In en, this message translates to:
-  /// **'The single exception, and the owner\'s alone: an admin never validates their own act.'**
+  /// **'The owner validates their own even while somebody else could. An admin never validates their own act.'**
   String get validationOwnerSelfDesc;
 
   /// #840 - summary chip when the owner exception is on

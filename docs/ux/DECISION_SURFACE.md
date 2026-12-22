@@ -105,6 +105,7 @@ read stands above everything.
 | M6 | `bankLines` | Match n bank movements | money | `bankImport` | `viewFinances` | `/money/bank` |
 | M7 | `vatReturns` | File n VAT returns (the owner only) | month | `vatDeclarations` | `viewFinances` | `/vat-declarations` |
 | M9 | `accountingConnections` | Sign in again to n accounting connections | setup | `accountingConnectors` | `manageBilling` | `/money/accounting` |
+| M11 | `openClassPlaces` | n class places open, with their sum (one line per currency) | money | `sessions` | `manageBilling`, `viewRoster` | the roster of the class that waits longest |
 | S1 | `stockLow` | Order n items at their reorder point | work | `stockReorder` | `managePurchases` | `/stock/reorder` |
 | S2 | `stockCounts` | Approve or reject n stock counts | work | `stockCounts` | `approveStockAdjustments` | `/stock/counts` |
 | S3 | `stockCountTasks` | Make n cycle counts that are due | work | `stockCycleCounts` | `countStock` | the task, or `/stock/cycle-counts` |

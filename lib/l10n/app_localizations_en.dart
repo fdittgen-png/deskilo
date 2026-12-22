@@ -2207,6 +2207,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count class places open, $amount',
+      one: '$count class place open, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2285,6 +2296,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'eInvoiceInbox': 'The supplier e-invoices received could not be read',
       'bankLines': 'The bank movements to match could not be read',
       'vatReturns': 'The VAT returns could not be read',
+      'openClassPlaces': 'The class places still open could not be read',
       'accountingConnections': 'The accounting connections could not be read',
       'other': 'A part of this list could not be read',
     });
@@ -6938,12 +6950,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerConsumer => 'Person';
 
   @override
-  String get billingCustomerCountry => 'Country code';
-
-  @override
-  String get billingCustomerCountryHint => 'Two letters, for example FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Use two letters, for example FR.';
 
@@ -9960,6 +9966,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
 
   @override
+  String get classPriceBuyPlace => 'Buy this place';
+
+  @override
+  String get classPriceCovered => 'Covered by your pass';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason This class costs $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount incl. VAT $rate';
+  }
+
+  @override
+  String get classPricesUnread =>
+      'The prices of the classes could not be read.';
+
+  @override
   String get classPublishInMe => 'Publish in Me';
 
   @override
@@ -12014,6 +12040,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 other person',
     );
     return '$_temp0';
+  }
+
+  @override
+  String decideTogetherNow(String who) {
+    return 'From now on $who or you decide each other\'s bills.';
   }
 
   @override
@@ -15904,6 +15935,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String eventSoleDecision(String actor, String what, String amount) {
     return '$actor decided as the only person who could: $what · $amount';
+  }
+
+  @override
+  String eventSoleDecisionPlain(String actor, String what) {
+    return '$actor decided as the only person who could: $what';
   }
 
   @override
@@ -38913,6 +38949,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
+
+  @override
   String get refusalOpenStock => 'Open the stock';
 
   @override
@@ -41276,7 +41316,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestBlock => 'Block';
 
   @override
+  String get requestDecideFailed =>
+      'Your decision could not be saved. Try again.';
+
+  @override
+  String get requestDecideYourself => 'Decide it yourself';
+
+  @override
+  String get requestDecideYourselfHint =>
+      'Nobody else can decide this request. Your decision is recorded as taken alone.';
+
+  @override
+  String requestFigureDiscount(String percent) {
+    return '$percent off';
+  }
+
+  @override
+  String requestFigureHalfDay(String figure) {
+    return '$figure for each extra half-day';
+  }
+
+  @override
+  String requestFigureInstead(String after, String before) {
+    return '$after instead of $before';
+  }
+
+  @override
+  String requestFigureMonth(String figure) {
+    return '$figure a month';
+  }
+
+  @override
+  String requestFigureShare(String figure) {
+    return '$figure of full time';
+  }
+
+  @override
+  String requestFiguresFrom(String figures, String date) {
+    return '$figures, from $date';
+  }
+
+  @override
   String get requestIgnore => 'Ignore';
+
+  @override
+  String get requestRuleStuck =>
+      'Under its rule nobody can complete it at the moment.';
+
+  @override
+  String requestSince(String when) {
+    return 'Waiting since $when';
+  }
+
+  @override
+  String get requestWithdraw => 'Withdraw';
+
+  @override
+  String get requestWithdrawBody =>
+      'Nothing changes, and nobody is asked any more. You can ask again later.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'The request could not be withdrawn. Try again.';
+
+  @override
+  String get requestWithdrawTitle => 'Withdraw this request?';
+
+  @override
+  String requestWithdrawn(String line) {
+    return 'Withdrawn: $line';
+  }
 
   @override
   String get reservationCalendarFileButton => 'Save calendar file';
@@ -42229,6 +42338,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rosterUsePass => 'Use a pass';
+
+  @override
+  String ruleCanDecideNow(String who) {
+    return 'Can decide now: $who';
+  }
+
+  @override
+  String get ruleOnlyYou => 'Only you: you decide your own';
 
   @override
   String get saftContactIntro =>
@@ -47045,7 +47162,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: 'Once $required approvals are in.',
       one: 'Once one approval is in.',
     );
-    return '$_temp0 One refusal closes it, and nobody approves their own request.';
+    return '$_temp0 One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.';
   }
 
   @override
@@ -49152,12 +49269,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutViewWeek => 'Show a week';
 
   @override
-  String get siteCity => 'City';
-
-  @override
-  String get siteCountry => 'Country (code)';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -49174,7 +49285,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteName => 'Site name';
 
   @override
-  String get sitePostalCode => 'Post code';
+  String get siteNameMissing => 'A site needs a name.';
 
   @override
   String get siteRegistrationHint =>
@@ -49185,9 +49296,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteStreet => 'Street';
-
-  @override
-  String get siteVatId => 'VAT number (this entity)';
 
   @override
   String get sitesAdd => 'Add a site';
@@ -49246,6 +49354,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',
       'billPaid': 'Bill paid',
+      'requestAccepted': 'Own request accepted',
+      'requestDeclined': 'Own request declined',
       'other': 'Decided',
     });
     return '$_temp0';
@@ -53072,7 +53182,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupContinueManually => 'Continue manually';
 
   @override
-  String get supplierLookupCountryMissing => 'Choose the supplier\'s country.';
+  String get supplierLookupCountryMissing =>
+      'Choose the country of the business.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53083,10 +53194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupEnterManually => 'Enter manually';
 
   @override
-  String get supplierLookupFind => 'Find company details';
-
-  @override
-  String get supplierLookupIdentifier => 'VAT number';
+  String get supplierLookupFind => 'Find by VAT number';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53102,7 +53210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.';
+      'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53111,9 +53219,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'The registry\'s answer could not be read. Retry, or continue manually.';
-
-  @override
-  String get supplierLookupManualHint => 'Or enter the details yourself below.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53131,7 +53236,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.';
+      'The lookup was refused: you may not use it here, or VAT verification is switched off.';
 
   @override
   String get supplierLookupRetry => 'Retry';
@@ -53341,13 +53446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersEmpty => 'No supplier yet.';
 
   @override
-  String get suppliersFieldCity => 'City';
-
-  @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Country (2 letters)';
 
   @override
   String get suppliersFieldGroup => 'This is a VAT-group identifier';
@@ -53361,15 +53460,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leave blank for the next free number.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postal code';
-
-  @override
-  String get suppliersFieldTaxId => 'Tax identifier';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53441,9 +53531,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
-
-  @override
-  String get suppliersSectionCompany => 'Company';
 
   @override
   String get suppliersSectionTax => 'Tax';
@@ -58759,7 +58846,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationNoSelfDesc =>
-      'Whoever creates an event never validates it. It waits for someone else, or expires undecided.';
+      'Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.';
 
   @override
   String get validationNoSelfShort => 'Never your own';
@@ -58781,7 +58868,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationOwnerSelfDesc =>
-      'The single exception, and the owner\'s alone: an admin never validates their own act.';
+      'The owner validates their own even while somebody else could. An admin never validates their own act.';
 
   @override
   String get validationOwnerSelfShort => 'Owner may validate their own';

@@ -322,7 +322,6 @@ class _BasicsForm extends StatelessWidget {
           builder: (context, code, _) => CountryField(
             controller: countryText,
             textKey: ValueKey('setup-basics-country-$code'),
-            label: l10n.workspaceCountryLabel,
             helper: lockReason,
             error: countryError,
             enabled: !busy && onCountry != null,

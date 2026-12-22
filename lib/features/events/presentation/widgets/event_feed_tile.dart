@@ -20,6 +20,7 @@ import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
 import 'validation_trail.dart';
+import 'waiting_request.dart';
 
 /// One event of the feed; [count] above one folds its repeats into one line.
 class EventFeedTile extends ConsumerWidget {
@@ -72,6 +73,7 @@ class EventFeedTile extends ConsumerWidget {
             sequential: policyFor(event.type.dbName, facts.policies).sequential,
           ),
           if (progress != null) Text(progress),
+          if (event.isPending) WaitingRequest(event: event, line: line),
         ],
       ),
       // #196 -- semantic outcome trailing: pending waits, applied/confirmed succeeded (green), rejected failed (red).

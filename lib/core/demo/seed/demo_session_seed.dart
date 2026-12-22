@@ -643,11 +643,25 @@ DeskCustomersPort demoDeskCustomersPort(DateTime now) => InMemoryDeskCustomers(D
 // Emma owes the class and holds a pass that would pay it. In the closed class one place is owed and one is paid.
 const _rosterCurrency = 'EUR';
 
+const _yogaPrice = 1800, _pilatesPrice = 2200, _barrePrice = 2000, _inversionsPrice = 2500;
+
+/// What a place costs in each class somebody can book, in cents, by its service: the prices the rosters below keep.
+const demoClassPrices = {
+  'demo-service-yoga-flow': _yogaPrice,
+  'demo-service-pilates': _pilatesPrice,
+  'demo-service-barre': _barrePrice,
+  _inversionsService: _inversionsPrice,
+};
+
+/// The class joined on request is a workshop: no pass the Demo sells covers it, so it is the one that shows its price.
+const demoClassesOutsidePasses = {_inversionsService};
+const _inversionsService = 'demo-service-advanced-inversions';
+
 /// The price of a place in each class, in cents.
 const _rosterPrices = {
-  'demo-roster-session-yoga': 1800,
-  'demo-roster-session-pilates': 2200,
-  'demo-roster-session-barre': 2000,
+  'demo-roster-session-yoga': _yogaPrice,
+  'demo-roster-session-pilates': _pilatesPrice,
+  'demo-roster-session-barre': _barrePrice,
   'demo-roster-session-stretch': 1500,
 };
 

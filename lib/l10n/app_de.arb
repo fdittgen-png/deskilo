@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -3767,8 +3768,6 @@
   "billingCustomerCity": "Ort",
   "billingCustomerCompany": "Firma",
   "billingCustomerConsumer": "Privatperson",
-  "billingCustomerCountry": "Ländercode",
-  "billingCustomerCountryHint": "Zwei Buchstaben, zum Beispiel DE",
   "billingCustomerCountryInvalid": "Verwenden Sie zwei Buchstaben, zum Beispiel DE.",
   "billingCustomerCourtesy": "Anrede",
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
@@ -5244,6 +5243,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classPriceBuyPlace": "Diesen Platz kaufen",
+  "classPriceCovered": "Von Ihrer Karte abgedeckt",
+  "classPriceRefused": "{reason} Dieser Kurs kostet {price}.",
+  "classPriceVat": "{amount} inkl. {rate} MwSt.",
+  "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
@@ -6460,6 +6464,7 @@
   "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.",
   "decidePeopleAnd": "{names} und {count, plural, one{1 weitere Person} other{{count} weitere Personen}}",
   "decidePeopleUnnamed": "{count, plural, one{1 andere Person} other{{count} andere Personen}}",
+  "decideTogetherNow": "Ab jetzt entscheiden {who} oder Sie gegenseitig über Ihre Rechnungen.",
   "decideWaitingFor": "Wartet auf: {who}",
   "decisionSurfaceEmpty": "Nichts wartet auf Sie",
   "@decisionSurfaceEmpty": {
@@ -9114,6 +9119,7 @@
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
+  "eventSoleDecisionPlain": "{actor} hat als einzige dazu berechtigte Person entschieden: {what}",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
   "eventStockCountOverdue": "Die Inventur „{plan}“ ist nach ihrem Fälligkeitstag noch offen.",
@@ -21557,6 +21563,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Lager öffnen",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -23207,7 +23217,23 @@
   "reportsTools": "Werkzeuge",
   "requestAccept": "Annehmen",
   "requestBlock": "Blockieren",
+  "requestDecideFailed": "Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "requestDecideYourself": "Selbst entscheiden",
+  "requestDecideYourselfHint": "Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.",
+  "requestFigureDiscount": "{percent} Rabatt",
+  "requestFigureHalfDay": "{figure} je zusätzlichem halben Tag",
+  "requestFigureInstead": "{after} statt {before}",
+  "requestFigureMonth": "{figure} im Monat",
+  "requestFigureShare": "{figure} der Vollzeit",
+  "requestFiguresFrom": "{figures}, ab {date}",
   "requestIgnore": "Ignorieren",
+  "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
+  "requestSince": "Wartet seit: {when}",
+  "requestWithdraw": "Zurückziehen",
+  "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
+  "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
+  "requestWithdrawTitle": "Diese Anfrage zurückziehen?",
+  "requestWithdrawn": "Zurückgezogen: {line}",
   "reservationCalendarFileButton": "Kalenderdatei speichern",
   "@reservationCalendarFileButton": {
     "description": "#1643 calendar file: reservationCalendarFileButton"
@@ -24052,6 +24078,8 @@
   "rosterPriceVat": "{amount} inkl. MwSt.",
   "rosterSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
   "rosterUsePass": "Karte verwenden",
+  "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
+  "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
   "saftContactIntro": "Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.",
   "saftContactTitle": "Ansprechperson für diese Datei",
   "saftDocumentsOnly": "Nur Belege",
@@ -26636,7 +26664,7 @@
   "setupApprovalsApply": "Diese Regel verwenden",
   "setupApprovalsApplyFailed": "Die Freigaberegel konnte nicht gespeichert werden. Bitte erneut versuchen.",
   "setupApprovalsFlowOutcome": "Sie gilt",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei, außer ein Inhaber, der es als Einziger kann.",
   "setupApprovalsFlowRequest": "Ein Mitglied fragt an",
   "setupApprovalsFlowRequestBody": "Eine Erstattung, eine gelöschte Buchung, eine Ausgabe …",
   "setupApprovalsFlowValidators": "{required, plural, one{1 von {people} gibt frei} other{{required} von {people} geben frei}}",
@@ -27268,14 +27296,6 @@
   "shortcutViewDay": "Einen Tag zeigen",
   "shortcutViewMonth": "Einen Monat zeigen",
   "shortcutViewWeek": "Eine Woche zeigen",
-  "siteCity": "Ort",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
-  "siteCountry": "Land (Code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Diesen Standort löschen",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27296,9 +27316,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Postleitzahl",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Ein Standort braucht einen Namen.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Nur wenn der Standort eine eigene juristische Person ist — das ist meist ein eigener Arbeitsbereich. Leer: die Nummern des Arbeitsbereichs gelten.",
   "@siteRegistrationHint": {
@@ -27311,10 +27331,6 @@
   "siteStreet": "Straße",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "USt-IdNr. (diese Einheit)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Standort hinzufügen",
   "@sitesAdd": {
@@ -27386,7 +27402,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -29765,7 +29781,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Wählen Sie das Land des Lieferanten.",
+  "supplierLookupCountryMissing": "Wählen Sie das Land des Unternehmens.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29782,12 +29798,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Firmendaten suchen",
+  "supplierLookupFind": "Mit der USt-IdNr. suchen",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "USt-IdNr.",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Mit oder ohne Länderpräfix; Leerzeichen, Punkte und Bindestriche werden ignoriert.",
@@ -29802,7 +29814,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
+  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29812,10 +29824,6 @@
   },
   "supplierLookupMalformed": "Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oder tragen Sie die Angaben unten selbst ein.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Das Register kennt diese USt-IdNr. nicht. Prüfen Sie Nummer und Land oder fahren Sie manuell fort.",
@@ -29834,7 +29842,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.",
+  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -30027,16 +30035,8 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ort",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Kontakt",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Land (2 Buchstaben)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "Das ist eine Umsatzsteuer-Gruppennummer",
@@ -30054,18 +30054,6 @@
   "suppliersFieldNumberHelp": "Leer lassen für die nächste freie Nummer.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Postleitzahl",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Steuernummer",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -30170,10 +30158,6 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
-  "suppliersSectionCompany": "Unternehmen",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Steuer",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"
@@ -32730,14 +32714,14 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden.",
+  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden. Wer als Inhaber allein entscheiden kann, tut es, und das wird festgehalten.",
   "validationNoSelfShort": "Nie das Eigene",
   "validationNoSelfTitle": "Niemand gibt das Eigene frei",
   "validationNotEnough": "Nicht genügend berechtigte Validierer.",
   "validationOwnerOnly": "Nur Inhaber",
   "validationOwnerRequired": "Inhaber muss immer validieren",
   "validationOwnerSelf": "Die Inhaberschaft darf das Eigene freigeben",
-  "validationOwnerSelfDesc": "Die einzige Ausnahme, und sie gehört der Inhaberschaft allein: ein Admin gibt die eigene Handlung nie frei.",
+  "validationOwnerSelfDesc": "Die Inhaberschaft gibt das Eigene frei, auch wenn jemand anderes es könnte. Ein Admin gibt die eigene Handlung nie frei.",
   "validationOwnerSelfShort": "Inhaberschaft darf das Eigene freigeben",
   "validationRequiredCount": "Erforderliche Validierungen",
   "validationSaved": "Validierungsregel gespeichert.",

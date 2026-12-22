@@ -89,7 +89,7 @@ void seedDemoMoneyStory(
     workspaceAddress: demoSpaceAddress,
     issuerName: 'Ada Lindqvist',
     signature: 'demo',
-    replacesInvoiceId: replaces,
+    replacesInvoiceId: replaces, creditOfInvoiceId: replaces,
     replacesNumber: replacesNumber,
     dueOn: addCalendarDays(issued, 10),
   );

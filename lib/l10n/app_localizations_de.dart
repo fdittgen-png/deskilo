@@ -2227,6 +2227,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offene Kursplätze, $amount',
+      one: '$count offener Kursplatz, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2309,6 +2320,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'bankLines':
           'Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden',
       'vatReturns': 'Die Umsatzsteuererklärungen konnten nicht gelesen werden',
+      'openClassPlaces': 'Die offenen Kursplätze konnten nicht gelesen werden',
       'accountingConnections':
           'Die Buchhaltungsverbindungen konnten nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
@@ -7007,12 +7019,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerConsumer => 'Privatperson';
 
   @override
-  String get billingCustomerCountry => 'Ländercode';
-
-  @override
-  String get billingCustomerCountryHint => 'Zwei Buchstaben, zum Beispiel DE';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Verwenden Sie zwei Buchstaben, zum Beispiel DE.';
 
@@ -10064,6 +10070,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.';
 
   @override
+  String get classPriceBuyPlace => 'Diesen Platz kaufen';
+
+  @override
+  String get classPriceCovered => 'Von Ihrer Karte abgedeckt';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason Dieser Kurs kostet $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount inkl. $rate MwSt.';
+  }
+
+  @override
+  String get classPricesUnread =>
+      'Die Preise der Kurse konnten nicht gelesen werden.';
+
+  @override
   String get classPublishInMe => 'In Mein Bereich veröffentlichen';
 
   @override
@@ -12133,6 +12159,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 andere Person',
     );
     return '$_temp0';
+  }
+
+  @override
+  String decideTogetherNow(String who) {
+    return 'Ab jetzt entscheiden $who oder Sie gegenseitig über Ihre Rechnungen.';
   }
 
   @override
@@ -16074,6 +16105,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String eventSoleDecision(String actor, String what, String amount) {
     return '$actor hat als einzige dazu berechtigte Person entschieden: $what · $amount';
+  }
+
+  @override
+  String eventSoleDecisionPlain(String actor, String what) {
+    return '$actor hat als einzige dazu berechtigte Person entschieden: $what';
   }
 
   @override
@@ -39314,6 +39350,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
+
+  @override
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
@@ -41706,7 +41746,76 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestBlock => 'Blockieren';
 
   @override
+  String get requestDecideFailed =>
+      'Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get requestDecideYourself => 'Selbst entscheiden';
+
+  @override
+  String get requestDecideYourselfHint =>
+      'Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.';
+
+  @override
+  String requestFigureDiscount(String percent) {
+    return '$percent Rabatt';
+  }
+
+  @override
+  String requestFigureHalfDay(String figure) {
+    return '$figure je zusätzlichem halben Tag';
+  }
+
+  @override
+  String requestFigureInstead(String after, String before) {
+    return '$after statt $before';
+  }
+
+  @override
+  String requestFigureMonth(String figure) {
+    return '$figure im Monat';
+  }
+
+  @override
+  String requestFigureShare(String figure) {
+    return '$figure der Vollzeit';
+  }
+
+  @override
+  String requestFiguresFrom(String figures, String date) {
+    return '$figures, ab $date';
+  }
+
+  @override
   String get requestIgnore => 'Ignorieren';
+
+  @override
+  String get requestRuleStuck =>
+      'Nach ihrer Regel kann sie im Moment niemand abschließen.';
+
+  @override
+  String requestSince(String when) {
+    return 'Wartet seit: $when';
+  }
+
+  @override
+  String get requestWithdraw => 'Zurückziehen';
+
+  @override
+  String get requestWithdrawBody =>
+      'Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.';
+
+  @override
+  String get requestWithdrawTitle => 'Diese Anfrage zurückziehen?';
+
+  @override
+  String requestWithdrawn(String line) {
+    return 'Zurückgezogen: $line';
+  }
 
   @override
   String get reservationCalendarFileButton => 'Kalenderdatei speichern';
@@ -42669,6 +42778,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rosterUsePass => 'Karte verwenden';
+
+  @override
+  String ruleCanDecideNow(String who) {
+    return 'Können jetzt entscheiden: $who';
+  }
+
+  @override
+  String get ruleOnlyYou => 'Nur Sie: Sie entscheiden über Ihr Eigenes';
 
   @override
   String get saftContactIntro =>
@@ -47532,7 +47649,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: 'Sobald $required Freigaben vorliegen.',
       one: 'Sobald eine Freigabe vorliegt.',
     );
-    return '$_temp0 Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei.';
+    return '$_temp0 Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei, außer ein Inhaber, der es als Einziger kann.';
   }
 
   @override
@@ -49668,12 +49785,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutViewWeek => 'Eine Woche zeigen';
 
   @override
-  String get siteCity => 'Ort';
-
-  @override
-  String get siteCountry => 'Land (Code)';
-
-  @override
   String get siteDelete => 'Diesen Standort löschen';
 
   @override
@@ -49690,7 +49801,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteName => 'Name des Standorts';
 
   @override
-  String get sitePostalCode => 'Postleitzahl';
+  String get siteNameMissing => 'Ein Standort braucht einen Namen.';
 
   @override
   String get siteRegistrationHint =>
@@ -49701,9 +49812,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get siteStreet => 'Straße';
-
-  @override
-  String get siteVatId => 'USt-IdNr. (diese Einheit)';
 
   @override
   String get sitesAdd => 'Standort hinzufügen';
@@ -49762,6 +49870,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
       'billPaid': 'Rechnung bezahlt',
+      'requestAccepted': 'Eigene Anfrage angenommen',
+      'requestDeclined': 'Eigene Anfrage abgelehnt',
       'other': 'Entschieden',
     });
     return '$_temp0';
@@ -53649,7 +53759,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Wählen Sie das Land des Lieferanten.';
+      'Wählen Sie das Land des Unternehmens.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53660,10 +53770,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierLookupEnterManually => 'Manuell eingeben';
 
   @override
-  String get supplierLookupFind => 'Firmendaten suchen';
-
-  @override
-  String get supplierLookupIdentifier => 'USt-IdNr.';
+  String get supplierLookupFind => 'Mit der USt-IdNr. suchen';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53679,7 +53786,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
+      'Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53688,10 +53795,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Oder tragen Sie die Angaben unten selbst ein.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53709,7 +53812,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.';
+      'Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.';
 
   @override
   String get supplierLookupRetry => 'Erneut versuchen';
@@ -53922,13 +54025,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersEmpty => 'Noch kein Lieferant.';
 
   @override
-  String get suppliersFieldCity => 'Ort';
-
-  @override
   String get suppliersFieldContact => 'Kontakt';
-
-  @override
-  String get suppliersFieldCountry => 'Land (2 Buchstaben)';
 
   @override
   String get suppliersFieldGroup => 'Das ist eine Umsatzsteuer-Gruppennummer';
@@ -53942,15 +54039,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leer lassen für die nächste freie Nummer.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postleitzahl';
-
-  @override
-  String get suppliersFieldTaxId => 'Steuernummer';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'USt-IdNr. mit Länderpräfix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -54023,9 +54111,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Nach Name, Nummer oder Steuer-ID suchen';
-
-  @override
-  String get suppliersSectionCompany => 'Unternehmen';
 
   @override
   String get suppliersSectionTax => 'Steuer';
@@ -59407,7 +59492,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get validationNoSelfDesc =>
-      'Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden.';
+      'Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden. Wer als Inhaber allein entscheiden kann, tut es, und das wird festgehalten.';
 
   @override
   String get validationNoSelfShort => 'Nie das Eigene';
@@ -59430,7 +59515,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get validationOwnerSelfDesc =>
-      'Die einzige Ausnahme, und sie gehört der Inhaberschaft allein: ein Admin gibt die eigene Handlung nie frei.';
+      'Die Inhaberschaft gibt das Eigene frei, auch wenn jemand anderes es könnte. Ein Admin gibt die eigene Handlung nie frei.';
 
   @override
   String get validationOwnerSelfShort =>

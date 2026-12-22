@@ -1,27 +1,19 @@
 {
   "@@locale": "fr",
-  "supplierLookupFind": "Rechercher la société",
+  "supplierLookupFind": "Rechercher par numéro de TVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Ou saisissez les informations ci-dessous.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupEnterManually": "Saisir manuellement",
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
+  "supplierLookupIntro": "Saisissez le numéro de TVA de l'entreprise. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choisissez le pays du fournisseur.",
+  "supplierLookupCountryMissing": "Choisissez le pays de l'entreprise.",
   "@supplierLookupCountryMissing": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "Numéro de TVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Avec ou sans préfixe pays ; les espaces, points et tirets sont ignorés.",
@@ -94,7 +86,7 @@
   "@supplierLookupMalformed": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.",
+  "supplierLookupRefused": "La recherche a été refusée : vous ne pouvez pas l'utiliser ici, ou la vérification de TVA est désactivée.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },

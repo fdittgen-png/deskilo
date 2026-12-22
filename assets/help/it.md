@@ -1250,7 +1250,9 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Da sapere**
 
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
-- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola ([regole di convalida](help:user.validation.overview)).
+- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](help:user.validation.overview)).
+- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione, una spesa o un pagamento si riprende dove è stato fatto.
+- Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
@@ -1272,7 +1274,7 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 - Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Tutto (n)».
 - Una riga rappresenta un tipo di lavoro: «Ammettere 2 persone che chiedono di entrare» è una riga per due persone, mentre ogni richiesta da confermare è una riga a sé. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
-- Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
+- Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, posti a lezione da pagare, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
 - **Per lei** raccoglie il suo lavoro in questa azienda, dopo tutto ciò che l'azienda aspetta: un posto a lezione offerto a lei, da prendere prima che l'offerta scada (apre le lezioni); una sua prenotazione ancora senza risposta (apre la pagina delle prenotazioni, che interroga di nuovo il server); i suoi documenti di questa azienda ancora da pagare, e quello in scadenza per primo decide dove sta la riga (apre le sue finanze per questa azienda); le richieste di messaggio da accettare o ignorare (aprono i suoi messaggi); e il suo accesso agli assistenti che termina presto. Un membro senza nessun altro permesso vede solo questa sezione.
 - Quando non è stato possibile leggere una parte dell'elenco, una riga sopra i titoli lo dice («Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa»); tocchi la riga di quella parte per rileggerla. Il resto dell'elenco viene mostrato comunque.
 - Elenca anche la configurazione non completata: «Da configurare: …» per ogni area obbligatoria dell'elenco di configurazione che non è pronta (solo per chi configura lo spazio), e «… funzioni attivate attendono «…»» quando una funzione spenta ne trattiene altre. Un tocco apre la schermata in cui si configura, oppure **Funzionalità**.
@@ -1298,7 +1300,8 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 - Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, sostituti per una sessione, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
-- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
+- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**. Un proprietario che è l'unica persona a poter decidere lo fa, e viene registrato.
+- Ogni scheda dice chi può decidere ora: **Possono decidere ora:** con i nomi, oppure **Solo Lei: decide sul proprio**. Una regola che chiede più persone di quante ne ha resta come l'ha scritta, e la sua scheda lo dice, per esempio «2 approvazioni, ma solo 1 persona può approvare».
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [La matrice dei ruoli](help:user.roles.matrix)
@@ -1372,7 +1375,7 @@ Per alcuni atti l'approvazione di un amministratore da sola non basta.
 
 **Destinatari:** Proprietario
 
-Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
+Altri potrebbero decidere e Lei, come proprietario, vuole comunque risolvere le proprie richieste. Se è solo nel Suo spazio non serve alcun interruttore: la richiesta offre **Decidere da sé**.
 
 ![](assets/help/images/user-validation-owner-self.it.b8fa17aa9.jpg)
 
@@ -1384,7 +1387,7 @@ Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
 
 **Da sapere**
 
-- Disattivato, la richiesta di un proprietario attende qualcun altro. Attivato, il proprietario la risolve.
+- Disattivato, la richiesta di un proprietario attende qualcun altro, a meno che nessun altro possa deciderla e la regola chieda una sola persona: allora la decide il proprietario, e viene registrato. Attivato, il proprietario la risolve anche quando qualcun altro potrebbe farlo.
 - È un'eccezione del solo proprietario: un amministratore non convalida mai il proprio atto.
 - L'interruttore compare quando il suo spazio di lavoro ha attivato la funzione della catena di convalida.
 
@@ -2479,6 +2482,7 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Avvisi finanziari](help:user.money.alerts)
@@ -3210,7 +3214,7 @@ Una volta confermato il collegamento di un insegnante con la sua attività, può
 
 Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le persone e le aziende a cui si fattura, con o senza account. Non sono membri: non hanno un account, non vedono nulla dell'attività e non contano tra i membri.
 
-Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. La partita IVA è controllata solo nella forma, mai verificata. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
+Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
@@ -4824,12 +4828,13 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
+- Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
@@ -4996,6 +5001,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 - Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -5872,7 +5878,8 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](app:/features).
 2. Apra [Sedi](app:/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via**, **CAP**, **Città** e i piani che le appartengono.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**
 
@@ -6158,6 +6165,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Un campo lasciato vuoto mantiene la tariffa.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](help:user.validation.overview).
+- Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)
@@ -6371,7 +6379,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 
 Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
-Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio.
+Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio. Chi prenota legge questo prezzo accanto alla lezione, con la sua aliquota IVA, o che il suo carnet la copre. I posti ancora non pagati stanno in **Cosa la aspetta** per chi gestisce la fatturazione.
 
 Con la funzione **Corsi su richiesta** attiva, una lezione o un corso ha anche un **Modo di partecipare**: **Come lo fissa l’attività** (l’impostazione Corsi: modo di partecipare, **Prenotare un posto** se non la cambia), **Prenotare un posto** o **Su richiesta**. Su richiesta, una persona invia una richiesta e chi prenota per chiunque la accetta o la rifiuta; una richiesta accettata prenota il posto verificando di nuovo le regole del corso, e una richiesta in attesa non trattiene alcun posto. Un appuntamento si prenota sempre. Le impostazioni dicono quando le richieste si chiudono prima dell’inizio (24 ore se non le cambia), quanto può essere lungo il messaggio di una richiesta, chi decide (anche il professionista, per le proprie sessioni, se lo desidera) e cosa fa l’accettazione quando il corso è pieno.
 
@@ -9979,7 +9987,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 
 **Da sapere**
 
-- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario.
+- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
 
@@ -10040,7 +10048,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 **Da sapere**
 
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
-- Un proprietario solo che chiede qualcosa per sé attende qualcun altro: aggiunga un amministratore, oppure attivi **La proprietà può convalidare il proprio** sotto **Convalide concatenate**.
+- Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.
 
 **Risultato** Ogni regola può ricevere risposta da persone che esistono.

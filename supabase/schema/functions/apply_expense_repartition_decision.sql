@@ -13,9 +13,9 @@ begin
   if new.status = 'confirmed' then
     perform public.apply_expense_repartition(
       (new.payload->>'repartition_id')::uuid);
-  elsif new.status in ('rejected','expired') then
+  elsif new.status in ('rejected', 'expired', 'withdrawn') then
     update public.expense_repartitions
-       set status = new.status, decided_at = now()
+       set status = case new.status when 'withdrawn' then 'rejected' else new.status end, decided_at = now()
      where id = (new.payload->>'repartition_id')::uuid;
   end if;
   return new;

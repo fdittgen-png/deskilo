@@ -18,6 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../screens/money_view_data.dart';
 import '../widgets/billing_party_fields.dart';
 
 /// What an order's editor holds of a one-time customer: whether the switch is on, whether the seller set it, the
@@ -36,8 +37,11 @@ class OrderOneTimeCustomer {
   FieldErrors errors = const {};
   final Map<String, String> _requests = {};
 
-  /// The party's fields, made empty the first time they are asked for.
-  BillingPartyFields get party => _party ??= BillingPartyFields();
+  /// The business's own country, where a new one-time customer starts; read when the fields are first asked for.
+  String homeCountry = '';
+
+  /// The party's fields, those of a new customer the first time they are asked for.
+  BillingPartyFields get party => _party ??= BillingPartyFields(null, homeCountry);
 
   /// Whether the fields were taken already (from a draft read, or typed).
   bool get started => _party != null;
@@ -86,8 +90,8 @@ class OrderOneTimeCustomerSwitch extends StatelessWidget {
 }
 
 /// The one-time customer's fields inline, each showing its own problem as the customer form shows it; editing a field
-/// clears its problem.
-class OrderOneTimeCustomerFields extends StatelessWidget {
+/// clears its problem. The EU VAT register is offered as it is there.
+class OrderOneTimeCustomerFields extends ConsumerWidget {
   const OrderOneTimeCustomerFields({super.key, required this.state, required this.locked, required this.onChanged});
 
   final OrderOneTimeCustomer state;
@@ -97,19 +101,29 @@ class OrderOneTimeCustomerFields extends StatelessWidget {
   final VoidCallback onChanged;
 
   @override
-  Widget build(BuildContext context) => FormErrorsScope(
-    errors: state.errors,
-    onEdit: (key) {
-      if (!state.errors.containsKey(key)) return;
-      state.errors = {...state.errors}..remove(key);
-      onChanged();
-    },
-    child: Column(
-      key: const ValueKey('order-one-time-fields'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: state.party.widgets(context.l10n, onChanged, enabled: !locked),
-    ),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final gates = MoneyViewData.gates(ref);
+    final business = gates.workspace;
+    state.homeCountry = business?.countryCode ?? '';
+    return FormErrorsScope(
+      errors: state.errors,
+      onEdit: (key) {
+        if (!state.errors.containsKey(key)) return;
+        state.errors = {...state.errors}..remove(key);
+        onChanged();
+      },
+      child: Column(
+        key: const ValueKey('order-one-time-fields'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: state.party.widgets(
+          context.l10n,
+          onChanged,
+          enabled: !locked,
+          lookupWorkspaceId: gates.customerLookupOn ? business?.id : null,
+        ),
+      ),
+    );
+  }
 }
 
 /// On an order's page: its customer was met once. Whoever manages the customers may keep it as a regular customer of

@@ -1,27 +1,19 @@
 {
   "@@locale": "es",
-  "supplierLookupFind": "Buscar los datos de la empresa",
+  "supplierLookupFind": "Buscar por número de IVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "O introduzca usted los datos a continuación.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupEnterManually": "Introducir manualmente",
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Introduzca el NIF-IVA del proveedor. El registro responde con lo que tiene; usted revisa todo antes de guardar.",
+  "supplierLookupIntro": "Introduzca el número de IVA de la empresa. El registro responde con lo que tiene; usted revisa todo antes de guardar.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Elija el país del proveedor.",
+  "supplierLookupCountryMissing": "Elija el país de la empresa.",
   "@supplierLookupCountryMissing": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "NIF-IVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Con o sin prefijo de país; los espacios, puntos y guiones se ignoran.",
@@ -94,7 +86,7 @@
   "@supplierLookupMalformed": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La búsqueda fue rechazada: usted no gestiona proveedores aquí, o la verificación del IVA está desactivada.",
+  "supplierLookupRefused": "La búsqueda fue rechazada: usted no puede usarla aquí, o la verificación del IVA está desactivada.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },

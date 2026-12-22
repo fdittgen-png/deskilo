@@ -341,7 +341,54 @@ final class MyPendingEventsProvider
   }
 }
 
-String _$myPendingEventsHash() => r'ea29e7efba3640beb447763382c076328c947117';
+String _$myPendingEventsHash() => r'4728ab13734b746404c444e327955c97bc289ed7';
+
+/// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
+/// only while something waits.
+
+@ProviderFor(decisionOverview)
+final decisionOverviewProvider = DecisionOverviewProvider._();
+
+/// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
+/// only while something waits.
+
+final class DecisionOverviewProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DecisionOverview>,
+          DecisionOverview,
+          FutureOr<DecisionOverview>
+        >
+    with $FutureModifier<DecisionOverview>, $FutureProvider<DecisionOverview> {
+  /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
+  /// only while something waits.
+  DecisionOverviewProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'decisionOverviewProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$decisionOverviewHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DecisionOverview> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DecisionOverview> create(Ref ref) {
+    return decisionOverview(ref);
+  }
+}
+
+String _$decisionOverviewHash() => r'5304a12baf03e3d21a1aa82a3af5229900a3d50a';
 
 /// How many pending events await MY decision — drives the Events tab
 /// badge.

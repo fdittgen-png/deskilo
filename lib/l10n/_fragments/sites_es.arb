@@ -32,21 +32,13 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
+  "siteNameMissing": "Una sede necesita un nombre.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
+  },
   "siteStreet": "Calle",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "sitePostalCode": "Código postal",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
-  },
-  "siteCity": "Ciudad",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
-  "siteCountry": "País (código)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
   },
   "siteLegalId": "Registro del establecimiento",
   "@siteLegalId": {

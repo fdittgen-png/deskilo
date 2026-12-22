@@ -660,8 +660,6 @@ const _patchCeiling = 2;
 /// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
-  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.

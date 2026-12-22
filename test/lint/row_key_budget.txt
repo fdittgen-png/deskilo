@@ -1,6 +1,6 @@
 # #4423 -- literal row-key subscripts per file outside data/ and domain/*from_json*.
 # Only falls: test/lint/row_key_budget_test.dart explains and records.
-# total 1484 in 242 files
+# total 1480 in 241 files
 2 lib/app/desk_calendar/desk_calendar.dart
 8 lib/app/entry_intents.dart
 1 lib/app/resume_places.dart
@@ -103,7 +103,7 @@
 1 lib/features/money/domain/bank/bank_match.dart
 2 lib/features/money/domain/bill_pdf.dart
 2 lib/features/money/domain/bill_sections.dart
-4 lib/features/money/domain/billing_customer.dart
+3 lib/features/money/domain/billing_customer.dart
 7 lib/features/money/domain/book_chart.dart
 6 lib/features/money/domain/credit_product.dart
 24 lib/features/money/domain/einvoice_gateway.dart
@@ -144,7 +144,7 @@
 10 lib/features/money/presentation/widgets/accounting_token_dialog.dart
 11 lib/features/money/presentation/widgets/bank_csv_mapping_sheet.dart
 2 lib/features/money/presentation/widgets/bill_view.dart
-6 lib/features/money/presentation/widgets/billing_party_fields.dart
+4 lib/features/money/presentation/widgets/billing_party_fields.dart
 1 lib/features/money/presentation/widgets/book_profile_sheet.dart
 8 lib/features/money/presentation/widgets/expense_sheet.dart
 8 lib/features/money/presentation/widgets/purchase_order_form.dart

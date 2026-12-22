@@ -210,7 +210,7 @@ class DemoFixture implements DemoSpaceParts {
     final roles = FakeWorkspaceRoles();
     seedDemoFields(fields);
     seedDemoRoles(roles);
-    events.viewerPermissions = demoViewerPermissions(workspaces, roles, 'ws-1', () => actor.memberId);
+    wireEventPeople(events, workspaces, roles, 'ws-1', () => actor.memberId);
     final accessories = FakeAccessoryRepository();
     final chargingStations = FakeChargingStationRepository(); // #2631
     // The cast first: everything below points at it (#1374).

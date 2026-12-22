@@ -24,7 +24,7 @@ begin
        where id = v_deal.id;
       perform public.member_share_at_once(v_deal.member_id, v_deal.subscription_pct, new.actor_member_id, new.id);
     end if;
-  elsif new.status in ('rejected', 'expired') then
+  elsif new.status in ('rejected', 'expired', 'withdrawn') then
     update public.price_negotiations set status = 'rejected', decided_at = now()
      where event_id = new.id and status = 'pending';
   end if;

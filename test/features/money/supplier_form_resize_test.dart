@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_workspace_context.dart';
+import '../../ux/experience_guards.dart';
 
 String _name(WidgetTester tester) => tester
     .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('supplier-name')), matching: find.byType(TextField)))
@@ -25,6 +26,9 @@ Future<void> _resize(WidgetTester tester, Size size) async {
 }
 
 void main() {
+  // whether two fields share a line depends on the width of their labels
+  setUpAll(loadRealFonts);
+
   testWidgets('a name typed at the desk is still in the form after a phone width and back', (tester) async {
     tester.view
       ..physicalSize = const Size(1440, 900)
@@ -52,6 +56,9 @@ void main() {
       'Matériel Durand',
     );
     await tester.pump();
+
+    double top(String key) => tester.getTopLeft(find.byKey(ValueKey('supplier-$key'))).dy;
+    expect(top('postal'), top('city'), reason: 'the postal code and the city share a line at the desk');
 
     await _resize(tester, const Size(390, 844));
     expect(_name(tester), 'Matériel Durand');

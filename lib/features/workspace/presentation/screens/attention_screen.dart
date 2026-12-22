@@ -57,7 +57,7 @@ class AttentionScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final items = ref.watch(attentionProvider);
+    final items = ref.watch(shownAttentionProvider);
     // #2869 — an unfinished setup is the first thing a configurer attends to.
     final setup = setupResumeBannerFor(
         ref, ref.watch(currentWorkspaceProvider).value?.id,
