@@ -32,6 +32,12 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+/// Opening a matched movement lists the invoices it paid; the undo is asked for there.
+Future<void> _undoOfBreakdown(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('bank-allocations-undo')));
+  await _settle(tester);
+}
+
 /// A snackbar waits behind the one before it: clear the queue between steps.
 void _clearSnackBars(WidgetTester tester) => tester
     .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first)
@@ -82,6 +88,7 @@ void main() {
     // Undone through the real dialog: a blank reason sends nothing.
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${line.id}')));
     await _settle(tester);
+    await _undoOfBreakdown(tester);
     await tester.tap(find.byKey(const ValueKey('bank-undo-confirm')));
     await _settle(tester);
     expect(bank.unmatches, isEmpty);
@@ -124,6 +131,7 @@ void main() {
     _clearSnackBars(tester);
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${partial.id}')));
     await _settle(tester);
+    await _undoOfBreakdown(tester);
     await tester.enterText(
       find.byKey(const ValueKey('bank-undo-reason')),
       'Wrong invoice',
@@ -144,6 +152,7 @@ void main() {
     _clearSnackBars(tester);
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${line.id}')));
     await _settle(tester);
+    await _undoOfBreakdown(tester);
     await tester.enterText(
       find.byKey(const ValueKey('bank-undo-reason')),
       'Too late',

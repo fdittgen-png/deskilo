@@ -152,6 +152,7 @@ class BillingCustomerRecord extends ConsumerWidget {
             (l10n.personalInfoFirstName, d.firstName),
             (l10n.billingCustomerLastName, d.lastName),
             (l10n.billingCustomerCapacity, billingCapacityWord(l10n, customer)),
+            (l10n.billingCustomerGroup, customer.group?.name ?? ''),
           ],
         ),
         _Section(

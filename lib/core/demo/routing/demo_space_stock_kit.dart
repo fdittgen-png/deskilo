@@ -22,6 +22,7 @@ import '../data/demo_stock_reorder.dart';
 import '../data/demo_stock_reversals.dart';
 import '../data/demo_stock_tags.dart';
 import '../data/money/demo_consumed_goods.dart';
+import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
 import '../demo_space_orders.dart' show demoPromisedGoods, seedDemoOrderDelivery;
 import '../demo_space_pick.dart';
@@ -131,6 +132,7 @@ class DemoStock {
               }
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
+    demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

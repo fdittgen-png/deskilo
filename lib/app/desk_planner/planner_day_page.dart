@@ -26,6 +26,7 @@ import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -200,10 +201,20 @@ class _Day extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: ordered.isEmpty
-              ? Center(child: Text(l10n.sessionPlannerDayEmpty, key: const ValueKey('planner-day-empty')))
-              : ListView(
+          child: ListView(
                   children: [
+                    // the rooms held that day above its classes: a class is not planned over one
+                    RoomReserveButton(workspaceId: workspaceId, day: address.day),
+                    SessionRoomHolds(workspaceId: workspaceId, day: address.day, weekStart: week.from),
+                    if (ordered.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xl),
+                        child: Text(
+                          l10n.sessionPlannerDayEmpty,
+                          key: const ValueKey('planner-day-empty'),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     for (final s in ordered)
                       _tile(context, s, (
                         room: s.roomId == null ? l10n.sessionPlannerOnline : roomNames[s.roomId] ?? '',

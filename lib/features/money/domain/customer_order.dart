@@ -18,6 +18,7 @@ import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'order_dates.dart';
+import 'order_delivery.dart';
 import 'order_line_origin.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
@@ -32,14 +33,20 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+// the goods lines an order delivers
+export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
+export 'order_delivery.dart';
 export 'order_discount.dart';
 export 'order_line_origin.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
+// whether an order may be delivered in parts: what each level says, and the business's own setting
+export 'sales_policy.dart';
+export 'sales_policy_setting.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 
 /// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
@@ -176,6 +183,7 @@ class CustomerOrder {
     this.projectTitle,
     this.payment = OrderPayment.none,
     this.ship = OrderShipDates.none,
+    this.delivery,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -202,6 +210,7 @@ class CustomerOrder {
       projectTitle: r.stringOrNull('project_title'),
       payment: OrderPayment.fromJson(r.objectOrNull('payment')),
       ship: OrderShipDates.fromJson(r),
+      delivery: OrderDelivery.fromJson(r.objectOrNull('delivery')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -255,6 +264,9 @@ class CustomerOrder {
 
   /// The order's own ship day, the version a change of it names, and whether the order is late.
   final OrderShipDates ship;
+
+  /// What the order delivered and what is left, line by line; null when it delivers no goods.
+  final OrderDelivery? delivery;
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.
@@ -393,6 +405,9 @@ abstract interface class CustomerOrderRepository implements OrderShipDatesWriter
   });
 
   Future<CustomerOrder> orderById(String workspaceId, String orderId);
+
+  /// Every line of the business's orders with something left to deliver, the earliest day wanted first.
+  Future<List<OrderBacklogLine>> backlog(String workspaceId);
 
   /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
   Future<OrderSaved> saveDraft(

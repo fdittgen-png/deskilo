@@ -3139,6 +3139,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 **Gut zu wissen**
 
+- Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
@@ -3331,6 +3332,8 @@ Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, di
 
 Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
 
+**Kundengruppen.** Teilen Sie Ihre Kunden in eigene Gruppen ein: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kundengruppen**, tippen Sie auf **Neue Gruppe** und geben Sie einen **Code** (höchstens 20 Zeichen, keiner doppelt) und einen **Namen** an. Sobald es eine Gruppe gibt, bietet das Formular eines Kunden **Kundengruppe** an, und die Liste hat je Gruppe einen Filter, der nur deren Kunden zeigt. Eine nicht mehr benötigte Gruppe wird archiviert: Sie bleibt bei den Kunden, die sie haben, und wird keinem weiteren gegeben, bis **Zurückholen** sie wieder anbietet. Gruppen anlegen und ändern darf, wer Rechnungskunden verwalten darf.
+
 Ein Kunde kann auch einer Ihrer Lieferanten sein. Dürfen Sie Einkäufe und Rechnungskunden verwalten, fragt sein Datensatz **Ist dieser Kunde auch einer Ihrer Lieferanten?**: Wählen Sie **Mit Lieferant verknüpfen** und dann den Lieferanten; ein Lieferant mit dem Namen des Kunden steht zuerst. Der Datensatz zeigt dann **Auch Lieferant** und was Sie diesem Lieferanten schulden, eine Zeile je Währung; es wird nie von dem abgezogen, was der Kunde Ihnen schuldet. Wählen Sie die Zeile, um den Lieferanten zu öffnen, und gehen Sie zurück, um wieder beim Kunden zu sein. Nur wer Lieferanten öffnen darf, sieht etwas davon.
 
 <!-- anchor: user.money.customers.access -->
@@ -3488,6 +3491,10 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Berechnet.** Ein bestätigter Auftrag bietet **Diesen Auftrag berechnen**. Legen Sie Leistungs- und Fälligkeitsdatum fest und wählen Sie **Rechnung prüfen**: Die Rechnung wird nach Ihren eigenen Steuereinstellungen berechnet und dem Betrag gegenübergestellt, den der Auftrag festgeschrieben hat; weicht sie ab (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert), bestätigen Sie, dass Sie sie geprüft haben. **Rechnung ausstellen** stellt sie einmal aus: Erneutes Anfragen, auch durch eine zweite Person, ergibt dieselbe Rechnung, und eine Antwort, die nicht zurückkam, wird im Auftrag nachgesehen, bevor etwas anderes angeboten wird. Die Rechnung trägt die Referenz des Kunden und die **Zahlungsbedingungen**, die der Auftrag nennt; danach ist der Auftrag berechnet und öffnet seine Rechnung; er kann nicht mehr geändert oder storniert werden. Ein Auftrag mit einer offenen Änderung wird berechnet, sobald die Änderung bestätigt oder verworfen ist. Stammt der Auftrag aus einem Angebot, wird das Angebot mit ihm berechnet, durch dieselbe Rechnung.
 
 **Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
+
+**In Teilen oder vollständig geliefert.** Teillieferungen sind erlaubt, bis Sie etwas anderes sagen. Sperren Sie sie für das ganze Unternehmen in den Einstellungen unter **Aufträge in Teilen liefern**, oder wählen Sie **Teillieferung** bei einer Kundengruppe, einem Kunden, einem Auftrag oder einer seiner Zeilen: **Erlaubt**, **Gesperrt: nur vollständig** oder übernommen. Die nächstliegende Angabe gilt: die Zeile vor dem Auftrag, der Auftrag vor dem Kunden, der Kunde vor seiner Gruppe, die Gruppe vor dem Unternehmen; eine übernommene Wahl nennt ihre Herkunft, zum Beispiel „Übernommen: gesperrt (Kundengruppe)“. Ist eine Zeile gesperrt, füllt **Liefern** alles ein, was von ihr offen ist, sperrt die Menge und sagt, warum. Ist nur diese Zeile gesperrt, können Sie sie für eine spätere Lieferung zurücklassen; ist der Auftrag selbst gesperrt, geht alles Offene zusammen hinaus, außer den Zeilen, die Teile erlauben. Was beim Auftrag und seinen Zeilen steht, ist mit der Bestätigung fest; was Kunde, Gruppe und Unternehmen sagen, wird am Tag der Lieferung gelesen. Kunden und Gruppen stellt ein, wer die Rechnungskunden verwaltet.
+
+**Was noch offen ist.** Die Liste sagt bei jedem Auftrag **Teilweise geliefert** oder **Geliefert**, und der Filter **Teilweise geliefert** zeigt nur die Aufträge, die zum Teil hinausgingen. **Noch zu liefern** über der Liste macht daraus eine Reihe je Zeile, von der etwas offen ist, der früheste gewünschte Tag zuerst; tippen Sie auf eine Reihe, um den Auftrag zu öffnen. In der Demo hat Atelier Lumi, ein Kunde in einer Gruppe, sechs Tassen bestellt und vier erhalten: Zwei sind offen.
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags.
 
@@ -4890,7 +4897,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 <!-- anchor: user.workspace.master-data.partners -->
 #### Geschäftspartner
 
-**Lieferanten** und **Rechnungskunden**.
+**Lieferanten**, **Rechnungskunden** und **Kundengruppen**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation
@@ -5189,7 +5196,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet kein **Meine** an. Die Pfeile wechseln den Tag.
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet **Meine** nur an, wenn Sie einen Raum halten. Die Pfeile wechseln den Tag.
 2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status. In einem breiten Fenster stehen sie neben der Liste des Tages; ein weiterer Tipp zeigt die Personen einer anderen Sitzung.
 3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
 4. Kommt jemand ohne Buchung, tippen Sie auf **Spontanen Teilnehmer hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt in die Sitzung gebucht und eingecheckt.
@@ -5207,6 +5214,34 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung und bezahlt wie jede Buchung: Ein bezahlter Kurs nimmt, was die Person hält, und aus der Teilnehmerliste wird nichts verkauft. Bezahlt nichts, was sie hält, den Kurs, wird Ihnen das gesagt und niemand wird hinzugefügt.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Raum reservieren
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort einen Kurs, einen Termin oder eine Buchung.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** oder die **Wochenplanung**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
+2. Sagen Sie, wofür der Raum ist: **Einheiten des Betriebs** oder **Eigene Kunden der Fachkraft**. Nichts ist für Sie vorgewählt. Wer die Leistungen verwaltet, wählt auch die Fachkraft, oder **Reinigung oder Wartung**, um den Raum für niemanden zu sperren.
+3. Stellen Sie Tag und Zeiten ein. Alle Räume stehen in der Liste: Freie lassen sich wählen, die anderen sind grau und nennen den Grund (was den Raum belegt und bis wann, oder eine Regel des Betriebs).
+4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, in der **Wochenplanung** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
+5. Tippen Sie auf eine Reservierung, um sie zu öffnen. **Reservierung verschieben** gibt ihr einen anderen Raum, Tag oder eine andere Zeit; **Reservierung stornieren** gibt den Raum frei.
+6. In einer Reservierung für die Einheiten des Betriebs tippt die Planung auf **Hier einen Kurs planen**: Das Formular öffnet sich mit Raum, Tag, Zeit und Fachkraft.
+
+**Gut zu wissen**
+
+- Mit dem Recht **Räume reservieren** reserviert eine Fachkraft nur für sich selbst; sie braucht dafür ihren eigenen Eintrag als Fachkraft. Wer **Services & Pakete verwalten** hat, reserviert für alle und ist an die folgenden Regeln nicht gebunden.
+- Zeiten, Vorlauf, kürzeste und längste Dauer, eigene Kunden und die Freigabe werden für den Betrieb und je Raum eingestellt (**Räume: Freigabe** und die Einstellungen daneben).
+- Eine Reservierung, die auf eine Freigabe wartet, hält ihren Raum bereits. Verschiebt eine verwaltende Person sie, entscheidet jemand anderes darüber.
+- Wer nur die Teilnehmerliste sehen darf, liest, dass ein Raum **Belegt** ist und wann, nie von wem oder wofür.
+- Ein Kurs in einer Reservierung bleibt ein Entwurf, bis Sie auf **Veröffentlichen** tippen: Kunden sehen vorher nichts. Die Planung lehnt einen Kurs in einem Raum ab, den jemand anderes hält.
+- Eine Reservierung, in der bereits Personen gebucht sind, wird weder verschoben noch storniert; Ihnen wird gesagt, wie viele es sind. Verschieben Sie diese Einheiten oder sagen Sie sie zuerst ab.
+- Bricht die Verbindung ab, tippen Sie erneut auf **Reservieren**: Der Raum wird nur einmal reserviert.
+
+**Siehe auch:** [Teilnehmerliste](#teilnehmerliste) · [Stundenplan](#stundenplan)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Teilnahmeanfragen
@@ -7421,7 +7456,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Der Token wird auf dem Server gespeichert und nie wieder angezeigt.
 - Die gültige Datei ist eine Rechnung nach EN 16931. Ob Ihr Land eine Plattform verlangt und welche, klären Sie mit Ihrer Buchhaltung.
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](#was-die-app-ausstellt-und-was-bei-ihrer-steuerberatung-bleibt).
-- In Italien wird keine Rechnung ausgestellt, bevor die nationale Plattform (das SdI) ein Dokument des Bereichs angenommen hat. **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, stellt der Bereich aus; neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test.
+- In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
 **Siehe auch:** [Eine E-Rechnung senden](#eine-e-rechnung-senden) · [Rechtliche Identität](#ihre-rechtliche-identität)
 

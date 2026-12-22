@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../../core/instance/national_channels.dart';
 import 'einvoice_gateway.dart';
 import 'einvoice_sent_from_stored.dart';
 
@@ -83,6 +84,10 @@ abstract interface class EInvoiceTransmissions {
   /// whoever manages the integrations; [EInvoiceTestState.unavailable] when
   /// the function is not deployed.
   Future<EInvoiceTestState> fetchEInvoiceTest(String workspaceId);
+
+  /// Where live issuing through the national channel stands for each issuer
+  /// of the business; empty where the law names no channel.
+  Future<List<NationalChannelIssuer>> fetchNationalChannels(String workspaceId);
 
   /// #3883 — sends a sandbox test document the app built (no invoice): the
   /// function sends it to the channel's sandbox only, one at a time.
