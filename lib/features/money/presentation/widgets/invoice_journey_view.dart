@@ -109,12 +109,15 @@ InvoiceJourney? _journey(
 
 /// The members without a login, customers included: nobody can wait for them
 /// to confirm a payment. One who is not read counts as having a login.
-final _membersWithoutLoginProvider = Provider.autoDispose<Set<String>>(
-  (ref) => {
-    for (final m in ref.watch(workspaceMembersProvider).value ?? const []) // empty-ok: until the members are read, the customer is named as before
-      if (m.isManaged) m.id,
-  },
-);
+final _membersWithoutLoginProvider = Provider.autoDispose<Set<String>>((ref) {
+  // null until the members are read: the customer is then named as before
+  final members = ref.watch(workspaceMembersProvider).value;
+  return {
+    if (members != null)
+      for (final m in members)
+        if (m.isManaged) m.id,
+  };
+});
 
 String invoiceStepLabel(AppLocalizations l10n, InvoiceStep step) =>
     switch (step) {
