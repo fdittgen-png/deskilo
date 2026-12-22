@@ -431,6 +431,8 @@ String _orderBody(LetterStrings s, String title, String linesTable) =>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if origin_quote != "" %}<text style="small">${_esc(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
     {% if order_discount != nil and order_discount != "" %}<text style="small">${_esc(s.orderDiscount)} {{ order_discount }}</text>{% endif %}
+    {% if handover != nil and handover != "" %}<text style="small">{{ handover }}</text>{% endif %}
+    {% if ship_to != nil and ship_to != "" %}<text style="small">{{ ship_to }}</text>{% endif %}
     <spacer size="4mm"/>
 $linesTable
     <rule/>

@@ -11589,6 +11589,19 @@
   "handoffTransfersQuoted": "El informe cita la lista de transferencias del año: {files, plural, one{{files} archivo entregado} other{{files} archivos entregados}} y {deliveries, plural, one{{deliveries} documento enviado} other{{deliveries} documentos enviados}} a una conexión, cada uno con su SHA-256",
   "handoffUnsupportedCurrency": "{number}: su moneda no tiene un número de decimales verificado",
   "handoffVoided": "Anuladas",
+  "handoverAddressCustomer": "La dirección del propio cliente",
+  "handoverAddressField": "Dirección de entrega",
+  "handoverAddressLine": "Dirección de entrega: {address}",
+  "handoverAddressMissing": "Aún no hay dirección de entrega. Un pedido solo se confirma con una.",
+  "handoverAddressUnsaid": "Sin elección se toma la dirección de entrega predeterminada del cliente o, si no hay, la suya.",
+  "handoverField": "Cómo se entrega la mercancía",
+  "handoverLine": "Mercancía: {mode}",
+  "handoverModeAsIs": "Tal como están, donde se encuentran",
+  "handoverModeCounter": "Entrega en el mostrador",
+  "handoverModeDelivered": "Envío a una dirección",
+  "handoverModePickup": "Recogida por el cliente",
+  "handoverModeUnsaid": "Sin elección: {mode}",
+  "handoverTaxPlaceWarning": "La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.",
   "heldClassesNone": "Ninguna clase impartida este mes.",
   "heldClassesTitle": "Clases impartidas para este cliente",
   "heldClassesTotal": "{hours, plural, one{{hours} hora} other{{hours} horas}} {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} en total",
@@ -18027,6 +18040,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "La mercancía se envía, pero el pedido no tiene dirección de entrega. Elija una en el pedido u otra forma de entrega.",
   "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.",
   "orderAdvancePending": "{amount} registrados por adelantado, a la espera de confirmación",
   "orderAdvanceReceived": "{amount} recibidos por adelantado: un saldo a favor en la cuenta del cliente",
@@ -25361,6 +25375,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Lo toma un presupuesto o pedido nuevo que no lo indica. La mercancía de un pedido de mostrador se entrega en el mostrador.",
   "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste.",
   "settingHintSalesMaxOrderDiscount": "El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25735,6 +25750,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Entrega de la mercancía en presupuestos y pedidos nuevos",
   "settingLabelSalesDeliveryCharges": "Cobrar la entrega",
   "settingLabelSalesMaxOrderDiscount": "Descuento máximo de un pedido (%)",
   "@settingLabelSalesMaxOrderDiscount": {

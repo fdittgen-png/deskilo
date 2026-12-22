@@ -3,7 +3,7 @@
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
 // by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, the
-// discount on the whole order, its lines and
+// discount on the whole order, how its goods change hands and where they go, its lines and
 // what they come to as the issuer froze them at the confirmation, each with its own
 // days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
@@ -19,7 +19,8 @@ import 'quote_report.dart';
 typedef OrderPaperHead = ({String kind, String issuedBy});
 
 /// The data of [revision] of [order] to its customer for the `order` kind, under [letterhead] (the space's name and
-/// address). [head] says the title of the order's kind, which heads the default layouts, and who issued it. The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
+/// address). [handover] says how its goods change hands and where they go, worded; an order without goods says neither.
+/// [head] says the title of the order's kind, which heads the default layouts, and who issued it. The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
 /// revision names, else the customer's, over them.
 Map<String, Object?> orderReportData(
   CustomerOrder order,
@@ -27,11 +28,13 @@ Map<String, Object?> orderReportData(
   required QuoteCustomer customer,
   required QuoteFormats format,
   required OrderPaperHead head,
+  ({String mode, String address}) handover = (mode: '', address: ''),
   Map<String, Object?> letterhead = const {},
 }) {
   final amounts = revision.amounts;
   final net = amounts.fold<int>(0, (sum, a) => sum + a.netCents);
   final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
+  final holdsGoods = revision.lines.any((line) => line.supply == 'goods');
   return {
     ...letterhead,
     'order_kind': head.kind,
@@ -46,6 +49,8 @@ Map<String, Object?> orderReportData(
     'purchase_order': revision.buyerReference,
     'origin_quote': order.originQuoteReference ?? '',
     'order_discount': _orderDiscount(revision.header, format),
+    'handover': holdsGoods ? handover.mode : '',
+    'ship_to': holdsGoods ? handover.address : '',
     'lines': [
       for (final (i, line) in revision.lines.indexed)
         {

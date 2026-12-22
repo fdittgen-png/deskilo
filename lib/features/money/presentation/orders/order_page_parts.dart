@@ -24,6 +24,7 @@ import '../quotes/document_vat_lines.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
+import '../widgets/document_handover_lines.dart';
 import 'order_dates_parts.dart';
 import 'order_text.dart';
 
@@ -101,6 +102,13 @@ class OrderSummaryCard extends StatelessWidget {
                 key: const ValueKey('order-contact'),
                 style: quiet,
               ),
+            // how the goods change hands and where they go, as the revision shown says it
+            DocumentHandoverLines(
+              handover: shown.header.handover,
+              taxPlaceWarning: shown.taxPlaceWarning,
+              holdsGoods: shown.lines.any((line) => line.supply == 'goods'),
+              style: quiet,
+            ),
           ],
           // #4623 SO2 -- the quote it was made from, one tap away
           if ((order.originQuoteId, order.originQuoteReference) case (final quoteId?, final reference?))

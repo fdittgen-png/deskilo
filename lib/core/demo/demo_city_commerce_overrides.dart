@@ -26,7 +26,7 @@ import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import 'data/customer_kpi_repository.dart';
-import 'data/demo_orders_domain.dart' show orderDiscountMost, partialDeliveryOfBusiness;
+import 'data/demo_orders_domain.dart' show defaultDeliveryModeOf, orderDiscountMost, partialDeliveryOfBusiness;
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
@@ -101,7 +101,9 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
         // whether orders may be delivered in parts, as the space's settings say
-        ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider))),
+        ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
+        // and how the goods of a new quote or order change hands
+        ..handoverMode = (() => defaultDeliveryModeOf(ref.read(activeSettingsProvider))),
     ),
     // the persons known at the customers: one store, keyed by the space, empty until the visitor adds one
     customerContactRepositoryProvider.overrideWith((ref) => InMemoryCustomerContacts()),

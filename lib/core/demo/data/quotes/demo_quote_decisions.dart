@@ -58,6 +58,13 @@ class DemoQuoteDecisions {
     );
   }
 
+  /// How the goods of the accepted quote [quoteId] change hands and where they go, as its accepted revision says.
+  Map<String, Object?> handoverOf(String workspaceId, String quoteId) {
+    final q = _b.of(workspaceId).byId(quoteId);
+    final revision = q?.revisions.where((r) => r.revision == q.decision?.revision).firstOrNull;
+    return revision?.header.handover.toWire() ?? const {};
+  }
+
   /// #4623 SO3 -- the order of [quoteId] was invoiced: the quote is converted, its one initial invoice that one.
   void convertedByOrder(
     String workspaceId,
