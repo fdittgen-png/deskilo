@@ -16,6 +16,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import '../demo_order_delivery.dart';
+import '../demo_orders_domain.dart' show OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
@@ -31,6 +33,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
   DemoOrderLines orderLines = (_, _) => const [];
+
+  /// What an order delivered and what is left, with the stops its next delivery is held to; unset, nothing is stopped.
+  OrderDelivery? Function(String workspaceId, String orderId) orderDelivery = (_, _) => null;
+
+  /// What the Demo's seed still delivers; whoever says what is left waits for it.
+  Future<void> seeded = Future.value();
   final Map<String, DeliveryMade> _requests = {};
 
   /// What the deliveries of [invoiceId] took out of [lineId].
@@ -44,6 +52,18 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     for (final m in _made)
       if (m.sourceId == sourceId) m.delivery,
   ];
+
+  /// What the deliveries of [orderId] and of its invoice [invoiceId] took out of each line.
+  Map<String, ExactQuantity> takenOf(String orderId, String? invoiceId) {
+    final taken = <String, ExactQuantity>{};
+    for (final m in _made) {
+      if (m.sourceId != orderId && m.sourceId != invoiceId) continue;
+      for (final MapEntry(:key, :value) in m.delivery.lines.entries) {
+        taken[key] = (taken[key] ?? ExactQuantity.zero) + value;
+      }
+    }
+    return taken;
+  }
 
   /// What is left to deliver of each goods line of [orderId], [entered] as its revision in force; what its invoice
   /// [invoiceId] delivered counts too.
@@ -74,16 +94,20 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     );
   }
 
-  /// #4623 SO5 -- the seed's delivery of the whole of [orderId]'s goods, on [at].
+  /// #4623 SO5 -- the seed's delivery of [orderId]'s goods on [at]: [quantities] by line description, else all of them.
   Future<DeliveryMade> deliverOrderGoods(
     String workspaceId,
     String orderId, {
+    Map<String, String> quantities = const {},
     required String requestId,
     required DateTime at,
   }) {
     final goods = goodsLinesOfQuote(orderLines(workspaceId, orderId));
-    final all = {for (final l in goods) l.lineId: l.quantity};
-    return _deliverOrder(workspaceId, orderId, all, requestId: requestId, at: at);
+    final sent = {
+      for (final l in goods)
+        l.lineId: switch (quantities[l.label]) { final part? => ExactQuantity.parse(part), null => l.quantity },
+    };
+    return _deliverOrder(workspaceId, orderId, sent, requestId: requestId, at: at);
   }
 
   Future<DeliveryMade> _deliverOrder(
@@ -126,6 +150,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     }
     if (source == GoodsDeliverySource.order) {
+      if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines) case final code?) throw _refused(code);
       return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now());
     }
     final invoice = source == GoodsDeliverySource.invoice
@@ -180,6 +205,15 @@ DemoStandaloneInvoiceCommands demoDeliveringCommands(
   ..goodsOnDelivery = onDelivery
   ..namedTerms = namedTerms
   ..deliveredOf = demoGoodsDeliveryOf(money, () => goods, money.clock).deliveredOf;
+
+/// Whether an invoice takes the goods out itself: only while deliveries of their own are not [on].
+bool Function() demoGoodsLeaveWithInvoice({required bool on}) => () => !on;
+
+/// What the seed still delivers through the open business's port, as [ref] reads it; null for a port of a test.
+Future<void>? demoDeliveriesSeeded(Ref ref) => switch (ref.watch(goodsDeliveryPortProvider)) {
+  DemoGoodsDelivery(:final seeded) => seeded,
+  _ => null,
+};
 
 /// The deliveries port of the open business: its money and the goods ledger it sells from.
 Override demoGoodsDeliveryPort(DemoMoney Function(Ref ref) money, DemoInvoiceGoods Function(Ref ref) goods) =>

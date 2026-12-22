@@ -69,14 +69,21 @@ begin
     raise exception 'an order names its contact by a name, and may give an e-mail and a phone' using errcode = 'DKQ06',
       detail = 'contact';
   end if;
+  -- whether parts of the order may be delivered, and charges asked for: each on, off or left to the customer
+  if not public.sales_policies_valid(p_header -> 'policies') then
+    raise exception 'the policies of an order are the known ones, each on or off' using errcode = 'DKQ06', detail = 'policies';
+  end if;
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
-                                                 - 'payment_method' - 'contact' - 'discount_percent') loop
+                                                 - 'payment_method' - 'contact' - 'discount_percent' - 'policies') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return (p_header - 'order_type' - 'returns_order_id' - 'project_id')
          || case when p_header ->> 'discount_percent' is null then '{}'::jsonb
-                 else jsonb_build_object('discount_percent', trim_scale((p_header ->> 'discount_percent')::numeric)::text) end;
+                 else jsonb_build_object('discount_percent', trim_scale((p_header ->> 'discount_percent')::numeric)::text) end
+         || case when p_header ? 'policies'
+                 then jsonb_build_object('policies', public.sales_policies_clean(p_header -> 'policies'))
+                 else '{}'::jsonb end;
 end;
 $function$

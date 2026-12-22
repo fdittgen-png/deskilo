@@ -16,7 +16,9 @@ begin
                                            'customer_only', m.status = 'customer',
                                            'payment_method', m.default_payment_method,
                                            'archived', b.archived_at is not null,
-                                           'one_time', m.one_time)
+                                           'one_time', m.one_time,
+                                           'group', (select public.customer_group_json(g) from public.customer_groups g
+                                                      where g.id = m.customer_group_id))
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id
      where b.workspace_id = p_workspace

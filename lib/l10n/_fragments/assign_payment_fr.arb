@@ -31,5 +31,9 @@
   "assignPaymentRowWaiting": "{number} : un paiement de cette facture attend une validation ; elle ne prend rien pour l'instant.",
   "assignRefuseNotAllowed": "Vous ne pouvez pas affecter de paiements dans cette entreprise. Rien n'a été enregistré.",
   "assignRefuseInvoiceChanged": "Une facture a été payée ou modifiée entre-temps. Elle est relue : vérifiez les montants.",
-  "assignRefuseCreditDeducted": "Ce paiement a déjà été déduit sur une facture émise depuis : il ne peut pas en régler une autre. Rien n'a été enregistré."
+  "assignRefuseCreditDeducted": "Ce paiement a déjà été déduit sur une facture émise depuis : il ne peut pas en régler une autre. Rien n'a été enregistré.",
+  "assignPaymentTitle": "Affecter un paiement existant",
+  "assignPaymentReceivedOn": "Reçu le {day}",
+  "assignPaymentCreditOn": "Avoir du {day}",
+  "assignPaymentCreditReceipt": "Issu du paiement reçu le {day}"
 }

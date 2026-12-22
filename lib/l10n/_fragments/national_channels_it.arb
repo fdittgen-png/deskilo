@@ -1,0 +1,22 @@
+{
+  "@@locale": "it",
+  "nationalChannelsTitle": "Canali nazionali di fatturazione elettronica",
+  "nationalChannelsIntro": "Dove la legge invia ogni fattura tramite una piattaforma nazionale, un'attività emette fatture reali quando lei registra la sua autorizzazione di produzione. Una prova accettata dalla piattaforma non apre l'emissione reale.",
+  "nationalChannelsEmpty": "Nessuna attività di questa installazione è collegata a un canale nazionale.",
+  "nationalChannelsAuthorised": "Autorizzazione di produzione: registrata. Le fatture reali vengono emesse.",
+  "nationalChannelsKeptOpen": "Autorizzazione di produzione: mancante. Le fatture vengono emesse come prima finché l'operatore dell'installazione non la registra.",
+  "nationalChannelsChanged": "Autorizzazione di produzione: non più valida. La connessione è cambiata da quando è stata registrata; l'operatore dell'installazione la registra di nuovo.",
+  "nationalChannelsWaiting": "Autorizzazione di produzione: mancante. Nessuna fattura reale viene emessa finché l'operatore dell'installazione non la registra.",
+  "nationalChannelsTested": "Prova: accettata dalla piattaforma.",
+  "nationalChannelsNotTested": "Prova: nessuna accettata con le impostazioni attuali.",
+  "nationalChannelsEvidence": "Riferimento {reference}, {day}",
+  "nationalChannelsRecord": "Registrare l'autorizzazione",
+  "nationalChannelsFormIntro": "Per {name} ({taxNumbers}) e la sua connessione attuale. Una nuova connessione o altri numeri fiscali richiedono una nuova registrazione.",
+  "nationalChannelsReference": "Riferimento dell'autorizzazione",
+  "nationalChannelsReferenceHelper": "Il numero o il riferimento dato dall'autorità. Mai una password o una chiave.",
+  "nationalChannelsReferenceNeeded": "Inserisca il riferimento.",
+  "nationalChannelsDay": "Giorno dell'autorizzazione",
+  "nationalChannelsDayNeeded": "Inserisca il giorno, oggi o prima.",
+  "nationalChannelsNotSaved": "L'autorizzazione non è stata registrata.",
+  "nationalChannelsRefused": "L'autorizzazione non è stata registrata: l'emittente o la sua connessione è cambiata, oppure il riferimento o il giorno non è valido. Riapra l'elenco."
+}

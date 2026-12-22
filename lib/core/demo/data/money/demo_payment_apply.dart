@@ -56,7 +56,7 @@ Future<PaymentApplied> applyPaymentInDemo(
     if (invoice.currency != currency) {
       throw StateError("an invoice is not in the business's currency");
     }
-    final due = _demoStillDue(m, invoice);
+    final due = demoStillDue(m, invoice);
     if (a.amountCents > due) {
       throw StateError('a part is more than what is due on its invoice');
     }
@@ -110,7 +110,7 @@ Future<PaymentApplied> applyPaymentInDemo(
 /// What is still due on [invoice] in the demo, as `invoice_still_due_cents`
 /// (0718): the total, less what its match paid, less the further parts that
 /// await approval (a pending match's first part is already its paid amount).
-int _demoStillDue(DemoMoney m, Invoice invoice) {
+int demoStillDue(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
   final held = match?.pending ?? false;
   final waiting = held
@@ -150,7 +150,7 @@ List<InvoiceCapacity> paymentCapacityInDemo(
         (m.invoiceMatchPaymentsStore[i.id] ?? const <InvoiceMatch>[]).any(
           (p) => p.pending,
         );
-    final due = _demoStillDue(m, i);
+    final due = demoStillDue(m, i);
     if (due <= 0 && !waiting) continue;
     out.add((
       i.issuedAt,

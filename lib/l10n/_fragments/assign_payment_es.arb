@@ -31,5 +31,9 @@
   "assignPaymentRowWaiting": "{number}: un pago de esta factura espera aprobación; ahora no admite ninguna parte.",
   "assignRefuseNotAllowed": "No puede asignar pagos en esta empresa. No se registró nada.",
   "assignRefuseInvoiceChanged": "Una factura se pagó o cambió entretanto. Se lee de nuevo: revise los importes.",
-  "assignRefuseCreditDeducted": "Este pago ya se descontó en una factura emitida después: no puede pagar otra factura. No se registró nada."
+  "assignRefuseCreditDeducted": "Este pago ya se descontó en una factura emitida después: no puede pagar otra factura. No se registró nada.",
+  "assignPaymentTitle": "Asignar un pago existente",
+  "assignPaymentReceivedOn": "Recibido el {day}",
+  "assignPaymentCreditOn": "Saldo a favor del {day}",
+  "assignPaymentCreditReceipt": "Del pago recibido el {day}"
 }

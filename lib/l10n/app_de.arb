@@ -823,6 +823,8 @@
   "assignPaymentAction": "Rechnungen zuordnen",
   "assignPaymentActionFor": "{amount} Rechnungen zuordnen",
   "assignPaymentAmountLabel": "Betrag für Rechnung {number}",
+  "assignPaymentCreditOn": "Guthaben vom {day}",
+  "assignPaymentCreditReceipt": "Aus der Zahlung, erhalten am {day}",
   "assignPaymentFull": "{count, plural, one{1 Rechnung vollständig bezahlt} other{{count} Rechnungen vollständig bezahlt}}",
   "assignPaymentNoOpen": "Keine offene Rechnung für diesen Kunden: Die Zahlung bleibt als Guthaben.",
   "assignPaymentNoteDefault": "Die Zahlung deckte nur einen Teil dieser Rechnung ab.",
@@ -833,6 +835,7 @@
   "assignPaymentReadFailedInvoices": "Die Rechnungen konnten nicht gelesen werden.",
   "assignPaymentReadFailedPayment": "Die Zahlung konnte nicht gelesen werden.",
   "assignPaymentReceived": "Erhalten: {amount}",
+  "assignPaymentReceivedOn": "Erhalten am {day}",
   "assignPaymentRowCaption": "Fällig {date} · noch offen {amount}",
   "assignPaymentRowCaptionNoDate": "Noch offen: {amount}",
   "assignPaymentRowOver": "Mehr, als auf dieser Rechnung offen ist",
@@ -840,6 +843,7 @@
   "assignPaymentStays": "{amount} bleiben als Guthaben",
   "assignPaymentStaysNone": "Es bleibt kein Guthaben",
   "assignPaymentTickLabel": "Rechnung {number} bezahlen",
+  "assignPaymentTitle": "Vorhandene Zahlung zuordnen",
   "assignPaymentUsedHead": "Erhalten {received} · bereits zugeordnet {assigned} · übrig {left}",
   "assignRefuseBusiness": "Diese Zahlung wurde in diesem Unternehmen nicht gefunden. Nichts wurde erfasst.",
   "assignRefuseCreditDeducted": "Diese Zahlung wurde bereits auf einer seitdem ausgestellten Rechnung abgezogen: Sie kann keine andere Rechnung begleichen. Nichts wurde erfasst.",
@@ -1427,6 +1431,9 @@
   "bankAccountsNone": "Noch kein Bankkonto.",
   "bankAccountsSubtitle": "Die Konten, in die Kontoauszüge eingelesen werden",
   "bankAccountsTitle": "Bankkonten",
+  "bankAllocationsElsewhere": "{amount} sind kein Guthaben mehr: Eine spätere Rechnung hat sie abgezogen, oder sie wurden auf einen anderen Kunden übertragen.",
+  "bankAllocationsReceived": "{amount} erhalten am {day}",
+  "bankAllocationsTitle": "Wohin das Geld ging",
   "bankBasisAmount": "gleicher Betrag und Zahler",
   "bankBasisCreditorReference": "RF-Referenz",
   "bankBasisInvoiceNumber": "Rechnungsnummer im Text",
@@ -1495,6 +1502,8 @@
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
   "bankImportedOriginalLost": "{imported} Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.",
+  "bankLineAllocated": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {credit} Guthaben",
+  "bankLineAllocatedPending": "{allocation}: wartet auf Freigabe",
   "bankLineBillApproved": "Freigegeben: mit dieser Buchung bezahlen",
   "bankLineBillAwaiting": "Rechnung wartet auf Freigabe",
   "bankLineCameBack": "Zurückgekommen am {day}",
@@ -3763,6 +3772,10 @@
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
+  "billingCustomerGroup": "Kundengruppe",
+  "billingCustomerGroupArchived": "{name} (archiviert)",
+  "billingCustomerGroupNone": "Keine Gruppe",
+  "billingCustomerGroupNotSaved": "Der Kunde wurde gespeichert, seine Gruppe aber nicht. {reason}",
   "billingCustomerIdentity": "Identität",
   "billingCustomerLastName": "Nachname",
   "billingCustomerLegalId": "Handelsregisternummer",
@@ -3782,6 +3795,7 @@
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
+  "billingCustomerPartialDeliveryNotSaved": "Der Kunde wurde gespeichert, seine Teillieferung nicht. Speichern Sie noch einmal.",
   "billingCustomerPaymentMethod": "Übliche Zahlungsart",
   "billingCustomerPaymentMethodHelper": "Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.",
   "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen.",
@@ -6067,6 +6081,24 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "Neue Adresse",
+  "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",
+  "customerAddressCountryUnknown": "Wählen Sie ein Land aus der Liste.",
+  "customerAddressDefault": "Standard für Lieferungen",
+  "customerAddressDefaultHint": "Sie ersetzt den bisherigen Standard dieses Kunden.",
+  "customerAddressEditTitle": "Adresse bearbeiten",
+  "customerAddressLabel": "Name der Adresse",
+  "customerAddressLabelHint": "Ihr eigenes Wort dafür, zum Beispiel Lager",
+  "customerAddressLabelInvalid": "{max, plural, one{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.}}",
+  "customerAddressNewTitle": "Neue Adresse des Kunden",
+  "customerAddressPlaceMissing": "Geben Sie eine Straße, eine Postleitzahl oder einen Ort an.",
+  "customerAddressRecipient": "Empfänger",
+  "customerAddressSaveFailed": "Die Adresse wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "customerAddressStale": "Jemand hat diese Adresse inzwischen geändert. Schließen Sie sie und öffnen Sie sie erneut.",
+  "customerAddressTooLong": "Dieser Text ist zu lang.",
+  "customerAddressUnknown": "Diese Adresse gehört nicht mehr zum Kunden. Es wurde nichts gespeichert.",
+  "customerAddressesNone": "Noch keine weitere Adresse.",
+  "customerAddressesTitle": "Weitere Adressen",
   "customerCapacityBusiness": "Unternehmer",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
@@ -6103,6 +6135,23 @@
   "customerContactStale": "Jemand hat diesen Kontakt inzwischen geändert. Er wurde neu gelesen: Bitte erneut versuchen.",
   "customerContactTooLong": "Funktion, Telefon oder Notiz ist zu lang.",
   "customerContactsNone": "Noch kein Kontakt.",
+  "customerGroupAdd": "Neue Gruppe",
+  "customerGroupArchivedRefused": "Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.",
+  "customerGroupCode": "Gruppencode",
+  "customerGroupCodeHint": "Ein eigener kurzer Code, zum Beispiel HANDEL",
+  "customerGroupCodeInvalid": "{max, plural, one{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.}}",
+  "customerGroupCodeTaken": "Eine andere Kundengruppe hat diesen Code bereits.",
+  "customerGroupEditTitle": "Kundengruppe bearbeiten",
+  "customerGroupName": "Gruppenname",
+  "customerGroupNameInvalid": "{max, plural, one{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.}}",
+  "customerGroupNewTitle": "Neue Kundengruppe",
+  "customerGroupPartialDeliveryNotSaved": "Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.",
+  "customerGroupSaveFailed": "Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "customerGroupStale": "Diese Kundengruppe hat sich geändert, seit Sie sie geöffnet haben. Schließen und öffnen Sie sie erneut; nichts wurde gespeichert.",
+  "customerGroupUnknown": "Diese Kundengruppe gehört nicht mehr zu Ihren.",
+  "customerGroupsEmpty": "Noch keine Kundengruppen.",
+  "customerGroupsSubtitle": "Die Gruppen, in die Sie Ihre Rechnungskunden einteilen",
+  "customerGroupsTitle": "Kundengruppen",
   "customerLinksColumnAsked": "Angefragt am",
   "customerLinksColumnCode": "Verknüpfungscode",
   "customerLinksColumnRequest": "Anfrage",
@@ -6209,6 +6258,11 @@
   "customerStoryNow": "Jetzt: {words}",
   "customerStoryPaid": "Rechnung {number} bezahlt",
   "customerStoryReminders": "{count, plural, one{Mahnung für {number} geteilt} other{{count} Mahnungen für {number} geteilt}}",
+  "customerSupplierLink": "Mit Lieferant verknüpfen",
+  "customerSupplierOwed": "Sie schulden diesem Lieferanten: {amount}",
+  "customerSupplierPickTitle": "Welcher Lieferant ist dieser Kunde?",
+  "customerSupplierQuestion": "Ist dieser Kunde auch einer Ihrer Lieferanten?",
+  "customerSupplierSuggested": "Gleicher Name wie der Kunde",
   "dashboardTrendDown": "Gesunken",
   "dashboardTrendFlat": "Unverändert",
   "dashboardTrendUp": "Gestiegen",
@@ -8232,12 +8286,12 @@
   "einvoiceEnvTestHint": "Eine Probe — als Testversand protokolliert.",
   "einvoiceEnvTitle": "An welche Plattform senden?",
   "einvoiceEnvUat": "UAT (Testplattform)",
-  "einvoiceTestAccepted": "Die Plattform hat das Testdokument angenommen: Dieser Bereich stellt Rechnungen aus.",
+  "einvoiceTestAccepted": "Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.",
   "einvoiceTestAwaiting": "Ein Testdokument wartet auf das Urteil der Plattform. Fragen Sie in einigen Minuten erneut nach.",
   "einvoiceTestEnvsHelp": "Eigene Endpunkte und Token für Proben. Die Auswahl erscheint beim Senden nur bei aktivem Entwicklermodus.",
   "einvoiceTestEnvsTitle": "Testumgebungen (UAT / Dev)",
   "einvoiceTestFailed": "Die Plattform konnte das Testdokument nicht annehmen. Versuchen Sie es später erneut.",
-  "einvoiceTestIntro": "Die nationale Plattform muss ein Dokument dieses Bereichs annehmen, bevor er hier Rechnungen ausstellt. Senden Sie ihr ein Testdokument: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.",
+  "einvoiceTestIntro": "Senden Sie der nationalen Plattform ein Testdokument, um die Verbindung zu prüfen: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.",
   "einvoiceTestMember": "Mitglied, dessen Proforma gesendet wird",
   "einvoiceTestNone": "Es wurde noch kein Testdokument gesendet.",
   "einvoiceTestNotAllowed": "Nur wer die Integrationen verwaltet, sendet ein Testdokument.",
@@ -8248,7 +8302,7 @@
   "einvoiceTestSandboxMissing": "Die Zugangsdaten der Testumgebung sind unvollständig: {fields}. Ergänzen Sie sie auf dem Bildschirm der E-Rechnungs-Plattform.",
   "einvoiceTestSend": "Testdokument senden",
   "einvoiceTestSent": "Testdokument gesendet. Fragen Sie die Plattform in einigen Minuten nach ihrem Urteil.",
-  "einvoiceTestTitle": "Die Ausstellung mit einem Testdokument öffnen",
+  "einvoiceTestTitle": "Die Plattform mit einem Testdokument prüfen",
   "einvoiceTestUnavailable": "Die eingerichtete Plattform nimmt kein Testdokument an.",
   "einvoiceUatEndpoint": "UAT-Upload-URL",
   "einvoiceUatToken": "UAT-Token oder Zugangsdaten",
@@ -11232,6 +11286,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Jetzt liefern: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Geben Sie eine Menge ein, etwa 2 oder 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11265,6 +11328,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.",
   "goodsDeliveryRefusalMoreThanLeft": "Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11277,6 +11341,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
   "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11305,6 +11370,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "nur vollständig ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -14484,7 +14558,7 @@
   "journeyHowButton": "So funktioniert es",
   "journeyHowClosedMember": "Der Monat gilt als beglichen und die Rechnung bleibt für immer lesbar: Schnellansicht, PDF, Teilen.",
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
-  "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse.",
+  "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
   "journeyHowConfirmationWorkspace": "Ein anderer Admin bestätigt die gemeldete Zahlung; der Aussteller ordnet die verbuchte Zahlung dann der Rechnung zu (Als bezahlt markieren) — eine Validierungsregel kann die Zuordnung den Prüfern übergeben. Zu viel gezahlt? Eine Gutschrift. Zu wenig? Teilweise bezahlt, der Rest bleibt geschuldet bis zur Zahlung oder Ausbuchung.",
   "journeyHowIntro": "Vier Schritte, für jede Rechnung dieselben. Jeder sagt, wer am Zug ist.",
   "journeyHowIssuedMember": "Findet sie in der Ansicht Rechnungen: Positionen, Saldo, Fälligkeit.",
@@ -14679,6 +14753,7 @@
   "journeyStepIssued": "Ausgestellt",
   "journeyTimelineTitle": "Verlauf",
   "journeyValidatorsMatch": "Zahlung zugeordnet — Entscheidung der Prüfer steht aus",
+  "journeyValidatorsPayment": "Eine Zahlung von {amount} wurde erfasst — sie wartet auf die Bestätigung der Prüfer",
   "journeyValidatorsWriteoff": "Ausbuchung des Restbetrags beantragt — Prüfer entscheiden",
   "jpkKrPdFieldAccountIdentifier": "Kontokennung oder -name",
   "jpkKrPdFieldAccountMarker": "polnische Kontenkennzeichnung",
@@ -17604,6 +17679,25 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Produktivzulassung: erfasst. Echte Rechnungen werden ausgestellt.",
+  "nationalChannelsChanged": "Produktivzulassung: nicht mehr gültig. Die Verbindung hat sich seit der Erfassung geändert; der Betreiber der Installation erfasst sie neu.",
+  "nationalChannelsDay": "Tag der Zulassung",
+  "nationalChannelsDayNeeded": "Geben Sie den Tag ein, heute oder früher.",
+  "nationalChannelsEmpty": "Kein Betrieb dieser Installation ist mit einem nationalen Kanal verbunden.",
+  "nationalChannelsEvidence": "Referenz {reference}, {day}",
+  "nationalChannelsFormIntro": "Für {name} ({taxNumbers}) und die aktuelle Verbindung. Eine neue Verbindung oder andere Steuernummern brauchen eine neue Erfassung.",
+  "nationalChannelsIntro": "Wo das Gesetz jede Rechnung über eine nationale Plattform leitet, stellt ein Betrieb echte Rechnungen aus, sobald Sie seine Produktivzulassung erfassen. Ein von der Plattform angenommener Test öffnet die echte Ausstellung nicht.",
+  "nationalChannelsKeptOpen": "Produktivzulassung: fehlt. Rechnungen werden wie bisher ausgestellt, bis der Betreiber der Installation sie erfasst.",
+  "nationalChannelsNotSaved": "Die Zulassung wurde nicht erfasst.",
+  "nationalChannelsNotTested": "Test: mit den aktuellen Einstellungen noch keiner angenommen.",
+  "nationalChannelsRecord": "Zulassung erfassen",
+  "nationalChannelsReference": "Referenz der Zulassung",
+  "nationalChannelsReferenceHelper": "Die Nummer oder das Aktenzeichen der Behörde. Nie ein Passwort oder ein Schlüssel.",
+  "nationalChannelsReferenceNeeded": "Geben Sie die Referenz ein.",
+  "nationalChannelsRefused": "Die Zulassung wurde nicht erfasst: Der Aussteller oder seine Verbindung hat sich geändert, oder die Referenz oder der Tag ist ungültig. Öffnen Sie die Liste erneut.",
+  "nationalChannelsTested": "Test: von der Plattform angenommen.",
+  "nationalChannelsTitle": "Nationale E-Rechnungskanäle",
+  "nationalChannelsWaiting": "Produktivzulassung: fehlt. Es wird keine echte Rechnung ausgestellt, bis der Betreiber der Installation sie erfasst.",
   "navBookClass": "Kurs buchen",
   "navLevelSetup": "Einrichtung",
   "navPartThisSpace": "Dieser Space",
@@ -17942,7 +18036,12 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.",
+  "orderAdvancePending": "{amount} im Voraus erfasst, wartet auf Bestätigung",
+  "orderAdvanceReceived": "{amount} im Voraus erhalten: ein Guthaben auf dem Konto des Kunden",
+  "orderAdvanceTooHigh": "Die Zahlungen eines Auftrags übersteigen nie seine Summe. {amount} können noch erfasst werden.",
   "orderAmountsOnConfirm": "Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.",
+  "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
   "orderCancelAction": "Auftrag stornieren",
   "orderCancelKeep": "Auftrag behalten",
   "orderCancelReason": "Warum wird er storniert? (optional)",
@@ -17963,6 +18062,18 @@
   "orderCurrencyField": "Währung",
   "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
   "orderCurrencyLine": "Währung: {currency}",
+  "orderDeliveryColumn": "Lieferung",
+  "orderDeliveryComplete": "Geliefert",
+  "orderDeliveryPartial": "Teilweise geliefert",
+  "orderDeliveryUnknown": "Unbekannter Lieferstatus: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "Auf einen Auftrag sind höchstens {percent} erlaubt.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18163,6 +18274,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Neuer Auftrag",
+  "ordersRemainingEmpty": "Es ist nichts mehr zu liefern.",
+  "ordersRemainingLeft": "Offen",
+  "ordersRemainingLine": "Zeile",
+  "ordersRemainingOf": "{left} von {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Noch zu liefern",
   "ordersTitle": "Kundenaufträge",
   "ordersToDeliver": "Zu liefern",
   "@ordersToDeliver": {
@@ -18353,6 +18480,43 @@
       }
     }
   },
+  "partialDeliveryAllow": "Erlaubt",
+  "partialDeliveryField": "Teillieferung",
+  "partialDeliveryInherit": "Übernommen",
+  "partialDeliveryInheritedAllowed": "Übernommen: erlaubt ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Übernommen: gesperrt ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "Kunde",
+  "partialDeliverySourceDefault": "Standard",
+  "partialDeliverySourceGroup": "Kundengruppe",
+  "partialDeliverySourceLine": "diese Zeile",
+  "partialDeliverySourceOrder": "Auftrag",
+  "partialDeliverySourceUnknown": "unbekannte Ebene: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "Unternehmen",
+  "partialDeliveryStop": "Gesperrt: nur vollständig",
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
   "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
   "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
@@ -21632,7 +21796,7 @@
   "registerPaymentAmount": "Betrag",
   "registerPaymentDate": "Bezahlt am",
   "registerPaymentDone": "Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.",
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentMethod": "Zahlungsart",
   "registerPaymentSubmit": "Erfassen",
@@ -24672,17 +24836,36 @@
   "sessionRetire": "Ausmustern",
   "sessionRetiredSection": "Ausgemustert",
   "sessionRoomAdd": "Raum hinzufügen",
+  "sessionRoomCancelAction": "Reservierung stornieren",
+  "sessionRoomCancelBody": "{room}, {when}. Der Raum ist dann wieder für alle frei.",
+  "sessionRoomCancelKeep": "Behalten",
+  "sessionRoomCancelLost": "Es kam keine Antwort. Stornieren Sie noch einmal: Nichts wird doppelt storniert.",
+  "sessionRoomCancelTitle": "Diese Reservierung stornieren?",
+  "sessionRoomCancelled": "Die Reservierung ist storniert. Der Raum ist wieder frei.",
+  "sessionRoomCancelledLeft": "{count, plural, one{Die Reservierung ist storniert. {count} darin geplante Einheit bleibt im Stundenplan.} other{Die Reservierung ist storniert. {count} darin geplante Einheiten bleiben im Stundenplan.}}",
   "sessionRoomCapacity": "Kapazität",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} Person} other{{capacity} Personen}}",
   "sessionRoomCapacityRange": "Eine Kapazität von 1 bis {max}.",
   "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashReserved": "{when}, während der Raum reserviert ist",
   "sessionRoomClashWhen": "{when}, während {className}",
-  "sessionRoomClashesHint": "Verschieben oder stornieren Sie jede Buchung oder den Kurs.",
-  "sessionRoomClashesTitle": "{count, plural, one{1 Buchung trifft seine Kurse} other{{count} Buchungen treffen seine Kurse}}",
+  "sessionRoomClashesHint": "Verschieben oder stornieren Sie jede Buchung oder den Kurs oder die Reservierung, die sie trifft.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 Buchung trifft seine Kurse oder Reservierungen} other{{count} Buchungen treffen seine Kurse oder Reservierungen}}",
+  "sessionRoomCopyHeld": "{count, plural, one{{count} Kurs wurde nicht kopiert: Sein Raum ist dann reserviert.} other{{count} Kurse wurden nicht kopiert: Ihr Raum ist dann reserviert.}}",
   "sessionRoomEdit": "Raum bearbeiten",
+  "sessionRoomHoldTaken": "Belegt",
+  "sessionRoomHoldWaits": "Wartet auf eine Freigabe",
+  "sessionRoomHoldsMine": "Meine Räume diese Woche",
+  "sessionRoomHoldsTitle": "Reservierte Räume",
   "sessionRoomKind": "Raumart",
   "sessionRoomKindHint": "Wird mit der Raumart einer Leistung verglichen; leer für jede.",
+  "sessionRoomMoveAction": "Reservierung verschieben",
+  "sessionRoomMoveSubmit": "Verschieben",
+  "sessionRoomMoveWaits": "Diese Reservierung wartet auf eine Freigabe. Wenn Sie sie verschieben, entscheidet jemand anderes als Sie darüber.",
+  "sessionRoomMoved": "Die Reservierung ist verschoben: {when}.",
+  "sessionRoomMovedWaits": "Die Reservierung ist verschoben: {when}. Jetzt entscheidet jemand anderes darüber.",
   "sessionRoomNameTaken": "Ein anderer genutzter Raum trägt schon diesen Namen.",
+  "sessionRoomNeeded": "Wählen Sie einen freien Raum.",
   "sessionRoomNew": "Neuer Raum",
   "sessionRoomPlace": "Dieser Raum ist ein Platz",
   "@sessionRoomPlace": {
@@ -24696,6 +24879,29 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
+  "sessionRoomPlanClass": "Hier einen Kurs planen",
+  "sessionRoomPlanClassHint": "Er kommt in den Entwurf der Planung: Kunden sehen nichts, bis Sie ihn veröffentlichen.",
+  "sessionRoomPurposeBusiness": "Einheiten des Betriebs",
+  "sessionRoomPurposeNeeded": "Wählen Sie, wofür der Raum ist.",
+  "sessionRoomPurposeNotBookable": "Reinigung oder Wartung",
+  "sessionRoomPurposeOwnWork": "Eigene Kunden der Fachkraft",
+  "sessionRoomPurposeTitle": "Wofür ist der Raum?",
+  "sessionRoomRequested": "Angefragt: {when}. Der Raum bleibt bis zur Entscheidung freigehalten.",
+  "sessionRoomReserveAction": "Raum reservieren",
+  "sessionRoomReserveDay": "Tag",
+  "sessionRoomReserveEarlier": "Ihre vorige Reservierung wurde doch gemacht: {when}. Tippen Sie erneut auf Reservieren, wenn Sie auch diese möchten.",
+  "sessionRoomReserveFailed": "Das hat nicht geklappt. Es wurde nichts geändert.",
+  "sessionRoomReserveFrom": "Von {time}",
+  "sessionRoomReserveLead": "Solange er reserviert ist, ist der Raum belegt: Niemand sonst erhält dort einen Kurs, einen Termin oder eine Buchung.",
+  "sessionRoomReserveLost": "Es kam keine Antwort. Tippen Sie noch einmal: Es wird nur einmal reserviert.",
+  "sessionRoomReserveNoRooms": "Es gibt noch keinen Raum: Fügen Sie unter Kursräume einen hinzu.",
+  "sessionRoomReserveNote": "Notiz (optional)",
+  "sessionRoomReserveNoteHelper": "Lesen nur die Fachkraft, für die er ist, und wer die Leistungen verwaltet.",
+  "sessionRoomReserveRoomsLater": "Wählen Sie Zweck und Zeit, um die freien Räume zu sehen.",
+  "sessionRoomReserveSubmit": "Reservieren",
+  "sessionRoomReserveUntil": "Bis {time}",
+  "sessionRoomReserved": "Der Raum ist reserviert: {when}.",
+  "sessionRoomTimesOrder": "Das Ende liegt nach dem Beginn.",
   "sessionRoomsEmpty": "Noch kein Raum.",
   "sessionRoomsSubtitle": "Die Räume, in denen Sitzungen stattfinden, mit ihrer Art und der Zahl der Personen, die sie fassen.",
   "sessionRoomsTitle": "Kursräume",
@@ -25206,10 +25412,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Wie viele Scans innerhalb des Sperrzeitraums von einem Ort kommen dürfen, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Wie oft ein Badge innerhalb des Sperrzeitraums gescannt werden darf, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeLockoutFailures": "Wie viele falsche PIN-Eingaben an einem Badge innerhalb der Sperrzeit erlaubt sind. Kann nur verringert werden.",
@@ -25578,10 +25786,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
   "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Aufträge in Teilen liefern",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans von einem Ort",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Scans eines Badges",
   "settingLabelSecurityBadgeLockoutFailures": "PIN-Versuche am Badge vor der Sperre",
@@ -26123,7 +26333,7 @@
   "setupGrowDocumentsOwn": "Ihre Rechnungen werden mit Ihrem eigenen Design gedruckt.",
   "setupGrowDocumentsReplaces": "Ein Stil ersetzt Ihr eigenes Rechnungsdesign.",
   "setupGrowDocumentsSaved": "Der Rechnungsstil ist gespeichert.",
-  "setupGrowEinvoicingChannel": "Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt Rechnungen aus, sobald die Plattform ein Dokument dieses Bereichs angenommen hat.",
+  "setupGrowEinvoicingChannel": "Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt echte Rechnungen aus, sobald der Betreiber der Installation die Produktivzulassung erfasst hat.",
   "setupGrowEinvoicingIncomplete": "{provider} ist gespeichert, kann aber noch nicht senden: Einige Felder fehlen noch.",
   "setupGrowEinvoicingLawTitle": "Was das Gesetz in Ihrem Land verlangt",
   "setupGrowEinvoicingNoMandate": "Die Steuer-Referenzdaten verzeichnen für dieses Land keine E-Rechnungspflicht. Fragen Sie Ihre Steuerberatung, ob eine gilt: Der Betreiber trägt sie in die Steuer-Referenzdaten ein.",
@@ -29260,15 +29470,17 @@
   },
   "supplierNameMissing": "Ein Lieferant braucht einen Namen.",
   "supplierPartyChanged": "Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.",
+  "supplierPartyCustomerTag": "Rechnungskunde",
   "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.",
-  "supplierPartyGone": "Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.",
+  "supplierPartyGone": "Dieser Lieferant, dieses Mitglied oder dieser Kunde ist nicht mehr hier.",
+  "supplierPartyIsCustomer": "Auch Rechnungskunde: {name}",
   "supplierPartyIsMember": "Auch Mitglied: {name}",
-  "supplierPartyLink": "Mit Mitglied verknüpfen",
+  "supplierPartyLink": "Mit Mitglied oder Kunde verknüpfen",
   "supplierPartyNoMember": "Mit einer Person verknüpft, die hier kein Mitglied mehr ist",
   "supplierPartyNoNetting": "Die Verknüpfung bewegt kein Geld: Was Sie schulden und was Ihnen geschuldet wird, bleibt getrennt.",
-  "supplierPartyNotAllowed": "Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.",
-  "supplierPartyPickTitle": "Welches Mitglied ist dieser Lieferant?",
-  "supplierPartyQuestion": "Ist dieser Lieferant auch eines Ihrer Mitglieder?",
+  "supplierPartyNotAllowed": "Einen Lieferanten mit einem Mitglied oder Rechnungskunden zu verknüpfen, braucht die Rechte für Einkauf und Rechnungskunden.",
+  "supplierPartyPickTitle": "Welches Mitglied oder welcher Rechnungskunde ist dieser Lieferant?",
+  "supplierPartyQuestion": "Ist dieser Lieferant auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden?",
   "supplierPartySuggested": "Gleicher Name wie der Lieferant",
   "supplierPartyUnlink": "Trennen",
   "supplierSaving": "Lieferant wird gespeichert…",
