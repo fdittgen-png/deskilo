@@ -152,9 +152,11 @@ async function openReturn(owner, t) {
 export default {
   name: 'books',
   people: ['owner'],
-  // The VAT of a supplier's bill typed by hand does not reach the return: the line says 0.00.
-  expectedToFail: 5440,
-  failsAt: 'reads "' + LINE_DEDUCTIBLE + '"',
+  // The page of the second invoice, just issued, looks for it in the list read before and says that it can no longer be
+  // read. Behind that waits 5440: the VAT of a supplier's bill typed by hand does not reach the return, whose line says
+  // 0.00; the mark is then that number, with failsAt 'reads "' + LINE_DEDUCTIBLE + '"'.
+  expectedToFail: 5432,
+  failsAt: 'reads "open of"',
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });

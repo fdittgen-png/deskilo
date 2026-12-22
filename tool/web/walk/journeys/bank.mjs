@@ -182,6 +182,10 @@ async function refund(owner, t) {
 export default {
   name: 'bank',
   people: ['owner'],
+  // From the second invoice on, the page of an invoice just issued looks for it in the list read before and says "This
+  // invoice can no longer be read." Without live updates it stays so until the page is loaded again.
+  expectedToFail: 5432,
+  failsAt: 'reads "open of"',
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, 'Atelier du Quai', { country: t('countryNameFR') });
