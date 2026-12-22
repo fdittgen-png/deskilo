@@ -87,13 +87,15 @@
   "orderEventWhenWho": "{when} · {who}",
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
-    "description": "under the total of a quote or an order: the VAT of one rate and its amount",
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
     "placeholders": {
       "rate": {
-        "type": "String"
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
       },
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the VAT, arrives formatted"
       }
     }
   },

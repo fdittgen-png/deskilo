@@ -48,8 +48,9 @@ Future<void> startGoodsLine(
     if (!await _startUnitAndRate(container, form, itemId, words, unit: unit)) return;
     if (pricing == null) await _startCataloguePrice(container, form, itemId, words);
   } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the unit or the price of a goods line could not be read', error: e, stackTrace: st);
     if (form.itemId == itemId) {
-      pricing == null ? _cataloguePriceUnread(form, e, st) : pricing.unread(form, e, st);
+      pricing == null ? _cataloguePriceUnread(form) : pricing.unread(form);
     }
     done();
     return;
@@ -77,8 +78,7 @@ Future<void> _startCataloguePrice(ProviderContainer container, StandaloneLineFor
 
 /// Says under an invoice line's price that it could not be read. A price filled in for another unit leaves the field, one
 /// typed by hand stays and needs no such word.
-void _cataloguePriceUnread(StandaloneLineForm form, Object error, StackTrace stackTrace) {
-  TraceLogger.instance.warn('money', 'the price of a goods line could not be read', error: error, stackTrace: stackTrace);
+void _cataloguePriceUnread(StandaloneLineForm form) {
   final shown = form.price.text.trim();
   if (shown.isNotEmpty && shown != form.autoPrice) return;
   form.price.clear();
