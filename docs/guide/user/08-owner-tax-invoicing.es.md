@@ -300,15 +300,15 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 **Pasos**
 
 1. Abra [Identidad legal y facturación electrónica](app:/legal-identity).
-2. En **Régimen de IVA**, elija **Fuera del ámbito del IVA**, **Exento de IVA (régimen de franquicia)** o **Sujeto a IVA (cobra IVA)**.
+2. En **¿Cobra IVA?**, elija **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**.
 3. Pulse **Guardar**.
 
 **Conviene saber**
 
 - Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.
-- Exento o sujeto: se le pide su número de IVA.
+- Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.
 - Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.
-- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, bajo el régimen de sujeto a IVA o fuera del ámbito del IVA. Las facturas bajo el régimen exento se emiten fuera de la aplicación con su gestor.
+- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.
 
 **Véase también:** [Número de IVA](help:user.money.vat.number) · [Número de registro](help:user.money.legal.legal-id)
 

@@ -300,15 +300,15 @@ You declare how your organisation stands with VAT. The choice decides which numb
 **Steps**
 
 1. Open [Legal identity & e-invoicing](app:/legal-identity).
-2. In **VAT regime**, choose **Outside the scope of VAT**, **VAT-exempt (small-business scheme)** or **VAT-registered (charges VAT)**.
+2. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**.
 3. Tap **Save**.
 
 **Good to know**
 
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
-- Exempt or registered: your VAT number is asked for.
+- Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, under the VAT-registered or the outside-the-scope regime. Invoices under the VAT-exempt regime are issued outside the app with your accountant.
+- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
