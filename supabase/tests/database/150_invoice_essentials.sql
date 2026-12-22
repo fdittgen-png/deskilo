@@ -6,7 +6,7 @@
 -- taken, so a refused invoice leaves no row and no gap. A consumer is not
 -- asked for a postal address; a stated business capacity is.
 begin;
-select plan(30);
+select plan(31);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000001917'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -32,11 +32,11 @@ select is(pg_temp.missing('{"seller":{"street":"","city":""},"buyer":{"name":"B"
 select is(pg_temp.missing('{"seller":{"street":"s","vat_regime":"vat_registered","vat_id":""},"buyer":{"name":"B"}}'),
   array['seller_vat_id','vat_rate_unresolved'],
   'a VAT-registered seller needs its identifier — and, with no default rate, a rate (#1917)');
-select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","tax_exemption_reason":""},"buyer":{"name":"B"}}',
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","legal_id":"123456789","tax_exemption_reason":""},"buyer":{"name":"B"}}',
   '[{"category":"E"}]'), array[]::text[], 'the seller''s own exemption needs no stated basis: the statutory mention prints by default (0409)');
-select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","tax_exemption_reason":"art. 261"},"buyer":{"name":"B"}}',
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","legal_id":"123456789","tax_exemption_reason":"art. 261"},"buyer":{"name":"B"}}',
   '[{"category":"E"}]'), array[]::text[], 'the seller''s own exemption is a reviewed regime, with or without a free-text basis (0409)');
-select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt"},"buyer":{"name":"B","vat_treatment":"exempt","tax_exemption_reason":"art. 261"}}',
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","legal_id":"123456789"},"buyer":{"name":"B","vat_treatment":"exempt","tax_exemption_reason":"art. 261"}}',
   '[{"category":"E"}]'), array['vat_treatment_unreviewed'], 'a buyer''s exemption on a free-text basis alone cannot qualify');
 select is(pg_temp.missing('{"seller":{"city":"c"},"buyer":{"name":"B","vat_id":""}}', '[{"category":"AE"}]'),
   array['buyer_vat_id','vat_treatment_unreviewed'], 'reverse charge needs more than the buyer''s VAT identifier');
@@ -131,15 +131,17 @@ update public.workspaces set vat_regime_confirmed_at = now() where id = '0000000
 select is(pg_temp.missing('{"seller":{"city":"c"},"buyer":{"name":"B"}}'),
   array[]::text[], 'confirmed: nothing is asked any more');
 update public.workspaces set vat_regime = 'exempt' where id = '00000000-0000-4000-8000-0000001917b1';
-select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt"},"buyer":{"name":"B"}}'),
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","legal_id":"123456789"},"buyer":{"name":"B"}}'),
   array['seller_regime_unconfirmed'], 'a regime changed without a confirmation is asked again');
 insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
                              member_name, workspace_name, issuer_name, signature, period)
 values ('00000000-0000-4000-8000-0000001917b1', '00000000-0000-4000-8000-0000001917c2',
         '00000000-0000-4000-8000-0000001917c1', 'OLD-1', 'July', '[]'::jsonb, 5000, 'EUR',
         'B', 'Essentials', 'O', 'sig', '2020-07');
-select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt"},"buyer":{"name":"B"}}'),
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt","legal_id":"123456789"},"buyer":{"name":"B"}}'),
   array[]::text[], 'unconfirmed with an old invoice: not stopped');
+select is(pg_temp.missing('{"seller":{"city":"c","vat_regime":"exempt"},"buyer":{"name":"B"}}'),
+  array['seller_tax_number'], 'an exempt French seller with neither number is asked for its registration number');
 
 select * from finish();
 rollback;

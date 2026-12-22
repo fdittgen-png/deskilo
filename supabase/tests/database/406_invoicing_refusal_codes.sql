@@ -53,10 +53,10 @@ begin
          'inv-refusal-' || x || '@deskilo.test', '', now(), now(), now()
     from unnest(array[u_o, u_m]) x;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags,
-                                 street, city, postal_code, vat_regime)
+                                 street, city, postal_code, vat_regime, legal_id)
   values ('Refused invoices', 'FR', 'EUR', 'Europe/Paris', u_o,
           '{"moneyTab": true, "invoicing": true, "numberSequences": true}'::jsonb,
-          '1 rue du Pilote', 'Pézenas', '34120', 'exempt')
+          '1 rue du Pilote', 'Pézenas', '34120', 'exempt', '123456789')
   returning id into ws;
   -- its first invoice waits for no answer about VAT
   update public.workspaces set vat_regime_confirmed_at = now()

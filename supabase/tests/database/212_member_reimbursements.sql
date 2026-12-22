@@ -85,9 +85,6 @@ select set_config('t.a', public.create_workspace('Reimburse A', 'FR', 'EUR', 'Eu
 select pg_temp.act_as(pg_temp.u(5));
 select set_config('t.b', public.create_workspace('Reimburse B', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 reset role;
--- its first invoice waits for no answer about VAT
-update public.workspaces set vat_regime_confirmed_at = now()
- where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
        || '{"services": true, "supplyExpenses": true, "purchases": true, "invoicing": true,
@@ -95,6 +92,9 @@ update public.workspaces
        street = '1 rue du Pilote', city = 'Pézenas', postal_code = '34120',
        vat_regime = 'vat_registered', vat_id = 'FR12345678901'
  where id = current_setting('t.a')::uuid;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status, subscription_pct, joined_at, customer_capacity) values
  (current_setting('t.a')::uuid, pg_temp.u(2), false, false, 'active', 1, '2026-01-01', 'consumer'),
  (current_setting('t.a')::uuid, pg_temp.u(3), false, false, 'active', 1, '2026-01-01', 'consumer'),

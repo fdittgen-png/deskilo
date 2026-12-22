@@ -101,6 +101,8 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '4 avenue de Castelnau, 34120 Pézenas', 'fr'),
   (pg_temp.u(102), 'Another studio', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(6), '{"services": true, "sessions": true}',
    '{}', 'vat_registered', '', '', '', '', '', '', 'fr');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 -- no approval policy: an invoice is issued and voided at once
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
