@@ -21,7 +21,7 @@
 | Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
-| Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on` |
+| Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on`; on a quote, the header key `requested_on` of `customer_quote_revisions.header` |
 | Ship day | The day the seller promises to ship the order, or one line: the seller's, set without a new revision | `customer_order_ship_dates` (`line_id` `''` the order's own), `customer_orders.ship_dates_version` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
@@ -162,6 +162,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   of the order, Save as contact, and the address the confirmation is shared to.
 - `test/features/money/order_dates_test.dart`: the line days read, the line fields locked while the order's day is set,
   the ship days and the late list, and the print of both days.
+- `test/features/money/quote_dates_test.dart`: the quote's day wanted set, cleared, reloaded and refused in its editor,
+  and carried to the order.
 - `test/features/money/order_line_origin_test.dart`: the quote line each line names in the editor and on the order's
   page, through a move and Renumber.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new

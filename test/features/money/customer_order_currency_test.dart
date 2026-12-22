@@ -137,6 +137,19 @@ void main() {
     expect(const CustomerOrderHeader({'currency': 756}).currency, isNull, reason: 'a key that is no code states none');
   });
 
+  test('a save answers the currency the server kept, which the header then states with its other keys', () {
+    final saved = OrderSaved.fromJson(const {'order_id': 'o-1', 'revision': 1, 'version': 2, 'currency': 'CHF'});
+    expect(saved.currency, 'CHF');
+    expect(
+      OrderSaved.fromJson(const {'order_id': 'o-1', 'revision': 1, 'version': 2}).currency,
+      isNull,
+      reason: 'an older server names no currency',
+    );
+    final header = const CustomerOrderHeader({'currency': 'EUR', 'payment_method': 'cash'}).withCurrency('CHF');
+    expect(header.currency, 'CHF');
+    expect(header.toWire(), {'currency': 'CHF', 'payment_method': 'cash'});
+  });
+
   test('a refusal of the currency is worded', () {
     expect(
       orderRefusalText(_en, const OrderRefusal(OrderRefusalKind.incomplete, missing: ['currency'])),

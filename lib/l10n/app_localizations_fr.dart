@@ -37534,6 +37534,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Fixé par la date souhaitée du devis : effacez-la pour donner à chaque ligne la sienne';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }

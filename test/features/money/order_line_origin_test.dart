@@ -51,6 +51,7 @@ final DemoQuoteForOrder _quote = (
   customerReference: '',
   notes: '',
   termsProfileId: null,
+  wantedOn: null,
 );
 
 const _lumi = BillingParty(
