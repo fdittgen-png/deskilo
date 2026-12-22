@@ -116,7 +116,7 @@ echo "invoice: the second desk waited and answered the first one's invoice"
 
 # (P) a pass and an invoice for one place
 race pass "$owner" "$(settle "$mixed" pass)" "$(settle "$mixed" invoice)"
-expect "the second desk is told" "$(grep -c 'DKO14' "$scratch/pass.b")" "1"
+expect "the second desk is told" "$(grep -c 'ERROR: *DKO14' "$scratch/pass.b")" "1"
 expect "one class was taken" "$(q "select sessions_left from public.session_entitlements where member_id = '$person' and unit = 'session'")" "9"
 expect "nothing more was invoiced" "$(invoices)" "1"
 echo "pass: the pass paid the place, the invoice was refused"

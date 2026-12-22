@@ -107,23 +107,19 @@ class RosterPlacePayment extends ConsumerWidget {
         child: words,
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    // the words and what settles them share a line where it is wide enough, so the check-in below stays near
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         words,
-        const SizedBox(height: AppSpacing.xs),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
-          children: [
-            for (final a in actions)
-              OutlinedButton(
-                key: ValueKey('roster-pay-$id-${a.id}'),
-                onPressed: a.onSelected,
-                child: Text(a.label),
-              ),
-          ],
-        ),
+        for (final a in actions)
+          OutlinedButton(
+            key: ValueKey('roster-pay-$id-${a.id}'),
+            onPressed: a.onSelected,
+            child: Text(a.label),
+          ),
       ],
     );
   }

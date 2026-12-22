@@ -3,7 +3,7 @@
 -- services, settled once by a pass or by one invoice, open again after a void, owed by nobody once it is cancelled in
 -- time. The minimum number of people counts who is checked in. Rolled back.
 begin;
-select plan(66);
+select plan(80);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009592' || lpad(n::text, 4, '0'))::uuid;
@@ -70,6 +70,18 @@ create function pg_temp.credits() returns text language sql stable as $f$
   select count(*) || ' ' || coalesce(sum(total_cents), 0) from public.invoices
    where workspace_id = pg_temp.u(101) and credit_of_invoice_id is not null
 $f$;
+-- the assistant of person [n] adds a walk-in: the status of its answer and the reason of a refusal
+create function pg_temp.assistant(n int, p_req int, p_session int, p_member int) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'client_id', 'claude-test',
+    'amr', jsonb_build_array(jsonb_build_object('method', 'oauth')))::text, true);
+  v := public.mcp_op_add_walk_in(jsonb_populate_record(null::public.mcp_call_context,
+         jsonb_build_object('workspace_id', pg_temp.u(101), 'member_id', pg_temp.u(200 + n), 'request_id', pg_temp.u(p_req))),
+         jsonb_build_object('session_id', pg_temp.u(p_session), 'member_id', pg_temp.u(p_member)));
+  perform set_config('request.jwt.claims', '', true);
+  return (v ->> 'status') || coalesce(' ' || (v -> 'data' ->> 'reason'), '');
+end $f$;
 create function pg_temp.features(p_flags jsonb) returns void language sql as $f$
   update public.workspaces set feature_flags = feature_flags || p_flags where id = pg_temp.u(101)
 $f$;
@@ -237,6 +249,25 @@ select is(pg_temp.open_of(705), '1 2000', 'and her place is open');
 select is(pg_temp.f(pg_temp.book(4, 1203, 705, 202), 'state'), 'booked', 'the desk books Camille');
 select is(pg_temp.left_on(202), 8, 'with her pass, tried first');
 
+-- ── who may leave a place open at the door ──
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at, managed_name) values
+  (pg_temp.u(207), pg_temp.u(101), null, false, false, 'active', '2026-01-01', 'Rita'),
+  (pg_temp.u(208), pg_temp.u(101), null, false, false, 'active', '2026-01-01', 'Saul');
+do $$ begin perform pg_temp.give_pass(207); perform pg_temp.give_pass(208); end $$;
+select is(pg_temp.assistant(4, 1250, 701, 203), 'conflict nothing_to_take', 'an assistant is refused for somebody without a pass, and says why');
+select is(pg_temp.b(701, 203), null, 'no place is left behind');
+select is(pg_temp.open_of(701), '2 4000', 'nor an open amount');
+select is(pg_temp.assistant(4, 1251, 701, 207), 'completed', 'with a pass that covers the class it goes through');
+select is(pg_temp.left_on(207) || ' ' || pg_temp.open_of(701), '9 2 4000', 'and the pass paid');
+select is(pg_temp.walk(4, 1252, 701, 204), 'ERR DKO03 nothing_to_take', 'somebody of the staff who walks in themselves needs a pass');
+select is(pg_temp.b(701, 204), null, 'and has no place without one');
+update public.workspaces set role_permissions = role_permissions || '{"admin": ["viewRoster", "checkInSessions"]}' where id = pg_temp.u(101);
+select is(pg_temp.book(4, 1253, 705, 205), 'ERR DKO08 not_allowed', 'a practitioner who books for nobody else');
+select is(pg_temp.f(pg_temp.walk(4, 1254, 701, null, 'A client'), 'state'), 'attended', 'still lets a client in at the door');
+select is(pg_temp.open_of(701), '3 6000', 'and the place is open');
+update public.workspaces set role_permissions = role_permissions || '{"admin": ["viewRoster", "checkInSessions", "manageReservations"]}'
+ where id = pg_temp.u(101);
+
 -- ── what owes nothing ──
 select is(pg_temp.f(pg_temp.cancel(3, 1210, pg_temp.b(705, 203)), 'late'), 'false', 'Nora cancels in time');
 select is(pg_temp.open_of(705), '0 0', 'and owes nothing');
@@ -269,6 +300,14 @@ select is(pg_temp.place(1, 708, pg_temp.u(804)) ->> 'open_minor', null, 'a class
 -- ── a business without passes ──
 do $$ begin perform pg_temp.features('{"sessionPasses": false}'); end $$;
 select is(pg_temp.book(3, 1300, 707, 203), 'ERR DKO08 payment_needed', 'with the passes off a person is refused online as before');
+select is(pg_temp.assistant(4, 1310, 701, 203), 'conflict payment_needed', 'an assistant is refused at the door');
+select is(pg_temp.assistant(4, 1311, 701, 208) || ' ' || pg_temp.left_on(208), 'conflict payment_needed 10',
+          'also for somebody whose pass counts no more');
+select is(pg_temp.walk(4, 1312, 701, 204), 'ERR DKO08 payment_needed', 'and so is somebody of the staff for themselves');
+update public.workspaces set role_permissions = role_permissions || '{"admin": ["viewRoster", "checkInSessions"]}' where id = pg_temp.u(101);
+select is(pg_temp.f(pg_temp.walk(4, 1313, 701, null, 'Another client'), 'state'), 'attended', 'the practitioner lets a client in');
+update public.workspaces set role_permissions = role_permissions || '{"admin": ["viewRoster", "checkInSessions", "manageReservations"]}'
+ where id = pg_temp.u(101);
 select is(pg_temp.f(pg_temp.book(4, 1301, 707, 203), 'state'), 'booked', 'the desk books them');
 select is(pg_temp.f(pg_temp.walk(4, 1302, 701, 205), 'state'), 'attended', 'the door lets them in');
 select is(pg_temp.open_of(707), '1 2000', 'the place booked is open');

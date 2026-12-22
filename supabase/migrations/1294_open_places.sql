@@ -13,9 +13,9 @@
 --     session was given back after a late check-in; a place bought online while its purchase still runs. A place booked
 --     before its class had a price stays free, because its session has none.
 --   * Whoever books at the desk for somebody else, and the door, try the pass first and leave the place open when there is
---     nothing to take, with the session passes off too. A person who books for themselves is refused as before (DKO03,
---     or payment_needed with the passes off): the open place is asked for by p_may_owe, which only session_book_once_core
---     (from the caller's rights) and session_walk_in_core pass on.
+--     nothing to take, with the session passes off too. A person who books or walks in for themselves, and an assistant
+--     acting for somebody, are refused as before (DKO03, or payment_needed with the passes off): session_may_leave_open
+--     decides it for both ways, and only session_book_once_core and session_walk_in_core pass its answer on (p_may_owe).
 --   * session_place_settle_v1 settles an open place: 'pass' takes from what the person holds, 'invoice' issues one invoice
 --     of the class through the path a pass is sold by, with the service's VAT rate, the VAT inside the price. A voided
 --     invoice opens the place again: it is read from the invoice, so there is nothing to write when one is voided. A
@@ -129,11 +129,19 @@ $function$;
 revoke execute on function public.session_roster_core(uuid, uuid) from public, anon, authenticated;
 
 -- ── 2. the desk and the door leave a place open ─────────────────────────────────────────────────────────────────────
--- Whether the caller books for [p_member_id] as the desk: a signed-in person who books for anyone, and for somebody else.
+-- Whether the caller may leave a place of [p_member_id] open: a person acting themselves, never an assistant, and for
+-- somebody else. The desk and the door both ask it, so the same people are refused without a pass on either way.
+create or replace function public.session_may_leave_open(p_workspace_id uuid, p_member_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select not public.mcp_is_delegated() and p_member_id is distinct from public.session_caller_member(p_workspace_id);
+$fn$;
+revoke execute on function public.session_may_leave_open(uuid, uuid) from public, anon, authenticated;
+
+-- Whether the caller books for [p_member_id] as the desk: they book for anyone, and may leave this place open. The door
+-- does not ask the first: whoever checks people in lets a person in, also without the right to book for everybody.
 create or replace function public.session_desk_books(p_workspace_id uuid, p_member_id uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
-  select not public.mcp_is_delegated() and public.session_books_for_anyone(p_workspace_id)
-     and p_member_id is distinct from public.session_caller_member(p_workspace_id);
+  select public.session_books_for_anyone(p_workspace_id) and public.session_may_leave_open(p_workspace_id, p_member_id);
 $fn$;
 revoke execute on function public.session_desk_books(uuid, uuid) from public, anon, authenticated;
 
@@ -327,7 +335,8 @@ begin
    where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = v_member
      and b.state in ('booked', 'held', 'attended', 'no_show');
   if v_b.id is null then
-    v_b := public.session_book_core(p_workspace_id, p_session_id, v_member, false, true, p_may_owe => true);
+    v_b := public.session_book_core(p_workspace_id, p_session_id, v_member, false, true,
+                                   p_may_owe => public.session_may_leave_open(p_workspace_id, v_member));
   end if;
   v_in := public.session_check_in_core(p_workspace_id, md5(p_request_id::text || ':in')::uuid, v_b.id, 'roster');
   return public.session_request_end(p_workspace_id, p_request_id, (v_in - 'replayed') || jsonb_build_object(
