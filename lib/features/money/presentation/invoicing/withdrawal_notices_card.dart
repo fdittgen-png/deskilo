@@ -51,7 +51,7 @@ class WithdrawalNoticesCard extends ConsumerWidget {
       );
     }
     final rows = [
-      for (final n in value.value ?? const <WithdrawalNotice>[])
+      for (final n in value.value ?? const <WithdrawalNotice>[]) // empty-ok: a failed read is shown above; this is the wait
         if (invoiceId == null ? n.isOpen : n.invoiceId == invoiceId) n,
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
@@ -190,7 +190,7 @@ class _WithdrawalNoteDialogState extends State<WithdrawalNoteDialog> {
         controller: note,
         fieldKey: 'withdrawal-note',
         label: context.l10n.withdrawalNote,
-        maxLength: 200,
+        maxLength: withdrawalNoteMaxLength,
         onChanged: (_) => setState(() {}),
       ),
       actions: [

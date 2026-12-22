@@ -55,6 +55,41 @@ enum WithdrawalState {
   static WithdrawalState of(String? wire) => values.where((s) => s != unknown && s.wire == wire).firstOrNull ?? unknown;
 }
 
+/// The last thing that happened to a notice; [other] is one this app says nothing more of.
+enum WithdrawalStep {
+  refunded('refunded'),
+  keptAsCredit('kept_as_credit'),
+  nothingDue('nothing_due'),
+  released('released'),
+  byHand('by_hand'),
+  other('');
+
+  const WithdrawalStep(this.wire);
+
+  final String wire;
+
+  static WithdrawalStep of(String? wire) => values.where((s) => s.wire == wire).firstOrNull ?? other;
+}
+
+/// Why a credit is still open: it [failed], a membership was used ([membershipUsed]), or part of the invoice was
+/// [creditedBefore]; [none] where nothing is open or this app does not know the reason.
+enum WithdrawalReason {
+  failed('failed'),
+  membershipUsed('membership_used'),
+  creditedBefore('credited_before'),
+  none('');
+
+  const WithdrawalReason(this.wire);
+
+  final String wire;
+
+  static WithdrawalReason of(String? wire) => values.where((s) => s.wire == wire).firstOrNull ?? none;
+}
+
+/// The most characters of the person's own words in a notice, and of what the business tells them; the server refuses more.
+const int withdrawalStatementMaxLength = 1000;
+const int withdrawalNoteMaxLength = 200;
+
 /// One notice as both sides read it: what was received and when, what went back and what is still open.
 @immutable
 final class WithdrawalNotice {
@@ -72,8 +107,8 @@ final class WithdrawalNotice {
     this.creditNumber = '',
     this.creditMinor,
     this.currency = '',
-    this.lastStep = '',
-    this.reason = '',
+    this.lastStep = WithdrawalStep.other,
+    this.reason = WithdrawalReason.none,
     this.note = '',
   });
 
@@ -91,8 +126,8 @@ final class WithdrawalNotice {
     creditNumber: r.stringOr('credit_number'),
     creditMinor: r.intOrNull('credit_minor'),
     currency: r.stringOr('currency'),
-    lastStep: r.stringOr('last_step'),
-    reason: r.stringOr('reason'),
+    lastStep: WithdrawalStep.of(r.stringOrNull('last_step')),
+    reason: WithdrawalReason.of(r.stringOrNull('reason')),
     note: r.stringOr('note'),
   );
 
@@ -118,9 +153,9 @@ final class WithdrawalNotice {
   final int? creditMinor;
   final String currency;
 
-  /// The server's word for the last thing that happened, why a credit is open, and what the business wrote.
-  final String lastStep;
-  final String reason;
+  /// The last thing that happened, why a credit is open, and what the business wrote.
+  final WithdrawalStep lastStep;
+  final WithdrawalReason reason;
   final String note;
 
   /// Whether someone of the business still has something to do.

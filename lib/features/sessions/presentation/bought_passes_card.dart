@@ -42,7 +42,7 @@ class BoughtPassesCard extends ConsumerWidget {
         onRetry: () => ref.invalidate(boughtPassesProvider(workspace)),
       );
     }
-    final passes = value.value ?? const <BoughtPass>[];
+    final passes = value.value ?? const <BoughtPass>[]; // empty-ok: a failed read is shown above; this is the wait
     if (passes.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
@@ -157,7 +157,7 @@ class _WithdrawDialogState extends State<WithdrawDialog> {
                     Text(l.withdrawConfirmUsed),
                   ],
                   const FormGap(),
-                  AppTextField(controller: words, fieldKey: 'withdraw-words', label: l.withdrawWords, maxLength: 1000),
+                  AppTextField(controller: words, fieldKey: 'withdraw-words', label: l.withdrawWords, maxLength: withdrawalStatementMaxLength),
                   if (problem case final problem?)
                     Text(problem, key: const ValueKey('withdraw-problem'),
                         style: TextStyle(color: Theme.of(context).colorScheme.error)),

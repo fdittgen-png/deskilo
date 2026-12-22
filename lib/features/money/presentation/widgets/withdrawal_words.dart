@@ -41,20 +41,20 @@ String? _stands(AppLocalizations l, WithdrawalNotice n) => switch (n.state) {
   WithdrawalState.refundOpen => l.withdrawRefundOpen,
   WithdrawalState.declined => l.withdrawDeclined(n.note),
   WithdrawalState.settled => switch (n.lastStep) {
-    'refunded' => l.withdrawRefunded,
-    'kept_as_credit' => l.withdrawKept,
-    'nothing_due' => l.withdrawNothingDue,
-    'released' => l.withdrawReleased,
-    'by_hand' => l.withdrawByHand(n.note),
-    _ => null,
+    WithdrawalStep.refunded => l.withdrawRefunded,
+    WithdrawalStep.keptAsCredit => l.withdrawKept,
+    WithdrawalStep.nothingDue => l.withdrawNothingDue,
+    WithdrawalStep.released => l.withdrawReleased,
+    WithdrawalStep.byHand => l.withdrawByHand(n.note),
+    WithdrawalStep.other => null,
   },
   WithdrawalState.unknown => null,
 };
 
 /// Why the credit of [n] is open, for whoever settles it; null while none is.
 String? withdrawalReason(AppLocalizations l, WithdrawalNotice n) => switch (n.reason) {
-  'failed' => l.withdrawReasonFailed,
-  'membership_used' => l.withdrawReasonMembership,
-  'credited_before' => l.withdrawReasonCredited,
-  _ => null,
+  WithdrawalReason.failed => l.withdrawReasonFailed,
+  WithdrawalReason.membershipUsed => l.withdrawReasonMembership,
+  WithdrawalReason.creditedBefore => l.withdrawReasonCredited,
+  WithdrawalReason.none => null,
 };

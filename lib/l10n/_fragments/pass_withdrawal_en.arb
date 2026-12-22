@@ -54,7 +54,7 @@
   "@withdrawConfirmEnds": {
     "description": "Withdrawing from a pass bought online: withdrawConfirmEnds"
   },
-  "withdrawConfirmUpcoming": "{count, plural, =1{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}",
+  "withdrawConfirmUpcoming": "{count, plural, one{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}",
   "@withdrawConfirmUpcoming": {
     "description": "Withdrawing from a pass bought online: withdrawConfirmUpcoming",
     "placeholders": {
@@ -114,7 +114,7 @@
       }
     }
   },
-  "withdrawGivenBack": "{count, plural, =1{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}",
+  "withdrawGivenBack": "{count, plural, one{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}",
   "@withdrawGivenBack": {
     "description": "Withdrawing from a pass bought online: withdrawGivenBack",
     "placeholders": {
@@ -123,7 +123,7 @@
       }
     }
   },
-  "withdrawUsed": "{count, plural, =1{One class stays used.} other{{count} classes stay used.}}",
+  "withdrawUsed": "{count, plural, one{One class stays used.} other{{count} classes stay used.}}",
   "@withdrawUsed": {
     "description": "Withdrawing from a pass bought online: withdrawUsed",
     "placeholders": {

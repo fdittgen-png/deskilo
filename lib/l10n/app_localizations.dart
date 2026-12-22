@@ -92565,7 +92565,7 @@ abstract class AppLocalizations {
   /// Withdrawing from a pass bought online: withdrawConfirmUpcoming
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}'**
+  /// **'{count, plural, one{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}'**
   String withdrawConfirmUpcoming(int count);
 
   /// Withdrawing from a pass bought online: withdrawConfirmUsed
@@ -92601,7 +92601,7 @@ abstract class AppLocalizations {
   /// Withdrawing from a pass bought online: withdrawGivenBack
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}'**
+  /// **'{count, plural, one{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}'**
   String withdrawGivenBack(int count);
 
   /// Withdrawing from a pass bought online: withdrawKept
@@ -92709,7 +92709,7 @@ abstract class AppLocalizations {
   /// Withdrawing from a pass bought online: withdrawUsed
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One class stays used.} other{{count} classes stay used.}}'**
+  /// **'{count, plural, one{One class stays used.} other{{count} classes stay used.}}'**
   String withdrawUsed(int count);
 
   /// Withdrawing from a pass bought online: withdrawWords

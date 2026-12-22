@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-WithdrawalNotice _notice(String id, WithdrawalState state, {String invoice = 'i-1', String reason = ''}) => WithdrawalNotice(
+WithdrawalNotice _notice(String id, WithdrawalState state, {String invoice = 'i-1', WithdrawalReason reason = WithdrawalReason.none}) => WithdrawalNotice(
   id: id, invoiceId: invoice, pass: 'Cinq cours', number: 'F-7', memberName: 'Clara Dubois',
   receivedAt: DateTime.utc(2026, 12, 15, 9), state: state, reason: reason, currency: 'EUR');
 
@@ -71,7 +71,7 @@ void main() {
   });
 
   testWidgets('who issues no invoices may decline, and reads who accepts', (tester) async {
-    final port = _Port([_notice('n-1', WithdrawalState.toDecide), _notice('n-2', WithdrawalState.creditOpen, reason: 'failed')]);
+    final port = _Port([_notice('n-1', WithdrawalState.toDecide), _notice('n-2', WithdrawalState.creditOpen, reason: WithdrawalReason.failed)]);
     await _pump(tester, port, issues: false);
     expect(_key('withdrawal-accept-n-1'), findsNothing);
     expect(_key('withdrawal-retry-n-2'), findsNothing);
