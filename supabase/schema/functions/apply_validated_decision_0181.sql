@@ -19,10 +19,13 @@ begin
       update public.events set payload = payload || jsonb_build_object('invoice_id', v_inv) where id = new.id;
     when 'invoice_void' then perform public.void_invoice((new.payload->>'invoice_id')::uuid);
     when 'refund' then
-      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));
-      if exists (select 1 from public.invoice_matches m
+      v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
+                                    where r.invoice_id = (new.payload->>'invoice_id')::uuid), 0));
+      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
+        (new.payload->>'part_cents')::integer, (new.payload->>'day')::date, new.payload->>'way');
+      if exists (select 1 from public.credit_note_refunds m
                   where m.invoice_id = (new.payload->>'invoice_id')::uuid
-                    and m.paid_cents > (new.payload->>'amount_cents')::bigint) then
+                    having sum(m.amount_cents) - v_term::text::bigint > (new.payload->>'amount_cents')::bigint) then
         raise exception 'more is to be paid back now than was approved' using errcode = 'DK409';
       end if;
     when 'member_status_change' then

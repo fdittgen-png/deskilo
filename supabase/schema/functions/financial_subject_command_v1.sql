@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.financial_subject_command_v1(p_kind text, p_invoice_id uuid, p_request_id uuid, p_text text)
+CREATE OR REPLACE FUNCTION public.financial_subject_command_v1(p_kind text, p_invoice_id uuid, p_request_id uuid, p_text text, p_part jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -20,9 +20,9 @@ begin
     raise exception 'not allowed to issue invoices';
   end if;
   if p_request_id is null then raise exception 'a request id is required'; end if;
-  v_digest := encode(sha256(convert_to(jsonb_build_object(
+  v_digest := encode(sha256(convert_to((jsonb_build_object(
     'kind', p_kind, 'invoice_id', p_invoice_id, 'text', coalesce(p_text, '')
-  )::text, 'UTF8')), 'hex');
+  ) || case when p_part is null then '{}'::jsonb else jsonb_build_object('part', p_part) end)::text, 'UTF8')), 'hex');
 
   perform pg_advisory_xact_lock(hashtextextended(
     'financial_command:' || v_inv.workspace_id::text || ':' || v_actor.id::text
@@ -43,7 +43,8 @@ begin
   if p_kind = 'invoice_void' then
     v_res := public.request_invoice_void(p_invoice_id, coalesce(p_text, ''));
   else
-    v_res := public.request_refund(p_invoice_id, coalesce(p_text, ''));
+    v_res := public.request_refund(p_invoice_id, coalesce(p_text, ''), (p_part ->> 'amount_cents')::integer,
+      (p_part ->> 'day')::date, p_part ->> 'way');
   end if;
   insert into public.financial_command_receipts
     (workspace_id, actor_member_id, request_id, command_kind, payload_digest, state,
