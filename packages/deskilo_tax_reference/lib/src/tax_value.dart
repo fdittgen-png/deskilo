@@ -102,7 +102,6 @@ sealed class TaxValue {
           percent: r.number('percent'),
           components: r.objects('components', RateComponent.fromReader),
         ),
-      TaxDomain.withdrawalPeriod => WithdrawalPeriodValue.read(r),
       TaxDomain.retention => RetentionValue(years: r.integer('years'), from: r.string('from')),
       TaxDomain.country => CountryValue(
           currency: r.string('currency'),
@@ -111,8 +110,8 @@ sealed class TaxValue {
           position: r.intOrNull('position') ?? 0,
           wallets: r.raw('wallets') == null ? const [] : r.strings('wallets'),
         ),
-      TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision =>
-        _documentOrAddressValue(domain, r),
+      TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision ||
+      TaxDomain.withdrawalPeriod => _documentOrAddressValue(domain, r),
     };
   }
 }
