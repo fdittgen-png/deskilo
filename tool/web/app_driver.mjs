@@ -399,5 +399,14 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words };
+  /** Loads the page again, as the browser's own button does, and waits until the app says something. */
+  async function reload() {
+    await current().reload();
+    await current().waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
+    await showWords();
+    await until(async () => (await words()).length > 1 || null, 'the page says nothing after it was loaded again', 40000);
+    await idle();
+  }
+
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, reload };
 }

@@ -206,6 +206,8 @@ async function bePaid(owner, t) {
     await app.see('Current account');
   });
   await owner.step('reads the bank statement in', async (app) => {
+    // the page of the bank hears of the invoices of the desk by a live update, and the local server sends none
+    await app.reload();
     await open(app, money, t('bankStatementsTitle'));
     await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...lines, ''].join('\n'));
     await app.tap(t('bankFormatCsv'));
