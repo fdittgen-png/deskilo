@@ -2067,12 +2067,23 @@ constraint message_stars.system_columns_order CHECK ((modified_datetime >= creat
 constraint national_channel_acceptances.national_channel_acceptances_channel_check CHECK ((channel = ANY (ARRAY['it_sdi'::text, 'es_verifactu'::text, 'pl_ksef'::text, 'ro_efactura'::text])))
 constraint national_channel_acceptances.national_channel_acceptances_country_code_check CHECK (country_code_ok(country_code, false))
 constraint national_channel_acceptances.national_channel_acceptances_environment_check CHECK ((environment = ANY (ARRAY['sandbox'::text, 'production'::text])))
+constraint national_channel_acceptances.national_channel_acceptances_kept_open_check CHECK (((kept_open_binding IS NULL) = (kept_open_issuers IS NULL)))
 constraint national_channel_acceptances.national_channel_acceptances_pkey PRIMARY KEY (id)
 constraint national_channel_acceptances.national_channel_acceptances_receipt_check CHECK (((jsonb_typeof(receipt) = 'object'::text) AND (receipt <> '{}'::jsonb)))
 constraint national_channel_acceptances.national_channel_acceptances_workspace_id_country_code_chan_key UNIQUE (workspace_id, country_code, channel, environment)
 constraint national_channel_acceptances.national_channel_acceptances_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint national_channel_acceptances.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint national_channel_acceptances.system_company_present CHECK ((company_id IS NOT NULL))
+constraint national_channel_authorisations.national_channel_authorisations_channel_check CHECK ((channel = ANY (ARRAY['it_sdi'::text, 'es_verifactu'::text, 'pl_ksef'::text, 'ro_efactura'::text])))
+constraint national_channel_authorisations.national_channel_authorisations_connection_check CHECK ((connection ~ '^[0-9a-f]{64}$'::text))
+constraint national_channel_authorisations.national_channel_authorisations_country_code_check CHECK (country_code_ok(country_code, false))
+constraint national_channel_authorisations.national_channel_authorisations_issuer_check CHECK ((issuer <> '["", ""]'::text))
+constraint national_channel_authorisations.national_channel_authorisations_pkey PRIMARY KEY (id)
+constraint national_channel_authorisations.national_channel_authorisations_recorded_by_fkey FOREIGN KEY (recorded_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint national_channel_authorisations.national_channel_authorisations_reference_check CHECK ((((char_length(btrim(reference)) >= 1) AND (char_length(btrim(reference)) <= 100)) AND (reference !~ '[[:cntrl:]]'::text)))
+constraint national_channel_authorisations.national_channel_authorisations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint national_channel_authorisations.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint national_channel_authorisations.system_company_present CHECK ((company_id IS NOT NULL))
 constraint number_sequences.number_sequences_date_part_check CHECK ((date_part = ANY (ARRAY['none'::text, 'year'::text, 'year_month'::text])))
 constraint number_sequences.number_sequences_digits_check CHECK (((digits >= 1) AND (digits <= 9)))
 constraint number_sequences.number_sequences_gapless_check CHECK (gapless)
@@ -5161,6 +5172,8 @@ routine public.instance_grant_database_admin(p_target uuid, p_can_provision bool
 routine public.instance_grant_mcp_eligibility(p_subject uuid, p_reason text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0f7183059de9
 routine public.instance_mcp_endpoint_check() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8cc1713a1844
 routine public.instance_mcp_overview() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92926f195fa0
+routine public.instance_national_channel_authorise_v1(p_workspace_id uuid, p_country text, p_vat_id text, p_legal_id text, p_connection text, p_reference text, p_authorised_on date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b836f317393
+routine public.instance_national_channels_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:894332a57a65
 routine public.instance_notify_operators(p_kind text, p_subject text, p_payload jsonb, p_except uuid) -> integer | function | definer | volatile | exec:service_role | body:480c77a0c07f
 routine public.instance_operator_require(p_change boolean) -> void | function | definer | stable | exec:service_role | body:3e1d8bca1f4c
 routine public.instance_probe_mcp_endpoint() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:803cb87aa178
@@ -5184,7 +5197,7 @@ routine public.invoice_dunning_state(p_invoice_id uuid, p_at timestamp with time
 routine public.invoice_dunning_state_core(p_invoice_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:4ee14bd0651f
 routine public.invoice_email_send_json(p_send uuid) -> jsonb | function | definer | stable | exec:service_role | body:bfb95b7f8f5f
 routine public.invoice_email_state_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9e9729f10099
-routine public.invoice_essentials_missing(p_workspace_id uuid, p_member_id uuid, p_parties jsonb, p_vat_totals jsonb) -> text[] | function | definer | stable | exec:service_role | body:5865b22f8fa6
+routine public.invoice_essentials_missing(p_workspace_id uuid, p_member_id uuid, p_parties jsonb, p_vat_totals jsonb) -> text[] | function | definer | stable | exec:service_role | body:b2144c4b5d0a
 routine public.invoice_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:1ecee8b21e13
 routine public.invoice_goods_tracks_freeze(p_workspace_id uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:d2069f0a2607
 routine public.invoice_issue_draft(p_workspace_id uuid, p_member_id uuid, p_period text, p_kind text, p_replaces uuid, p_correction_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:12b1d88976d2
@@ -5713,10 +5726,19 @@ routine public.my_workspace_applications(p_before_at timestamp with time zone, p
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
 routine public.my_workspace_inbox_v1(p_before_at timestamp with time zone, p_before_key text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c3dd6d3ba4e1
 routine public.my_workspace_public_page(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c02f6d89a75f
-routine public.national_channel_accepted(p_workspace_id uuid, p_country text) -> boolean | function | definer | stable | exec:service_role | body:e34bde1ed90d
+routine public.national_channel_accepted(p_workspace_id uuid, p_country text) -> boolean | function | definer | stable | exec:service_role | body:aa51e6f50ece
 routine public.national_channel_binding(p_workspace_id uuid, p_channel text) -> text | function | definer | stable | exec:service_role | body:eb090529cdbf
+routine public.national_channel_connection(p_workspace_id uuid, p_channel text) -> text | function | definer | stable | exec:service_role | body:b2f6e339721b
+routine public.national_channel_country(p_channel text) -> text | function | invoker | immutable | exec:service_role | body:4c90bf327a19
 routine public.national_channel_from_transmission() -> trigger | function | definer | volatile | exec:service_role | body:f2d09592fbbb
 routine public.national_channel_from_verifactu() -> trigger | function | definer | volatile | exec:service_role | body:70ca77cbb29e
+routine public.national_channel_issuer(p_vat_id text, p_legal_id text) -> text | function | invoker | immutable | exec:service_role | body:da8ed6967c89
+routine public.national_channel_issuers(p_workspace_id uuid) -> TABLE(country_code text, name text, vat_id text, legal_id text, issuer text) | function | definer | stable | exec:service_role | body:630278225764
+routine public.national_channel_issuing_open(p_workspace_id uuid, p_country text, p_vat_id text, p_legal_id text) -> boolean | function | definer | stable | exec:service_role | body:6f055904ddb5
+routine public.national_channel_kept_open(p_workspace_id uuid, p_country text, p_issuer text) -> boolean | function | definer | stable | exec:service_role | body:19382e0b65c9
+routine public.national_channel_of(p_country text) -> text | function | invoker | immutable | exec:service_role | body:cd9b2a3d5b4e
+routine public.national_channel_state_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b4057a26d1b4
+routine public.national_channel_states(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1c422b7803ef
 routine public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e312e7b3d14a
 routine public.next_document_number(p_workspace_id uuid, p_journal text) -> text | function | definer | volatile | exec:service_role | body:fd6010808751
 routine public.normalized_country_codes(p_codes text[]) -> text[] | function | invoker | stable | exec:service_role | body:cc902bbc03c7
@@ -7498,6 +7520,7 @@ trigger message_events.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_
 trigger message_reactions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.message_reactions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger message_stars.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.message_stars FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger national_channel_acceptances.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.national_channel_acceptances FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger national_channel_authorisations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.national_channel_authorisations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger number_sequences.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.number_sequences FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger offices.analytics_seat_history CREATE TRIGGER analytics_seat_history AFTER UPDATE OF level_id ON public.offices FOR EACH ROW WHEN ((new.level_id IS DISTINCT FROM old.level_id)) EXECUTE FUNCTION analytics_seat_changed()
 trigger offices.offices_area_guard CREATE TRIGGER offices_area_guard BEFORE INSERT OR UPDATE ON public.offices FOR EACH ROW EXECUTE FUNCTION offices_area_guard()
