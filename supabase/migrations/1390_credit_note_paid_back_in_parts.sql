@@ -265,8 +265,9 @@ revoke execute on function public.credit_note_refund_check(uuid, integer, date, 
 
 -- Whether paying p_amount_cents back needs a second person. The limit of the rule counts the whole credit note: what
 -- was given back before, kept as credit included, and this part. A request that waits for its decision comes first.
+-- Volatile, so it reads what is there after the lock its caller took.
 create or replace function public.credit_note_refund_needs_approval(p_invoice_id uuid, p_amount_cents integer)
-returns boolean language plpgsql stable security definer set search_path = public as $fn$
+returns boolean language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_ws uuid := (select i.workspace_id from public.invoices i where i.id = p_invoice_id);
 begin
@@ -356,10 +357,12 @@ create function public.settle_credit_invoice(p_invoice_id uuid, p_note text defa
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_ws uuid := (select i.workspace_id from public.invoices i where i.id = p_invoice_id);
+  v_amount int;
 begin
   perform public.issuing_member(v_ws);
-  if public.credit_note_refund_needs_approval(p_invoice_id,
-       public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way)) then
+  -- two statements: the check takes the lock, and the rule then counts what stands under it
+  v_amount := public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way);
+  if public.credit_note_refund_needs_approval(p_invoice_id, v_amount) then
     raise exception 'this payout waits for a second person' using errcode = 'DKI01', detail = 'approval_required';
   end if;
   perform public.credit_note_refund_pay(p_invoice_id, p_note, p_amount_cents, p_day, p_way);
@@ -500,7 +503,10 @@ begin
   v_def := pg_get_functiondef('public.apply_validated_decision_0181()'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def,
     $o$perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));$o$,
-    $n$v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
+    $n$-- the check locks the credit note, so the sum before and the sum after differ by this payout alone
+      perform public.credit_note_refund_check((new.payload->>'invoice_id')::uuid, (new.payload->>'part_cents')::integer,
+        (new.payload->>'day')::date, new.payload->>'way');
+      v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
                                     where r.invoice_id = (new.payload->>'invoice_id')::uuid), 0));
       perform public.credit_note_refund_pay((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
         (new.payload->>'part_cents')::integer, (new.payload->>'day')::date, new.payload->>'way');$n$);
@@ -660,7 +666,7 @@ $patch$;
 -- Issues the credit note of some quantities of an invoice's lines. It keeps its reason beside its parties, where a
 -- corrected invoice keeps its own, so the signature covers it, and where its goods go.
 drop function if exists public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members);
--- restates 0: 0 of 0 lines change
+-- restates 1276: 25 of 221 lines change
 create or replace function public.invoice_credit_note_lines_core(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb, p_actor members, p_reason text DEFAULT NULL::text, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -19,6 +19,9 @@ begin
       update public.events set payload = payload || jsonb_build_object('invoice_id', v_inv) where id = new.id;
     when 'invoice_void' then perform public.void_invoice((new.payload->>'invoice_id')::uuid);
     when 'refund' then
+      -- the check locks the credit note, so the sum before and the sum after differ by this payout alone
+      perform public.credit_note_refund_check((new.payload->>'invoice_id')::uuid, (new.payload->>'part_cents')::integer,
+        (new.payload->>'day')::date, new.payload->>'way');
       v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
                                     where r.invoice_id = (new.payload->>'invoice_id')::uuid), 0));
       perform public.credit_note_refund_pay((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),

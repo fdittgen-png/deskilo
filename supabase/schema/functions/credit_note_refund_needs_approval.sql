@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.credit_note_refund_needs_approval(p_invoice_id uuid, p_amount_cents integer)
  RETURNS boolean
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare
