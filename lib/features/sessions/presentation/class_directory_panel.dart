@@ -298,7 +298,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
             value: t.enabled,
             onCommit: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
           ),
-        ClassDayChips(days: days, selected: chosenDay, format: format, onChanged: (d) => setState(() => day = d)),
+        ClassDayChips(key: const ValueKey('class-days'), days: days, selected: chosenDay, format: format,
+            onChanged: (d) => setState(() => day = d)),
         ClassFilterRows(key: const ValueKey('class-filters-row'), choices: choices, filter: filter, onChanged: (f) => setState(() => filter = f)),
         if (data.items.isEmpty) Text(l.classDirectoryEmpty)
         else if (shown.isEmpty) Text(l.classFilterNone, key: const ValueKey('class-filter-none')),

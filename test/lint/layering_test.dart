@@ -69,6 +69,8 @@ const Set<String> _knownPairs = {
   'reservations -> task_recorder',
   'stock -> workspace', // #4161 the stock reads use the selected business's client
   'sessions -> money', // #3630 a practitioner gives services of the money catalogue, offered as sessions
+  // a guest who buys a class pass confirms who the invoice names in the one identity form (profile's own widget)
+  'sessions -> profile',
   'sessions -> workspace', // #3630 the studio's rooms and practitioners are read with the selected business's client
   'task_recorder -> workspace',
   // #1884 — the feature switch calls the recorder's seam.

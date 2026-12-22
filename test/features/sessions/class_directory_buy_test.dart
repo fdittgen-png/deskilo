@@ -203,7 +203,7 @@ void main() {
       await _frames(tester);
       await tester.tap(_key('class-buy-confirm'));
       await _frames(tester);
-      expect(_key('class-buyer'), findsOneWidget);
+      expect(_key('class-buyer'), findsOneWidget, reason: 'askClassBuyer opens the form before anything is bought');
       expect(find.textContaining('not a member'), findsOneWidget);
 
       await confirmBuyer(tester);

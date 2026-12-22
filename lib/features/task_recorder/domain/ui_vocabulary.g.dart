@@ -1004,6 +1004,7 @@ const Set<String> uiKeys = {
   'class-cancel-confirm',
   'class-cancel-keep',
   'class-cancel-what',
+  'class-days',
   'class-directory-next',
   'class-directory-previous',
   'class-directory-refresh',
