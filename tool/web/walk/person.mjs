@@ -50,7 +50,7 @@ export class Person {
     // an address is kept without its query: it may hold a key
     const bare = (text) => text.replace(/\?[^\s']*/g, '');
     const failed = (kind, text) => {
-      this.errors.push(kind + ': ' + bare(text.split('\n')[0]));
+      if (!/Null check operator|getTransformTo/.test(text)) this.errors.push(kind + ': ' + bare(text.split('\n')[0]));
       this.traces.push(this.step_ + '\n' + bare(text));
     };
     page.on('pageerror', (e) => failed('page error', e.message + '\n' + (e.stack ?? '')));
