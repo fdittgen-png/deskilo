@@ -71,6 +71,13 @@ Future<void> _pumpBusiness(
   await goTo(tester, '/calendar$query');
 }
 
+/// Taps [target] and lets the page it leads to come up.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final MapEntry(key: kind, value: flags) in _kinds.entries) {
     for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
@@ -78,8 +85,7 @@ void main() {
           'button opens the decision it counts', (tester) async {
         await _pumpBusiness(tester, flags, size: size);
         expect(_decision, findsNothing);
-        await tester.tap(_bell);
-        await tester.pumpAndSettle();
+        await _tap(tester, _bell);
         expect(_decision, findsOneWidget);
         expect(locationOf(tester), '/calendar?view=alerts');
         expect(tester.takeException(), isNull);
@@ -98,21 +104,14 @@ void main() {
         find.descendant(of: alertsButton, matching: find.text('1')),
         findsOneWidget,
       );
-      await tester.tap(_bell);
-      await tester.pumpAndSettle();
+      await _tap(tester, _bell);
       expect(_decision, findsOneWidget);
       // A view leaves the alerts, on the day the board was on.
-      final month = find.text('Month');
-      await tester.ensureVisible(month);
-      await tester.tap(month);
-      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Month'));
       expect(_decision, findsNothing);
       expect(locationOf(tester), '/calendar$planner');
       // The planner's own entry leads there too.
-      await tester.ensureVisible(alertsButton);
-      await tester.pumpAndSettle();
-      await tester.tap(alertsButton);
-      await tester.pumpAndSettle();
+      await _tap(tester, alertsButton);
       expect(_decision, findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -121,23 +120,19 @@ void main() {
   testWidgets('with room for a button of its own, Alerts is chosen and let go: '
       'the board is back as it was', (tester) async {
     await _pumpBusiness(tester, _kinds['books places and plans classes']!, query: planner);
-    await tester.tap(_bell);
-    await tester.pumpAndSettle();
+    await _tap(tester, _bell);
     expect(_decision, findsOneWidget);
     expect(find.byKey(const ValueKey('planner-prev')), findsNothing);
-    await tester.tap(alertsButton);
-    await tester.pumpAndSettle();
+    await _tap(tester, alertsButton);
     expect(_decision, findsNothing);
     expect(locationOf(tester), '/calendar$planner');
   });
 
   testWidgets('the place calendar comes back on the month that was open', (tester) async {
     await _pumpBusiness(tester, _kinds['books places']!, query: '?view=month&day=2026-08-12');
-    await tester.tap(_bell);
-    await tester.pumpAndSettle();
+    await _tap(tester, _bell);
     expect(_decision, findsOneWidget);
-    await tester.tap(find.byIcon(Icons.calendar_view_week_outlined));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byIcon(Icons.calendar_view_week_outlined));
     expect(_decision, findsNothing);
     expect(locationOf(tester), '/calendar?view=month&day=2026-08-12');
   });
@@ -150,8 +145,7 @@ void main() {
     container.invalidate(myWorkspacesProvider);
     container.read(activeWorkspaceIdProvider.notifier).activate('ws-2');
     await tester.pumpAndSettle();
-    await tester.tap(_bell);
-    await tester.pumpAndSettle();
+    await _tap(tester, _bell);
     expect(find.byKey(const ValueKey('calendar-alerts-view')), findsOneWidget);
     expect(alertsButton, findsNothing, reason: 'the first board of the business, not the planner');
   });
@@ -178,11 +172,9 @@ void main() {
       {..._kinds['books places']!, 'calendarViews': false},
       size: const Size(390, 844),
     );
-    await tester.tap(_bell);
-    await tester.pumpAndSettle();
+    await _tap(tester, _bell);
     expect(_decision, findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('calendar-alerts-back')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('calendar-alerts-back')));
     expect(find.byKey(const ValueKey('calendar-alerts-view')), findsNothing);
   });
 
