@@ -28,6 +28,11 @@ function server() {
   return { ...stack, api: assertLocal(stack.api) };
 }
 
+/** Whether the server has live updates; supabase/config.toml switches them off for the local stack. */
+async function hasLive({ api, anon }) {
+  return (await fetch(api + '/realtime/v1/websocket', { headers: { apikey: anon } })).status !== 503;
+}
+
 /** Makes a confirmed account through the local admin address and answers its sign-in. */
 async function account({ api, service }, who, journey) {
   const login = { email: journey + '-' + who + '-' + randomUUID().slice(0, 8) + '@walk.test', password: 'Walk-' + randomUUID() };
@@ -51,7 +56,7 @@ async function open(browser, stack, base, { who, journey }) {
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
   const person = new Person({ who, ...login, app: appDriver(() => page) });
-  person.listen(page, stack.api);
+  person.listen(page, stack.api, { live: stack.live });
   await page.goto(base);
   await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
   await person.app.showWords();
@@ -86,6 +91,8 @@ async function walk(browser, stack, base, journey, words, out) {
 
 async function main() {
   const stack = server();
+  stack.live = await hasLive(stack);
+  if (!stack.live) console.log('note: this server has no live updates; what another person does shows after a reload');
   const web = path.resolve(opt('web', path.join(repo, 'build/web')));
   if (!fs.existsSync(path.join(web, 'index.html'))) throw new Error('no web build in ' + web);
   const out = path.resolve(opt('out', path.join(repo, 'build/walk')));

@@ -13,6 +13,7 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 
 - After every step the runner fails on an error of the page or its console, on a server answer from 500 on, on an
   answer from 400 on that the step did not announce, and on a spinner that is left after 10 seconds.
+- The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
 - A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason) and per person a picture, the
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.

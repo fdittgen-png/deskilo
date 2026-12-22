@@ -24,8 +24,11 @@ export class Person {
     this.since = Date.now();
   }
 
-  /** Listens to [page]; calls to [api] are kept without their query and without any header. */
-  listen(page, api) {
+  /**
+   * Listens to [page]; calls to [api] are kept without their query and without any header. [live] is whether this
+   * server has live updates: one without them refuses the connection the app opens for them.
+   */
+  listen(page, api, { live = true } = {}) {
     const started = new Map();
     const ours = (request) => request.url().startsWith(api);
     const done = (request, status) => {
@@ -45,8 +48,10 @@ export class Person {
     page.on('pageerror', (e) => this.errors.push('page error: ' + e.message.split('\n')[0]));
     page.on('console', (m) => {
       // the browser repeats every refused call here; the call itself is judged by its status
-      if (m.type() !== 'error' || m.text().startsWith('Failed to load resource')) return;
-      this.errors.push('console error: ' + m.text().split('\n')[0]);
+      const text = m.text().split('\n')[0].replace(/\?[^\s']*/g, ''); // an address without its query: it may hold a key
+      if (m.type() !== 'error' || text.startsWith('Failed to load resource')) return;
+      if (!live && text.includes('/realtime/v1/websocket')) return;
+      this.errors.push('console error: ' + text);
     });
   }
 

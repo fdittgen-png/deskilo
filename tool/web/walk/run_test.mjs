@@ -88,6 +88,20 @@ await test('a wrong figure names the person, the label, the expected and the see
   await owner.expectAmount('Total', 373600);
 });
 
+await test('a console error is kept without the query of an address; live updates count only where the server has them', () => {
+  const said = (text, live) => {
+    const owner = someone({});
+    const on = {};
+    owner.listen({ on: (event, act) => { on[event] = act; } }, 'http://127.0.0.1:1', { live });
+    on.console({ type: () => 'error', text: () => text });
+    return owner.errors;
+  };
+  const socket = "WebSocket connection to 'ws://127.0.0.1:1/realtime/v1/websocket?apikey=k&vsn=2' failed: 503";
+  assert.deepEqual(said(socket, true), ["console error: WebSocket connection to 'ws://127.0.0.1:1/realtime/v1/websocket' failed: 503"]);
+  assert.deepEqual(said(socket, false), []);
+  assert.deepEqual(said('RangeError: no', false), ['console error: RangeError: no']);
+});
+
 await test('an error of the page fails the step it came in, and only that one', async () => {
   const owner = someone({});
   await assert.rejects(owner.step('books', async () => { owner.errors.push('page error: no'); }), /owner books: page error: no/);

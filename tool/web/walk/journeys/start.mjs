@@ -27,9 +27,10 @@ export default {
       await app.tap(t('onboardingCreateButton'));
       await app.see(business, { timeout: 40000 });
     });
-    await owner.step('opens the overview', async (app) => {
-      await app.tap(t('overviewTitle'));
-      await app.see(t('overviewNeedsAttention'));
+    // A new business opens on its status: what is set up and what comes next.
+    await owner.step('sees its overview', async (app) => {
+      await app.see(t('setupOverviewTitle'));
+      await app.see(business);
     });
   },
 };
