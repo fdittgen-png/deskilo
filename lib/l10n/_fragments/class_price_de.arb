@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "classPriceVat": "{amount} inkl. {rate} MwSt.",
+  "classPriceCovered": "Von Ihrer Karte abgedeckt",
+  "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
+  "classPriceRefused": "{reason} Dieser Kurs kostet {price}.",
+  "classPriceBuyPlace": "Diesen Platz kaufen"
+}

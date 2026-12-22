@@ -7,7 +7,7 @@
   "decideAllowLimit": "Consentirselo fino a un importo",
   "decideHistoryTitle": "Deciso dall'unica persona che poteva",
   "decideHistoryLine": "{what} · {amount}",
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
   "eventTypeSoleDecision": "Deciso da soli",
   "eventSoleDecision": "{actor} ha deciso essendo l'unica persona che poteva: {what} · {amount}",
   "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",

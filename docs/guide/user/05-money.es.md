@@ -106,6 +106,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 **Conviene saber**
 
 - Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las [Reglas de validación](help:user.validation.overview). Solo entonces salda su saldo.
+- Mientras su pago espera, dice **A la espera de:** con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece **Decidirlo usted mismo**, y la decisión queda registrada como tomada a solas.
 - La fecha de su pago no puede estar en el futuro. **Se aplica a** puede llegar hasta un mes por adelantado, para pagar con antelación.
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Avisos financieros](help:user.money.alerts)

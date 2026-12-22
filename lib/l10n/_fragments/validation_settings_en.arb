@@ -120,7 +120,7 @@
   "@validationNoSelfTitle": {
     "description": "#840 - banner title on the validation rules screen"
   },
-  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided.",
+  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.",
   "@validationNoSelfDesc": {
     "description": "#840 - the invariant, stated where the rules are set"
   },
@@ -132,7 +132,7 @@
   "@validationOwnerSelf": {
     "description": "#840 - switch: the owner may validate their own event"
   },
-  "validationOwnerSelfDesc": "The single exception, and the owner's alone: an admin never validates their own act.",
+  "validationOwnerSelfDesc": "The owner validates their own even while somebody else could. An admin never validates their own act.",
   "@validationOwnerSelfDesc": {
     "description": "#840 - subtitle under that switch"
   },

@@ -164,7 +164,7 @@ class DemoLondonData with DemoOwnStores {
     seedLondonFinanceRole(city.roles);
     city.accessories.seedSmallCatalog(workspaceId: demoLondonSpaceId);
     seedCityCharger(city.chargingStations, 'uk');
-    events.viewerPermissions = demoViewerPermissions(space, city.roles, demoLondonSpaceId, actor);
+    wireEventPeople(events, space, city.roles, demoLondonSpaceId, actor);
     // #3305 — each member reads their own statement, as member_statement.
     city.money.accountQueries.statementSource =
         demoStatementSource(city.workspaces, city.reservations, demoLondonSpaceId, actor: actor, credits: city.credits);

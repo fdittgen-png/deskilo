@@ -27,13 +27,14 @@ ValidationPolicy _rule({
   String scope = 'admins',
   bool admins = true,
   List<String> listed = const [],
+  bool ownerRequired = false,
 }) => ValidationPolicy(
   workspaceId: 'ws-1',
   eventType: 'payment',
   requiredCount: required,
   adminsMayValidate: admins,
   eligibleAdminIds: listed,
-  ownerRequired: false,
+  ownerRequired: ownerRequired,
   validatorScope: scope,
 );
 
@@ -71,5 +72,22 @@ void main() {
   test('short only when it asks for more than can decide', () {
     expect(ruleIsShort(_rule(required: 3), _people), isFalse);
     expect(ruleIsShort(_rule(required: 4), _people), isTrue);
+  });
+
+  test('who decides now: whoever the rule names, and only the owners where it asks for the yes of one', () {
+    expect(whoDecides(_rule(), _people), ['owner', 'admin-a', 'admin-b']);
+    expect(whoDecides(_rule(ownerRequired: true), _people), ['owner']);
+    // a rule for two takes the administrator's yes beside the owner's
+    expect(whoDecides(_rule(required: 2, ownerRequired: true), _people), ['owner', 'admin-a', 'admin-b']);
+  });
+
+  test('an owner decides their own only when the rule asks for one person and names nobody else', () {
+    final alone = [_people.first, _m('member-1')];
+    expect(decidesOwnAlone(_rule(), alone, 'owner'), isTrue);
+    expect(decidesOwnAlone(_rule(), _people, 'owner'), isFalse, reason: 'an administrator decides beside them');
+    expect(decidesOwnAlone(_rule(required: 2), alone, 'owner'), isFalse, reason: 'two people stay two people');
+    expect(decidesOwnAlone(_rule(scope: 'listed', listed: ['member-1']), alone, 'member-1'), isFalse);
+    expect(decidesOwnAlone(_rule(), [_m('admin-a', admin: true)], 'admin-a'), isFalse, reason: 'only an owner');
+    expect(decidesOwnAlone(_rule(), alone, null), isFalse);
   });
 }

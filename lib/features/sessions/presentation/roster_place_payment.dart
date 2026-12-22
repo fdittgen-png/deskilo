@@ -31,6 +31,7 @@ import '../domain/roster_payment.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../domain/session_roster.dart';
+import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/place_settlement_providers.dart';
 import '../providers/session_roster_providers.dart';
 import 'session_desk_task_sheets.dart';
@@ -216,7 +217,10 @@ class RosterPlacePayment extends ConsumerWidget {
           ),
         );
     }
-    ref.invalidate(sessionRosterProvider);
+    ref
+      ..invalidate(sessionRosterProvider)
+      // the sum the billing is told of on What needs you
+      ..invalidate(openPlacesProvider);
   }
 
   /// An invoice the server could not write says what it misses; every other refusal has its own words.

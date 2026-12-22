@@ -11,6 +11,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 línea} other{{count} líneas}}",
   "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
   "attentionKindYours": "Para usted",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase pendiente de cobro, {amount}} other{{count} plazas de clase pendientes de cobro, {amount}}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{Tomar {count} plaza de clase que se le ofrece antes de que termine la oferta} other{Tomar {count} plazas de clase que se le ofrecen antes de que terminen las ofertas}}",
   "attentionCheckLostBookings": "{count, plural, one{Comprobar {count} de sus reservas sin respuesta} other{Comprobar {count} de sus reservas sin respuesta}}",
   "attentionPayMyDocuments": "{count, plural, one{Pagar {count} de sus documentos} other{Pagar {count} de sus documentos}}",

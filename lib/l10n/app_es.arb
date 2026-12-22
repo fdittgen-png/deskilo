@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase pendiente de cobro, {amount}} other{{count} plazas de clase pendientes de cobro, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Enviar 1 recordatorio a mano} other{Enviar {count} recordatorios a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} openClassPlaces{No se han podido leer las plazas de clase pendientes de cobro} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Ninguna clase coincide con estos filtros.",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
+  "classPriceBuyPlace": "Comprar esta plaza",
+  "classPriceCovered": "Cubierta por su bono",
+  "classPriceRefused": "{reason} Esta clase cuesta {price}.",
+  "classPriceVat": "{amount} IVA del {rate} incluido",
+  "classPricesUnread": "No se han podido leer los precios de las clases.",
   "classPublishInMe": "Publicar en Mi espacio",
   "classRequiresPass": "Se necesita un pase válido",
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
@@ -6458,6 +6464,7 @@
   "decideNobody": "Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.",
   "decidePeopleAnd": "{names} y {count, plural, one{1 persona más} other{{count} personas más}}",
   "decidePeopleUnnamed": "{count, plural, one{1 otra persona} other{otras {count} personas}}",
+  "decideTogetherNow": "A partir de ahora, {who} o usted deciden las facturas del otro.",
   "decideWaitingFor": "A la espera de: {who}",
   "decisionSurfaceEmpty": "Nada le espera",
   "@decisionSurfaceEmpty": {
@@ -9112,6 +9119,7 @@
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
+  "eventSoleDecisionPlain": "{actor} ha decidido por ser la única persona que podía: {what}",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
   "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
   "eventStockCountOverdue": "El recuento cíclico «{plan}» sigue abierto después de su fecha.",
@@ -23209,7 +23217,23 @@
   "reportsTools": "Herramientas",
   "requestAccept": "Aceptar",
   "requestBlock": "Bloquear",
+  "requestDecideFailed": "No se ha podido guardar su decisión. Inténtelo de nuevo.",
+  "requestDecideYourself": "Decidirlo usted mismo",
+  "requestDecideYourselfHint": "Nadie más puede decidir esta solicitud. Su decisión queda registrada como tomada a solas.",
+  "requestFigureDiscount": "{percent} de descuento",
+  "requestFigureHalfDay": "{figure} por cada media jornada adicional",
+  "requestFigureInstead": "{after} en lugar de {before}",
+  "requestFigureMonth": "{figure} al mes",
+  "requestFigureShare": "{figure} de la jornada completa",
+  "requestFiguresFrom": "{figures}, desde el {date}",
   "requestIgnore": "Ignorar",
+  "requestRuleStuck": "Con su regla, nadie puede completarla por el momento.",
+  "requestSince": "En espera desde: {when}",
+  "requestWithdraw": "Retirar",
+  "requestWithdrawBody": "No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.",
+  "requestWithdrawFailed": "No se ha podido retirar la solicitud. Inténtelo de nuevo.",
+  "requestWithdrawTitle": "¿Retirar esta solicitud?",
+  "requestWithdrawn": "Retirada: {line}",
   "reservationCalendarFileButton": "Guardar archivo de calendario",
   "@reservationCalendarFileButton": {
     "description": "#1643 calendar file: reservationCalendarFileButton"
@@ -24054,6 +24078,8 @@
   "rosterPriceVat": "{amount} IVA incluido",
   "rosterSettleLost": "La respuesta no ha llegado: no se sabe si esta clase está pagada. Puede volver a intentarlo, nada se cobra dos veces.",
   "rosterUsePass": "Usar un bono",
+  "ruleCanDecideNow": "Pueden decidir ahora: {who}",
+  "ruleOnlyYou": "Solo usted: decide lo suyo",
   "saftContactIntro": "El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.",
   "saftContactTitle": "Contacto para este archivo",
   "saftDocumentsOnly": "Solo documentos",
@@ -26638,7 +26664,7 @@
   "setupApprovalsApply": "Usar esta regla",
   "setupApprovalsApplyFailed": "No se pudo guardar la regla de aprobación. Inténtelo de nuevo.",
   "setupApprovalsFlowOutcome": "Se aplica",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{En cuanto hay una aprobación.} other{En cuanto hay {required} aprobaciones.}} Un rechazo la cierra, y nadie aprueba su propia solicitud.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{En cuanto hay una aprobación.} other{En cuanto hay {required} aprobaciones.}} Un rechazo la cierra, y nadie aprueba su propia solicitud, salvo un propietario que sea el único que puede.",
   "setupApprovalsFlowRequest": "Un miembro solicita",
   "setupApprovalsFlowRequestBody": "Un reembolso, la eliminación de una reserva, un gasto…",
   "setupApprovalsFlowValidators": "{required, plural, one{1 de {people} aprueba} other{{required} de {people} aprueban}}",
@@ -27376,7 +27402,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",
@@ -32688,14 +32714,14 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión.",
+  "validationNoSelfDesc": "Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.",
   "validationNoSelfShort": "Nunca lo propio",
   "validationNoSelfTitle": "Nadie valida lo propio",
   "validationNotEnough": "No hay suficientes validadores elegibles.",
   "validationOwnerOnly": "Solo el propietario",
   "validationOwnerRequired": "El propietario siempre debe validar",
   "validationOwnerSelf": "La propiedad puede validar lo propio",
-  "validationOwnerSelfDesc": "La única excepción, y es solo de la propiedad: un admin nunca valida su propio acto.",
+  "validationOwnerSelfDesc": "La propiedad valida lo propio aunque otra persona pudiera hacerlo. Un admin nunca valida su propio acto.",
   "validationOwnerSelfShort": "La propiedad puede validar lo propio",
   "validationRequiredCount": "Validaciones requeridas",
   "validationSaved": "Regla de validación guardada.",

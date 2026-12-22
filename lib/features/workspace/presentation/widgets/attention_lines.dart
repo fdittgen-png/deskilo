@@ -194,7 +194,7 @@ class AttentionRow extends ConsumerWidget {
             ? null
             : _kindLabel(l10n, item.kind),
       ),
-      title: Text(_attentionTitle(l10n, item), style: theme.textTheme.bodyLarge),
+      title: Text(_attentionTitle(l10n, item, appFormatOf(context)), style: theme.textTheme.bodyLarge),
       subtitle: AttentionAbout.saysAnything(item) ? AttentionAbout(item: item) : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: () => AttentionRow.open(context, ref, item),
@@ -264,8 +264,9 @@ class AttentionAbout extends ConsumerWidget {
   }
 }
 
-/// The sentence a line reads, in the reader's language.
-String _attentionTitle(AppLocalizations l10n, Attention item) =>
+/// The sentence a line reads, in the reader's language; [format] writes the
+/// amount of a line that says one.
+String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) =>
     switch (item.action) {
       AttentionAction.decide =>
         l10n.attentionDecide(eventTypeWord(l10n, item.subject)),
@@ -283,6 +284,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
       AttentionAction.invoicingTodo => _invoicingTodoTitle(l10n, item),
       AttentionAction.approvePurchases =>
         l10n.attentionApprovePurchases(item.count),
+      AttentionAction.settleClassPlaces => _openPlacesTitle(l10n, item, format),
       AttentionAction.reviewSettlements =>
         l10n.attentionReviewSettlements(item.count),
       AttentionAction.reviewEInvoices =>
@@ -327,9 +329,21 @@ String _unblockTitle(AppLocalizations l10n, Attention item) =>
       ),
     );
 
+/// The sentence of the class places nobody paid for: how many, and what they
+/// owe together in their own currency.
+String _openPlacesTitle(AppLocalizations l10n, Attention item, AppFormat format) =>
+    l10n.attentionSettleClassPlaces(
+      item.count,
+      switch (item.owed) {
+        final sum? => format.money(sum.minor, currency: sum.currency),
+        null => '',
+      },
+    );
+
 /// The parts of money's work beyond the invoices, which name what could not
 /// be read in a sentence of their own.
 const _moneyParts = {
+  'openClassPlaces',
   'purchaseApprovals',
   'settlementReviews',
   'eInvoiceInbox',
@@ -403,6 +417,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.reviewReversals => '/money/payments',
       AttentionAction.invoicingTodo => '/invoices',
       AttentionAction.approvePurchases => '/money/purchases/approvals',
+      AttentionAction.settleClassPlaces => Routes.sessionRoster,
       AttentionAction.reviewSettlements => '/payment-config',
       AttentionAction.reviewEInvoices => '/einvoice-config',
       AttentionAction.matchBankLines => '/money/bank',

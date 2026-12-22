@@ -26,10 +26,10 @@
   "validationAutoValidateAdmin": "Gli admin eliminano senza validazione",
   "validationAutoValidateDesc": "La loro richiesta di eliminazione si risolve da sola e resta segnata come auto-validata.",
   "validationNoSelfTitle": "Nessuno convalida il proprio",
-  "validationNoSelfDesc": "Chi crea un evento non lo convalida mai. Attende qualcun altro, oppure scade senza decisione.",
+  "validationNoSelfDesc": "Chi crea un evento non lo convalida mai. Attende qualcun altro, oppure scade senza decisione. Un titolare che è l'unica persona a poter decidere lo fa, e viene registrato.",
   "validationNoSelfShort": "Mai il proprio",
   "validationOwnerSelf": "La proprietà può convalidare il proprio",
-  "validationOwnerSelfDesc": "L’unica eccezione, ed è della sola proprietà: un admin non convalida mai il proprio atto.",
+  "validationOwnerSelfDesc": "La proprietà convalida il proprio anche quando qualcun altro potrebbe farlo. Un admin non convalida mai il proprio atto.",
   "validationOwnerSelfShort": "La proprietà può convalidare il proprio",
   "validationSequential": "Una dopo l’altra",
   "validationSequentialDesc": "La convalida successiva è chiesta quando la precedente è passata, e la cronologia numera ogni passo."

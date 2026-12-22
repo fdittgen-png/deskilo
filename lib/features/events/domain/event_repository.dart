@@ -2,8 +2,11 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'event_decision.dart';
+import 'request_waits_from_json.dart';
 import 'validation_policy.dart';
 import 'workspace_event.dart';
+
+export 'request_waits_from_json.dart';
 
 /// Events boundary. Fetching also triggers the lazy timeout sweep
 /// (spec §8.2) until Epic #9 adds a scheduled runner.
@@ -14,6 +17,19 @@ abstract class EventRepository {
   /// before the quorum confirms); rejecting voids what the event would
   /// have applied (e.g. the tentative reservation).
   Future<void> respond(String eventId, {required bool accept});
+
+  /// Takes back the request [eventId] of the signed-in member while nobody
+  /// decided it. The same [requestId] answers its first answer, so a lost
+  /// answer is asked again without doing anything twice.
+  Future<void> withdraw(
+    String workspaceId,
+    String eventId, {
+    required String requestId,
+  });
+
+  /// For whom the waiting requests of [workspaceId] wait, as far as the
+  /// signed-in member may know.
+  Future<DecisionOverview> fetchDecisionOverview(String workspaceId);
 
   /// Per-validator audit trail for [eventIds], grouped by event id
   /// (#130). Batched so the events screen loads one query per feed.

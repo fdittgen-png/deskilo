@@ -21,6 +21,7 @@ import '../../providers/event_providers.dart';
 import '../event_lines.dart';
 import '../event_when.dart';
 import 'validation_trail.dart';
+import 'waiting_request.dart';
 
 /// "Waiting for your confirmation": the decisions pinned for this member,
 /// one compact row each, deciding in one tap (#440).
@@ -162,6 +163,11 @@ class PendingDecisionsSection extends ConsumerWidget {
                         sequential: policyFor(
                                 event.type.dbName, policies)
                             .sequential,
+                      ),
+                      WaitingRequest(
+                        event: event,
+                        line: eventLine(l10n, event, names, targets, currency),
+                        decidedHere: true,
                       ),
                     ],
                   ),
