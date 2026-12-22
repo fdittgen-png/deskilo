@@ -306,7 +306,7 @@ begin$n$);
          and m.from_location_id = new.from_location_id and (new.lot_id is null or m.lot_id = new.lot_id);
       perform public.refuse('DKG03', public.stock_short_facts(new.item_id, new.from_location_id,
         v_left + new.quantity + v_taken, new.quantity + v_taken), 'not that much on hand at this place');$n$);
-  if v_def is null then raise exception '1272: stock_movements_apply anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1274: stock_movements_apply anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the quote's save: the day wanted, in the header and on each line, has the order's limit
@@ -331,7 +331,7 @@ $o$,
       detail = array_to_string(v_chk, ',');
   end if;
 $n$);
-  if v_def is null then raise exception '1272: save_customer_quote_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1274: save_customer_quote_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the order made from a quote: a day beyond the order's limit is dropped, as a past one is
@@ -345,11 +345,11 @@ $n$);
     $o$            where x.d >= public.workspace_today(p_workspace_id)),$o$,
     $n$            where x.d between public.workspace_today(p_workspace_id)
                           and public.document_day_latest(public.workspace_today(p_workspace_id))),$n$);
-  if v_def is null then raise exception '1272: create_order_from_quote_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1274: create_order_from_quote_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1272);
+select public.set_deskilo_schema_version(1274);
