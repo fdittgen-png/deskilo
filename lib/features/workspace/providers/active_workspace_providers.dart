@@ -37,12 +37,22 @@ class ActiveWorkspaceId extends _$ActiveWorkspaceId {
       _account = account;
       _chosen = null;
     }
-    // Weak: a session that never lists its businesses does not start to here.
-    ref.listen(myWorkspacesProvider, weak: true, (_, list) {
+    // Followed from the container, not from this provider: [currentWorkspace]
+    // reads the list and this choice, and a choice that depended on the list
+    // would rebuild the list inside its build when both are read again after a
+    // reconnect. Weak: a session that never lists its businesses does not
+    // start to here.
+    final list = ref.container.listen(myWorkspacesProvider, weak: true, (_, list) {
       if (_isGone(list)) ref.invalidateSelf();
     });
-    if (ref.exists(myWorkspacesProvider) && _isGone(ref.read(myWorkspacesProvider))) _chosen = null;
-    if (_chosen case final chosen?) return chosen.workspaceId;
+    ref.onDispose(list.close);
+    if (_chosen != null) {
+      // The list may have changed while this was waiting to be built. Read
+      // after the build's own frame, for the reason above.
+      await null;
+      if (ref.mounted && ref.exists(myWorkspacesProvider) && _isGone(ref.read(myWorkspacesProvider))) _chosen = null;
+      if (_chosen case final chosen?) return chosen.workspaceId;
+    }
 
     final String? start;
     final bool settled;
