@@ -61,7 +61,8 @@ async function addCustomer(seller, t) {
     await app.fill(t('billingCustomerStreet'), '5 rue de Rivoli');
     await app.fill(t('personalInfoPostalCode'), '75004');
     await app.fill(t('billingCustomerCity'), 'Paris');
-    await app.fill(t('billingCustomerCountry'), 'FR');
+    // a click does not leave the cursor in this field, the key does; the list of countries opens then
+    await app.press('Tab');
     await app.tap('France');
     await app.fill(t('billingCustomerVatId'), 'FR96552100554');
     await app.tap(t('commonSave'));

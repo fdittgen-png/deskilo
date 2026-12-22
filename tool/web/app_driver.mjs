@@ -92,7 +92,7 @@ export function controlOf(all, words, { beside, below, nth } = {}) {
   // a field says its name on one line and what is chosen in it on the next
   const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
   const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
-  const found = saying(all, words).filter((n) => CONTROLS.has(n.role) || n.taps)
+  const found = saying(all, words).filter((n) => (CONTROLS.has(n.role) || n.taps) && !n.wide)
     .sort((a, b) => rank(a) - rank(b) || Number(b.shown ?? 0) - Number(a.shown ?? 0));
   if (below) {
     const head = controlOf(all, below)[0];
@@ -242,6 +242,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
           whole: Boolean(name) || !e.querySelector('flt-semantics'),
           role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : ''),
           taps: e.hasAttribute('flt-tappable'),
+          // the app makes one button of a whole page, named after the way back; nobody means it by words on the page
+          wide: r.width * r.height > innerWidth * innerHeight / 2,
           off: e.getAttribute('aria-disabled') === 'true',
           on: e.getAttribute('aria-checked') === 'true',
           at,
@@ -399,6 +401,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
+  /** Presses the key named [key], such as "Tab". */
+  const press = async (key) => { await current().keyboard.press(key); await sleep(500); };
+
   /** Loads the page again, as the browser's own button does, and waits until the app says something. */
   async function reload() {
     await current().reload();
@@ -408,5 +413,5 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, reload };
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, press, reload };
 }
