@@ -220,6 +220,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 21 December 2026 | One pgTAP file ran 164 seconds alone while all others were done | Its bulk bookings are seeded without the row triggers it does not test |
 | 21 December 2026 | The UX shard ran 2,720 test-seconds, the lightest shard 700 | The desk page guards run in the two lightest shards |
 | 21 December 2026 | A lint preview took 18 minutes, 16 of them UX walks in one job; a run for given paths repeated all eight other jobs | The heavy folders run in parts, and a run for given paths runs only those |
+| 21 December 2026 | The workspace shard lost its runner three times: four test processes at once, two of them with demo journeys that peak near 3 GB, on a 16 GB runner | That shard runs three processes, and every shard prints its lowest free memory below 4 GB |
 | 21 December 2026 | The comparison of restated migrations with `master` skipped itself in the preview | The preview has the history it needs |
 
 ## Scheduled health and maintenance
