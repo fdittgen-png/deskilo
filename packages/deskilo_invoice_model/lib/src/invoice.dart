@@ -444,9 +444,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     ],
     kind: InvoiceKind.fromWire(row['kind'] as String?),
     settledByInvoiceId: row['settled_by_invoice_id'] as String?,
-    settles: [
-      for (final source in (row['settles'] as List? ?? const [])) SettledSource.fromSnapshot(source as Map),
-    ],
+    settles: [for (final s in (row['settles'] as List? ?? const [])) SettledSource.fromSnapshot(s as Map)],
     dueOn: maturityDueOn(row['invoice_maturities']),
     maturityBasis: maturityOf(row['invoice_maturities'])?['basis'] as String?,
     lineTracks: lineTracksByLineId(row['invoice_line_tracks']),
