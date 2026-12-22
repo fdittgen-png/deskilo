@@ -21,6 +21,7 @@ import '../domain/accounting_export_profile.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/audit_trail.dart';
 import '../domain/gobd_package.dart';
+import '../domain/seller_address.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
@@ -204,7 +205,7 @@ extension GermanAccountingExports on AccountingExportRun {
             supplierName: company.name,
             currency: workspace.currencyCode, // #4938
             dayOf: workspaceDayOf,
-            supplierLocation: workspace.address,
+            supplierLocation: sellerAddressOf(workspace: workspace),
             from: from,
             to: to,
             invoices: exported,

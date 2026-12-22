@@ -251,9 +251,9 @@ void main() {
       }
 
       final less = printed('45', prices['l-1']!);
-      expect((less['list_price'], less['discount']), ('50.00', '10%'));
+      expect((less['list_price'], less['discount']), ('€50.00', '10%'));
       final deal = printed('45', const {'source': 'negotiated_price', 'list_unit_price': '50'});
-      expect((deal['list_price'], deal['discount']), ('50.00', ''));
+      expect((deal['list_price'], deal['discount']), ('€50.00', ''));
       final list = printed('50', const {'source': 'list', 'list_unit_price': '50'});
       expect((list['list_price'], list['discount']), ('', ''));
       final dearer = printed('60', const {'source': 'negotiated_price', 'list_unit_price': '50'});

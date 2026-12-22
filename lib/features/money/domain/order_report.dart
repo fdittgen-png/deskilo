@@ -10,9 +10,9 @@
 // print as a quote's do.
 library;
 
-import 'package:meta/meta.dart';
 
 import 'customer_order.dart';
+import 'invoice_due_terms.dart' show termsWithMethod;
 import 'quote_report.dart';
 
 /// What an order's paper says of itself: the title of its kind, in the document's language, and who issued it.
@@ -102,16 +102,11 @@ Map<String, Object?> _lineReduction(StandaloneLine line, QuoteFormats format) {
 /// either may be empty. The method is no clause of the terms, so it is said after them and never changes their wording.
 Map<String, Object?> orderClausesWithMethod(Map<String, Object?> clauses, String? method) => {
   for (final key in quotePaymentClauseKeys) key: clauses[key],
-  _termsKey: orderTermsWithMethod(clauses[_termsKey] as String?, method),
+  _termsKey: termsWithMethod(clauses[_termsKey] as String?, method),
 };
 
 /// The clause of the payment terms, which the method follows.
 const _termsKey = 'payment_terms';
-
-/// The payment terms [terms] followed by the sentence [method], either of them possibly empty.
-@visibleForTesting
-String orderTermsWithMethod(String? terms, String? method) =>
-    [?terms?.trim(), ?method?.trim()].where((part) => part.isNotEmpty).join(' ');
 
 /// The address an order confirmation is proposed to when it is shared: the e-mail of the contact the revision's
 /// [header] names, else the customer's own [customerEmail]; null when neither holds one. The contact comes first: it is

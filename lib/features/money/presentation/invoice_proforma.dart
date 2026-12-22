@@ -22,12 +22,14 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_defaults.dart';
+import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 
 /// Renders the month as a PROFORMA and hands it to the share sheet — the
@@ -72,16 +74,16 @@ Future<void> shareProforma(
         return renderReportBands(
           bands: bands,
           data: withOwnerTexts(
-            invoiceReportData(
+            {...invoiceReportData(
               documentStringsOf(locale),
               invoice,
               memberTerms: memberTermsFor(ref, invoice.memberId),
               memberCapacity: memberCapacityFor(ref, invoice.memberId),
-          dueAt: invoiceDueAt(ref, invoice),
+              dueAt: invoiceDueAt(ref, invoice),
               proforma: true,
               copy: false,
               workspace: ref.read(currentWorkspaceProvider).value, reference: reference,
-            ),
+            ), ...invoicePrintPeopleOf(ref, invoice).data},
             template.texts,
           ),
         );
@@ -96,6 +98,7 @@ Future<void> shareProforma(
         reportImage: (String name) => layoutImage(ref, name),
         memberTerms: memberTermsFor(ref, invoice.memberId),
               memberCapacity: memberCapacityFor(ref, invoice.memberId),
+              people: invoicePrintPeopleOf(ref, invoice),
           dueAt: invoiceDueAt(ref, invoice),
           proforma: true,
           template: invoicePdfTemplateFor(ref),
@@ -183,7 +186,7 @@ Future<Invoice?> proformaForMonth(
             phone: identity.phone,
           ),
     workspaceName: workspace.name,
-    workspaceAddress: workspace.address,
+    workspaceAddress: sellerAddressOf(workspace: workspace),
     issuerName: '',
     signature: '',
   );

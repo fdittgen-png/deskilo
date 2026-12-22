@@ -121,22 +121,16 @@ String? resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
         {Paper roll = Paper.roll80, bool bandsDesigned = false}) =>
     template.layoutFor(kindId) ?? (bandsDesigned ? null : defaultTillLayoutXml(kindId, paper: roll));
 
-/// #3851 -- the ISO code beside the total, unless the total already spells it
-/// (a symbol another currency shares is printed as the code).
-const String _codeBesideTotal =
-    "{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}";
-
 /// #4892 — the bottom row of an invoice or a reminder: the total as the
 /// [balance] due, or, once something was paid or credited, the invoice total,
 /// what was credited and paid, and the bold remainder.
 String _balanceRows(LetterStrings s, String balance) =>
     '{% if remaining_to_pay != "" %}'
-    '<row><cell>${_esc(s.invoiceTotal)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>'
+    '<row><cell>${_esc(s.invoiceTotal)}</cell><cell>{{ total }}</cell></row>'
     '{% if credited != "" %}<row><cell>${_esc(s.credited)}</cell><cell>{{ credited }}</cell></row>{% endif %}'
     '{% if paid_so_far != "" %}<row><cell>${_esc(s.paidSoFar)}</cell><cell>{{ paid_so_far }}</cell></row>{% endif %}'
-    '<row bold="true"><cell>${_esc(s.remaining)}</cell><cell>{{ remaining_to_pay }}'
-    "{% unless remaining_to_pay contains currency %}{{ ' ' | append: currency }}{% endunless %}</cell></row>"
-    '{% else %}<row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>{% endif %}';
+    '<row bold="true"><cell>${_esc(s.remaining)}</cell><cell>{{ remaining_to_pay }}</cell></row>'
+    '{% else %}<row bold="true"><cell>$balance</cell><cell>{{ total }}</cell></row>{% endif %}';
 
 String _esc(String s) => s
     .replaceAll('&', '&amp;')
@@ -248,7 +242,7 @@ $simpleLines
     <table>
       <col w="70%"/><col w="30%" align="right"/>
       <row><cell>$payments</cell><cell>{{ payments }}</cell></row>
-      <row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+      <row bold="true"><cell>$balance</cell><cell>{{ total }}</cell></row>
     </table>''',
     'agreement' => '''
     <text style="heading">$title</text>
@@ -412,7 +406,7 @@ $linesTable
 $_valueColumns
       <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
       {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if exemption_reason != "" %}<text style="small">{{ exemption_reason }}</text>{% endif %}
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
@@ -440,7 +434,7 @@ $linesTable
 $_valueColumns
       <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
       {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
 $_quotePaymentClauses
@@ -486,7 +480,7 @@ $linesTable
 $_valueColumns
       <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
       {% if has_vat %}<row><cell>${_esc(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
     <spacer size="6mm"/>

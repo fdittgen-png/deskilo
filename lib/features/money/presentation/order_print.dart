@@ -86,10 +86,8 @@ class OrderPrint {
           currency: revision.currency ?? letterhead.currency,
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
-        head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),        letterhead: {
-          'workspace': letterhead.name,
-          'workspace_address': letterhead.address,
-        },
+        head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
+        letterhead: letterhead.letterhead,
       ),
       ...orderHandoverData(revision, handoverPrintWords(l10n, revision.header.handover)),
       // the clauses of its terms, how the order will be paid said beside them

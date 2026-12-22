@@ -8,18 +8,25 @@ import 'price_units.dart';
 
 export 'price_units.dart' show PriceUnit;
 
-/// The four kinds of place a rental applies to.
+/// What a rate card prices: the four kinds of place a rental applies to, and a room of the studio, hired by the
+/// practitioners who reserve it for their own work.
 enum RentalPlaceKind {
   level,
   office,
   desk,
-  seat;
+  seat,
+  sessionRoom('session_room');
+
+  const RentalPlaceKind([this._wire]);
+
+  final String? _wire;
 
   /// The kind as the server names it.
-  String get wire => name;
+  String get wire => _wire ?? name;
 
-  /// Whether a place of this kind may take its parent's prices (a level has no parent).
-  bool get hasParent => this != level;
+  /// Whether a place of this kind may be told to take its parent's prices. A level has no parent; a room without prices
+  /// always costs what the place it is does.
+  bool get hasParent => this != level && this != sessionRoom;
 }
 
 /// One place of the business: its kind and its id.
@@ -46,6 +53,7 @@ class PriceRuleLine {
   const PriceRuleLine({
     this.id,
     required this.place,
+    this.practitionerId,
     required this.unit,
     this.fromUnits = 1,
     this.toUnits,
@@ -56,6 +64,9 @@ class PriceRuleLine {
   /// The server's id; null for a line not saved yet.
   final String? id;
   final RentalPlace place;
+
+  /// The one practitioner a studio room's line is for; null for everyone.
+  final String? practitionerId;
   final PriceUnit unit;
   final int fromUnits;
   final int? toUnits;
@@ -131,8 +142,8 @@ abstract interface class SpaceRentalRepository {
   /// The ids of the places that take their parent's prices while they have none of their own.
   Future<Set<String>> fallbacks(String workspaceId);
 
-  /// Replaces the lines of one place.
-  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines);
+  /// Replaces the lines of one place; of a studio room those for everyone, or those for [practitionerId] only.
+  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines, {String? practitionerId});
 
   /// Lets [place] take its parent's prices, or stops it.
   Future<void> setFallback(String workspaceId, RentalPlace place, {required bool on});

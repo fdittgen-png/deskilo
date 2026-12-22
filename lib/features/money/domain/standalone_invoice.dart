@@ -310,6 +310,7 @@ class StandaloneDraft {
     this.buyerReference = '',
     this.purchaseOrder = '',
     this.terms,
+    this.paymentMethod = '',
   });
 
   /// Null until the first save; with [revision], the saved state this edits.
@@ -326,6 +327,10 @@ class StandaloneDraft {
 
   /// The terms the invoice names; null while the business keeps no profiles (nothing is sent).
   final DocumentTerms? terms;
+
+  /// How the order behind the draft will be paid, a word of the server's list; '' for a draft without an order. Never sent:
+  /// the server takes it from the order itself.
+  final String paymentMethod;
 
   List<Map<String, Object?>> linesWire() => [for (final l in lines) l.toWire()];
 

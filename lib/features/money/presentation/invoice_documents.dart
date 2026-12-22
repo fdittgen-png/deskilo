@@ -34,10 +34,12 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
+import '../domain/invoice_print_people.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
 import '../domain/report_kind.dart';
+import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import '../providers/usage_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
@@ -230,6 +232,7 @@ class InvoicePdfFileOptions {
     this.dueAt,
     this.memberCapacity,
     this.balance,
+    this.people = const InvoicePrintPeople(),
   });
 
   /// The workspace's own tax reference the document's mentions are stated on.
@@ -252,6 +255,9 @@ class InvoicePdfFileOptions {
   /// pages as documentation. The caller resolves them, because only it
   /// holds the archive; each is stamped with this document's number.
   final List<Invoice> annexInvoices;
+
+  /// Who issued it and for whom; callers with a ref pass [invoicePrintPeopleOf].
+  final InvoicePrintPeople people;
 
   /// #881 — the member's own conditions; callers holding a ref pass
   /// memberTermsFor(ref, invoice.memberId).
@@ -296,9 +302,10 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
   final periodLabel = invoicePeriodLabelOf(language, invoice);
+  final said = documentStringsOf(locale);
   final reportData = {
     ...invoiceReportData(
-      documentStringsOf(locale),
+      said,
       invoice,
       memberTerms: options.memberTerms,
       proforma: proforma,
@@ -308,7 +315,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       memberCapacity: options.memberCapacity,
       reference: options.reference,
     ),
-    ...invoiceBalanceData(documentStringsOf(locale), invoice.currency, options.balance),
+    ...options.people.data,
+    ...invoiceBalanceData(said, invoice.currency, options.balance),
   };
   // #476: a proforma renders its OWN bands when the owner set them —
   // else the invoice's, as it always did.
@@ -386,14 +394,15 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   }
   final report = renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts));
   final reportImages = await reportImagesOf(report, options.reportImage);
-  final association =
-      InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).isAssociation;
+  final association = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).isAssociation;
   final words = reportStringsOf(l10n, formatLocale: formatLocale);
   final bytes = await buildInvoicePdf(InvoicePdfRequest(
     qrBillPage: qrPage,
     addressWindow: invoiceAddressWindowOf(options, features),
     paper: paper,
-    invoice: invoice,
+    // the plain sheet, where no design renders, says the same of the seller
+    invoice: invoice.copyWith(
+      workspaceAddress: invoiceSellerBlock(said, invoice, workspace), issuerName: options.people.issuedBy),
     balance: options.balance,
     reportImages: reportImages,
     lineText: (line) => invoiceLineTextFor(words, invoice, line,
@@ -404,9 +413,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     // currency by its code (#3851), on the banded sheet as on a layout.
     money: documentMoneyFormat(invoice.currency, locale: formatLocale).formatMinor,
     dateLabel: dateFormat.format(invoice.issuedAt),
-    // The stored title is the raw period ('2026-07'); the document reads
-    // the month like a human would.
-    periodLabel: periodLabel,
+    // the stored title is the raw period ('2026-07'), never printed
+    periodLabel: invoicePeriodText(said, invoice, dateFormat),
     annexes: annexes,
     proforma: proforma,
     copy: options.copy,
@@ -447,6 +455,7 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
       // resolves to whatever the owner actually called theirs.
       reportImage: (String name) => layoutImage(ref, name),
       memberTerms: memberTermsFor(ref, invoice.memberId),
+      people: invoicePrintPeopleOf(ref, invoice),
     dueAt: invoiceDueAt(ref, invoice),
     copy: rendersCopy(ref),
     settledIn: settledStampOf(context, ref, invoice),
