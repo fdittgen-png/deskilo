@@ -5,9 +5,10 @@
 -- again: cancelled, or moved again before it was sent, the notice of the time it left is dropped and only the last one goes
 -- out. The account entry leads to the reservation and says the room, as it is called by then, and the time; it is read by
 -- the person told alone. No price is in the notice, in its delivery or in the entry: the practitioner reads it from the
--- reservation. Another business's people are told nothing. The notices about sessions keep their judge. Rolled back.
+-- reservation, and with it what cancelling now would cost them, which is what the cancelling then charges. Another business's
+-- people are told nothing. The notices about sessions keep their judge. Rolled back.
 begin;
-select plan(27);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009581' || lpad(n::text, 4, '0'))::uuid;
@@ -108,6 +109,8 @@ begin
                                    pg_temp.u(500 + n), pg_temp.u(200 + n))) from unnest(array[2, 4, 5]) n;
   perform pg_temp.run_as(1, format('select public.set_setting(%L, %L, %L, %L)::text', pg_temp.u(101),
                                    'sessions.room_hire_service', to_jsonb(pg_temp.u(301)), ''));
+  perform pg_temp.run_as(1, format('select public.set_setting(%L, %L, %L, %L)::text', pg_temp.u(101),
+                                   'sessions.room_hire_late_share', '50', ''));
   perform pg_temp.run_as(1, format('select public.set_price_rule_lines_v1(%L, %L, %L, %L)::text', pg_temp.u(101), 'session_room',
                                    pg_temp.u(n), '[{"unit": "hour", "price_minor": 4321}]')) from unnest(array[401, 402]) n;
 end
@@ -160,6 +163,21 @@ select is((select count(*)::int from public.session_notices n where n.room_reser
   0, 'and neither the notice nor the entry holds it');
 select is((pg_temp.run_as(2, format('select public.session_room_hire_v1(%L, %L)::text', pg_temp.u(101), pg_temp.rid(1)))::jsonb
     -> 'prices' -> 0 ->> 'amount_minor'), '8642', 'Emil reads it from the reservation, under his own right');
+
+-- ── what cancelling now would cost, and what it then costs ─────────────────────────────────────────────────────────
+create function pg_temp.costs(p_user int, p_of int) returns text language sql as $f$
+  select coalesce(pg_temp.run_as(p_user, format('select public.session_room_hire_v1(%L, %L)::text', pg_temp.u(101), pg_temp.rid(p_of)))::jsonb
+                    ->> 'cancel_now_minor', 'nothing left')
+$f$;
+grant execute on function pg_temp.costs(int, int) to authenticated;
+select is(pg_temp.reserve(2, 31, 401, 'own_work', 12, '09:00', '11:00') || ' ' || pg_temp.costs(2, 31), 'reserved 0', 'before the deadline Emil cancels for nothing');
+update public.session_room_hires set cancel_until = now() - interval '1 minute' where reservation_id = pg_temp.rid(31);
+select is(pg_temp.costs(2, 31) || ' ' || pg_temp.costs(1, 31), '4321 0', 'a minute after it he would owe the half, and the business nothing');
+select is(pg_temp.costs(2, 1), '0', 'what the business moved for him he cancels for nothing');
+select is(pg_temp.cancel(2, 32, 31), 'cancelled', 'he cancels his own late');
+select is((select kind || ' ' || amount_minor || ' ' || currency from public.session_room_hire_charges where reservation_id = pg_temp.rid(31)),
+  'late_cancellation 4321 EUR', 'and is charged what he was told');
+select is(pg_temp.costs(2, 31), 'nothing left', 'after which there is nothing left to cancel');
 
 -- ── the notices off, the hour under way, one that is over ──────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"sessionNotices": false}' where id = pg_temp.u(101);

@@ -2,8 +2,9 @@
 -- risk: transforming
 -- apps: additive
 -- (two notice kinds and their event types; session_notices gains the reservation such a notice speaks about and may name no
---  session for them too; three new functions; the judge, the dispatcher and the two commands patched at one anchor each,
---  the dispatcher at two; an app of the last release reads the types as an unknown entry)
+--  session for them too; four new functions; the judge and the two commands patched at one anchor each, the dispatcher at
+--  two; the late charge and the price's read restated, the read answering one more key; an app of the last release reads
+--  the types as an unknown entry)
 --
 -- A practitioner is told, in their account and by push, through the outbox of the session notices, of every room the
 -- business reserves or moves for them:
@@ -14,6 +15,8 @@
 -- finance alone. It leads to the reservation, where its reader is shown the price under their own right.
 -- Just before the send it is judged again: a reservation cancelled, moved again or no longer theirs is not told as it was.
 -- A person does not choose these two: what they may owe is always told.
+-- The price of a reservation, read by its practitioner or by finance, also says what cancelling it now would cost its
+-- reader, by the same judge the cancelling itself asks.
 
 -- ── 1. the kinds ────────────────────────────────────────────────────────────────────────────────────────────────────
 -- audience: the person told, and whoever manages the services (the outbox's own readers)
@@ -225,6 +228,81 @@ $n$);
   execute v_def;
 end
 $patch$;
+
+-- ── 4. what cancelling costs, said before it is done ───────────────────────────────────────────────────────────────
+-- What member [p_me] owes for cancelling the reservation [p_r] now, in minor units: the share of the price in force, when
+-- they are its practitioner and its deadline has passed; 0 for anyone else, in time, or where nothing is owed. The one
+-- judge of the question: the cancelling charges it, and the reading beforehand names it.
+create or replace function public.session_room_hire_late_due(p_r public.session_room_reservations, p_me uuid)
+returns bigint language sql stable security definer set search_path = public as $fn$
+  select coalesce((
+    select round(h.amount_minor * h.late_share_percent / 100.0)::bigint
+      from public.session_room_hires h join public.session_practitioners p on p.id = h.practitioner_id
+     where h.reservation_id = p_r.id and h.superseded_at is null and p.member_id = p_me
+       -- a request costs nothing to withdraw, unless it stood before and its practitioner moved it after the deadline
+       and (p_r.state = 'reserved' or p_r.hire_deadline_kept is not null) and now() > h.cancel_until
+       and public.session_room_hire_on(p_r.workspace_id)
+       and not public.session_room_hire_employed(p_r.workspace_id, h.practitioner_id, h.starts_at)), 0)
+$fn$;
+revoke execute on function public.session_room_hire_late_due(public.session_room_reservations, uuid) from public, anon, authenticated;
+
+-- Charges member [p_me], who cancelled the reservation [p_r] (as it stood before), what the cancelling costs; whether
+-- anything is owed.
+-- restates 1283
+create or replace function public.session_room_hire_cancelled(p_r public.session_room_reservations, p_me uuid)
+returns boolean language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_owed bigint := public.session_room_hire_late_due(p_r, p_me);
+begin
+  if v_owed = 0 then
+    return false;
+  end if;
+  insert into public.session_room_hire_charges (workspace_id, reservation_id, kind, customer_member_id, service_id,
+    service_date, description, unit, units, unit_price_minor, amount_minor, currency)
+  select p_r.workspace_id, p_r.id, 'late_cancellation', h.customer_member_id, h.service_id,
+         public.workspace_today(p_r.workspace_id),
+         public.session_room_hire_label(h, h.service_id) || ' · ' || h.late_share_percent || ' %',
+         'flat', 1, v_owed, v_owed, h.currency
+    from public.session_room_hires h where h.reservation_id = p_r.id and h.superseded_at is null
+  on conflict (reservation_id) do nothing;
+  return true;
+end;
+$fn$;
+revoke execute on function public.session_room_hire_cancelled(public.session_room_reservations, uuid) from public, anon, authenticated;
+
+-- The prices of a reservation, the one in force first, what is charged for it, and what its reader would owe for cancelling
+-- it now (null once there is nothing left to cancel); for its practitioner and for finance.
+-- restates 1283
+create or replace function public.session_room_hire_v1(p_workspace_id uuid, p_reservation_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_me uuid := public.session_caller_member(p_workspace_id);
+  v_r public.session_room_reservations;
+begin
+  if v_me is null then
+    perform public.refuse('DKN01', null, 'not allowed to read the price of a reservation');
+  end if;
+  select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
+  if v_r.id is null
+     or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id) then
+    perform public.refuse('DKO17', '{"reason": "unknown"}'::jsonb, 'no such reservation');
+  end if;
+  return jsonb_build_object(
+    'prices', coalesce((select jsonb_agg(jsonb_build_object('room_id', h.room_id, 'starts_at', h.starts_at, 'ends_at', h.ends_at,
+        'unit', h.unit, 'mode', h.mode, 'units', h.units, 'unit_price_minor', h.unit_price_minor, 'amount_minor', h.amount_minor,
+        'currency', h.currency, 'cancel_until', h.cancel_until, 'late_share_percent', h.late_share_percent,
+        'superseded_at', h.superseded_at) order by h.superseded_at desc nulls first, h.id)
+        from public.session_room_hires h where h.workspace_id = p_workspace_id and h.reservation_id = v_r.id), '[]'::jsonb),
+    'charge', (select jsonb_build_object('kind', c.kind, 'amount_minor', c.amount_minor, 'currency', c.currency,
+        'service_date', c.service_date, 'invoice_id', c.invoice_id, 'invoice_number', i.number, 'held_reason', c.held_reason)
+        from public.session_room_hire_charges c left join public.invoices i on i.id = c.invoice_id
+       where c.workspace_id = p_workspace_id and c.reservation_id = v_r.id),
+    'cancel_now_minor', case when v_r.state <> 'cancelled' and v_r.ends_at > now()
+                             then public.session_room_hire_late_due(v_r, v_me) end);
+end;
+$fn$;
+revoke execute on function public.session_room_hire_v1(uuid, uuid) from public, anon;
+grant execute on function public.session_room_hire_v1(uuid, uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 
