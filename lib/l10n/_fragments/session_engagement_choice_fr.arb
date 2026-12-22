@@ -1,0 +1,14 @@
+{
+  "sessionEngagementServices": "Prestations de cet engagement",
+  "sessionEngagementServicesHint": "Aucune choisie : toutes les prestations que l’intervenant assure.",
+  "sessionEngagementWaitingTitle": "Séances en attente d’un engagement",
+  "sessionEngagementWaitingHint": "Une séance est donnée sous l’engagement de son intervenant en vigueur ce jour-là qui couvre sa prestation. Choisissez-en un ici quand plusieurs conviennent, ou quand il a pris fin.",
+  "sessionEngagementWaitingNone": "Aucune séance n’attend d’engagement.",
+  "sessionEngagementWaitingEnded": "Son engagement ({kind}) a pris fin d’ici là",
+  "sessionEngagementWaitingChoose": "Plusieurs engagements conviennent",
+  "sessionEngagementWaitingNoneCovers": "Aucun engagement ne couvre cette prestation ce jour-là : modifiez les engagements de l’intervenant",
+  "sessionEngagementChoice": "Donnée comme",
+  "sessionEngagementChosen": "Engagement enregistré",
+  "refusalSessionEngagementNotInForce": "Cet engagement a pris fin ou n’est pas celui de cet intervenant",
+  "refusalSessionEngagementFrozen": "Une séance terminée garde l’engagement sous lequel elle a été donnée"
+}

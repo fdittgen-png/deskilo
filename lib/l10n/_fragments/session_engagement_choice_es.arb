@@ -1,0 +1,14 @@
+{
+  "sessionEngagementServices": "Servicios de este vínculo",
+  "sessionEngagementServicesHint": "Ninguno elegido: todos los servicios que imparte el profesional.",
+  "sessionEngagementWaitingTitle": "Sesiones a la espera de un vínculo",
+  "sessionEngagementWaitingHint": "Una sesión se imparte bajo el vínculo de su profesional vigente ese día que cubre su servicio. Elija uno aquí cuando varios sirvan, o cuando haya terminado.",
+  "sessionEngagementWaitingNone": "Ninguna sesión espera un vínculo.",
+  "sessionEngagementWaitingEnded": "Su vínculo ({kind}) habrá terminado para entonces",
+  "sessionEngagementWaitingChoose": "Varios vínculos sirven",
+  "sessionEngagementWaitingNoneCovers": "Ningún vínculo cubre este servicio ese día: cambie los vínculos del profesional",
+  "sessionEngagementChoice": "Impartida como",
+  "sessionEngagementChosen": "Vínculo guardado",
+  "refusalSessionEngagementNotInForce": "Este vínculo ha terminado o no es de este profesional",
+  "refusalSessionEngagementFrozen": "Una sesión completada conserva el vínculo bajo el que se impartió"
+}
