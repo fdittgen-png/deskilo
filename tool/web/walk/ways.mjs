@@ -55,8 +55,9 @@ export async function createBusiness(person, t, business, { country } = {}) {
  */
 export async function open(app, folds, page) {
   await app.idle();
-  for (const fold of folds) {
+  for (const [i, fold] of folds.entries()) {
     if (await app.has(page)) break;
+    if (i + 1 < folds.length && await app.has(folds[i + 1])) continue;
     await app.tap(fold);
     await app.idle();
   }

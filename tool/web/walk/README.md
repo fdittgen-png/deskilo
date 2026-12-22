@@ -14,7 +14,8 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 - After every step the runner fails on an error of the page or its console, on a server answer from 500 on, on an
   answer from 400 on that the step did not announce, and on a spinner that is left after 10 seconds.
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
-- A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason) and per person a picture, the
+- A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, and the words each page showed
+  at that moment, without what stood in its fields) and per person a picture, the
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.
 
@@ -41,4 +42,8 @@ export default {
 
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
-- A journey repairs nothing it finds.
+- `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
+- `ways.mjs` holds the ways several journeys take: signing in, creating a business, the menu, switching a feature on.
+- A journey repairs nothing it finds. One that fails for an open issue carries `expectedToFail: <issue number>` and
+  `failsAt: '<words of the step>'`: it does not turn the run red, unless another step fails or it passes. Then the mark
+  goes.
