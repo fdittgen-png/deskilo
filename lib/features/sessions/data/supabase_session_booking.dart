@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/retry.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_join_requests.dart' show SessionJoinMode;
 import '../domain/session_plan.dart';
 
 /// The most rows one read answers: two weeks of a business's sessions, or a person's bookings, stay far below it.
@@ -29,12 +30,12 @@ class SupabaseSessionBooking implements SessionBookingPort {
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
     // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103. #3634 -- the
-    // service and its level, which Classes filters by
+    // service and its level, which Classes filters by; how the session is joined, its own way before its service's
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
           .from(sessionsTable)
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, origin, services(name, level), session_rooms(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, origin, join_mode, services(name, level, session_join), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -73,6 +74,10 @@ class SupabaseSessionBooking implements SessionBookingPort {
             serviceId: r.stringOr('service_id'),
             level: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('level'),
             appointment: r.stringOrNull('origin') == 'appointment',
+            join: SessionJoinMode.of(r.stringOrNull('join_mode')) ??
+                SessionJoinMode.of(
+                  JsonReader.of(row['services'] ?? const {}, context: 'services').stringOrNull('session_join'),
+                ),
           ),
     ];
   }

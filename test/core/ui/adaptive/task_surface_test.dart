@@ -221,6 +221,28 @@ void main() {
       });
     }
 
+    testWidgets('a task under a session key: a second caller opens nothing and does not hear the answer', (tester) async {
+      final answers = <bool?>[];
+      Future<void> ask(BuildContext context) async => answers.add(
+        await showTask<bool>(
+          context,
+          size: TaskSize.standard,
+          sessionKey: 'record-1',
+          builder: (_) => _body('yes', (context) => Navigator.of(context).pop(true)),
+        ),
+      );
+      final probe = await _openerPage(tester, (context) {
+        unawaited(ask(context));
+        unawaited(ask(Scaffold.of(context).context));
+      });
+      await tester.tap(find.text('open'));
+      await _settle(tester);
+      expect(probe.routes, hasLength(2));
+      await tester.tap(find.text('yes'));
+      await _settle(tester);
+      expect(answers, unorderedEquals([true, null]));
+    });
+
     testWidgets('a form sheet asked for twice opens once', (tester) async {
       final probe = await _openerPage(
         tester,
