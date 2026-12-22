@@ -2,7 +2,7 @@
 //
 // The days wanted of a Demo quote's or order's lines, by the server's rules: the document's day replaces its lines'
 // days, a line's day before the document's date is refused, and an order made from a quote takes no day already past.
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'demo_orders_domain.dart';
 
 /// [lines] under the document's day [wanted]: each line takes it while it is set, else keeps its own.
 List<StandaloneLine> demoLinesUnderDay(List<StandaloneLine> lines, DateTime? wanted) => [
