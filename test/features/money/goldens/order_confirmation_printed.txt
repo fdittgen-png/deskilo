@@ -1,0 +1,115 @@
+== en bands
+Atelier du Marché
+4 avenue de Castelnau
+
+Atelier Lumi
+3 rue des Arts
+
+Order confirmation ORD-2026-0007
+Ordered on Nov 16, 2026 · Wanted by Nov 19, 2026
+Order reference PO-9
+From quote QUO-0004
+A · 1 x × 10,000.00 | €100.00
+B · 1 x × 5,000.00 | €50.00
+
+Net | €150.00
+VAT 20% | €20.00
+VAT 10% | €5.00
+Total | €175.00
+
+Thank you
+Atelier du Marché · Camille
+== en letter
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché 4 avenue de Castelnau ORD-2026-0007 ORDER CONFIRMATION · A · 1 x × 10,000.00 €100.00 B · 1 x × 5,000.00 €50.00 Net €150.00 VAT 20% €20.00 VAT 10% €5.00 Total €175.00 Thank you Atelier du Marché · Camille
+== de bands
+Atelier du Marché
+4 avenue de Castelnau
+
+Atelier Lumi
+3 rue des Arts
+
+Auftragsbestätigung ORD-2026-0007
+Bestellt am 16. Nov. 2026 · Gewünscht bis 19. Nov. 2026
+Auftragsreferenz PO-9
+Aus Angebot QUO-0004
+A · 1 x × 10.000,00 | 100,00 €
+B · 1 x × 5.000,00 | 50,00 €
+
+Netto | 150,00 €
+MwSt. 20 % | 20,00 €
+MwSt. 10 % | 5,00 €
+Gesamt | 175,00 €
+
+Thank you
+Atelier du Marché · Camille
+== de letter
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché 4 avenue de Castelnau ORD-2026-0007 AUFTRAGSBESTÄTIGUNG · A · 1 x × 10.000,00 100,00 € B · 1 x × 5.000,00 50,00 € Netto 150,00 € MwSt. 20 % 20,00 € MwSt. 10 % 5,00 € Gesamt 175,00 € Thank you Atelier du Marché · Camille
+== es bands
+Atelier du Marché
+4 avenue de Castelnau
+
+Atelier Lumi
+3 rue des Arts
+
+Confirmación de pedido ORD-2026-0007
+Pedido el 16 nov 2026 · Deseado para el 19 nov 2026
+Referencia de pedido PO-9
+Del presupuesto QUO-0004
+A · 1 x × 10.000,00 | 100,00 €
+B · 1 x × 5.000,00 | 50,00 €
+
+Base | 150,00 €
+IVA 20 % | 20,00 €
+IVA 10 % | 5,00 €
+Total | 175,00 €
+
+Thank you
+Atelier du Marché · Camille
+== es letter
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché 4 avenue de Castelnau ORD-2026-0007 CONFIRMACIÓN DE PEDIDO · A · 1 x × 10.000,00 100,00 € B · 1 x × 5.000,00 50,00 € Base 150,00 € IVA 20 % 20,00 € IVA 10 % 5,00 € Total 175,00 € Thank you Atelier du Marché · Camille
+== fr bands
+Atelier du Marché
+4 avenue de Castelnau
+
+Atelier Lumi
+3 rue des Arts
+
+Confirmation de commande ORD-2026-0007
+Commandée le 16 nov. 2026 · Souhaitée pour le 19 nov. 2026
+N° d'engagement PO-9
+Issue du devis QUO-0004
+A · 1 x × 10 000,00 | 100,00 €
+B · 1 x × 5 000,00 | 50,00 €
+
+Total HT | 150,00 €
+TVA 20 % | 20,00 €
+TVA 10 % | 5,00 €
+Total | 175,00 €
+
+Thank you
+Atelier du Marché · Camille
+== fr letter
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché 4 avenue de Castelnau ORD-2026-0007 CONFIRMATION DE COMMANDE · A · 1 x × 10 000,00 100,00 € B · 1 x × 5 000,00 50,00 € Total HT 150,00 € TVA 20 % 20,00 € TVA 10 % 5,00 € Total 175,00 € Thank you Atelier du Marché · Camille
+== it bands
+Atelier du Marché
+4 avenue de Castelnau
+
+Atelier Lumi
+3 rue des Arts
+
+Conferma d'ordine ORD-2026-0007
+Ordinato il 16 nov 2026 · Desiderato entro il 19 nov 2026
+Riferimento d'ordine PO-9
+Dal preventivo QUO-0004
+A · 1 x × 10.000,00 | 100,00 €
+B · 1 x × 5.000,00 | 50,00 €
+
+Imponibile | 150,00 €
+IVA 20% | 20,00 €
+IVA 10% | 5,00 €
+Totale | 175,00 €
+
+Thank you
+Atelier du Marché · Camille
+== it letter
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché 4 avenue de Castelnau ORD-2026-0007 CONFERMA D'ORDINE · A · 1 x × 10.000,00 100,00 € B · 1 x × 5.000,00 50,00 € Imponibile 150,00 € IVA 20% 20,00 € IVA 10% 5,00 € Totale 175,00 € Thank you Atelier du Marché · Camille

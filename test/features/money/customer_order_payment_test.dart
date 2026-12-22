@@ -10,6 +10,7 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
@@ -137,7 +138,7 @@ void main() {
     expect(const CustomerOrderHeader({'payment_method': 'cheque'}).paymentMethod, isNull, reason: 'no word of ours');
   });
 
-  test('the payment reads the four states; an unknown word reads as none', () {
+  test('the payment reads its states; an unknown word reads as none', () {
     expect(_payment({'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0}).state,
         OrderPaymentState.none);
     final partly = _payment({'state': 'partly', 'invoice_id': 'i-1', 'paid_minor': 1000, 'open_minor': 1400});
@@ -145,6 +146,8 @@ void main() {
         (OrderPaymentState.partly, 'i-1', 1000, 1400));
     expect(_payment({'state': 'unpaid'}).state, OrderPaymentState.unpaid);
     expect(_payment({'state': 'paid'}).state, OrderPaymentState.paid);
+    expect(_payment({'state': 'void', 'invoice_id': 'i-1', 'paid_minor': 0, 'open_minor': 0}).state, OrderPaymentState.voided);
+    expect(_payment({'state': 'credited'}).state, OrderPaymentState.credited);
     expect(_payment({'state': 'settled'}).state, OrderPaymentState.none);
     expect(OrderPayment.fromJson(null).state, OrderPaymentState.none, reason: 'an older server sends no payment');
   });
@@ -246,6 +249,24 @@ void main() {
     await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
     expect(find.byKey(const ValueKey('order-payment')), findsNothing, reason: 'never paid nor owing before an invoice');
     expect(find.byKey(const ValueKey('order-payment-method')), findsNothing);
+  });
+
+  testWidgets('a cancelled invoice reads as cancelled, one credited whole as credited, and neither as unpaid', (tester) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrdersScreen());
+    orders
+      ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
+      ..seedInvoicedLast(workspaceId, 'INV-2026-0009', voided: true)
+      ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 18))
+      ..seedInvoicedLast(workspaceId, 'INV-2026-0010', creditedMinor: 2400)
+      ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 19))
+      ..seedInvoicedLast(workspaceId, 'INV-2026-0011', creditedMinor: 600, paidMinor: 1800);
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrdersProvider(workspaceId));
+    await _settle(tester);
+    expect(find.widgetWithText(StatusChip, _en.orderPaymentVoid), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.invoicingStatusCredited), findsOneWidget);
+    expect(find.text(_en.invoicingStatusPaidUndated), findsNWidgets(2), reason: 'a quarter credited and the rest paid is paid');
+    expect(find.textContaining('Unpaid'), findsNothing);
+    expect(find.textContaining(' open'), findsOneWidget, reason: 'only the order paid in part');
   });
 
   testWidgets('the list says the payment of each invoiced order and nothing for the others', (tester) async {

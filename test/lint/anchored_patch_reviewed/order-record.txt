@@ -1,0 +1,7 @@
+# restates cancel_customer_order_v1 (last whole in 1125), customer_order_history_v1 (1240) and customer_order_payment (1248)
+# from their function snapshots of supabase/schema/functions, which no later file patched. The cancel writes the member who
+# cancels; the history reads its events from customer_order_events and answers by page when asked; the payment knows a
+# cancelled invoice and its credit notes. pgTAP 717, 723, 726, 872, 874 and 882 run them.
+cancel_customer_order_v1@1278
+customer_order_history_v1@1278
+customer_order_payment@1278

@@ -84,6 +84,7 @@
   "orderEventInvoiced": "In Rechnung gestellt als {number}",
   "orderEventCancelled": "Storniert",
   "orderEventOther": "Geändert",
+  "orderHistoryEarlier": "Frühere anzeigen",
   "orderEventWhenWho": "{when} · {who}",
   "documentVatRateLine": "MwSt. {rate}: {amount}",
   "@documentVatRateLine": {

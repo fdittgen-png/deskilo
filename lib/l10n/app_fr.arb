@@ -18032,6 +18032,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Afficher les précédents",
   "orderHistoryTitle": "Historique",
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderInvoice": "Facturer cette commande",
@@ -18084,6 +18085,7 @@
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
   "orderPaymentUnpaid": "Non payée · {amount} restant",
+  "orderPaymentVoid": "Facture annulée",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",
