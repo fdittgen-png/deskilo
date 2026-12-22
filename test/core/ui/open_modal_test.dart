@@ -161,6 +161,58 @@ void main() {
     expect(ran, isTrue);
   });
 
+  testWidgets('an opener that asks for itself before its first await opens once', (tester) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    var opened = 0;
+    String? inner = 'unset';
+    Future<String?> open() async {
+      opened++;
+      // guarded, so a gate that records too late fails the count instead of recursing for ever
+      if (opened < 3) inner = await openModal<String>(context, open, id: 'self');
+      return 'answer';
+    }
+
+    expect(await openModal<String>(context, open, id: 'self'), 'answer');
+    expect(opened, 1);
+    expect(inner, isNull);
+  });
+
+  testWidgets('an opener that throws before it returns frees its identity', (tester) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    expect(() => openModal<void>(context, () => throw StateError('no room'), id: 'y'), throwsStateError);
+    expect(await openModal<bool>(context, () async => true, id: 'y'), isTrue);
+  });
+
+  testWidgets('a repeat that does not share the answer hears null when the modal closes, a failure included', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    for (final fails in [false, true]) {
+      final modal = Completer<String?>();
+      Future<String?> ask() => openModal<String>(context, () => modal.future, id: 'z', shareAnswer: false);
+      final first = ask();
+      var heard = false;
+      final second = ask().then((answer) {
+        heard = true;
+        return answer;
+      });
+      await tester.pump();
+      expect(heard, isFalse);
+      if (fails) {
+        final failure = expectLater(first, throwsStateError);
+        modal.completeError(StateError('no room'));
+        await failure;
+      } else {
+        modal.complete('yes');
+        expect(await first, 'yes');
+      }
+      expect(await second, isNull);
+    }
+  });
+
   testWidgets('an opener that reads before it shows, tapped twice, shows one sheet (a class room)', (tester) async {
     final read = Completer<void>();
     var reads = 0;
