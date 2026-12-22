@@ -3,7 +3,7 @@
 // A yoga studio sells two passes, a membership and a trial, is paid through the bank, reads its VAT, cancels a place too
 // late and checks two clients in to a class that their pass and their trial pay.
 import { fixedWords } from '../guard.mjs';
-import { becomeStudio, createBusiness, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
+import { becomeStudio, createBusiness, open, registerForVat, SAVE, signIn, startOver, switchOn } from '../ways.mjs';
 
 const TEACHER = 'Mila Soler';
 const ROOM = 'Garden room';
