@@ -111,7 +111,7 @@ begin
     v_missing := array_append(v_missing, 'seller_vat_id'::text);
   end if;
   -- #2356 — § 14 Abs. 4 Nr. 2 UStG / the Spanish NIF.
-  if coalesce((v_gate ->> 'requires_tax_number')::boolean, false) and v_regime <> 'not_subject'
+  if coalesce((v_gate ->> 'requires_tax_number')::boolean, false) and v_regime = 'exempt'
      and btrim(coalesce(v_seller ->> 'vat_id', '')) = ''
      and btrim(coalesce(v_seller ->> 'legal_id', '')) = '' then
     v_missing := array_append(v_missing, 'seller_tax_number'::text);

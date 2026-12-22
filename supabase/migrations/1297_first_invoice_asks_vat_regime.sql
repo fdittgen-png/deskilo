@@ -1,14 +1,44 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- risk: additive
+-- risk: transforming
 -- apps: additive
 -- (an invoice names one missing fact more, seller_regime_unconfirmed; an app of the last release shows the key as it
---  is, and its legal identity page already gives the answer.)
+--  is, and its legal identity page already gives the answer. seller_tax_number is a key it knows.)
 --
 -- Before its first invoice a business says how it stands towards VAT.
 --
 -- A new business is "outside the scope of VAT" because that is the column's default, not because somebody said so. Its
 -- first invoice would freeze that text. The essentials of an invoice now name the open question until the regime is
 -- confirmed on a legal identity form. A business that already issued an invoice is never stopped by it.
+--
+-- A French business exempt from VAT that has no VAT number states its registration number, as Germany and Spain already
+-- ask of theirs: an invoice without either names nobody. Only an exempt seller is asked for it: one that charges VAT is
+-- asked for its VAT number, one fact and not two.
+
+-- ── 1. France asks an exempt seller for a number ─────────────────────────
+-- The seed below inserts with "on conflict do nothing", so the row that is stored already is changed by name, one row.
+do $fr$
+declare
+  v_rows int;
+begin
+  update public.tax_reference
+     set value = jsonb_set(value, '{requires_tax_number}', 'true'::jsonb),
+         source = 'invoice_essentials_missing (0409, 0410, 0419, 0422, 0426) and einvoice_mandates.dart (#2358): the gate as it stood; the VAT currency is art. 230 of Directive 2006/112/EC (#2356), typed in code, not re-verified; the tax number: a French business states its registration number (SIREN) on every invoice, art. R123-237 of the Code de commerce, and a small business exempt under art. 293 B of the CGI often has no VAT number that would name it'
+   where domain = 'issuing_gate' and key = 'gate' and country = 'FR' and valid_from = date '1900-01-01'
+     and value->>'requires_tax_number' = 'false';
+  get diagnostics v_rows = row_count;
+  if v_rows > 1 then raise exception '% issuing gates of France', v_rows using errcode = 'P0001'; end if;
+end;
+$fr$;
+
+-- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
+insert into public.tax_reference
+  (domain, country, key, valid_from, value, source, confirmed)
+values
+('issuing_gate', 'FR', 'gate', '1900-01-01', '{"supported":true,"requires_tax_number":true,"national_channel_required":false}'::jsonb, 'invoice_essentials_missing (0409, 0410, 0419, 0422, 0426) and einvoice_mandates.dart (#2358): the gate as it stood; the VAT currency is art. 230 of Directive 2006/112/EC (#2356), typed in code, not re-verified; the tax number: a French business states its registration number (SIREN) on every invoice, art. R123-237 of the Code de commerce, and a small business exempt under art. 293 B of the CGI often has no VAT number that would name it', false)
+on conflict (domain, country, key, valid_from) do nothing;
+-- END GENERATED SEED
+
+-- ── 2. what an invoice still needs ───────────────────────────────────────
 
 -- restates 1217: 8 of 235 lines change
 CREATE OR REPLACE FUNCTION public.invoice_essentials_missing(p_workspace_id uuid, p_member_id uuid, p_parties jsonb, p_vat_totals jsonb)
@@ -122,7 +152,7 @@ begin
     v_missing := array_append(v_missing, 'seller_vat_id'::text);
   end if;
   -- #2356 — § 14 Abs. 4 Nr. 2 UStG / the Spanish NIF.
-  if coalesce((v_gate ->> 'requires_tax_number')::boolean, false) and v_regime <> 'not_subject'
+  if coalesce((v_gate ->> 'requires_tax_number')::boolean, false) and v_regime = 'exempt'
      and btrim(coalesce(v_seller ->> 'vat_id', '')) = ''
      and btrim(coalesce(v_seller ->> 'legal_id', '')) = '' then
     v_missing := array_append(v_missing, 'seller_tax_number'::text);
