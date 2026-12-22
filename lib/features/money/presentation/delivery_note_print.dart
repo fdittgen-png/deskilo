@@ -19,6 +19,7 @@ import 'report_layout_actions.dart';
 import 'widgets/document_handover_lines.dart' show handoverPrintWords;
 
 /// The way of the goods of [delivery] as its note says it, in the language of [l10n].
+@visibleForTesting
 DeliveryNoteCarriage deliveryNoteWords(AppLocalizations l10n, GoodsDelivery delivery) => (
   shipTo: handoverPrintWords(l10n, delivery.handover).address,
   carrier: delivery.carriage.carrier.isEmpty ? '' : l10n.deliveryCarrierLine(delivery.carriage.carrier),
