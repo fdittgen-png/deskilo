@@ -73,8 +73,14 @@ class DemoQuoteDrafting {
   }
 
   /// What the lines of [q] are priced for on [on]: a quote is in the business's currency, and nobody accepted it yet.
-  DemoPricedDocument _priced(String workspaceId, DemoQuote q, DateTime on) =>
-      (workspaceId: workspaceId, memberId: q.subjectId, on: on, currency: null, acceptedOf: (_) => null, inForce: const []);
+  DemoPricedDocument _priced(String workspaceId, DemoQuote q, DateTime on) => (
+    workspaceId: workspaceId,
+    memberId: q.subjectId,
+    on: on,
+    currency: null,
+    acceptedOf: (_) => null,
+    inForce: const [],
+  );
 
   QuoteSaved amend(String workspaceId, String quoteId) {
     final q = _b.find(workspaceId, quoteId);

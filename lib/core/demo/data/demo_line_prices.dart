@@ -122,8 +122,15 @@ typedef DemoPricedDocument = ({
 String? _soldBy(StandaloneLine line) => line.itemId ?? line.serviceId;
 
 /// What of a line its price was given for, the price included: two lines with the same facts were priced alike.
-Object _facts(StandaloneLine l) =>
-    (l.itemId, l.variantId, l.serviceId, l.unitCode, _number(l.unitPrice), l.grossPrice, _number(l.baseQuantity));
+Object _facts(StandaloneLine l) => (
+  l.itemId,
+  l.variantId,
+  l.serviceId,
+  l.unitCode,
+  _number(l.unitPrice),
+  l.grossPrice,
+  _number(l.baseQuantity),
+);
 
 /// [text] as its number, so "45" and "45.00" are the same price as on the server; the text itself when it is none.
 Object _number(String text) => num.tryParse(text) ?? text;
