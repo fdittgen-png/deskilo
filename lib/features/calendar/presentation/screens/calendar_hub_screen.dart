@@ -332,6 +332,16 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       _ => const LoadingView(),
     };
 
+    final viewBar = viewsOn ? _viewBar(alertsOffered) : null;
+    if ((widget.deskAlerts ?? _alerts) && alertsOffered) {
+      // The Alerts view: the switcher stays, the alert feed fills the rest.
+      return Scaffold(
+        body: Column(children: [
+          ?viewBar ?? _backFromAlerts(l10n),
+          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
+        ]),
+      );
+    }
     if (!viewsOn) {
       return Scaffold(
         body: ControlsFeedBody(feed: feed, controls: [
@@ -344,8 +354,6 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         ]),
       );
     }
-    final viewBar = _viewBar(alertsOffered);
-    final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
       Wrap(children: [?widget.agendaFor?.call(_selection.anchor)]),
@@ -355,15 +363,6 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         const CalendarLegend(),
       ],
     ]);
-    if (alerts && alertsOffered) {
-      // The Alerts view: the switcher stays, the alert feed fills the rest.
-      return Scaffold(
-        body: Column(children: [
-          ?viewBar,
-          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
-        ]),
-      );
-    }
     return Scaffold(
       body: CalendarHubBody(feed: feed, controls: [
         const HelpHint(HelpHintId.calendar),
@@ -374,6 +373,18 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       ]),
     );
   }
+
+  /// The way back from the alerts where no view bar offers one; none at the
+  /// desk, whose header does.
+  Widget? _backFromAlerts(AppLocalizations l10n) => widget.deskAlerts != null ? null : Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('calendar-alerts-back'),
+          icon: const Icon(Icons.arrow_back),
+          label: Text(l10n.tabCalendar),
+          onPressed: () => _show(alerts: false),
+        ),
+      );
 
   // ── flag OFF: the plain selector ───────────────────────────────────
   Widget _plainSelector() => CalendarPlainSelector(

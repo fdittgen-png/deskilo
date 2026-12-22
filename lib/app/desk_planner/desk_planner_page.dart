@@ -33,6 +33,7 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/presentation/screens/inbox_screen.dart' show InboxFace;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
 import '../projects_calendar.dart';
@@ -66,9 +67,10 @@ class DeskPlannerPage extends ConsumerWidget {
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
     void go(DeskPlannerAddress next) => context.go(next.location);
+    final alerts = plannerAlertsShown(ref, address);
     DateTime shift(int steps) => shiftDeskAnchor(plannerPeriod(address.view), address.day, steps);
     return ShortcutScope(
-      handlers: {
+      handlers: alerts ? const {} : {
         AppShortcutId.today: () => go(address.copyWith(day: today)),
         AppShortcutId.previousPeriod: () => go(address.copyWith(day: shift(-1))),
         AppShortcutId.nextPeriod: () => go(address.copyWith(day: shift(1))),
@@ -82,7 +84,9 @@ class DeskPlannerPage extends ConsumerWidget {
           children: [
             _Header(address: address, today: today, go: go, boardSwitch: boardSwitch),
             Expanded(
-              child: plannerProjectsShown(ref, address)
+              child: alerts
+                  ? const InboxFace(key: ValueKey('calendar-alerts-view'))
+                  : plannerProjectsShown(ref, address)
                   ? PlannerProjectsBoard(days: plannerShownDays(address, weekStartOf(ref.watch(appFormatProvider))), calendar: calendar)
                   : _Week(address: address, calendar: calendar, workspaceId: workspaceId),
             ),
@@ -107,6 +111,14 @@ class _Header extends ConsumerWidget {
     final format = ref.watch(appFormatProvider);
     final span = deskSpanOf(plannerPeriod(address.view), address.day, weekStartOf(format));
     final last = DateTime(span.to.year, span.to.month, span.to.day - 1);
+    // The alerts have no day and no columns: only what leads back to a board stays beside them.
+    final alerts = plannerAlertsShown(ref, address);
+    final choice = PlannerViewControl(
+      view: address.view,
+      onSelect: (view) => go(address.copyWith(view: view)),
+      alerts: alerts,
+      onAlerts: (shown) => go(address.copyWith(alerts: shown)),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
       child: Wrap(
@@ -115,83 +127,82 @@ class _Header extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           ?boardSwitch,
-          ResourceAgenda(address.day, compact: true),
-          IconButton(
-            key: const ValueKey('planner-prev'),
-            tooltip: l10n.calendarPrevious,
-            icon: const Icon(Icons.chevron_left),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, -1))),
-          ),
-          PeriodButton(
-            day: address.day,
-            onPick: (day) => go(address.copyWith(day: day)),
-            child: Text(
-              switch (plannerPeriod(address.view)) {
-                DeskView.day => format.dates(DateShape.weekdayMonthDay).format(address.day),
-                DeskView.month => format.dates(DateShape.monthYear).format(address.day),
-                DeskView.week =>
-                  '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
-              },
-              key: const ValueKey('planner-period-label'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          IconButton(
-            key: const ValueKey('planner-next'),
-            tooltip: l10n.calendarNext,
-            icon: const Icon(Icons.chevron_right),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, 1))),
-          ),
-          TextButton(
-            key: const ValueKey('planner-today'),
-            onPressed: () => go(address.copyWith(day: today)),
-            child: Text(l10n.calendarToday),
-          ),
-          PlannerViewControl(
-            view: address.view,
-            onSelect: (view) => go(address.copyWith(view: view)),
-          ),
-          if (address.view == PlannerView.day || address.view == PlannerView.week)
-            SegmentedButton<String>(
-              key: deskPlannerColumnsKey,
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: PlanColumnSource.rooms.wire,
-                  icon: const Icon(Icons.meeting_room_outlined),
-                  label: Text(l10n.sessionRoomsTitle),
-                ),
-                ButtonSegment(
-                  value: PlanColumnSource.practitioners.wire,
-                  icon: const Icon(Icons.badge_outlined),
-                  label: Text(l10n.sessionPractitionersTitle),
-                ),
-                // #5012 -- the projects' dated work as its own column, beside the practitioners
-                if (projectsOnCalendar.offered(ref))
-                  ButtonSegment(
-                    value: plannerProjectsColumns,
-                    icon: const Icon(Icons.work_outline),
-                    label: Text(l10n.projectsMenu),
-                  ),
-              ],
-              selected: {if (plannerProjectsShown(ref, address)) plannerProjectsColumns else address.columns.wire},
-              onSelectionChanged: (s) => go(s.first == plannerProjectsColumns
-                  ? address.copyWith(projects: true)
-                  : address.copyWith(columns: PlanColumnSource.of(s.first), projects: false)),
-            ),
-          IconButton(
-            key: const ValueKey('planner-timetable'),
-            tooltip: l10n.sessionTimetableTitle,
-            icon: const Icon(Icons.view_week_outlined),
-            onPressed: () => context.push(Routes.sessionTimetable),
-          ),
-          if (ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewRoster))
+          if (alerts) choice else ...[
+            ResourceAgenda(address.day, compact: true),
             IconButton(
-              key: const ValueKey('planner-roster'),
-              tooltip: '${l10n.sessionRosterTitle} · ${format.calendarDay(address.day)}',
-              icon: const Icon(Icons.fact_check_outlined),
-              onPressed: () => context.push(_rosterOf(address.day)),
+              key: const ValueKey('planner-prev'),
+              tooltip: l10n.calendarPrevious,
+              icon: const Icon(Icons.chevron_left),
+              onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, -1))),
             ),
+            PeriodButton(
+              day: address.day,
+              onPick: (day) => go(address.copyWith(day: day)),
+              child: Text(
+                switch (plannerPeriod(address.view)) {
+                  DeskView.day => format.dates(DateShape.weekdayMonthDay).format(address.day),
+                  DeskView.month => format.dates(DateShape.monthYear).format(address.day),
+                  DeskView.week =>
+                    '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
+                },
+                key: const ValueKey('planner-period-label'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            IconButton(
+              key: const ValueKey('planner-next'),
+              tooltip: l10n.calendarNext,
+              icon: const Icon(Icons.chevron_right),
+              onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, 1))),
+            ),
+            TextButton(
+              key: const ValueKey('planner-today'),
+              onPressed: () => go(address.copyWith(day: today)),
+              child: Text(l10n.calendarToday),
+            ),
+            choice,
+            if (address.view == PlannerView.day || address.view == PlannerView.week)
+              SegmentedButton<String>(
+                key: deskPlannerColumnsKey,
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: PlanColumnSource.rooms.wire,
+                    icon: const Icon(Icons.meeting_room_outlined),
+                    label: Text(l10n.sessionRoomsTitle),
+                  ),
+                  ButtonSegment(
+                    value: PlanColumnSource.practitioners.wire,
+                    icon: const Icon(Icons.badge_outlined),
+                    label: Text(l10n.sessionPractitionersTitle),
+                  ),
+                  // #5012 -- the projects' dated work as its own column, beside the practitioners
+                  if (projectsOnCalendar.offered(ref))
+                    ButtonSegment(
+                      value: plannerProjectsColumns,
+                      icon: const Icon(Icons.work_outline),
+                      label: Text(l10n.projectsMenu),
+                    ),
+                ],
+                selected: {if (plannerProjectsShown(ref, address)) plannerProjectsColumns else address.columns.wire},
+                onSelectionChanged: (s) => go(s.first == plannerProjectsColumns
+                    ? address.copyWith(projects: true)
+                    : address.copyWith(columns: PlanColumnSource.of(s.first), projects: false)),
+              ),
+            IconButton(
+              key: const ValueKey('planner-timetable'),
+              tooltip: l10n.sessionTimetableTitle,
+              icon: const Icon(Icons.view_week_outlined),
+              onPressed: () => context.push(Routes.sessionTimetable),
+            ),
+            if (ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewRoster))
+              IconButton(
+                key: const ValueKey('planner-roster'),
+                tooltip: '${l10n.sessionRosterTitle} · ${format.calendarDay(address.day)}',
+                icon: const Icon(Icons.fact_check_outlined),
+                onPressed: () => context.push(_rosterOf(address.day)),
+              ),
+          ],
         ],
       ),
     );
