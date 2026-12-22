@@ -28,7 +28,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/billing_customer.dart';
 import '../../../money/domain/price_units.dart';
-import '../../../money/domain/rented_floor_refusal.dart';
+import '../../../money/domain/rented_floor_refusal_from_json.dart';
 import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../../money/providers/billing_customer_providers.dart';

@@ -18,6 +18,9 @@ import 'seed/demo_space_seed.dart';
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
 
+/// How far before its end a rental's last day is looked up, as the server does.
+const Duration _lastInstant = Duration(seconds: 1);
+
 /// [_timezone] as the clock the days of a rental are counted on.
 tz.Location get _location => tz.timeZoneDatabase.locations[_timezone] ?? tz.UTC;
 
@@ -53,7 +56,7 @@ void Function(RentalPlace, DateTime, DateTime) _refusalsOf(DemoFixture fixture, 
         officeId: office,
         first: tz.TZDateTime.from(startsAt, _location),
         // the last day is the one the last second falls on: an end at midnight belongs to the day before
-        last: tz.TZDateTime.from(endsAt.subtract(const Duration(seconds: 1)), _location),
+        last: tz.TZDateTime.from(endsAt.subtract(_lastInstant), _location),
       );
     };
 

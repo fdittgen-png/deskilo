@@ -9,7 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/rented_floor_refusal.dart';
+import '../../domain/rented_floor_refusal_from_json.dart';
 import '../../domain/space_rental.dart';
 
 /// The words of [refusal] for a rental of [place] (its name) or its prices; a day it names is written by [format].

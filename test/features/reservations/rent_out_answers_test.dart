@@ -7,6 +7,7 @@ import 'package:deskilo/app/space_rental/place_rate_card.dart';
 import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/app/space_rental/rented_rooms_way.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/time/work_hours.dart';
@@ -42,7 +43,7 @@ class _Rentals extends FakeSpaceRentalRepository {
 
   @override
   Future<RentalQuote?> quote(String workspaceId, RentalPlace place, DateTime from, DateTime to, {PriceUnit? unit}) async {
-    if (down) throw const PostgrestException(message: 'permission denied for function', code: '42501');
+    if (down) throw const PostgrestException(message: 'permission denied for function', code: PgCode.insufficientPrivilege);
     return super.quote(workspaceId, place, from, to, unit: unit);
   }
 }
