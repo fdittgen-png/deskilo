@@ -286,15 +286,7 @@ typedef BankUndoChoice = ({String reason, bool reverseBill, String? paymentId});
 Future<BankUndoChoice?> showBankUndoDialog(BuildContext context, {BankUndoAsk ask = const BankUndoAsk()}) =>
     showAppDialog<BankUndoChoice>(
       context: context,
-      builder: (_) => _BankUndoDialog(
-        ofMatch: ask.ofMatch,
-        takeBack: ask.takeBack,
-        offerBillReversal: ask.offerBillReversal,
-        reopen: ask.reopen,
-        link: ask.link,
-        payments: ask.several?.payments ?? const [],
-        currency: ask.several?.currency ?? '',
-      ),
+      builder: (_) => _BankUndoDialog(ask),
     );
 
 /// What an undo asks about: the words of what is undone, whether the bill's
@@ -308,14 +300,30 @@ class BankUndoAsk {
     this.reopen = false,
     this.link,
     this.several,
+    this.part,
   });
 
+  /// Money in: the words are those of a match, not of a reconciliation.
   final bool ofMatch;
+
+  /// The words of a customer's payment taken back.
   final bool takeBack;
+
+  /// The movement paid a bill: its payment may be reversed too.
   final bool offerBillReversal;
+
+  /// The words of a movement reopened.
   final bool reopen;
+
+  /// The words of a link undone.
   final BankLinkUndo? link;
+
+  /// The payments of a movement that carries several: one is picked.
   final ({List<BankLinePayment> payments, String currency})? several;
+
+  /// What the movement paid on one of its invoices, undone alone: the
+  /// invoice's number and the amount as it is shown.
+  final ({String number, String amount})? part;
 }
 
 /// BK1 -- the undo of a link: a movement detached from a declared payment
@@ -323,34 +331,9 @@ class BankUndoAsk {
 enum BankLinkUndo { detach, refund }
 
 class _BankUndoDialog extends StatefulWidget {
-  const _BankUndoDialog({
-    required this.ofMatch,
-    this.takeBack = false,
-    this.offerBillReversal = false,
-    this.reopen = false,
-    this.link,
-    this.payments = const [],
-    this.currency = '',
-  });
+  const _BankUndoDialog(this.ask);
 
-  /// #5202 -- the payments of a movement that carries several: one is picked, in [currency].
-  final List<BankLinePayment> payments;
-  final String currency;
-
-  /// BK1 -- the words of a link undone.
-  final BankLinkUndo? link;
-
-  /// #5136 L6, L8 -- the words of a movement reopened.
-  final bool reopen;
-
-  /// Money in: the words are those of a match, not of a reconciliation.
-  final bool ofMatch;
-
-  /// #5136 L3 -- the words of a customer's payment taken back.
-  final bool takeBack;
-
-  /// #5136 L5 -- the movement paid a bill: its payment may be reversed too.
-  final bool offerBillReversal;
+  final BankUndoAsk ask;
 
   @override
   State<_BankUndoDialog> createState() => _BankUndoDialogState();
@@ -361,15 +344,17 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
   String? _error;
   bool _reverseBill = false;
 
-  /// #5202 -- the payment undone, when the movement carries several.
-  late String? _payment = widget.payments.length == 1 ? widget.payments.single.id : null;
+  List<BankLinePayment> get _payments => widget.ask.several?.payments ?? const [];
 
-  bool get _several => widget.payments.length > 1;
+  /// #5202 -- the payment undone, when the movement carries several.
+  late String? _payment = _payments.length == 1 ? _payments.single.id : null;
+
+  bool get _several => _payments.length > 1;
 
   /// Whether the bill's payment may be reversed too: the one picked pays a bill.
   bool get _offersBill => _several
-      ? widget.payments.any((p) => p.id == _payment && p.billPayment)
-      : widget.offerBillReversal;
+      ? _payments.any((p) => p.id == _payment && p.billPayment)
+      : widget.ask.offerBillReversal;
 
   @override
   void dispose() {
@@ -382,7 +367,7 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
     if (reason.isEmpty) {
       final l10n = context.l10n;
       setState(
-        () => _error = widget.ofMatch || widget.takeBack || widget.link == BankLinkUndo.detach
+        () => _error = widget.ask.ofMatch || widget.ask.takeBack || widget.ask.link == BankLinkUndo.detach
             ? l10n.bankUnmatchReasonRequired
             : l10n.bankUndoReasonRequired,
       );
@@ -397,28 +382,33 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
   }
 
   /// The title, body and button of what is undone.
-  ({String title, String body, String confirm}) _words(AppLocalizations l10n) => switch (widget) {
-    _BankUndoDialog(link: BankLinkUndo.detach) => (
+  ({String title, String body, String confirm}) _words(AppLocalizations l10n) => switch (widget.ask) {
+    BankUndoAsk(part: (:final number, :final amount)) => (
+      title: l10n.bankUndoPartTitle(amount, number),
+      body: l10n.bankUndoPartBody,
+      confirm: l10n.bankUnmatchConfirm,
+    ),
+    BankUndoAsk(link: BankLinkUndo.detach) => (
       title: l10n.bankDetachTitle,
       body: l10n.bankDetachBody,
       confirm: l10n.bankDetachConfirm,
     ),
-    _BankUndoDialog(link: BankLinkUndo.refund) => (
+    BankUndoAsk(link: BankLinkUndo.refund) => (
       title: l10n.bankUndoTitle,
       body: l10n.bankUndoRefundBody,
       confirm: l10n.bankUndoConfirm,
     ),
-    _BankUndoDialog(reopen: true) => (
+    BankUndoAsk(reopen: true) => (
       title: l10n.bankReopenTitle,
       body: l10n.bankReopenBody,
       confirm: l10n.bankReopenConfirm,
     ),
-    _BankUndoDialog(takeBack: true) => (
+    BankUndoAsk(takeBack: true) => (
       title: l10n.bankTakeBackTitle,
       body: l10n.bankTakeBackBody,
       confirm: l10n.bankRecordedTakeBack,
     ),
-    _BankUndoDialog(ofMatch: true) => (
+    BankUndoAsk(ofMatch: true) => (
       title: l10n.bankUnmatchTitle,
       body: l10n.bankUnmatchBody,
       confirm: l10n.bankUnmatchConfirm,
@@ -448,13 +438,13 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    for (final p in widget.payments)
+                    for (final p in _payments)
                       RadioListTile<String>(
                         key: ValueKey('bank-undo-payment-${p.id}'),
                         value: p.id,
                         contentPadding: EdgeInsets.zero,
                         title: Text([p.payee, if (p.reference.isNotEmpty) p.reference].join(' · ')),
-                        subtitle: Text(appFormatOf(context).moneyIn(widget.currency).formatMinor(p.amountCents)),
+                        subtitle: Text(appFormatOf(context).moneyIn(widget.ask.several!.currency).formatMinor(p.amountCents)),
                       ),
                   ],
                 ),

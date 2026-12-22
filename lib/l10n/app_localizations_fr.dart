@@ -4275,6 +4275,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankUndoConfirm => 'Annuler le rapprochement';
 
   @override
+  String get bankUndoPartBody =>
+      'Seule cette part est annulée : la facture la doit de nouveau, et l\'argent est libre pour une autre facture du même client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return 'Annuler $amount sur $number ?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Annuler ce qui a été payé sur $number';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Pourquoi il est annulé';
 
   @override

@@ -3001,6 +3001,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 **Da sapere**
 
 - Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
+- Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Abbina a una fattura** glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.

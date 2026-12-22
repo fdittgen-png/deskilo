@@ -11254,6 +11254,7 @@ Map<String, _Getter> _part20() => {
   'bankReturnReasonRequired': (l) => l.bankReturnReasonRequired,
   'bankSetAsideKindOwnTransfer': (l) => l.bankSetAsideKindOwnTransfer,
   'bankSetAsideKindPrivate': (l) => l.bankSetAsideKindPrivate,
+  'bankUndoPartBody': (l) => l.bankUndoPartBody,
   'bankUndoWhichPayment': (l) => l.bankUndoWhichPayment,
   'biAreaSaved': (l) => l.biAreaSaved,
   'biBankInflowsTitle': (l) => l.biBankInflowsTitle,

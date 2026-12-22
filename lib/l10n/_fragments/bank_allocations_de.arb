@@ -4,5 +4,8 @@
   "bankLineAllocatedPending": "{allocation}: wartet auf Freigabe",
   "bankAllocationsTitle": "Wohin das Geld ging",
   "bankAllocationsReceived": "{amount} erhalten am {day}",
-  "bankAllocationsElsewhere": "{amount} sind kein Guthaben mehr: Eine spätere Rechnung hat sie abgezogen, oder sie wurden auf einen anderen Kunden übertragen."
+  "bankAllocationsElsewhere": "{amount} sind kein Guthaben mehr: Eine spätere Rechnung hat sie abgezogen, oder sie wurden auf einen anderen Kunden übertragen.",
+  "bankUndoPartTitle": "{amount} auf {number} rückgängig machen?",
+  "bankUndoPartBody": "Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für eine andere Rechnung desselben Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.",
+  "bankUndoPartTooltip": "Zahlung auf {number} rückgängig machen"
 }

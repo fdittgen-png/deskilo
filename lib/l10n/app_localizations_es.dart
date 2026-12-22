@@ -4259,6 +4259,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankUndoConfirm => 'Deshacer';
 
   @override
+  String get bankUndoPartBody =>
+      'Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para otra factura del mismo cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return '¿Deshacer $amount de $number?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Deshacer lo pagado de $number';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Por qué se deshace';
 
   @override
