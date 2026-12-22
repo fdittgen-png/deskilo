@@ -106,7 +106,7 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 **Bon à savoir**
 
 - Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les [Règles de validation](help:user.validation.overview). Alors seulement, il règle votre solde.
-- Tant que votre paiement attend, il indique **En attente de :** avec les noms, et **Retirer** le reprend.
+- Tant que votre paiement attend, il indique **En attente de :** avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose **Décider vous-même**, et la décision est enregistrée comme prise seul.
 - La date de votre paiement ne peut pas être dans le futur. **S’applique à** peut aller jusqu'à un mois plus tard, pour payer d'avance.
 
 **Voir aussi:** [Payer ce que vous devez](help:user.money.payments) · [Les alertes financières](help:user.money.alerts)

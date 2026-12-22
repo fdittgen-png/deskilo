@@ -1303,7 +1303,9 @@ Somebody asked you to confirm something, and you want to answer.
 **Good to know**
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
-- Nobody confirms their own request: it waits for another person, or for the rule's exception ([validation rules](#validation-rules-domain-by-domain)).
+- Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](#validation-rules-domain-by-domain)).
+- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.
+- If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
@@ -1353,7 +1355,8 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 - A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
-- The banner on top applies to every rule: **Nobody validates their own**.
+- The banner on top applies to every rule: **Nobody validates their own**. An owner who is the only person able to decide does so, and it is recorded.
+- Each card says who can decide under it now: **Can decide now:** with the names, or **Only you: you decide your own**. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example "2 approvals, but only 1 person can approve".
 - You need the permission to configure validation policies; owners always have it.
 
 **See also:** [Required validations](#required-validations) · [The role matrix](#the-role-matrix)
@@ -1431,7 +1434,7 @@ For some acts an administrator's approval alone is not enough.
 
 **Audience:** Owner
 
-You run a space on your own and need to be able to settle your own requests.
+Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers **Decide it yourself**.
 
 <p><img src="images/user-validation-owner-self.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -1443,7 +1446,7 @@ You run a space on your own and need to be able to settle your own requests.
 
 **Good to know**
 
-- Off, an owner's own request waits for someone else. On, the owner settles it.
+- Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.
 - This is the owner's exception alone: an administrator never validates their own act.
 - The switch appears when your workspace has the validation chain feature on.
 
@@ -2587,6 +2590,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](#validation-rules-domain-by-domain). Only then does it settle your balance.
+- While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
 **See also:** [Pay what you owe](#pay-what-you-owe) · [Finance alerts](#finance-alerts)
@@ -6436,6 +6440,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A field left empty keeps the tariff.
 - The deal waits for validation before it applies, as described in [Validation rules](#validation-rules-domain-by-domain).
+- While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 
 **See also:** [Fee bands](#fee-bands)

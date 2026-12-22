@@ -1303,7 +1303,9 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Conviene saber**
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
-- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
+- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.
+- Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -1353,7 +1355,8 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 - Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
-- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
+- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.
+- Cada tarjeta dice quién puede decidir ahora: **Pueden decidir ahora:** con los nombres, o **Solo usted: decide lo suyo**. Una regla que pide más personas de las que usted tiene se queda como la escribió, y su tarjeta lo dice, por ejemplo «2 aprobaciones, pero solo 1 persona puede aprobar».
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
 
 **Véase también:** [Validaciones requeridas](#validaciones-requeridas) · [La matriz de roles](#la-matriz-de-roles)
@@ -1431,7 +1434,7 @@ Para algunos actos no basta la aprobación de un administrador.
 
 **Público:** Propietario
 
-Usted dirige un espacio por su cuenta y necesita poder resolver sus propias solicitudes.
+Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece **Decidirlo usted mismo**.
 
 <p><img src="images/user-validation-owner-self.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -1443,7 +1446,7 @@ Usted dirige un espacio por su cuenta y necesita poder resolver sus propias soli
 
 **Conviene saber**
 
-- Desactivado, la solicitud de un propietario espera a otra persona. Activado, el propietario la resuelve.
+- Desactivado, la solicitud de un propietario espera a otra persona, salvo que nadie más pueda decidirla y la regla pida una sola persona: entonces la decide el propietario, y queda registrado. Activado, el propietario la resuelve aunque otra persona pudiera hacerlo.
 - Es una excepción solo del propietario: un administrador nunca valida su propio acto.
 - El interruptor aparece cuando su espacio tiene activada la función de cadena de validación.
 
@@ -2587,6 +2590,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 **Conviene saber**
 
 - Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio). Solo entonces salda su saldo.
+- Mientras su pago espera, dice **A la espera de:** con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece **Decidirlo usted mismo**, y la decisión queda registrada como tomada a solas.
 - La fecha de su pago no puede estar en el futuro. **Se aplica a** puede llegar hasta un mes por adelantado, para pagar con antelación.
 
 **Véase también:** [Pague lo que debe](#pague-lo-que-debe) · [Avisos financieros](#avisos-financieros)
@@ -6436,6 +6440,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Un campo vacío mantiene la tarifa.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio).
+- Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 
 **Véase también:** [Tramos de tarifas](#tramos-de-tarifas)

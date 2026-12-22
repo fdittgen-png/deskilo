@@ -1316,7 +1316,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 
 **Da sapere**
 
-- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario.
+- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
 
@@ -1379,7 +1379,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 **Da sapere**
 
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
-- Un proprietario solo che chiede qualcosa per sé attende qualcun altro: aggiunga un amministratore, oppure attivi **La proprietà può convalidare il proprio** sotto **Convalide concatenate**.
+- Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.
 
 **Risultato** Ogni regola può ricevere risposta da persone che esistono.

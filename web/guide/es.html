@@ -1067,7 +1067,9 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.</li>
-<li>Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla (<a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">reglas de validación</a>).</li>
+<li>Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide (<a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">reglas de validación</a>).</li>
+<li>Su propia solicitud en espera dice qué se propuso y <strong>A la espera de:</strong> con los nombres. Si muestra <strong>Retirar</strong>, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.</li>
+<li>Si usted es el propietario y nadie más puede decidir, la solicitud ofrece <strong>Decidirlo usted mismo</strong>, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.</li>
 <li>Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.</li>
 <li>Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.</li>
 </ul>
@@ -1102,7 +1104,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.</li>
 <li>Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.</li>
-<li>El aviso de la parte superior se aplica a todas las reglas: <strong>Nadie valida lo propio</strong>.</li>
+<li>El aviso de la parte superior se aplica a todas las reglas: <strong>Nadie valida lo propio</strong>. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.</li>
+<li>Cada tarjeta dice quién puede decidir ahora: <strong>Pueden decidir ahora:</strong> con los nombres, o <strong>Solo usted: decide lo suyo</strong>. Una regla que pide más personas de las que usted tiene se queda como la escribió, y su tarjeta lo dice, por ejemplo «2 aprobaciones, pero solo 1 persona puede aprobar».</li>
 <li>Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.validation.required-count">Validaciones requeridas</a> · <a href="#user.roles.matrix">La matriz de roles</a></p>
@@ -1150,7 +1153,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Entonces al menos una de las confirmaciones procede de un propietario, diga lo que diga el número requerido. La tarjeta muestra «y el propietario, siempre».</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.validation.required-count">Validaciones requeridas</a> · <a href="#user.validation.owner-self">Un propietario puede confirmar su propia solicitud</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.es.b8fa17aa9.jpg" alt="Se requiere un propietario"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Se requiere un propietario">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Un propietario puede confirmar su propia solicitud <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Usted dirige un espacio por su cuenta y necesita poder resolver sus propias solicitudes.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.es.b8fa17aa9.jpg" alt="Se requiere un propietario"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Se requiere un propietario">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Un propietario puede confirmar su propia solicitud <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece <strong>Decidirlo usted mismo</strong>.</p>
 
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
@@ -1160,7 +1163,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
-<li>Desactivado, la solicitud de un propietario espera a otra persona. Activado, el propietario la resuelve.</li>
+<li>Desactivado, la solicitud de un propietario espera a otra persona, salvo que nadie más pueda decidirla y la regla pida una sola persona: entonces la decide el propietario, y queda registrado. Activado, el propietario la resuelve aunque otra persona pudiera hacerlo.</li>
 <li>Es una excepción solo del propietario: un administrador nunca valida su propio acto.</li>
 <li>El interruptor aparece cuando su espacio tiene activada la función de cadena de validación.</li>
 </ul>
@@ -1912,6 +1915,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las <a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">Reglas de validación</a>. Solo entonces salda su saldo.</li>
+<li>Mientras su pago espera, dice <strong>A la espera de:</strong> con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece <strong>Decidirlo usted mismo</strong>, y la decisión queda registrada como tomada a solas.</li>
 <li>La fecha de su pago no puede estar en el futuro. <strong>Se aplica a</strong> puede llegar hasta un mes por adelantado, para pagar con antelación.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.payments">Pague lo que debe</a> · <a href="#user.money.alerts">Avisos financieros</a></p>
@@ -4453,6 +4457,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Un campo vacío mantiene la tarifa.</li>
 <li>El acuerdo espera su validación antes de aplicarse, como se explica en las <a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">Reglas de validación</a>.</li>
+<li>Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y <strong>A la espera de:</strong> con los nombres. <strong>Retirar</strong> recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, <strong>Decidirlo usted mismo</strong> la resuelve, y queda registrado.</li>
 <li>Una vez activo, el miembro lo ve en su página de finanzas, con <strong>Quién puede ver esto</strong>. Quienes solo pueden consultar las negociaciones lo ven como <strong>Solo lectura</strong>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.billing.fee-bands">Tramos de tarifas</a></p>

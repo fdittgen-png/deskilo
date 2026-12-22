@@ -1067,7 +1067,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.</li>
-<li>Nobody confirms their own request: it waits for another person, or for the rule's exception (<a href="#user.validation.overview">validation rules</a>).</li>
+<li>Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it (<a href="#user.validation.overview">validation rules</a>).</li>
+<li>Your own waiting request says what was proposed and <strong>Waiting for:</strong> with the names. Where it shows <strong>Withdraw</strong>, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.</li>
+<li>If you are the owner and nobody else can decide, the request offers <strong>Decide it yourself</strong>, and <strong>What needs you</strong> lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.</li>
 <li>After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.</li>
 <li>A row can show progress such as &quot;1/2 validations&quot; when the rule asks for several.</li>
 </ul>
@@ -1102,7 +1104,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.</li>
 <li>Every decision is an event: who decided, when, and on what. Nothing is validated silently.</li>
-<li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>.</li>
+<li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>. An owner who is the only person able to decide does so, and it is recorded.</li>
+<li>Each card says who can decide under it now: <strong>Can decide now:</strong> with the names, or <strong>Only you: you decide your own</strong>. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example &quot;2 approvals, but only 1 person can approve&quot;.</li>
 <li>You need the permission to configure validation policies; owners always have it.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.validation.required-count">Required validations</a> · <a href="#user.roles.matrix">The role matrix</a></p>
@@ -1150,7 +1153,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>At least one of the confirmations then comes from an owner, whatever the required number says. The card shows &quot;and the owner, always&quot;.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.validation.required-count">Required validations</a> · <a href="#user.validation.owner-self">An owner may confirm their own request</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.en.b8fa17aa9.jpg" alt="An owner is required"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: An owner is required">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>An owner may confirm their own request <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You run a space on your own and need to be able to settle your own requests.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.en.b8fa17aa9.jpg" alt="An owner is required"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: An owner is required">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>An owner may confirm their own request <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers <strong>Decide it yourself</strong>.</p>
 
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
@@ -1160,7 +1163,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>Off, an owner's own request waits for someone else. On, the owner settles it.</li>
+<li>Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.</li>
 <li>This is the owner's exception alone: an administrator never validates their own act.</li>
 <li>The switch appears when your workspace has the validation chain feature on.</li>
 </ul>
@@ -1912,6 +1915,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Your payment is not final when you send it. It waits as &quot;pending validation&quot; until the people the workspace has chosen confirm it, as set in <a href="#user.validation.overview">Validation rules</a>. Only then does it settle your balance.</li>
+<li>While your payment waits, it says <strong>Waiting for:</strong> with the names. If you are the owner and nobody else can decide, it offers <strong>Decide it yourself</strong>, and the decision is recorded as taken alone.</li>
 <li>Your payment date cannot be in the future. <strong>Applies to</strong> can reach one month ahead, to pay in advance.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.payments">Pay what you owe</a> · <a href="#user.money.alerts">Finance alerts</a></p>
@@ -4453,6 +4457,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A field left empty keeps the tariff.</li>
 <li>The deal waits for validation before it applies, as described in <a href="#user.validation.overview">Validation rules</a>.</li>
+<li>While a proposed price waits, the member's prices say what was proposed, since when and <strong>Waiting for:</strong> with the names. <strong>Withdraw</strong> takes your own proposal back. If you are the owner and nobody else can decide, <strong>Decide it yourself</strong> settles it, and it is recorded.</li>
 <li>Once active, the member sees it on their money page, with <strong>Who can see this</strong>. People who may only view negotiations see it as <strong>Read only</strong>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.billing.fee-bands">Fee bands</a></p>

@@ -1067,7 +1067,9 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Quand un administrateur fait quelque chose pour vous (réserve une place, enregistre votre paiement), cela reste en attente jusqu'à ce que vous confirmiez. Ce que vous faites pour vous-même n'a jamais besoin de votre propre confirmation.</li>
-<li>Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle (<a href="#r%C3%A8gles-de-validation-domaine-par-domaine">règles de validation</a>).</li>
+<li>Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide (<a href="#r%C3%A8gles-de-validation-domaine-par-domaine">règles de validation</a>).</li>
+<li>Votre propre demande en attente indique ce qui a été proposé et <strong>En attente de :</strong> avec les noms. Si <strong>Retirer</strong> s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation, une dépense ou un paiement se reprend là où vous l'avez fait.</li>
+<li>Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose <strong>Décider vous-même</strong>, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.</li>
 <li>Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.</li>
 <li>Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.</li>
 </ul>
@@ -1102,7 +1104,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les pointages tardifs à un cours, les remplaçants pour une séance, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.</li>
 <li>Chaque décision est un événement : qui a décidé, quand, et sur quoi. Rien n'est validé en silence.</li>
-<li>La bannière du haut s'applique à toutes les règles : <strong>Personne ne valide le sien</strong>.</li>
+<li>La bannière du haut s'applique à toutes les règles : <strong>Personne ne valide le sien</strong>. Un propriétaire qui est la seule personne à pouvoir décider le fait, et c'est enregistré.</li>
+<li>Chaque carte indique qui peut décider maintenant : <strong>Peuvent décider maintenant :</strong> avec les noms, ou <strong>Vous seul : vous décidez des vôtres</strong>. Une règle qui demande plus de personnes que vous n'en avez reste telle que vous l'avez écrite, et sa carte le dit, par exemple « 2 approbations, mais seule 1 personne peut approuver ».</li>
 <li>Vous avez besoin de la permission de configurer les règles de validation ; les propriétaires l'ont toujours.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.validation.required-count">Validations requises</a> · <a href="#la-matrice-des-r%C3%B4les">La matrice des rôles</a></p>
@@ -1150,7 +1153,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Au moins l'une des confirmations vient alors d'un propriétaire, quel que soit le nombre requis. La carte affiche « et le propriétaire, toujours ».</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.validation.required-count">Validations requises</a> · <a href="#un-propri%C3%A9taire-peut-confirmer-sa-propre-demande">Un propriétaire peut confirmer sa propre demande</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.fr.b8fa17aa9.jpg" alt="Un propriétaire est requis"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Un propriétaire est requis">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Un propriétaire peut confirmer sa propre demande <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous gérez seul un espace et devez pouvoir régler vos propres demandes.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.fr.b8fa17aa9.jpg" alt="Un propriétaire est requis"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Un propriétaire est requis">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Un propriétaire peut confirmer sa propre demande <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>D'autres pourraient décider, et vous voulez tout de même, en tant que propriétaire, régler vos propres demandes. Si vous êtes seul dans votre espace, aucun interrupteur n'est nécessaire : la demande propose <strong>Décider vous-même</strong>.</p>
 
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
@@ -1160,7 +1163,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
-<li>Désactivé, la demande d'un propriétaire attend quelqu'un d'autre. Activé, le propriétaire la règle lui-même.</li>
+<li>Désactivé, la demande d'un propriétaire attend quelqu'un d'autre, sauf si personne d'autre ne peut en décider et que la règle demande une seule personne : le propriétaire en décide alors, et c'est enregistré. Activé, le propriétaire la règle lui-même, même quand quelqu'un d'autre le pourrait.</li>
 <li>C'est la seule exception du propriétaire : un administrateur ne valide jamais son propre acte.</li>
 <li>L'interrupteur apparaît lorsque votre espace a activé la fonctionnalité de chaîne de validation.</li>
 </ul>
@@ -1912,6 +1915,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les <a href="#r%C3%A8gles-de-validation-domaine-par-domaine">Règles de validation</a>. Alors seulement, il règle votre solde.</li>
+<li>Tant que votre paiement attend, il indique <strong>En attente de :</strong> avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose <strong>Décider vous-même</strong>, et la décision est enregistrée comme prise seul.</li>
 <li>La date de votre paiement ne peut pas être dans le futur. <strong>S’applique à</strong> peut aller jusqu'à un mois plus tard, pour payer d'avance.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.money.payments">Payer ce que vous devez</a> · <a href="#les-alertes-financi%C3%A8res">Les alertes financières</a></p>
@@ -4453,6 +4457,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Un champ laissé vide conserve le tarif.</li>
 <li>L'accord attend sa validation avant de s'appliquer, comme décrit dans <a href="#r%C3%A8gles-de-validation-domaine-par-domaine">Règles de validation</a>.</li>
+<li>Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et <strong>En attente de :</strong> avec les noms. <strong>Retirer</strong> reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, <strong>Décider vous-même</strong> la règle, et c'est enregistré.</li>
 <li>Une fois actif, le membre le voit sur sa page financière, avec <strong>Qui peut voir ceci</strong>. Les personnes qui peuvent seulement consulter les négociations le voient en <strong>Lecture seule</strong>.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.money.billing.fee-bands">Paliers tarifaires</a></p>

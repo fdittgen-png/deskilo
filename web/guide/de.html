@@ -1067,7 +1067,9 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.</li>
-<li>Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel (<a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a>).</li>
+<li>Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie (<a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a>).</li>
+<li>Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und <strong>Wartet auf:</strong> mit den Namen. Steht dort <strong>Zurückziehen</strong>, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung, eine Ausgabe oder eine Zahlung nehmen Sie dort zurück, wo Sie sie erfasst haben.</li>
+<li>Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage <strong>Selbst entscheiden</strong> an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.</li>
 <li>Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.</li>
 <li>Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.</li>
 </ul>
@@ -1102,7 +1104,8 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, verspätetes Einchecken in einen Kurs, Vertretungen für eine Einheit, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.</li>
 <li>Jede Entscheidung ist ein Ereignis: wer entschieden hat, wann und worüber. Nichts wird stillschweigend validiert.</li>
-<li>Das Banner oben gilt für jede Regel: <strong>Niemand gibt das Eigene frei</strong>.</li>
+<li>Das Banner oben gilt für jede Regel: <strong>Niemand gibt das Eigene frei</strong>. Ein Inhaber, der als Einziger entscheiden kann, tut es, und das wird festgehalten.</li>
+<li>Jede Karte sagt, wer jetzt nach ihr entscheiden kann: <strong>Können jetzt entscheiden:</strong> mit den Namen oder <strong>Nur Sie: Sie entscheiden über Ihr Eigenes</strong>. Eine Regel, die mehr Personen verlangt, als Sie haben, bleibt, wie Sie sie geschrieben haben, und ihre Karte sagt es, zum Beispiel „2 Freigaben, aber nur 1 Person kann freigeben“.</li>
 <li>Sie brauchen die Berechtigung, Validierungsregeln zu konfigurieren; Inhaber haben sie immer.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.validation.required-count">Erforderliche Validierungen</a> · <a href="#user.roles.matrix">Die Rollenmatrix</a></p>
@@ -1150,7 +1153,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <li>Mindestens eine der Bestätigungen kommt dann von einem Inhaber, was auch immer die geforderte Anzahl sagt. Die Karte zeigt „und der Inhaber, immer“.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.validation.required-count">Erforderliche Validierungen</a> · <a href="#ein-inhaber-darf-die-eigene-anfrage-best%C3%A4tigen">Ein Inhaber darf die eigene Anfrage bestätigen</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.de.b8fa17aa9.jpg" alt="Ein Inhaber ist erforderlich"></div><button class="zoom" type="button" aria-label="Screenshot vergrößern: Ein Inhaber ist erforderlich">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Ein Inhaber darf die eigene Anfrage bestätigen <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledigen können.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-validation-owner-required.de.b8fa17aa9.jpg" alt="Ein Inhaber ist erforderlich"></div><button class="zoom" type="button" aria-label="Screenshot vergrößern: Ein Inhaber ist erforderlich">⤢</button></figure></div></article><article class="section" id="user.validation.owner-self" data-roles="owner"><header><h3>Ein Inhaber darf die eigene Anfrage bestätigen <a class="permalink" href="#user.validation.owner-self" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen trotzdem selbst erledigen. Allein in Ihrem Space brauchen Sie keinen Schalter: Die Anfrage bietet <strong>Selbst entscheiden</strong> an.</p>
 
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
@@ -1160,7 +1163,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 </ol>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
-<li>Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen. Ist es an, erledigt der Inhaber sie selbst.</li>
+<li>Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen, außer niemand sonst kann sie entscheiden und die Regel verlangt eine Person: Dann entscheidet der Inhaber, und das wird festgehalten. Ist es an, erledigt der Inhaber sie selbst, auch wenn jemand anderes es könnte.</li>
 <li>Das ist allein die Ausnahme des Inhabers: Ein Administrator validiert nie seine eigene Handlung.</li>
 <li>Der Schalter erscheint, wenn Ihr Workspace die Funktion Validierungskette eingeschaltet hat.</li>
 </ul>
@@ -1912,6 +1915,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Ihre Zahlung ist beim Absenden noch nicht endgültig. Sie wartet als „wartet auf Bestätigung“, bis die vom Workspace bestimmten Personen sie bestätigen, wie in den <a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a> festgelegt. Erst dann begleicht sie Ihren Saldo.</li>
+<li>Solange Ihre Zahlung wartet, steht dort <strong>Wartet auf:</strong> mit den Namen. Sind Sie Inhaber und kann sonst niemand entscheiden, bietet sie <strong>Selbst entscheiden</strong> an, und die Entscheidung wird als allein getroffen festgehalten.</li>
 <li>Ihr Zahlungsdatum darf nicht in der Zukunft liegen. <strong>Gilt für</strong> reicht bis einen Monat voraus, um im Voraus zu bezahlen.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.money.payments">Offenes bezahlen</a> · <a href="#user.money.alerts">Finanzmeldungen</a></p>
@@ -4453,6 +4457,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Ein leer gelassenes Feld behält den Tarif.</li>
 <li>Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter <a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a> beschrieben.</li>
+<li>Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und <strong>Wartet auf:</strong> mit den Namen. <strong>Zurückziehen</strong> nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn <strong>Selbst entscheiden</strong>, und das wird festgehalten.</li>
 <li>Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit <strong>Wer das sehen kann</strong>. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als <strong>Nur lesen</strong>.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#geb%C3%BChrenb%C3%A4nder">Gebührenbänder</a></p>
