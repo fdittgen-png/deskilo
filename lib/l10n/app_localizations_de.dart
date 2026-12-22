@@ -13997,9 +13997,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentCustomerNew => 'Neuer Kunde';
 
   @override
-  String get documentCustomersHeading => 'Kunden';
-
-  @override
   String get documentCustomersNoneFound => 'Niemand gefunden.';
 
   @override

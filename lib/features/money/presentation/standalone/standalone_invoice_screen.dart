@@ -358,6 +358,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
               subjectId: subject,
               locked: _attempt.busy || _attempt.isUnknown,
               // a buyer changed after the check is checked again before it is issued
+              // recorder-key-exempt: its own controls carry the keys of the prefix
               onChanged: _attempt.edited,
             ),
             null => null,

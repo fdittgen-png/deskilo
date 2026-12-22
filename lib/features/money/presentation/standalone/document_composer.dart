@@ -216,6 +216,7 @@ class DocumentComposer extends ConsumerWidget {
       hint: words.customerHint,
       noCustomers: words.noCustomers,
       locked: locked,
+      // recorder-key-exempt: its own controls carry the keys of the prefix
       onChanged: (id) {
         draft.subject = id;
         onChanged();

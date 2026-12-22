@@ -12356,7 +12356,6 @@ const Set<String> uiLabelKeys = {
   'documentBuyerChange',
   'documentBuyerNoAddress',
   'documentCustomerNew',
-  'documentCustomersHeading',
   'documentCustomersNoneFound',
   'documentLanguageFollows',
   'documentLanguageHint',

@@ -18280,10 +18280,6 @@
   "@documentCustomerNew": {
     "description": "Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen."
   },
-  "documentCustomersHeading": "Customers",
-  "@documentCustomersHeading": {
-    "description": "Heading of the billing customers in the list that opens from the customer field of an invoice, quote or order."
-  },
   "documentCustomersNoneFound": "Nobody found.",
   "@documentCustomersNoneFound": {
     "description": "Said in the list of the customer field when nobody matches the search or there is nobody to choose."

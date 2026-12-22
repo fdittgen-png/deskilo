@@ -5,7 +5,6 @@
 // row carries no name of its own.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/domain/workspace_permission.dart';
 import '../domain/billing_customer.dart';
 import 'billing_customer_providers.dart';
 import 'money_workspace_seam.dart';

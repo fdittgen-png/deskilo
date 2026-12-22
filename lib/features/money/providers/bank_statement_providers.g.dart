@@ -249,11 +249,17 @@ final class BankStatementsFamily extends $Family
 }
 
 /// The movements of one statement, in the file's order.
+///
+/// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+/// the repository and keeps the server's own words.
 
 @ProviderFor(bankStatementLines)
 final bankStatementLinesProvider = BankStatementLinesFamily._();
 
 /// The movements of one statement, in the file's order.
+///
+/// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+/// the repository and keeps the server's own words.
 
 final class BankStatementLinesProvider
     extends
@@ -266,6 +272,9 @@ final class BankStatementLinesProvider
         $FutureModifier<List<StoredBankLine>>,
         $FutureProvider<List<StoredBankLine>> {
   /// The movements of one statement, in the file's order.
+  ///
+  /// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+  /// the repository and keeps the server's own words.
   BankStatementLinesProvider._({
     required BankStatementLinesFamily super.from,
     required String super.argument,
@@ -311,9 +320,12 @@ final class BankStatementLinesProvider
 }
 
 String _$bankStatementLinesHash() =>
-    r'6987e9246f2294c38ca5e98e8a6611fa293f0c46';
+    r'2cdaf0b9f9694884a6fc5c1de26f39caa44d771d';
 
 /// The movements of one statement, in the file's order.
+///
+/// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+/// the repository and keeps the server's own words.
 
 final class BankStatementLinesFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<StoredBankLine>>, String> {
@@ -327,6 +339,9 @@ final class BankStatementLinesFamily extends $Family
       );
 
   /// The movements of one statement, in the file's order.
+  ///
+  /// The pages read them here, so a recording hides the people they name here. What imports, matches or reports reads
+  /// the repository and keeps the server's own words.
 
   BankStatementLinesProvider call(String statementId) =>
       BankStatementLinesProvider._(argument: statementId, from: this);

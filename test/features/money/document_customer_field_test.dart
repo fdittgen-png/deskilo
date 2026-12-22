@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -27,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 
 /// The Demo keeps timers running: a few frames are all a tap needs.
 Future<void> settle(WidgetTester tester) async {
@@ -167,6 +169,7 @@ void main() {
     await open(tester, (_) => pages['standalone']!, size: const Size(1440, 4000));
     await tester.tap(key('standalone-customer'));
     await settle(tester);
+    expect(find.byType(DocumentCustomerList), findsOneWidget);
     final customers = tester.getTopLeft(find.text('Customers')).dy;
     final members = tester.getTopLeft(find.text('Members')).dy;
     final row = tester.getTopLeft(key('customer-pick-$plume')).dy;
@@ -182,7 +185,11 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Company').first, 'Maison Neuve');
     await tester.ensureVisible(key('billing-customer-save'));
     await tester.tap(key('billing-customer-save'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await untilRealAndPumped(
+      tester,
+      () => inside('standalone-customer', 'Maison Neuve').evaluate().isNotEmpty,
+      what: 'the new customer in the field',
+    );
     await settle(tester);
     expect(inside('standalone-customer', 'Maison Neuve'), findsOneWidget);
   });

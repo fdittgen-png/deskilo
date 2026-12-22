@@ -39,7 +39,7 @@ Future<Map<String, String>> _namesFrom(
   try {
     return await source(ref, workspaceId);
   } on Object catch (e, st) {
-    TraceLogger.instance.warn('members', 'a source of member names could not be read: $e', stackTrace: st);
+    TraceLogger.instance.warn('members', 'a source of member names could not be read', error: e, stackTrace: st);
     return const {};
   }
 }

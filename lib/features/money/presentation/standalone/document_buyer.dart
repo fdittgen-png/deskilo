@@ -8,11 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/jurisdiction/installed_postal_layouts.dart' show addressLineOf;
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/feature_sheets.dart' show openMemberProfile;
 import '../../../../core/privacy/recording_privacy.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/document_customers.dart';
 import '../../providers/billing_customer_names.dart';
@@ -50,22 +50,6 @@ DocumentCustomers documentCustomers(WidgetRef ref, List<BillingParty> parties, S
         ? (name: recordingName(p.subjectId, p.displayName), town: recordingTown(p.subjectId, p.draft.city))
         : (name: p.displayName, town: p.draft.city),
   );
-}
-
-/// Opens the record [subjectId] is billed from: its billing record [party] for whoever may change it, else the member's
-/// profile. True when a billing record was saved.
-Future<bool> openDocumentCustomer(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required String subjectId,
-  required BillingParty? party,
-}) async {
-  if (party != null && ref.read(mayManageBillingCustomersProvider)) {
-    return await openBillingCustomerEditor(context, ref, workspaceId: workspaceId, existing: party) != null;
-  }
-  await openMemberProfile(context, ref, memberId: subjectId);
-  return false;
 }
 
 /// Name, address and VAT number of the buyer [subjectId], and "Change".
@@ -138,10 +122,14 @@ class DocumentBuyer extends ConsumerWidget {
                   key: ValueKey('$keyPrefix-buyer-address'),
                   style: small,
                 ),
-              if (identity != null && identity.hasError) Text(l10n.readStateFailed, style: small),
+              if (identity != null && identity.hasError)
+                ReadFailureBanner(
+                  error: identity.error!,
+                  onRetry: () => ref.invalidate(buyerIdentityProvider(subjectId)),
+                ),
               if (known && facts.vatId.isNotEmpty)
                 Text(
-                  '${l10n.billingCustomerVatId}: ${facts.vatId}',
+                  l10n.labelWithValue(l10n.billingCustomerVatId, facts.vatId),
                   key: ValueKey('$keyPrefix-buyer-vat'),
                   style: small,
                 ),
@@ -155,13 +143,10 @@ class DocumentBuyer extends ConsumerWidget {
             onPressed: locked
                 ? null
                 : () async {
-                    final saved = await openDocumentCustomer(
-                      context,
+                    final saved = await BillingCustomerFlow(
                       ref,
                       workspaceId: workspaceId,
-                      subjectId: subjectId,
-                      party: party,
-                    );
+                    ).openRecord(context, subjectId: subjectId, party: party);
                     if (saved && context.mounted) onChanged();
                   },
             child: Text(l10n.documentBuyerChange),

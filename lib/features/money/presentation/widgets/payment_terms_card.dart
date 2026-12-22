@@ -18,10 +18,8 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../events/providers/event_providers.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/payment_term_profile.dart';
+import '../../providers/money_workspace_seam.dart';
 import '../../providers/payment_term_profile_providers.dart';
 import '../payment_term_profile_names.dart';
 

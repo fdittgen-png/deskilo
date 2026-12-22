@@ -2996,7 +2996,6 @@ Map<String, _Getter> _part5() => {
   'directoryReservedToday': (l) => l.directoryReservedToday,
   'discoveryFacetAccessibilityLift': (l) => l.discoveryFacetAccessibilityLift,
   'discoveryMapSourceManaged': (l) => l.discoveryMapSourceManaged,
-  'documentCustomersHeading': (l) => l.documentCustomersHeading,
   'documentNoVatExempt': (l) => l.documentNoVatExempt,
   'documentNoVatNotSubject': (l) => l.documentNoVatNotSubject,
   'eInvoiceChannelGapSellerVatId': (l) => l.eInvoiceChannelGapSellerVatId,

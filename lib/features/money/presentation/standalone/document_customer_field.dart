@@ -70,7 +70,7 @@ class DocumentCustomerField extends ConsumerWidget {
     final picked = await showTask<_Pick>(
       context,
       size: TaskSize.short,
-      builder: (_) => _CustomerList(
+      builder: (_) => DocumentCustomerList(
         customers: people.customers,
         members: people.members,
         chosenId: people.chosen?.id,
@@ -78,9 +78,10 @@ class DocumentCustomerField extends ConsumerWidget {
       ),
     );
     if (picked == null || !context.mounted) return;
+    final records = BillingCustomerFlow(ref, workspaceId: workspaceId);
     final chosen = picked.customer;
     if (chosen == null) {
-      final added = await openBillingCustomerEditor(context, ref, workspaceId: workspaceId);
+      final added = await records.edit(context);
       if (added != null && context.mounted) onChanged(added);
       return;
     }
@@ -88,13 +89,7 @@ class DocumentCustomerField extends ConsumerWidget {
     // a buyer without a name cannot be billed: its record opens, where the name is entered
     if (chosen.name.isEmpty) {
       final party = parties.where((p) => p.subjectId == chosen.id).firstOrNull;
-      final saved = await openDocumentCustomer(
-        context,
-        ref,
-        workspaceId: workspaceId,
-        subjectId: chosen.id,
-        party: party,
-      );
+      final saved = await records.openRecord(context, subjectId: chosen.id, party: party);
       if (saved && context.mounted) onRecordChanged();
     }
   }
@@ -141,6 +136,7 @@ class DocumentCustomerField extends ConsumerWidget {
             workspaceId: workspaceId,
             subjectId: chosen.id,
             locked: locked,
+            // recorder-key-exempt: its own controls carry the keys of the prefix
             onChanged: onRecordChanged,
           ),
         ],
@@ -163,6 +159,7 @@ class _FieldFace extends StatelessWidget {
     button: true,
     enabled: onTap != null,
     child: InkWell(
+      // recorder-key-exempt: the field around it carries the key
       onTap: onTap,
       child: InputDecorator(
         isEmpty: text == null,
@@ -187,8 +184,8 @@ class _Pick {
 
 /// The open list: a search from [_searchFrom] entries on, the customers, the members under their own heading, and
 /// "New customer" as the last row, in sight however long the list is.
-class _CustomerList extends StatefulWidget {
-  const _CustomerList({required this.customers, required this.members, required this.chosenId, required this.mayAdd});
+class DocumentCustomerList extends StatefulWidget {
+  const DocumentCustomerList({super.key, required this.customers, required this.members, required this.chosenId, required this.mayAdd});
 
   final List<DocumentCustomer> customers;
   final List<DocumentCustomer> members;
@@ -196,10 +193,10 @@ class _CustomerList extends StatefulWidget {
   final bool mayAdd;
 
   @override
-  State<_CustomerList> createState() => _CustomerListState();
+  State<DocumentCustomerList> createState() => _CustomerListState();
 }
 
-class _CustomerListState extends State<_CustomerList> {
+class _CustomerListState extends State<DocumentCustomerList> {
   final _search = TextEditingController();
 
   @override
@@ -247,7 +244,7 @@ class _CustomerListState extends State<_CustomerList> {
           children: [
             if (widget.customers.length + widget.members.length >= _searchFrom)
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+                padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
                 child: AppTextField(
                   key: const ValueKey('customer-pick-search'),
                   controller: _search,
@@ -263,7 +260,7 @@ class _CustomerListState extends State<_CustomerList> {
               child: ListView(
                 shrinkWrap: true,
                 children: [
-                  if (customers.isNotEmpty) _heading(context, l10n.documentCustomersHeading),
+                  if (customers.isNotEmpty) _heading(context, l10n.invoicingViewCustomers),
                   for (final c in customers) _row(context, c),
                   if (members.isNotEmpty) _heading(context, l10n.documentMembersHeading),
                   for (final c in members) _row(context, c),

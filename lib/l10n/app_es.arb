@@ -7370,7 +7370,6 @@
   "documentBuyerChange": "Cambiar",
   "documentBuyerNoAddress": "Aún sin dirección",
   "documentCustomerNew": "Nuevo cliente",
-  "documentCustomersHeading": "Clientes",
   "documentCustomersNoneFound": "Nadie encontrado.",
   "documentLanguageFollows": "Sigue el idioma de la aplicación",
   "documentLanguageHint": "Los recordatorios, los documentos y los mensajes push se redactan en este idioma. Una vez que elija uno, cambiar el idioma de la aplicación ya no lo modifica.",

@@ -250,7 +250,6 @@
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
   },
   "customerWithoutName": "Client sans nom",
-  "documentCustomersHeading": "Clients",
   "documentMembersHeading": "Membres",
   "documentCustomersNoneFound": "Aucun résultat.",
   "documentCustomerNew": "Nouveau client",

@@ -47,7 +47,7 @@ class _BillingCustomersScreenState
 
   /// Opens the editor of [existing], or of a new customer.
   Future<void> _edit(String workspaceId, BillingParty? existing) =>
-      openBillingCustomerEditor(context, ref, workspaceId: workspaceId, existing: existing);
+      BillingCustomerFlow(ref, workspaceId: workspaceId).edit(context, existing: existing);
 
   @override
   Widget build(BuildContext context) {

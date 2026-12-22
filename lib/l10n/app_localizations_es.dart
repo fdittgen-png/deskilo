@@ -13946,9 +13946,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentCustomerNew => 'Nuevo cliente';
 
   @override
-  String get documentCustomersHeading => 'Clientes';
-
-  @override
   String get documentCustomersNoneFound => 'Nadie encontrado.';
 
   @override

@@ -289,10 +289,6 @@
   "@customerWithoutName": {
     "description": "Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record."
   },
-  "documentCustomersHeading": "Customers",
-  "@documentCustomersHeading": {
-    "description": "Heading of the billing customers in the list that opens from the customer field of an invoice, quote or order."
-  },
   "documentMembersHeading": "Members",
   "@documentMembersHeading": {
     "description": "Heading of the members in the list that opens from the customer field, after the customers."

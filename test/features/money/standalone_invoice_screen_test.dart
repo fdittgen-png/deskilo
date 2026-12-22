@@ -31,6 +31,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 
 /// The Demo keeps timers running, so the screen never idles: a few frames are
 /// all a tap or a typed value needs.
@@ -62,7 +63,8 @@ void main() {
       await container.read(workspaceMembersProvider.future);
       await container.read(memberNamesProvider.future);
       // what the reads above set off comes to rest here: a refresh begun outside the test's clock is not finished by it
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await container.pump();
+      await untilReal(() => !container.read(memberNamesProvider).isLoading, what: 'the names read again');
     });
     addTearDown(container.dispose);
     final router = GoRouter(

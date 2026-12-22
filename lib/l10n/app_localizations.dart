@@ -21138,12 +21138,6 @@ abstract class AppLocalizations {
   /// **'New customer'**
   String get documentCustomerNew;
 
-  /// Heading of the billing customers in the list that opens from the customer field of an invoice, quote or order.
-  ///
-  /// In en, this message translates to:
-  /// **'Customers'**
-  String get documentCustomersHeading;
-
   /// Said in the list of the customer field when nobody matches the search or there is nobody to choose.
   ///
   /// In en, this message translates to:
