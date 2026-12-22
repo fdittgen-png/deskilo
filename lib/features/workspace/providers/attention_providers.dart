@@ -54,6 +54,38 @@ Future<List<Attention>> attention(Ref ref) async {
   return lines;
 }
 
+/// What a page shows of [attentionProvider]: its answer, except while another
+/// business has just been opened.
+///
+/// The list keeps its last lines while it is read again, which is right for
+/// the same business and wrong for another one: the names and the amounts of
+/// the business before would stand under the new one's name. So from a change
+/// of business until the list answers, the pages have no line to show.
+@riverpod
+class ShownAttention extends _$ShownAttention {
+  /// The business the shown lines are of.
+  String? _business;
+
+  /// Whether the new business's own answer is still awaited.
+  bool _waits = false;
+
+  @override
+  AsyncValue<List<Attention>> build() {
+    final business = ref.watch(
+      currentWorkspaceProvider.select((w) => w.value?.id),
+    );
+    final answer = ref.watch(attentionProvider);
+    if (business != _business) {
+      // The first business read is no change: nothing was shown before it.
+      _waits = _business != null;
+      _business = business;
+    }
+    if (_waits && answer.isLoading) return const AsyncLoading();
+    _waits = false;
+    return answer;
+  }
+}
+
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
 ///

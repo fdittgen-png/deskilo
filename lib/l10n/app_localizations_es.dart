@@ -2222,6 +2222,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas de clase pendientes de cobro, $amount',
+      one: '$count plaza de clase pendiente de cobro, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2304,6 +2315,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'bankLines':
           'No se han podido leer los movimientos bancarios por conciliar',
       'vatReturns': 'No se han podido leer las declaraciones de IVA',
+      'openClassPlaces':
+          'No se han podido leer las plazas de clase pendientes de cobro',
       'accountingConnections': 'No se han podido leer las conexiones contables',
       'other': 'No se ha podido leer una parte de esta lista',
     });
@@ -10016,6 +10029,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get classNeedsConsent =>
       'Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.';
+
+  @override
+  String get classPriceBuyPlace => 'Comprar esta plaza';
+
+  @override
+  String get classPriceCovered => 'Cubierta por su bono';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason Esta clase cuesta $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount IVA del $rate incluido';
+  }
+
+  @override
+  String get classPricesUnread =>
+      'No se han podido leer los precios de las clases.';
 
   @override
   String get classPublishInMe => 'Publicar en Mi espacio';

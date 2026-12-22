@@ -102,6 +102,10 @@ enum AttentionAction {
   /// Decide on purchase documents waiting for my approval.
   approvePurchases,
 
+  /// Settle the class places nobody paid for yet; [Attention.count] how many
+  /// and [Attention.owed] what they owe together.
+  settleClassPlaces,
+
   /// Look at the settlement reports a provider sent that were kept for
   /// review.
   reviewSettlements,
@@ -183,6 +187,7 @@ class Attention {
     this.record,
     this.dueOn,
     this.waits = const {},
+    this.owed,
   });
 
   /// A row saying that the source [sourceId] could not be read, with a
@@ -232,6 +237,10 @@ class Attention {
   /// line whose things have no identity another line could share.
   final Map<String, DateTime?> waits;
 
+  /// What the things the line counts owe together, for a line that says a sum
+  /// beside its number; null for every other line.
+  final AttentionSum? owed;
+
   /// The stable identity of this line: its row key, and what tells two
   /// copies of it apart from two different lines.
   AttentionId get id =>
@@ -259,6 +268,7 @@ class Attention {
       record: record,
       dueOn: dueOn,
       waits: left,
+      // owed is left out: it is the sum of all the things, no longer of these
     );
   }
 }
@@ -302,6 +312,9 @@ List<Attention> withoutDoubles(List<Attention> lines) {
 
 /// #4825 -- who a decision is about, its amount (minor units) and its day, read off its event.
 typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
+
+/// An amount a line says, in the minor units of its [currency].
+typedef AttentionSum = ({int minor, String currency});
 
 /// The lines in the order a person should meet them.
 ///

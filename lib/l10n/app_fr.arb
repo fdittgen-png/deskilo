@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours à régler, {amount}} other{{count} places de cours à régler, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} openClassPlaces{Les places de cours à régler n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter} : {value}",
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classPriceBuyPlace": "Acheter cette place",
+  "classPriceCovered": "Couvert par votre carte",
+  "classPriceRefused": "{reason} Ce cours coûte {price}.",
+  "classPriceVat": "{amount} TTC, TVA {rate}",
+  "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",

@@ -2207,6 +2207,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count class places open, $amount',
+      one: '$count class place open, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2285,6 +2296,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'eInvoiceInbox': 'The supplier e-invoices received could not be read',
       'bankLines': 'The bank movements to match could not be read',
       'vatReturns': 'The VAT returns could not be read',
+      'openClassPlaces': 'The class places still open could not be read',
       'accountingConnections': 'The accounting connections could not be read',
       'other': 'A part of this list could not be read',
     });
@@ -9952,6 +9964,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classNeedsConsent =>
       'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
+
+  @override
+  String get classPriceBuyPlace => 'Buy this place';
+
+  @override
+  String get classPriceCovered => 'Covered by your pass';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason This class costs $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount incl. VAT $rate';
+  }
+
+  @override
+  String get classPricesUnread =>
+      'The prices of the classes could not be read.';
 
   @override
   String get classPublishInMe => 'Publish in Me';

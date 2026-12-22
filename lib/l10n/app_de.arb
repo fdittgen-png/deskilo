@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -5242,6 +5243,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classPriceBuyPlace": "Diesen Platz kaufen",
+  "classPriceCovered": "Von Ihrer Karte abgedeckt",
+  "classPriceRefused": "{reason} Dieser Kurs kostet {price}.",
+  "classPriceVat": "{amount} inkl. {rate} MwSt.",
+  "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",

@@ -3289,6 +3289,12 @@ abstract class AppLocalizations {
   /// **'Set up: {area}'**
   String attentionSetUp(String area);
 
+  /// What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class place open, {amount}} other{{count} class places open, {amount}}}'**
+  String attentionSettleClassPlaces(int count, String amount);
+
   /// What needs you: the line for reminders to share by hand
   ///
   /// In en, this message translates to:
@@ -3328,7 +3334,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
 
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
@@ -14965,6 +14971,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
   String get classNeedsConsent;
+
+  /// Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Buy this place'**
+  String get classPriceBuyPlace;
+
+  /// Classes: in place of the price, when a pass or a membership the person holds pays for the class
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by your pass'**
+  String get classPriceCovered;
+
+  /// Classes: a booking refused because nothing pays for it. reason is the refusal as a whole sentence, price arrives formatted, with or without the words for VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} This class costs {price}.'**
+  String classPriceRefused(String reason, String price);
+
+  /// Classes: what a class costs with the VAT inside. amount arrives formatted with its currency, rate formatted with its percent sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT {rate}'**
+  String classPriceVat(String amount, String rate);
+
+  /// Classes: above the list, when the prices could not be read; the classes are still listed and booked
+  ///
+  /// In en, this message translates to:
+  /// **'The prices of the classes could not be read.'**
+  String get classPricesUnread;
 
   /// #4993 the class directory button and title for a business: publish its classes in the person space (Me).
   ///

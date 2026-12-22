@@ -11,6 +11,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../application/session_roster_commands.dart';
+import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/session_roster_providers.dart';
 import 'session_client_picker.dart';
 
@@ -38,7 +39,8 @@ Future<bool> showWalkInSheet(BuildContext context, {required String workspaceId,
           case RosterCommandDone():
             ref
               ..invalidate(sessionRosterProvider)
-              ..invalidate(rosterDayProvider);
+              ..invalidate(rosterDayProvider)
+              ..invalidate(openPlacesProvider);
             if (ref.context.mounted) AppSnack.success(ref.context, l10n.sessionWalkInDone(client.display));
             return null;
           case RosterCommandRefused(:final error):
