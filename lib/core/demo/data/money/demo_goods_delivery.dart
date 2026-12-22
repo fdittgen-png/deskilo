@@ -15,9 +15,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../demo_table.dart';
+import '../demo_document_handover.dart' show demoAddressJson;
 import '../demo_money.dart';
 import '../demo_order_delivery.dart';
-import '../demo_orders_domain.dart' show OrderDelivery;
+import '../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
@@ -29,13 +31,31 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   final DemoInvoiceGoods? Function() _goods;
   final DateTime Function() _now;
 
-  final List<({String sourceId, GoodsDelivery delivery})> _made = [];
+  final _made = DemoTable<({String sourceId, GoodsDelivery delivery})>((m) => m.delivery.id);
 
   /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
   DemoOrderLines orderLines = (_, _) => const [];
 
   /// What an order delivered and what is left, with the stops its next delivery is held to; unset, nothing is stopped.
   OrderDelivery? Function(String workspaceId, String orderId) orderDelivery = (_, _) => null;
+
+  /// How the goods of an order, or of the order an invoice was made from, change hands and where each line goes.
+  ({DocumentHandover handover, Map<String, HandoverAddress> to})? Function(String workspaceId, String id) destinations =
+      (_, _) => null;
+
+  /// Told when the carrier of a delivery of [orderId] was said.
+  void Function(String orderId) onTracked = (_) {};
+
+  /// How the goods of [lines] change hands from the document [id] and the one address they go to, as a delivery keeps it.
+  DocumentHandover _went(String workspaceId, String id, Iterable<String> lines) {
+    final said = destinations(workspaceId, id);
+    if (said == null) return const DocumentHandover();
+    return DocumentHandover.of({
+      DocumentHandover.modeKey: said.handover.modeWord,
+      if (said.to[lines.first] case final to?)
+        DocumentHandover.addressesKey: {'delivery': demoAddressJson(to)},
+    });
+  }
 
   /// What the Demo's seed still delivers; whoever says what is left waits for it.
   Future<void> seeded = Future.value();
@@ -94,7 +114,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     );
   }
 
-  /// #4623 SO5 -- the seed's delivery of [orderId]'s goods on [at]: [quantities] by line description, else all of them.
+  /// #4623 SO5 -- the seed's delivery of [orderId]'s goods on [at]: the [quantities] by line description, or without any all of them.
   Future<DeliveryMade> deliverOrderGoods(
     String workspaceId,
     String orderId, {
@@ -105,7 +125,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     final goods = goodsLinesOfQuote(orderLines(workspaceId, orderId));
     final sent = {
       for (final l in goods)
-        l.lineId: switch (quantities[l.label]) { final part? => ExactQuantity.parse(part), null => l.quantity },
+        if (quantities.isEmpty || quantities.containsKey(l.label))
+          l.lineId: switch (quantities[l.label]) { final part? => ExactQuantity.parse(part), null => l.quantity },
     };
     return _deliverOrder(workspaceId, orderId, sent, requestId: requestId, at: at);
   }
@@ -134,7 +155,15 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     }
     final id = 'demo-delivery-${_made.length + 1}';
     if (sold.isNotEmpty) await _goods()?.sellOnDelivery(id, sold);
-    _made.add((sourceId: orderId, delivery: GoodsDelivery(id: id, deliveredAt: at, lines: Map.of(lines))));
+    _made.add((
+      sourceId: orderId,
+      delivery: GoodsDelivery(
+        id: id,
+        deliveredAt: at,
+        lines: Map.of(lines),
+        handover: _went(workspaceId, orderId, lines.keys),
+      ),
+    ));
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }
 
@@ -149,14 +178,16 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     if (_requests[requestId] case final made?) {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     }
+    final to = destinations(workspaceId, sourceId)?.to ?? const <String, HandoverAddress>{};
     if (source == GoodsDeliverySource.order) {
-      if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines) case final code?) throw _refused(code);
+      if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines, to) case final code?) throw _refused(code);
       return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now());
     }
     final invoice = source == GoodsDeliverySource.invoice
         ? _money.invoices.where((i) => i.id == sourceId && !i.isVoided).firstOrNull
         : null;
     if (invoice == null || lines.isEmpty) throw _refused(DkCode.dkj02);
+    if (demoDeliveryStopped(null, lines, to) case final code?) throw _refused(code);
     final open = deliverableLines(goodsLinesOf(invoice.lines), await deliveries(workspaceId, source, sourceId));
     final sold = <({int n, String itemId, ExactQuantity quantity})>[];
     for (final MapEntry(:key, :value) in lines.entries) {
@@ -172,8 +203,41 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     }
     final id = 'demo-delivery-${_made.length + 1}';
     if (sold.isNotEmpty) await _goods()?.sellOnInvoice(invoice.id, sold);
-    _made.add((sourceId: sourceId, delivery: GoodsDelivery(id: id, deliveredAt: _now(), lines: Map.of(lines))));
+    _made.add((
+      sourceId: sourceId,
+      delivery: GoodsDelivery(
+        id: id,
+        deliveredAt: _now(),
+        lines: Map.of(lines),
+        handover: _went(workspaceId, sourceId, lines.keys),
+      ),
+    ));
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+  }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {
+    final at = _made.indexOfId(deliveryId);
+    if (at < 0) throw _refused(DkCode.dkj09);
+    if (carriage.carrier.length > DeliveryCarriage.carrierMaxLength ||
+        carriage.trackingCode.length > DeliveryCarriage.trackingCodeMaxLength) {
+      throw _refused(DkCode.dkj08);
+    }
+    final (:sourceId, :delivery) = _made[at];
+    final was = delivery.carriage;
+    // as the server: the same said again changes nothing
+    if (was.carrier == carriage.carrier && was.trackingCode == carriage.trackingCode) return;
+    _made[at] = (
+      sourceId: sourceId,
+      delivery: GoodsDelivery(
+        id: delivery.id,
+        deliveredAt: delivery.deliveredAt,
+        lines: delivery.lines,
+        handover: delivery.handover,
+        carriage: carriage,
+      ),
+    );
+    if (destinations(workspaceId, sourceId) != null) onTracked(sourceId);
   }
 
   /// The line's number on [invoice], counted from 1.

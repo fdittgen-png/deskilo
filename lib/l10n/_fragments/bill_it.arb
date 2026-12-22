@@ -193,8 +193,8 @@
     "description": "#669 - SAF-T derived postings"
   },
   "invoiceExportGenericJournal": "Giornale (CSV, per qualsiasi software contabile)",
-  "journalNeedsLocalBook": "Il giornale nasce da una contabilità tenuta qui: configura prima il piano dei conti dell'emittente.",
-  "journalBlocked": "Associa prima questi ruoli nel piano dei conti: {roles}",
+  "journalNeedsLocalBook": "Il registro richiede una contabilità tenuta qui: indichi prima chi la tiene.",
+  "journalBlocked": "Questi tipi di scrittura non hanno ancora un conto: {roles}.",
   "invoiceLineCancelled": "Annullato: {what}",
   "@invoiceLineCancelled": {
     "description": "#3809 invoice line: a charge taken back, followed by what it was (a room and its day)",

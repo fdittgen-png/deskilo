@@ -288,6 +288,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
                   canDeliver: true,
                   sourceNumber: invoice.number,
                   customer: (name: invoice.memberName, address: invoice.memberAddress),
+                  canTrack: MoneyViewData.gates(ref).salesOrdersOn,
                 ),
 
               // #804 — the trail, both directions. A settlement names

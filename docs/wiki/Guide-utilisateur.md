@@ -2922,6 +2922,30 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 
 **Voir aussi:** [Ce que l'espace doit : À payer](#ce-que-lespace-doit--à-payer) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Enregistrer une livraison
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est arrivé et l’avoir en stock.
+
+**Étapes**
+
+1. Ouvrez la commande envoyée et touchez **Enregistrer une réception**.
+2. Si tout est arrivé comme commandé, vérifiez le jour sous **Arrivé le** et touchez **Enregistrer la livraison**. C’est tout.
+3. Sinon, touchez **Quelque chose est différent**. Chaque ligne montre ce qui a été commandé ; saisissez sous **Arrivé** ce qui est arrivé et sous **Refusé** ce que vous en avez refusé, avec la raison.
+4. Pour un autre emplacement, un lot ou un autre coût d’une ligne, touchez **Autre emplacement, lot ou coût**.
+
+**Bon à savoir**
+
+- Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
+- **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
+- **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
+- Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
+- Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
+
+**Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
+
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
 
@@ -3496,6 +3520,8 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 **Livrée.** Quand les marchandises sortent par des livraisons à part, une commande confirmée affiche ses lignes de marchandises avec ce qui reste de chacune ; **Livrer** sort du stock tout ou partie d'une ligne, jamais plus que ce qui reste, et une commande déjà facturée peut encore être livrée. Ce qui a été livré compte sur toute la chaîne : ce que le devis a livré avant la commande, ce que la commande a livré et ce que sa facture a livré sont comptés une seule fois, si bien que rien ne sort deux fois et que la facture ne sort rien. Un devis qui a une commande livre par sa commande. Une commande dont quelque chose a été livré ne s'annule pas : facturez-la, et un avoir ramène ce qui est rendu. Dans la liste, **À livrer** montre les commandes dont des marchandises restent à livrer.
 
 **Comment la marchandise est remise, et où elle va.** Quand les livraisons de marchandises sont activées, un devis et une commande disent comment la marchandise est remise : en l’état, au comptoir, retirée par le client ou livrée à une adresse. Un nouveau document reprend ce que dit **Remise de la marchandise des nouveaux devis et commandes** dans les réglages ; une commande comptoir est remise au comptoir. Pour une livraison, vous choisissez une adresse du client : la sienne ou une adresse enregistrée dans sa fiche. Le document garde cette adresse telle qu’elle était au moment du choix, même si la fiche change ensuite. Une commande de marchandise à livrer n’est confirmée qu’avec une adresse ; la confirmation imprime les deux, et une commande issue d’un devis reprend les deux. Si la marchandise part dans un autre pays que celui du client, la page vous avertit : la TVA reste celle du client, comme l’adresse sur la facture.
+
+**Une ligne qui va ailleurs, le transporteur et son numéro de suivi.** Dans un document livré, chaque ligne de marchandise peut nommer une autre adresse du client sous **Adresse de livraison de cette ligne** ; une ligne qui n’en nomme pas suit le document. Une livraison va à une seule adresse : la fenêtre de livraison groupe donc les lignes par adresse et enregistre une livraison pour chacune. Une livraison garde l’adresse où elle est allée, même si la fiche du client change ensuite. Une fois la marchandise partie, **Transporteur et numéro de suivi** sur la livraison reçoit le nom du transporteur et le numéro, que vous pouvez changer ou vider plus tard ; l’historique de la commande le montre. Le bon de livraison imprime l’adresse, le transporteur et le numéro.
 
 **Livrée en partie ou en entier.** La livraison partielle est autorisée tant que vous ne dites rien d'autre. Interdisez-la pour toute l'entreprise dans les réglages, sous **Livrer les commandes en plusieurs fois**, ou choisissez **Livraison partielle** sur un groupe de clients, un client, une commande ou une de ses lignes : **Autorisée**, **Interdite : livraison complète**, ou hérité. Le niveau le plus proche l'emporte : la ligne avant la commande, la commande avant le client, le client avant son groupe, le groupe avant l'entreprise ; un choix hérité dit d'où il vient, par exemple « Hérité : interdite (groupe de clients) ». Quand une ligne est interdite de livraison partielle, **Livrer** inscrit tout ce qu'il en reste, verrouille la quantité et dit pourquoi. Si seule cette ligne est concernée, vous pouvez la laisser pour une livraison ultérieure ; si c'est la commande elle-même, tout ce qui reste à livrer part ensemble, sauf les lignes qui autorisent les parties. Ce que disent la commande et ses lignes est figé à la confirmation ; ce que disent le client, son groupe et l'entreprise est lu le jour de la livraison. Les clients et les groupes sont réglés par qui gère les clients de facturation.
 
@@ -8263,25 +8289,25 @@ Vous remettez des documents à Pennylane ou à Business Central, et l'autre syst
 **Voir aussi:** [Transferts : le lien numérique vers votre système comptable](#transferts--le-lien-numérique-vers-votre-système-comptable)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Le plan comptable
+### La comptabilité
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture.
+Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voulez les fichiers de l’année avec chaque document.
 
 **Étapes**
 
-1. Ouvrez [Plan comptable](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) sous **Caisse et comptabilité**, ou depuis sa carte de la page **Données de base**. Avec plusieurs sites, choisissez le site dans la barre.
-2. Un site sans comptes propose **Partir du plan proposé** : lisez les comptes et le type d’écriture proposé pour chacun, puis touchez **Ajouter ces comptes**.
-3. Touchez **Ajouter un compte**, ou un compte pour le modifier. Le numéro est à côté du type ; chaque problème est indiqué sous son champ.
-4. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour à partir duquel il vaut (aujourd’hui sauf si vous le changez), puis enregistrez.
+1. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre trois étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
+2. Répondez à **Qui tient votre comptabilité ?** : **Moi, ici** ou **Mon comptable**. L’émetteur, la devise et le début de l’année sont remplis ; **Modifier** les montre. **Moi, ici** ajoute aussi les comptes proposés.
+3. Sous **Comptes**, ajoutez un compte ou touchez-en un pour le modifier. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour où il commence, puis enregistrez.
+4. Sous **Journaux et export**, touchez un fichier. Un fichier impossible à créer dit pourquoi, avec un bouton vers l’étape qui règle le problème.
 
 **Bon à savoir**
 
-- Clients, Produits et Banque sont marqués **Obligatoire** : un livre local ne peut pas démarrer sans eux.
-- Dès qu’un type d’écriture passe par un compte, son numéro, son type et ses écritures restent tels quels. Ajoutez plutôt un nouveau compte et redirigez-y le type d’écriture. Un compte qu’aucun type d’écriture n’utilise peut être supprimé.
-- Une modification vaut à partir de son jour et ne réécrit rien de ce qui a été comptabilisé avant ; les versions précédentes sont listées dans la modification.
-- Si l’ajout du plan proposé s’est arrêté en route, la page propose de le terminer et n’ajoute que ce qui manque.
+- Les comptes s’appliquent dès le début de l’année de votre premier document. S’ils commencent plus tard, la page compte les documents oubliés et propose de les appliquer dès ce jour. Une période clôturée n’est jamais modifiée.
+- Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
+- Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
+- Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Où les registres sont conservés
@@ -8292,7 +8318,7 @@ Certains pays disent où une entreprise conserve ses livres, et vous voulez savo
 
 **Étapes**
 
-1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity) et allez à la section **Livre comptable**.
+1. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) et choisissez **Qui tient les comptes**.
 2. Lisez **Où les registres sont conservés**, à côté des durées de conservation.
 3. Pour une entreprise canadienne dont les registres sont conservés hors du Canada, saisissez **Autorisation de l'ARC de conserver les registres hors du Canada** dans les paramètres de l'espace, sous **Lieu de conservation des registres**.
 

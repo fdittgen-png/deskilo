@@ -10293,7 +10293,7 @@
   "@bookChartEmpty": {
     "description": "#4645 chart of accounts page"
   },
-  "bookChartPageTitle": "Chart of accounts",
+  "bookChartPageTitle": "Books",
   "@bookChartPageTitle": {
     "description": "#4645 chart of accounts page"
   },
@@ -10327,9 +10327,14 @@
       }
     }
   },
-  "bookChartSuggestedIntro": "These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.",
+  "bookChartSuggestedIntro": "These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.",
   "@bookChartSuggestedIntro": {
-    "description": "#4645 chart of accounts page"
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookChartSuggestedNone": "No chart is suggested for this country yet: add the accounts yourself.",
   "@bookChartSuggestedNone": {
@@ -11110,6 +11115,103 @@
   "bookingWalkUpTodayError": "A walk-up check-in must start today.",
   "@bookingWalkUpTodayError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
+  },
+  "booksApplyFrom": "Apply the accounts from {day}",
+  "@booksApplyFrom": {
+    "description": "Page of the books",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksExportYear": "Files for {year}",
+  "@booksExportYear": {
+    "description": "Page of the books",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "booksFacts": "{issuer} · {currency} · the year starts on {day}",
+  "@booksFacts": {
+    "description": "Page of the books",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksFixAccounts": "Complete the accounts",
+  "@booksFixAccounts": {
+    "description": "Page of the books"
+  },
+  "booksFixKeeper": "Say who keeps the books",
+  "@booksFixKeeper": {
+    "description": "Page of the books"
+  },
+  "booksKeeperAccountant": "My accountant does",
+  "@booksKeeperAccountant": {
+    "description": "Page of the books"
+  },
+  "booksKeeperMe": "I do, here",
+  "@booksKeeperMe": {
+    "description": "Page of the books"
+  },
+  "booksLeftOut": "{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}",
+  "@booksLeftOut": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksLinkText": "Who keeps the books, the accounts and the files",
+  "@booksLinkText": {
+    "description": "Page of the books"
+  },
+  "booksNeedAccounts": "Add the accounts first: this country has no complete suggested list.",
+  "@booksNeedAccounts": {
+    "description": "Page of the books"
+  },
+  "booksNoSite": "The books need the address of your business, and none could be read.",
+  "@booksNoSite": {
+    "description": "Page of the books"
+  },
+  "booksQuestion": "Who keeps your books?",
+  "@booksQuestion": {
+    "description": "Page of the books"
+  },
+  "booksStepDone": "Ready",
+  "@booksStepDone": {
+    "description": "Page of the books"
+  },
+  "booksStepExport": "Journals and export",
+  "@booksStepExport": {
+    "description": "Page of the books"
+  },
+  "booksStepKeeper": "Who keeps the books",
+  "@booksStepKeeper": {
+    "description": "Page of the books"
+  },
+  "booksStepNotNeeded": "Not needed",
+  "@booksStepNotNeeded": {
+    "description": "Page of the books"
+  },
+  "booksStepOpen": "To do",
+  "@booksStepOpen": {
+    "description": "Page of the books"
   },
   "bootFailedBody": "The server or this device's secure storage did not answer. Nothing was changed. Close the app and open it again; if it keeps happening, check the network.",
   "@bootFailedBody": {
@@ -15784,6 +15886,20 @@
   "@defaultPeriodTitle": {
     "description": "Shown as the title in settings screen (profile), and 1 other place."
   },
+  "deliveryCarrierField": "Carrier",
+  "@deliveryCarrierField": {
+    "description": "A field: the name of who carries the delivery."
+  },
+  "deliveryCarrierLine": "Carrier: {carrier}",
+  "@deliveryCarrierLine": {
+    "description": "On a delivery and its printed note: who carries it.",
+    "placeholders": {
+      "carrier": {
+        "type": "String",
+        "description": "the name of the carrier"
+      }
+    }
+  },
   "deliveryNoteDeliveredOn": "Delivered on {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -15822,6 +15938,32 @@
   "deliveryNoteLeftLabel": "Left to deliver",
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
+  },
+  "deliveryTrackingField": "Tracking code",
+  "@deliveryTrackingField": {
+    "description": "A field: the carrier’s code to follow the delivery by."
+  },
+  "deliveryTrackingLine": "Tracking code: {code}",
+  "@deliveryTrackingLine": {
+    "description": "On a delivery and its printed note: the code to follow it by.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "description": "the carrier’s code, a reference"
+      }
+    }
+  },
+  "deliveryTrackingNotSaved": "The carrier and the code were not saved. Try again.",
+  "@deliveryTrackingNotSaved": {
+    "description": "Shown when the save failed for a reason the app has no words for."
+  },
+  "deliveryTrackingSaved": "The delivery is updated.",
+  "@deliveryTrackingSaved": {
+    "description": "Shown after the carrier and the code were saved."
+  },
+  "deliveryTrackingTitle": "Carrier and tracking code",
+  "@deliveryTrackingTitle": {
+    "description": "The button on a delivery and the title of its sheet."
   },
   "demoEntryAction": "Explore the demo workspace",
   "@demoEntryAction": {
@@ -26087,6 +26229,10 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Without a delivery address",
+  "@goodsDeliverNoAddress": {
+    "description": "The heading of the lines that say no address, in the delivery sheet."
+  },
   "goodsDeliverNothing": "Type a quantity on at least one line.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -26094,6 +26240,10 @@
   "goodsDeliverQuantity": "Quantity delivered now",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSeveralAddresses": "The lines go to different addresses. Each address gets a delivery of its own.",
+  "@goodsDeliverSeveralAddresses": {
+    "description": "In the delivery sheet, above the lines grouped by address."
   },
   "goodsDeliverSheetTitle": "Deliver goods",
   "@goodsDeliverSheetTitle": {
@@ -26126,6 +26276,18 @@
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
+  "@goodsDeliveryRefusalSeveralAddresses": {
+    "description": "A delivery was refused: its lines go to several addresses."
+  },
+  "goodsDeliveryRefusalTracking": "The carrier’s name or the tracking code is too long, or holds a line break.",
+  "@goodsDeliveryRefusalTracking": {
+    "description": "Saving the carrier was refused."
+  },
+  "goodsDeliveryRefusalUnknownDelivery": "This delivery is no longer there. Open the page again.",
+  "@goodsDeliveryRefusalUnknownDelivery": {
+    "description": "Saving the carrier was refused: the business has no such delivery."
   },
   "goodsDeliveryRow": "{date}: {count, plural, one{1 line} other{{count} lines}}",
   "@goodsDeliveryRow": {
@@ -33204,11 +33366,20 @@
   "@itemKindService": {
     "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
   },
-  "journalBlocked": "Map these roles in the book chart first: {roles}",
+  "journalBlocked": "These kinds of entry have no account yet: {roles}.",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",
     "placeholders": {
       "roles": {
+        "type": "String"
+      }
+    }
+  },
+  "journalBlockedDocuments": "These documents could not be booked: {documents}",
+  "@journalBlockedDocuments": {
+    "description": "Page of the books",
+    "placeholders": {
+      "documents": {
         "type": "String"
       }
     }
@@ -33240,7 +33411,7 @@
       }
     }
   },
-  "journalNeedsLocalBook": "The journal is posted from a local book: set up the issuer's book chart first.",
+  "journalNeedsLocalBook": "The journal needs books kept here: first say who keeps them.",
   "@journalNeedsLocalBook": {
     "description": "Shown as a text in accounting export journal (money)."
   },
@@ -33250,6 +33421,15 @@
     "placeholders": {
       "documents": {
         "type": "String"
+      }
+    }
+  },
+  "journalNothingPosted": "{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}",
+  "@journalNothingPosted": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -33301,6 +33481,18 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "journalWithoutIssuer": "{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}",
+  "@journalWithoutIssuer": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
       }
     }
   },
@@ -35938,6 +36130,28 @@
   "libraryYours": "Your templates",
   "@libraryYours": {
     "description": "Shown as a title in workspace library screen (workspace)."
+  },
+  "lineAddressAsDocument": "Same as the whole document",
+  "@lineAddressAsDocument": {
+    "description": "The choice of a line that has no address of its own."
+  },
+  "lineAddressField": "Delivery address of this line",
+  "@lineAddressField": {
+    "description": "A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to."
+  },
+  "lineAddressLine": "{line} goes to {address}",
+  "@lineAddressLine": {
+    "description": "On the page and the printed confirmation: a line whose goods go to another address than the document’s.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "description": "the description of the line"
+      },
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
   },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
@@ -42704,6 +42918,10 @@
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
   },
+  "orderEventTracked": "Carrier or tracking code of a delivery updated",
+  "@orderEventTracked": {
+    "description": "A step in the history of an order."
+  },
   "orderEventWhenWho": "{when} · {who}",
   "@orderEventWhenWho": {
     "description": "sales orders: history, when an event happened and the person who acted",
@@ -48599,17 +48817,22 @@
   "@purchaseOrderReceive": {
     "description": "#3307 goods receipts"
   },
-  "purchaseOrderReceiveLine": "{description} ({left} to come)",
-  "@purchaseOrderReceiveLine": {
-    "description": "#3307 goods receipts",
+  "purchaseOrderReceiveAccepted": "{accepted} accepted",
+  "@purchaseOrderReceiveAccepted": {
+    "description": "Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg",
     "placeholders": {
-      "description": {
-        "type": "String"
-      },
-      "left": {
+      "accepted": {
         "type": "String"
       }
     }
+  },
+  "purchaseOrderReceiveArrived": "Arrived",
+  "@purchaseOrderReceiveArrived": {
+    "description": "Field: how much of the line arrived, rejected goods included"
+  },
+  "purchaseOrderReceiveDifferent": "Something is different",
+  "@purchaseOrderReceiveDifferent": {
+    "description": "Button that opens the lines of a delivery, to change what arrived"
   },
   "purchaseOrderReceiveNote": "Note (optional)",
   "@purchaseOrderReceiveNote": {
@@ -48619,26 +48842,25 @@
   "@purchaseOrderReceiveNothing": {
     "description": "#3307 goods receipts"
   },
-  "purchaseOrderReceiveRejected": "{description}: rejected",
-  "@purchaseOrderReceiveRejected": {
-    "description": "#4968 purchase controls",
+  "purchaseOrderReceiveOrdered": "{ordered} ordered, {left} to come",
+  "@purchaseOrderReceiveOrdered": {
+    "description": "Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg",
     "placeholders": {
-      "description": {
+      "ordered": {
+        "type": "String"
+      },
+      "left": {
         "type": "String"
       }
     }
   },
-  "purchaseOrderReceiveRejectedIn": "{description}: rejected, in {unit}",
-  "@purchaseOrderReceiveRejectedIn": {
-    "description": "#5226 the field of what a delivery line rejects, with the line's unit",
-    "placeholders": {
-      "description": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
+  "purchaseOrderReceiveRejected": "Rejected",
+  "@purchaseOrderReceiveRejected": {
+    "description": "Field: how much of what arrived was refused at the door"
+  },
+  "purchaseOrderReceiveRejectedTooMany": "More rejected than arrived",
+  "@purchaseOrderReceiveRejectedTooMany": {
+    "description": "Problem under the field Rejected"
   },
   "purchaseOrderReceiveRejectionReason": "Why rejected",
   "@purchaseOrderReceiveRejectionReason": {
@@ -48647,6 +48869,10 @@
   "purchaseOrderReceiveRejectionReasonNeeded": "Say why these goods are rejected",
   "@purchaseOrderReceiveRejectionReasonNeeded": {
     "description": "#4968 purchase controls"
+  },
+  "purchaseOrderReceiveSubmit": "Record the delivery",
+  "@purchaseOrderReceiveSubmit": {
+    "description": "Button that records the delivery of an order as entered"
   },
   "purchaseOrderReceiveTitle": "Delivery of {reference}",
   "@purchaseOrderReceiveTitle": {
@@ -48660,6 +48886,10 @@
   "purchaseOrderReceiveTooMany": "More than what is left of this line",
   "@purchaseOrderReceiveTooMany": {
     "description": "#3307 goods receipts"
+  },
+  "purchaseOrderReceiveUsual": "Everything arrived as ordered",
+  "@purchaseOrderReceiveUsual": {
+    "description": "What the delivery form opens with when no goods go into stock"
   },
   "purchaseOrderReceivedOn": "Arrived on",
   "@purchaseOrderReceivedOn": {
@@ -66155,21 +66385,33 @@
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayAlso": "Also put it away into stock",
+  "stockPutAwayAlso": "Put the goods into stock",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayCheck": "Check",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   },
-  "stockPutAwayCost": "Cost of these goods",
+  "stockPutAwayCost": "What the goods cost, before VAT",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostEntered": "A total I enter",
   "@stockPutAwayCostEntered": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayCostForeign": "The order is in {orderCurrency}: enter the total in {currency}.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayCostOrder": "The order price",
   "@stockPutAwayCostOrder": {
@@ -66191,6 +66433,10 @@
   "stockPutAwayCostUnknown": "Not known",
   "@stockPutAwayCostUnknown": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayDifferent": "Different place, lot or cost",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
   },
   "stockPutAwayDone": "Put away.",
   "@stockPutAwayDone": {
@@ -66220,6 +66466,10 @@
   "stockPutAwayNothing": "Nothing is left to put away.",
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayOwnPlaces": "Each item into its own place",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
   },
   "stockPutAwayPieceProblem": "Piece {piece}: {problem}",
   "@stockPutAwayPieceProblem": {
@@ -66324,9 +66574,28 @@
       }
     }
   },
+  "stockPutAwayUsual": "Everything arrived as ordered · {where, select, one{into {place}} own{each item into its own place} other{choose a place}} · {cost, select, order{at the order's price} other{cost not known}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "stockPutAwayVariant": "Variant",
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayWholePlace": "Place for the whole delivery",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
   },
   "stockQuantityPieces": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
   "@stockQuantityPieces": {

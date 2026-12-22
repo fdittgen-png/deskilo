@@ -10,10 +10,12 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
+import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -78,13 +80,14 @@ Future<({FakeBookProfileRepository books, String ws})> _pump(
       overrides: [
         ...standardTestOverrides(workspace: workspace),
         bookProfileRepositoryProvider.overrideWithValue(books),
+        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2026, 12, 22))),
       ],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
   final context = tester.element(find.byType(Scaffold).first);
-  unawaited(GoRouter.of(context).push('/legal-identity'));
+  unawaited(GoRouter.of(context).push('/money/accounting/chart?step=keeper'));
   await tester.pumpAndSettle();
   return (books: books, ws: ws);
 }
@@ -303,12 +306,10 @@ void main() {
   });
 
   // #4645 -- the accounting book is a task: a title with Close, the fiscal year's start a month and a day it has, the
-  // reason beside a Save that cannot be pressed, and a door to the chart that keeps what was typed.
-  testWidgets('the book is a task with Close; a Save that cannot be pressed says why', (tester) async {
+  // issuer filled in, and a door to the chart that keeps what was typed.
+  testWidgets('the book is a task with Close; the business is already filled in', (tester) async {
     final books = (await _pump(tester)).books;
     await _openBook(tester);
-    expect(find.byKey(const ValueKey('book-save-why')), findsOneWidget, reason: 'no issuer chosen yet');
-    await _pickIssuer(tester, 'Atelier · 111');
     expect(find.byKey(const ValueKey('book-save-why')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('book-close')));
     await _frames(tester);

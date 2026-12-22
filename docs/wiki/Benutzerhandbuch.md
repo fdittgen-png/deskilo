@@ -2922,6 +2922,30 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](#was-der-raum-schuldet-zu-zahlen) · [Lieferantensalden](#lieferantensalden)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Eine Lieferung erfassen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekommen ist, und sie im Lager haben.
+
+**Schritte**
+
+1. Öffnen Sie die gesendete Bestellung und tippen Sie auf **Wareneingang erfassen**.
+2. Kam alles wie bestellt, prüfen Sie den Tag unter **Angekommen am** und tippen Sie auf **Lieferung erfassen**. Das ist alles.
+3. Wenn nicht, tippen Sie auf **Etwas ist anders**. Jede Zeile zeigt, was bestellt wurde; geben Sie unter **Angekommen** ein, was kam, und unter **Abgelehnt**, was Sie davon abgelehnt haben, mit dem Grund.
+4. Für einen anderen Platz, eine Charge oder andere Kosten einer Zeile tippen Sie auf **Anderer Platz, andere Charge oder Kosten**.
+
+**Gut zu wissen**
+
+- Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
+- **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
+- **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
+- Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
+- Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
+
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
 
@@ -3496,6 +3520,8 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
 
 **Wie die Ware übergeben wird und wohin sie geht.** Sind Warenlieferungen eingeschaltet, sagen Angebot und Auftrag, wie die Ware übergeben wird: wie sie steht, an der Theke, zur Abholung durch den Kunden oder als Lieferung an eine Adresse. Ein neues Dokument übernimmt, was in den Einstellungen unter **Übergabe der Ware bei neuen Angeboten und Aufträgen** steht; ein Thekenauftrag wird an der Theke übergeben. Für eine Lieferung wählen Sie eine Adresse des Kunden: seine eigene oder eine aus seinem Datensatz. Das Dokument behält diese Adresse so, wie sie bei der Auswahl war, auch wenn der Datensatz sich später ändert. Ein Auftrag über zu liefernde Ware wird nur mit einer Adresse bestätigt; die Auftragsbestätigung druckt beides, und ein Auftrag aus einem Angebot übernimmt beides. Geht die Ware in ein anderes Land als das des Kunden, warnt die Seite: Die MwSt. bleibt die des Kunden, ebenso die Adresse auf der Rechnung.
+
+**Eine Zeile, die woandershin geht, der Transporteur und seine Sendungsnummer.** In einem Dokument, das geliefert wird, kann jede Warenzeile unter **Lieferadresse dieser Zeile** eine andere Adresse des Kunden nennen; eine Zeile ohne eigene Adresse geht mit dem Dokument. Eine Lieferung geht an eine Adresse, deshalb ordnet das Lieferfenster die Zeilen nach Adresse und erfasst für jede eine Lieferung. Eine Lieferung behält die Adresse, an die sie ging, auch wenn sich der Kundendatensatz später ändert. Ist die Ware unterwegs, nimmt **Transporteur und Sendungsnummer** an der Lieferung den Namen des Transporteurs und die Nummer auf, beides lässt sich später ändern oder leeren; der Verlauf des Auftrags zeigt es. Der Lieferschein druckt die Adresse, den Transporteur und die Nummer.
 
 **In Teilen oder vollständig geliefert.** Teillieferungen sind erlaubt, bis Sie etwas anderes sagen. Sperren Sie sie für das ganze Unternehmen in den Einstellungen unter **Aufträge in Teilen liefern**, oder wählen Sie **Teillieferung** bei einer Kundengruppe, einem Kunden, einem Auftrag oder einer seiner Zeilen: **Erlaubt**, **Gesperrt: nur vollständig** oder übernommen. Die nächstliegende Angabe gilt: die Zeile vor dem Auftrag, der Auftrag vor dem Kunden, der Kunde vor seiner Gruppe, die Gruppe vor dem Unternehmen; eine übernommene Wahl nennt ihre Herkunft, zum Beispiel „Übernommen: gesperrt (Kundengruppe)“. Ist eine Zeile gesperrt, füllt **Liefern** alles ein, was von ihr offen ist, sperrt die Menge und sagt, warum. Ist nur diese Zeile gesperrt, können Sie sie für eine spätere Lieferung zurücklassen; ist der Auftrag selbst gesperrt, geht alles Offene zusammen hinaus, außer den Zeilen, die Teile erlauben. Was beim Auftrag und seinen Zeilen steht, ist mit der Bestätigung fest; was Kunde, Gruppe und Unternehmen sagen, wird am Tag der Lieferung gelesen. Kunden und Gruppen stellt ein, wer die Rechnungskunden verwaltet.
 
@@ -8263,25 +8289,25 @@ Sie liefern Belege an Pennylane oder Business Central, und das andere System mus
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](#übertragungen-die-digitale-verbindung-zu-ihrem-buchhaltungssystem)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Der Kontenplan
+### Die Buchhaltung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie führen die Bücher in DesKilo und möchten die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht, an einer Stelle sehen.
+Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie möchten die Dateien des Jahres mit jedem Beleg darin.
 
 **Schritte**
 
-1. Öffnen Sie [Kontenplan](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über seine Karte auf der Seite **Stammdaten**. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
-2. Ein Standort ohne Konten bietet **Mit dem vorgeschlagenen Kontenplan beginnen**: Lesen Sie die Konten und die Buchungsart, für die jedes vorgeschlagen ist, und tippen Sie dann auf **Diese Konten anlegen**.
-3. Tippen Sie auf **Konto anlegen** oder auf ein Konto, um es zu bearbeiten. Die Nummer steht neben dem Typ; jedes Problem steht unter seinem Feld.
-4. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt (heute, wenn Sie nichts ändern), und speichern.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
+3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
+4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
 
 **Gut zu wissen**
 
-- Kunden, Erlöse und Bank sind als **Erforderlich** markiert: Ohne sie kann ein lokales Buch nicht beginnen.
-- Sobald eine Buchungsart auf ein Konto bucht, bleiben seine Nummer, sein Typ und seine Bebuchbarkeit, wie sie sind. Legen Sie stattdessen ein neues Konto an und richten Sie die Buchungsart darauf aus. Ein Konto, das keine Buchungsart verwendet, kann entfernt werden.
-- Eine Änderung gilt ab ihrem Tag und schreibt nichts um, was vorher gebucht wurde; die früheren Fassungen stehen in der Änderung.
-- Hat das Anlegen des vorgeschlagenen Kontenplans mittendrin aufgehört, bietet die Seite an, es zu vervollständigen, und legt nur an, was fehlt.
+- Die Konten gelten ab dem Beginn des Jahres mit Ihrem ersten Beleg. Beginnen Ihre später, zählt die Seite die ausgelassenen Belege und bietet an, die Konten ab diesem Tag anzuwenden. Eine abgeschlossene Periode wird nie geändert.
+- Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
+- Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
+- Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden
@@ -8292,7 +8318,7 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 
 **Schritte**
 
-1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) und gehen Sie zum Abschnitt **Buchführung**.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) und wählen Sie **Wer die Bücher führt**.
 2. Lesen Sie **Wo die Aufzeichnungen aufbewahrt werden**, neben den Aufbewahrungsfristen.
 3. Für ein kanadisches Unternehmen, dessen Aufzeichnungen außerhalb Kanadas liegen, tragen Sie **CRA-Genehmigung zur Aufbewahrung außerhalb Kanadas** in den Einstellungen des Raums unter **Aufbewahrungsort der Aufzeichnungen** ein.
 

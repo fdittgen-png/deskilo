@@ -39,18 +39,6 @@
   "@purchaseOrderReceivedOn": {
     "description": "#3307 goods receipts"
   },
-  "purchaseOrderReceiveLine": "{description} ({left} to come)",
-  "@purchaseOrderReceiveLine": {
-    "description": "#3307 goods receipts",
-    "placeholders": {
-      "description": {
-        "type": "String"
-      },
-      "left": {
-        "type": "String"
-      }
-    }
-  },
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "@purchaseOrderQuantityInUnit": {
     "description": "#5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word",
@@ -87,5 +75,50 @@
         "type": "String"
       }
     }
+  },
+  "purchaseOrderReceiveSubmit": "Record the delivery",
+  "@purchaseOrderReceiveSubmit": {
+    "description": "Button that records the delivery of an order as entered"
+  },
+  "purchaseOrderReceiveUsual": "Everything arrived as ordered",
+  "@purchaseOrderReceiveUsual": {
+    "description": "What the delivery form opens with when no goods go into stock"
+  },
+  "purchaseOrderReceiveDifferent": "Something is different",
+  "@purchaseOrderReceiveDifferent": {
+    "description": "Button that opens the lines of a delivery, to change what arrived"
+  },
+  "purchaseOrderReceiveOrdered": "{ordered} ordered, {left} to come",
+  "@purchaseOrderReceiveOrdered": {
+    "description": "Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg",
+    "placeholders": {
+      "ordered": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveArrived": "Arrived",
+  "@purchaseOrderReceiveArrived": {
+    "description": "Field: how much of the line arrived, rejected goods included"
+  },
+  "purchaseOrderReceiveRejected": "Rejected",
+  "@purchaseOrderReceiveRejected": {
+    "description": "Field: how much of what arrived was refused at the door"
+  },
+  "purchaseOrderReceiveAccepted": "{accepted} accepted",
+  "@purchaseOrderReceiveAccepted": {
+    "description": "Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg",
+    "placeholders": {
+      "accepted": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectedTooMany": "More rejected than arrived",
+  "@purchaseOrderReceiveRejectedTooMany": {
+    "description": "Problem under the field Rejected"
   }
 }

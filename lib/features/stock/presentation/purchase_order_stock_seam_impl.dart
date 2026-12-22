@@ -24,6 +24,7 @@ import '../domain/put_away_progress.dart';
 import '../domain/stock_receiving.dart';
 import '../providers/stock_providers.dart';
 import 'purchase_order_putaway.dart';
+import 'put_away_form.dart';
 import 'put_away_outcome.dart';
 import 'put_away_sheet.dart';
 import 'stock_document_goods_block.dart';
@@ -116,15 +117,34 @@ class _ReceiptPutAway implements ReceiptPutAway {
   void readAgain() => _readAgain();
 
   @override
-  bool get also => _draft.also;
+  bool get mayBeSaved => _draft.mayBeSaved;
 
   @override
-  List<Widget> buildAlso(BuildContext context, VoidCallback refresh) => _draft.buildAlso(context, refresh);
+  bool takes(Map<int, ExactQuantity> delivered) => _draft.takes(delivered);
 
   @override
-  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered) => !_draft.also
-      ? const {}
-      : {..._draft.validate(l10n), ..._draft.validateAgainst(l10n, delivered)};
+  bool get opensLines => _draft.also && _draft.opened.isNotEmpty;
+
+  @override
+  String? usual(AppLocalizations l10n) => _draft.usual(l10n);
+
+  @override
+  List<Widget> buildSwitch(BuildContext context, VoidCallback refresh, {required bool linesOpen, required bool locked}) =>
+      _draft.buildSwitch(context, refresh, linesOpen: linesOpen, locked: locked);
+
+  @override
+  List<Widget> buildLine(BuildContext context, int lineNo, VoidCallback refresh) => _draft.buildLine(context, lineNo, refresh);
+
+  @override
+  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered) {
+    if (!_draft.takes(delivered)) return const {};
+    final errors = _draft.validate(l10n, delivered: delivered);
+    // a problem in a line that stands closed is shown where it is
+    for (final p in _draft.parts) {
+      if (errors.keys.any((k) => k.startsWith('putaway-${p.line.lineNo}-'))) _draft.opened.add(p.line.lineNo);
+    }
+    return errors;
+  }
 
   @override
   Future<String?> record(

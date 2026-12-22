@@ -11,6 +11,7 @@ import '../../domain/accounting_capability.dart';
 import '../../domain/accounting_format.dart';
 import '../../domain/accounting_targets_saft.dart';
 import '../../domain/book_report.dart';
+import '../accounting_export_refusals.dart';
 
 /// Picks the accounting export (#669).
 ///
@@ -30,6 +31,8 @@ Future<AccountingFormat?> showAccountingExportSheet(
   BuildContext context, {
   required List<AccountingFormat> formats,
   List<String> notices = const [],
+  Map<String, FormatRefusal> refusals = const {},
+  ValueChanged<BookStep>? onFix,
 }) async {
   if (formats.isEmpty) return null;
   final l10n = context.l10n;
@@ -76,7 +79,12 @@ Future<AccountingFormat?> showAccountingExportSheet(
                   ),
                 ),
               for (final format in formats)
-                _FormatTile(format: format, l10n: l10n),
+                AccountingFormatTile(
+                  format: format,
+                  refusal: refusals[format.id],
+                  onFix: onFix,
+                  onChosen: () => Navigator.of(context).pop(format),
+                ),
             ],
           ),
         ),
@@ -85,14 +93,42 @@ Future<AccountingFormat?> showAccountingExportSheet(
   );
 }
 
-class _FormatTile extends StatelessWidget {
-  const _FormatTile({required this.format, required this.l10n});
+/// One format: its name, what the file claims, and, where it cannot be made,
+/// why, with a button to the step that puts it right.
+class AccountingFormatTile extends StatelessWidget {
+  const AccountingFormatTile({
+    super.key,
+    required this.format,
+    required this.onChosen,
+    this.refusal,
+    this.onFix,
+  });
 
   final AccountingFormat format;
-  final AppLocalizations l10n;
+
+  /// Called when a format that can be made is tapped.
+  final VoidCallback onChosen;
+  final FormatRefusal? refusal;
+
+  /// Opens the step that fixes [refusal].
+  final ValueChanged<BookStep>? onFix;
+
+  /// Why the file cannot be made, and the way to the step that fixes it.
+  List<Widget> _refused(AppLocalizations l10n, Color error) => [
+    if (refusal case (:final why, :final step)) ...[
+      Text(why, key: ValueKey('accounting-export-why-${format.id}'), style: TextStyle(color: error)),
+      if (step != null && onFix != null)
+        TextButton(
+          key: ValueKey('accounting-export-fix-${format.id}'),
+          onPressed: () => onFix!(step),
+          child: Text(step == BookStep.keeper ? l10n.booksFixKeeper : l10n.booksFixAccounts),
+        ),
+    ],
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -100,12 +136,13 @@ class _FormatTile extends StatelessWidget {
         key: ValueKey('accounting-export-${format.id}'),
         contentPadding: EdgeInsets.zero,
         leading: Icon(_icon),
-        title: Text(_name),
+        title: Text(accountingFormatName(l10n, format)),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_claimText, style: Theme.of(context).textTheme.bodySmall),
+            ..._refused(l10n, scheme.error),
+            Text(_claimText(l10n), style: Theme.of(context).textTheme.bodySmall),
             // The certification note is NOT folded into the claim line.
             // "This is Portugal's own format" and "this software is not
             // certified in Portugal" are both true, and an owner who
@@ -143,7 +180,8 @@ class _FormatTile extends StatelessWidget {
               ),
           ],
         ),
-        onTap: () => Navigator.of(context).pop(format),
+        enabled: refusal == null,
+        onTap: refusal == null ? onChosen : null,
       ),
     );
   }
@@ -167,11 +205,9 @@ class _FormatTile extends StatelessWidget {
         ExportKind.genericJournal => Icons.description_outlined,
       };
 
-  String get _name => accountingFormatName(l10n, format);
-
   /// What the file claims. Deliberately blunt: this is the sentence that
   /// stops someone filing an accountant's working file as a tax return.
-  String get _claimText => switch (format.claim) {
+  String _claimText(AppLocalizations l10n) => switch (format.claim) {
         FormatClaim.regulatory => l10n.exportClaimRegulatory,
         FormatClaim.exchange => l10n.exportClaimExchange,
         FormatClaim.subset => l10n.exportClaimSubset,

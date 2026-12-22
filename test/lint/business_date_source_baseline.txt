@@ -25,7 +25,6 @@ lib/features/money/presentation/widgets/premises_lease_dialogs.dart: 8
 lib/features/money/presentation/widgets/premises_lease_notice_dialog.dart: 4
 lib/features/money/presentation/widgets/premises_lease_settlement_dialog.dart: 3
 lib/features/money/presentation/widgets/premises_lease_term_dialogs.dart: 2
-lib/features/money/presentation/widgets/purchase_order_receipt_actions.dart: 3
 lib/features/money/presentation/widgets/purchase_payment_dialogs.dart: 2
 lib/features/money/presentation/widgets/purchase_receipt_sheet.dart: 2
 lib/features/money/presentation/widgets/recapitulative_notice.dart: 4

@@ -151,7 +151,6 @@
     "lib/features/money/presentation/widgets/purchase_decision_bar.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/purchase_exchange_rate.dart::showAppDialog>_RateDialog": 1,
     "lib/features/money/presentation/widgets/purchase_order_mail_sheet.dart::showScopedFormSheet>inline": 1,
-    "lib/features/money/presentation/widgets/purchase_order_receipt_actions.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/widgets/purchase_order_record.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/widgets/purchase_order_sheet.dart::showLongTask>inline": 1,
     "lib/features/money/presentation/widgets/purchase_receipt_sheet.dart::showTask>_PurchaseReceiptSheet": 1,

@@ -7,5 +7,5 @@ CREATE OR REPLACE FUNCTION public.document_delivery_address_missing(p_header jso
  SET search_path TO 'public'
 AS $function$
   select coalesce(p_header ->> 'delivery_mode', '') = 'delivered' and p_header #> '{addresses,delivery}' is null
-         and coalesce(p_lines @? '$[*] ? (@.supply == "goods")', false);
+         and coalesce(p_lines @? '$[*] ? (@.supply == "goods" && !exists(@.delivery_address))', false);
 $function$

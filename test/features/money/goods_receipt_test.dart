@@ -293,6 +293,8 @@ void main() {
         find.byKey(const ValueKey('purchase-order-receive-2026-0001')),
       );
       await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('purchase-order-receive-different')));
+      await settle(tester);
       await tester.enterText(
         find.byKey(const ValueKey('purchase-order-receive-line-1')),
         '101',
