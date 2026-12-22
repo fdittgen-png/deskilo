@@ -16,6 +16,9 @@ insert into public.workspaces(id,name,country_code,currency_code,timezone,create
  ('00000000-0000-4000-8000-0000003159b1','IT accepted','IT','EUR','Europe/Rome','00000000-0000-4000-8000-0000003159a1','dev','{"invoicing":true}','{}'),
  ('00000000-0000-4000-8000-0000003159b2','IT not yet','IT','EUR','Europe/Rome','00000000-0000-4000-8000-0000003159a2','dev','{"invoicing":true}','{}'),
  ('00000000-0000-4000-8000-0000003159b3','ES not yet','ES','EUR','Europe/Madrid','00000000-0000-4000-8000-0000003159a3','dev','{"invoicing":true}','{}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in ('00000000-0000-4000-8000-0000003159b1', '00000000-0000-4000-8000-0000003159b2', '00000000-0000-4000-8000-0000003159b3');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status,customer_capacity) values
  ('00000000-0000-4000-8000-0000003159c1','00000000-0000-4000-8000-0000003159b1','00000000-0000-4000-8000-0000003159a1',true,true,'active','business'),
  ('00000000-0000-4000-8000-0000003159c2','00000000-0000-4000-8000-0000003159b2','00000000-0000-4000-8000-0000003159a2',true,true,'active','business'),
@@ -165,6 +168,9 @@ reset datestyle;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags,invoice_legal)
 values ('00000000-0000-4000-8000-0000003159b4','IT late verdict','IT','EUR','Europe/Rome',
         '00000000-0000-4000-8000-0000003159a4','dev','{"invoicing":true}','{}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = '00000000-0000-4000-8000-0000003159b4';
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status,customer_capacity)
 values ('00000000-0000-4000-8000-0000003159c4','00000000-0000-4000-8000-0000003159b4',
         '00000000-0000-4000-8000-0000003159a4',true,true,'active','business');

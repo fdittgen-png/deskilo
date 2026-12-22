@@ -28,6 +28,7 @@ const _moneySources = {
   'bankLines',
   'vatReturns',
   'accountingConnections',
+  'openClassPlaces',
 };
 
 Future<void> _settle(WidgetTester tester) async {

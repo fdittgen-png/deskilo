@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Find company details: the person names the country and the identifier,
-// the registry answers, and the answer goes to the supplier form for
-// review — never straight to a save. Every way the registry can fail
+// Find by VAT number: the person names the country and the identifier,
+// the registry answers, and the answer goes to the form of the customer or
+// the supplier for review — never straight to a save. Every way the registry can fail
 // keeps what was typed on screen and offers the next step: retry when
 // asking again can help, change the input, or go on by hand.
 import 'dart:async';
@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/country_field.dart';
@@ -22,25 +23,26 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/company_lookup.dart';
+import '../../domain/party_prefill.dart';
 import '../../domain/supplier_prefill.dart';
 import '../../providers/company_lookup_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 
 /// What the person decided in the lookup dialog.
-sealed class SupplierLookupOutcome {
-  const SupplierLookupOutcome();
+sealed class PartyLookupOutcome {
+  const PartyLookupOutcome();
 }
 
 /// Fill the form from the registry's answer and review it.
-class SupplierLookupReviewed extends SupplierLookupOutcome {
-  const SupplierLookupReviewed(this.prefill);
+class PartyLookupReviewed extends PartyLookupOutcome {
+  const PartyLookupReviewed(this.prefill);
 
-  final SupplierPrefill prefill;
+  final PartyPrefill prefill;
 }
 
 /// Go on by hand, keeping what was typed.
-class SupplierLookupManual extends SupplierLookupOutcome {
-  const SupplierLookupManual({
+class PartyLookupManual extends PartyLookupOutcome {
+  const PartyLookupManual({
     required this.countryCode,
     required this.identifier,
   });
@@ -50,8 +52,8 @@ class SupplierLookupManual extends SupplierLookupOutcome {
 }
 
 /// Open the supplier that already carries the identifier.
-class SupplierLookupExisting extends SupplierLookupOutcome {
-  const SupplierLookupExisting(this.supplier);
+class PartyLookupExisting extends PartyLookupOutcome {
+  const PartyLookupExisting(this.supplier);
 
   final Supplier supplier;
 }
@@ -74,46 +76,38 @@ String supplierLookupStatusText(
 String supplierLookupProviderName(AppLocalizations l10n, String providerId) =>
     providerId == viesProviderId ? l10n.supplierLookupProviderVies : providerId;
 
-/// Opens the lookup for [workspaceId]; null when cancelled. [existing] is
-/// what the duplicate check reads; [countryCode] and [identifier] start
-/// the fields; [base] is what the form already holds, kept where the
-/// registry returns nothing.
-Future<SupplierLookupOutcome?> showSupplierLookupDialog(
+/// Opens the lookup for [workspaceId]; null when cancelled. [typed] is what
+/// the form already holds: its number and country start the fields, the rest
+/// is kept where the registry returns nothing. [existing] is what the
+/// duplicate check of a supplier reads; a customer has none.
+Future<PartyLookupOutcome?> showPartyLookupDialog(
   BuildContext context, {
   required String workspaceId,
-  required List<Supplier> existing,
-  String countryCode = '',
-  String identifier = '',
-  SupplierDraft base = const SupplierDraft(name: ''),
-}) => showAppDialog<SupplierLookupOutcome>(
+  required PartyValues typed,
+  List<Supplier> existing = const [],
+}) => showAppDialog<PartyLookupOutcome>(
   context: context,
-  builder: (_) => _SupplierLookupDialog(
+  builder: (_) => _PartyLookupDialog(
     workspaceId: workspaceId,
     existing: existing,
-    countryCode: countryCode,
-    identifier: identifier,
-    base: base,
+    typed: typed,
   ),
 );
 
-class _SupplierLookupDialog extends ConsumerStatefulWidget {
-  const _SupplierLookupDialog({
+class _PartyLookupDialog extends ConsumerStatefulWidget {
+  const _PartyLookupDialog({
     required this.workspaceId,
     required this.existing,
-    required this.countryCode,
-    required this.identifier,
-    required this.base,
+    required this.typed,
   });
 
   final String workspaceId;
   final List<Supplier> existing;
-  final String countryCode;
-  final String identifier;
-  final SupplierDraft base;
+  final PartyValues typed;
 
   @override
-  ConsumerState<_SupplierLookupDialog> createState() =>
-      _SupplierLookupDialogState();
+  ConsumerState<_PartyLookupDialog> createState() =>
+      _PartyLookupDialogState();
 }
 
 /// What the dialog says below the fields after an attempt.
@@ -129,14 +123,14 @@ class _Problem {
   final Supplier? existing;
 }
 
-class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
+class _PartyLookupDialogState extends ConsumerState<_PartyLookupDialog> {
   late final FormControllers _fields = FormControllers({
-    'identifier': widget.identifier,
+    'identifier': widget.typed.vatId,
   });
 
   /// What the country lookup holds: a code, or a text that names none.
   late final TextEditingController _countryText = TextEditingController(
-    text: widget.countryCode.trim().toUpperCase(),
+    text: widget.typed.address.country.trim().toUpperCase(),
   );
   bool _busy = false;
   String? _identifierError;
@@ -183,7 +177,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
     }
   }
 
-  SupplierLookupManual _manual() => SupplierLookupManual(
+  PartyLookupManual _manual() => PartyLookupManual(
     countryCode: _country ?? '',
     identifier: _fields.text('identifier'),
   );
@@ -263,12 +257,12 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
     if (!mounted) return;
     if (result.canReview) {
       Navigator.of(context).pop(
-        SupplierLookupReviewed(
+        PartyLookupReviewed(
           prefillFromLookup(
             request: request,
             result: result,
             capability: capability,
-            base: widget.base,
+            base: widget.typed,
           ),
         ),
       );
@@ -319,7 +313,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
               ),
             ),
             const FormGap(),
-            // A supplier is a party anywhere: every country an address may
+            // The other party may be anywhere: every country an address may
             // name is offered, so a country no registry covers can be picked
             // and gets its honest answer.
             CountryField(
@@ -336,7 +330,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
             AppTextField(
               key: const ValueKey('supplier-lookup-identifier'),
               controller: _fields['identifier'],
-              label: l10n.supplierLookupIdentifier,
+              label: l10n.billingCustomerVatId,
               helper: l10n.supplierLookupIdentifierHelp,
               error: _identifierError,
               autofocus: true,
@@ -384,7 +378,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
           TextButton(
             key: const ValueKey('supplier-lookup-open-existing'),
             onPressed: () =>
-                Navigator.of(context).pop(SupplierLookupExisting(existing)),
+                Navigator.of(context).pop(PartyLookupExisting(existing)),
             child: Text(l10n.supplierLookupOpenExisting),
           )
         else

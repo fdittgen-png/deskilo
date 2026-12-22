@@ -1,0 +1,22 @@
+{
+  "eventSoleDecisionPlain": "{actor} ha deciso essendo l'unica persona che poteva: {what}",
+  "requestFigureInstead": "{after} invece di {before}",
+  "requestFigureMonth": "{figure} al mese",
+  "requestFigureHalfDay": "{figure} per ogni mezza giornata in più",
+  "requestFigureShare": "{figure} del tempo pieno",
+  "requestFigureDiscount": "{percent} di sconto",
+  "requestFiguresFrom": "{figures}, dal {date}",
+  "requestSince": "In attesa da: {when}",
+  "requestRuleStuck": "Con la sua regola, al momento nessuno può completarla.",
+  "requestWithdraw": "Ritira",
+  "requestWithdrawTitle": "Ritirare questa richiesta?",
+  "requestWithdrawBody": "Non cambia nulla e nessuno viene più interpellato. Potrà chiederlo di nuovo più tardi.",
+  "requestWithdrawn": "Ritirata: {line}",
+  "requestWithdrawFailed": "Non è stato possibile ritirare la richiesta. Riprovi.",
+  "requestDecideFailed": "Non è stato possibile salvare la Sua decisione. Riprovi.",
+  "requestDecideYourself": "Decidere da sé",
+  "requestDecideYourselfHint": "Nessun altro può decidere questa richiesta. La Sua decisione viene registrata come presa da soli.",
+  "ruleCanDecideNow": "Possono decidere ora: {who}",
+  "ruleOnlyYou": "Solo Lei: decide sul proprio",
+  "decideTogetherNow": "Da ora in poi {who} o Lei decidete l'uno le fatture dell'altro."
+}

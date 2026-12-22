@@ -11,8 +11,16 @@ declare
   v_actor public.members;
 begin
   select i.* into v_invoice from public.session_bookings b join public.invoices i on i.id = b.paid_ref
-   where b.workspace_id = p_workspace_id and b.id = p_booking_id and b.paid_kind = 'invoice'
-     and b.state in ('cancelled', 'no_show') and i.voided_at is null;
+    join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
+    left join public.session_rule_versions r
+      on r.workspace_id = b.workspace_id and r.service_id = s.service_id and r.version = b.rule_version
+   where b.workspace_id = p_workspace_id and b.id = p_booking_id and b.paid_kind = 'invoice' and i.voided_at is null
+     and case b.state
+           when 'cancelled' then b.cancelled_side is distinct from 'person'
+             or (b.cancelled_at < s.starts_at
+                 and (not coalesce(b.cancelled_late, false) or coalesce(r.rules ->> 'late_cost', 'credit') = 'nothing'))
+           when 'no_show' then coalesce(r.rules ->> 'no_show_cost', 'credit') = 'nothing'
+           else false end;
   if v_invoice.id is null or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
     return jsonb_build_object('given_back', false);
   end if;

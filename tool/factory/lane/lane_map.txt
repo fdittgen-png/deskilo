@@ -7,6 +7,8 @@
 lib/app/                  test/app/shell/ MENTIONS
 lib/core/demo/            test/core/demo/
 lib/core/ui/              test/core/ui/
+# 22 Dec: a shared field sits in many forms; the supplier form at larger text and the way back in the setup wizard broke, and only the merge run saw it (#5434).
+lib/core/ui/              test/ux/nested_languages_test.dart test/perf/onboarding_recipes_test.dart
 lib/l10n/_fragments/      FAST
 lib/l10n/                 FAST
 lib/features/task_recorder/ FAST

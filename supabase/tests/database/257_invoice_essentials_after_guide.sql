@@ -11,7 +11,7 @@
 -- (invoice_issue_readiness) finds nothing missing, and create_invoice
 -- issues the member's month under the series' number at French VAT.
 begin;
-select plan(9);
+select plan(11);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000002875'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -42,16 +42,20 @@ select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-00000028
 -- Before the guide: the server refuses, and says why.
 select ok('seller_address' = any(pg_temp.readiness()),
   'before the guide a test invoice is refused, naming the seller address');
+select ok('seller_regime_unconfirmed' = any(pg_temp.readiness()),
+  'and naming the VAT regime nobody confirmed');
 
 -- Legal identity: what the step's Save writes, in one row update.
 update public.workspaces
-   set vat_regime = 'vat_registered', vat_id = 'FR12345678901', legal_id = '123 456 789 00012',
+   set vat_regime = 'vat_registered', vat_regime_confirmed_at = now(), vat_id = 'FR12345678901', legal_id = '123 456 789 00012',
        street = '1 rue du Guide', city = 'Pézenas', postal_code = '34120',
        invoice_legal = coalesce(invoice_legal, '{}'::jsonb)
          || '{"legal_form":"SAS au capital de 1 000 €","registration":"RCS Béziers 123 456 789"}'::jsonb
  where id = '00000000-0000-4000-8000-0000002875b1';
 select ok(not ('seller_address' = any(pg_temp.readiness())),
   'the legal identity answers the seller address');
+select ok(not ('seller_regime_unconfirmed' = any(pg_temp.readiness())),
+  'and its save confirms the regime');
 select ok('vat_rate_unresolved' = any(pg_temp.readiness()),
   'a VAT-registered seller without rates is still refused, naming the rate');
 

@@ -174,50 +174,60 @@ class VatRateRow extends StatelessWidget {
         ),
       ],
     );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          // One line where the room holds the name uncut beside the rest.
-          if (box.maxWidth >= _oneLineMinWidth) {
-            return Row(
-              children: [
-                Expanded(flex: 3, child: name),
-                const SizedBox(width: AppSpacing.sm),
-                percent,
-                if (options.groupsOn) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(flex: 2, child: _groupPicker(l10n)),
-                ],
-                const SizedBox(width: AppSpacing.xs),
-                buttons,
-              ],
-            );
-          }
-          // Otherwise the name has a line of its own; the rate and the
-          // group share the next; the buttons end the block.
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              name,
-              const FormGap.small(),
-              Row(
+    // A screen reader hears which rate a field or a button belongs to: the rate's name, else its place in the list.
+    return ListenableBuilder(
+      listenable: draft.label,
+      builder: (context, row) => Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: l10n.vatRateRowName(draft.label.text.trim().isEmpty ? '${index + 1}' : draft.label.text.trim()),
+        child: row,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // One line where the room holds the name uncut beside the rest.
+            if (box.maxWidth >= _oneLineMinWidth) {
+              return Row(
                 children: [
+                  Expanded(flex: 3, child: name),
+                  const SizedBox(width: AppSpacing.sm),
                   percent,
                   if (options.groupsOn) ...[
                     const SizedBox(width: AppSpacing.sm),
-                    Expanded(child: _groupPicker(l10n)),
-                  ] else ...[
-                    const Spacer(),
-                    buttons,
+                    Expanded(flex: 2, child: _groupPicker(l10n)),
                   ],
+                  const SizedBox(width: AppSpacing.xs),
+                  buttons,
                 ],
-              ),
-              if (options.groupsOn)
-                Align(alignment: AlignmentDirectional.centerEnd, child: buttons),
-            ],
-          );
-        },
+              );
+            }
+            // Otherwise the name has a line of its own; the rate and the
+            // group share the next; the buttons end the block.
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                name,
+                const FormGap.small(),
+                Row(
+                  children: [
+                    percent,
+                    if (options.groupsOn) ...[
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(child: _groupPicker(l10n)),
+                    ] else ...[
+                      const Spacer(),
+                      buttons,
+                    ],
+                  ],
+                ),
+                if (options.groupsOn)
+                  Align(alignment: AlignmentDirectional.centerEnd, child: buttons),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -20,6 +20,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/business_cancel_commands.dart';
 import '../domain/business_cancel.dart';
 import '../domain/session_roster.dart';
+import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/session_roster_providers.dart';
 
 /// The field key of the compensation, under which its problem is reported.
@@ -58,7 +59,8 @@ abstract final class BusinessCancelSheet {
             case BusinessCancelDone(:final answer):
               ref
                 ..invalidate(sessionRosterProvider)
-                ..invalidate(rosterDayProvider);
+                ..invalidate(rosterDayProvider)
+                ..invalidate(openPlacesProvider);
               if (ref.context.mounted) {
                 AppSnack.success(
                   ref.context,

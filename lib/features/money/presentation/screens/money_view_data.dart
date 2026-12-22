@@ -25,6 +25,7 @@ import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
 import '../../domain/purchase.dart' show purchaseManagePermission;
+import '../../domain/seller_address.dart' show StoredSeller, storedSellerOf;
 import '../../domain/statement.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../providers/money_providers.dart';
@@ -122,6 +123,10 @@ class MoneyViewData {
     permissionNames: purchasePermissionNames(ref),
   );
 
+  /// The country a new customer or supplier starts in: the business's own, or '' while it is not read. For a button that
+  /// opens the form; nothing is watched.
+  static String homeCountry(WidgetRef ref) => ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
+
   final Workspace? workspace;
   final Member? member;
   final AsyncValue<Statement?> statementAsync;
@@ -141,6 +146,20 @@ class MoneyViewData {
   /// #4643 -- the rights a money page asks, by their enum behind one door.
   static bool mayIssueInvoices(WidgetRef ref) => ref.watch(mayIssueInvoicesProvider);
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
+
+  /// Whether the person may change the legal identity: the right its page asks at the door.
+  static bool mayChangeLegalIdentity(WidgetRef ref) => ref.watch(mayChangeLegalIdentityProvider);
+
+  /// The active business as a seller, read once where a form opens; null while no workspace is loaded.
+  static StoredSeller? storedSeller(WidgetRef ref) {
+    final workspace = ref.read(currentWorkspaceProvider).value;
+    return workspace == null ? null : storedSellerOf(workspace);
+  }
+
+  /// Reads again what a saved legal identity changed: the business and its VAT rates.
+  static void legalIdentitySaved(WidgetRef ref) => ref
+    ..invalidate(myWorkspacesProvider)
+    ..invalidate(vatRatesProvider);
 
   static Set<String> purchasePermissionNames(WidgetRef ref) => {
     for (final permission in ref.watch(myPermissionsProvider)) permission.wireName,
@@ -218,6 +237,11 @@ class MoneyViewData {
   /// #2863 — the supplier form may ask a company registry: the same
   /// verification VIES gives a member's VAT number.
   bool get supplierLookupOn => _on(WorkspaceFeature.viesVerification);
+
+  /// Whether a customer's form may ask the same registry. The server answers for a business that has suppliers, to who
+  /// holds `manageBilling`; managing the customers alone is not enough, so the form says no before the server does.
+  bool get customerLookupOn =>
+      supplierLookupOn && _on(WorkspaceFeature.supplyExpenses) && permissionNames.contains('manageBilling');
 
   /// #4518 — the suppliers' contacts, their roles and the terms agreed with each supplier.
   bool get supplierContactsOn => _on(WorkspaceFeature.supplierContacts);

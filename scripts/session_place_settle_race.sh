@@ -33,6 +33,8 @@ values ('$ws', 'Settle race', 'FR', 'EUR', 'Europe/Paris', '$owner',
         '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true}',
         '{"member": ["makeReservations"]}', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau',
         'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas', 'fr');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = '$ws';
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   ('$boss', '$ws', '$owner', true, true, 'active', '2026-01-01'), ('$person', '$ws', '$login', false, false, 'active', '2026-01-01');
 update public.profiles set display_name = 'Person', street = '1 rue X', postal_code = '75001', city = 'Paris', country_code = 'FR'

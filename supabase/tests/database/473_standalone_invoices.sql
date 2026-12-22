@@ -28,6 +28,9 @@ values (pg_temp.u(101), 'Standalone 4165', 'FR', 'EUR', 'Europe/Paris', pg_temp.
        (pg_temp.u(102), 'Other 4165', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4), '{"invoicing": true, "standaloneInvoicing": true}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
        (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
@@ -197,6 +200,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 select pg_temp.u(n), 'Cur ' || c, 'FR', c, 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true}',
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'
   from (values (103, 'JPY'), (104, 'KWD')) v(n, c);
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where vat_regime_confirmed_at is null;
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(213), pg_temp.u(103), pg_temp.u(1), true, true, 'active', '2026-01-01'),
        (pg_temp.u(214), pg_temp.u(104), pg_temp.u(1), true, true, 'active', '2026-01-01'),

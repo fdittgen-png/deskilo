@@ -28,8 +28,10 @@ import '../../../l10n/app_localizations.dart';
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart';
+import '../providers/class_price_providers.dart' show classPricesProvider;
 import '../providers/session_booking_providers.dart';
 import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
+import 'class_unpaid_booking.dart';
 import 'session_join_request_acts.dart';
 
 /// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
@@ -128,7 +130,10 @@ class SessionActs {
     SessionActKind.ask => JoinRequestActs.ask(context, workspaceId: workspaceId, memberId: memberId, session: session),
     SessionActKind.withdraw => JoinRequestActs.withdraw(context, ref, workspaceId: workspaceId, memberId: memberId,
         request: request!, spoken: spoken),
-    _ => _run(() => ref.read(sessionBookingCommandsProvider).book(workspaceId, sessionId: session.id, memberId: memberId)),
+    _ => _run(
+      () => ref.read(sessionBookingCommandsProvider).book(workspaceId, sessionId: session.id, memberId: memberId),
+      booked: session,
+    ),
   };
 
   /// #4816 -- asked first: a late cancellation says what it may cost, an in-time one which class it frees, leaving the
@@ -166,7 +171,9 @@ class SessionActs {
     await _run(() => ref.read(sessionBookingCommandsProvider).cancel(workspaceId, bookingId: booking.id));
   }
 
-  Future<void> _run(Future<SessionCommandOutcome> Function() send) async {
+  /// Sends the command and says its outcome; a refused booking of [booked] that nothing pays for also says what the class
+  /// costs and how to buy the place.
+  Future<void> _run(Future<SessionCommandOutcome> Function() send, {BookableSession? booked}) async {
     final outcome = await send();
     if (!context.mounted) return;
     final l10n = context.l10n;
@@ -174,12 +181,16 @@ class SessionActs {
       case SessionCommandDone(:final answer):
         ref
           ..invalidate(upcomingSessionsProvider(workspaceId))
-          ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)));
+          ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)))
+          // a place taken or given back changes what the person's passes still cover
+          ..invalidate(classPricesProvider(workspaceId));
         AppSnack.success(context, switch (answer.state) {
           SessionBookingState.waiting => sessionWaitingText(l10n, answer.waitingPosition, joined: true),
           SessionBookingState.cancelled => answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
           _ => l10n.sessionBookingBooked,
         });
+      case SessionCommandRefused(:final error) when booked != null && UnpaidBooking.refuses(error):
+        await UnpaidBooking(context, ref, workspaceId: workspaceId, session: booked).say(error);
       case SessionCommandRefused(:final error):
         AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed);
       case SessionCommandLost():
@@ -189,7 +200,7 @@ class SessionActs {
           action: SnackBarAction(
             key: const ValueKey('session-send-again'),
             label: l10n.sessionBookingSendAgain,
-            onPressed: () => _run(send),
+            onPressed: () => _run(send, booked: booked),
           ),
         );
     }

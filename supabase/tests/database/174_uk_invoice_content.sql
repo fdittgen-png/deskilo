@@ -16,6 +16,9 @@ insert into public.workspaces(id,name,country_code,currency_code,timezone,create
   '{"invoicing":true}', '{}'),
  ('00000000-0000-4000-8000-0000002359b2','UK in euros','GB','EUR','Europe/London','00000000-0000-4000-8000-0000002359a1','dev',
   '{"invoicing":true}', '{}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in ('00000000-0000-4000-8000-0000002359b1', '00000000-0000-4000-8000-0000002359b2');
 insert into public.vat_rates(workspace_id,label,percent,is_default) values
  ('00000000-0000-4000-8000-0000002359b1','Standard',20,true),
  ('00000000-0000-4000-8000-0000002359b2','Standard',20,true);

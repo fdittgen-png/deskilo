@@ -55,11 +55,12 @@ class _BillingCustomersScreenState
     final saved = await showBillingCustomerSheet(
       context,
       commands: commands,
-      workspaceId: workspaceId,
+      business: (id: workspaceId, country: gates.workspace?.countryCode ?? ''),
       existing: existing,
       // how the customer usually pays: only an order reads it
       may: (
         capacity: canSetCapacity,
+        vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
         partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
         groups: groups,

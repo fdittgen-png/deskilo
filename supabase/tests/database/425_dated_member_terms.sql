@@ -38,6 +38,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
                                street, city, postal_code, vat_regime, vat_id, legal_id, feature_flags)
 values (pg_temp.u(101), 'Terms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
         '1 Synthetic Street', 'Capital', '1000', 'vat_registered', 'FR123456789', 'REG-FR', '{"invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "usageInvoices": true, "priceNegotiations": true}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = pg_temp.u(101);
 insert into public.vat_rates (workspace_id, label, percent, is_default)
 values (pg_temp.u(101), 'Synthetic standard', 20, true);
 -- 201 the owner; 202 a member with an account; 203-246 members with accounts
@@ -575,6 +578,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 values (pg_temp.u(102), 'Other', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(2)),
        (pg_temp.u(103), 'East', 'FR', 'EUR', 'Pacific/Kiritimati', pg_temp.u(1)),
        (pg_temp.u(104), 'West', 'FR', 'EUR', 'Pacific/Pago_Pago', pg_temp.u(1));
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (pg_temp.u(102), pg_temp.u(103), pg_temp.u(104));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, subscription_pct, overage_policy, joined_at)
 values (pg_temp.u(300), pg_temp.u(102), pg_temp.u(2), true, true, 'active', 100, 'blocked', now() - interval '2 years'),
        (pg_temp.u(400), pg_temp.u(103), pg_temp.u(1), true, true, 'active', 100, 'blocked', now() - interval '2 years'),

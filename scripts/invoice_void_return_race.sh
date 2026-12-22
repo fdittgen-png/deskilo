@@ -42,7 +42,7 @@ commit;
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
          || '{"invoicing": true, "standaloneInvoicing": true, "services": true, "stockManagement": true, "stockReturns": true}',
-       vat_regime = 'vat_registered', vat_id = 'FR40303265045', legal_id = '30326504500014',
+       vat_regime = 'vat_registered', vat_regime_confirmed_at = now(), vat_id = 'FR40303265045', legal_id = '30326504500014',
        street = '4 avenue de Castelnau', city = 'Pézenas', postal_code = '34120', address = '4 avenue de Castelnau, 34120 Pézenas'
  where id = :'ws';
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)

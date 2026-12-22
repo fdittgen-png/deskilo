@@ -2266,7 +2266,7 @@
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
-<li>Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée.</li>
+<li>Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée ou si le propriétaire est la seule personne à pouvoir décider. Il décide alors, et c’est enregistré.</li>
 <li>Chaque décision est enregistrée : qui, quand, sur quoi.</li>
 <li>Une demande à laquelle personne ne répond expire au bout de sept jours, constatés la prochaine fois que quelqu’un ouvre Événements. Un acte qu’un administrateur a fait pour un membre est en revanche confirmé automatiquement.</li>
 </ul>
@@ -2356,7 +2356,7 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>L’éditeur lui-même dit <strong>Pas assez de validateurs éligibles.</strong> quand un nombre dépasse nettement les personnes disponibles. Il ne détecte pas tous les cas.</li>
-<li>Un propriétaire seul qui demande quelque chose pour lui-même attend quelqu’un d’autre : ajoutez un administrateur, ou activez <strong>Le propriétaire peut valider le sien</strong> sous <strong>Validations enchaînées</strong>.</li>
+<li>Un propriétaire seul décide de sa propre demande lorsque la règle demande une seule personne : elle propose <strong>Décider vous-même</strong>. Une règle qui en demande deux reste telle quelle et attend : ajoutez un administrateur, ou réduisez son nombre.</li>
 <li>Mettre en pause ou retirer un administrateur peut laisser une règle à court de validateurs. Recomptez après chaque changement d’équipe.</li>
 </ul>
 <p><strong>Résultat</strong> Chaque règle peut recevoir une réponse de personnes qui existent.</p>
@@ -2420,7 +2420,7 @@
 </tr>
 <tr>
 <td>3. Factures émises par DesKilo</td>
-<td>Vous êtes en France ou en Allemagne, et vous êtes soit assujetti à la TVA, soit hors champ de la TVA (une association, par exemple)</td>
+<td>Vous êtes en France ou en Allemagne, et vous savez si vous facturez la TVA</td>
 <td>DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus.</td>
 </tr>
 </tbody>
@@ -2434,8 +2434,8 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>L'émission de factures dans l'app existe aujourd'hui pour un espace situé en <strong>France</strong> ou en <strong>Allemagne</strong>. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles.</li>
-<li>Le serveur refuse d'émettre, et la liste <strong>Complétez ces informations avant d'émettre</strong> vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation, exportations et factures exonérées de TVA doivent être examinées et émises hors de l'app, avec votre expert-comptable.</li>
-<li>Un vendeur en franchise en base de TVA (Kleinunternehmer en Allemagne) ne peut pas émettre de factures dans l'app : le serveur refuse la catégorie de TVA exonérée. Restez sur la voie 2 et émettez ces factures ailleurs.</li>
+<li>Le serveur refuse d'émettre, et la liste <strong>Complétez ces informations avant d'émettre</strong> vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.</li>
+<li>Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.</li>
 <li>Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.</li>
 <li>Vous pouvez rester sur la voie 2 pour toujours. Beaucoup d'associations le font.</li>
 </ul>
@@ -2555,7 +2555,7 @@
 <p>L'écran est <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identité légale et facturation électronique</a>. Préparez :</p>
 <ul>
 <li>votre type d'organisation : une entreprise, ou une association à but non lucratif ;</li>
-<li>votre régime de TVA : hors champ de la TVA, exonéré de TVA (franchise en base), ou assujetti à la TVA. L'app ne peut émettre des factures que pour le premier et le dernier ; avec la franchise en base, l'écran enregistre votre statut mais les factures doivent être émises ailleurs (voie 2) ;</li>
+<li>votre réponse à <strong>Facturez-vous la TVA ?</strong> : <strong>Notre activité est hors du champ de la TVA (association, organisme public)</strong>, <strong>Nous sommes sous le seuil des petites entreprises (franchise en base)</strong> ou <strong>Nous facturons la TVA</strong>. DesKilo émet des factures dans les trois cas ;</li>
 <li>votre numéro d'immatriculation (SIREN ou SIRET en France), et votre numéro de TVA si vous en avez un ;</li>
 <li>votre adresse postale, telle qu'elle figure sur votre immatriculation ;</li>
 <li>la raison pour laquelle aucune TVA n'est facturée, si vous n'en facturez pas.</li>
@@ -2564,7 +2564,7 @@
 </blockquote>
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
-<li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identité légale et facturation électronique</a> et avancez depuis le haut : d'abord le <strong>Régime de TVA</strong>, puis les identifiants, l'adresse et les <strong>Mentions de facturation</strong>.</li>
+<li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identité légale et facturation électronique</a> et avancez depuis le haut : d'abord la réponse à <strong>Facturez-vous la TVA ?</strong>, puis les identifiants, l'adresse et les <strong>Mentions de facturation</strong>.</li>
 <li>Renseignez les conditions de paiement, les mentions de retard de paiement et les autres mentions que votre pays exige (voir <a href="fr.html">Votre identité légale</a>).</li>
 <li>Touchez <strong>Enregistrer</strong>, puis relisez une fois le modèle de facture avec votre expert-comptable (voir <a href="fr.html">Le modèle PDF de facture</a>).</li>
 </ol>
@@ -2586,6 +2586,10 @@
 <li>Les factures déjà émises gardent l'identité avec laquelle elles ont été signées ; une modification s'applique aux suivantes.</li>
 <li>Seul un propriétaire ou un copropriétaire actif peut ouvrir cet écran, et la fonction <strong>Factures</strong> doit être activée.</li>
 <li>Un espace créé à partir d'un modèle ne reprend pas votre identité : saisissez-la de nouveau. Un déploiement entre les deux côtés d'une paire, lui, la reprend.</li>
+<li>Vous pouvez changer de réponse plus tard : votre numéro de TVA et votre numéro d'immatriculation sont tous deux conservés.</li>
+<li>Si l'entreprise n'a encore aucun taux de TVA, enregistrer la réponse ajoute les taux habituels de votre pays, même si vous ne facturez pas la TVA : vous achetez quand même avec TVA.</li>
+<li>La première facture attend que la question ait sa réponse. Quand il manque une de vos informations à une facture, à un mois ou à un devis, <strong>Le saisir maintenant</strong> ouvre <strong>Ce que vos factures doivent indiquer</strong>. Seul ce qui manque est demandé : l'adresse, la réponse sur la TVA ou un numéro. Touchez <strong>Enregistrer</strong> et vous revenez à votre document.</li>
+<li>La personne qui ne peut pas modifier les réglages de l'entreprise lit ce qui manque et qui peut le saisir.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="fr.html">Régime de TVA</a> · <a href="fr.html">La plateforme de facturation électronique</a> · <a href="fr.html#user.money.legal.seller-kind">Type d'organisation</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-legal--top.fr.b8fa17aa9.jpg" alt="Votre identité légale, et ce qu'il faut demander à votre expert-comptable"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Votre identité légale, et ce qu'il faut demander à votre expert-comptable">⤢</button></figure></div></article><article class="section no-media" id="setup.money.invoicing" data-roles="owner billing"><header><h3>Facturer à la main ou automatiquement <a class="permalink" href="#setup.money.invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-billing">Administrateur·rice facturation</span></div></header><div class="body"><p>Vous décidez si une personne appuie sur les boutons chaque mois ou si DesKilo s'en charge.</p>

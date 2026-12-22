@@ -12,7 +12,9 @@ enum SoleDecisionKind {
   claimOffset('claim_offset'),
   claimPaid('claim_paid'),
   paymentReversed('payment_reversed'),
-  billPaid('bill_paid');
+  billPaid('bill_paid'),
+  requestAccepted('request_accepted'),
+  requestDeclined('request_declined');
 
   const SoleDecisionKind(this.wire);
 

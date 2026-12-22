@@ -24,7 +24,7 @@ Duration supplierLookupWait(SettingsSet? settings) {
 }
 
 /// "Ask a registry about this identifier": the decision behind the
-/// supplier form's Find company details. The provider is chosen by what
+/// Find by VAT number of the supplier and the customer form. The provider is chosen by what
 /// it can do, never by the country alone; a request no provider covers is
 /// answered as unsupported without a network call. One attempt per call:
 /// the person retries a transient failure, the app never retries a

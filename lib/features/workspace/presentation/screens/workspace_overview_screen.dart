@@ -116,7 +116,7 @@ class _WorkspaceOverviewScreenState
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final rights = ref.watch(myPermissionsProvider);
-    final attentionAsync = ref.watch(attentionProvider);
+    final attentionAsync = ref.watch(shownAttentionProvider);
     final modules = [
       for (final m in visibleBiModules(features, rights))
         if (biModuleViews.containsKey(m.id)) m,

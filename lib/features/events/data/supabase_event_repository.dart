@@ -84,6 +84,24 @@ class SupabaseEventRepository implements EventRepository {
   }
 
   @override
+  Future<void> withdraw(
+    String workspaceId,
+    String eventId, {
+    required String requestId,
+  }) async {
+    await _client.rpc<Object?>('withdraw_event_v1', params: {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_event_id': eventId,
+    });
+  }
+
+  @override
+  Future<DecisionOverview> fetchDecisionOverview(String workspaceId) async => DecisionOverview.fromJson(
+        await _client.rpc<Object?>('decision_waits_v1', params: {'p_workspace_id': workspaceId}),
+      );
+
+  @override
   Future<String> requestInvoiceWriteoff(
     String invoiceId, {
     String reason = '',
