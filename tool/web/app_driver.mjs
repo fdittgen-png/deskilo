@@ -93,7 +93,9 @@ export function controlOf(all, words, { beside, nth } = {}) {
   const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
   const found = saying(all, words).filter((n) => CONTROLS.has(n.role) || n.taps).sort((a, b) => rank(a) - rank(b));
   if (!beside) return nth == null || !found.length ? found : pick(found.filter((n) => rank(n) === rank(found[0])), nth);
-  for (const row of saying(all, beside).filter((n) => !n.typed)) {
+  // the row that starts with these words, before one that only speaks of them
+  const later = (n) => (n.text.toLowerCase().startsWith(beside.toLowerCase()) ? 0 : 1);
+  for (const row of saying(all, beside).filter((n) => !n.typed).sort((a, b) => later(a) - later(b))) {
     // the middle of the control lies in the row: a row may be much higher than its button
     const there = found.filter((n) => n.y + n.height / 2 >= row.y && n.y + n.height / 2 <= row.y + row.height);
     if (there.length) return there;
@@ -172,10 +174,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    */
   async function fill(label, value, { nth = 0 } = {}) {
     const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', 20000);
-    const field = current().locator(NODES).nth(found.at);
-    await field.click();
-    await sleep(700);
-    await field.fill(value);
+    await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
+    await sleep(700); // the page may scroll to the field meanwhile
+    await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
     await sleep(500);
   }
 
@@ -196,7 +197,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    * Every node with words: its text, box, role and whether it can be used. A name stands on the node (aria-label) or
    * is its text; a field is an input inside its node, and [typed] says that the text is what stands in it. [whole] is
    * false for a node that only gathers the words of the nodes in it. [shown] is false when the middle of the node lies
-   * outside the window or outside the list it scrolls in.
+   * outside the window, outside the list it scrolls in or under another control.
    */
   function nodes() {
     return current().evaluate((every) => {
@@ -204,6 +205,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
       const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const shown = (e, x, y) => {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+        // a control of another part of the page may lie over it
+        const top = document.elementFromPoint(x, y)?.closest('[flt-tappable]');
+        if (top && !top.contains(e) && !e.contains(top)) return false;
         for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
           if (scrolls(p) && !inside(p.getBoundingClientRect(), x, y)) return false;
         }
@@ -256,15 +260,23 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /**
    * Turns the wheel over the page until [look] answers a node that is in view, or for [timeout] ms: down first, and
-   * from the end back to the top. A long page builds its lower half only when it is scrolled to.
+   * from the end back to the top. A long page builds its lower half only when it is scrolled to. The node has to lie
+   * still for one look: what still moves is missed, and Flutter drops a click that comes within 200 ms of another.
    */
   async function reach(look, otherwise, timeout) {
     let step = 300;
     let still = 0;
     let before = null;
+    let last = null;
     return until(async () => {
       const found = await look();
-      if (found?.shown) return found;
+      const place = found?.shown ? [found.x, found.y, found.width, found.height].map(Math.round).join() : null;
+      if (place) {
+        if (place === last) return found;
+        last = place;
+        return null;
+      }
+      last = null;
       const places = found?.pane ? [found.pane] : await current().evaluate(() => [...document.querySelectorAll('flt-semantics')]
         .filter((e) => /scroll|auto/.test(e.style.overflowY) && e.scrollHeight > e.clientHeight + 1)
         .map((e) => e.getBoundingClientRect())
