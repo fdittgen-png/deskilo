@@ -994,6 +994,14 @@ constraint customer_contacts.customer_contacts_workspace_id_fkey FOREIGN KEY (wo
 constraint customer_contacts.customer_contacts_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint customer_contacts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint customer_contacts.system_company_present CHECK ((company_id IS NOT NULL))
+constraint customer_groups.customer_groups_code_check CHECK (((code = btrim(code)) AND ((char_length(code) >= 1) AND (char_length(code) <= 20))))
+constraint customer_groups.customer_groups_name_check CHECK (((name = btrim(name)) AND ((char_length(name) >= 1) AND (char_length(name) <= 80))))
+constraint customer_groups.customer_groups_pkey PRIMARY KEY (id)
+constraint customer_groups.customer_groups_revision_check CHECK ((revision >= 1))
+constraint customer_groups.customer_groups_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint customer_groups.customer_groups_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint customer_groups.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint customer_groups.system_company_present CHECK ((company_id IS NOT NULL))
 constraint customer_order_invoicings.customer_order_invoicings_draft_id_key UNIQUE (draft_id)
 constraint customer_order_invoicings.customer_order_invoicings_invoice_id_key UNIQUE (invoice_id)
 constraint customer_order_invoicings.customer_order_invoicings_pkey PRIMARY KEY (order_id)
@@ -1977,8 +1985,10 @@ constraint member_term_changes.system_columns_order CHECK ((modified_datetime >=
 constraint member_term_changes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint members.members_co_owner_check CHECK ((co_owner = ANY (ARRAY['none'::text, 'active'::text, 'passive'::text])))
 constraint members.members_customer_capacity_check CHECK (((customer_capacity IS NULL) OR (customer_capacity = ANY (ARRAY['business'::text, 'consumer'::text]))))
+constraint members.members_customer_group_id_fkey FOREIGN KEY (workspace_id, customer_group_id) REFERENCES customer_groups(workspace_id, id)
 constraint members.members_customer_has_no_login CHECK (((status <> 'customer'::text) OR (user_id IS NULL)))
 constraint members.members_default_payment_method_check CHECK (((default_payment_method IS NULL) OR (default_payment_method = ANY (payment_method_ids()))))
+constraint members.members_group_only_on_customer CHECK (((customer_group_id IS NULL) OR (status = 'customer'::text)))
 constraint members.members_home_site_id_fkey FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL
 constraint members.members_managed_by_fkey FOREIGN KEY (managed_by) REFERENCES auth.users(id) ON DELETE SET NULL
 constraint members.members_max_active_reservations_check CHECK (((max_active_reservations >= 1) AND (max_active_reservations <= 100)))
@@ -4461,6 +4471,7 @@ routine public.appointment_reassign_v1(p_workspace_id uuid, p_request_id uuid, p
 routine public.appointment_session_completed() -> trigger | function | definer | volatile | exec:service_role | body:ff5e7fa25a3e
 routine public.appointment_session_place(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone) -> sessions | function | definer | volatile | exec:service_role | body:cd1e22a44014
 routine public.archive_bank_account_v1(p_workspace_id uuid, p_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:2738e76aa8b0
+routine public.archive_customer_group_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_archived boolean, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ca0672daaf37
 routine public.arrhes_compensation_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:73a54f73ab7a
 routine public.assert_fee_bands_contiguous() -> trigger | function | definer | volatile | exec:service_role | body:a67aff42d6fc
 routine public.assert_member_quota(p_member_id uuid, p_at timestamp with time zone) -> void | function | definer | stable | exec:service_role | body:1b73824cfa31
@@ -4536,7 +4547,7 @@ routine public.billing_customer_create_once(p_workspace uuid, p_party jsonb, p_r
 routine public.billing_customer_create_v1(p_workspace uuid, p_party jsonb, p_capacity text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:ee7740d9b980
 routine public.billing_customer_ok(p_workspace uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:9612fb05f753
 routine public.billing_customers_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:bb0b3783b008
-routine public.billing_customers_v1(p_workspace uuid, p_include_one_time boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:152447780926
+routine public.billing_customers_v1(p_workspace uuid, p_include_one_time boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:578aea6769bf
 routine public.billing_grant_live(p_workspace uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:d3e5410e282e
 routine public.billing_manage_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:dc4dc1654f8c
 routine public.billing_party_buyer(p_workspace uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:service_role | body:cebed9f2990d
@@ -4862,6 +4873,8 @@ routine public.customer_contact_save_v1(p_workspace_id uuid, p_request_id uuid, 
 routine public.customer_contacts_v1(p_workspace_id uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1c15f4319d55
 routine public.customer_contacts_write_guard(p_workspace_id uuid) -> void | function | invoker | stable | exec:service_role | body:ce11381b6d4c
 routine public.customer_document_number_at_creation() -> trigger | function | definer | volatile | exec:service_role | body:6bc85abc896a
+routine public.customer_group_json(g customer_groups) -> jsonb | function | invoker | immutable | exec:service_role | body:857a89ab3bda
+routine public.customer_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5aa096bfaba1
 routine public.customer_order_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:b4a4763b2ce3
 routine public.customer_order_contact_set(p_workspace_id uuid, p_subject uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:6d38d84289cc
 routine public.customer_order_currency_set(p_workspace_id uuid, p_order customer_orders, p_rev customer_order_revisions) -> customer_order_revisions | function | invoker | volatile | exec:service_role | body:9e0a3af86bd2
@@ -5078,7 +5091,7 @@ routine public.hmrc_connection_v1(p_workspace_id uuid) -> jsonb | function | def
 routine public.hmrc_filing_context_v1(p_declaration_id uuid, p_connection_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:939dfa7ac6ed
 routine public.hmrc_vrn(p_vat_id text) -> text | function | invoker | immutable | exec:service_role | body:33d816d51b86
 routine public.holds_template_grant(p_template_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:9497ef467747
-routine public.house_member_return_columns() -> jsonb | function | invoker | immutable | exec:service_role | body:0f0c80bde1c6
+routine public.house_member_return_columns() -> jsonb | function | invoker | immutable | exec:service_role | body:9bd6eb86c661
 routine public.house_welcomes_members(p_house uuid) -> boolean | function | definer | stable | exec:service_role | body:28e9e8d745d1
 routine public.identity_binding_revoked_cascade() -> trigger | function | definer | volatile | exec:service_role | body:9f261f2a737d
 routine public.identity_binding_revoked_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:dfbda10ae4a1
@@ -5585,6 +5598,7 @@ routine public.member_vies_verified(p_member_id uuid, p_vat_id text) -> boolean 
 routine public.member_workspaces_without_external_level() -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:c11e8a71b80a
 routine public.members_administrator_holding() -> trigger | function | definer | volatile | exec:service_role | body:c7f82b3888a8
 routine public.members_customer_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:1ab650aa6854
+routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:d4fd9c683460
 routine public.members_invitation_roles() -> trigger | function | definer | volatile | exec:service_role | body:bd2f17c947c3
 routine public.members_mcp_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:780fabdcf82f
 routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:8de2272104f1
@@ -6148,6 +6162,7 @@ routine public.save_book_profile(p_workspace_id uuid, p_issuer_site_id uuid, p_a
 routine public.save_business_contract_v1(p_workspace_id uuid, p_contract jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e0111934b00c
 routine public.save_business_mail_sender_v1(p_workspace_id uuid, p_sender_email text, p_sender_name text, p_api_key text, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9d32a811aedd
 routine public.save_cost_allocation_rule_v1(p_workspace_id uuid, p_rule_id uuid, p_expected_revision integer, p_rule jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9938c7e70922
+routine public.save_customer_group_v1(p_workspace_id uuid, p_request_id uuid, p_group jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cde40fe85da9
 routine public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb, p_one_time_party jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8f2dd98bb0f5
 routine public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1689e817050b
 routine public.save_guest_pass_offer(p_workspace_id uuid, p_id uuid, p_name text, p_unit text, p_price_cents integer, p_vat_rate_id uuid, p_active boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0e0314dc12ca
@@ -6402,6 +6417,7 @@ routine public.set_contact_availability(p_available boolean) -> void | function 
 routine public.set_conversation_details(p_conversation_id uuid, p_description text, p_announce_only boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:401d7d95ef43
 routine public.set_conversation_meta(p_conversation_id uuid, p_title text, p_avatar_path text) -> void | function | definer | volatile | exec:authenticated,service_role | body:4748c37612e2
 routine public.set_conversation_prefs(p_conversation_id uuid, p_pinned boolean, p_muted boolean, p_archived boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:5598437ffc0b
+routine public.set_customer_group_v1(p_workspace_id uuid, p_subject uuid, p_group_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cd764c52e616
 routine public.set_customer_payment_method_v1(p_workspace uuid, p_subject uuid, p_method text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4cae1b88a702
 routine public.set_deskilo_schema_version(p_version integer) -> void | function | invoker | volatile | exec:service_role | body:264366161abe
 routine public.set_dev_mode(p_workspace_id uuid, p_enabled boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:b2692f35910c
@@ -7155,6 +7171,7 @@ trigger credit_products.credit_products_use_catalogue CREATE TRIGGER credit_prod
 trigger credit_products.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.credit_products FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger currency_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.currency_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_contacts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger customer_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_invoicings.customer_order_invoicings_frozen CREATE TRIGGER customer_order_invoicings_frozen BEFORE DELETE OR UPDATE ON public.customer_order_invoicings FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
 trigger customer_order_invoicings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_invoicings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_revisions.customer_order_revisions_frozen CREATE TRIGGER customer_order_revisions_frozen BEFORE DELETE OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
@@ -7411,6 +7428,7 @@ trigger member_term_changes.member_term_changes_rebalance CREATE TRIGGER member_
 trigger member_term_changes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_term_changes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger members.members_administrator_holding CREATE TRIGGER members_administrator_holding AFTER INSERT OR UPDATE OF is_admin, is_owner, co_owner ON public.members FOR EACH ROW EXECUTE FUNCTION members_administrator_holding()
 trigger members.members_customer_frozen CREATE TRIGGER members_customer_frozen BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION members_customer_frozen()
+trigger members.members_customer_group_rules CREATE TRIGGER members_customer_group_rules BEFORE UPDATE OF status, customer_group_id ON public.members FOR EACH ROW EXECUTE FUNCTION members_customer_group_rules()
 trigger members.members_dated_terms CREATE TRIGGER members_dated_terms AFTER UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION members_term_history()
 trigger members.members_directory_person CREATE TRIGGER members_directory_person BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION member_directory_person()
 trigger members.members_invitation_roles CREATE TRIGGER members_invitation_roles AFTER INSERT OR UPDATE OF status, user_id ON public.members FOR EACH ROW EXECUTE FUNCTION members_invitation_roles()
