@@ -59,6 +59,8 @@ StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) 
     OrderPaymentState.unpaid => (l10n.orderPaymentUnpaid(open()), InvoiceStatusKind.dueIn),
     OrderPaymentState.partly => (l10n.invoicingStatusPartlyPaid(open()), InvoiceStatusKind.partlyPaid),
     OrderPaymentState.paid => (l10n.invoicingStatusPaidUndated, InvoiceStatusKind.paid),
+    OrderPaymentState.voided => (l10n.orderPaymentVoid, InvoiceStatusKind.cancelled),
+    OrderPaymentState.credited => (l10n.invoicingStatusCredited, InvoiceStatusKind.credited),
   };
   return label == null ? null : StatusChip(key: key, label: label, tone: statusToneOf(kind));
 }
@@ -95,6 +97,12 @@ String orderPageTitle(AppLocalizations l10n, CustomerOrder order) => switch ((or
   (OrderType.sales, null) => l10n.orderDocName,
   (final type, final reference?) => l10n.orderTypedTitle(orderTypeLabel(l10n, type), reference),
   (final type, null) => orderTypeLabel(l10n, type),
+};
+
+/// What the paper is headed by, before the number: a sales order is an order confirmation; another kind is its kind.
+String orderDocumentKind(AppLocalizations l10n, OrderType type) => switch (type) {
+  OrderType.sales => l10n.reportDocOrder,
+  _ => orderTypeLabel(l10n, type),
 };
 
 /// The title of [order]'s printed document: a sales order is an order
@@ -147,6 +155,10 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     // a server that does not name the maximum still refused the discount
     null => l10n.orderIncomplete(l10n.orderDiscountFact),
   },
+  OrderRefusalKind.advanceTooHigh => l10n.orderAdvanceTooHigh(
+    // the server names what can still be recorded
+    format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
+  ),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

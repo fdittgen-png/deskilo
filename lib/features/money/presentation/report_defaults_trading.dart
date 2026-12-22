@@ -11,6 +11,7 @@ import 'package:meta/meta.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_kind.dart';
+import '../domain/report_order_heading.dart';
 import 'report_defaults_stock_expiry.dart';
 import 'report_defaults_till.dart';
 
@@ -74,7 +75,7 @@ ReportBands _quoteBands(AppLocalizations l10n) {
 /// #4623 — an order confirmation's bands: the letterhead, the customer, the order's reference and dates (the ship day
 /// too), the quote it came from, its lines with their list price when it was reduced, their own days and totals, the payment clauses of the terms it names.
 ReportBands _orderBands(AppLocalizations l10n) {
-  final title = l10n.reportDocOrder;
+  final title = orderHeading(l10n.reportDocOrder);
   return ReportBands(
     header:
         '# {{ workspace }}\n{{ workspace_address }}\n---\n'

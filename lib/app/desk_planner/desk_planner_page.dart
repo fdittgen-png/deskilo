@@ -30,8 +30,12 @@ import '../../features/money/providers/money_providers.dart' show allServicesPro
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/domain/session_room_reservations.dart';
+import '../../features/sessions/presentation/session_room_hold_sheet.dart';
+import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/sessions/providers/session_room_reservation_providers.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
@@ -43,6 +47,7 @@ import 'desk_planner_grid.dart';
 import 'planner_column_pick.dart';
 import 'planner_overview.dart';
 import 'planner_projects_board.dart';
+import 'planner_room_holds.dart';
 import 'planner_view_control.dart';
 
 /// The key of the column source choice (rooms, practitioners).
@@ -192,6 +197,8 @@ class _Header extends ConsumerWidget {
               icon: const Icon(Icons.fact_check_outlined),
               onPressed: () => context.push(_rosterOf(address.day)),
             ),
+          if (ref.watch(currentWorkspaceProvider).value?.id case final workspaceId?)
+            RoomReserveButton(workspaceId: workspaceId, day: address.day),
         ],
       ),
     );
@@ -283,17 +290,23 @@ class _Week extends ConsumerWidget {
         ].join(' · '),
       );
     }
+    final heldWeek = roomHoldWeek(workspaceId, span.from);
+    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek));
     // Focus one day without narrowing the week available to the move and copy commands.
     final visible = address.view == PlannerView.day ? [address.day] : days;
     Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(
       days: visible,
       onDay: openDay,
       focusDay: address.day,
-      axes: _axes(visible, read.sessions, hours),
+      axes: _axes(visible, read.sessions, hours, holds.value ?? const []), // empty-ok: a failed read is said above
       columns: shown,
       source: source,
       sessions: read.sessions,
       roomBooked: read.booked,
+      held: (
+        holds: holds.value ?? const [], // empty-ok: a failed read is said above
+        onOpen: (h) => RoomHoldSheet.open(context, ref, workspaceId: workspaceId, hold: h),
+      ),
       dayOf: calendar.dateOf,
       otherName: (s) => switch (source) {
         PlanColumnSource.rooms => practitionerNames[s.practitionerId] ?? '',
@@ -317,7 +330,7 @@ class _Week extends ConsumerWidget {
             ).actions,
     );
     // #4837 -- a week of every column that does not fit shows one at a time, picked above the grid
-    final grid = PlannerColumnsBoard(
+    final board = PlannerColumnsBoard(
       columns: columns,
       focus: address.focus,
       days: visible.length,
@@ -325,6 +338,13 @@ class _Week extends ConsumerWidget {
       grid: gridOf,
       onPick: (f) => context.go(address.copyWith(focus: () => f).location),
     );
+    // rooms whose holds could not be read are not shown as free: the failure stands above them, with Try again
+    final grid = !holds.hasError
+        ? board
+        : Column(children: [
+            ReadFailureBanner(error: holds.error!, onRetry: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
+            Expanded(child: board),
+          ]);
     if (!editing.ready) return grid;
     final words = PlanChangeWords(
       l10n: context.l10n,
@@ -360,9 +380,9 @@ class _Week extends ConsumerWidget {
     return wall.hour * Duration.minutesPerHour + wall.minute;
   }
 
-  /// Each day's axis over the open hours, widened to hold every session of the week, so a session outside them is drawn
-  /// rather than dropped.
-  List<DayAxis> _axes(List<DateTime> days, List<PlannedSession> sessions, WorkHours hours) {
+  /// Each day's axis over the open hours, widened to hold every session of the week and every room held on the days shown,
+  /// so one outside them is drawn rather than dropped.
+  List<DayAxis> _axes(List<DateTime> days, List<PlannedSession> sessions, WorkHours hours, List<RoomHold> holds) {
     var start = hours.startMinutes;
     var end = hours.endMinutes;
     for (final s in sessions) {
@@ -373,6 +393,10 @@ class _Week extends ConsumerWidget {
           : Duration.minutesPerDay;
       if (fromMinutes < start) start = fromMinutes;
       if (toMinutes > end) end = toMinutes;
+    }
+    if (plannerHoldMinutes(holds, days, calendar) case final h?) {
+      if (h.start < start) start = h.start;
+      if (h.end > end) end = h.end;
     }
     return [
       for (final d in days)

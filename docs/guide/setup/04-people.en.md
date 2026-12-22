@@ -356,7 +356,7 @@ You want your first members to succeed without asking you. What you tell them in
 
 **Good to know**
 
-- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake.
+- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. A payment you record for somebody without an account waits for your validators instead.
 - Members who do not use push notifications still find everything under **Events**.
 - On the first Reserve visit the **Get started** card shows owners what is still missing. Members have their own short tips. See [The Get started card and the tips](help:user.start.get-started).
 

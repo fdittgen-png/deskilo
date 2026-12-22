@@ -2,7 +2,9 @@
 //
 // #4623 (SO1b) -- the seller's sales orders.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart';
 
+import '../../../core/trace/trace_logger.dart';
 import '../application/customer_order_commands.dart';
 import '../data/supabase_customer_order_repository.dart';
 import '../domain/customer_order.dart';
@@ -39,6 +41,27 @@ final customerOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
   retry: (_, _) => null,
 );
 
+/// What the order list shows: the orders, or what is left to deliver of them.
+enum OrderListView { orders, remaining }
+
+/// The view of the order list; forgotten when the list closes, so it opens on the orders.
+final orderListViewProvider = NotifierProvider.autoDispose<_OrderListViewChoice, OrderListView>(_OrderListViewChoice.new);
+
+/// The view the person chose above the order list.
+class _OrderListViewChoice extends Notifier<OrderListView> {
+  @override
+  OrderListView build() => OrderListView.orders;
+
+  /// Shows [view].
+  void choose(OrderListView view) => state = view;
+}
+
+/// Every line of the orders of one workspace with something left to deliver. A refusal stays an error the view words.
+final orderBacklogProvider = FutureProvider.autoDispose.family<List<OrderBacklogLine>, String>(
+  (ref, workspaceId) => ref.watch(customerOrderRepositoryProvider).backlog(workspaceId),
+  retry: (_, _) => null,
+);
+
 /// Every order of one workspace, whatever the list shows: the orders the editor
 /// offers a return order to name.
 final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderList, String>(
@@ -59,10 +82,65 @@ final customerOrderProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
-/// Who moved one order and when, oldest first. A refusal stays an error the
-/// card words; it is never read as an order nothing happened to.
-final customerOrderHistoryProvider = FutureProvider.autoDispose
-    .family<List<OrderEvent>, ({String workspaceId, String orderId})>(
-      (ref, key) => ref.watch(customerOrderRepositoryProvider).history(key.workspaceId, key.orderId),
+/// Who moved one order and when, newest first, a page at a time. A refusal of the first page stays an error the card
+/// words; it is never read as an order nothing happened to.
+final customerOrderHistoryProvider = AsyncNotifierProvider.autoDispose
+    .family<_OrderHistoryWalk, OrderHistoryShown, ({String workspaceId, String orderId})>(
+      _OrderHistoryWalk.new,
       retry: (_, _) => null,
     );
+
+/// The part of an order's history that was read so far.
+@immutable
+class OrderHistoryShown {
+  const OrderHistoryShown({required this.events, this.next, this.loading = false, this.error});
+
+  /// The events of every page read, newest first.
+  final List<OrderEvent> events;
+
+  /// The cursor of the next page; null when the whole history is shown.
+  final Map<String, Object?>? next;
+
+  /// The next page is being read.
+  final bool loading;
+
+  /// Why the next page could not be read; [events] stay, and the same page can be asked again.
+  final Object? error;
+}
+
+/// Reads one order's history: its newest page, then an earlier one each time [showEarlier] is asked.
+class _OrderHistoryWalk extends AsyncNotifier<OrderHistoryShown> {
+  _OrderHistoryWalk(this.key);
+
+  /// The order, and the business that holds it.
+  final ({String workspaceId, String orderId}) key;
+
+  @override
+  Future<OrderHistoryShown> build() async {
+    final page = await ref.watch(customerOrderRepositoryProvider).history(key.workspaceId, key.orderId);
+    return OrderHistoryShown(events: page.events, next: page.next);
+  }
+
+  /// Reads the page before the events shown and adds it below them. Asked again after a failure it asks the same page;
+  /// while a page is read, or when nothing is earlier, it does nothing.
+  Future<void> showEarlier() async {
+    final shown = state.value;
+    final before = shown?.next;
+    if (shown == null || before == null || shown.loading) return;
+    final reading = OrderHistoryShown(events: shown.events, next: before, loading: true);
+    state = AsyncData(reading);
+    OrderHistoryShown read;
+    try {
+      final page = await ref
+          .read(customerOrderRepositoryProvider)
+          .history(key.workspaceId, key.orderId, before: before);
+      read = OrderHistoryShown(events: [...shown.events, ...page.events], next: page.next);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'an earlier page of an order history was not read', error: e, stackTrace: st);
+      read = OrderHistoryShown(events: shown.events, next: before, error: e);
+    }
+    // the history was read afresh, or closed, meanwhile: this page belongs to the one that is gone
+    if (!ref.mounted || !identical(state.value, reading)) return;
+    state = AsyncData(read);
+  }
+}

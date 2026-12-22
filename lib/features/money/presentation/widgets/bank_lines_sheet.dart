@@ -140,6 +140,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankLineStatus.reconciled => widget.canReconcile,
     // #2380 — a confirmed match of money in is undone by whoever matches.
     BankLineStatus.matched => line.isMoneyIn && widget.canMatch,
+    // A match awaiting approval opens to say where its money goes; nothing is decided here.
+    BankLineStatus.pending => line.allocations.isNotEmpty && widget.canMatch,
     // #5136 L9 -- a payout's arrival or a movement set aside is reopened by the right of its direction.
     BankLineStatus.payout || BankLineStatus.setAside => line.isMoneyIn ? widget.canMatch : widget.canReconcile,
     _ => false,

@@ -823,6 +823,8 @@
   "assignPaymentAction": "Assegna alle fatture",
   "assignPaymentActionFor": "Assegna {amount} alle fatture",
   "assignPaymentAmountLabel": "Importo per la fattura {number}",
+  "assignPaymentCreditOn": "Credito del {day}",
+  "assignPaymentCreditReceipt": "Dal pagamento ricevuto il {day}",
   "assignPaymentFull": "{count, plural, one{1 fattura pagata per intero} other{{count} fatture pagate per intero}}",
   "assignPaymentNoOpen": "Nessuna fattura aperta per questo cliente: il pagamento resta come credito.",
   "assignPaymentNoteDefault": "Il pagamento ha coperto solo una parte di questa fattura.",
@@ -833,6 +835,7 @@
   "assignPaymentReadFailedInvoices": "Non è stato possibile leggere le fatture.",
   "assignPaymentReadFailedPayment": "Non è stato possibile leggere il pagamento.",
   "assignPaymentReceived": "Ricevuto: {amount}",
+  "assignPaymentReceivedOn": "Ricevuto il {day}",
   "assignPaymentRowCaption": "Scade {date} · da pagare {amount}",
   "assignPaymentRowCaptionNoDate": "Da pagare: {amount}",
   "assignPaymentRowOver": "Più di quanto resta da pagare su questa fattura",
@@ -840,6 +843,7 @@
   "assignPaymentStays": "{amount} restano come credito",
   "assignPaymentStaysNone": "Non resta nessun credito",
   "assignPaymentTickLabel": "Paga la fattura {number}",
+  "assignPaymentTitle": "Assegna un pagamento esistente",
   "assignPaymentUsedHead": "Ricevuto {received} · già assegnato {assigned} · resta {left}",
   "assignRefuseBusiness": "Questo pagamento non è stato trovato in questa attività. Non è stato registrato nulla.",
   "assignRefuseCreditDeducted": "Questo pagamento è già stato detratto su una fattura emessa da allora: non può pagare un'altra fattura. Non è stato registrato nulla.",
@@ -1427,6 +1431,9 @@
   "bankAccountsNone": "Ancora nessun conto bancario.",
   "bankAccountsSubtitle": "I conti in cui si importano gli estratti",
   "bankAccountsTitle": "Conti bancari",
+  "bankAllocationsElsewhere": "{amount} non sono più credito: una fattura successiva li ha detratti, oppure sono stati spostati a un altro cliente.",
+  "bankAllocationsReceived": "{amount} ricevuti il {day}",
+  "bankAllocationsTitle": "Dove è andato il denaro",
   "bankBasisAmount": "stesso importo e pagatore",
   "bankBasisCreditorReference": "riferimento RF",
   "bankBasisInvoiceNumber": "numero di fattura nella causale",
@@ -1495,6 +1502,8 @@
   "bankImportRepeated": "Questo file è già stato importato. Non è stato aggiunto nulla.",
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
   "bankImportedOriginalLost": "{imported} Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.",
+  "bankLineAllocated": "{count, plural, one{{count} fattura} other{{count} fatture}} · {allocated} assegnati · {credit} a credito",
+  "bankLineAllocatedPending": "{allocation}: in attesa di approvazione",
   "bankLineBillApproved": "Approvata: pagare con questo movimento",
   "bankLineBillAwaiting": "Fattura in attesa di approvazione",
   "bankLineCameBack": "Tornato il {day}",
@@ -3763,6 +3772,10 @@
   "billingCustomerEmail": "E-mail per le fatture",
   "billingCustomerEmailInvalid": "Non sembra un indirizzo e-mail.",
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
+  "billingCustomerGroup": "Gruppo di clienti",
+  "billingCustomerGroupArchived": "{name} (archiviato)",
+  "billingCustomerGroupNone": "Nessun gruppo",
+  "billingCustomerGroupNotSaved": "Il cliente è stato salvato, ma non il suo gruppo. {reason}",
   "billingCustomerIdentity": "Identità",
   "billingCustomerLastName": "Cognome",
   "billingCustomerLegalId": "Numero di iscrizione al registro",
@@ -3782,6 +3795,7 @@
   "billingCustomerNameNeeded": "Inserire un'azienda o un nome.",
   "billingCustomerNewTitle": "Nuovo cliente fatturato",
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
+  "billingCustomerPartialDeliveryNotSaved": "Il cliente è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.",
   "billingCustomerPaymentMethod": "Metodo di pagamento abituale",
   "billingCustomerPaymentMethodHelper": "Un nuovo ordine di questo cliente prende questo metodo.",
   "billingCustomerPaymentMethodNotSaved": "Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate.",
@@ -6103,6 +6117,23 @@
   "customerContactStale": "Qualcuno ha modificato questo contatto nel frattempo. È stato riletto: riprova.",
   "customerContactTooLong": "La funzione, il telefono o la nota è troppo lungo.",
   "customerContactsNone": "Ancora nessun contatto.",
+  "customerGroupAdd": "Nuovo gruppo",
+  "customerGroupArchivedRefused": "Questo gruppo di clienti è archiviato: nessun altro cliente può esservi inserito.",
+  "customerGroupCode": "Codice",
+  "customerGroupCodeHint": "Un codice breve a scelta, ad esempio RIVENDITA",
+  "customerGroupCodeInvalid": "{max, plural, one{Dare al gruppo un codice di al massimo {max} carattere.} other{Dare al gruppo un codice di al massimo {max} caratteri.}}",
+  "customerGroupCodeTaken": "Un altro gruppo di clienti ha già questo codice.",
+  "customerGroupEditTitle": "Modificare il gruppo di clienti",
+  "customerGroupName": "Nome",
+  "customerGroupNameInvalid": "{max, plural, one{Dare al gruppo un nome di al massimo {max} carattere.} other{Dare al gruppo un nome di al massimo {max} caratteri.}}",
+  "customerGroupNewTitle": "Nuovo gruppo di clienti",
+  "customerGroupPartialDeliveryNotSaved": "Il gruppo è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.",
+  "customerGroupSaveFailed": "Non è stato possibile salvare il gruppo di clienti. Riprovare.",
+  "customerGroupStale": "Questo gruppo di clienti è cambiato da quando è stato aperto. Chiuderlo e riaprirlo; non è stato salvato nulla.",
+  "customerGroupUnknown": "Questo gruppo di clienti non è più tra i propri.",
+  "customerGroupsEmpty": "Ancora nessun gruppo di clienti.",
+  "customerGroupsSubtitle": "I gruppi in cui si ordinano i clienti fatturati",
+  "customerGroupsTitle": "Gruppi di clienti",
   "customerLinksColumnAsked": "Richiesto il",
   "customerLinksColumnCode": "Codice",
   "customerLinksColumnRequest": "Richiesta",
@@ -6209,6 +6240,11 @@
   "customerStoryNow": "Adesso: {words}",
   "customerStoryPaid": "Fattura {number} pagata",
   "customerStoryReminders": "{count, plural, one{Sollecito condiviso per {number}} other{{count} solleciti condivisi per {number}}}",
+  "customerSupplierLink": "Collega a un fornitore",
+  "customerSupplierOwed": "Lei deve a questo fornitore: {amount}",
+  "customerSupplierPickTitle": "Quale fornitore è questo cliente?",
+  "customerSupplierQuestion": "Questo cliente è anche uno dei suoi fornitori?",
+  "customerSupplierSuggested": "Stesso nome del cliente",
   "dashboardTrendDown": "In calo",
   "dashboardTrendFlat": "Invariato",
   "dashboardTrendUp": "In aumento",
@@ -8232,12 +8268,12 @@
   "einvoiceEnvTestHint": "Una prova — registrata come invio di test.",
   "einvoiceEnvTitle": "Inviare a quale piattaforma?",
   "einvoiceEnvUat": "UAT (piattaforma di prova)",
-  "einvoiceTestAccepted": "La piattaforma ha accettato il documento di prova: questo spazio emette fatture.",
+  "einvoiceTestAccepted": "La piattaforma ha accettato il documento di prova: questo spazio è pronto per l'uso reale. Le fatture reali attendono l'autorizzazione di produzione.",
   "einvoiceTestAwaiting": "Un documento di prova attende il verdetto della piattaforma. Lo chieda di nuovo tra qualche minuto.",
   "einvoiceTestEnvsHelp": "Endpoint e token separati per le prove. La scelta appare all’invio solo con la modalità sviluppatore attiva.",
   "einvoiceTestEnvsTitle": "Ambienti di prova (UAT / Dev)",
   "einvoiceTestFailed": "La piattaforma non ha potuto ricevere il documento di prova. Riprovi più tardi.",
-  "einvoiceTestIntro": "La piattaforma nazionale deve accettare un documento di questo spazio prima che emetta fatture qui. Le invii un documento di prova: la proforma del mese in corso di un membro, con un numero di prova, all'ambiente di prova della piattaforma. Nulla viene emesso, numerato o registrato.",
+  "einvoiceTestIntro": "Invii alla piattaforma nazionale un documento di prova per verificare la connessione: la proforma del mese in corso di un membro, con un numero di prova, all'ambiente di prova della piattaforma. Nulla viene emesso, numerato o registrato.",
   "einvoiceTestMember": "Membro di cui si invia la proforma",
   "einvoiceTestNone": "Non è stato ancora inviato alcun documento di prova.",
   "einvoiceTestNotAllowed": "Solo chi gestisce le integrazioni invia un documento di prova.",
@@ -8248,7 +8284,7 @@
   "einvoiceTestSandboxMissing": "Le credenziali dell'ambiente di prova sono incomplete: {fields}. Le completi nella schermata della piattaforma di fatturazione elettronica.",
   "einvoiceTestSend": "Inviare un documento di prova",
   "einvoiceTestSent": "Documento di prova inviato. Chieda il verdetto della piattaforma tra qualche minuto.",
-  "einvoiceTestTitle": "Aprire l'emissione con un documento di prova",
+  "einvoiceTestTitle": "Provare la piattaforma con un documento di prova",
   "einvoiceTestUnavailable": "La piattaforma configurata non accetta documenti di prova.",
   "einvoiceUatEndpoint": "URL di caricamento UAT",
   "einvoiceUatToken": "Token o credenziale UAT",
@@ -11232,6 +11268,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Consegna ora: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Inserisca una quantità, come 2 o 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11265,6 +11310,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Una riga di questo ordine non si può consegnare in parte: consegnate tutto ciò che resta.",
   "goodsDeliveryRefusalMoreThanLeft": "Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11277,6 +11323,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.",
   "goodsDeliveryRefusalPiecesWhole": "Una riga i cui pezzi sono nominati si consegna per intero.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11305,6 +11352,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "da consegnare per intero ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -14484,7 +14540,7 @@
   "journeyHowButton": "Come funziona",
   "journeyHowClosedMember": "Il mese si legge saldato e la fattura resta leggibile per sempre: anteprima, PDF, condivisione.",
   "journeyHowClosedWorkspace": "Pagata, residuo cancellato o rimborsata: la fattura passa in archivio. Una fattura sbagliata è segnata come errata e sostituita — prima del pagamento, mai dopo.",
-  "journeyHowConfirmationMember": "Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi.",
+  "journeyHowConfirmationMember": "Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.",
   "journeyHowConfirmationWorkspace": "Un altro admin conferma il pagamento dichiarato; l'emittente abbina poi il pagamento registrato alla fattura (Segna come pagata) — una regola di validazione può affidare l'abbinamento ai validatori. Pagato di più? Una nota di credito. Di meno? Parzialmente pagata, il resto dovuto fino al pagamento o alla cancellazione.",
   "journeyHowIntro": "Quattro passi, gli stessi per ogni fattura. Ognuno dice a chi tocca.",
   "journeyHowIssuedMember": "La trova nella vista Fatture: voci, saldo, scadenza.",
@@ -14679,6 +14735,7 @@
   "journeyStepIssued": "Emessa",
   "journeyTimelineTitle": "Cronologia",
   "journeyValidatorsMatch": "Pagamento abbinato — in attesa della decisione dei validatori",
+  "journeyValidatorsPayment": "È stato registrato un pagamento di {amount}: attende la conferma dei validatori",
   "journeyValidatorsWriteoff": "Richiesta cancellazione del residuo — in attesa dei validatori",
   "jpkKrPdFieldAccountIdentifier": "identificativo o nome del conto",
   "jpkKrPdFieldAccountMarker": "indicatore polacco del conto",
@@ -17604,6 +17661,25 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Autorizzazione di produzione: registrata. Le fatture reali vengono emesse.",
+  "nationalChannelsChanged": "Autorizzazione di produzione: non più valida. La connessione è cambiata da quando è stata registrata; l'operatore dell'installazione la registra di nuovo.",
+  "nationalChannelsDay": "Giorno dell'autorizzazione",
+  "nationalChannelsDayNeeded": "Inserisca il giorno, oggi o prima.",
+  "nationalChannelsEmpty": "Nessuna attività di questa installazione è collegata a un canale nazionale.",
+  "nationalChannelsEvidence": "Riferimento {reference}, {day}",
+  "nationalChannelsFormIntro": "Per {name} ({taxNumbers}) e la sua connessione attuale. Una nuova connessione o altri numeri fiscali richiedono una nuova registrazione.",
+  "nationalChannelsIntro": "Dove la legge invia ogni fattura tramite una piattaforma nazionale, un'attività emette fatture reali quando lei registra la sua autorizzazione di produzione. Una prova accettata dalla piattaforma non apre l'emissione reale.",
+  "nationalChannelsKeptOpen": "Autorizzazione di produzione: mancante. Le fatture vengono emesse come prima finché l'operatore dell'installazione non la registra.",
+  "nationalChannelsNotSaved": "L'autorizzazione non è stata registrata.",
+  "nationalChannelsNotTested": "Prova: nessuna accettata con le impostazioni attuali.",
+  "nationalChannelsRecord": "Registrare l'autorizzazione",
+  "nationalChannelsReference": "Riferimento dell'autorizzazione",
+  "nationalChannelsReferenceHelper": "Il numero o il riferimento dato dall'autorità. Mai una password o una chiave.",
+  "nationalChannelsReferenceNeeded": "Inserisca il riferimento.",
+  "nationalChannelsRefused": "L'autorizzazione non è stata registrata: l'emittente o la sua connessione è cambiata, oppure il riferimento o il giorno non è valido. Riapra l'elenco.",
+  "nationalChannelsTested": "Prova: accettata dalla piattaforma.",
+  "nationalChannelsTitle": "Canali nazionali di fatturazione elettronica",
+  "nationalChannelsWaiting": "Autorizzazione di produzione: mancante. Nessuna fattura reale viene emessa finché l'operatore dell'installazione non la registra.",
   "navBookClass": "Prenota una lezione",
   "navLevelSetup": "Configurazione",
   "navPartThisSpace": "Questo spazio",
@@ -17942,7 +18018,12 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria.",
+  "orderAdvancePending": "{amount} registrati in anticipo, in attesa di conferma",
+  "orderAdvanceReceived": "{amount} ricevuti in anticipo: un credito sul conto del cliente",
+  "orderAdvanceTooHigh": "I pagamenti di un ordine non superano mai il suo totale. Si possono ancora registrare {amount}.",
   "orderAmountsOnConfirm": "Gli importi si calcolano quando conferma l'ordine, secondo le Sue impostazioni fiscali.",
+  "orderAssignAdvance": "Assegna {amount} a questa fattura",
   "orderCancelAction": "Annulla l'ordine",
   "orderCancelKeep": "Mantieni l'ordine",
   "orderCancelReason": "Perché viene annullato? (facoltativo)",
@@ -17963,6 +18044,18 @@
   "orderCurrencyField": "Valuta",
   "orderCurrencyHelper": "Tutti i prezzi dell'ordine sono in questa valuta. È fissata una volta confermato l'ordine.",
   "orderCurrencyLine": "Valuta: {currency}",
+  "orderDeliveryColumn": "Consegna",
+  "orderDeliveryComplete": "Consegnato",
+  "orderDeliveryPartial": "Consegnato in parte",
+  "orderDeliveryUnknown": "Stato della consegna sconosciuto: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "Su un ordine è consentito al massimo {percent}.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18032,6 +18125,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Mostra precedenti",
   "orderHistoryTitle": "Cronologia",
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
   "orderInvoice": "Fatturare questo ordine",
@@ -18084,6 +18178,7 @@
   "orderPaymentMethodLine": "Metodo di pagamento: {method}",
   "orderPaymentMethodNone": "Nessuno",
   "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
+  "orderPaymentVoid": "Fattura annullata",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",
@@ -18161,6 +18256,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Nuovo ordine",
+  "ordersRemainingEmpty": "Non resta nulla da consegnare.",
+  "ordersRemainingLeft": "Resta",
+  "ordersRemainingLine": "Riga",
+  "ordersRemainingOf": "{left} di {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Ancora da consegnare",
   "ordersTitle": "Ordini clienti",
   "ordersToDeliver": "Da consegnare",
   "@ordersToDeliver": {
@@ -18351,6 +18462,43 @@
       }
     }
   },
+  "partialDeliveryAllow": "Consentita",
+  "partialDeliveryField": "Consegna parziale",
+  "partialDeliveryInherit": "Ereditato",
+  "partialDeliveryInheritedAllowed": "Ereditato: consentita ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Ereditato: non consentita ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "cliente",
+  "partialDeliverySourceDefault": "valore predefinito",
+  "partialDeliverySourceGroup": "gruppo di clienti",
+  "partialDeliverySourceLine": "questa riga",
+  "partialDeliverySourceOrder": "ordine",
+  "partialDeliverySourceUnknown": "livello sconosciuto: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "azienda",
+  "partialDeliveryStop": "Non consentita: consegna completa",
   "partyLinkAskedSupplier": "{host} chiede di collegare il suo fornitore {name} a questa attività",
   "partyLinkAskedTeacher": "{host} chiede di collegare il suo insegnante {name} a questa attività",
   "partyLinkEndAsk": "Terminare il collegamento di {name} con la sua attività?",
@@ -21630,7 +21778,7 @@
   "registerPaymentAmount": "Importo",
   "registerPaymentDate": "Pagato il",
   "registerPaymentDone": "Pagamento registrato: il membro lo conferma dalla sua parte.",
-  "registerPaymentHint": "Un pagamento arrivato allo spazio: il membro lo conferma, poi può essere abbinato a una fattura.",
+  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro, o i validatori se la persona non ha un account; poi può essere abbinato a una fattura.",
   "registerPaymentMember": "Membro",
   "registerPaymentMethod": "Metodo",
   "registerPaymentSubmit": "Registra",
@@ -24670,17 +24818,36 @@
   "sessionRetire": "Ritira",
   "sessionRetiredSection": "Ritirati",
   "sessionRoomAdd": "Aggiungi una sala",
+  "sessionRoomCancelAction": "Annulla la prenotazione",
+  "sessionRoomCancelBody": "{room}, {when}. La sala torna libera per tutti.",
+  "sessionRoomCancelKeep": "Mantienila",
+  "sessionRoomCancelLost": "Non è arrivata nessuna risposta. La annulli di nuovo: nulla viene annullato due volte.",
+  "sessionRoomCancelTitle": "Annullare questa prenotazione?",
+  "sessionRoomCancelled": "La prenotazione è annullata. La sala è di nuovo libera.",
+  "sessionRoomCancelledLeft": "{count, plural, one{La prenotazione è annullata. {count} sessione prevista in quell’orario resta nell’orario.} other{La prenotazione è annullata. {count} sessioni previste in quell’orario restano nell’orario.}}",
   "sessionRoomCapacity": "Capienza",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} persona} other{{capacity} persone}}",
   "sessionRoomCapacityRange": "Una capienza da 1 a {max}.",
   "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashReserved": "{when}, mentre la sala è prenotata",
   "sessionRoomClashWhen": "{when}, durante {className}",
-  "sessionRoomClashesHint": "Sposta o annulla ogni prenotazione, oppure la lezione.",
-  "sessionRoomClashesTitle": "{count, plural, one{1 prenotazione si sovrappone alle sue lezioni} other{{count} prenotazioni si sovrappongono alle sue lezioni}}",
+  "sessionRoomClashesHint": "Sposta o annulla ogni prenotazione, oppure la lezione o la prenotazione della sala con cui si sovrappone.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 prenotazione dello spazio si sovrappone alle sue lezioni o prenotazioni} other{{count} prenotazioni dello spazio si sovrappongono alle sue lezioni o prenotazioni}}",
+  "sessionRoomCopyHeld": "{count, plural, one{{count} lezione non è stata copiata: la sua sala è prenotata in quell’orario.} other{{count} lezioni non sono state copiate: la loro sala è prenotata in quell’orario.}}",
   "sessionRoomEdit": "Modifica la sala",
+  "sessionRoomHoldTaken": "Occupata",
+  "sessionRoomHoldWaits": "In attesa di approvazione",
+  "sessionRoomHoldsMine": "Le mie sale questa settimana",
+  "sessionRoomHoldsTitle": "Sale prenotate",
   "sessionRoomKind": "Tipo di sala",
   "sessionRoomKindHint": "Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.",
+  "sessionRoomMoveAction": "Sposta la prenotazione",
+  "sessionRoomMoveSubmit": "Sposta",
+  "sessionRoomMoveWaits": "Questa prenotazione attende un’approvazione. Se la sposta, decide un’altra persona, non lei.",
+  "sessionRoomMoved": "La prenotazione è spostata: {when}.",
+  "sessionRoomMovedWaits": "La prenotazione è spostata: {when}. Ora decide un’altra persona.",
   "sessionRoomNameTaken": "Un'altra sala in uso ha già questo nome.",
+  "sessionRoomNeeded": "Scelga una sala libera.",
   "sessionRoomNew": "Nuova sala",
   "sessionRoomPlace": "Questa sala è uno spazio",
   "@sessionRoomPlace": {
@@ -24694,6 +24861,29 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
+  "sessionRoomPlanClass": "Pianifica una lezione qui",
+  "sessionRoomPlanClassHint": "Va nella bozza del planning: i clienti non vedono nulla finché non la pubblica.",
+  "sessionRoomPurposeBusiness": "Sessioni dell’attività",
+  "sessionRoomPurposeNeeded": "Scelga a cosa serve la sala.",
+  "sessionRoomPurposeNotBookable": "Pulizia o manutenzione",
+  "sessionRoomPurposeOwnWork": "Clienti propri del professionista",
+  "sessionRoomPurposeTitle": "A cosa serve la sala?",
+  "sessionRoomRequested": "Richiesta: {when}. La sala resta riservata fino alla decisione.",
+  "sessionRoomReserveAction": "Prenota una sala",
+  "sessionRoomReserveDay": "Giorno",
+  "sessionRoomReserveEarlier": "La sua prenotazione precedente è stata fatta: {when}. Tocchi di nuovo Prenota se vuole anche questa.",
+  "sessionRoomReserveFailed": "Non ha funzionato. Nulla è stato modificato.",
+  "sessionRoomReserveFrom": "Dalle {time}",
+  "sessionRoomReserveLead": "Finché è prenotata, la sala è occupata: nessun altro vi riceve una lezione, un appuntamento o una prenotazione.",
+  "sessionRoomReserveLost": "Non è arrivata nessuna risposta. Tocchi di nuovo il pulsante: viene fatta una sola volta.",
+  "sessionRoomReserveNoRooms": "Non c’è ancora nessuna sala: ne aggiunga una in Sale delle sessioni.",
+  "sessionRoomReserveNote": "Nota (facoltativa)",
+  "sessionRoomReserveNoteHelper": "La leggono il professionista a cui serve e chi gestisce i servizi.",
+  "sessionRoomReserveRoomsLater": "Scelga a cosa serve la sala e l’orario per vedere le sale libere.",
+  "sessionRoomReserveSubmit": "Prenota",
+  "sessionRoomReserveUntil": "Fino alle {time}",
+  "sessionRoomReserved": "La sala è prenotata: {when}.",
+  "sessionRoomTimesOrder": "La fine viene dopo l’inizio.",
   "sessionRoomsEmpty": "Ancora nessuna sala.",
   "sessionRoomsSubtitle": "Le sale in cui si tengono le sessioni, con il loro tipo e il numero di persone che accolgono.",
   "sessionRoomsTitle": "Sale delle sessioni",
@@ -25204,10 +25394,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Per ora non viene addebitato nulla.",
   "settingHintSalesMaxOrderDiscount": "Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Quante volte un badge può essere letto nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeLockoutFailures": "Quanti tentativi di PIN errati sono consentiti su un badge durante il tempo di blocco. Può solo essere ridotto.",
@@ -25576,10 +25768,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Addebitare la consegna",
   "settingLabelSalesMaxOrderDiscount": "Sconto massimo su un ordine (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",
   "settingLabelSecurityBadgeLockoutFailures": "Tentativi di PIN del badge prima del blocco",
@@ -26121,7 +26315,7 @@
   "setupGrowDocumentsOwn": "Le Sue fatture vengono stampate con il Suo design.",
   "setupGrowDocumentsReplaces": "Scegliere uno stile sostituisce il Suo design della fattura.",
   "setupGrowDocumentsSaved": "Lo stile delle fatture è stato salvato.",
-  "setupGrowEinvoicingChannel": "Qui ogni fattura passa per la piattaforma nazionale del paese: il server emette fatture una volta che la piattaforma ha accettato un documento di questo spazio.",
+  "setupGrowEinvoicingChannel": "Qui ogni fattura passa per la piattaforma nazionale del paese: il server emette fatture reali quando l'operatore dell'installazione ha registrato l'autorizzazione di produzione.",
   "setupGrowEinvoicingIncomplete": "{provider} è salvato, ma non può ancora inviare: mancano ancora alcuni campi.",
   "setupGrowEinvoicingLawTitle": "Ciò che la legge chiede nel Suo paese",
   "setupGrowEinvoicingNoMandate": "I dati fiscali di riferimento non registrano alcun obbligo di fatturazione elettronica per questo paese. Chieda al Suo commercialista se ne vale uno: l'operatore lo registra nei dati fiscali di riferimento.",
@@ -29258,15 +29452,17 @@
   },
   "supplierNameMissing": "Un fornitore ha bisogno di un nome.",
   "supplierPartyChanged": "Qualcuno ha cambiato questo collegamento nel frattempo; è mostrato com'è ora.",
+  "supplierPartyCustomerTag": "Cliente fatturato",
   "supplierPartyFailed": "Il collegamento non è stato modificato. Riprovi.",
-  "supplierPartyGone": "Questo fornitore o membro non è più qui.",
+  "supplierPartyGone": "Questo fornitore, membro o cliente non è più qui.",
+  "supplierPartyIsCustomer": "Anche cliente fatturato: {name}",
   "supplierPartyIsMember": "Anche membro: {name}",
-  "supplierPartyLink": "Collega a un membro",
+  "supplierPartyLink": "Collega a un membro o cliente",
   "supplierPartyNoMember": "Collegato a una persona che qui non è più membro",
   "supplierPartyNoNetting": "Il collegamento non sposta denaro: ciò che deve e ciò che le è dovuto restano separati.",
-  "supplierPartyNotAllowed": "Collegare un fornitore a un membro richiede i permessi acquisti e clienti fatturati.",
-  "supplierPartyPickTitle": "Quale membro è questo fornitore?",
-  "supplierPartyQuestion": "Questo fornitore è anche uno dei suoi membri?",
+  "supplierPartyNotAllowed": "Collegare un fornitore a un membro o a un cliente fatturato richiede i permessi acquisti e clienti fatturati.",
+  "supplierPartyPickTitle": "Quale membro o cliente fatturato è questo fornitore?",
+  "supplierPartyQuestion": "Questo fornitore è anche uno dei suoi membri o clienti fatturati?",
   "supplierPartySuggested": "Stesso nome del fornitore",
   "supplierPartyUnlink": "Scollega",
   "supplierSaving": "Salvataggio del fornitore…",

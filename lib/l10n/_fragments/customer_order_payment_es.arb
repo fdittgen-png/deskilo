@@ -6,7 +6,13 @@
   "orderPaymentMethodLine": "Forma de pago: {method}",
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
   "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
+  "orderPaymentVoid": "Factura anulada",
   "billingCustomerPaymentMethod": "Forma de pago habitual",
   "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",
-  "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo."
+  "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo.",
+  "orderAdvanceReceived": "{amount} recibidos por adelantado: un saldo a favor en la cuenta del cliente",
+  "orderAdvancePending": "{amount} registrados por adelantado, a la espera de confirmación",
+  "orderAssignAdvance": "Asignar {amount} a esta factura",
+  "orderAdvanceTooHigh": "Los pagos de un pedido nunca superan su total. Aún se pueden registrar {amount}.",
+  "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura."
 }

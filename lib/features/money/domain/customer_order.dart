@@ -18,6 +18,7 @@ import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'order_dates.dart';
+import 'order_delivery.dart';
 import 'order_line_origin.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
@@ -32,14 +33,20 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+// the goods lines an order delivers
+export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
+export 'order_delivery.dart';
 export 'order_discount.dart';
 export 'order_line_origin.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
+// whether an order may be delivered in parts: what each level says, and the business's own setting
+export 'sales_policy.dart';
+export 'sales_policy_setting.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 
 /// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
@@ -176,6 +183,7 @@ class CustomerOrder {
     this.projectTitle,
     this.payment = OrderPayment.none,
     this.ship = OrderShipDates.none,
+    this.delivery,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -202,6 +210,7 @@ class CustomerOrder {
       projectTitle: r.stringOrNull('project_title'),
       payment: OrderPayment.fromJson(r.objectOrNull('payment')),
       ship: OrderShipDates.fromJson(r),
+      delivery: OrderDelivery.fromJson(r.objectOrNull('delivery')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -255,6 +264,9 @@ class CustomerOrder {
 
   /// The order's own ship day, the version a change of it names, and whether the order is late.
   final OrderShipDates ship;
+
+  /// What the order delivered and what is left, line by line; null when it delivers no goods.
+  final OrderDelivery? delivery;
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.
@@ -358,6 +370,10 @@ enum OrderRefusalKind {
   /// DKQ12: a return line names a line not on the order returned, or takes back more than was delivered and not
   /// returned yet.
   returnExceeds,
+
+  /// DKC18: the payments of the order would pass its total; [OrderRefusal.missing] says what can still be recorded, in
+  /// minor units.
+  advanceTooHigh,
 }
 
 /// The fact the server names when the party of a customer met once is refused: it is no object, it is sent beside a
@@ -377,17 +393,25 @@ class OrderRefusal implements TypedRefusal {
 }
 
 /// The server's reads and writes of sales orders.
-abstract interface class CustomerOrderRepository implements OrderShipDatesWriter {
+abstract interface class CustomerOrderRepository implements OrderShipDatesWriter, OrderPaymentRecorder {
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).
   Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false});
 
-  /// Who moved [orderId] and when, oldest first, as the server reads it from
-  /// the order's own rows.
-  Future<List<OrderEvent>> history(String workspaceId, String orderId);
+  /// Who moved [orderId] and when, a page of [limit] events at a time, newest first, as the server reads it from the
+  /// order's own rows; [before] is the [OrderHistoryPage.next] of the page shown last, null for the newest.
+  Future<OrderHistoryPage> history(
+    String workspaceId,
+    String orderId, {
+    int limit = orderHistoryPageSize,
+    Map<String, Object?>? before,
+  });
 
   Future<CustomerOrder> orderById(String workspaceId, String orderId);
+
+  /// Every line of the business's orders with something left to deliver, the earliest day wanted first.
+  Future<List<OrderBacklogLine>> backlog(String workspaceId);
 
   /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
   Future<OrderSaved> saveDraft(

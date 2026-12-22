@@ -27,6 +27,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/feature_sheets.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -467,7 +468,7 @@ class _Actions extends ConsumerWidget {
           onPressed: () => unawaited(CreateHostSheet.start(context, ref)),
         ),
         // #4731 — the installation's operator: its errors and where its forms' time goes
-        if (ref.watch(instanceResponsiblesProvider).value?.isOperator ?? false)
+        if (ref.watch(instanceResponsiblesProvider).value?.isOperator ?? false) ...[
           TextButton.icon(
             key: const ValueKey('my-spaces-diagnostics'),
             style: TextButton.styleFrom(minimumSize: target),
@@ -475,6 +476,15 @@ class _Actions extends ConsumerWidget {
             label: Text(l10n.diagnosticsTitle),
             onPressed: () => context.push(Routes.installationDiagnostics),
           ),
+          // which businesses may issue live through a national channel, and the evidence for it
+          TextButton.icon(
+            key: const ValueKey('my-spaces-national-channels'),
+            style: TextButton.styleFrom(minimumSize: target),
+            icon: const Icon(Icons.verified_outlined),
+            label: Text(l10n.nationalChannelsTitle),
+            onPressed: () => openFeatureSheet(context, ref, FeatureSheet.nationalChannels),
+          ),
+        ],
       ],
     );
   }

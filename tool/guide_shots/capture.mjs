@@ -13,9 +13,9 @@
 // cut-out, and the language is the last name segment. Re-shooting overwrites
 // the file, so no link in any guide changes.
 import { createRequire } from 'module';
-import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { appDriver, esc, serve } from '../web/app_driver.mjs';
 
 const require = createRequire(process.env.PW_DIR ? process.env.PW_DIR + '/' : import.meta.url);
 const { chromium } = require('playwright-core');
@@ -48,21 +48,13 @@ const LOCALE = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT'
 const VIEW = { phone: opt('phone', '390x844').split('x').map(Number), tablet: [820, 1100], desktop: [1280, 860] };
 const PERSONA = { owner: 'demoPersonaOwner', admin: 'demoPersonaAdmin', member: 'demoPersonaMember', kiosk: 'demoPersonaKiosk' };
 
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.css': 'text/css' };
-const server = http.createServer((q, r) => {
-  const p = decodeURIComponent(q.url.split('?')[0]);
-  let f = path.join(root, p);
-  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'index.html');
-  r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' });
-  fs.createReadStream(f).pipe(r);
-}).listen(0);
-const port = server.address().port;
+const server = await serve(root);
+const port = server.port;
 
 const exe = opt('chrome', process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell');
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 const ROLES = '[role=button],[role=tab],[role=menuitem],[role=link],[role=checkbox],[role=switch],[role=radio],[role=option],[role=menuitemradio]';
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const sleep = (p, ms) => p.waitForTimeout(ms);
 let failures = 0;
 
@@ -78,6 +70,8 @@ for (const lang of langs) {
     return out;
   };
   let w = 0, h = 0, h0 = 0, ctx = null, page = null, persona = null;
+  const app = appDriver(() => page, { lang, txt });
+  const { locate, click } = app;
 
   async function boot(view) {
     if (ctx) await ctx.close();
@@ -86,34 +80,13 @@ for (const lang of langs) {
     page = await ctx.newPage();
     await page.goto(`http://localhost:${port}/#/demo`);
     await sleep(page, 9000);
-    await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+    await app.showWords();
     await sleep(page, 1200);
     // The demo page opens on its door (demoEntryAction), which enters the demo; an older build asks again
     // in a sheet (demoEntryStart).
     try { await click(t('demoEntryAction')); } catch { await click(t('demoEntryStart')); }
     await sleep(page, 4500);
     persona = 'owner';
-  }
-  // The smallest semantics node whose label contains [label], as a box.
-  async function locate(label, nth = 0) {
-    // An array is "any of these": a literal that differs per language lists them all.
-    if (Array.isArray(label)) {
-      // Lists are written English first; in another language try the English last,
-      // or its short word matches a longer one ("Plan" inside "Planta").
-      const order = lang === 'en' ? label : [...label.slice(1), label[0]];
-      for (const one of order) { try { return await locate(txt(one), nth); } catch { /* try the next */ } }
-      throw new Error(`nothing found: any of ${JSON.stringify(label)} (${lang})`);
-    }
-    const boxes = await page.evaluate(([x]) => {
-      const lc = x.toLowerCase();
-      return [...document.querySelectorAll('flt-semantics')]
-        .map(e => ({ t: (e.getAttribute('aria-label') || e.textContent || '').toLowerCase(), r: e.getBoundingClientRect() }))
-        .filter(o => o.t.includes(lc) && o.r.width > 0 && o.r.height > 0)
-        .map(o => ({ x: o.r.x, y: o.r.y, width: o.r.width, height: o.r.height, len: o.t.length }))
-        .sort((a, b) => a.len - b.len || a.y - b.y);
-    }, [label]);
-    if (!boxes.length) throw new Error(`nothing found: "${label}" (${lang})`);
-    return boxes[Math.min(nth, boxes.length - 1)];
   }
   // A static page of the web build (the setup wizard): no demo, plain DOM.
   async function bootPlain(view, url) {
@@ -124,10 +97,6 @@ for (const lang of langs) {
     await page.goto(`http://localhost:${port}${url.replace('{lang}', lang)}`);
     await sleep(page, 2500);
     persona = null;
-  }
-  async function click(label, nth = 0) {
-    const box = await locate(Array.isArray(label) ? label.map(txt) : label, nth);
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   }
   // The demo bar's chip is not a menu: each tap moves to the next persona
   // (owner -> member -> administrator -> kiosk tablet -> owner) and the chip
@@ -152,7 +121,7 @@ for (const lang of langs) {
       else if (s.at) { const top = await topOfApp(); await page.mouse.click(s.at[0], top + s.at[1]); await sleep(page, s.wait ?? 1400); }
       else if (s.viewport) { [w, h] = s.viewport; await page.setViewportSize({ width: w, height: h }); await sleep(page, 1500); }
       else if (s.type) { await page.keyboard.type(s.type, { delay: 40 }); await sleep(page, 500); }
-      else if (s.fill) { const [label, value] = s.fill; const field = page.getByLabel(new RegExp(esc(txt(label)), 'i')).first(); await field.click(); await sleep(page, 700); await field.fill(txt(value)); await sleep(page, 500); }
+      else if (s.fill) await app.fill(txt(s.fill[0]), txt(s.fill[1]));
       else if (s.scroll != null) { await page.mouse.move(w / 2, h / 2); await page.mouse.wheel(0, s.scroll); await sleep(page, s.wait ?? 900); }
       else if (s.press) { await page.keyboard.press(s.press); await sleep(page, 700); }
       else if (s.css) { await page.locator(s.css).first().click(); await sleep(page, s.wait ?? 900); }
@@ -194,15 +163,7 @@ for (const lang of langs) {
   // to go and for two renders, 700 ms apart, to come out byte-identical.
   async function settle(keepTips = false) {
     if (!keepTips) await clearTips();
-    let prev = null;
-    for (let i = 0; i < 24; i++) {
-      const busy = await page.locator('[role=progressbar]:not([aria-valuenow])').count();
-      const frame = await page.screenshot({ type: 'jpeg', quality: 40 });
-      if (!busy && prev && frame.equals(prev)) return;
-      prev = frame;
-      await sleep(page, 700);
-    }
-    throw new Error('never settled (still moving or loading)');
+    await app.settle();
   }
   // Grow the window until the screen no longer scrolls, so a long form is
   // shot whole. Returns a function that puts the window back.

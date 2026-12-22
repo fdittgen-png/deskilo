@@ -427,8 +427,8 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{{count} réservation croise ses cours} other{{count} réservations croisent ses cours}}",
-  "sessionRoomClashesHint": "Déplacez ou annulez chaque réservation, ou le cours.",
+  "sessionRoomClashesTitle": "{count, plural, one{{count} réservation de l'espace croise ses cours ou ses réservations} other{{count} réservations de l'espace croisent ses cours ou ses réservations}}",
+  "sessionRoomClashesHint": "Déplacez ou annulez chaque réservation, ou le cours ou la réservation de la salle qu’elle croise.",
   "sessionRoomClashBooking": "{person} · {place}",
   "sessionRoomClashWhen": "{when}, pendant {className}",
   "sessionTimetableSkipped": "{count, plural, one{{count} cours n'a pas été créé : l'espace de sa salle est réservé le {dates}.} other{{count} cours n'ont pas été créés : l'espace de leur salle est réservé les {dates}.}}",

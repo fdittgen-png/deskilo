@@ -34,6 +34,10 @@
       }
     }
   },
+  "orderPaymentVoid": "Invoice cancelled",
+  "@orderPaymentVoid": {
+    "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
+  },
   "billingCustomerPaymentMethod": "Usual payment method",
   "@billingCustomerPaymentMethod": {
     "description": "the label of the customer editor's field that says how the customer usually pays"
@@ -45,5 +49,45 @@
   "billingCustomerPaymentMethodNotSaved": "The customer is saved, but not the usual payment method. Try again.",
   "@billingCustomerPaymentMethodNotSaved": {
     "description": "said in the customer editor when the identity was saved and the usual payment method then could not be"
+  },
+  "orderAdvanceReceived": "{amount} received in advance: a credit on the customer's account",
+  "@orderAdvanceReceived": {
+    "description": "on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvancePending": "{amount} recorded in advance, awaiting confirmation",
+  "@orderAdvancePending": {
+    "description": "on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAssignAdvance": "Assign {amount} to this invoice",
+  "@orderAssignAdvance": {
+    "description": "the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceTooHigh": "The payments of an order never pass its total. {amount} can still be recorded.",
+  "@orderAdvanceTooHigh": {
+    "description": "the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "@orderAdvanceHint": {
+    "description": "at the top of the form that records a payment received before the order is invoiced"
   }
 }
