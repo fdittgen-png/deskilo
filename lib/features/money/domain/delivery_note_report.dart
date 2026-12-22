@@ -27,14 +27,19 @@ typedef DeliveryNoteHeading = ({
   Map<String, Object?> letterhead,
 });
 
+/// What the note says of the way of the goods, worded: the address they went to, who carries them and the code to follow
+/// them by; each empty when it is not known.
+typedef DeliveryNoteCarriage = ({String shipTo, String carrier, String trackingCode});
+
 /// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods lines, [deliveries] all its
-/// deliveries oldest first (this one among them).
+/// deliveries oldest first (this one among them), [carriage] the words on their way.
 Map<String, Object?> deliveryNoteReportData(
   GoodsDelivery delivery, {
   required List<GoodsLine> goods,
   required List<GoodsDelivery> deliveries,
   required DeliveryNoteHeading heading,
   required DeliveryNoteFormats format,
+  DeliveryNoteCarriage carriage = (shipTo: '', carrier: '', trackingCode: ''),
 }) {
   // what was left of each line once this delivery and the ones before it were made
   final upTo = [...deliveries.takeWhile((d) => d.id != delivery.id), delivery];
@@ -49,6 +54,9 @@ Map<String, Object?> deliveryNoteReportData(
     'issued_by': heading.issuedBy,
     'client_name': heading.customer.name,
     'client_address': heading.customer.address,
+    'ship_to': carriage.shipTo,
+    'carrier': carriage.carrier,
+    'tracking_code': carriage.trackingCode,
     'lines': [
       for (final g in goods)
         if (delivery.lines[g.lineId] case final ExactQuantity qty)

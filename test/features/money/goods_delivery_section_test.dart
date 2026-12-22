@@ -53,6 +53,9 @@ class _FakePort implements GoodsDeliveryPort {
     );
     return DeliveryMade(deliveryId: 'd${made.length}', replayed: false);
   }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
 }
 
 final _lines = [

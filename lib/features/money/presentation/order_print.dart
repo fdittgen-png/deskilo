@@ -89,7 +89,7 @@ class OrderPrint {
         head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
         letterhead: letterhead.letterhead,
       ),
-      ...orderHandoverData(revision, handoverPrintWords(l10n, revision.header.handover)),
+      ...orderHandoverData(revision, handoverPrintWords(l10n, revision.header.handover, revision.lines)),
       // the clauses of its terms, how the order will be paid said beside them
       ...orderClausesWithMethod(mentions, switch (revision.header.paymentMethod) {
         final method? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),

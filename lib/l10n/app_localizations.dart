@@ -18295,6 +18295,18 @@ abstract class AppLocalizations {
   /// **'Default booking period'**
   String get defaultPeriodTitle;
 
+  /// A field: the name of who carries the delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get deliveryCarrierField;
+
+  /// On a delivery and its printed note: who carries it.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier: {carrier}'**
+  String deliveryCarrierLine(String carrier);
+
   /// #4561 the delivery note
   ///
   /// In en, this message translates to:
@@ -18330,6 +18342,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left to deliver'**
   String get deliveryNoteLeftLabel;
+
+  /// A field: the carrier’s code to follow the delivery by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code'**
+  String get deliveryTrackingField;
+
+  /// On a delivery and its printed note: the code to follow it by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code: {code}'**
+  String deliveryTrackingLine(String code);
+
+  /// Shown when the save failed for a reason the app has no words for.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier and the code were not saved. Try again.'**
+  String get deliveryTrackingNotSaved;
+
+  /// Shown after the carrier and the code were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery is updated.'**
+  String get deliveryTrackingSaved;
+
+  /// The button on a delivery and the title of its sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier and tracking code'**
+  String get deliveryTrackingTitle;
 
   /// #1379 demo entry: demoEntryAction
   ///
@@ -31055,6 +31097,12 @@ abstract class AppLocalizations {
   /// **'A quantity delivered is not below zero.'**
   String get goodsDeliverNegative;
 
+  /// The heading of the lines that say no address, in the delivery sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a delivery address'**
+  String get goodsDeliverNoAddress;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -31066,6 +31114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantity delivered now'**
   String get goodsDeliverQuantity;
+
+  /// In the delivery sheet, above the lines grouped by address.
+  ///
+  /// In en, this message translates to:
+  /// **'The lines go to different addresses. Each address gets a delivery of its own.'**
+  String get goodsDeliverSeveralAddresses;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -31114,6 +31168,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A line whose pieces are named is delivered whole.'**
   String get goodsDeliveryRefusalPiecesWhole;
+
+  /// A delivery was refused: its lines go to several addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.'**
+  String get goodsDeliveryRefusalSeveralAddresses;
+
+  /// Saving the carrier was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier’s name or the tracking code is too long, or holds a line break.'**
+  String get goodsDeliveryRefusalTracking;
+
+  /// Saving the carrier was refused: the business has no such delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery is no longer there. Open the page again.'**
+  String get goodsDeliveryRefusalUnknownDelivery;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -42422,6 +42494,24 @@ abstract class AppLocalizations {
   /// **'Your templates'**
   String get libraryYours;
 
+  /// The choice of a line that has no address of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the whole document'**
+  String get lineAddressAsDocument;
+
+  /// A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address of this line'**
+  String get lineAddressField;
+
+  /// On the page and the printed confirmation: a line whose goods go to another address than the document’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} goes to {address}'**
+  String lineAddressLine(String line, String address);
+
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
   /// In en, this message translates to:
@@ -50707,6 +50797,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed'**
   String get orderEventOther;
+
+  /// A step in the history of an order.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier or tracking code of a delivery updated'**
+  String get orderEventTracked;
 
   /// sales orders: history, when an event happened and the person who acted
   ///

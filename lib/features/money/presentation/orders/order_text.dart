@@ -72,6 +72,7 @@ String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
   OrderEventKind.amended => l10n.orderEventAmended('${e.revision ?? ''}'),
   OrderEventKind.confirmed => l10n.orderEventConfirmed('${e.revision ?? ''}'),
   OrderEventKind.delivered => l10n.orderEventDelivered,
+  OrderEventKind.tracked => l10n.orderEventTracked,
   OrderEventKind.invoiced => switch (e.invoiceNumber) {
     final number? => l10n.orderEventInvoiced(number),
     null => l10n.orderStatusInvoiced,
