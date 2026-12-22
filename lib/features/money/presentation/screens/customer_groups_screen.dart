@@ -4,6 +4,8 @@
 // customers into. Whoever manages the billing customers adds one, edits its code
 // and its name, archives one that is no longer given and takes it back. Whoever
 // only reads the customers reads the list.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,7 +38,7 @@ class CustomerGroupsScreen extends ConsumerWidget {
           ? ListNew(
               key: const ValueKey('customer-group-add'),
               label: l10n.customerGroupAdd,
-              onPressed: workspace == null ? null : () => showCustomerGroupSheet(context, ref, workspace.id, null),
+              onPressed: workspace == null ? null : () => showCustomerGroupSheet(context, workspaceId: workspace.id),
             )
           : null,
       actions: [HelpDot(l10n.customerGroupsTitle, anchor: MoneyHelpAnchor.moneyBillingCustomers)],
@@ -87,7 +89,7 @@ class _GroupsTable extends ConsumerWidget {
       keyOf: (g) => g.id,
       searchText: (g) => '${g.code} ${g.name}',
       onOpen: (g) {
-        if (canManage) showCustomerGroupSheet(context, ref, workspaceId, g);
+        if (canManage) unawaited(showCustomerGroupSheet(context, workspaceId: workspaceId, group: g));
       },
       empty: Center(child: Text(l10n.customerGroupsEmpty, key: const ValueKey('customer-groups-none'))),
       columns: [

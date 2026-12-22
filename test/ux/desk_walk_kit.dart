@@ -600,6 +600,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<ServiceFulfilment>,
               RecordRow<BillingParty>,
               RecordsHeader<BillingParty>,
+              RecordRow<CustomerGroup>,
+              RecordsHeader<CustomerGroup>,
               RecordRow<Member>,
               RecordsHeader<Member>,
               RecordRow<CustomerQuote>, // #4795
@@ -652,6 +654,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<_PurchaseRow>,
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,
+              RecordsHeader<CustomerGroup>,
               RecordsHeader<BookAccount>, // #4645
               RecordsHeader<RentablePlace>, // #4690
               RecordsHeader<CustomerQuote>, // #4795

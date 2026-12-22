@@ -6972,6 +6972,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerGroup => 'Groupe de clients';
 
   @override
+  String billingCustomerGroupArchived(String name) {
+    return '$name (archivé)';
+  }
+
+  @override
   String get billingCustomerGroupNone => 'Aucun groupe';
 
   @override
@@ -11359,7 +11364,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce groupe de clients est archivé : aucun autre client ne peut y être placé.';
 
   @override
-  String get customerGroupCode => 'Code';
+  String get customerGroupCode => 'Code du groupe';
 
   @override
   String get customerGroupCodeHint =>
@@ -11367,7 +11372,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String customerGroupCodeInvalid(int max) {
-    return 'Donnez au groupe un code de $max caractères au plus.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Donnez au groupe un code de $max caractères au plus.',
+      one: 'Donnez au groupe un code de $max caractère au plus.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -11382,7 +11393,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String customerGroupNameInvalid(int max) {
-    return 'Donnez au groupe un nom de $max caractères au plus.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Donnez au groupe un nom de $max caractères au plus.',
+      one: 'Donnez au groupe un nom de $max caractère au plus.',
+    );
+    return '$_temp0';
   }
 
   @override

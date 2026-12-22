@@ -10,12 +10,12 @@ import 'package:flutter/material.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
-import '../../domain/customer_group.dart';
 import '../customer_group_words.dart';
 import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
@@ -24,13 +24,14 @@ import 'billing_party_fields.dart';
 /// null creates one. [may] says what else the sheet offers: `capacity` the
 /// business/person choice, which needs the right to issue invoices,
 /// `paymentMethod` how the customer usually pays, which only an order reads
-/// (sales orders on), and `groups` the customer groups of the business. Returns true when something was saved.
+/// (sales orders on), and `groups` the customer groups of the business, or why they
+/// could not be read. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required String workspaceId,
   BillingParty? existing,
-  required ({bool capacity, bool paymentMethod, List<CustomerGroup> groups}) may,
+  required ({bool capacity, bool paymentMethod, OfferedCustomerGroups groups}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
@@ -38,7 +39,8 @@ Future<bool> showBillingCustomerSheet(
     existing,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
-    groups: may.groups,
+    offered: may.groups,
+    readGroups: () => commands.groups.offered(workspaceId),
     onStale: onStale,
   );
   return showAppFormSheet(
@@ -60,7 +62,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.groups, this.onStale})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.offered, required this.readGroups, this.onStale})
     : party = BillingPartyFields(existing?.draft),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
@@ -81,8 +83,11 @@ class _BillingCustomerForm {
   PaymentMethod? paymentMethod;
   bool _paymentMethodChanged = false;
 
-  /// Every customer group of the business, archived ones included.
-  final List<CustomerGroup> groups;
+  /// Every customer group of the business, archived ones included, or why they could not be read.
+  OfferedCustomerGroups offered;
+
+  /// Reads the groups again, after a read that failed.
+  final Future<OfferedCustomerGroups> Function() readGroups;
 
   /// The group the customer is in, as chosen; null: none.
   String? groupId;
@@ -90,12 +95,12 @@ class _BillingCustomerForm {
 
   /// The groups the customer may be put in: those in use, and the one it is in even when it was archived since.
   List<CustomerGroup> get _choices => [
-    for (final g in groups)
+    for (final g in offered.groups)
       if (!g.archived || g.id == existing?.group?.id) g,
   ];
 
-  /// A member that chose a billing identity is no customer of a group, and a business without groups has no choice.
-  bool get _canSetGroup => (existing?.isCustomerOnly ?? true) && _choices.isNotEmpty;
+  /// Whether the party may be in a group: a member that chose a billing identity is no customer of one.
+  bool get _hasGroup => existing?.isCustomerOnly ?? true;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => party.read();
@@ -153,7 +158,26 @@ class _BillingCustomerForm {
     ...party.widgets(l10n, refresh),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
-    if (_canSetGroup) ..._groupChoice(l10n, refresh),
+    if (_hasGroup)
+      if (offered.failure case final failure?)
+        ..._groupsUnread(l10n, failure, refresh)
+      else if (_choices.isNotEmpty)
+        // a business without groups has no choice
+        ..._groupChoice(l10n, refresh),
+  ];
+
+  /// The groups could not be read: said in the place of the choice, with Try again. A save leaves the group as it is.
+  List<Widget> _groupsUnread(AppLocalizations l10n, Object failure, VoidCallback refresh) => [
+    const FormGap(),
+    Text(l10n.billingCustomerGroup),
+    ReadFailureBanner(
+      error: failure,
+      retryKey: const ValueKey('billing-customer-group-retry'),
+      onRetry: () async {
+        offered = await readGroups();
+        refresh();
+      },
+    ),
   ];
 
   /// The group the customer is sorted into: one of the business's, or none. An archived one is marked.
@@ -166,7 +190,7 @@ class _BillingCustomerForm {
       items: [
         ('', l10n.billingCustomerGroupNone),
         for (final g in _choices)
-          (g.id, g.archived ? '${g.name} (${l10n.billingCustomerArchivedMark})' : g.name),
+          (g.id, g.archived ? l10n.billingCustomerGroupArchived(g.name) : g.name),
       ],
       itemKey: (id) => ValueKey('billing-customer-group-${id.isEmpty ? 'none' : id}'),
       onChanged: (chosen) {

@@ -10378,6 +10378,12 @@ abstract class AppLocalizations {
   /// **'Customer group'**
   String get billingCustomerGroup;
 
+  /// a customer group in the choice of a billing customer's form, marked as archived: only the group the customer already has is shown so
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String billingCustomerGroupArchived(String name);
+
   /// the choice of no customer group
   ///
   /// In en, this message translates to:
@@ -17104,7 +17110,7 @@ abstract class AppLocalizations {
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
-  /// **'Give the group a code of at most {max} characters.'**
+  /// **'{max, plural, one{Give the group a code of at most {max} character.} other{Give the group a code of at most {max} characters.}}'**
   String customerGroupCodeInvalid(int max);
 
   /// the page of the customer groups: a label, a hint or a refusal
@@ -17128,7 +17134,7 @@ abstract class AppLocalizations {
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
-  /// **'Give the group a name of at most {max} characters.'**
+  /// **'{max, plural, one{Give the group a name of at most {max} character.} other{Give the group a name of at most {max} characters.}}'**
   String customerGroupNameInvalid(int max);
 
   /// the page of the customer groups: a label, a hint or a refusal

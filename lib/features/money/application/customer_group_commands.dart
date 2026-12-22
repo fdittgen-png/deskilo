@@ -16,13 +16,13 @@ class CustomerGroupCommands {
 
   final CustomerGroupRepository _repository;
 
-  /// The groups an editor of a customer offers: none when they cannot be read, so the customer is still edited and its
-  /// group is left as it is.
-  Future<List<CustomerGroup>> offered(String workspaceId) => guardRead(
+  /// The groups an editor of a customer offers. When they cannot be read the failure is answered with them, so the
+  /// editor says it and asks again; the customer is still edited and its group is left as it is.
+  Future<OfferedCustomerGroups> offered(String workspaceId) => guardRead(
     domain: 'money',
     message: 'customer groups for the editor',
-    read: () => _repository.groups(workspaceId),
-    fallback: (_) => const [],
+    read: () async => (groups: await _repository.groups(workspaceId), failure: null),
+    fallback: (error) => (groups: const [], failure: error),
   );
 
   /// Makes a group, or edits [existing] at the revision it was read. The rules are checked first; nothing is sent for a

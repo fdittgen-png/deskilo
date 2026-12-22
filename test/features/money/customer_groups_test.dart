@@ -131,7 +131,7 @@ void main() {
     expect(find.text('Shops'), findsOneWidget);
 
     final page = tester.element(find.byType(CustomerGroupsScreen));
-    showCustomerGroupSheet(page, page as WidgetRef, _ws, _resale).ignore();
+    showCustomerGroupSheet(page, workspaceId: _ws, group: _resale).ignore();
     await tester.pumpAndSettle();
     await _tap(tester, const ValueKey('customer-group-save'));
     expect(find.text(_en.customerGroupStale), findsOneWidget);
@@ -160,7 +160,7 @@ void main() {
     final repo = _seeded();
     await _pump(tester, const BillingCustomersScreen(), repo);
     await _edit(tester, 'c-brume');
-    expect(find.text('Former partners (${_en.billingCustomerArchivedMark})'), findsWidgets);
+    expect(find.text(_en.billingCustomerGroupArchived('Former partners')), findsWidgets);
     // saved without touching the group: it stays
     await _tap(tester, const ValueKey('billing-customer-save'));
     expect(repo.groups.groupOf(_ws, 'c-brume')?.id, 'g-old');
@@ -169,6 +169,23 @@ void main() {
     await _tap(tester, const ValueKey('billing-customer-group-none'));
     await _tap(tester, const ValueKey('billing-customer-save'));
     expect(repo.groups.groupOf(_ws, 'c-brume'), isNull);
+  });
+
+  testWidgets('groups that could not be read are said in the form, the group kept, and read again on Try again', (tester) async {
+    final repo = _seeded()..groups.failReads = StateError('unreached');
+    await _pump(tester, const BillingCustomersScreen(), repo);
+    await _edit(tester, 'c-lumi');
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    expect(find.byKey(_picker), findsNothing);
+    // a save beside the failure leaves the group as it is
+    await _tap(tester, const ValueKey('billing-customer-save'));
+    expect(repo.groups.groupOf(_ws, 'c-lumi')?.id, 'g-resale');
+
+    await _tap(tester, const ValueKey('billing-customer-edit'));
+    repo.groups.failReads = null;
+    await _tap(tester, const ValueKey('billing-customer-group-retry'));
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    expect(find.byKey(_picker), findsOneWidget);
   });
 
   testWidgets('a group archived while the form was open is refused in words, the customer saved', (tester) async {

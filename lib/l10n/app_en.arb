@@ -9039,6 +9039,16 @@
   "@billingCustomerGroup": {
     "description": "the choice of a group in the form of a billing customer, and its field on the record"
   },
+  "billingCustomerGroupArchived": "{name} (archived)",
+  "@billingCustomerGroupArchived": {
+    "description": "a customer group in the choice of a billing customer's form, marked as archived: only the group the customer already has is shown so",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Resellers"
+      }
+    }
+  },
   "billingCustomerGroupNone": "No group",
   "@billingCustomerGroupNone": {
     "description": "the choice of no customer group"
@@ -14785,7 +14795,7 @@
   "@customerGroupCodeHint": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
   },
-  "customerGroupCodeInvalid": "Give the group a code of at most {max} characters.",
+  "customerGroupCodeInvalid": "{max, plural, one{Give the group a code of at most {max} character.} other{Give the group a code of at most {max} characters.}}",
   "@customerGroupCodeInvalid": {
     "description": "the page of the customer groups: a label, a hint or a refusal",
     "placeholders": {
@@ -14807,13 +14817,13 @@
   "@customerGroupName": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
   },
-  "customerGroupNameInvalid": "Give the group a name of at most {max} characters.",
+  "customerGroupNameInvalid": "{max, plural, one{Give the group a name of at most {max} character.} other{Give the group a name of at most {max} characters.}}",
   "@customerGroupNameInvalid": {
     "description": "the page of the customer groups: a label, a hint or a refusal",
     "placeholders": {
       "max": {
         "type": "int",
-        "example": "20"
+        "example": "80"
       }
     }
   },
