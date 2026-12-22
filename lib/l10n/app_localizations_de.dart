@@ -25293,7 +25293,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse.';
+      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25491,6 +25491,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Zahlung zugeordnet — Entscheidung der Prüfer steht aus';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Eine Zahlung von $amount wurde erfasst — sie wartet auf die Bestätigung der Prüfer';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -32011,6 +32016,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderAdvanceHint =>
       'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount im Voraus erfasst, wartet auf Bestätigung';
+  }
 
   @override
   String orderAdvanceReceived(String amount) {
@@ -39371,7 +39381,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';

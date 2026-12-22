@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Money received before an order is invoiced: what the customer's account holds of it, the button that records more, and,
+// Money received before an order is invoiced: what the customer's account holds of it, what still awaits its
+// confirmation, the button that records more, and,
 // once the order has its invoice, the proposal to assign each advance to it. The server decides what may be recorded and
 // says what is left; nothing is applied by itself.
 import 'dart:async';
@@ -49,7 +50,9 @@ class OrderAdvanceCard extends ConsumerWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final commands = ref.read(customerOrderCommandProvider);
-    final left = (order.current?.totals?.totalCents ?? 0) - order.payment.advanceMinor;
+    final payment = order.payment;
+    // what awaits its confirmation counts for the order's total too
+    final left = (order.current?.totals?.totalCents ?? 0) - payment.advanceMinor - payment.advancePendingMinor;
     final done = await showRegisterPaymentSheet(
       context,
       ref,
@@ -106,7 +109,7 @@ class OrderAdvanceCard extends ConsumerWidget {
     final records =
         canIssue && inOurCurrency && order.status == OrderStatus.confirmed && order.invoice == null && order.movesGoods;
     final proposed = canIssue && order.invoice != null && payment.openMinor > 0 ? payment.advances : const <OrderAdvance>[];
-    if (!records && payment.advanceMinor <= 0) return const SizedBox.shrink();
+    if (!records && payment.advanceMinor <= 0 && payment.advancePendingMinor <= 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
       child: KitCard(
@@ -117,6 +120,11 @@ class OrderAdvanceCard extends ConsumerWidget {
           children: [
             if (payment.advanceMinor > 0)
               Text(l10n.orderAdvanceReceived(format.money(payment.advanceMinor)), key: const ValueKey('order-advance')),
+            if (payment.advancePendingMinor > 0)
+              Text(
+                l10n.orderAdvancePending(format.money(payment.advancePendingMinor)),
+                key: const ValueKey('order-advance-pending'),
+              ),
             for (final advance in proposed)
               FilledButton(
                 key: ValueKey('order-assign-advance-${advance.paymentId}'),

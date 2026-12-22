@@ -59,6 +59,15 @@
       }
     }
   },
+  "orderAdvancePending": "{amount} recorded in advance, awaiting confirmation",
+  "@orderAdvancePending": {
+    "description": "on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "orderAssignAdvance": "Assign {amount} to this invoice",
   "@orderAssignAdvance": {
     "description": "the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted",

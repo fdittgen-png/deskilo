@@ -54,14 +54,15 @@ class DemoOrderRow {
 
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
   /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
-  /// credit notes. A cancelled invoice counts for nothing. The confirmed advances are said beside it.
+  /// credit notes. A cancelled invoice counts for nothing. The advances are said beside it.
   Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson};
 
-  /// What the confirmed payments recorded before the invoice still hold.
+  /// What the confirmed payments recorded before the invoice still hold, and what awaits its confirmation.
   Map<String, Object?> get _advancesJson {
     final held = advances.where((a) => a.confirmed).toList();
     return {
       'advance_minor': held.fold<int>(0, (sum, a) => sum + a.amountMinor),
+      'advance_pending_minor': advances.where((a) => !a.confirmed).fold<int>(0, (sum, a) => sum + a.amountMinor),
       'advances': [for (final a in held) {'payment_id': a.paymentId, 'left_minor': a.amountMinor}],
     };
   }

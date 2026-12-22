@@ -3755,6 +3755,7 @@ const Set<String> uiKeys = {
   'opening-days-closures',
   'order-advance',
   'order-advance-card',
+  'order-advance-pending',
   'order-amend',
   'order-amounts-on-confirm',
   'order-cancel',

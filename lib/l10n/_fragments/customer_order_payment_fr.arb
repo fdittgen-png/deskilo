@@ -11,6 +11,7 @@
   "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
   "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez.",
   "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
+  "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
   "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderAdvanceTooHigh": "Les paiements d'une commande ne dépassent jamais son total. {amount} peuvent encore être enregistrés.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture."

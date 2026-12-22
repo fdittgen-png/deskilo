@@ -25030,7 +25030,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.';
+      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25227,6 +25227,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Payment matched — awaiting the validators\' decision';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'A payment of $amount was recorded — awaiting the validators\' confirmation';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31685,6 +31690,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderAdvanceHint =>
       'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount recorded in advance, awaiting confirmation';
+  }
 
   @override
   String orderAdvanceReceived(String amount) {
@@ -38966,7 +38976,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';

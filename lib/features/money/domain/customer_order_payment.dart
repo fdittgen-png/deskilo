@@ -81,7 +81,8 @@ abstract interface class OrderPaymentRecorder {
 
 /// The payment of an order's invoice, as the order's reader answers it: the
 /// state, the invoice it is of, what was paid and what is open, in the
-/// invoice's minor units, and what was received in advance and is not used.
+/// invoice's minor units, and what was received in advance: confirmed and not used, or
+/// awaiting its confirmation.
 @immutable
 class OrderPayment {
   const OrderPayment({
@@ -90,6 +91,7 @@ class OrderPayment {
     this.paidMinor = 0,
     this.openMinor = 0,
     this.advanceMinor = 0,
+    this.advancePendingMinor = 0,
     this.advances = const [],
   });
 
@@ -101,8 +103,9 @@ class OrderPayment {
       invoiceId: r.stringOrNull('invoice_id'),
       paidMinor: r.intOrNull('paid_minor') ?? 0,
       openMinor: r.intOrNull('open_minor') ?? 0,
-      // a server before the advances sends neither
+      // a server before the advances sends none of the three
       advanceMinor: r.intOrNull('advance_minor') ?? 0,
+      advancePendingMinor: r.intOrNull('advance_pending_minor') ?? 0,
       advances: [for (final a in r.list('advances')) OrderAdvance.fromJson(JsonReader.of(a, context: 'advances'))],
     );
   }
@@ -123,6 +126,9 @@ class OrderPayment {
 
   /// What the order's confirmed advances still hold together, in minor units: a credit of the customer.
   final int advanceMinor;
+
+  /// What was recorded in advance and still awaits its confirmation, in minor units: not yet a credit of the customer.
+  final int advancePendingMinor;
 
   /// Those advances, the one recorded first first.
   final List<OrderAdvance> advances;

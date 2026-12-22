@@ -285,12 +285,15 @@ void main() {
     final read = _payment({
       'state': 'none',
       'advance_minor': 4000,
+      'advance_pending_minor': 1500,
       'advances': [
         {'payment_id': 'p-1', 'left_minor': 4000},
       ],
     });
     expect((read.advanceMinor, read.advances.single.paymentId, read.advances.single.leftMinor), (4000, 'p-1', 4000));
+    expect(read.advancePendingMinor, 1500);
     expect(_payment({'state': 'unpaid'}).advances, isEmpty);
+    expect(_payment({'state': 'unpaid'}).advancePendingMinor, 0);
   });
 
   testWidgets('a payment is recorded from the order: its customer, its method, what is left, each can be changed', (
@@ -329,7 +332,41 @@ void main() {
           .having((p) => p.amountMinor, 'amount', 1000)
           .having((p) => p.method, 'method', PaymentMethod.cash),
     ]);
-    expect(find.byKey(const ValueKey('order-advance')), findsNothing, reason: 'it waits for its confirmation');
+    expect(find.byKey(const ValueKey('order-advance')), findsNothing, reason: 'no credit before its confirmation');
+    expect(find.text(_en.orderAdvancePending('€10.00')), findsOneWidget, reason: 'the page says that it is awaited');
+  });
+
+  testWidgets('an advance not yet confirmed is shown as awaited, beside a confirmed one, and is not proposed again', (
+    tester,
+  ) async {
+    await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
+      orders
+        ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
+        ..seedAdvanceLast(ws, 1000)
+        ..seedAdvanceLast(ws, 600, confirmed: false);
+    });
+    expect(find.text(_en.orderAdvanceReceived('€10.00')), findsOneWidget);
+    expect(find.text(_en.orderAdvancePending('€6.00')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('order-record-payment')));
+    await _settle(tester);
+    expect(
+      tester.widget<EditableText>(
+        find.descendant(of: find.byKey(const ValueKey('register-payment-amount')), matching: find.byType(EditableText)),
+      ).controller.text,
+      '8',
+      reason: '24.00 less the 10.00 confirmed and the 6.00 awaited',
+    );
+  });
+
+  testWidgets('an advance still awaited once the order is invoiced is said, and cannot be assigned yet', (tester) async {
+    await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
+      orders
+        ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
+        ..seedAdvanceLast(ws, 600, confirmed: false)
+        ..seedInvoicedLast(ws, 'INV-2026-0011');
+    });
+    expect(find.text(_en.orderAdvancePending('€6.00')), findsOneWidget);
+    expect(find.text(_en.orderAssignAdvance('€6.00')), findsNothing);
   });
 
   testWidgets('an invoiced order proposes to assign its advance, and applies nothing by itself', (tester) async {

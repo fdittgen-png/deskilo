@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
+import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
@@ -81,6 +82,9 @@ InvoiceJourney? _journey(
   final invoices = watch
       ? ref.watch(invoicesProvider).value
       : ref.read(invoicesProvider).value;
+  final members = watch
+      ? ref.watch(workspaceMembersProvider).value
+      : ref.read(workspaceMembersProvider).value;
   // #3742 — no journey on the default rules: none until the business's own
   // are read.
   if (rules == null) return null;
@@ -91,13 +95,23 @@ InvoiceJourney? _journey(
     rules: rules,
     at: (now: now, today: dayOf(now)),
     facts: withCredits(
-      journeyFactsOf(invoice, match, events ?? const []),
+      journeyFactsOf(
+        invoice,
+        match,
+        events ?? const [],
+        memberHasLogin: _hasLogin(invoice.memberId, members),
+      ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
     ),
     replacedByNumber: replacedByNumber,
   );
 }
+
+/// Whether the member [memberId] of an invoice has a login; one not among
+/// the [members] read is taken to have one, as nearly every member has.
+bool _hasLogin(String memberId, List<Member>? members) =>
+    members?.any((m) => m.id == memberId && m.isManaged) != true;
 
 String invoiceStepLabel(AppLocalizations l10n, InvoiceStep step) =>
     switch (step) {
@@ -271,6 +285,7 @@ String invoiceMoveText(
     InvoiceMove.memberConfirmsPayment => issuer
         ? (l10n.journeyIssuerMemberConfirms(name, recorded))
         : (l10n.journeyMemberConfirms(recorded)),
+    InvoiceMove.validatorsConfirmPayment => l10n.journeyValidatorsPayment(recorded),
     InvoiceMove.issuerMatchesPayment => issuer
         ? (l10n.journeyIssuerMatches(registered))
         : (l10n.journeyMemberRegistered(registered)),
@@ -384,8 +399,14 @@ final invoiceEventFactsProvider =
     Provider.autoDispose<InvoiceEventFacts Function(Invoice, InvoiceMatch?)>(
       (ref) {
         final events = ref.watch(eventsProvider).value ?? const []; // empty-ok: a failed read is the source `declarations`, whose figures and actions the invoicing screens withhold
+        final members = ref.watch(workspaceMembersProvider).value;
         return (invoice, match) => (
-          journey: journeyFactsOf(invoice, match, events),
+          journey: journeyFactsOf(
+            invoice,
+            match,
+            events,
+            memberHasLogin: _hasLogin(invoice.memberId, members),
+          ),
           declaration: declarationOf(invoice, events),
         );
       },

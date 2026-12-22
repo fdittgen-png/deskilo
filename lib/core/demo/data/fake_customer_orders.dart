@@ -240,9 +240,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final a in _find(workspaceId, orderId).advances) a.input,
   ];
 
-  /// The last order of [workspaceId], seeded, with [amountMinor] received in advance and confirmed: a credit of its
-  /// customer.
-  void seedAdvanceLast(String workspaceId, int amountMinor) {
+  /// The last order of [workspaceId], seeded, with [amountMinor] received in advance: a credit of its customer when
+  /// [confirmed], else awaiting its confirmation.
+  void seedAdvanceLast(String workspaceId, int amountMinor, {bool confirmed = true}) {
     final o = _of(workspaceId).last;
     final id = 'advance-${o.id}-${o.advances.length + 1}';
     o.advances.add(
@@ -250,7 +250,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         paymentId: id,
         requestId: id,
         input: OrderPaymentInput(amountMinor: amountMinor, method: PaymentMethod.bankTransfer, paidOn: _today),
-        confirmed: true,
+        confirmed: confirmed,
       ),
     );
   }
