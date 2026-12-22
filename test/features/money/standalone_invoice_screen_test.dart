@@ -175,8 +175,8 @@ void main() {
     // the save and the check after it answer on the Demo's real timers
     String street() => container.read(currentWorkspaceProvider).value?.street ?? '';
     bool judged() => find.byKey(const ValueKey('standalone-preview')).evaluate().isNotEmpty;
-    for (var i = 0; i < 40 && !(judged() && street() == '4 rue des Lilas'); i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+    for (var i = 0; i < 400 && !(judged() && street() == '4 rue des Lilas'); i++) {
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await settle(tester);
@@ -200,8 +200,8 @@ void main() {
       ..invalidate(vatRatesProvider);
     // the Demo answers on real timers
     Future<void> until(bool Function() done) async {
-      for (var i = 0; i < 40 && !done(); i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+      for (var i = 0; i < 400 && !done(); i++) {
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(done(), isTrue);
