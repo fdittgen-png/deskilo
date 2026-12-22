@@ -247,6 +247,27 @@ Finder _inStock(int line, String text) =>
     find.descendant(of: find.byKey(ValueKey('purchase-order-goods-2026-0001-$line')), matching: find.text(text));
 
 void main() {
+  testWidgets('on a page of its own the lines are one table: each heading once, the goods in stock in their row', (tester) async {
+    final w = await _world();
+    await _open(tester, w, const Size(900, 1400), _buyer);
+    await _tap(tester, 'purchase-order-receive-2026-0001');
+    await _tap(tester, 'purchase-order-receive-confirm');
+    for (final heading in [
+      _en.expenseSupplyItem,
+      _en.purchaseOrderColumnOrdered,
+      _en.purchaseOrderColumnReceived,
+      _en.purchaseOrderReceiveRejected,
+      _en.purchaseOrderColumnInStock,
+      _en.purchaseOrderColumnPrice,
+      _en.purchaseOrderColumnTotal,
+    ]) {
+      expect(find.text(heading), findsOneWidget, reason: heading);
+    }
+    expect(_inStock(1, '40 kg'), findsOneWidget);
+    expect(_ofLine(2, '–'), findsOneWidget, reason: 'paper towels are not stock');
+    expect(tester.takeException(), isNull);
+  });
+
   for (final (name, size) in [('phone', const Size(390, 2400)), ('desk', const Size(1440, 2400))]) {
     group('on a $name', () {
       testWidgets('a partial delivery is recorded and put away in one go; the free-text line is named, not dropped', (tester) async {
@@ -362,6 +383,7 @@ void main() {
         expect(find.text(_en.stockOrderNothingInStock), findsOneWidget);
         // 30 is more than arrived
         await _tap(tester, 'purchase-order-putaway-2026-0001-$id');
+        expect(find.text(_en.stockPutAwayTitle(w.repo.orders.single.shownNumber!)), findsOneWidget, reason: 'the number the order shows');
         await tester.enterText(find.byKey(const ValueKey('putaway-1-qty')), '30');
         await _tap(tester, 'putaway-confirm');
         expect(find.text(_en.stockReasonOverAllocated), findsOneWidget, reason: 'said under the field; nothing is put away');

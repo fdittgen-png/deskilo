@@ -12,10 +12,10 @@ import '../../../../core/ui/labeled_rows.dart';
 import '../../domain/purchase_order.dart';
 import 'purchase_labels.dart';
 
-/// The least width of a column of figures, and of the item beside them.
-// content-fit: "Price before VAT" on two lines over an amount, and two words of an item
-const double _figureWidth = 88;
-const double _itemWidth = 160;
+/// The least width of a column of figures; the item takes [_itemShare] of them.
+// content-fit: an amount of four digits, or "2 pieces", under a heading of two lines
+const double _figureWidth = 76;
+const int _itemShare = 2;
 
 /// What stands for a figure a line does not have: goods of no stock item have nothing in stock.
 const String _none = '–';
@@ -64,7 +64,7 @@ class PurchaseOrderLines extends StatelessWidget {
     final money = appFormatOf(context).moneyIn(order.currency);
     final columns = _columns(context);
     // larger text needs wider columns, so the cards come sooner
-    final least = MediaQuery.textScalerOf(context).scale(_itemWidth + _figureWidth * columns.length);
+    final least = MediaQuery.textScalerOf(context).scale(_figureWidth * (_itemShare + columns.length));
     return Column(
       key: ValueKey('purchase-order-lines-${order.reference}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,31 +82,38 @@ class PurchaseOrderLines extends StatelessWidget {
   /// A row per line under the headings, the figures at the end of their columns.
   Widget _table(BuildContext context, List<_Column> columns) {
     final theme = Theme.of(context);
-    Widget cell(Widget child, {bool figure = true}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.xs),
-      child: Align(alignment: figure ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: child),
+    Widget cell(Widget child, {bool figure = true}) => Expanded(
+      flex: figure ? 1 : _itemShare,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.xs),
+        child: Align(alignment: figure ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: child),
+      ),
     );
-    Widget heading(String label, {bool figure = true}) => cell(
-      Text(label, style: theme.textTheme.labelMedium, textAlign: figure ? TextAlign.end : TextAlign.start),
-      figure: figure,
-    );
-    return Table(
-      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-      columnWidths: const {0: FlexColumnWidth(_itemWidth / _figureWidth)},
-      border: TableBorder(horizontalInside: BorderSide(color: theme.colorScheme.outlineVariant)),
-      children: [
-        TableRow(
-          children: [
-            heading(context.l10n.expenseSupplyItem, figure: false),
-            for (final c in columns) heading(c.label),
-          ],
-        ),
-        for (final l in order.lines)
-          TableRow(
-            key: ValueKey('purchase-order-line-${order.reference}-${l.lineNo}'),
-            children: [cell(Text(l.description), figure: false), for (final c in columns) cell(c.cell(l))],
+    return DefaultTextStyle.merge(
+      textAlign: TextAlign.end,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              cell(
+                Text(context.l10n.expenseSupplyItem, style: theme.textTheme.labelMedium, textAlign: TextAlign.start),
+                figure: false,
+              ),
+              for (final c in columns) cell(Text(c.label, style: theme.textTheme.labelMedium)),
+            ],
           ),
-      ],
+          for (final l in order.lines) ...[
+            const Divider(height: 1),
+            Row(
+              key: ValueKey('purchase-order-line-${order.reference}-${l.lineNo}'),
+              children: [
+                cell(Text(l.description, textAlign: TextAlign.start), figure: false),
+                for (final c in columns) cell(c.cell(l)),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 
