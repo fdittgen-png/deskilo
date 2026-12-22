@@ -2266,7 +2266,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>Nobody validates their own act. It waits for someone else, unless the owner exception is switched on.</li>
+<li>Nobody validates their own act. It waits for someone else, unless the owner exception is switched on or the owner is the only person able to decide. Then the owner decides, and it is recorded.</li>
 <li>Every decision is recorded: who, when, on what.</li>
 <li>A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.</li>
 </ul>
@@ -2356,7 +2356,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>The editor itself says <strong>Not enough eligible validators.</strong> when a count clearly exceeds the people available. It does not catch every case.</li>
-<li>A solo owner who asks for something for themselves is waiting for someone else: either add an administrator, or switch on <strong>The owner may validate their own</strong> under <strong>Chained validations</strong>.</li>
+<li>A solo owner decides their own request where the rule asks for one person: it offers <strong>Decide it yourself</strong>. A rule that asks for two stays as written and waits: add an administrator, or lower its number.</li>
 <li>Pausing or removing an administrator can leave a rule short. Recount after every change of team.</li>
 </ul>
 <p><strong>Result</strong> Every rule can be answered by people who exist.</p>
@@ -2420,7 +2420,7 @@
 </tr>
 <tr>
 <td>3. Invoices issued by DesKilo</td>
-<td>You are in France or Germany, and you are either VAT-registered or outside the scope of VAT (an association, for example)</td>
+<td>You are in France or Germany, and you are settled on whether you charge VAT</td>
 <td>DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them.</td>
 </tr>
 </tbody>
@@ -2434,8 +2434,8 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>In-app invoice issuing exists today for a workspace in <strong>France</strong> or <strong>Germany</strong>. In any other country, use path 2: statements stay available.</li>
-<li>The server refuses to issue, and the list <strong>Complete these details before issuing</strong> says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge, export and VAT-exempt invoices must be reviewed and issued outside the app with your accountant.</li>
-<li>A seller on the small-business exemption scheme (franchise en base, Kleinunternehmer) cannot issue invoices in the app: the server refuses the exempt VAT category. Keep path 2, and issue those invoices elsewhere.</li>
+<li>The server refuses to issue, and the list <strong>Complete these details before issuing</strong> says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.</li>
+<li>A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.</li>
 <li>Switching a feature off stops new business of that kind; it deletes nothing.</li>
 <li>You can stay on path 2 forever. Many associations do.</li>
 </ul>
@@ -2555,7 +2555,7 @@
 <p>The screen is <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Legal identity &amp; e-invoicing</a>. Have these ready:</p>
 <ul>
 <li>your organisation type: a business, or a non-profit association;</li>
-<li>your VAT regime: outside the scope of VAT, VAT-exempt (small-business scheme), or VAT-registered. The app can issue invoices for the first and the last only; with the small-business exemption, the screen records your status but invoices must be issued elsewhere (path 2);</li>
+<li>your answer to <strong>Do you charge VAT?</strong>: <strong>Our activity is outside VAT (association, public body)</strong>, <strong>We are below the limit for small businesses</strong> or <strong>We charge VAT</strong>. DesKilo issues invoices for all three;</li>
 <li>your registration number, and your VAT number if you have one;</li>
 <li>your postal address, as it appears on your registration;</li>
 <li>the reason no VAT is charged, if you charge none.</li>
@@ -2564,7 +2564,7 @@
 </blockquote>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Legal identity &amp; e-invoicing</a> and work from the top: the <strong>VAT regime</strong> first, then the identifiers, the address and the <strong>Invoice mentions</strong>.</li>
+<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Legal identity &amp; e-invoicing</a> and work from the top: the answer to <strong>Do you charge VAT?</strong> first, then the identifiers, the address and the <strong>Invoice mentions</strong>.</li>
 <li>Fill the payment terms, the late-payment mentions and the other mentions your country requires (see <a href="en.html#user.money.legal.identity">Your legal identity</a>).</li>
 <li>Tap <strong>Save</strong>, then read the invoice template once with your accountant (see <a href="en.html#user.money.reports.invoice-template">The invoice PDF template</a>).</li>
 </ol>
@@ -2586,6 +2586,10 @@
 <li>Invoices already issued keep the identity they were signed with; a change applies to the next ones.</li>
 <li>Only an owner or an active co-owner can open this screen, and the <strong>Invoices</strong> feature must be on.</li>
 <li>A space made from a template does not carry your identity: enter it again. A deployment between the two sides of a pair does carry it.</li>
+<li>You can change the answer later: your VAT number and your registration number are both kept.</li>
+<li>If the business has no VAT rate yet, saving the answer adds the usual rates of your country, even when you charge no VAT: you still buy with VAT.</li>
+<li>The first invoice waits until the question is answered. When an invoice, a month or a quote lacks something of yours, <strong>Enter it now</strong> opens <strong>What your invoices must state</strong>. It asks only what is missing: the address, the answer about VAT or a number. Tap <strong>Save</strong> and you are back in your document.</li>
+<li>Someone who may not change the settings of the business reads what is missing and who can enter it.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.money.vat.regime">VAT regime</a> · <a href="en.html#user.money.einvoice.overview">The e-invoicing platform</a> · <a href="en.html#user.money.legal.seller-kind">Organisation type</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-legal--top.en.b8fa17aa9.jpg" alt="Your legal identity, and what to ask your accountant"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Your legal identity, and what to ask your accountant">⤢</button></figure></div></article><article class="section no-media" id="setup.money.invoicing" data-roles="owner billing"><header><h3>Invoice by hand or automatically <a class="permalink" href="#setup.money.invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-billing">Billing administrator</span></div></header><div class="body"><p>You decide whether a person presses the buttons each month or DesKilo does.</p>

@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -4424,6 +4425,7 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.",
   "bookingRentedKeepsPlace": "Diese Buchung ist ein vermieteter Raum: Die Miete gilt für diesen Platz, deshalb ändert sie das vermietende Unternehmen.",
   "bookingReservedSpaceWhen": "{space} reserviert: {when}.",
   "@bookingReservedSpaceWhen": {
@@ -5242,6 +5244,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classPriceBuyPlace": "Diesen Platz kaufen",
+  "classPriceCovered": "Von Ihrer Karte abgedeckt",
+  "classPriceRefused": "{reason} Dieser Kurs kostet {price}.",
+  "classPriceVat": "{amount} inkl. {rate} MwSt.",
+  "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
@@ -6003,32 +6010,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt {module}, und ihre Annahme ist erfasst.",
+  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu {module}. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie folgt {module}; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für {country}, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.",
   "@coverageVatFilingUnavailable": {
@@ -6101,6 +6093,11 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Gutschrift {number}: {amount}",
+  "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryPaidBack": "{amount} zurückgezahlt",
+  "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
+  "creditStoryToPayBack": "{amount} zurückzuzahlen",
   "customerAddressAdd": "Neue Adresse",
   "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",
   "customerAddressCountryUnknown": "Wählen Sie ein Land aus der Liste.",
@@ -6183,6 +6180,7 @@
   "customerPageNothingOwed": "Nichts offen",
   "customerPageOwes": "Schuldet",
   "customerPageStory": "Verlauf",
+  "customerPageYouOwe": "Sie schulden",
   "customerStatementAsOf": "Offene Posten zum {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -6458,6 +6456,7 @@
   "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.",
   "decidePeopleAnd": "{names} und {count, plural, one{1 weitere Person} other{{count} weitere Personen}}",
   "decidePeopleUnnamed": "{count, plural, one{1 andere Person} other{{count} andere Personen}}",
+  "decideTogetherNow": "Ab jetzt entscheiden {who} oder Sie gegenseitig über Ihre Rechnungen.",
   "decideWaitingFor": "Wartet auf: {who}",
   "decisionSurfaceEmpty": "Nichts wartet auf Sie",
   "@decisionSurfaceEmpty": {
@@ -9112,6 +9111,7 @@
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
+  "eventSoleDecisionPlain": "{actor} hat als einzige dazu berechtigte Person entschieden: {what}",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
   "eventStockCountOverdue": "Die Inventur „{plan}“ ist nach ihrem Fälligkeitstag noch offen.",
@@ -12910,7 +12910,7 @@
   "invoiceGapMissingSellerCity": "die Stadt der Workspace-Adresse",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",
   "invoiceGapMissingSellerPostalCode": "die Postleitzahl der Workspace-Adresse",
-  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — ein steuerbefreiter Verkäufer muss sie angeben.",
+  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapNoChargeLines": "Diese Rechnung hat keine Belastungsposition — ihr Monat war vollständig durch Zahlungen gedeckt, es gibt nichts zu übermitteln.",
   "invoiceGapPublicSectorRefs": "Für eine öffentliche Plattform bestimmt, ohne Auftragsnummer und ohne Dienststellencode — Chorus Pro lehnt die meisten Einreichungen ohne eines von beiden ab.",
   "@invoiceGapPublicSectorRefs": {
@@ -13258,6 +13258,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten",
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -13877,6 +13878,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Durch Zahlung und Gutschrift ausgeglichen",
   "invoiceStatusUnverified": "Wartet auf Prüfung",
   "invoiceSummaryOpen": "{count, plural, one{1 offen} other{{count} offen}} · {amount} ausstehend",
   "@invoiceSummaryOpen": {
@@ -14034,6 +14036,7 @@
     }
   },
   "invoicingCreditAmount": "Guthaben {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 Gutschrift} other{{count} Gutschriften}}",
   "invoicingCustomerCount": "{count, plural, one{1 Kunde} other{{count} Kunden}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14086,6 +14089,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Gutschriften",
   "invoicingFilterOpen": "Offen",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14357,6 +14361,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Ausgeglichen: {paid} bezahlt, {credited} gutgeschrieben",
+  "invoicingStatusTakenOff": "Von der Rechnung abgezogen",
   "invoicingStatusToMatch": "Zahlung eingegangen · zuzuordnen",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14422,6 +14428,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Sie schulden {amount}",
   "itemGroupAssignNone": "Keine Gruppe",
   "itemGroupAssignTitle": "Gruppe von {item}",
   "itemGroupClose": "Schließen",
@@ -14605,6 +14612,7 @@
   "journalSwissTaxCodes": "Für diese Satzgruppen gibt es in den Steuergrundlagen keinen MWST-Code; es wurde nichts geschrieben. Erfassen Sie zuerst ihre Codes: {keys}",
   "journalUnreadableEntries": "{count, plural, one{Die Bücher enthalten 1 Eintrag, den diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.} other{Die Bücher enthalten {count} Einträge, die diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.}}",
   "journalWithoutIssuer": "{count, plural, one{1 Beleg gehört zu keiner Adresse Ihres Betriebs: {first}. Es wurde nichts geschrieben.} other{{count} Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist {first}. Es wurde nichts geschrieben.}}",
+  "journeyClosedCredited": "Vollständig gutgeschrieben — nichts zu zahlen",
   "journeyClosedPaid": "Bezahlt am {date} — abgeschlossen",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14638,6 +14646,8 @@
     }
   },
   "journeyClosedSettled": "In eine andere Rechnung zusammengefasst — diese wird geschuldet und angemahnt",
+  "journeyClosedTakenOff": "Von der Rechnung abgezogen — nichts zurückzuzahlen",
+  "journeyClosedWithCredit": "Durch Zahlung und Gutschrift ausgeglichen — abgeschlossen",
   "journeyHowButton": "So funktioniert es",
   "journeyHowClosedMember": "Der Monat gilt als beglichen und die Rechnung bleibt für immer lesbar: Schnellansicht, PDF, Teilen.",
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
@@ -15693,7 +15703,7 @@
   "ledgerCategoryExpense": "Auslagenerstattung",
   "ledgerCategoryOverage": "Mehrnutzung",
   "ledgerCategorySubscription": "Abo",
-  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Nicht steuerbar“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
+  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15701,12 +15711,9 @@
   "legalIdentityExemptionReason": "Grund der Steuerbefreiung",
   "legalIdentityIntro": "Was eine EN-16931-E-Rechnung über Sie aussagen muss. Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden.",
   "legalIdentityLegalId": "Registernummer",
+  "legalIdentityLegalIdNamed": "Registernummer des Unternehmens ({name})",
   "legalIdentityPostalCode": "Postleitzahl",
-  "legalIdentityRegime": "Steuerregime",
-  "legalIdentityRegimeExempt": "Umsatzsteuerfrei (Kleinunternehmerregelung)",
-  "legalIdentityRegimeHint": "Das Regime entscheidet, welche Nummer die Norm verlangt: eine Registernummer außerhalb der Umsatzsteuer, eine USt-IdNr. bei Steuerbefreiung.",
   "legalIdentityRegimeNotSubject": "Nicht der Umsatzsteuer unterliegend",
-  "legalIdentityRegimeVatRegistered": "Umsatzsteuerpflichtig (berechnet USt.)",
   "legalIdentitySaved": "Rechtliche Identität gespeichert.",
   "legalIdentitySubtitle": "USt-Regime, Registernummern und die Standard-Zahlungsbedingungen des Space",
   "legalIdentityTitle": "Rechtliche Identität & E-Rechnung",
@@ -23209,7 +23216,24 @@
   "reportsTools": "Werkzeuge",
   "requestAccept": "Annehmen",
   "requestBlock": "Blockieren",
+  "requestDecideFailed": "Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "requestDecideYourself": "Selbst entscheiden",
+  "requestDecideYourselfHint": "Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.",
+  "requestFigureDiscount": "{percent} Rabatt",
+  "requestFigureHalfDay": "{figure} je zusätzlichem halben Tag",
+  "requestFigureInstead": "{after} statt {before}",
+  "requestFigureMonth": "{figure} im Monat",
+  "requestFigureShare": "{figure} der Vollzeit",
+  "requestFiguresFrom": "{figures}, ab {date}",
   "requestIgnore": "Ignorieren",
+  "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
+  "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
+  "requestSince": "Wartet seit: {when}",
+  "requestWithdraw": "Zurückziehen",
+  "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
+  "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
+  "requestWithdrawTitle": "Diese Anfrage zurückziehen?",
+  "requestWithdrawn": "Zurückgezogen: {line}",
   "reservationCalendarFileButton": "Kalenderdatei speichern",
   "@reservationCalendarFileButton": {
     "description": "#1643 calendar file: reservationCalendarFileButton"
@@ -24054,6 +24078,8 @@
   "rosterPriceVat": "{amount} inkl. MwSt.",
   "rosterSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
   "rosterUsePass": "Karte verwenden",
+  "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
+  "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
   "saftContactIntro": "Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.",
   "saftContactTitle": "Ansprechperson für diese Datei",
   "saftDocumentsOnly": "Nur Belege",
@@ -24289,6 +24315,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
+  "sellerFactsEnter": "Jetzt eintragen",
+  "sellerFactsIntro": "Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.",
+  "sellerFactsOwner": "Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.",
+  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.",
+  "sellerFactsRequired": "Ihre Rechnungen müssen das angeben.",
+  "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
+  "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
   "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
@@ -26638,7 +26672,7 @@
   "setupApprovalsApply": "Diese Regel verwenden",
   "setupApprovalsApplyFailed": "Die Freigaberegel konnte nicht gespeichert werden. Bitte erneut versuchen.",
   "setupApprovalsFlowOutcome": "Sie gilt",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei, außer ein Inhaber, der es als Einziger kann.",
   "setupApprovalsFlowRequest": "Ein Mitglied fragt an",
   "setupApprovalsFlowRequestBody": "Eine Erstattung, eine gelöschte Buchung, eine Ausgabe …",
   "setupApprovalsFlowValidators": "{required, plural, one{1 von {people} gibt frei} other{{required} von {people} geben frei}}",
@@ -27376,7 +27410,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -27437,6 +27471,11 @@
   "spaceRentalFeesNone": "Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.",
   "spaceRentalFeesSaved": "Mietpreise gespeichert.",
   "spaceRentalFeesTitle": "Mietpreise",
+  "spaceRentalFloorNotLeased": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und es ist kein aktiver Mietvertrag erfasst.",
+  "spaceRentalFloorWhole": "Sie mieten diese Etage von jemand anderem: Vermieten Sie ihre Räume einzeln, nicht die ganze Etage.",
+  "spaceRentalLeaseEnds": "Ihr Mietvertrag für {place} endet am {date}. Wählen Sie ein Ende bis zu diesem Tag.",
+  "spaceRentalLeaseRefuses": "Ihr Mietvertrag für {place} deckt diese Vermietung nicht ab.",
+  "spaceRentalLeaseStarts": "Ihr Mietvertrag für {place} beginnt am {date}. Wählen Sie einen Beginn ab diesem Tag.",
   "spaceRentalLength": "Dauer",
   "spaceRentalLengthAsPicked": "Wie gewählt",
   "spaceRentalLengthCount": "Wie viele",
@@ -27450,13 +27489,17 @@
   "spaceRentalModeWhole": "Insgesamt",
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
   "spaceRentalPerHalfDay": "Pro Halbtag",
   "spaceRentalPlaceToRent": "Mietobjekt",
   "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
   "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
+  "spaceRentalRecordLease": "Mietvertrag erfassen",
   "spaceRentalRemoveLine": "Diesen Preis entfernen",
   "spaceRentalRentOut": "Vermieten",
+  "spaceRentalRoomMembersOnly": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.",
+  "spaceRentalSetPrice": "Preis festlegen",
   "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
   "spaceRentalTaskTitle": "{place} vermieten",
   "spaceRentalUnitFlat": "Buchung",
@@ -32688,14 +32731,14 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden.",
+  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden. Wer als Inhaber allein entscheiden kann, tut es, und das wird festgehalten.",
   "validationNoSelfShort": "Nie das Eigene",
   "validationNoSelfTitle": "Niemand gibt das Eigene frei",
   "validationNotEnough": "Nicht genügend berechtigte Validierer.",
   "validationOwnerOnly": "Nur Inhaber",
   "validationOwnerRequired": "Inhaber muss immer validieren",
   "validationOwnerSelf": "Die Inhaberschaft darf das Eigene freigeben",
-  "validationOwnerSelfDesc": "Die einzige Ausnahme, und sie gehört der Inhaberschaft allein: ein Admin gibt die eigene Handlung nie frei.",
+  "validationOwnerSelfDesc": "Die Inhaberschaft gibt das Eigene frei, auch wenn jemand anderes es könnte. Ein Admin gibt die eigene Handlung nie frei.",
   "validationOwnerSelfShort": "Inhaberschaft darf das Eigene freigeben",
   "validationRequiredCount": "Erforderliche Validierungen",
   "validationSaved": "Validierungsregel gespeichert.",
@@ -33140,6 +33183,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Wir berechnen Umsatzsteuer",
+  "vatAnswerOtherText": "Anderen Text verwenden",
+  "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",
+  "vatAnswerPrints": "Ohne Umsatzsteuer steht auf Ihren Rechnungen: {text}",
+  "vatAnswerQuestion": "Berechnen Sie Umsatzsteuer?",
+  "vatAnswerSmall": "Wir liegen unter der Grenze für Kleinunternehmer",
   "vatChangeByLaw": "Änderung per Gesetz",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -33586,6 +33635,15 @@
   },
   "vatRatePercentField": "Satz %",
   "vatRateRemoveTooltip": "Entfernen",
+  "vatRateRowName": "Umsatzsteuersatz {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatesTile": "Steuersätze",
   "vatRegimeHint": "Dieser Space ist nicht als umsatzsteuerpflichtig deklariert, Rechnungen weisen daher keine Steuer aus. Das ändert sich unter Rechtliche Identität.",
   "vatRegister347Empty": "Kein Kunde hat {year} die Grenze des Modelo 347 überschritten.",

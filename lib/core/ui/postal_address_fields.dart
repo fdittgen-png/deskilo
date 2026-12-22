@@ -104,6 +104,7 @@ class PostalAddressFields {
     const FormGap.small(),
     FieldPair(
       labels: (l10n.personalInfoPostalCode, l10n.billingCustomerCity),
+      minRoom: FieldPairMetrics.pairMinWidth,
       firstFlex: 2,
       secondFlex: 3,
       first: _text(keys.postalCode, postalCode, l10n.personalInfoPostalCode, extras, AutofillHints.postalCode),
@@ -125,6 +126,7 @@ class PostalAddressFields {
         if (_region.country != before) refresh();
       },
     ),
+    const FormGap.small(),
     AddressRegionField(
       key: ValueKey('${keys.region}-${_region.country}'),
       fieldKey: keys.region,

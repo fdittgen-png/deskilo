@@ -126,7 +126,10 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Conviene saber**
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
-- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla ([reglas de validación](help:user.validation.overview)).
+- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
+- Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -149,7 +152,7 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 
 - Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio, y la vista general muestra sus primeras líneas sin «Todo (n)».
 - Una línea representa un tipo de trabajo: «Admitir a 2 personas que piden unirse» es una línea para dos personas, mientras que cada solicitud por confirmar es una línea aparte. Cuando no hay nada en espera, la pantalla dice **Nada le espera**.
-- Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
+- Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, plazas de clase aún sin pagar, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
 - **Para usted** reúne su propio trabajo en esta empresa, después de todo lo que la empresa espera: una plaza de clase que se le ofrece, para tomar antes de que termine la oferta (abre las clases); una de sus reservas sin respuesta (abre la página de reservas, que vuelve a preguntar al servidor); sus documentos de esta empresa aún por pagar, y el que vence primero decide dónde se sitúa la línea (abre sus finanzas para esta empresa); las solicitudes de mensaje por aceptar o ignorar (abren sus mensajes); y su acceso a los asistentes que termina pronto. Un miembro sin ningún otro permiso solo ve esta sección.
 - Cuando no se pudo leer una parte de la lista, una línea encima de los títulos lo dice («No se pudo leer 1 parte: puede faltar algo»); toque la línea de esa parte para leerla de nuevo. El resto de la lista se muestra igualmente.
 - También muestra la configuración pendiente: «Por configurar: …» por cada ámbito obligatorio de la lista de preparación que no está listo (solo para quien configura el espacio), y «… funciones activadas esperan «…»» cuando una función desactivada retiene otras. Un toque abre la pantalla donde se configura, o **Funciones**.
@@ -176,7 +179,8 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 - Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
-- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
+- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.
+- Cada tarjeta dice quién puede decidir ahora: **Pueden decidir ahora:** con los nombres, o **Solo usted: decide lo suyo**. Una regla que pide más personas de las que usted tiene se queda como la escribió, y su tarjeta lo dice, por ejemplo «2 aprobaciones, pero solo 1 persona puede aprobar».
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [La matriz de roles](help:user.roles.matrix)
@@ -254,7 +258,7 @@ Para algunos actos no basta la aprobación de un administrador.
 
 **Público:** Propietario
 
-Usted dirige un espacio por su cuenta y necesita poder resolver sus propias solicitudes.
+Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece **Decidirlo usted mismo**.
 
 <p><img src="images/user-validation-owner-self.es.jpg" width="280"></p>
 
@@ -266,7 +270,7 @@ Usted dirige un espacio por su cuenta y necesita poder resolver sus propias soli
 
 **Conviene saber**
 
-- Desactivado, la solicitud de un propietario espera a otra persona. Activado, el propietario la resuelve.
+- Desactivado, la solicitud de un propietario espera a otra persona, salvo que nadie más pueda decidirla y la regla pida una sola persona: entonces la decide el propietario, y queda registrado. Activado, el propietario la resuelve aunque otra persona pudiera hacerlo.
 - Es una excepción solo del propietario: un administrador nunca valida su propio acto.
 - El interruptor aparece cuando su espacio tiene activada la función de cadena de validación.
 

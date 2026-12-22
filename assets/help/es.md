@@ -1250,7 +1250,10 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Conviene saber**
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
-- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla ([reglas de validación](help:user.validation.overview)).
+- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
+- Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -1272,7 +1275,7 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 
 - Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio, y la vista general muestra sus primeras líneas sin «Todo (n)».
 - Una línea representa un tipo de trabajo: «Admitir a 2 personas que piden unirse» es una línea para dos personas, mientras que cada solicitud por confirmar es una línea aparte. Cuando no hay nada en espera, la pantalla dice **Nada le espera**.
-- Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
+- Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, plazas de clase aún sin pagar, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
 - **Para usted** reúne su propio trabajo en esta empresa, después de todo lo que la empresa espera: una plaza de clase que se le ofrece, para tomar antes de que termine la oferta (abre las clases); una de sus reservas sin respuesta (abre la página de reservas, que vuelve a preguntar al servidor); sus documentos de esta empresa aún por pagar, y el que vence primero decide dónde se sitúa la línea (abre sus finanzas para esta empresa); las solicitudes de mensaje por aceptar o ignorar (abren sus mensajes); y su acceso a los asistentes que termina pronto. Un miembro sin ningún otro permiso solo ve esta sección.
 - Cuando no se pudo leer una parte de la lista, una línea encima de los títulos lo dice («No se pudo leer 1 parte: puede faltar algo»); toque la línea de esa parte para leerla de nuevo. El resto de la lista se muestra igualmente.
 - También muestra la configuración pendiente: «Por configurar: …» por cada ámbito obligatorio de la lista de preparación que no está listo (solo para quien configura el espacio), y «… funciones activadas esperan «…»» cuando una función desactivada retiene otras. Un toque abre la pantalla donde se configura, o **Funciones**.
@@ -1298,7 +1301,8 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 - Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
-- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
+- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.
+- Cada tarjeta dice quién puede decidir ahora: **Pueden decidir ahora:** con los nombres, o **Solo usted: decide lo suyo**. Una regla que pide más personas de las que usted tiene se queda como la escribió, y su tarjeta lo dice, por ejemplo «2 aprobaciones, pero solo 1 persona puede aprobar».
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [La matriz de roles](help:user.roles.matrix)
@@ -1372,7 +1376,7 @@ Para algunos actos no basta la aprobación de un administrador.
 
 **Público:** Propietario
 
-Usted dirige un espacio por su cuenta y necesita poder resolver sus propias solicitudes.
+Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece **Decidirlo usted mismo**.
 
 ![](assets/help/images/user-validation-owner-self.es.b8fa17aa9.jpg)
 
@@ -1384,7 +1388,7 @@ Usted dirige un espacio por su cuenta y necesita poder resolver sus propias soli
 
 **Conviene saber**
 
-- Desactivado, la solicitud de un propietario espera a otra persona. Activado, el propietario la resuelve.
+- Desactivado, la solicitud de un propietario espera a otra persona, salvo que nadie más pueda decidirla y la regla pida una sola persona: entonces la decide el propietario, y queda registrado. Activado, el propietario la resuelve aunque otra persona pudiera hacerlo.
 - Es una excepción solo del propietario: un administrador nunca valida su propio acto.
 - El interruptor aparece cuando su espacio tiene activada la función de cadena de validación.
 
@@ -2432,7 +2436,7 @@ Quiere saber qué cifra debe tener en cuenta cuando el espacio le ha enviado la 
 **Conviene saber**
 
 - Una vez facturado el mes, es la factura la que decide si está saldado. El pago que lo cierra suele llegar en un mes posterior, de modo que el saldo del propio mes ya no es la referencia.
-- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar.
+- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar. Si solo redujo una factura que usted no había pagado del todo, dice que no hay nada que devolver.
 
 **Véase también:** [Sus facturas](help:user.money.invoices)
 
@@ -2479,6 +2483,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 **Conviene saber**
 
 - Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las [Reglas de validación](help:user.validation.overview). Solo entonces salda su saldo.
+- Mientras su pago espera, dice **A la espera de:** con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece **Decidirlo usted mismo**, y la decisión queda registrada como tomada a solas.
 - La fecha de su pago no puede estar en el futuro. **Se aplica a** puede llegar hasta un mes por adelantado, para pagar con antelación.
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Avisos financieros](help:user.money.alerts)
@@ -3277,6 +3282,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
 - Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector **Unidad** ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene **Añadir una conversión…** al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..
+- Cuando falta la dirección, la respuesta sobre el IVA o un número de su empresa, **Introducirlo ahora** abre **Lo que sus facturas deben indicar**. Solo pide eso; pulse **Guardar** y volverá a la factura.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
@@ -3311,6 +3317,9 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 - Una rectificativa o marcar como errónea. **Marcar como errónea** dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y **Anular esta factura, emitida por error** deja de ofrecerse.
 - Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
+- Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
+- Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
+- Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
 - Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
 - La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
 - Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
@@ -4195,7 +4204,8 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
-- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar.
+- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
+- Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
 
 ### Configurar un asiento
 
@@ -4824,12 +4834,13 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
 **Bueno saber**
 
+- Si nada de lo que tiene paga la clase, la reserva se rechaza y el mensaje dice cuánto cuesta. Mientras el negocio venda un bono para ella, **Comprar esta plaza** aparece junto al mensaje. Si no se han podido leer los precios, la página lo dice y no muestra ninguno; puede reservar igualmente.
 - Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
@@ -4996,6 +5007,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 - Una persona sin reserva ocupa una plaza de la sesión, y la falta de un bono no detiene a nadie en la puerta: una clase de pago toma lo que la persona tiene y, si no hay nada que tomar, la plaza queda **pendiente**. Lo mismo ocurre cuando usted reserva una clase para otra persona. Quien reserva para sí o se añade a sí mismo necesita un bono, como antes, igual que toda persona que añada su asistente.
 - Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
+- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
@@ -5872,7 +5884,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 1. Active **Sedes** en [Funciones](app:/features).
 2. Abra [Sedes](app:/settings/sites) y toque **Añadir una sede**.
-3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. Solo el nombre es obligatorio, y el país empieza con el suyo.
+3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
 4. Guarde y elija después las plantas que le pertenecen.
 
 **Conviene saber**
@@ -6159,6 +6171,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Un campo vacío mantiene la tarifa.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
+- Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands)
@@ -6372,7 +6385,7 @@ Al editar un servicio, el interruptor **Activo** decide si todavía se puede ven
 
 Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. El tipo de negocio decide cuál aparece primero: un **Estudio** muestra primero **Una clase**, una **Consulta** o un **Salón** **Una cita**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
-Una clase del horario cuesta lo que cuesta su servicio, IVA incluido: un bono, una membresía o una prueba paga la plaza. Un precio nuevo vale para las clases futuras que nadie ha reservado; una clase reservada conserva el precio al que se reservó. Una clase a 0 es gratuita, y una sesión de un curso no tiene precio propio.
+Una clase del horario cuesta lo que cuesta su servicio, IVA incluido: un bono, una membresía o una prueba paga la plaza. Un precio nuevo vale para las clases futuras que nadie ha reservado; una clase reservada conserva el precio al que se reservó. Una clase a 0 es gratuita, y una sesión de un curso no tiene precio propio. Quien reserva lee este precio junto a la clase, con su tipo de IVA, o que su bono la cubre. Las plazas aún sin pagar están en **Lo que le espera** para quien gestiona la facturación.
 
 Con la función **Clases bajo solicitud** activa, una clase o un curso tiene también una **Forma de participar**: **Como lo fija el negocio** (el ajuste Clases: forma de participar, **Reservar una plaza** salvo que lo cambie), **Reservar una plaza** o **Bajo solicitud**. Bajo solicitud, una persona envía una solicitud y quien reserva para cualquiera la acepta o la rechaza; una solicitud aceptada reserva la plaza comprobando de nuevo las reglas de la clase, y una solicitud pendiente no retiene ninguna plaza. Una cita siempre se reserva. Los ajustes dicen cuándo se cierran las solicitudes antes del inicio (24 horas salvo que lo cambie), qué longitud puede tener el mensaje de una solicitud, quién decide (también el profesional, para sus propias sesiones, si lo desea) y qué hace aceptar cuando la clase está completa.
 
@@ -6805,15 +6818,15 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 **Pasos**
 
 1. Abra [Identidad legal y facturación electrónica](app:/legal-identity).
-2. En **Régimen de IVA**, elija **Fuera del ámbito del IVA**, **Exento de IVA (régimen de franquicia)** o **Sujeto a IVA (cobra IVA)**.
+2. En **¿Cobra IVA?**, elija **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**.
 3. Pulse **Guardar**.
 
 **Conviene saber**
 
 - Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.
-- Exento o sujeto: se le pide su número de IVA.
+- Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.
 - Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.
-- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, bajo el régimen de sujeto a IVA o fuera del ámbito del IVA. Las facturas bajo el régimen exento se emiten fuera de la aplicación con su gestor.
+- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.
 
 **Véase también:** [Número de IVA](help:user.money.vat.number) · [Número de registro](help:user.money.legal.legal-id)
 
@@ -7422,7 +7435,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 1. Abra [Facturación](app:/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido**, lo que está **Aún no vencido**, y las cifras **Facturado en** y **Cobrado en** de este mes.
 3. Avance por **Pendiente**: cada entrada dice qué hacer y para cuántos, y se abre con **Ver**. Cuando no queda nada, dice **Todo está al día.**
-4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar** o **Pagadas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
+4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar**, **Pagadas** o **Facturas rectificativas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
 5. Pulse **Nueva** para una sola factura, y **Más** para **Facturas pagadas y cerradas**, **Mis propias facturas**, **Registro de facturas**, **Plantilla PDF de factura** y **Cómo funciona la facturación**.
 
 **Conviene saber**
@@ -9980,7 +9993,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 
 **Conviene saber**
 
-- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario.
+- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
 
@@ -10041,7 +10054,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 **Conviene saber**
 
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
-- Un propietario solo que pide algo para sí mismo está esperando a otra persona: añada un administrador, o active **La propiedad puede validar lo propio** en **Validaciones encadenadas**.
+- Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.
 
 **Resultado** Toda regla puede recibir respuesta de personas que existen.
@@ -10107,7 +10120,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 |---|---|---|
 | 1. Sin dinero | El espacio es gratuito, o los miembros son amigos que reparten el alquiler fuera de la aplicación | Deja las funciones de dinero desactivadas. Los miembros reservan; nadie recibe facturas. |
 | 2. Extractos y pagos, facturas fuera | Ya tiene un gestor o una herramienta de facturación, o trabaja en un país para el que DesKilo no puede emitir facturas | Los miembros tienen un extracto mensual, usted registra los pagos que recibe y exporta las cifras para su gestor. Las facturas legales se producen en otro sitio. |
-| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y está registrado en el IVA o fuera de su ámbito (una asociación, por ejemplo) | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
+| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
 
 **Pasos**
 
@@ -10118,8 +10131,8 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 **Conviene saber**
 
 - Hoy la emisión de facturas dentro de la aplicación existe para un espacio en **Francia** o **Alemania**. En cualquier otro país, use la vía 2: los extractos siguen disponibles.
-- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo, las exportaciones y las facturas exentas de IVA deben revisarse y emitirse fuera de la aplicación con su gestor.
-- Un vendedor acogido al régimen de franquicia (franchise en base, Kleinunternehmer) no puede emitir facturas en la aplicación: el servidor rechaza la categoría de IVA exenta. Quédese en la vía 2 y emita esas facturas en otro sitio.
+- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
+- Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
 - Puede quedarse en la vía 2 para siempre. Muchas asociaciones lo hacen.
 
@@ -10257,7 +10270,7 @@ Usted indica a DesKilo quién vende, para que cada factura le nombre correctamen
 La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity). Tenga a mano:
 
 - el tipo de organización: una empresa o una asociación sin ánimo de lucro;
-- su régimen de IVA: fuera del ámbito del IVA, exento de IVA (régimen de franquicia) o registrado en el IVA. La aplicación solo puede emitir facturas para el primero y el último; con la franquicia, la pantalla registra su situación pero las facturas deben emitirse en otro sitio (vía 2);
+- su respuesta a **¿Cobra IVA?**: **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**. DesKilo emite facturas en los tres casos;
 - su número de registro y, si lo tiene, su número de IVA;
 - su dirección postal, tal como figura en su registro;
 - el motivo por el que no se cobra IVA, si no cobra ninguno.
@@ -10266,7 +10279,7 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 
 **Pasos**
 
-1. Abra [Identidad legal y facturación electrónica](app:/legal-identity) y trabaje de arriba abajo: primero el **Régimen de IVA**, después los identificadores, la dirección y las **Menciones de facturación**.
+1. Abra [Identidad legal y facturación electrónica](app:/legal-identity) y trabaje de arriba abajo: primero la respuesta a **¿Cobra IVA?**, después los identificadores, la dirección y las **Menciones de facturación**.
 2. Rellene las condiciones de pago, las menciones de demora y las demás menciones que exija su país (véase [Su identidad legal](help:user.money.legal.identity)).
 3. Pulse **Guardar** y lea la plantilla de factura una vez con su gestor (véase [La plantilla PDF de factura](help:user.money.reports.invoice-template)).
 
@@ -10286,6 +10299,10 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - Las facturas ya emitidas conservan la identidad con la que se firmaron; un cambio se aplica a las siguientes.
 - Solo un propietario o un copropietario activo puede abrir esta pantalla, y la función **Facturas** debe estar activada.
 - Un espacio creado a partir de una plantilla no incluye su identidad: introdúzcala de nuevo. Un despliegue entre los dos lados de un par sí la incluye.
+- Puede cambiar la respuesta más adelante: se conservan tanto su número de IVA como su número de registro.
+- Si la empresa aún no tiene ningún tipo de IVA, al guardar la respuesta se añaden los tipos habituales de su país, aunque no cobre IVA: usted sigue comprando con IVA.
+- La primera factura espera hasta que se responda a la pregunta. Cuando a una factura, a un mes o a un presupuesto le falta un dato suyo, **Introducirlo ahora** abre **Lo que sus facturas deben indicar**. Solo pide lo que falta: la dirección, la respuesta sobre el IVA o un número. Pulse **Guardar** y volverá a su documento.
+- Quien no puede cambiar los ajustes de la empresa lee qué falta y quién puede introducirlo.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
 

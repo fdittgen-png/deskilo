@@ -1,0 +1,23 @@
+{
+  "eventSoleDecisionPlain": "{actor} a décidé, étant la seule personne à le pouvoir : {what}",
+  "requestFigureInstead": "{after} au lieu de {before}",
+  "requestFigureMonth": "{figure} par mois",
+  "requestFigureHalfDay": "{figure} par demi-journée supplémentaire",
+  "requestFigureShare": "{figure} du temps plein",
+  "requestFigureDiscount": "{percent} de remise",
+  "requestFiguresFrom": "{figures}, à partir du {date}",
+  "requestSince": "En attente depuis : {when}",
+  "requestPersonAway": "La personne concernée n'est pas active pour le moment. La demande attend son retour, ou d'être retirée par la personne qui l'a faite.",
+  "requestRuleStuck": "Avec sa règle, personne ne peut la faire aboutir pour le moment.",
+  "requestWithdraw": "Retirer",
+  "requestWithdrawTitle": "Retirer cette demande ?",
+  "requestWithdrawBody": "Rien ne change, et plus personne n'est sollicité. Vous pourrez refaire la demande plus tard.",
+  "requestWithdrawn": "Retirée : {line}",
+  "requestWithdrawFailed": "La demande n'a pas pu être retirée. Réessayez.",
+  "requestDecideFailed": "Votre décision n'a pas pu être enregistrée. Réessayez.",
+  "requestDecideYourself": "Décider vous-même",
+  "requestDecideYourselfHint": "Personne d'autre ne peut décider de cette demande. Votre décision est enregistrée comme prise seul.",
+  "ruleCanDecideNow": "Peuvent décider maintenant : {who}",
+  "ruleOnlyYou": "Vous seul : vous décidez des vôtres",
+  "decideTogetherNow": "Désormais, {who} ou vous décidez des factures l'un de l'autre."
+}

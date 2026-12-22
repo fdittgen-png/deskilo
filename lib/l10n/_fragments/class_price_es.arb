@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "classPriceVat": "{amount} IVA del {rate} incluido",
+  "classPriceCovered": "Cubierta por su bono",
+  "classPricesUnread": "No se han podido leer los precios de las clases.",
+  "classPriceRefused": "{reason} Esta clase cuesta {price}.",
+  "classPriceBuyPlace": "Comprar esta plaza"
+}

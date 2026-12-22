@@ -57,7 +57,7 @@ Vous voulez savoir quel chiffre croire une fois que l'espace vous a envoyé une 
 **Bon à savoir**
 
 - Dès qu'un mois est facturé, c'est la facture qui dit s'il est réglé. Le paiement qui la solde arrive en général un mois plus tard : le solde du mois lui-même n'est donc plus la référence.
-- Un avoir indique « L'espace vous doit ce montant » : vous n'avez rien à payer.
+- Un avoir indique « L'espace vous doit ce montant » : vous n'avez rien à payer. S'il a seulement réduit une facture que vous n'aviez pas entièrement payée, il indique qu'il n'y a rien à rembourser.
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 
@@ -106,6 +106,7 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 **Bon à savoir**
 
 - Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les [Règles de validation](help:user.validation.overview). Alors seulement, il règle votre solde.
+- Tant que votre paiement attend, il indique **En attente de :** avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose **Décider vous-même**, et la décision est enregistrée comme prise seul.
 - La date de votre paiement ne peut pas être dans le futur. **S’applique à** peut aller jusqu'à un mois plus tard, pour payer d'avance.
 
 **Voir aussi:** [Payer ce que vous devez](help:user.money.payments) · [Les alertes financières](help:user.money.alerts)
@@ -945,6 +946,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
 - Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
+- Quand il manque l'adresse, la réponse sur la TVA ou un numéro de votre entreprise, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Rien d'autre n'est demandé ; touchez **Enregistrer** et vous revenez à la facture.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
 
@@ -981,6 +983,9 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 - Un avoir ou marquer comme erronée. **Marquer comme erronée** dit que la facture n'aurait jamais dû être émise, et une facture de remplacement suit. Un avoir garde la facture telle quelle et en corrige une partie ou la totalité. Dès qu'une facture a un avoir, ce sont ses avoirs qui la corrigent : elle ne peut plus être marquée comme erronée, et **Annuler cette facture, émise par erreur** n'est plus proposé.
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
+- Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
+- Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
 - Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.

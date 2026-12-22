@@ -90,7 +90,7 @@ class DemoSecondSpaceData with DemoOwnStores {
       calendar: calendar,
       money: money,
     );
-    events.viewerPermissions = demoViewerPermissions(space, data.roles, demoSecondSpaceId, actor);
+    wireEventPeople(events, space, data.roles, demoSecondSpaceId, actor);
     return data;
   }
 

@@ -16,6 +16,9 @@ values ('00000000-0000-4000-8000-0000003932a1','00000000-0000-0000-0000-00000000
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags,invoice_legal,vat_id)
 values ('00000000-0000-4000-8000-0000003932b1','ES gate','ES','EUR','Europe/Madrid',
         '00000000-0000-4000-8000-0000003932a1','dev','{"invoicing":true}','{}','');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = '00000000-0000-4000-8000-0000003932b1';
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status,customer_capacity)
 values ('00000000-0000-4000-8000-0000003932c1','00000000-0000-4000-8000-0000003932b1',
         '00000000-0000-4000-8000-0000003932a1',true,true,'active','business');

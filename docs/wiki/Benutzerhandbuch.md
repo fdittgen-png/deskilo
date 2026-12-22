@@ -1303,7 +1303,10 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 **Gut zu wissen**
 
 - Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.
-- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel ([Validierungsregeln](#validierungsregeln-bereich-für-bereich)).
+- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie ([Validierungsregeln](#validierungsregeln-bereich-für-bereich)).
+- Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung oder eine Ausgabe nehmen Sie dort zurück, wo Sie sie erfasst haben; mit einer stornierten Buchung endet auch ihre Anfrage.
+- Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage **Selbst entscheiden** an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.
+- Eine Buchung, eine Zahlung, eine Leistung oder ein gelöschter Nutzungseintrag, den Sie für eine Person mit Konto erfassen, wartet auf diese Person, auch wenn sie pausiert oder ausgetreten ist. Die Anfrage sagt es, und Sie können sie zurücknehmen.
 - Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
@@ -1326,7 +1329,7 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 
 - Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle (n)“.
 - Eine Zeile steht für eine Art von Arbeit: „2 Beitrittsanfragen annehmen“ ist eine Zeile für zwei Personen, während jede zu bestätigende Anfrage eine eigene Zeile ist. Wartet nichts, sagt der Bildschirm **Nichts wartet auf Sie**.
-- Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
+- Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, noch unbezahlte Kursplätze, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
 - **Für Sie** ist Ihre eigene Arbeit in diesem Unternehmen, nach allem, worauf das Unternehmen wartet: ein Ihnen angebotener Kursplatz, den Sie annehmen, bevor das Angebot endet (öffnet die Kurse); eine Ihrer Buchungen ohne Antwort (öffnet die Buchungsseite, die den Server erneut fragt); Ihre noch zu zahlenden Belege dieses Unternehmens, wobei der zuerst fällige bestimmt, wo die Zeile steht (öffnet Ihre Finanzen für dieses Unternehmen); Nachrichtenanfragen zum Annehmen oder Ignorieren (öffnen Ihre Nachrichten); und Ihr Assistentenzugang, der bald endet. Ein Mitglied ohne weitere Berechtigung sieht nur diesen Abschnitt.
 - Konnte ein Teil der Liste nicht gelesen werden, sagt es eine Zeile über den Überschriften („1 Teil konnte nicht gelesen werden, es kann also etwas fehlen“); tippen Sie auf die Zeile dieses Teils, um ihn erneut zu lesen. Der Rest der Liste wird trotzdem angezeigt.
 - Er listet auch Konfiguration, die noch fehlt: „Einzurichten: …“ für jeden erforderlichen Bereich der Einrichtungsliste, der nicht bereit ist (nur für jemanden, der den Space konfiguriert), und „… eingeschaltete Funktionen warten auf „…““, wenn eine ausgeschaltete Funktion andere zurückhält. Ein Tippen öffnet den Bildschirm, auf dem es eingerichtet wird, oder **Funktionen**.
@@ -1353,7 +1356,8 @@ Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätige
 
 - Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, verspätetes Einchecken in einen Kurs, Vertretungen für eine Einheit, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.
 - Jede Entscheidung ist ein Ereignis: wer entschieden hat, wann und worüber. Nichts wird stillschweigend validiert.
-- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**.
+- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**. Ein Inhaber, der als Einziger entscheiden kann, tut es, und das wird festgehalten.
+- Jede Karte sagt, wer jetzt nach ihr entscheiden kann: **Können jetzt entscheiden:** mit den Namen oder **Nur Sie: Sie entscheiden über Ihr Eigenes**. Eine Regel, die mehr Personen verlangt, als Sie haben, bleibt, wie Sie sie geschrieben haben, und ihre Karte sagt es, zum Beispiel „2 Freigaben, aber nur 1 Person kann freigeben“.
 - Sie brauchen die Berechtigung, Validierungsregeln zu konfigurieren; Inhaber haben sie immer.
 
 **Siehe auch:** [Erforderliche Validierungen](#erforderliche-validierungen) · [Die Rollenmatrix](#die-rollenmatrix)
@@ -1431,7 +1435,7 @@ Für manche Handlungen genügt die Zustimmung eines Administrators allein nicht.
 
 **Zielgruppe:** Inhaber
 
-Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledigen können.
+Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen trotzdem selbst erledigen. Allein in Ihrem Space brauchen Sie keinen Schalter: Die Anfrage bietet **Selbst entscheiden** an.
 
 <p><img src="images/user-validation-owner-self.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -1443,7 +1447,7 @@ Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledige
 
 **Gut zu wissen**
 
-- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen. Ist es an, erledigt der Inhaber sie selbst.
+- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen, außer niemand sonst kann sie entscheiden und die Regel verlangt eine Person: Dann entscheidet der Inhaber, und das wird festgehalten. Ist es an, erledigt der Inhaber sie selbst, auch wenn jemand anderes es könnte.
 - Das ist allein die Ausnahme des Inhabers: Ein Administrator validiert nie seine eigene Handlung.
 - Der Schalter erscheint, wenn Ihr Workspace die Funktion Validierungskette eingeschaltet hat.
 
@@ -2538,7 +2542,7 @@ Sie möchten wissen, welcher Betrag maßgeblich ist, sobald der Workspace Ihnen 
 **Gut zu wissen**
 
 - Sobald ein Monat in Rechnung gestellt ist, entscheidet die Rechnung, ob er beglichen ist. Die Zahlung, die sie ausgleicht, geht meist erst in einem späteren Monat ein; der Saldo des Monats ist daher nicht mehr maßgeblich.
-- Eine Gutschrift lautet „Der Workspace schuldet Ihnen diesen Betrag“: Sie müssen nichts bezahlen.
+- Eine Gutschrift lautet „Der Workspace schuldet Ihnen diesen Betrag“: Sie müssen nichts bezahlen. Hat sie nur eine Rechnung gesenkt, die Sie noch nicht ganz bezahlt hatten, sagt sie, dass nichts zurückzuzahlen ist.
 
 **Siehe auch:** [Ihre Rechnungen](#ihre-rechnungen)
 
@@ -2587,6 +2591,7 @@ Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass 
 **Gut zu wissen**
 
 - Ihre Zahlung ist beim Absenden noch nicht endgültig. Sie wartet als „wartet auf Bestätigung“, bis die vom Workspace bestimmten Personen sie bestätigen, wie in den [Validierungsregeln](#validierungsregeln-bereich-für-bereich) festgelegt. Erst dann begleicht sie Ihren Saldo.
+- Solange Ihre Zahlung wartet, steht dort **Wartet auf:** mit den Namen. Sind Sie Inhaber und kann sonst niemand entscheiden, bietet sie **Selbst entscheiden** an, und die Entscheidung wird als allein getroffen festgehalten.
 - Ihr Zahlungsdatum darf nicht in der Zukunft liegen. **Gilt für** reicht bis einen Monat voraus, um im Voraus zu bezahlen.
 
 **Siehe auch:** [Offenes bezahlen](#offenes-bezahlen) · [Finanzmeldungen](#finanzmeldungen)
@@ -3426,6 +3431,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
 - Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl **Einheit** bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste **Umrechnung hinzufügen…**: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..
+- Fehlt die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer Ihres Unternehmens, öffnet **Jetzt eintragen** das Blatt **Was Ihre Rechnungen angeben müssen**. Es fragt nur danach; tippen Sie auf **Speichern**, und Sie sind wieder in der Rechnung.
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Rechnungen ohne Monat bezahlen](#rechnungen-ohne-monat-bezahlen)
 
@@ -3462,6 +3468,9 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 - Gutschrift oder als fehlerhaft markieren. **Als fehlerhaft markieren** sagt, dass die Rechnung nie hätte ausgestellt werden dürfen, und eine Ersatzrechnung folgt. Eine Gutschrift lässt die Rechnung, wie sie war, und korrigiert sie ganz oder teilweise. Sobald eine Rechnung eine Gutschrift hat, korrigieren ihre Gutschriften sie: Sie kann nicht mehr zusätzlich als fehlerhaft markiert werden, und **Diese Rechnung stornieren, irrtümlich ausgestellt** wird nicht mehr angeboten.
 - Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
+- Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
+- Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
+- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
 - Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
 - Die E-Rechnung nennt die Rechnung. Die E-Rechnung einer Gutschrift (UBL oder das CII im Factur-X) nennt Nummer und Datum der Rechnung, die sie gutschreibt. Kann diese Rechnung nicht gelesen werden, wird die E-Rechnung nicht erstellt, und Sie erfahren es.
 - Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
@@ -4407,7 +4416,8 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung wie gewählt zum niedrigsten Gesamtpreis der Zeilen des Platzes.
 - Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
-- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden.
+- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
+- Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
@@ -5071,12 +5081,13 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
 **Gut zu wissen**
 
+- Bezahlt nichts, was Sie besitzen, den Kurs, wird die Buchung abgelehnt und die Meldung nennt den Preis des Kurses. Solange der Betrieb eine Karte dafür verkauft, steht **Diesen Platz kaufen** neben der Meldung. Konnten die Preise nicht gelesen werden, sagt die Seite das und zeigt keinen; buchen können Sie trotzdem.
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
@@ -5250,6 +5261,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung, und eine fehlende Karte hält an der Tür niemanden auf: Ein bezahlter Kurs nimmt, was die Person hält; gibt es nichts zu nehmen, bleibt der Platz **offen**. Dasselbe gilt, wenn Sie für jemand anderen buchen. Wer für sich selbst bucht oder sich selbst hinzufügt, braucht wie bisher eine Karte, ebenso jede Person, die Ihr Assistent hinzufügt.
 - Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
+- Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
@@ -6167,7 +6179,7 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 1. Schalten Sie **Standorte** in [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) ein.
 2. Öffnen Sie [Standorte](https://fdittgen-png.github.io/deskilo/#/settings/sites) und tippen Sie auf **Standort hinzufügen**.
-3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Nur der Name ist Pflicht, und das Land beginnt mit Ihrem eigenen.
+3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Das Formular beginnt mit der Adresse Ihres Unternehmens: Ändern Sie sie in die des Standorts. Nur der Name ist Pflicht.
 4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
 
 **Gut zu wissen**
@@ -6467,6 +6479,7 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 - Ein leer gelassenes Feld behält den Tarif.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](#validierungsregeln-bereich-für-bereich) beschrieben.
+- Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
 
 **Siehe auch:** [Gebührenbänder](#gebührenbänder)
@@ -6701,7 +6714,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 
 Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
-Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Eine Karte, eine Mitgliedschaft oder eine Probestunde bezahlt den Platz. Ein neuer Preis gilt für die kommenden Kurse, die niemand gebucht hat; ein gebuchter Kurs behält den Preis, zu dem er gebucht wurde. Ein Kurs zu 0 ist kostenlos, und eine Sitzung einer Kursreihe hat keinen eigenen Preis.
+Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Eine Karte, eine Mitgliedschaft oder eine Probestunde bezahlt den Platz. Ein neuer Preis gilt für die kommenden Kurse, die niemand gebucht hat; ein gebuchter Kurs behält den Preis, zu dem er gebucht wurde. Ein Kurs zu 0 ist kostenlos, und eine Sitzung einer Kursreihe hat keinen eigenen Preis. Wer bucht, liest diesen Preis neben dem Kurs, mit seinem MwSt.-Satz, oder dass die eigene Karte ihn abdeckt. Die noch unbezahlten Plätze stehen unter **Was auf Sie wartet** für alle, die die Abrechnung verwalten.
 
 Mit eingeschalteter Funktion **Kurse auf Anfrage** hat ein Kurs oder eine Kursreihe auch eine **Art der Teilnahme**: **Wie im Betrieb eingestellt** (die Einstellung Kurse: Art der Teilnahme, **Platz buchen**, solange Sie sie nicht ändern), **Platz buchen** oder **Auf Anfrage**. Auf Anfrage sendet eine Person eine Anfrage, und wer für alle bucht, nimmt sie an oder lehnt sie ab; eine angenommene Anfrage bucht den Platz und prüft die Regeln des Kurses erneut, und eine wartende Anfrage hält keinen Platz. Ein Termin wird immer gebucht. Die Einstellungen legen fest, wann Anfragen vor dem Beginn enden (24 Stunden, solange Sie es nicht ändern), wie lang die Nachricht einer Anfrage sein darf, wer entscheidet (auf Wunsch auch die Lehrperson für ihre eigenen Einheiten) und was das Annehmen bewirkt, wenn der Kurs ausgebucht ist.
 
@@ -7161,15 +7174,15 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 **Schritte**
 
 1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Wählen Sie beim **Steuerregime** **Nicht der Umsatzsteuer unterliegend**, **Umsatzsteuerfrei (Kleinunternehmerregelung)** oder **Umsatzsteuerpflichtig (berechnet USt.)**.
+2. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
-- Steuerfrei oder steuerpflichtig: Ihre Umsatzsteuer-ID wird verlangt.
+- Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, unter dem Regime „umsatzsteuerpflichtig“ oder „außerhalb des Anwendungsbereichs“. Rechnungen unter dem Regime „steuerfrei“ werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
 
 **Siehe auch:** [Umsatzsteuer-ID](#umsatzsteuer-id) · [Registernummer](#registernummer)
 
@@ -7813,7 +7826,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 1. Öffnen Sie die [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** ist, was **Noch nicht fällig** ist, und die Zahlen **Berechnet im** und **Eingegangen im** dieses Monats.
 3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag sagt, was zu tun ist und für wie viele, und öffnet sich mit **Ansehen**. Ist nichts mehr übrig, steht dort **Alles ist erledigt.**
-4. Wählen Sie darunter **Offen**, **Überfällig**, **Zu bestätigen** oder **Bezahlt**, und lesen Sie die Liste nach **Kunden** oder nach **Rechnungen**. **Suchen** findet einen Kunden oder eine Nummer.
+4. Wählen Sie darunter **Offen**, **Überfällig**, **Zu bestätigen**, **Bezahlt** oder **Gutschriften**, und lesen Sie die Liste nach **Kunden** oder nach **Rechnungen**. **Suchen** findet einen Kunden oder eine Nummer.
 5. Tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für **Bezahlte und abgeschlossene Rechnungen**, **Meine eigenen Rechnungen**, **Rechnungsregister**, **PDF-Vorlage der Rechnung** und **So funktioniert die Abrechnung**.
 
 **Gut zu wissen**

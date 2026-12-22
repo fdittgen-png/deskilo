@@ -1,0 +1,23 @@
+{
+  "eventSoleDecisionPlain": "{actor} hat als einzige dazu berechtigte Person entschieden: {what}",
+  "requestFigureInstead": "{after} statt {before}",
+  "requestFigureMonth": "{figure} im Monat",
+  "requestFigureHalfDay": "{figure} je zusätzlichem halben Tag",
+  "requestFigureShare": "{figure} der Vollzeit",
+  "requestFigureDiscount": "{percent} Rabatt",
+  "requestFiguresFrom": "{figures}, ab {date}",
+  "requestSince": "Wartet seit: {when}",
+  "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
+  "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
+  "requestWithdraw": "Zurückziehen",
+  "requestWithdrawTitle": "Diese Anfrage zurückziehen?",
+  "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
+  "requestWithdrawn": "Zurückgezogen: {line}",
+  "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
+  "requestDecideFailed": "Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "requestDecideYourself": "Selbst entscheiden",
+  "requestDecideYourselfHint": "Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.",
+  "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
+  "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
+  "decideTogetherNow": "Ab jetzt entscheiden {who} oder Sie gegenseitig über Ihre Rechnungen."
+}

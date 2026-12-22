@@ -1,0 +1,29 @@
+{
+  "note": "What is still due on an invoice, what is to be paid back on each of its credit notes, and how the invoice ends: one table of cases for the app (invoiceBalanceOf, creditNoteRefundDueCents, invoiceLifecycleOf), the demo (demoStillDue, demoRefundDue) and the server (invoice_still_due_cents, credit_note_refund_due_cents, invoice_settled_by_payment). Amounts in cents, days counted from one start. A case without a total has credit notes that name no invoice. The pgTAP file is generated from this file: dart run tool/build_settled_pgtap.dart.",
+  "cases": [
+    {"name":"unpaid, no credit note","total":373680,"notes":[],"due":373680,"refunds":[],"end":"open"},
+    {"name":"unpaid, one credit note lowers it","total":373680,"notes":[{"cents":17760,"day":5}],"due":355920,"refunds":[0],"end":"open"},
+    {"name":"partly paid and credited","total":373680,"paid":{"cents":200000,"as":"under_accepted","day":2},"notes":[{"cents":17760,"day":5}],"due":155920,"refunds":[0],"end":"partiallyPaid"},
+    {"name":"settled by payment and credit note","total":373680,"paid":{"cents":355920,"as":"exact","day":6},"notes":[{"cents":17760,"day":5}],"due":0,"refunds":[0],"end":"settledWithCredit"},
+    {"name":"a credit note settles what a part payment left","total":10000,"paid":{"cents":7000,"as":"under_accepted","day":2},"notes":[{"cents":3000,"day":5}],"due":0,"refunds":[0],"end":"settledWithCredit"},
+    {"name":"paid in full, then credited","total":10000,"paid":{"cents":10000,"as":"exact","day":2},"notes":[{"cents":3000,"day":5}],"due":0,"refunds":[3000],"end":"paid"},
+    {"name":"paid in full, credited, paid back","total":10000,"paid":{"cents":10000,"as":"exact","day":2},"notes":[{"cents":3000,"day":5,"back":{"cents":3000,"day":7}}],"due":0,"refunds":[0],"end":"paid"},
+    {"name":"paid back in part","total":10000,"paid":{"cents":10000,"as":"exact","day":2},"notes":[{"cents":3000,"day":5,"back":{"cents":1000,"day":7}}],"due":0,"refunds":[2000],"end":"paid"},
+    {"name":"a payout that awaits its approval counts as paid back","total":10000,"paid":{"cents":10000,"as":"exact","day":2},"notes":[{"cents":3000,"day":5,"back":{"cents":3000,"day":7,"waits":true}}],"due":0,"refunds":[0],"end":"paid"},
+    {"name":"partly paid, credited beyond what was left","total":10000,"paid":{"cents":5000,"as":"under_accepted","day":2},"notes":[{"cents":8000,"day":5}],"due":0,"refunds":[3000],"end":"settledWithCredit"},
+    {"name":"two credit notes, the newest is paid back first","total":10000,"paid":{"cents":8000,"as":"under_accepted","day":2},"notes":[{"cents":3000,"day":5},{"cents":1500,"day":6}],"due":0,"refunds":[1000,1500],"end":"settledWithCredit"},
+    {"name":"two credit notes of one instant, the later id is paid back first","total":10000,"paid":{"cents":8000,"as":"under_accepted","day":2},"notes":[{"cents":3000,"day":5},{"cents":1500,"day":5}],"due":0,"refunds":[1000,1500],"end":"settledWithCredit"},
+    {"name":"taken back whole, never paid","total":10000,"notes":[{"cents":10000,"day":5}],"due":0,"refunds":[0],"end":"credited"},
+    {"name":"taken back whole after a part was paid","total":10000,"paid":{"cents":4000,"as":"under_accepted","day":2},"notes":[{"cents":10000,"day":5}],"due":0,"refunds":[4000],"end":"credited"},
+    {"name":"taken back whole after it was paid","total":10000,"paid":{"cents":10000,"as":"exact","day":2},"notes":[{"cents":10000,"day":5}],"due":0,"refunds":[10000],"end":"credited"},
+    {"name":"a cancelled credit note takes nothing off","total":10000,"notes":[{"cents":3000,"day":5,"cancelled":8}],"due":10000,"refunds":[0],"end":"open"},
+    {"name":"a credit note cancelled after the lowered amount was paid","total":10000,"paid":{"cents":7000,"as":"exact","day":6},"notes":[{"cents":3000,"day":5,"cancelled":8}],"due":3000,"refunds":[0],"end":"partiallyPaid"},
+    {"name":"more paid and kept as a credit","total":10000,"paid":{"cents":12000,"as":"over_credit_note","day":2,"kept":2000},"notes":[{"cents":3000,"day":5}],"due":0,"refunds":[3000],"end":"paid"},
+    {"name":"more paid than the lowered amount, the rest kept as a credit","total":10000,"paid":{"cents":12000,"as":"over_credit_note","day":6,"kept":5000},"notes":[{"cents":3000,"day":5}],"due":0,"refunds":[0],"end":"paid"},
+    {"name":"the excess was kept before the credit note was cancelled","total":10000,"paid":{"cents":8000,"as":"over_credit_note","day":6,"kept":1000},"notes":[{"cents":3000,"day":5,"cancelled":8}],"due":3000,"refunds":[0],"end":"partiallyPaid"},
+    {"name":"more paid and accepted as paid","total":10000,"paid":{"cents":12000,"as":"over_forced","day":2},"notes":[{"cents":1000,"day":5}],"due":0,"refunds":[1000],"end":"paid"},
+    {"name":"a payment that awaits its approval","total":10000,"paid":{"cents":6000,"as":"under_accepted","day":2,"waits":true},"notes":[{"cents":1000,"day":5}],"due":3000,"refunds":[0],"end":"awaitingValidation"},
+    {"name":"a credit note without its invoice is paid back whole","notes":[{"cents":3000,"day":5}],"refunds":[3000]},
+    {"name":"a credit note without its invoice, paid back in part","notes":[{"cents":3000,"day":5,"back":{"cents":1000,"day":6}}],"refunds":[2000]}
+  ]
+}

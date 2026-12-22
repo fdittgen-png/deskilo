@@ -57,7 +57,7 @@ You want to know which figure to trust once the workspace has sent you an invoic
 **Good to know**
 
 - Once a month is invoiced, the invoice decides whether it is settled. The payment that clears it usually arrives in a later month, so the month's own balance is no longer the reference.
-- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side.
+- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side. One that only lowered an invoice you had not fully paid says there is nothing to pay back.
 
 **See also:** [Your invoices](help:user.money.invoices)
 
@@ -106,6 +106,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](help:user.validation.overview). Only then does it settle your balance.
+- While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Finance alerts](help:user.money.alerts)
@@ -945,6 +946,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
+- When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
@@ -981,6 +983,9 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 - A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
+- Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
 - If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.

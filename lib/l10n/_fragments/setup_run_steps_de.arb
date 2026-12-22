@@ -29,7 +29,7 @@
   "setupApprovalsFlowValidators": "{required, plural, one{1 von {people} gibt frei} other{{required} von {people} geben frei}}",
   "setupApprovalsFlowWho": "{owners, plural, one{Der Eigentümer} other{{owners} Eigentümer}} und {admins, plural, =0{kein Administrator} one{1 Administrator} other{{admins} Administratoren}}",
   "setupApprovalsFlowOutcome": "Sie gilt",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Sobald eine Freigabe vorliegt.} other{Sobald {required} Freigaben vorliegen.}} Eine Ablehnung schließt sie, und niemand gibt die eigene Anfrage frei, außer ein Inhaber, der es als Einziger kann.",
   "setupApprovalsPreviewRequest": "Ihre Anfrage",
   "setupApprovalsPreviewWaiting": "{required, plural, one{Wartet auf 1 Freigabe} other{Wartet auf {required} Freigaben}}",
   "setupPricingLevelsBasis": "Eine Stufe ist der Anteil der Halbtage, an denen Ihr Bereich im Monat geöffnet ist: 100 % sind alle, und ein Halbtag über den Anteil eines Mitglieds hinaus wird zum Zusatzpreis seiner Preisstufe berechnet. Diesen Monat ist Ihr Bereich {days, plural, one{1 Tag} other{{days} Tage}} geöffnet:",

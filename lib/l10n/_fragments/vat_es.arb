@@ -2,6 +2,15 @@
   "@@locale": "es",
   "vatTitle": "IVA",
   "vatIntro": "En DesKilo los precios incluyen IVA. Añadir tipos no cambia nada de lo que pagan los miembros: el impuesto se extrae del precio que ya cobra y se muestra en la factura.",
+  "vatRateRowName": "Tipo de IVA {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRegimeHint": "Este espacio no está declarado como sujeto a IVA, así que las facturas no lo muestran. Eso se cambia en Identidad legal.",
   "vatEmpty": "Aún no hay ningún tipo: las facturas no muestran IVA.",
   "vatSeed": "Usar los tipos habituales",

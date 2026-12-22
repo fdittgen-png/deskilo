@@ -78,6 +78,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
      "sessions": true, "sessionAppointments": true, "counterReceipts": true, "counterTillSessions": true}',
    '{"member": ["makeReservations"]}', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas',
    '34120', '4 avenue de Castelnau, 34120 Pézenas', 'fr');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = pg_temp.u(101);
 -- no validator until the till section adds one for the invoice payments
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)

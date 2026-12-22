@@ -148,7 +148,7 @@ class DemoTwinData with DemoOwnStores {
     for (final e in source.assignments.entries) {
       data.roles.assignments[e.key] = [...e.value];
     }
-    events.viewerPermissions = demoViewerPermissions(space, data.roles, ws, actor);
+    wireEventPeople(events, space, data.roles, ws, actor);
     // #3305 — each member reads their own statement, as member_statement.
     data.money.accountQueries.statementSource =
         demoStatementSource(data.workspaces, data.reservations, ws, actor: actor, credits: data.credits);

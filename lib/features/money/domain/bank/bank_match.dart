@@ -12,6 +12,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:meta/meta.dart';
 
+import '../invoice_balance.dart';
 import 'bank_records.dart';
 import 'structured_reference.dart';
 
@@ -60,22 +61,21 @@ class OpenInvoice {
   final String currency;
   final DateTime issuedAt;
 
-  /// What is still due: the total, or the remainder of a standing partial
-  /// payment.
+  /// What is still due: the total less what was paid of it and what its
+  /// credit notes took off.
   final int dueCents;
 }
 
 /// The invoices of [invoices] that still wait for money, with what each
 /// still owes: not void, not a credit note, not carried by a settlement,
-/// and either unmatched or standing on an accepted partial payment that
-/// was not written off. A match awaiting the validators holds its invoice.
+/// not written off, and not settled by its payment and its credit notes. A match awaiting the validators holds its invoice.
 List<OpenInvoice> openInvoices(
   Iterable<Invoice> invoices,
   Map<String, InvoiceMatch> matches,
 ) => [
   for (final i in invoices)
     if (!i.isVoided && i.totalCents > 0 && i.settledByInvoiceId == null)
-      if (_stillDue(i, matches[i.id]) case final due? when due > 0)
+      if (_stillDue(i, matches[i.id], invoices, matches) case final due? when due > 0)
         OpenInvoice(
           id: i.id,
           number: i.number,
@@ -91,14 +91,17 @@ List<OpenInvoice> openInvoices(
         ),
 ];
 
-int? _stillDue(Invoice invoice, InvoiceMatch? match) {
-  if (match == null) return invoice.totalCents;
-  final standingPartial =
-      !match.pending &&
-      match.settles == MatchResolution.underAccepted &&
-      match.writeoffAt == null;
-  return standingPartial ? invoice.totalCents - match.paidCents : null;
-}
+/// What a movement may still settle of [invoice]: its balance, less what the
+/// credit notes among [invoices] took off. Null while a payment of it waits
+/// for its approval: it is settled by that one, not by a second.
+int? _stillDue(
+  Invoice invoice,
+  InvoiceMatch? match,
+  Iterable<Invoice> invoices,
+  Map<String, InvoiceMatch> matches,
+) => match != null && match.pending
+    ? null
+    : invoiceBalanceOf(invoice, match, all: invoices, matches: matches).remainingCents;
 
 /// One invoice a movement may settle, and why.
 @immutable

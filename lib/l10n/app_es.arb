@@ -1023,6 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase pendiente de cobro, {amount}} other{{count} plazas de clase pendientes de cobro, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Enviar 1 recordatorio a mano} other{Enviar {count} recordatorios a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -1043,7 +1044,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} openClassPlaces{No se han podido leer las plazas de clase pendientes de cobro} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -4424,6 +4425,7 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "Este lugar está en una planta que la empresa alquila y no está abierto a esta reserva. Elija otro lugar u otro momento.",
   "bookingRentedKeepsPlace": "Esta reserva es un espacio alquilado: su alquiler está fijado para este lugar, así que la modifica la empresa que lo alquila.",
   "bookingReservedSpaceWhen": "{space} reservado: {when}.",
   "@bookingReservedSpaceWhen": {
@@ -5242,6 +5244,11 @@
   "classFilterChosen": "{filter}: {value}",
   "classFilterNone": "Ninguna clase coincide con estos filtros.",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
+  "classPriceBuyPlace": "Comprar esta plaza",
+  "classPriceCovered": "Cubierta por su bono",
+  "classPriceRefused": "{reason} Esta clase cuesta {price}.",
+  "classPriceVat": "{amount} IVA del {rate} incluido",
+  "classPricesUnread": "No se han podido leer los precios de las clases.",
   "classPublishInMe": "Publicar en Mi espacio",
   "classRequiresPass": "Se necesita un pase válido",
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
@@ -6003,32 +6010,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "Fichero de la declaración de IVA: cualificado. Sigue {module} y consta su aceptación.",
+  "coverageVatFilingQualified": "Fichero de la declaración de IVA: cualificado. Consta su aceptación por la administración.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "Fichero de la declaración de IVA: prueba caducada. La prueba registrada ya no corresponde a {module}. Revise el fichero antes de presentarlo.",
+  "coverageVatFilingStale": "Fichero de la declaración de IVA: prueba caducada. La prueba registrada ya no corresponde al fichero que se escribe aquí. Revise el fichero antes de presentarlo.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "Fichero de la declaración de IVA: solo en pruebas. Sigue {module}; está probado aquí y no consta ninguna aceptación por la administración. Revise el fichero antes de presentarlo.",
+  "coverageVatFilingTestOnly": "Fichero de la declaración de IVA: solo en pruebas. Está probado aquí y no consta ninguna aceptación por la administración. Revise el fichero antes de presentarlo.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "Fichero de la declaración de IVA: no disponible. Ningún módulo instalado escribe el fichero de declaración de {country}, aunque se conocen sus tipos de IVA. Prepare la declaración abajo y preséntela en el portal de la administración.",
   "@coverageVatFilingUnavailable": {
@@ -6101,6 +6093,11 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Rectificativa {number}: {amount}",
+  "creditStoryInvoice": "Para la factura {number}",
+  "creditStoryPaidBack": "{amount} devueltos",
+  "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
+  "creditStoryToPayBack": "{amount} por devolver",
   "customerAddressAdd": "Nueva dirección",
   "customerAddressArchivedRefused": "Una dirección archivada no puede ser la predeterminada. Recupérela primero.",
   "customerAddressCountryUnknown": "Elija un país de la lista.",
@@ -6183,6 +6180,7 @@
   "customerPageNothingOwed": "Nada pendiente",
   "customerPageOwes": "Debe",
   "customerPageStory": "Historial",
+  "customerPageYouOwe": "Usted debe",
   "customerStatementAsOf": "Partidas abiertas a {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -6458,6 +6456,7 @@
   "decideNobody": "Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.",
   "decidePeopleAnd": "{names} y {count, plural, one{1 persona más} other{{count} personas más}}",
   "decidePeopleUnnamed": "{count, plural, one{1 otra persona} other{otras {count} personas}}",
+  "decideTogetherNow": "A partir de ahora, {who} o usted deciden las facturas del otro.",
   "decideWaitingFor": "A la espera de: {who}",
   "decisionSurfaceEmpty": "Nada le espera",
   "@decisionSurfaceEmpty": {
@@ -9112,6 +9111,7 @@
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
+  "eventSoleDecisionPlain": "{actor} ha decidido por ser la única persona que podía: {what}",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
   "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
   "eventStockCountOverdue": "El recuento cíclico «{plan}» sigue abierto después de su fecha.",
@@ -12910,7 +12910,7 @@
   "invoiceGapMissingSellerCity": "la ciudad de la dirección del espacio",
   "invoiceGapMissingSellerCountry": "Falta el país del espacio.",
   "invoiceGapMissingSellerPostalCode": "el código postal de la dirección del espacio",
-  "invoiceGapMissingVatId": "Falta el número de IVA — un vendedor exento debe indicarlo.",
+  "invoiceGapMissingVatId": "Falta el número de IVA — una empresa que cobra IVA debe indicarlo.",
   "invoiceGapNoChargeLines": "Esta factura no tiene ninguna línea de cargo — su mes quedó cubierto por los pagos, así que no hay nada que enviar.",
   "invoiceGapPublicSectorRefs": "Destinada a una plataforma pública sin número de compromiso ni código de servicio — Chorus Pro rechaza la mayoría de los depósitos sin uno de los dos.",
   "@invoiceGapPublicSectorRefs": {
@@ -13258,6 +13258,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "La situación de la empresa respecto al IVA: una de tres respuestas",
   "invoiceMissingSellerRegion": "La región de la dirección de la empresa: la provincia en Italia, el distrito en Rumanía, el estado o la provincia de un vendedor en Estados Unidos o Canadá — indíquela en la identidad legal, en «Dirección de facturación electrónica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -13877,6 +13878,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Saldada con pago y rectificativa",
   "invoiceStatusUnverified": "Pendiente de verificación",
   "invoiceSummaryOpen": "{count, plural, one{1 abierta} other{{count} abiertas}} · {amount} pendiente",
   "@invoiceSummaryOpen": {
@@ -14034,6 +14036,7 @@
     }
   },
   "invoicingCreditAmount": "saldo a favor {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 rectificativa} other{{count} rectificativas}}",
   "invoicingCustomerCount": "{count, plural, one{1 cliente} other{{count} clientes}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14086,6 +14089,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Facturas rectificativas",
   "invoicingFilterOpen": "Abiertas",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14357,6 +14361,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Saldada: {paid} pagados, {credited} acreditados",
+  "invoicingStatusTakenOff": "Descontada de la factura",
   "invoicingStatusToMatch": "Pago recibido · por conciliar",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14422,6 +14428,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Usted debe {amount}",
   "itemGroupAssignNone": "Sin grupo",
   "itemGroupAssignTitle": "Grupo de {item}",
   "itemGroupClose": "Cerrar",
@@ -14605,6 +14612,7 @@
   "journalSwissTaxCodes": "Estos grupos de tipos no tienen código de IVA en la referencia fiscal; no se ha escrito nada. Añada primero sus códigos: {keys}",
   "journalUnreadableEntries": "{count, plural, one{Los libros contienen 1 asiento que esta versión de la aplicación no conoce, así que no se exporta nada. Actualiza primero la aplicación.} other{Los libros contienen {count} asientos que esta versión de la aplicación no conoce, así que no se exporta nada. Actualiza primero la aplicación.}}",
   "journalWithoutIssuer": "{count, plural, one{1 documento no pertenece a ninguna dirección de su empresa: {first}. No se escribió nada.} other{{count} documentos no pertenecen a ninguna dirección de su empresa, el primero es {first}. No se escribió nada.}}",
+  "journeyClosedCredited": "Acreditada por completo — nada que pagar",
   "journeyClosedPaid": "Pagada el {date} — cerrada",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14638,6 +14646,8 @@
     }
   },
   "journeyClosedSettled": "Reagrupada en otra factura — esa es la que se debe y se reclama",
+  "journeyClosedTakenOff": "Descontada de la factura — nada que devolver",
+  "journeyClosedWithCredit": "Saldada con pago y rectificativa — cerrada",
   "journeyHowButton": "Cómo funciona",
   "journeyHowClosedMember": "El mes se lee saldado y la factura sigue legible para siempre: vista rápida, PDF, compartir.",
   "journeyHowClosedWorkspace": "Pagada, resto cancelado o reembolsada: la factura pasa al archivo. Una factura errónea se marca como tal y se reemplaza — antes del pago, nunca después.",
@@ -15693,7 +15703,7 @@
   "ledgerCategoryExpense": "Reembolso de gasto",
   "ledgerCategoryOverage": "Exceso",
   "ledgerCategorySubscription": "Suscripción",
-  "legalIdentityAssociationRegime": "Una asociación sin actividad lucrativa no está sujeta al IVA: elija «Fuera del ámbito del IVA», no «Exento». El régimen de exención exige un número de IVA que no tiene, y la factura electrónica sería rechazada. Fuera del ámbito, su número de registro identifica a la asociación.",
+  "legalIdentityAssociationRegime": "Una asociación sin actividad lucrativa no está sujeta al IVA: elija «Nuestra actividad está fuera del IVA (asociación, organismo público)», no «Exento». El régimen de exención exige un número de IVA que no tiene, y la factura electrónica sería rechazada. Fuera del ámbito, su número de registro identifica a la asociación.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15701,12 +15711,9 @@
   "legalIdentityExemptionReason": "Motivo por el que no se cobra IVA",
   "legalIdentityIntro": "Lo que una factura electrónica EN 16931 debe indicar sobre usted. Las facturas ya emitidas conservan la identidad con la que se firmaron.",
   "legalIdentityLegalId": "Número de registro",
+  "legalIdentityLegalIdNamed": "Número de registro de la empresa ({name})",
   "legalIdentityPostalCode": "Código postal",
-  "legalIdentityRegime": "Régimen de IVA",
-  "legalIdentityRegimeExempt": "Exento de IVA (régimen de franquicia)",
-  "legalIdentityRegimeHint": "El régimen decide qué número exige la norma: un número de registro fuera del ámbito del IVA, un número de IVA si está exento.",
   "legalIdentityRegimeNotSubject": "Fuera del ámbito del IVA",
-  "legalIdentityRegimeVatRegistered": "Sujeto a IVA (cobra IVA)",
   "legalIdentitySaved": "Identidad legal guardada.",
   "legalIdentitySubtitle": "Régimen de IVA, identificadores y las condiciones de pago por defecto del espacio",
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
@@ -23209,7 +23216,24 @@
   "reportsTools": "Herramientas",
   "requestAccept": "Aceptar",
   "requestBlock": "Bloquear",
+  "requestDecideFailed": "No se ha podido guardar su decisión. Inténtelo de nuevo.",
+  "requestDecideYourself": "Decidirlo usted mismo",
+  "requestDecideYourselfHint": "Nadie más puede decidir esta solicitud. Su decisión queda registrada como tomada a solas.",
+  "requestFigureDiscount": "{percent} de descuento",
+  "requestFigureHalfDay": "{figure} por cada media jornada adicional",
+  "requestFigureInstead": "{after} en lugar de {before}",
+  "requestFigureMonth": "{figure} al mes",
+  "requestFigureShare": "{figure} de la jornada completa",
+  "requestFiguresFrom": "{figures}, desde el {date}",
   "requestIgnore": "Ignorar",
+  "requestPersonAway": "La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.",
+  "requestRuleStuck": "Con su regla, nadie puede completarla por el momento.",
+  "requestSince": "En espera desde: {when}",
+  "requestWithdraw": "Retirar",
+  "requestWithdrawBody": "No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.",
+  "requestWithdrawFailed": "No se ha podido retirar la solicitud. Inténtelo de nuevo.",
+  "requestWithdrawTitle": "¿Retirar esta solicitud?",
+  "requestWithdrawn": "Retirada: {line}",
   "reservationCalendarFileButton": "Guardar archivo de calendario",
   "@reservationCalendarFileButton": {
     "description": "#1643 calendar file: reservationCalendarFileButton"
@@ -24054,6 +24078,8 @@
   "rosterPriceVat": "{amount} IVA incluido",
   "rosterSettleLost": "La respuesta no ha llegado: no se sabe si esta clase está pagada. Puede volver a intentarlo, nada se cobra dos veces.",
   "rosterUsePass": "Usar un bono",
+  "ruleCanDecideNow": "Pueden decidir ahora: {who}",
+  "ruleOnlyYou": "Solo usted: decide lo suyo",
   "saftContactIntro": "El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.",
   "saftContactTitle": "Contacto para este archivo",
   "saftDocumentsOnly": "Solo documentos",
@@ -24289,6 +24315,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Elija una de las tres respuestas.",
+  "sellerFactsEnter": "Introducirlo ahora",
+  "sellerFactsIntro": "Solo se pide lo que aún falta. Guárdelo y volverá a su documento.",
+  "sellerFactsOwner": "Puede introducirlo un propietario u otra persona que pueda cambiar los ajustes de la empresa.",
+  "sellerFactsRegistrationIfAny": "Déjelo vacío si su organización no tiene número.",
+  "sellerFactsRequired": "Sus facturas deben indicarlo.",
+  "sellerFactsTitle": "Lo que sus facturas deben indicar",
+  "sellerFactsVatIdFormat": "Esto no parece un número de IVA: compruebe las letras y las cifras.",
   "seriesBookedCount": "{count, plural, one{1 reserva creada} other{{count} reservas creadas}}",
   "seriesPreviewAllowanceBasis": "Cada fecha se descuenta del bono de su propio mes.",
   "seriesPreviewBookOthers": "{count, plural, one{Reservar la otra fecha} other{Reservar las otras {count} fechas}}",
@@ -26638,7 +26672,7 @@
   "setupApprovalsApply": "Usar esta regla",
   "setupApprovalsApplyFailed": "No se pudo guardar la regla de aprobación. Inténtelo de nuevo.",
   "setupApprovalsFlowOutcome": "Se aplica",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{En cuanto hay una aprobación.} other{En cuanto hay {required} aprobaciones.}} Un rechazo la cierra, y nadie aprueba su propia solicitud.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{En cuanto hay una aprobación.} other{En cuanto hay {required} aprobaciones.}} Un rechazo la cierra, y nadie aprueba su propia solicitud, salvo un propietario que sea el único que puede.",
   "setupApprovalsFlowRequest": "Un miembro solicita",
   "setupApprovalsFlowRequestBody": "Un reembolso, la eliminación de una reserva, un gasto…",
   "setupApprovalsFlowValidators": "{required, plural, one{1 de {people} aprueba} other{{required} de {people} aprueban}}",
@@ -27376,7 +27410,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",
@@ -27437,6 +27471,11 @@
   "spaceRentalFeesNone": "Aún no hay tarifa de alquiler: fije al menos una para alquilar este espacio.",
   "spaceRentalFeesSaved": "Tarifas de alquiler guardadas.",
   "spaceRentalFeesTitle": "Tarifas de alquiler",
+  "spaceRentalFloorNotLeased": "{place} está en una planta que usted alquila a otra persona, y no hay ningún contrato activo registrado.",
+  "spaceRentalFloorWhole": "Usted alquila esta planta a otra persona: ofrezca sus salas una por una, no la planta entera.",
+  "spaceRentalLeaseEnds": "Su contrato de alquiler de {place} termina el {date}. Elija un final como máximo ese día.",
+  "spaceRentalLeaseRefuses": "Su contrato de alquiler de {place} no cubre este alquiler.",
+  "spaceRentalLeaseStarts": "Su contrato de alquiler de {place} empieza el {date}. Elija un inicio a partir de ese día.",
   "spaceRentalLength": "Duración",
   "spaceRentalLengthAsPicked": "Como se eligió",
   "spaceRentalLengthCount": "Cuántas",
@@ -27450,13 +27489,17 @@
   "spaceRentalModeWhole": "En total",
   "spaceRentalNoFee": "Este espacio no tiene tarifa de alquiler para esta duración. Fije primero sus tarifas.",
   "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
+  "spaceRentalOwnFloor": "La planta es nuestra",
   "spaceRentalPerHalfDay": "Por media jornada",
   "spaceRentalPlaceToRent": "Espacio de alquiler",
   "spaceRentalPrices": "Se cobra el total más bajo de estas tarifas para el tiempo elegido: {prices}",
   "spaceRentalPricesHint": "Se cobra el total más bajo de estas tarifas para el tiempo elegido.",
   "spaceRentalRateCardHint": "Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno como se eligió, al total más bajo.",
+  "spaceRentalRecordLease": "Registrar el contrato",
   "spaceRentalRemoveLine": "Quitar este precio",
   "spaceRentalRentOut": "Alquilar",
+  "spaceRentalRoomMembersOnly": "{place} está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.",
+  "spaceRentalSetPrice": "Fijar la tarifa",
   "spaceRentalTaken": "Este espacio ya está reservado durante parte de este tiempo.",
   "spaceRentalTaskTitle": "Alquilar {place}",
   "spaceRentalUnitFlat": "reserva",
@@ -32688,14 +32731,14 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión.",
+  "validationNoSelfDesc": "Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.",
   "validationNoSelfShort": "Nunca lo propio",
   "validationNoSelfTitle": "Nadie valida lo propio",
   "validationNotEnough": "No hay suficientes validadores elegibles.",
   "validationOwnerOnly": "Solo el propietario",
   "validationOwnerRequired": "El propietario siempre debe validar",
   "validationOwnerSelf": "La propiedad puede validar lo propio",
-  "validationOwnerSelfDesc": "La única excepción, y es solo de la propiedad: un admin nunca valida su propio acto.",
+  "validationOwnerSelfDesc": "La propiedad valida lo propio aunque otra persona pudiera hacerlo. Un admin nunca valida su propio acto.",
   "validationOwnerSelfShort": "La propiedad puede validar lo propio",
   "validationRequiredCount": "Validaciones requeridas",
   "validationSaved": "Regla de validación guardada.",
@@ -33140,6 +33183,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Cobramos IVA",
+  "vatAnswerOtherText": "Usar otro texto",
+  "vatAnswerOutside": "Nuestra actividad está fuera del IVA (asociación, organismo público)",
+  "vatAnswerPrints": "Sin IVA, sus facturas indican: {text}",
+  "vatAnswerQuestion": "¿Cobra IVA?",
+  "vatAnswerSmall": "Estamos por debajo del límite de las pequeñas empresas",
   "vatChangeByLaw": "Cambio por ley",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -33586,6 +33635,15 @@
   },
   "vatRatePercentField": "Tipo %",
   "vatRateRemoveTooltip": "Quitar",
+  "vatRateRowName": "Tipo de IVA {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatesTile": "Tipos de IVA",
   "vatRegimeHint": "Este espacio no está declarado como sujeto a IVA, así que las facturas no lo muestran. Eso se cambia en Identidad legal.",
   "vatRegister347Empty": "Ningún cliente ha superado el umbral del modelo 347 en {year}.",

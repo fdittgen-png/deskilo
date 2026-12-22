@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/feature_sheets_wiring.dart' show clientRecordsFromDemo;
 import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
+import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
+import '../../app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import '../../app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import '../../app/till_wiring.dart'
     show
@@ -34,6 +36,8 @@ final List<Override> demoAppSeams = [
   placeClassSpansFromDemo,
   planClassInRoomFromApp, // a class planned inside a room's reservation
   openRoomRateCardFromApp, // a room's hire prices, opened from the room
+  openPlaceRateCardFromApp, // a place's rental prices, opened from the form that rents it out
+  openRentedRoomsFromApp, // the rented rooms, opened from a rental a rented floor refused
   // #4182 in place of clientRecordsFromApp: the client records in memory; the feature stays off (demoFeaturesLeftOff)
   clientRecordsFromDemo,
   tillSessionsFromApp,

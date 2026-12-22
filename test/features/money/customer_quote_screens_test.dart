@@ -169,8 +169,10 @@ Future<_Setup> _openConversion(
   WidgetTester tester, {
   List<Override> extra = const [],
   PaymentTermProfileRepository? paymentTermProfiles,
+  Size size = const Size(900, 1600),
 }) async {
-  final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'), extra: extra, paymentTermProfiles: paymentTermProfiles);
+  final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'),
+      extra: extra, paymentTermProfiles: paymentTermProfiles, size: size);
   await setup.quotes.recordDecision(
     setup.workspaceId,
     'quote-1',
@@ -444,6 +446,63 @@ void main() {
     expect(setup.quotes.calls, contains('send'));
   });
 
+  for (final (label, screen, send) in [
+    ('its page', const CustomerQuoteScreen(quoteId: 'quote-2'), 'quote-send'),
+    ('the editor', const CustomerQuoteEditorScreen(quoteId: 'quote-2'), 'quote-send-now'),
+  ]) {
+    testWidgets("a quote refused for the business's address offers the sheet on $label, and is sent afterwards", (tester) async {
+      final setup = await _open(
+        tester,
+        screen,
+        permissions: const {WorkspacePermission.issueInvoices, WorkspacePermission.workspaceSettings},
+      );
+      Future<void> sendIt({QuoteRefusal? refused}) async {
+        await tester.tap(find.byKey(ValueKey(send)).last);
+        await _settle(tester);
+        // the page asks before it sends the draft as last saved; the editor saves and sends in one go
+        final confirm = find.byKey(const ValueKey('quote-send-confirm'));
+        if (confirm.evaluate().isNotEmpty) {
+          setup.quotes.failNext = refused;
+          await tester.tap(confirm);
+        }
+        await _settle(tester);
+      }
+
+      if (send == 'quote-send-now') {
+        setup.quotes.failNext = const QuoteRefusal(QuoteRefusalKind.incomplete, missing: ['seller_address']);
+      }
+      await sendIt(refused: const QuoteRefusal(QuoteRefusalKind.incomplete, missing: ['seller_address']));
+      expect(find.textContaining(_en.invoiceMissingSellerAddress), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('seller-facts-open')));
+      await _settle(tester);
+      await tester.enterText(find.byKey(const ValueKey('legal-identity-street')), '4 rue des Lilas');
+      await tester.enterText(find.byKey(const ValueKey('legal-identity-postal-code')), '34120');
+      await tester.enterText(find.byKey(const ValueKey('legal-identity-city')), 'Pézenas');
+      final outside = find.byKey(const ValueKey('seller-facts-regime-not_subject'));
+      await tester.ensureVisible(outside);
+      await tester.tap(outside);
+      await _settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('seller-facts-save')));
+      await tester.tap(find.byKey(const ValueKey('seller-facts-save')));
+      await _settle(tester);
+      expect(find.text(_en.sellerFactsTitle), findsNothing);
+      expect(find.byKey(const ValueKey('quote-said')), findsNothing, reason: 'the refusal no longer holds');
+      await sendIt();
+      expect(setup.quotes.calls.where((call) => call == 'send'), isNotEmpty);
+    });
+  }
+
+  testWidgets('a person who may not change the business reads who can enter its address', (tester) async {
+    final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-2'));
+    await tester.tap(_inBar('quote-send'));
+    await _settle(tester);
+    setup.quotes.failNext = const QuoteRefusal(QuoteRefusalKind.incomplete, missing: ['seller_address']);
+    await tester.tap(find.byKey(const ValueKey('quote-send-confirm')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('seller-facts-note')), findsOneWidget);
+    expect(find.byKey(const ValueKey('seller-facts-open')), findsNothing);
+  });
+
   testWidgets('#4492 a first draft is discarded from More, and the page leaves '
       'for the list', (tester) async {
     final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-2'));
@@ -651,6 +710,45 @@ void main() {
     await _openConversion(tester, extra: _dayOverrides);
     expect(tester.widget<AppDateField>(find.byKey(const ValueKey('quote-convert-service-date'))).value, _businessDay);
     expect(_dueProposed(tester), addCalendarDays(_businessDay, 21));
+  });
+
+  for (final (size, frame) in const [
+    (Size(390, 844), 'task-sheet'),
+    (Size(768, 1024), 'task-dialog'),
+    (Size(1440, 900), 'task-side-panel'),
+  ]) {
+    testWidgets('an accepted quote is invoiced in a $frame at ${size.width.toInt()} px, left untouched without a question',
+        (tester) async {
+      await _openConversion(tester, size: size);
+      // the frame of showInvoiceFromDocument, which an order opens too
+      expect(find.byKey(ValueKey(frame)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('sheet-close')));
+      await _settle(tester);
+      expect(find.byKey(ValueKey(frame)), findsNothing);
+    });
+  }
+
+  testWidgets('a date set for the invoice is asked about before the form is left, and no longer once it is issued', (tester) async {
+    await _openConversion(tester);
+    final due = find.descendant(of: find.byKey(const ValueKey('quote-convert-due-date')), matching: find.byType(EditableText));
+    await tester.showKeyboard(due);
+    await tester.enterText(due, '24/12/2026');
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('sheet-close')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('quote-convert-check')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('quote-convert-issue')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('quote-convert-done')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('sheet-close')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsNothing);
+    expect(find.byKey(const ValueKey('quote-convert-done')), findsNothing);
   });
 
   testWidgets('#4405 what the server finds missing is worded, never shown as its raw keys, and no total is invented', (tester) async {

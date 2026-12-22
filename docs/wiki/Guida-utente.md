@@ -1303,7 +1303,10 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Da sapere**
 
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
-- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola ([regole di convalida](#regole-di-convalida-ambito-per-ambito)).
+- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](#regole-di-convalida-ambito-per-ambito)).
+- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
+- Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
+- Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
@@ -1326,7 +1329,7 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 - Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Tutto (n)».
 - Una riga rappresenta un tipo di lavoro: «Ammettere 2 persone che chiedono di entrare» è una riga per due persone, mentre ogni richiesta da confermare è una riga a sé. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
-- Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
+- Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, posti a lezione da pagare, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
 - **Per lei** raccoglie il suo lavoro in questa azienda, dopo tutto ciò che l'azienda aspetta: un posto a lezione offerto a lei, da prendere prima che l'offerta scada (apre le lezioni); una sua prenotazione ancora senza risposta (apre la pagina delle prenotazioni, che interroga di nuovo il server); i suoi documenti di questa azienda ancora da pagare, e quello in scadenza per primo decide dove sta la riga (apre le sue finanze per questa azienda); le richieste di messaggio da accettare o ignorare (aprono i suoi messaggi); e il suo accesso agli assistenti che termina presto. Un membro senza nessun altro permesso vede solo questa sezione.
 - Quando non è stato possibile leggere una parte dell'elenco, una riga sopra i titoli lo dice («Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa»); tocchi la riga di quella parte per rileggerla. Il resto dell'elenco viene mostrato comunque.
 - Elenca anche la configurazione non completata: «Da configurare: …» per ogni area obbligatoria dell'elenco di configurazione che non è pronta (solo per chi configura lo spazio), e «… funzioni attivate attendono «…»» quando una funzione spenta ne trattiene altre. Un tocco apre la schermata in cui si configura, oppure **Funzionalità**.
@@ -1353,7 +1356,8 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 - Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, sostituti per una sessione, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
-- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
+- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**. Un proprietario che è l'unica persona a poter decidere lo fa, e viene registrato.
+- Ogni scheda dice chi può decidere ora: **Possono decidere ora:** con i nomi, oppure **Solo Lei: decide sul proprio**. Una regola che chiede più persone di quante ne ha resta come l'ha scritta, e la sua scheda lo dice, per esempio «2 approvazioni, ma solo 1 persona può approvare».
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
 
 **Vedi anche:** [Validazioni richieste](#validazioni-richieste) · [La matrice dei ruoli](#la-matrice-dei-ruoli)
@@ -1431,7 +1435,7 @@ Per alcuni atti l'approvazione di un amministratore da sola non basta.
 
 **Destinatari:** Proprietario
 
-Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
+Altri potrebbero decidere e Lei, come proprietario, vuole comunque risolvere le proprie richieste. Se è solo nel Suo spazio non serve alcun interruttore: la richiesta offre **Decidere da sé**.
 
 <p><img src="images/user-validation-owner-self.it.b8fa17aa9.jpg" width="280"></p>
 
@@ -1443,7 +1447,7 @@ Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
 
 **Da sapere**
 
-- Disattivato, la richiesta di un proprietario attende qualcun altro. Attivato, il proprietario la risolve.
+- Disattivato, la richiesta di un proprietario attende qualcun altro, a meno che nessun altro possa deciderla e la regola chieda una sola persona: allora la decide il proprietario, e viene registrato. Attivato, il proprietario la risolve anche quando qualcun altro potrebbe farlo.
 - È un'eccezione del solo proprietario: un amministratore non convalida mai il proprio atto.
 - L'interruttore compare quando il suo spazio di lavoro ha attivato la funzione della catena di convalida.
 
@@ -2538,7 +2542,7 @@ Vuole sapere di quale cifra fidarsi quando lo spazio Le ha inviato la fattura di
 **Da sapere**
 
 - Quando un mese è fatturato, è la fattura a stabilire se è saldato. Il pagamento che lo salda di solito arriva in un mese successivo, quindi il saldo del mese non è più il riferimento.
-- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare».
+- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare». Se ha solo ridotto una fattura che non aveva pagato per intero, dice che non c'è nulla da rimborsare.
 
 **Vedi anche:** [Le Sue fatture](#le-sue-fatture)
 
@@ -2587,6 +2591,7 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](#regole-di-convalida-ambito-per-ambito). Solo allora salda il Suo saldo.
+- Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
 **Vedi anche:** [Pagare quanto dovuto](#pagare-quanto-dovuto) · [Avvisi finanziari](#avvisi-finanziari)
@@ -3426,6 +3431,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
 - Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
 - Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
+- Quando manca l'indirizzo, la risposta sull'IVA o un numero della Sua impresa, **Inserirlo ora** apre **Che cosa devono indicare le Sue fatture**. Viene chiesto solo quello; tocchi **Salva** e tornerà alla fattura.
 
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Pagare fatture senza mese](#pagare-fatture-senza-mese)
 
@@ -3462,6 +3468,9 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 - Una nota di credito o segnare come errata. **Segna come errata** dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e **Annulla questa fattura, emessa per errore** non è più proposto.
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
+- Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
+- Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
 - Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
@@ -4407,7 +4416,8 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
@@ -5071,12 +5081,13 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
+- Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
@@ -5250,6 +5261,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 - Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
@@ -6167,7 +6179,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features).
 2. Apra [Sedi](https://fdittgen-png.github.io/deskilo/#/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
 4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**
@@ -6467,6 +6479,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Un campo lasciato vuoto mantiene la tariffa.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](#regole-di-convalida-ambito-per-ambito).
+- Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 
 **Vedi anche:** [Fasce tariffarie](#fasce-tariffarie)
@@ -6701,7 +6714,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 
 Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
-Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio.
+Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio. Chi prenota legge questo prezzo accanto alla lezione, con la sua aliquota IVA, o che il suo carnet la copre. I posti ancora non pagati stanno in **Cosa la aspetta** per chi gestisce la fatturazione.
 
 Con la funzione **Corsi su richiesta** attiva, una lezione o un corso ha anche un **Modo di partecipare**: **Come lo fissa l’attività** (l’impostazione Corsi: modo di partecipare, **Prenotare un posto** se non la cambia), **Prenotare un posto** o **Su richiesta**. Su richiesta, una persona invia una richiesta e chi prenota per chiunque la accetta o la rifiuta; una richiesta accettata prenota il posto verificando di nuovo le regole del corso, e una richiesta in attesa non trattiene alcun posto. Un appuntamento si prenota sempre. Le impostazioni dicono quando le richieste si chiudono prima dell’inizio (24 ore se non le cambia), quanto può essere lungo il messaggio di una richiesta, chi decide (anche il professionista, per le proprie sessioni, se lo desidera) e cosa fa l’accettazione quando il corso è pieno.
 
@@ -7161,15 +7174,15 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. In **Regime IVA**, scelga **Fuori dal campo di applicazione dell'IVA**, **Esente IVA (regime forfettario)** o **Soggetto IVA (applica IVA)**.
+2. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
-- Esente o soggetto IVA: viene richiesta la Sua partita IVA.
+- Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, con il regime di soggetto IVA o fuori campo. Le fatture con il regime esente si emettono fuori dall'app con il Suo commercialista.
+- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
 
 **Vedi anche:** [Partita IVA](#partita-iva) · [Numero di registrazione](#numero-di-registrazione)
 
@@ -7813,7 +7826,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 1. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto**, cosa è **Non ancora scaduto**, e le cifre **Fatturato a** e **Incassato a** di questo mese.
 3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e si apre con **Vedi**. Quando non resta niente, indica **È tutto in ordine.**
-4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare** o **Pagate**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
+4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare**, **Pagate** o **Note di credito**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
 5. Tocchi **Nuova** per una sola fattura, e **Altro** per **Fatture pagate e chiuse**, **Le mie fatture**, **Registro delle fatture**, **Modello PDF della fattura** e **Come funziona la fatturazione**.
 
 **Da sapere**

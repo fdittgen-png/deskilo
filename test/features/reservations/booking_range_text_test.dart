@@ -12,12 +12,14 @@ import 'package:deskilo/features/reservations/presentation/widgets/booking_range
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/reserve_view.dart';
 import '../../helpers/screens/reserve_hub.dart' show pumpHub;
 import '../../helpers/test_clock.dart';
 
 void main() {
+  setUpAll(() => initializeDateFormatting('en_GB'));
   tearDown(WorkspaceTime.reset);
 
   group('bookingRangeText', () {
@@ -49,6 +51,52 @@ void main() {
         bookingRangeText(null, const AppFormat(locale: 'en_US', currencyCode: 'EUR', clock: ClockPref.h24), englishL10n, nine, DateTime(2026, 7, 22)),
         '09:00 – 24:00',
       );
+    });
+
+    // The text of a window of the business in Paris, read in British English: the days first, as the times.
+    String paris(DateTime start, DateTime end) {
+      WorkspaceTime.install('Europe/Paris');
+      return bookingRangeText(
+        null, const AppFormat(locale: 'en_GB', currencyCode: 'EUR', clock: ClockPref.h24), englishL10n, start, end);
+    }
+
+    test('a month prints both dates with their times', () {
+      expect(
+        paris(DateTime.utc(2026, 12, 22, 11, 31), DateTime.utc(2027, 1, 22, 11, 31)),
+        '22 Dec 2026, 12:31 – 22 Jan 2027, 12:31',
+      );
+    });
+
+    test('whole days print dates only, the last day included', () {
+      expect(
+        paris(DateTime.utc(2026, 12, 21, 23), DateTime.utc(2026, 12, 24, 23)),
+        '22 Dec 2026 – 24 Dec 2026',
+      );
+    });
+
+    test('one day keeps its times, whichever day the instants are on in UTC', () {
+      expect(paris(DateTime.utc(2026, 12, 21, 23, 30), DateTime.utc(2026, 12, 22, 9)), '00:30 – 10:00');
+      expect(paris(DateTime.utc(2026, 12, 22, 8), DateTime.utc(2026, 12, 22, 23)), '09:00 – 24:00');
+    });
+
+    test('a window over midnight prints both dates; an end at midnight belongs to the day before', () {
+      expect(
+        paris(DateTime.utc(2026, 12, 22, 21), DateTime.utc(2026, 12, 23, 1)),
+        '22 Dec 2026, 22:00 – 23 Dec 2026, 02:00',
+      );
+      expect(
+        paris(DateTime.utc(2026, 12, 22, 21), DateTime.utc(2026, 12, 23, 23)),
+        '22 Dec 2026, 22:00 – 23 Dec 2026, 24:00',
+      );
+    });
+
+    test('a day in front of the window stands there once: a window with dates of its own goes without', () {
+      WorkspaceTime.install('Europe/Paris');
+      String withDay(DateTime end) => bookingDayAndRangeText(
+        null, const AppFormat(locale: 'en_GB', currencyCode: 'EUR', clock: ClockPref.h24), englishL10n,
+        day: 'Tue 22 Dec', start: DateTime.utc(2026, 12, 22, 8), end: end);
+      expect(withDay(DateTime.utc(2026, 12, 22, 10)), 'Tue 22 Dec · 09:00 – 11:00');
+      expect(withDay(DateTime.utc(2026, 12, 23, 10)), '22 Dec 2026, 09:00 – 23 Dec 2026, 11:00');
     });
   });
 

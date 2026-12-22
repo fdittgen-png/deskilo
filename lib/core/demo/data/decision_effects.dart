@@ -7,8 +7,9 @@
 // approved join left the member waiting, an approved expense was never
 // credited. An accepted request for extra half-days records the month's
 // extension (#4843), which the statement and what the member holds count.
-// Effects the Demo does not hold a store for (a negotiated price) stay the
-// request's status, named in the audit.
+// A decided price deal applies or ends, and one taken back ends (0137).
+// Effects the Demo does not hold a store for stay the request's status,
+// named in the audit.
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -79,9 +80,17 @@ void wireDecisionEffects(
     return id;
   }
 
+  // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
+  events.onWithdrawn = (e) {
+    endDemoDeal(e, money, accepted: false);
+    money.claims.remove(e.id);
+  };
+  reservations.onCancelled = events.endBookingRequest;
+
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 
   events.onDecided = (e, {required accepted}) async {
+    endDemoDeal(e, money, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});

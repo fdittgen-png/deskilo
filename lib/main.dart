@@ -23,6 +23,8 @@ import 'app/recorder_target_wiring.dart';
 import 'app/refusals_wiring.dart';
 import 'app/server_choice_app.dart';
 import 'app/session_wiring.dart';
+import 'app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
+import 'app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import 'app/till_wiring.dart';
 import 'core/cache/read_retry.dart';
@@ -161,7 +163,7 @@ Future<void> main() async {
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
         tillSessionsFromApp, // #4367
-        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, tillBoardPlacesFromApp, cashReasonsEditableFromApp, sessionRoomPlacesFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, // #4578, #4473, #4629, #4690, #5254
+        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, tillBoardPlacesFromApp, cashReasonsEditableFromApp, sessionRoomPlacesFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, // #4578, #4473, #4629, #4690, #5254
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373

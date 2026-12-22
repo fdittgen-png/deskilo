@@ -78,6 +78,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (a repeat under the same request id returns the id of the caller''s own first declaration)'),
   ('record_badge_auth_failure(text,uuid,uuid,uuid)',
    'callable by the service role only'),
+  ('record_sole_decision(uuid,uuid,text,bigint,text,uuid,uuid)',
+   'callable by the service role only; the kind and id of the request just decided, written into its record'),
   ('release_invoice_payment(uuid)',
    'callable by the service role only'),
   ('request_house_membership(uuid)',
@@ -106,8 +108,12 @@ insert into listed (sig, reason) values
    'writes or checks: returns the caller''s own movement and the invoices it still pays, or a refusal about it'),
   ('vat_input_amounts(uuid,date,date)',
    'callable by the service role only'),
+  ('cancel_reservation(uuid)',
+   'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
   ('withdraw_payment_declaration(uuid)',
-   'returns only the caller''s own events, none of a restricted type');
+   'returns only the caller''s own events, none of a restricted type'),
+  ('withdraw_event_v1(uuid,uuid,uuid)',
+   'writes or checks: returns the id of the caller''s own request, or a refusal about it');
 
 create function pg_temp.readers() returns table (sig text, applies boolean) language sql stable as $$
   select p.oid::regprocedure::text,
@@ -129,7 +135,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
   'no listed function applies the rule: it leaves the list');
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
   'calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), '
-  || 'can_discuss_workspace_application(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
+  || 'can_discuss_workspace_application(uuid), decision_waits_v1(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
   || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '

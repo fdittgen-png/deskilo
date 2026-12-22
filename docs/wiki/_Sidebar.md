@@ -18,6 +18,7 @@
 
 *Developers — project organization and implementation*
 
+- [Session skills: after a restart, start here](Session-Skills)
 - [Actor user guide and prompts](Technical-Reference#process-actors-and-role-prompts)
 - [AI project architecture](AI-Project-Architecture)
 - [Delivery pipeline: Lead, lanes, batches](Delivery-Pipeline)

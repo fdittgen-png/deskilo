@@ -2833,6 +2833,18 @@
       }
     }
   },
+  "attentionSettleClassPlaces": "{count, plural, one{{count} class place open, {amount}} other{{count} class places open, {amount}}}",
+  "@attentionSettleClassPlaces": {
+    "description": "What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "attentionShareReminders": "{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand",
@@ -2890,7 +2902,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
@@ -11031,6 +11043,10 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
+  "@bookingRentedFloorClosed": {
+    "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
+  },
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
@@ -13005,6 +13021,42 @@
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
   },
+  "classPriceBuyPlace": "Buy this place",
+  "@classPriceBuyPlace": {
+    "description": "Classes: the action beside a booking refused because nothing pays for it; opens the purchase of a place"
+  },
+  "classPriceCovered": "Covered by your pass",
+  "@classPriceCovered": {
+    "description": "Classes: in place of the price, when a pass or a membership the person holds pays for the class"
+  },
+  "classPriceRefused": "{reason} This class costs {price}.",
+  "@classPriceRefused": {
+    "description": "Classes: a booking refused because nothing pays for it. reason is the refusal as a whole sentence, price arrives formatted, with or without the words for VAT.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "classPriceVat": "{amount} incl. VAT {rate}",
+  "@classPriceVat": {
+    "description": "Classes: what a class costs with the VAT inside. amount arrives formatted with its currency, rate formatted with its percent sign.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "classPricesUnread": "The prices of the classes could not be read.",
+  "@classPricesUnread": {
+    "description": "Classes: above the list, when the prices could not be read; the classes are still listed and booked"
+  },
   "classPublishInMe": "Publish in Me",
   "@classPublishInMe": {
     "description": "#4993 the class directory button and title for a business: publish its classes in the person space (Me)."
@@ -14802,32 +14854,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. It follows {module}, and its acceptance is recorded.",
+  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
   "@coverageVatFilingUnavailable": {
@@ -14943,6 +14980,60 @@
   "creditMoveTitle": "Move this payment",
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
+  },
+  "creditStoryCredited": "Credit note {number}: {amount}",
+  "@creditStoryCredited": {
+    "description": "The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryInvoice": "For invoice {number}",
+  "@creditStoryInvoice": {
+    "description": "The credit note's story: the invoice it credits; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      }
+    }
+  },
+  "creditStoryPaidBack": "{amount} paid back",
+  "@creditStoryPaidBack": {
+    "description": "What was paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryPayBackWaits": "{amount} to pay back, waiting for a second approval",
+  "@creditStoryPayBackWaits": {
+    "description": "A refund recorded that awaits its second approval; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryToPayBack": "{amount} to pay back",
+  "@creditStoryToPayBack": {
+    "description": "What is still to be paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
   },
   "customerAddressAdd": "New address",
   "@customerAddressAdd": {
@@ -15232,6 +15323,10 @@
   "customerPageStory": "Story",
   "@customerPageStory": {
     "description": "#3587 R1-g: the customer page (customerPageStory)"
+  },
+  "customerPageYouOwe": "You owe",
+  "@customerPageYouOwe": {
+    "description": "The label above the amount the business owes the customer"
   },
   "customerStatementAsOf": "Open items as of {date}",
   "@customerStatementAsOf": {
@@ -15889,6 +15984,15 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "decideTogetherNow": "From now on {who} or you decide each other's bills.",
+  "@decideTogetherNow": {
+    "description": "Said once when a second person gets the right to approve bills",
+    "placeholders": {
+      "who": {
+        "type": "String"
       }
     }
   },
@@ -21182,6 +21286,18 @@
         "type": "String"
       },
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSoleDecisionPlain": "{actor} decided as the only person who could: {what}",
+  "@eventSoleDecisionPlain": {
+    "description": "Line of a decision taken alone when its amount is not said",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
         "type": "String"
       }
     }
@@ -30660,9 +30776,9 @@
   "@invoiceGapMissingSellerPostalCode": {
     "description": "Gap: seller post code (national CIUS / Peppol)"
   },
-  "invoiceGapMissingVatId": "The VAT number is missing — an exempt seller must state one.",
+  "invoiceGapMissingVatId": "The VAT number is missing — a business that charges VAT must state it.",
   "@invoiceGapMissingVatId": {
-    "description": "Gap: BR-E-02 — exempt seller without a VAT identifier"
+    "description": "Gap: BR-S-02 — a seller that charges VAT without its VAT number"
   },
   "invoiceGapNoChargeLines": "This invoice has no charge line — its month was fully covered by payments, so there is no invoice to send.",
   "@invoiceGapNoChargeLines": {
@@ -31173,6 +31289,10 @@
   "invoiceMissingSellerQstNumber": "The business's QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)",
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
+  },
+  "invoiceMissingSellerRegime": "How the business stands towards VAT: one of three answers to choose",
+  "@invoiceMissingSellerRegime": {
+    "description": "The question about VAT on the legal identity form: invoiceMissingSellerRegime"
   },
   "invoiceMissingSellerRegion": "The region of the business's address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”",
   "@invoiceMissingSellerRegion": {
@@ -32315,6 +32435,10 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Settled by payment and credit note",
+  "@invoiceStatusSettledWithCredit": {
+    "description": "An invoice settled by its payment and its credit note together"
+  },
   "invoiceStatusUnverified": "Awaiting verification",
   "@invoiceStatusUnverified": {
     "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
@@ -32635,6 +32759,15 @@
       }
     }
   },
+  "invoicingCreditNoteCount": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "@invoicingCreditNoteCount": {
+    "description": "How many credit notes the list shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCustomerCount": "{count, plural, one{1 customer} other{{count} customers}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -32686,6 +32819,10 @@
   "invoicingEveryReminderSent": "every reminder sent",
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
+  },
+  "invoicingFilterCreditNotes": "Credit notes",
+  "@invoicingFilterCreditNotes": {
+    "description": "The filter that shows the credit notes"
   },
   "invoicingFilterOpen": "Open",
   "@invoicingFilterOpen": {
@@ -32991,6 +33128,24 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Settled: {paid} paid, {credited} credited",
+  "@invoicingStatusSettled": {
+    "description": "The status of an invoice settled by payment and credit",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      },
+      "credited": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingStatusTakenOff": "Taken off the invoice",
+  "@invoicingStatusTakenOff": {
+    "description": "A credit note that lowered what its invoice owes; nothing is paid back on it"
+  },
   "invoicingStatusToMatch": "Payment received · to match",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -33091,6 +33246,16 @@
   "invoicingViewCustomers": "Customers",
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
+  },
+  "invoicingYouOwe": "You owe {amount}",
+  "@invoicingYouOwe": {
+    "description": "A customer the business owes money to, in the list of customers; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
   },
   "itemGroupAssignNone": "No group",
   "@itemGroupAssignNone": {
@@ -33600,6 +33765,10 @@
       }
     }
   },
+  "journeyClosedCredited": "Fully credited — nothing to pay",
+  "@journeyClosedCredited": {
+    "description": "The last step of an invoice its credit notes took back whole"
+  },
   "journeyClosedPaid": "Paid on {date} — closed",
   "@journeyClosedPaid": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {date} (String).",
@@ -33639,6 +33808,14 @@
   "journeyClosedSettled": "Regrouped into another invoice — that one is owed and chased",
   "@journeyClosedSettled": {
     "description": "Shown as a text in invoice journey view (money)."
+  },
+  "journeyClosedTakenOff": "Taken off the invoice — nothing to pay back",
+  "@journeyClosedTakenOff": {
+    "description": "A credit note taken off its invoice: no refund"
+  },
+  "journeyClosedWithCredit": "Settled by payment and credit note — closed",
+  "@journeyClosedWithCredit": {
+    "description": "The last step of an invoice settled by payment and credit note"
   },
   "journeyHowButton": "How it works",
   "@journeyHowButton": {
@@ -35634,7 +35811,7 @@
   "@ledgerCategorySubscription": {
     "description": "Ledger entry category"
   },
-  "legalIdentityAssociationRegime": "A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.",
+  "legalIdentityAssociationRegime": "A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -35654,29 +35831,22 @@
   "@legalIdentityLegalId": {
     "description": "Company registration number field label"
   },
+  "legalIdentityLegalIdNamed": "Company registration number ({name})",
+  "@legalIdentityLegalIdNamed": {
+    "description": "The question about VAT on the legal identity form: legalIdentityLegalIdNamed",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "legalIdentityPostalCode": "Post code",
   "@legalIdentityPostalCode": {
     "description": "Post code field label"
   },
-  "legalIdentityRegime": "VAT regime",
-  "@legalIdentityRegime": {
-    "description": "VAT regime dropdown label"
-  },
-  "legalIdentityRegimeExempt": "VAT-exempt (small-business scheme)",
-  "@legalIdentityRegimeExempt": {
-    "description": "VAT regime option: category E"
-  },
-  "legalIdentityRegimeHint": "The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.",
-  "@legalIdentityRegimeHint": {
-    "description": "Explains that the regime drives which id is required"
-  },
   "legalIdentityRegimeNotSubject": "Outside the scope of VAT",
   "@legalIdentityRegimeNotSubject": {
     "description": "VAT regime option: category O"
-  },
-  "legalIdentityRegimeVatRegistered": "VAT-registered (charges VAT)",
-  "@legalIdentityRegimeVatRegistered": {
-    "description": "VAT regime option: charges VAT"
   },
   "legalIdentitySaved": "Legal identity saved.",
   "@legalIdentitySaved": {
@@ -54185,9 +54355,123 @@
   "@requestBlock": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestDecideFailed": "Your decision could not be saved. Try again.",
+  "@requestDecideFailed": {
+    "description": "Said when the owner's decision on their own request failed for no reason the app can name"
+  },
+  "requestDecideYourself": "Decide it yourself",
+  "@requestDecideYourself": {
+    "description": "The owner's own request that nobody else can decide"
+  },
+  "requestDecideYourselfHint": "Nobody else can decide this request. Your decision is recorded as taken alone.",
+  "@requestDecideYourselfHint": {
+    "description": "Why the owner may decide it"
+  },
+  "requestFigureDiscount": "{percent} off",
+  "@requestFigureDiscount": {
+    "description": "A proposed discount (percent arrives formatted)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureHalfDay": "{figure} for each extra half-day",
+  "@requestFigureHalfDay": {
+    "description": "A proposed amount for each half-day beyond the subscription",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureInstead": "{after} instead of {before}",
+  "@requestFigureInstead": {
+    "description": "A proposed figure against the one it replaces (both arrive formatted)",
+    "placeholders": {
+      "after": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureMonth": "{figure} a month",
+  "@requestFigureMonth": {
+    "description": "A proposed amount for each month; figure is the amount, or requestFigureInstead",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureShare": "{figure} of full time",
+  "@requestFigureShare": {
+    "description": "The proposed share of the full time a member subscribes to, in percent",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFiguresFrom": "{figures}, from {date}",
+  "@requestFiguresFrom": {
+    "description": "The proposed figures and the first day they count",
+    "placeholders": {
+      "figures": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "requestIgnore": "Ignore",
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
+  },
+  "requestPersonAway": "The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.",
+  "@requestPersonAway": {
+    "description": "Under a waiting request about a person with an account who is paused or has left"
+  },
+  "requestRuleStuck": "Under its rule nobody can complete it at the moment.",
+  "@requestRuleStuck": {
+    "description": "The rule of a waiting request asks for a yes nobody can give now"
+  },
+  "requestSince": "Waiting since {when}",
+  "@requestSince": {
+    "description": "Since when a request waits (a day and time)",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "requestWithdraw": "Withdraw",
+  "@requestWithdraw": {
+    "description": "Button: takes one's own waiting request back"
+  },
+  "requestWithdrawBody": "Nothing changes, and nobody is asked any more. You can ask again later.",
+  "@requestWithdrawBody": {
+    "description": "What taking a request back does"
+  },
+  "requestWithdrawFailed": "The request could not be withdrawn. Try again.",
+  "@requestWithdrawFailed": {
+    "description": "Said when taking a request back failed for no reason the app can name"
+  },
+  "requestWithdrawTitle": "Withdraw this request?",
+  "@requestWithdrawTitle": {
+    "description": "Title of the question before a request is taken back"
+  },
+  "requestWithdrawn": "Withdrawn: {line}",
+  "@requestWithdrawn": {
+    "description": "Said after a request was taken back; line is the request",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "reservationCalendarFileButton": "Save calendar file",
   "@reservationCalendarFileButton": {
@@ -55455,6 +55739,19 @@
   "@rosterUsePass": {
     "description": "the roster: takes the class from a pass the person holds"
   },
+  "ruleCanDecideNow": "Can decide now: {who}",
+  "@ruleCanDecideNow": {
+    "description": "On a validation rule: the people who can decide now",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleOnlyYou": "Only you: you decide your own",
+  "@ruleOnlyYou": {
+    "description": "On a validation rule: the reader is the only person who can decide"
+  },
   "saftContactIntro": "The authority's file names a contact person, and Luxembourg's a telephone too. It is written into this file only.",
   "@saftContactIntro": {
     "description": "SAF-T Financial export (#2379): why the contact is asked"
@@ -56031,6 +56328,38 @@
         "type": "String"
       }
     }
+  },
+  "sellerFactsAnswerRequired": "Choose one of the three answers.",
+  "@sellerFactsAnswerRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired"
+  },
+  "sellerFactsEnter": "Enter it now",
+  "@sellerFactsEnter": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsEnter"
+  },
+  "sellerFactsIntro": "Only what is still missing is asked. Save it, and you are back in your document.",
+  "@sellerFactsIntro": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsIntro"
+  },
+  "sellerFactsOwner": "An owner, or another person who may change the settings of the business, can enter this.",
+  "@sellerFactsOwner": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsOwner"
+  },
+  "sellerFactsRegistrationIfAny": "Leave it empty if your organisation has no number.",
+  "@sellerFactsRegistrationIfAny": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny"
+  },
+  "sellerFactsRequired": "Your invoices must state this.",
+  "@sellerFactsRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRequired"
+  },
+  "sellerFactsTitle": "What your invoices must state",
+  "@sellerFactsTitle": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsTitle"
+  },
+  "sellerFactsVatIdFormat": "This does not look like a VAT number: check its letters and digits.",
+  "@sellerFactsVatIdFormat": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat"
   },
   "seriesBookedCount": "{count, plural, one{1 booking created} other{{count} bookings created}}",
   "@seriesBookedCount": {
@@ -61406,7 +61735,7 @@
   "@setupApprovalsFlowOutcome": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcome"
   },
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.",
   "@setupApprovalsFlowOutcomeBody": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcomeBody",
     "placeholders": {
@@ -64131,7 +64460,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -64387,6 +64716,52 @@
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
+  "@spaceRentalFloorNotLeased": {
+    "description": "Refusal: the place is on a floor the business rents itself and no active lease is recorded",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorWhole": "You rent this floor from someone else: rent out its rooms one by one, not the whole floor.",
+  "@spaceRentalFloorWhole": {
+    "description": "Refusal: a rented floor cannot be rented out as a whole"
+  },
+  "spaceRentalLeaseEnds": "Your lease of {place} ends on {date}. Choose an end on or before that day.",
+  "@spaceRentalLeaseEnds": {
+    "description": "Refusal: the rental ends after the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseRefuses": "Your lease of {place} does not cover this rental.",
+  "@spaceRentalLeaseRefuses": {
+    "description": "Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseStarts": "Your lease of {place} starts on {date}. Choose a start on or after that day.",
+  "@spaceRentalLeaseStarts": {
+    "description": "Refusal: the rental starts before the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalLength": "Length",
   "@spaceRentalLength": {
     "description": "#4720 a place's rate card"
@@ -64461,6 +64836,10 @@
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOwnFloor": "It is our own floor",
+  "@spaceRentalOwnFloor": {
+    "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
@@ -64486,6 +64865,10 @@
   "@spaceRentalRateCardHint": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalRecordLease": "Record the lease",
+  "@spaceRentalRecordLease": {
+    "description": "Button after that refusal: opens the rented rooms, where the lease of the room is recorded"
+  },
   "spaceRentalRemoveLine": "Remove this price",
   "@spaceRentalRemoveLine": {
     "description": "#4720 a place's rate card"
@@ -64493,6 +64876,19 @@
   "spaceRentalRentOut": "Rent out",
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
+  "@spaceRentalRoomMembersOnly": {
+    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSetPrice": "Set the price",
+  "@spaceRentalSetPrice": {
+    "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
   },
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {
@@ -76573,7 +76969,7 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided.",
+  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.",
   "@validationNoSelfDesc": {
     "description": "#840 - the invariant, stated where the rules are set"
   },
@@ -76601,7 +76997,7 @@
   "@validationOwnerSelf": {
     "description": "#840 - switch: the owner may validate their own event"
   },
-  "validationOwnerSelfDesc": "The single exception, and the owner's alone: an admin never validates their own act.",
+  "validationOwnerSelfDesc": "The owner validates their own even while somebody else could. An admin never validates their own act.",
   "@validationOwnerSelfDesc": {
     "description": "#840 - subtitle under that switch"
   },
@@ -77176,6 +77572,35 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "We charge VAT",
+  "@vatAnswerCharges": {
+    "description": "The question about VAT on the legal identity form: vatAnswerCharges"
+  },
+  "vatAnswerOtherText": "Use another text",
+  "@vatAnswerOtherText": {
+    "description": "The question about VAT on the legal identity form: vatAnswerOtherText"
+  },
+  "vatAnswerOutside": "Our activity is outside VAT (association, public body)",
+  "@vatAnswerOutside": {
+    "description": "The question about VAT on the legal identity form: vatAnswerOutside"
+  },
+  "vatAnswerPrints": "Without VAT, your invoices print: {text}",
+  "@vatAnswerPrints": {
+    "description": "The question about VAT on the legal identity form: vatAnswerPrints",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "vatAnswerQuestion": "Do you charge VAT?",
+  "@vatAnswerQuestion": {
+    "description": "The question about VAT on the legal identity form: vatAnswerQuestion"
+  },
+  "vatAnswerSmall": "We are below the limit for small businesses",
+  "@vatAnswerSmall": {
+    "description": "The question about VAT on the legal identity form: vatAnswerSmall"
+  },
   "vatChangeByLaw": "Change by law",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -77709,6 +78134,15 @@
   "vatRateRemoveTooltip": "Remove",
   "@vatRateRemoveTooltip": {
     "description": "Tooltip of the remove-rate button"
+  },
+  "vatRateRowName": "VAT rate {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "vatRatesTile": "VAT rates",
   "@vatRatesTile": {

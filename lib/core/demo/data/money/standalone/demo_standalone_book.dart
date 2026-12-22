@@ -93,6 +93,8 @@ class DemoStandaloneBook {
   ) {
     final d = drafts[draftId]!.draft;
     final missing = <String>[
+      // what the business itself lacks stops every document alike
+      ...money.invoiceMissing.where((key) => key.startsWith('seller_')),
       if (d.lines.isEmpty) 'lines',
       if (d.dueOn.isBefore(today)) 'due_on_before_issue',
     ];

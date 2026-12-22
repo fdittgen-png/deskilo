@@ -25,6 +25,9 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   late final _kiosk = DemoReservationKiosk(this);
   late final _series = DemoReservationSeries(this, this);
 
+  /// Called with the id of a booking once it was cancelled: its waiting request ends with it.
+  void Function(String reservationId)? onCancelled;
+
   // ── the reads (reservations/demo_reservation_reads.dart) ──
 
   @override
@@ -92,7 +95,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   Future<void> checkOut(String reservationId) async => _presence.checkOut(reservationId);
 
   @override
-  Future<void> cancel(String reservationId) async => _presence.cancel(reservationId);
+  Future<void> cancel(String reservationId) async {
+    _presence.cancel(reservationId);
+    onCancelled?.call(reservationId);
+  }
 
   @override
   Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async =>

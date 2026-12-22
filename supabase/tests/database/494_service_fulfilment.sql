@@ -36,6 +36,9 @@ values (pg_temp.u(101), 'Fulfilment 4178', 'FR', 'EUR', 'Europe/Paris', pg_temp.
         '{"invoicing": true, "billingCustomers": true, "serviceFulfilment": true}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas', '{"admin": ["issueInvoices", "viewFinances", "manageBillingCustomers"]}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 -- #4471: a unit is one of the business's units: the engagement below is counted in sessions
 insert into public.workspace_units (workspace_id, code, label, dimension, factor_num, factor_den)
 values (pg_temp.u(101), 'session', 'Session', 'count', 1, 1);

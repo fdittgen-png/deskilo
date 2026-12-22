@@ -12,7 +12,7 @@
 -- `public` its body names must be open to them too, and the same again for what
 -- those name. A failure prints the way to the closed one:
 --
---   price_rule_quote → price_units_in → room_use_units
+--   price_rule_quote → price_units_in → room_use_units (a chain that was closed once)
 --
 -- The repair is one of two. A helper that computes from its arguments alone may
 -- be opened. One that reads rows stays closed, and the caller goes through a
@@ -44,15 +44,10 @@ create function pg_temp.called_in(p_body text) returns setof text language sql i
     from regexp_matches(pg_temp.code_of(p_body), '(?<![\w.$"])(?:public\.)?([a-z_]\w*)\s*\(', 'gi') m
 $$;
 
--- Chains that are broken today, each with what it costs until it is repaired.
--- Take a line out when its chain is repaired; never add one: repair the chain
--- instead, and lower the ceiling below with every line that goes.
+-- Chains that are broken and wait for their repair, each with what it costs until
+-- then. None is left: the table stays so that a chain found later is repaired,
+-- never listed here instead.
 create temp table known_broken (chain text primary key, reason text not null check (length(reason) > 20)) on commit drop;
-insert into known_broken values
-  ('price_rule_quote → price_units_in → room_use_units', 'a rental by the hour, half day, day or week finds no price; the repair is a package of its own'),
-  ('price_unit_span_end → price_units_in → room_use_units', 'the same closed helper, on the way to the end of a rented span'),
-  ('price_units_in → room_use_units', 'the same closed helper, called directly'),
-  ('currency_minor_digits → refuse', 'a currency the reference does not hold is refused for a missing right, not by its own code; known ones are answered');
 
 -- The control, made here and gone with the rollback: a function people may call,
 -- and the closed one it needs.
@@ -112,7 +107,7 @@ select cmp_ok((select count(*)::int from helper_call), '>=', 40, 'and the calls 
 select is((select string_agg(b.chain, '; ' order by b.chain) from broken_chain b
             where not exists (select 1 from known_broken k where k.chain = b.chain)),
   null, 'every function a signed-in person may call reaches only helpers they may call too');
-select cmp_ok((select count(*)::int from known_broken), '<=', 4, 'the list of broken chains only shrinks');
+select cmp_ok((select count(*)::int from known_broken), '<=', 0, 'the list of broken chains is empty and stays so');
 -- A list that names what is gone would excuse a later function of the same name.
 select is((select string_agg(distinct x.name, ', ' order by x.name)
              from known_broken k, unnest(string_to_array(k.chain, ' → ')) x(name)

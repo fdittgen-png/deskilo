@@ -20,6 +20,7 @@ import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../domain/invoice_missing.dart';
 import '../../providers/money_providers.dart';
+import '../screens/money_view_data.dart';
 import '../widgets/invoice_issue_runner.dart';
 import 'invoice_month_parts.dart';
 
@@ -41,7 +42,7 @@ class MonthResultView extends ConsumerWidget {
   final bool busy;
   final VoidCallback onRetry;
   final Future<void> Function(String memberId) onFixCustomer;
-  final Future<void> Function() onFixBusiness;
+  final Future<void> Function(List<String> missing) onFixBusiness;
 
   static bool _isEssentialKey(String key) =>
       key.startsWith('seller_') ||
@@ -93,17 +94,19 @@ class MonthResultView extends ConsumerWidget {
         onPressed: busy
             ? null
             : () => missing.every(isBusinessEssential)
-                  ? onFixBusiness()
+                  ? onFixBusiness(missing)
                   : onFixCustomer(id),
         child: Text(l10n.invoiceMonthFix),
       );
 
   /// What was not done, each with the words of why and, when a detail is
-  /// missing, a Fix beside it.
+  /// missing, a Fix beside it. A person who may not change the business
+  /// ([mayFixBusiness]) reads who can enter its details instead.
   ({List<ResultLine> lines, List<Widget?> fixes}) _notDone(
     AppLocalizations l10n,
-    String Function(String) nameOf,
-  ) {
+    String Function(String) nameOf, {
+    required bool mayFixBusiness,
+  }) {
     final lines = <ResultLine>[];
     final fixes = <Widget?>[];
     for (final id in report.notDone) {
@@ -111,9 +114,14 @@ class MonthResultView extends ConsumerWidget {
       final reason = lost
           ? (text: l10n.invoiceMonthUnknown, missing: const <String>[])
           : _reasonOf(l10n, id);
-      lines.add((title: nameOf(id), detail: reason.text, outcome: ''));
+      final askOwner = !mayFixBusiness && reason.missing.isNotEmpty && reason.missing.every(isBusinessEssential);
+      lines.add((
+        title: nameOf(id),
+        detail: askOwner ? '${reason.text}\n${l10n.sellerFactsOwner}' : reason.text,
+        outcome: '',
+      ));
       fixes.add(
-        reason.missing.isEmpty ? null : _fixFor(l10n, id, reason.missing),
+        reason.missing.isEmpty || askOwner ? null : _fixFor(l10n, id, reason.missing),
       );
     }
     return (lines: lines, fixes: fixes);
@@ -165,7 +173,7 @@ class MonthResultView extends ConsumerWidget {
       CommandDone(:final value) when (numbers[value] ?? '').isNotEmpty => '${numbers[value]} · ${amount(id)}',
       _ => amount(id),
     };
-    final notDone = _notDone(l10n, nameOf);
+    final notDone = _notDone(l10n, nameOf, mayFixBusiness: MoneyViewData.mayChangeLegalIdentity(ref));
     return ResultPage(
       key: const ValueKey('invoice-month-result'),
       tone: _tone,

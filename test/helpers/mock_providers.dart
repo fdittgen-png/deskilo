@@ -320,6 +320,8 @@ List<Override> standardTestOverrides({
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
   SessionBookingPort? sessionBooking,
+  // what the classes cost; nothing is priced unless a test says so
+  ClassPricePort? classPrices,
   SessionRosterPort? sessionRoster,
   // the requests to join a class: the Demo's over the book above, decided by nobody unless a test gives its own
   SessionJoinRequestPort? sessionJoinRequests,
@@ -481,6 +483,9 @@ List<Override> standardTestOverrides({
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    classPricePortProvider.overrideWith(
+      (ref) => classPrices ?? InMemoryClassPrices(ref.watch(sessionBookingPortProvider), (_, _) async => null),
+    ),
     // no test reaches the server's requests by accident
     sessionJoinRequestPortProvider.overrideWith(
       (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
