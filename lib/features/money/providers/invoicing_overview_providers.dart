@@ -65,9 +65,9 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   // #4949 -- the month to close is the one before the BUSINESS's today (its own calendar, not the device's), and the
   // overview is read again at the business's midnight and on resume (businessDateOfProvider renews then).
   final today = ref.watch(businessDateOfProvider)(ref.read(clockProvider).now());
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  final workspaceId = await currentWorkspaceId(ref);
   final invoices = await ref.watch(invoicesProvider.future);
-  if (workspace == null) {
+  if (workspaceId == null) {
     return (
       period: previousPeriodOf(today),
       toInvoice: const <ToInvoiceEntry>[],
@@ -89,7 +89,7 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   // Read, not watched (past the awaits above): the archive both depend on is watched here, and Try again invalidates
   // this overview with the members it reads again.
   Future<MemberMonthPreview> previewOf(Member member) =>
-      ref.read(memberMonthPreviewProvider(workspace.id, period, member.id).future);
+      ref.read(memberMonthPreviewProvider(workspaceId, period, member.id).future);
   ToInvoiceEntry entryOf(Member member, ({int totalCents, InvoiceKind kind}) line) =>
       (memberId: member.id, name: names[member.id] ?? '', totalCents: line.totalCents, kind: line.kind);
 

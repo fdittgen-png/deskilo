@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -96,9 +97,9 @@ class ValidationSettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final policies = ref.read(validationPoliciesProvider).value ?? const [];
-    final members = ref.read(workspaceMembersProvider).value ?? const [];
-    final names = ref.read(memberNamesProvider).value ?? const {};
+    final policies = ref.read(validationPoliciesProvider).settled ?? const [];
+    final members = ref.read(workspaceMembersProvider).settled ?? const [];
+    final names = ref.read(memberNamesProvider).settled ?? const {};
 
     // Start from the stored own row when there is one, else from the
     // effective policy (default row / built-ins) so "customize" begins at
@@ -183,17 +184,17 @@ class ValidationSettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final policiesAsync = ref.watch(validationPoliciesProvider);
-    // Warm the caches _edit reads synchronously.
-    ref
-      ..watch(workspaceMembersProvider)
-      ..watch(memberNamesProvider);
+    // [_edit] copies the rules, the members and their names once: its cards
+    // wait until all of them are the open business's own.
+    final standIn = readsStandIn(ref, [validationPoliciesProvider, workspaceMembersProvider], settled: true);
+    ref.watch(memberNamesProvider);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id ?? '';
 
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.validationTitle,
       ),
-      body: AsyncReadBody<List<ValidationPolicy>>(
+      body: standIn ?? AsyncReadBody<List<ValidationPolicy>>(
         value: policiesAsync,
         onRetry: () => ref.invalidate(validationPoliciesProvider),
         data: (policies) => _rules(context, ref, policies, workspaceId),

@@ -105,7 +105,7 @@ final class BookingGranularityProvider
 }
 
 String _$bookingGranularityHash() =>
-    r'3716110520803d5fa16aa829e642a43eb05aace2';
+    r'1024013bf609c70e98ee928f7119a2d72f4b7883';
 
 /// The #600 booking-policy switches of the active workspace; all OFF
 /// while no workspace is selected or the keys are absent.
@@ -152,7 +152,7 @@ final class BookingPoliciesProvider
   }
 }
 
-String _$bookingPoliciesHash() => r'fbcb72f764ca9790de2ffcdc3be5e3ef1499084f';
+String _$bookingPoliciesHash() => r'73f7923614acb715a775201f1da94ab344d08742';
 
 /// #1294 — how a newly joining member starts, as the active workspace
 /// says. The product defaults (100 %, blocked) while nothing is
@@ -204,7 +204,7 @@ final class NewMemberDefaultsProvider
   }
 }
 
-String _$newMemberDefaultsHash() => r'ca69daf6ac603005a39a35abc07cee26d32c0f91';
+String _$newMemberDefaultsHash() => r'229ab7d7757ea191407d63746e7c4bf0453a1c1f';
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]
 /// while no workspace is selected or the keys are absent.
@@ -300,7 +300,7 @@ final class WorkHoursProvenanceProvider
 }
 
 String _$workHoursProvenanceHash() =>
-    r'01abb85fafea3f0a30700a038ad0464844a0a61c';
+    r'7b254525819bdefc4dd609076edafce945a1d68f';
 
 /// One-off closure days of the active workspace, ordered by day (#127).
 

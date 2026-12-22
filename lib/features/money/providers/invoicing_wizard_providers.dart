@@ -16,8 +16,8 @@ part 'invoicing_wizard_providers.g.dart';
 @riverpod
 Future<Map<String, ({List<InvoiceLine> lines, int totalCents})>>
     wizardPreviews(Ref ref, String period) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   final members = await ref.watch(workspaceMembersProvider.future);
   final repo = ref.read(invoiceQueriesProvider);
   final out = <String, ({List<InvoiceLine> lines, int totalCents})>{};
@@ -27,7 +27,7 @@ Future<Map<String, ({List<InvoiceLine> lines, int totalCents})>>
         () async {
           try {
             out[m.id] = await repo.previewInvoice(
-              workspaceId: workspace.id,
+              workspaceId: workspaceId,
               memberId: m.id,
               period: period,
             );

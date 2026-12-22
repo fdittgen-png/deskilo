@@ -126,7 +126,7 @@ final class CalendarItemsProvider
   }
 }
 
-String _$calendarItemsHash() => r'6783381c7cf13e3492d303c07974376de24722a9';
+String _$calendarItemsHash() => r'7c9e3eeb424d2ee85ac436024bab2006a13c0ba8';
 
 /// One range of the hub (#718), cached per [query] — a re-tap of the
 /// same day costs nothing, a different day is a different key. Realtime
@@ -197,7 +197,7 @@ final class WhoCanAccessMeProvider
   }
 }
 
-String _$whoCanAccessMeHash() => r'342cb13f4c9166094c6d6dea33dbc4476ab317c7';
+String _$whoCanAccessMeHash() => r'0457e16356998a5851c0544dfb029305afbfc421';
 
 /// Who DID look (#719): rows about me, or the workspace's for a member
 /// who manages members — the server decides which.
@@ -246,4 +246,4 @@ final class DataAccessLogProvider
   }
 }
 
-String _$dataAccessLogHash() => r'efd59c65199d5a51a35cb00418c75d51215b9e8b';
+String _$dataAccessLogHash() => r'f5321f2dabc3c1dd7bd791f1011471d99d3c6b4a';

@@ -64,9 +64,9 @@ Future<List<WorkspaceEvent>> events(Ref ref) async {
   // registration in any case: the right place for it is before there is
   // anything to be disposed during.
   final repository = ref.watch(eventRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchEvents(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchEvents(workspaceId);
 }
 
 /// Per-validator audit trail for the visible feed, keyed by event id
@@ -74,11 +74,11 @@ Future<List<WorkspaceEvent>> events(Ref ref) async {
 @riverpod
 Future<Map<String, List<EventDecision>>> eventDecisions(Ref ref) async {
   final repository = ref.watch(eventRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   final all = await ref.watch(eventsProvider.future);
   if (all.isEmpty) return const {};
-  return repository.fetchDecisions(workspace.id, [for (final e in all) e.id]);
+  return repository.fetchDecisions(workspaceId, [for (final e in all) e.id]);
 }
 
 /// #841 — the ordered decision trail of ONE event, by id, for the
@@ -93,11 +93,11 @@ Future<EventTrail> eventTrail(Ref ref, String eventId) async {
   // the `ref.watch` that used to sit here threw "Cannot use the Ref of
   // eventTrailProvider after it has been disposed" instead of loading.
   final repository = ref.watch(eventRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null || eventId.isEmpty) return const EventTrail();
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null || eventId.isEmpty) return const EventTrail();
   final event = await repository.fetchEvent(eventId);
   if (event == null) return const EventTrail();
-  final decisions = await repository.fetchDecisions(workspace.id, [eventId]);
+  final decisions = await repository.fetchDecisions(workspaceId, [eventId]);
   return EventTrail(event: event, decisions: decisions[eventId] ?? const []);
 }
 
@@ -105,9 +105,9 @@ Future<EventTrail> eventTrail(Ref ref, String eventId) async {
 @riverpod
 Future<List<ValidationPolicy>> validationPolicies(Ref ref) async {
   final repository = ref.watch(eventRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchValidationPolicies(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchValidationPolicies(workspaceId);
 }
 
 /// The pending events awaiting MY decision — the bell badge, the

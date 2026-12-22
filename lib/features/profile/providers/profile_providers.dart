@@ -58,9 +58,10 @@ ProfileRepository memberProfileRepository(Ref ref) =>
 Future<PrivacyNotices> privacyNotices(Ref ref) async {
   final signedIn = ref.watch(authStateProvider).value != null;
   if (!signedIn) return PrivacyNotices.none;
-  final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
   // #2564 — the space's notice is the host's that holds the space; without a
-  // space only the installation notice of the root session is asked.
+  // space, or while it cannot be read, only the installation notice of the
+  // root session is asked.
+  final workspaceId = await currentWorkspaceId(ref).onError((_, _) => null);
   final repository = workspaceId == null
       ? ref.read(profileRepositoryProvider)
       : ref.read(memberProfileRepositoryProvider);

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/devices/device_board.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -173,8 +174,10 @@ class _ItemPicker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final standIn = readsStandIn(ref, [servicesProvider], settled: true);
+    if (standIn != null) return standIn;
     final items = [
-      for (final s in [...?ref.watch(servicesProvider).value])
+      for (final s in ref.watch(servicesProvider).requireValue)
         if (s.active && s.sellable) (s.id, s.name),
     ]..sort((a, b) => a.$2.compareTo(b.$2));
     return AppDropdownField<String>(

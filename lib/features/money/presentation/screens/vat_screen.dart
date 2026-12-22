@@ -235,7 +235,10 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     final ratesAsync = ref.watch(vatRatesProvider);
     final title = l10n.vatTitle;
     // #4659 -- only the first read shows the spinner: a re-read (after a Save) keeps the page, its scroll and its focus
-    if (workspace == null || !ratesAsync.hasValue && ratesAsync.isLoading) {
+    // -- while the rates of the business before are neither shown nor taken as drafts.
+    if (workspace == null ||
+        !ratesAsync.hasValue && ratesAsync.isLoading ||
+        !_loaded && ratesAsync.isReloading) {
       return Scaffold(
         appBar: pageBar(context, title: title),
         body: const LoadingView(),

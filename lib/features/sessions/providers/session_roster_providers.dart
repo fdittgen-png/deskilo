@@ -111,7 +111,7 @@ Future<void> _deliverQueued(Ref ref, String workspaceId) async {
 /// #4691 -- midnight of the business date [day] plus [days], on the business's own clock (the context's calendar; the
 /// device's while it is read).
 Future<DateTime> _midnight(Ref ref, DateTime day, int days) async {
-  final calendar = (await ref.watch(workspaceContextProvider.future))?.calendar;
+  final calendar = await ref.watch(workspaceContextProvider.selectAsync((c) => c?.calendar));
   return calendar?.at(day.year, day.month, day.day + days) ?? DateTime(day.year, day.month, day.day + days);
 }
 

@@ -45,7 +45,7 @@ class NegotiationCard extends ConsumerWidget {
     final deal = value.active;
     final pending = value.pending;
     // #3680 — the deal's prices against the items as read, never hidden.
-    final standIn = readsStandIn(ref, [servicesProvider, packagesProvider]);
+    final standIn = readsStandIn(ref, [servicesProvider, packagesProvider], settled: true);
     if (standIn != null) return standIn;
     final services = ref.watch(servicesProvider).requireValue;
     final packages = ref.watch(packagesProvider).requireValue;

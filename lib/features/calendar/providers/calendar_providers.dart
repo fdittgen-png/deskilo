@@ -19,24 +19,24 @@ CalendarRepository calendarRepository(Ref ref) =>
 /// booking made on another device lands in the open range too.
 @riverpod
 Future<CalendarPage> calendarItems(Ref ref, CalendarQuery query) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return CalendarPage.empty;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return CalendarPage.empty;
   return traced(
     'calendar',
     'calendar items',
-    () => ref.read(calendarRepositoryProvider).fetchItems(workspace.id, query),
+    () => ref.read(calendarRepositoryProvider).fetchItems(workspaceId, query),
   );
 }
 
 /// Who could look at my data (#719).
 @riverpod
 Future<AccessMap> whoCanAccessMe(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return AccessMap.empty;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return AccessMap.empty;
   return traced(
     'privacy',
     'who can access me',
-    () => ref.read(calendarRepositoryProvider).whoCanAccessMe(workspace.id),
+    () => ref.read(calendarRepositoryProvider).whoCanAccessMe(workspaceId),
   );
 }
 
@@ -44,11 +44,11 @@ Future<AccessMap> whoCanAccessMe(Ref ref) async {
 /// who manages members — the server decides which.
 @riverpod
 Future<List<DataAccessEntry>> dataAccessLog(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return traced(
     'privacy',
     'access log',
-    () => ref.read(calendarRepositoryProvider).fetchAccessLog(workspace.id),
+    () => ref.read(calendarRepositoryProvider).fetchAccessLog(workspaceId),
   );
 }

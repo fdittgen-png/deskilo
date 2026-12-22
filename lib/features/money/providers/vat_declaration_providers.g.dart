@@ -55,7 +55,7 @@ final class VatDeclarationsProvider
   }
 }
 
-String _$vatDeclarationsHash() => r'9c96214bccdb4485f894095c9208911f70ddd7b9';
+String _$vatDeclarationsHash() => r'9e7c04214701dddaaab606f92eef5dbd563e89c1';
 
 /// #2357 — saving the filing file of a return, for the space as it is.
 

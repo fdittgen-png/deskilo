@@ -53,7 +53,7 @@ final class InvoicesProvider
   }
 }
 
-String _$invoicesHash() => r'08e1e86a0ebf46a0027fe9cc20c5dd29f2fc3126';
+String _$invoicesHash() => r'220b847ea699c19816b8342b7ff46c6d661be1b3';
 
 /// Invoice-PDF template of the active workspace (#454); empty while no
 /// workspace is selected. The renderer additionally gates on the
@@ -106,7 +106,7 @@ final class InvoicePdfTemplateProvider
 }
 
 String _$invoicePdfTemplateHash() =>
-    r'57e0cbc324186ddf5903a584bd0e71e9ac9b4ce0';
+    r'8268e7c5cdec0f4cb47576337ddab447059457b0';
 
 /// The workspace's report-image library (#488) — the names templates
 /// can reference with `![name]`.
@@ -153,7 +153,7 @@ final class ReportImagesProvider
   }
 }
 
-String _$reportImagesHash() => r'dca9a62e5c4dd2a9251115d92dcb4570f15fd88f';
+String _$reportImagesHash() => r'7b56c28303e5a4044be2860d84da81ae084a4960';
 
 /// One library image's bytes, cached per name (#488).
 
@@ -214,7 +214,7 @@ final class ReportImageBytesProvider
   }
 }
 
-String _$reportImageBytesHash() => r'aef59da402cb26d7718c1ee38f24aabdc1b4aea1';
+String _$reportImageBytesHash() => r'e8eac2c806a39eaafa25f593045207ae25362bc0';
 
 /// One library image's bytes, cached per name (#488).
 
@@ -283,7 +283,7 @@ final class DunningRulesProvider
   }
 }
 
-String _$dunningRulesHash() => r'9a3edf8a86f8647610a91955f51baaf6f4e549cd';
+String _$dunningRulesHash() => r'7bbde88fca11eb2bcf14093662c52ecdccc40f66';
 
 /// #802 — when the two automatic invoice runs happen; defaults while
 /// nothing is stored, which is what every workspace starts with.
@@ -330,7 +330,7 @@ final class BillingRulesProvider
   }
 }
 
-String _$billingRulesHash() => r'cbb741e58a183646d354d30ac1c3107b95a69005';
+String _$billingRulesHash() => r'29f892b55b240207e45b31da8175602862e438f9';
 
 /// #1913 — invoiceId → reason of its active dunning hold.
 
@@ -376,7 +376,7 @@ final class DunningHoldsProvider
   }
 }
 
-String _$dunningHoldsHash() => r'0716c9fbb595f81252c067ea83a26d6c8f37f78d';
+String _$dunningHoldsHash() => r'b507c7e78eacae87b5db9194ebdf9c3c07d5c14c';
 
 /// invoiceId → its payment match (0067) — the invoice lifecycle state.
 
@@ -422,7 +422,7 @@ final class InvoiceMatchesProvider
   }
 }
 
-String _$invoiceMatchesHash() => r'891a51c499a0be1c86e1c839fcb308faf819beba';
+String _$invoiceMatchesHash() => r'f61789971e9a503b35a65006fa38f9af94ecd80f';
 
 /// invoiceId → reminder count + last instant (0066), for the archive
 /// badges.
@@ -470,7 +470,7 @@ final class InvoiceRemindersProvider
   }
 }
 
-String _$invoiceRemindersHash() => r'4761da0a243894c3c04d4deacd32647cfedfdef0';
+String _$invoiceRemindersHash() => r'308d2754d4fd20612e6a98fc81cc5b75b772a35e';
 
 /// Whether this workspace can SEND an e-invoice (0073) — the affordance
 /// only shows when the owner has configured a platform and the function is
@@ -522,7 +522,7 @@ final class EInvoiceGatewayProvider
   }
 }
 
-String _$eInvoiceGatewayHash() => r'8d5dbfd08be515414e765feaaf2f9a7a77f3d45d';
+String _$eInvoiceGatewayHash() => r'798ec8f0c69dae6531dffcfe2432a4d65cc025e6';
 
 /// The owner-visible state of the platform credentials (0071): non-secret
 /// fields plus the NAMES of the secrets that are set.
@@ -571,7 +571,7 @@ final class EInvoiceStatusProvider
   }
 }
 
-String _$eInvoiceStatusHash() => r'90f665e0e32f0a864bd75645548816a3328275a5';
+String _$eInvoiceStatusHash() => r'd86a0707030e348687f7ac2718d3ee489850c774';
 
 /// invoiceId → its latest transmission (0071), for the detail sheet's
 /// "sent on / accepted by" line.
@@ -621,4 +621,4 @@ final class InvoiceTransmissionsProvider
 }
 
 String _$invoiceTransmissionsHash() =>
-    r'cb49a719cc741aa5f06e99e0c649d4f28f1bf8ea';
+    r'1a358518afa4f20db4f3f92ee2c86425bd35f876';

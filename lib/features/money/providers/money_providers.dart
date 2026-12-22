@@ -49,21 +49,21 @@ bool sellerIsAssociation(Ref ref) => InvoiceLegal.fromJson(
 /// #925 — every number series of the active workspace, one per journal.
 @riverpod
 Future<List<NumberSequence>> numberSequences(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return ref.read(documentNumberingProvider).fetchNumberSequences(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return ref.read(documentNumberingProvider).fetchNumberSequences(workspaceId);
 }
 
 /// #934 — the workspace's status over a range of months.
 @riverpod
 Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) {
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) {
     throw const CurrencyUnavailable('workspace status');
   }
   final status = await ref
       .read(billingRulesRepositoryProvider)
-      .fetchWorkspaceStatus(workspace.id, from, to);
+      .fetchWorkspaceStatus(workspaceId, from, to);
   if (!status.hasUnnamedMember) return status;
   // #4864 -- a member the status leaves unnamed is named as the member lists name them.
   return status.namedFrom(await ref.read(memberNamesProvider.future));
@@ -72,9 +72,9 @@ Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
 /// #934 — the remembered repartition rule.
 @Riverpod(retry: noPolicyRetry)
 Future<RepartitionRule> repartitionRule(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const RepartitionRule();
-  return ref.read(billingRulesRepositoryProvider).fetchRepartitionRule(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const RepartitionRule();
+  return ref.read(billingRulesRepositoryProvider).fetchRepartitionRule(workspaceId);
 }
 
 /// member id -> name, for the lists that name a member (the To-pay claims).

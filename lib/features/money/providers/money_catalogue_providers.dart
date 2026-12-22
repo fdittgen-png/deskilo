@@ -22,19 +22,19 @@ Future<List<FeeBand>> feeBands(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(commercialTermsProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchFeeBands(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchFeeBands(workspaceId);
 }
 
 /// Offered subscription levels of the current workspace (#128).
 @Riverpod(keepAlive: true)
 Future<SubscriptionLevels> subscriptionLevels(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const SubscriptionLevels();
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const SubscriptionLevels();
   return ref
       .watch(commercialTermsProvider)
-      .fetchSubscriptionLevels(workspace.id);
+      .fetchSubscriptionLevels(workspaceId);
 }
 
 /// Active consumable services of the current workspace (#123).
@@ -43,19 +43,19 @@ Future<List<ServiceItem>> services(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(commercialTermsProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchServices(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchServices(workspaceId);
 }
 
 /// Every service incl. deactivated ones — the owner's catalog editor (#123).
 @riverpod
 Future<List<ServiceItem>> allServices(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return ref
       .watch(commercialTermsProvider)
-      .fetchServices(workspace.id, includeInactive: true);
+      .fetchServices(workspaceId, includeInactive: true);
 }
 
 /// Active day packages of the current workspace — the member buy sheet
@@ -65,19 +65,19 @@ Future<List<Package>> packages(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(commercialTermsProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchPackages(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchPackages(workspaceId);
 }
 
 /// Every package incl. deactivated ones — the owner's package editor.
 @riverpod
 Future<List<Package>> allPackages(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return ref
       .watch(commercialTermsProvider)
-      .fetchPackages(workspace.id, includeInactive: true);
+      .fetchPackages(workspaceId, includeInactive: true);
 }
 
 /// The workspace's VAT rates (0072). Member-readable: the rate is on the
@@ -90,9 +90,9 @@ Future<List<VatRate>> vatRates(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(taxReportingRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchVatRates(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchVatRates(workspaceId);
 }
 
 /// #4658 -- the rates in force: what is counted and what tells a business it has a rate. [vatRatesProvider] keeps every

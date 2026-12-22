@@ -14,16 +14,16 @@ part 'member_term_providers.g.dart';
 Future<List<MemberTermChange>> memberTermChanges(Ref ref) async {
   // the repository is watched before the gap (#1218)
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchMemberTermChanges(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchMemberTermChanges(workspaceId);
 }
 
 @riverpod
 Future<Map<String, Set<DateTime>>> memberInvoicedMonths(Ref ref) async {
   // the repository is watched before the gap (#1218)
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  return repository.fetchInvoicedMonths(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  return repository.fetchInvoicedMonths(workspaceId);
 }

@@ -194,7 +194,7 @@ final class LexiconProvider
   }
 }
 
-String _$lexiconHash() => r'5974dd4ea3c1d3d39e53969807af999a7ebe5fc3';
+String _$lexiconHash() => r'f8bdfdbf37481aa5a8bb144ab9c1ac85c3d1283c';
 
 /// #1289 — the active workspace's brand seed (opaque ARGB), or null for
 /// the product's own palette: null while the flag is off, while nothing

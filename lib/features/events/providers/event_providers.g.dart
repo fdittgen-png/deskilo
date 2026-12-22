@@ -95,7 +95,7 @@ final class EventsProvider
   }
 }
 
-String _$eventsHash() => r'c078e3942f8ad90add4eb474ef2af3b56f7c4531';
+String _$eventsHash() => r'a81f417c449b3ccf0a9c0398ce678c007dbfe7e9';
 
 /// Per-validator audit trail for the visible feed, keyed by event id
 /// (#130). Derived from [events], so invalidating the feed refreshes it.
@@ -144,7 +144,7 @@ final class EventDecisionsProvider
   }
 }
 
-String _$eventDecisionsHash() => r'256d25ff3f4674ba3b9aa42802778c2c539bb453';
+String _$eventDecisionsHash() => r'e27e0294cf113803cea1f35182a50dae0f5ae097';
 
 /// #841 — the ordered decision trail of ONE event, by id, for the
 /// document that raised it. The feed only carries the newest hundred
@@ -214,7 +214,7 @@ final class EventTrailProvider
   }
 }
 
-String _$eventTrailHash() => r'aeb6055c2bf8341d85ed0c8952ea185939a42661';
+String _$eventTrailHash() => r'07da7cc500016dae45695967c9875737fa47ca94';
 
 /// #841 — the ordered decision trail of ONE event, by id, for the
 /// document that raised it. The feed only carries the newest hundred
@@ -289,7 +289,7 @@ final class ValidationPoliciesProvider
 }
 
 String _$validationPoliciesHash() =>
-    r'395039d560265a29db87bae9c56a16b3924f41c8';
+    r'efc30b67f3c9f6a18424cb234d373acb53630990';
 
 /// The pending events awaiting MY decision — the bell badge, the
 /// app-icon badge and the notification mirror (#432) all derive from

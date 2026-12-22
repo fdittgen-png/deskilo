@@ -14,13 +14,13 @@ part 'usage_providers.g.dart';
 /// and narrowing to one person (#833) is not offered.
 @riverpod
 Future<UsageRead> usageRead(Ref ref, String period) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null || period.isEmpty) return const UsageRead(records: []);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null || period.isEmpty) return const UsageRead(records: []);
   return traced(
     'money',
     'usage read',
     () => ref.read(memberAccountQueriesProvider).readUsageRecords(
-          workspaceId: workspace.id,
+          workspaceId: workspaceId,
           period: period,
         ),
   );

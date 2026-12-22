@@ -18,9 +18,9 @@ part 'workspace_directory_providers.g.dart';
 /// The document library (#500) — RLS trims rows to the caller's role.
 @riverpod
 Future<List<WorkspaceDocument>> workspaceDocuments(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return ref.read(workspaceRepositoryProvider).fetchDocuments(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return ref.read(workspaceRepositoryProvider).fetchDocuments(workspaceId);
 }
 
 /// #945 — the workspace's sites, default first.
@@ -28,9 +28,9 @@ Future<List<WorkspaceDocument>> workspaceDocuments(Ref ref) async {
 Future<List<Site>> sites(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchSites(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchSites(workspaceId);
 }
 
 /// #974 — the sites of one workspace the person belongs to, for the

@@ -18,6 +18,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -80,13 +81,13 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
   }
 
   RepartitionRule _effectiveRule() =>
-      _rule ?? ref.read(repartitionRuleProvider).value ?? const RepartitionRule(); // empty-ok: the steps that use the rule wait for it (build)
+      _rule ?? ref.read(repartitionRuleProvider).settled ?? const RepartitionRule(); // empty-ok: the steps that use the rule wait for it (build)
 
   List<RepartitionMember> _pool() {
     final rule = _effectiveRule();
     // Read only once the members answered (the steps wait for them).
-    final members = ref.read(workspaceMembersProvider).value ?? const []; // empty-ok: the steps that split wait for the members (build)
-    final names = ref.read(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
+    final members = ref.read(workspaceMembersProvider).settled ?? const []; // empty-ok: the steps that split wait for the members (build)
+    final names = ref.read(memberNamesProvider).settled ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
     return [
       for (final m in members)
         if (m.status == MemberStatus.active && !m.isKiosk && !rule.excluded.contains(m.id))
@@ -178,7 +179,7 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     final membersRead = ref.watch(workspaceMembersProvider);
     ref.watch(memberNamesProvider);
     final ruleRead = ref.watch(repartitionRuleProvider);
-    final standIn = ReadsAnswer.of([membersRead, ruleRead]).standIn(
+    final standIn = ReadsAnswer.settled([membersRead, ruleRead]).standIn(
       onRetry: () => ref
         ..invalidate(workspaceMembersProvider)
         ..invalidate(repartitionRuleProvider),

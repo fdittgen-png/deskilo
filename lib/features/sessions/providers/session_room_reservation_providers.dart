@@ -38,7 +38,7 @@ typedef RoomHoldDays = ({String workspaceId, DateTime from, DateTime to});
 /// The rooms held on those days, from midnight to midnight on the business's clock, in the order they start. Read also
 /// while the feature is off: what is reserved then still takes its room and can still be cancelled.
 final sessionRoomHoldsProvider = FutureProvider.autoDispose.family<List<RoomHold>, RoomHoldDays>((ref, days) async {
-  final calendar = (await ref.watch(workspaceContextProvider.future))?.calendar;
+  final calendar = await ref.watch(workspaceContextProvider.selectAsync((c) => c?.calendar));
   DateTime midnight(DateTime d) => calendar?.at(d.year, d.month, d.day) ?? DateTime(d.year, d.month, d.day);
   final holds = await ref
       .watch(sessionRoomReservationPortProvider)

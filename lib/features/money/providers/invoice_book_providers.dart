@@ -23,9 +23,9 @@ part 'invoice_book_providers.g.dart';
 @Riverpod(keepAlive: true)
 Future<List<Invoice>> invoices(Ref ref) async {
   final queries = ref.watch(invoiceQueriesProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return queries.fetchInvoices(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return queries.fetchInvoices(workspaceId);
 }
 
 /// Invoice-PDF template of the active workspace (#454); empty while no
@@ -33,32 +33,32 @@ Future<List<Invoice>> invoices(Ref ref) async {
 /// invoicePdfTemplate feature flag at the call site.
 @Riverpod(keepAlive: true, retry: noPolicyRetry)
 Future<InvoicePdfTemplate> invoicePdfTemplate(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return InvoicePdfTemplate.empty;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return InvoicePdfTemplate.empty;
   return ref
       .watch(reportTemplateRepositoryProvider)
-      .fetchInvoicePdfTemplate(workspace.id);
+      .fetchInvoicePdfTemplate(workspaceId);
 }
 
 /// The workspace's report-image library (#488) — the names templates
 /// can reference with `![name]`.
 @riverpod
 Future<List<String>> reportImages(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return ref
       .read(reportTemplateRepositoryProvider)
-      .listReportImages(workspace.id);
+      .listReportImages(workspaceId);
 }
 
 /// One library image's bytes, cached per name (#488).
 @Riverpod(keepAlive: true)
 Future<Uint8List?> reportImageBytes(Ref ref, String name) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return null;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return null;
   return ref
       .read(reportTemplateRepositoryProvider)
-      .fetchReportImage(workspace.id, name);
+      .fetchReportImage(workspaceId, name);
 }
 
 /// Dunning policy of the active workspace (#472); defaults while none
@@ -82,12 +82,12 @@ Future<DunningRules> dunningRules(Ref ref) async {
           return null;
         },
       );
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  final workspaceId = await currentWorkspaceId(ref);
   // #3742 — no workspace, no business whose rules these would replace.
-  if (workspace == null) return DunningRules.defaults;
+  if (workspaceId == null) return DunningRules.defaults;
   final rules = await ref
       .watch(dunningRepositoryProvider)
-      .fetchDunningRules(workspace.id);
+      .fetchDunningRules(workspaceId);
   return rules.withSettings(await settings);
 }
 
@@ -98,25 +98,25 @@ Future<BillingRules> billingRules(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(billingRulesRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return BillingRules.defaults;
-  return repository.fetchBillingRules(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return BillingRules.defaults;
+  return repository.fetchBillingRules(workspaceId);
 }
 
 /// #1913 — invoiceId → reason of its active dunning hold.
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> dunningHolds(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  return ref.read(dunningRepositoryProvider).fetchDunningHolds(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  return ref.read(dunningRepositoryProvider).fetchDunningHolds(workspaceId);
 }
 
 /// invoiceId → its payment match (0067) — the invoice lifecycle state.
 @Riverpod(keepAlive: true)
 Future<Map<String, InvoiceMatch>> invoiceMatches(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  return ref.read(invoiceQueriesProvider).fetchInvoiceMatches(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  return ref.read(invoiceQueriesProvider).fetchInvoiceMatches(workspaceId);
 }
 
 /// invoiceId → reminder count + last instant (0066), for the archive
@@ -125,9 +125,9 @@ Future<Map<String, InvoiceMatch>> invoiceMatches(Ref ref) async {
 Future<Map<String, ({int count, DateTime last})>> invoiceReminders(
   Ref ref,
 ) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  return ref.read(invoiceQueriesProvider).fetchInvoiceReminders(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  return ref.read(invoiceQueriesProvider).fetchInvoiceReminders(workspaceId);
 }
 
 /// Whether this workspace can SEND an e-invoice (0073) — the affordance
@@ -135,33 +135,33 @@ Future<Map<String, ({int count, DateTime last})>> invoiceReminders(
 /// deployed.
 @Riverpod(keepAlive: true)
 Future<EInvoiceGatewayConfig> eInvoiceGateway(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return EInvoiceGatewayConfig.notConfigured;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return EInvoiceGatewayConfig.notConfigured;
   return ref
       .read(eInvoiceTransmissionsProvider)
-      .fetchEInvoiceGateway(workspace.id);
+      .fetchEInvoiceGateway(workspaceId);
 }
 
 /// The owner-visible state of the platform credentials (0071): non-secret
 /// fields plus the NAMES of the secrets that are set.
 @riverpod
 Future<EInvoiceProviderStatus> eInvoiceStatus(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) {
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) {
     return const EInvoiceProviderStatus(configured: false);
   }
   return ref
       .read(eInvoiceTransmissionsProvider)
-      .fetchEInvoiceStatus(workspace.id);
+      .fetchEInvoiceStatus(workspaceId);
 }
 
 /// invoiceId → its latest transmission (0071), for the detail sheet's
 /// "sent on / accepted by" line.
 @Riverpod(keepAlive: true)
 Future<Map<String, InvoiceTransmission>> invoiceTransmissions(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   return ref
       .read(eInvoiceTransmissionsProvider)
-      .fetchInvoiceTransmissions(workspace.id);
+      .fetchInvoiceTransmissions(workspaceId);
 }

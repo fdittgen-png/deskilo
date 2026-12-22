@@ -425,7 +425,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     // #4649 -- loading, a failed read with Try again, and no business are three pictures, never one spinner
-    final standIn = readsStandIn(ref, [currentWorkspaceProvider]);
+    final standIn = readsStandIn(ref, [currentWorkspaceProvider], settled: true);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     if (standIn != null || workspace == null) {
       return Scaffold(

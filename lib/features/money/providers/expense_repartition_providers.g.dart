@@ -53,4 +53,4 @@ final class ExpenseRepartitionsProvider
 }
 
 String _$expenseRepartitionsHash() =>
-    r'8b96f1fe893cb9bce28cc5200836c4e722cbc565';
+    r'e51ac7ae050d4f235e2abb38bced6a739d2c2c2c';

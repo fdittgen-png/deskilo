@@ -179,7 +179,7 @@ final class PrivacyNoticesProvider
   }
 }
 
-String _$privacyNoticesHash() => r'32637ae038ef722cd5e00c28c138ad592137d41a';
+String _$privacyNoticesHash() => r'd4ac8ac8f48d0d013d03661d5a8b20c91870268d';
 
 /// #1915 — my rights requests, newest first.
 
