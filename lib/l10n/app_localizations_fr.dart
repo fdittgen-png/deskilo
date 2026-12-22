@@ -28229,6 +28229,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpOpRefund => 'Rembourser une facture';
 
   @override
+  String get mcpOpRequestToJoinSession =>
+      'Envoyer votre demande pour participer à un cours';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Demander la suppression d\'une réservation commencée';
 
@@ -28293,6 +28297,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Modifier vos réservations';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Retirer votre demande de participation à un cours';
 
   @override
   String get mcpOverviewTitle => 'Autres bases de données connectées';
