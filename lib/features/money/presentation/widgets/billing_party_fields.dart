@@ -98,7 +98,7 @@ class BillingPartyFields {
 
   /// The field that shows a problem [validateBillingParty] reports under [key]: a missing name, of a company or of a
   /// person, stands under the company, which every form asks for.
-  static String _fieldOf(String key) => key == 'company' ? PartyFields.name : key;
+  static String _fieldOf(String key) => key == billingPartyNameProblem ? PartyFields.name : key;
 
   /// The fields, in the order the customer form asks them; [refresh] redraws the form after a choice. With
   /// [lookupWorkspaceId], the EU VAT register is offered for that business.

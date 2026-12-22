@@ -75,8 +75,7 @@ class _World {
   /// Opens the form of a new customer.
   Future<void> newCustomer(WidgetTester tester, {Locale? locale}) async {
     await pump(tester, const BillingCustomersScreen(), locale: locale);
-    await tester.tap(_keyed('billing-customer-add'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('billing-customer-add'));
   }
 
   /// Opens the form of a new supplier.
@@ -88,18 +87,21 @@ class _World {
       ),
       locale: locale,
     );
-    await tester.tap(_keyed('supplier-add'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('supplier-add'));
   }
 }
 
 /// Asks the register for [number] from the open form, whose button is keyed [button].
 Future<void> _findByNumber(WidgetTester tester, String button, String number) async {
   await tester.ensureVisible(_keyed(button));
-  await tester.tap(_keyed(button));
-  await tester.pumpAndSettle();
+  await _tap(tester, _keyed(button));
   await tester.enterText(_keyed('supplier-lookup-identifier'), number);
-  await tester.tap(_keyed('supplier-lookup-find'));
+  await _tap(tester, _keyed('supplier-lookup-find'));
+}
+
+/// Taps what [target] finds and waits until the screen rests.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
 
@@ -137,22 +139,18 @@ void main() {
   testWidgets('both require the name, and save with nothing but it', (tester) async {
     final world = _World();
     await world.newCustomer(tester);
-    await tester.tap(_keyed('billing-customer-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('billing-customer-save'));
     expect(world.customers.calls, isNot(contains('create')));
     await tester.enterText(_keyed('billing-customer-company'), 'Atelier Lumi');
-    await tester.tap(_keyed('billing-customer-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('billing-customer-save'));
     expect(world.customers.calls, contains('create'));
 
     await tester.pumpWidget(const SizedBox.shrink());
     await world.newSupplier(tester);
-    await tester.tap(_keyed('supplier-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('supplier-save'));
     expect(world.suppliers.suppliers, isEmpty);
     await tester.enterText(_keyed('supplier-name'), 'Papeterie du Port');
-    await tester.tap(_keyed('supplier-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('supplier-save'));
     expect(world.suppliers.suppliers.single.countryCode, 'FR');
   });
 
@@ -163,10 +161,8 @@ void main() {
       const BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDraft(company: 'Atelier Lumi')),
     );
     await world.pump(tester, const BillingCustomersScreen());
-    await tester.tap(find.text('Atelier Lumi'));
-    await tester.pumpAndSettle();
-    await tester.tap(_keyed('billing-customer-edit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Atelier Lumi'));
+    await _tap(tester, _keyed('billing-customer-edit'));
     expect(_text(tester, 'billing-customer-country'), '');
   });
 
@@ -183,8 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Edited by you'), findsOneWidget);
     await tester.ensureVisible(_keyed('billing-customer-save'));
-    await tester.tap(_keyed('billing-customer-save'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _keyed('billing-customer-save'));
     expect(world.customers.calls, contains('create'));
     expect(find.text('Atelier des Arceaux SAS'), findsOneWidget);
   });

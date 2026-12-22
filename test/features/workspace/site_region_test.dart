@@ -47,13 +47,18 @@ Future<List<SiteEditResult?>> _open(WidgetTester tester, Site? site, {Size size 
       ),
     ),
   );
-  await tester.tap(find.text('open'));
-  await tester.pumpAndSettle();
+  await _tap(tester, find.text('open'));
   return results;
 }
 
 final _save = find.byKey(const ValueKey('site-save'));
 const _missing = 'An address in this country needs its region.';
+
+/// Taps what [target] finds and waits until the screen rests.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   test('a site reads its region and prints it where its country places it', () {
@@ -74,8 +79,7 @@ void main() {
   ) async {
     final results = await _open(tester, _brera);
     expect(find.text('Province'), findsOneWidget);
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(results.single?.draft.subdivision, '');
   });
 
@@ -92,13 +96,10 @@ void main() {
     expect(results, isEmpty);
     expect(find.text(_missing), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('site-region')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('site-region')));
     // The first province by name, so the open list shows it.
-    await tester.tap(find.text('Agrigento').last);
-    await tester.pumpAndSettle();
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Agrigento').last);
+    await _tap(tester, _save);
     expect(results.single?.draft.subdivision, 'AG');
     expect(results.single?.draft.street, 'Via Brera 9');
   });
@@ -107,14 +108,12 @@ void main() {
   testWidgets('a country outside the catalogue is refused when saved, a stored one is kept', (tester) async {
     final results = await _open(tester, _brera.copyWith(countryCode: 'ZZ'));
     expect(find.byKey(const ValueKey('site-country')), findsOneWidget);
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(results.single?.draft.countryCode, 'ZZ', reason: 'unchanged: it saves as it was');
 
     final again = await _open(tester, _brera);
     await tester.enterText(find.byKey(const ValueKey('site-country')), 'QQ');
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(again, isEmpty);
     expect(find.text('This is not a valid entry. Pick one from the list.'), findsOneWidget);
   });
@@ -132,8 +131,7 @@ void main() {
     expect(labels.take(6), ['VAT number', 'Site name', 'Street and number', 'Postal code', 'City', 'Country']);
     expect(find.byKey(const ValueKey('site-delete')), findsNothing, reason: 'there is nothing to delete yet');
 
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(results, isEmpty);
     expect(find.text('A site needs a name.'), findsOneWidget);
 
@@ -141,8 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('A site needs a name.'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('site-vat')), 'IT01234567890');
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     final draft = results.single?.draft;
     expect((draft?.name, draft?.vatId, draft?.countryCode), ('Annexe', 'IT01234567890', 'IT'));
   });
@@ -158,8 +155,7 @@ void main() {
     ));
     expect(find.byKey(const ValueKey('site-vat')), findsNothing);
     expect(find.byKey(const ValueKey('site-exemption')), findsNothing);
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(results.single?.draft.vatId, 'IT01234567890', reason: 'what is stored stays');
   });
 
