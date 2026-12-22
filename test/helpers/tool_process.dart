@@ -60,8 +60,10 @@ String _program(String tool) {
 String _compiled(String source) {
   final folder = Directory('${Directory.systemTemp.path}/deskilo_test_tools')
     ..createSync(recursive: true);
-  // Snapshots of processes long gone; one still in use is minutes old.
-  final old = DateTime.now().subtract(const Duration(hours: 3));
+  // Snapshots of processes long gone; one still in use is minutes old. The age
+  // is counted from a file written now: the clock that dated the others.
+  final stamp = File('${folder.path}/$pid.stamp')..writeAsStringSync('');
+  final old = stamp.lastModifiedSync().subtract(const Duration(hours: 3));
   for (final f in folder.listSync().whereType<File>()) {
     try {
       if (f.lastModifiedSync().isBefore(old)) f.deleteSync();
