@@ -49,7 +49,30 @@ Widget _person(PersonalInfo initial, {ValueChanged<PersonalInfo>? onSave}) => Si
   child: PersonalInfoForm(initial: initial, managed: true, onSave: (info) async => onSave?.call(info)),
 );
 
-const _newSite = SiteEditDialog(site: null, workspaceId: 'ws-1', workspaceCountry: 'FR');
+/// Opens the form of [site], or of a new one of a business in France; what it closes with goes to [onDone].
+Future<void> _openSite(
+  WidgetTester tester, {
+  Site? site,
+  Locale locale = const Locale('en'),
+  ValueChanged<SiteEditResult?>? onDone,
+}) async {
+  const home = (street: '', postalCode: '', city: '', country: 'FR', subdivision: '');
+  await _pump(
+    tester,
+    Builder(
+      builder: (context) => TextButton(
+        onPressed: () async {
+          final result = await showSiteForm(context, site: site, workspaceId: 'ws-1', home: home);
+          onDone?.call(result);
+        },
+        child: const Text('open'),
+      ),
+    ),
+    locale: locale,
+  );
+  await tester.tap(find.text('open'));
+  await tester.pumpAndSettle();
+}
 
 /// The widget keyed [key].
 Finder _keyed(String key) => find.byKey(ValueKey(key));
@@ -98,7 +121,7 @@ void main() {
     });
 
     testWidgets('a site: the field below the country stays while "$name" is typed', (tester) async {
-      await _pump(tester, _newSite);
+      await _openSite(tester);
       await _typeAndWatch(tester, 'site', name, _keyed('site-legal'));
     });
 
@@ -117,7 +140,7 @@ void main() {
     });
 
     testWidgets('nor in the narrow form of a site, in ${locale.languageCode}', (tester) async {
-      await _pump(tester, _newSite, locale: locale);
+      await _openSite(tester, locale: locale);
       await _typeAndWatch(tester, 'site', 'Fxq', _keyed('site-legal'));
     });
   }
@@ -195,20 +218,7 @@ void main() {
   testWidgets('a site saved while the country has the focus is sent without the old region', (tester) async {
     SiteEditResult? saved;
     const site = Site(id: 's1', workspaceId: 'ws-1', name: 'Brera', city: 'Milano', countryCode: 'IT', subdivision: 'MI');
-    await _pump(
-      tester,
-      Builder(
-        builder: (context) => TextButton(
-          onPressed: () async => saved = await showDialog<SiteEditResult>(
-            context: context,
-            builder: (_) => const SiteEditDialog(site: site, workspaceId: 'ws-1', workspaceCountry: 'IT'),
-          ),
-          child: const Text('open'),
-        ),
-      ),
-    );
-    await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
+    await _openSite(tester, site: site, onDone: (result) => saved = result);
     await _type(tester, 'site-country', 'fr');
     await tester.tap(_keyed('site-save'));
     await tester.pumpAndSettle();
