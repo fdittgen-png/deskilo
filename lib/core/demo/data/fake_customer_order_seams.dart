@@ -18,6 +18,8 @@ typedef DemoQuoteForOrder = ({
   String customerReference,
   String notes,
   String? termsProfileId,
+  // the day the accepted revision is wanted by, which the order takes unless it is past
+  DateTime? wantedOn,
 });
 
 /// What the Demo's orders ask of the space's billing customers for a customer met once: the order makes it, edits it

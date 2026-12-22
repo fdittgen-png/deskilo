@@ -5,6 +5,7 @@
 // order's day replacing the lines' while it is set; a line's day before the order's date is refused; an order with
 // goods left past their day is late. The rows keep the days (fake_customer_order_rows.dart); the order's view reads
 // them through demoLineDates.
+import 'demo_document_dates.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_rows.dart';
 
@@ -14,12 +15,9 @@ const demoOrderShipKey = '';
 /// [lines] as a save stores them under the order's day [wanted]: each line takes it while it is set. A line's day
 /// before [from], the order's date, is refused as the server refuses it (`line_<n>_requested_on`).
 List<StandaloneLine> demoLinesDated(List<StandaloneLine> lines, DateTime? wanted, DateTime from) {
-  final dated = [for (final l in lines) l.withRequestedOn(wanted ?? l.requestedOn)];
-  final late = [
-    for (final (i, l) in dated.indexed)
-      if (l.requestedOn case final day? when day.isBefore(from)) 'line_${i + 1}_requested_on',
-  ];
-  if (late.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: late);
+  final dated = demoLinesUnderDay(lines, wanted);
+  final early = demoLinesTooEarly(dated, from);
+  if (early.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: early);
   return dated;
 }
 

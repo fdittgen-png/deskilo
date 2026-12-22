@@ -211,6 +211,8 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _engagementOverlap => l10n.refusalSessionEngagementOverlap,
   _engagementLink => l10n.refusalSessionEngagementLink,
   _engagementDates => l10n.refusalSessionEngagementDates,
+  _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
+  _engagementFrozen => l10n.refusalSessionEngagementFrozen,
   _ => l10n.refusalSessionRule,
 };
 
@@ -258,3 +260,6 @@ const _supplierElsewhere = 'supplier_elsewhere';
 const _engagementOverlap = 'engagement_overlap';
 const _engagementLink = 'engagement_link';
 const _engagementDates = 'engagement_dates';
+// and a session's engagement: one ended by its day or of another practitioner, or a completed session's changed
+const _engagementNotInForce = 'engagement_not_in_force';
+const _engagementFrozen = 'engagement_frozen';

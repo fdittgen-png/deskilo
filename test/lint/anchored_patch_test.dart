@@ -29,13 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1263 restates standalone_invoice_issue_core (1126, patched by 1212 and 1217) and invoice_credit_note_whole_core
-  // (1186, patched by 1217) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed
-  // schema), which carry those patches (one issuer country, the tax rules of the event's own day); against them the
-  // change is the issuer's name when the acting record has no profile: the business's (4 lines each). pgTAP 814 runs
-  // both, for a guest and for a member.
-  'standalone_invoice_issue_core@1263',
-  'invoice_credit_note_whole_core@1263',
+  // 1261 restates save_customer_order_draft_v1 (1253, patched by 1256 and 1258) from its snapshot (supabase/schema/
+  // functions, pg_get_functiondef of the replayed schema), which carries both patches (the line origins, the line
+  // days); against it the change is the answer naming the draft's currency (3 lines). pgTAP 857 runs it; 850, 851,
+  // 853 and 878 keep their answers.
+  'save_customer_order_draft_v1@1261',
   // 1258 restates customer_order_json (1243, patched by 1248 and 1256) from its snapshot (supabase/schema/functions,
   // pg_get_functiondef of the replayed schema), which carries both patches (the payment, the line origins); against it
   // the change is the line days of each revision (1 line) and the order's ship day, its version and whether it is late

@@ -45,6 +45,14 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
+  // the sessions waiting for their engagement, over the same engagements the practitioners' sheets change
+  sessionEngagementPortProvider.overrideWith(
+    (ref) => InMemorySessionEngagements(
+      engagements: ref.watch(practitionerEngagementReaderProvider),
+      sessions: demoEngagementSessions(demoDateOf(money(ref).clock())),
+      now: money(ref).clock,
+    ),
+  ),
   sessionResourceRepositoryProvider.overrideWith(
     (ref) => InMemorySessionResources(
       rooms: demoSessionRooms,
