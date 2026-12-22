@@ -9,7 +9,6 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
-import '../../../features/money/domain/sales_policy.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_document_dates.dart';

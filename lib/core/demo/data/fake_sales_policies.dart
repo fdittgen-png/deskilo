@@ -5,8 +5,8 @@
 // customers sets it. A refusal carries the server's code.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/sales_policy.dart';
 import '../../codes/dk_code.dart';
+import 'demo_orders_domain.dart';
 
 /// The partial delivery policies of the Demo's businesses.
 class FakeSalesPolicyRepository implements SalesPolicyRepository {
