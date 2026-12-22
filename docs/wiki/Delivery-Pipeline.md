@@ -1,25 +1,29 @@
 # Delivery pipeline: Lead, lanes and batches
 
-This page is the operating manual for how DesKilo's parallel development sessions turn issues into merged, published changes. It is written so that any session, the Lead or a lane, can be restarted at any time and carry on without loss. It describes the process as run since 6 December 2026. The general method behind it is in [AI project architecture](AI-Project-Architecture); the required checks are in [CI and automation](CI-and-Automation).
+This page is the operating manual for how DesKilo's parallel development sessions turn issues into merged, published changes. It is written so that any session, the Lead or a lane, can be restarted at any time and carry on without loss. It describes the process as run since 22 December 2026. The general method behind it is in [AI project architecture](AI-Project-Architecture); the required checks are in [CI and automation](CI-and-Automation).
 
 ## The roles
 
 | Role | Who | Owns |
 |---|---|---|
 | **Owner** | the project's human owner | Priorities, desk walks (lists of issues found by using the app), product decisions that change meaning, destructive database changes, production deploys, board flashing. |
-| **Lead** | one coordinating session | The queue (which lane does what, fixes before features), migration numbers, integrating READYs into the int branch, routing every red to its owner, the post-publish smoke test with a UX review, dev edge-function deploys after a merge, and design decisions the owner delegated. |
-| **Lanes** | three implementing sessions, each owning areas | One item at a time in its own worktree: code, tests, docs, Demo, setup; the quick checks and touched tests; a READY line to the Lead. |
+| **Coordinator** | one session | Which lane does what (fixes before features), every question a lane has, design decisions the owner delegated, an item that turned red twice, and the efficiency of the whole process, the checks included. |
+| **Lead** | one session | The machinery: the merge queue, the batches, routing every red to its owner, dev edge-function deploys after a merge, the smoke test of the published app. |
+| **Lanes** | three implementing sessions, each owning areas | Up to two items side by side, each in its own worktree: code, tests, docs, Demo, setup; one check; one READY push. |
 
-The Lead decides design questions within the owner's delegation and records each decision on its issue. Only decisions that change what the product means, or that destroy data, go to the owner.
+The Coordinator decides design questions within the owner's delegation and records each decision on its issue. Only decisions that change what the product means, or that destroy data, go to the owner.
 
 ## The flow
 
 ```mermaid
 flowchart LR
   I["Issue in a lane's queue"] --> W["Lane worktree: code + tests + docs"]
-  W --> Q["Quick checks, then touched tests"]
-  Q --> R["READY sha to the Lead"]
-  R --> N["Lead integrates into the newest int/v3-rN"]
+  W --> Q["One check: local or preview"]
+  Q --> R["READY push"]
+  R -->|"no migration, not wide"| N["Merged into the newest int/v3-rN"]
+  R -->|"migration or wide"| T["Merge run on int + item"]
+  T -->|green| N
+  T -->|red| W
   N --> P["Autopilot: batch PR, CI"]
   P -->|green| M["Squash merge, migrations to dev, Pages publish"]
   P -->|red| F["Lead routes the red to its owner"]
@@ -30,29 +34,37 @@ flowchart LR
 
 ### 1. The queue
 
-- Fixes come before features. Desk-walk issues are split across the lanes by area within the hour, so no two lanes edit the same files.
-- When a lane finishes, it gets its next item from the Lead at once; a lane never waits idle. If its next item is blocked (a migration number, another lane's change to the same files), the Lead gives it an unblocked item in between.
+- The body of one queue issue is the only plan. Each package in it says which files and contracts it writes; two packages that write the same ones never run side by side.
+- Fixes come before features. An item is a whole issue or area, never a slice of one, unless a migration or a decision splits it.
+- When a lane finishes, it takes the next package at once; a lane never waits idle. If its item is blocked, it works on its second one.
 - An owner-confirmed design for a larger feature is split into steps; each step ships whole: server, app, setup, menu entry, Demo, guide in five languages.
 
 ### 2. A lane's item
 
 1. Work in an isolated worktree from the newest int branch.
-2. Before the touched tests queue for the shared test slot, run the **quick rule checks**, which take seconds:
-   - `dart analyze --fatal-infos` on the touched files;
-   - `dart run tool/code_health.dart` (check mode). Read its output for `NEW over`, `WORSE` and `replace the line`; an output that is only the build-hooks line means it did not run;
-   - the matching lint test alone: `migration_review_classes` for SQL, `layering` for imports, `demo_fakes` / `demo_seams` for the Demo, `form_patterns` / `form_gap` for forms.
-3. Run the touched tests through the guarded test runner. A change to `router.dart` or `route_policy.dart` also runs `test/ux` (the Demo walks), and a change to who may open a page runs every test that names that route.
-4. A migration runs its pgTAP and the schema-wide set rolled back on the dev project, with the int chain in front. Nothing is applied before merge.
-5. Merge the newest int **right before** sending READY, not each time it moves.
-6. Send a READY line: branch, sha, what it does, migration and pgTAP numbers, desktop layout, Closes/Refs.
+2. While working, run only the touched tests, through the test guard: up to five files at once, a longer list through `tests.sh`.
+3. A migration passes `sql_check.sh` (seconds, no database), then the database preview, whose contract, policies and function files go into the commit byte for byte. No session runs SQL on a hosted database.
+4. When the item is done and committed, run **one** check:
+   - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, about six minutes. It gets a merge run later, so it needs no lint preview. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
+   - every other item: `preview.sh`, one run in CI. Green merges without a merge run.
+5. A red answer names everything it found. Fix all of it, then ask once more.
+6. Merge the newest int **right before** the READY push, not each time it moves.
+7. READY is a push to `refs/ready/<branch>` with a note: what it does, the evidence (`CHECK GREEN <sha>` with the database preview's run id, or the lint preview's run id), Closes or Refs.
+
+What each command runs is in [CI and automation](CI-and-Automation#local-preparation-and-maintenance).
 
 ### 3. Migration numbers
 
-The Lead hands out migration and pgTAP numbers, contiguous in the order the items land in int. A lane writes `NNNN` and asks for its number right before READY. If two items race, the one that lands first takes the lower number and the other renames.
+A lane works with a provisional number. It claims the real one, the lowest free, in the same atomic push as READY (`refs/mig/<n>` beside `refs/ready/<branch>`). If the push is refused, another item took the number: take the next one and push again. The queue closes gaps when a lower number drops out.
 
-### 4. Integration
+### 4. Integration: the merge queue
 
-The Lead fast-forwards the newest `int/v3-rN` to the READY sha, or merges it when int has moved. "Newest" is the highest-numbered int branch: a batch PR may have opened since the lane started.
+A background script watches the READY refs and needs no session:
+
+- An item without a migration that is not wide merges into the newest `int/v3-rN` on its green preview.
+- Every other item gets a merge run on the tree of int plus the item. Items with migrations enter in number order. While the run of the next number goes on, up to three of its successors run together on top of it, so a row of green items lands at once.
+- Green merges and closes the item's issue. There is no review per item; an epic gets one review at its close.
+- "Newest" is the highest-numbered int branch: a batch PR may have opened since the lane started.
 
 ### 5. The batch pipeline: the autopilot
 
@@ -71,6 +83,8 @@ The batch gate before a PR is deliberately small: the generators, stale-base gua
 ### 6. A red
 
 - The Lead reads the failing job's log, finds the owning item and sends it to that lane as a priority. A red fix for the batch on GitHub takes the test slot before any next-batch run.
+- A red on int is reverted at once, unless its fix is minutes away. The item returns with its fix.
+- The second red on the same item goes to the Coordinator, who fixes it and then asks what would have caught it earlier: a cheaper check, a rule, a tool.
 - The fix is built on the batch's own int branch, pushed onto the PR head, and merged into the next int as well.
 - Before pushing a fix onto an open PR, the Lead runs analyze and code_health on it (about one minute).
 - A failure that predates the batch, such as a test that depends on dev's own data, gets its own issue and owner; it never blocks the batch silently.

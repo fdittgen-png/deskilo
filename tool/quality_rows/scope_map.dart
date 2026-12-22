@@ -28,9 +28,9 @@
 //             folder up that holds any (goldens), and is `full` when no test
 //             is found for it
 //
-// The gate shard always runs. `database` joins when the change classifier
-// (tool/ci_classify) requires the database job for these paths, read as a
-// pull request. An empty change list is `full`: nothing proves less.
+// The gate shard always runs. `database` and `topology` each join when the
+// change classifier (tool/ci_classify) requires those jobs for these paths,
+// read as a pull request. An empty change list is `full`: nothing proves less.
 import 'scope.dart';
 import 'shard_of.dart';
 
@@ -176,12 +176,12 @@ String? resolveUri(String from, String uri, {String package = 'deskilo'}) {
   return parts.join('/');
 }
 
-/// The scope of a change: [changed] paths against [index].
-/// [databaseRequired]: the change classifier's database verdict for them.
+/// The scope of a change: [changed] paths against [index]. [serverJobs] are the
+/// [serverScopeIds] whose jobs the change classifier requires for them.
 ({QualityScope scope, List<String> reasons}) scopeFor(
   List<String> changed,
   RepoIndex index, {
-  required bool databaseRequired,
+  required Set<String> serverJobs,
 }) {
   if (changed.isEmpty) {
     return (
@@ -201,13 +201,11 @@ String? resolveUri(String from, String uri, {String package = 'deskilo'}) {
     final reason = fullReason(path);
     if (reason == null) continue;
     return (
-      scope: QualityScope.parse(
-        [...scopeShardIds, if (databaseRequired) databaseScope].join(','),
-      ),
+      scope: QualityScope.parse([...scopeShardIds, ...serverJobs].join(',')),
       reasons: [reason],
     );
   }
-  final shards = <String>{...alwaysInScope};
+  final shards = <String>{...alwaysInScope, ...serverJobs};
   final reasons = <String>[];
   final reached = <String>{};
   for (final path in changed) {
@@ -247,7 +245,6 @@ String? resolveUri(String from, String uri, {String package = 'deskilo'}) {
       shards.add(shardOf(f));
     }
   }
-  if (databaseRequired) shards.add(databaseScope);
   final scope = QualityScope.parse(shards.join(','));
   return (scope: scope, reasons: reasons);
 }
