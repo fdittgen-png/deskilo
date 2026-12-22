@@ -359,7 +359,7 @@ Map<String, Object?> invoiceReportData(
               'amount': currency.formatMinor(c.taxCents),
             },
     ],
-    ...withDueTerms(strings, legalData, invoice.issuedAt, dueAt), // #5220
+    ...withDueTerms(strings, legalData, invoice, dueAt), // #5220
     if (national.isNotEmpty)
       'special_mentions': [
         '${legalData['special_mentions'] ?? ''}'.trim(),

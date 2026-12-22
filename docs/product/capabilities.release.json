@@ -2420,6 +2420,12 @@
       "capabilities": []
     },
     {
+      "key": "sessionRoomHire",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "sessionRoomReservations",
       "maturity": "beta",
       "lifecycle": "active",
