@@ -18,6 +18,12 @@ import 'seed/demo_space_seed.dart';
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
 
+/// How far before its end a rental's last day is looked up, as the server does.
+const Duration _lastInstant = Duration(seconds: 1);
+
+/// [_timezone] as the clock the days of a rental are counted on.
+tz.Location get _location => tz.timeZoneDatabase.locations[_timezone] ?? tz.UTC;
+
 /// Studio Brighton's rate cards, in pence: one price an hour for each room it hires out.
 final demoStudioRates = <PriceRuleLine>[
   for (final (room, price) in const [(demoTreatmentRoomId, 1800), (demoStudioARoomId, 3000)])
@@ -31,13 +37,52 @@ final demoStudioRates = <PriceRuleLine>[
 
 final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rentals');
 
+/// Refuses a place on a rented floor of [key]'s space that its lease does not allow; the days are the business's own.
+void Function(RentalPlace, DateTime, DateTime) _refusalsOf(DemoFixture fixture, DemoSpaceKey key) =>
+    (place, startsAt, endsAt) {
+      final plan = fixture.space(key).floorPlan;
+      final desk = switch (place.kind) {
+        RentalPlaceKind.seat => plan.seats.where((s) => s.id == place.id).firstOrNull?.deskId,
+        RentalPlaceKind.desk => place.id,
+        _ => null,
+      };
+      final office = place.kind == RentalPlaceKind.office
+          ? place.id
+          : plan.desks.where((d) => d.id == desk).firstOrNull?.officeId;
+      fixture.stores.at(key).figures.contracts.rooms.refuseCustomer(
+        levelId: place.kind == RentalPlaceKind.level
+            ? place.id
+            : plan.offices.where((o) => o.id == office).firstOrNull?.levelId,
+        officeId: office,
+        first: tz.TZDateTime.from(startsAt, _location),
+        // the last day is the one the last second falls on: an end at midnight belongs to the day before
+        last: tz.TZDateTime.from(endsAt.subtract(_lastInstant), _location),
+      );
+    };
+
 /// The rentals of [key]'s space in [fixture]'s session.
 FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
+      bool billed(String workspaceId, String customerId) => fixture.stores
+          .at(key)
+          .billingCustomers
+          .of(workspaceId)
+          .any((c) => c.subjectId == customerId && !c.archived);
       final rentals = key == DemoSpaceKey.home
-          ? _HomeRentals(fixture, book: bookings.rentPlace, location: tz.timeZoneDatabase.locations[_timezone])
-          : FakeSpaceRentalRepository(book: bookings.rentPlace, location: tz.timeZoneDatabase.locations[_timezone]);
+          ? _HomeRentals(
+              fixture,
+              book: bookings.rentPlace,
+              knowsCustomer: billed,
+              refuse: _refusalsOf(fixture, key),
+              location: _location,
+            )
+          : FakeSpaceRentalRepository(
+              book: bookings.rentPlace,
+              knowsCustomer: billed,
+              refuse: _refusalsOf(fixture, key),
+              location: _location,
+            );
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
           key.id,
@@ -60,7 +105,7 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
 
 /// Only the reference space has a mapped multi-floor rental business.
 class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalRepository {
-  _HomeRentals(this.fixture, {super.book, super.location}) {
+  _HomeRentals(this.fixture, {super.book, super.knowsCustomer, super.refuse, super.location}) {
     for (final level in fixture.floorPlan.levels) {
       if (level.workspaceId != demoFirstSpaceId || level.id == DemoSpace.firstFloor) continue;
       prices.add((

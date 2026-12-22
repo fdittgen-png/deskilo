@@ -8490,6 +8490,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'Diese Buchung ist ein vermieteter Raum: Die Miete gilt für diesen Platz, deshalb ändert sie das vermietende Unternehmen.';
 
@@ -50144,6 +50148,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Mietpreise';
 
   @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place liegt auf einer Etage, die Sie von jemand anderem mieten, und es ist kein aktiver Mietvertrag erfasst.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'Sie mieten diese Etage von jemand anderem: Vermieten Sie ihre Räume einzeln, nicht die ganze Etage.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Ihr Mietvertrag für $place endet am $date. Wählen Sie ein Ende bis zu diesem Tag.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Ihr Mietvertrag für $place deckt diese Vermietung nicht ab.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Ihr Mietvertrag für $place beginnt am $date. Wählen Sie einen Beginn ab diesem Tag.';
+  }
+
+  @override
   String get spaceRentalLength => 'Dauer';
 
   @override
@@ -50189,6 +50217,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.';
 
   @override
+  String get spaceRentalOwnFloor => 'Es ist unsere eigene Etage';
+
+  @override
   String get spaceRentalPerHalfDay => 'Pro Halbtag';
 
   @override
@@ -50208,10 +50239,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.';
 
   @override
+  String get spaceRentalRecordLease => 'Mietvertrag erfassen';
+
+  @override
   String get spaceRentalRemoveLine => 'Diesen Preis entfernen';
 
   @override
   String get spaceRentalRentOut => 'Vermieten';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Preis festlegen';
 
   @override
   String get spaceRentalTaken =>

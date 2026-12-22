@@ -8404,6 +8404,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.';
 
@@ -49629,6 +49633,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Rental prices';
 
   @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place stands on a floor you rent from someone else, and no active lease is recorded.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'You rent this floor from someone else: rent out its rooms one by one, not the whole floor.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Your lease of $place ends on $date. Choose an end on or before that day.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Your lease of $place does not cover this rental.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Your lease of $place starts on $date. Choose a start on or after that day.';
+  }
+
+  @override
   String get spaceRentalLength => 'Length';
 
   @override
@@ -49674,6 +49702,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Renting out spaces is switched off in this business.';
 
   @override
+  String get spaceRentalOwnFloor => 'It is our own floor';
+
+  @override
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
@@ -49693,10 +49724,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.';
 
   @override
+  String get spaceRentalRecordLease => 'Record the lease';
+
+  @override
   String get spaceRentalRemoveLine => 'Remove this price';
 
   @override
   String get spaceRentalRentOut => 'Rent out';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Set the price';
 
   @override
   String get spaceRentalTaken =>

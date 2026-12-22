@@ -4204,7 +4204,8 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
-- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar.
+- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
+- Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
 
 ### Configurar un asiento
 

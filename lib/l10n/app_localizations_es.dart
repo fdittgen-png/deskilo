@@ -8462,6 +8462,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'Este lugar está en una planta que la empresa alquila y no está abierto a esta reserva. Elija otro lugar u otro momento.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'Esta reserva es un espacio alquilado: su alquiler está fijado para este lugar, así que la modifica la empresa que lo alquila.';
 
@@ -50004,6 +50008,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Tarifas de alquiler';
 
   @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y no hay ningún contrato activo registrado.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'Usted alquila esta planta a otra persona: ofrezca sus salas una por una, no la planta entera.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Su contrato de alquiler de $place termina el $date. Elija un final como máximo ese día.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Su contrato de alquiler de $place no cubre este alquiler.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Su contrato de alquiler de $place empieza el $date. Elija un inicio a partir de ese día.';
+  }
+
+  @override
   String get spaceRentalLength => 'Duración';
 
   @override
@@ -50049,6 +50077,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El alquiler de espacios está desactivado en esta empresa.';
 
   @override
+  String get spaceRentalOwnFloor => 'La planta es nuestra';
+
+  @override
   String get spaceRentalPerHalfDay => 'Por media jornada';
 
   @override
@@ -50068,10 +50099,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno como se eligió, al total más bajo.';
 
   @override
+  String get spaceRentalRecordLease => 'Registrar el contrato';
+
+  @override
   String get spaceRentalRemoveLine => 'Quitar este precio';
 
   @override
   String get spaceRentalRentOut => 'Alquilar';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Fijar la tarifa';
 
   @override
   String get spaceRentalTaken =>

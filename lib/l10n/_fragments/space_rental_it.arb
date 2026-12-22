@@ -47,5 +47,14 @@
   "spaceRentalChargedOf": "Addebitato {amount}: {line}, ai prezzi dello spazio di cui fa parte",
   "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso.",
   "spaceRentalWholeSite": "Intera sede",
-  "spaceRentalPlaceToRent": "Spazio da affittare"
+  "spaceRentalPlaceToRent": "Spazio da affittare",
+  "spaceRentalSetPrice": "Fissare la tariffa",
+  "spaceRentalFloorNotLeased": "{place} si trova su un piano che Lei prende in affitto da altri, e non è registrato alcun contratto attivo.",
+  "spaceRentalRecordLease": "Registrare il contratto",
+  "spaceRentalOwnFloor": "Il piano è nostro",
+  "spaceRentalFloorWhole": "Lei prende questo piano in affitto da altri: affitti le sue sale una per una, non il piano intero.",
+  "spaceRentalLeaseStarts": "Il Suo contratto per {place} inizia il {date}. Scelga un inizio a partire da quel giorno.",
+  "spaceRentalLeaseEnds": "Il Suo contratto per {place} termina il {date}. Scelga una fine entro quel giorno.",
+  "spaceRentalRoomMembersOnly": "{place} si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.",
+  "spaceRentalLeaseRefuses": "Il Suo contratto per {place} non copre questo affitto."
 }

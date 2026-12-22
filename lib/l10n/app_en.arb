@@ -11043,6 +11043,10 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
+  "@bookingRentedFloorClosed": {
+    "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
+  },
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
@@ -64712,6 +64716,52 @@
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
+  "@spaceRentalFloorNotLeased": {
+    "description": "Refusal: the place is on a floor the business rents itself and no active lease is recorded",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorWhole": "You rent this floor from someone else: rent out its rooms one by one, not the whole floor.",
+  "@spaceRentalFloorWhole": {
+    "description": "Refusal: a rented floor cannot be rented out as a whole"
+  },
+  "spaceRentalLeaseEnds": "Your lease of {place} ends on {date}. Choose an end on or before that day.",
+  "@spaceRentalLeaseEnds": {
+    "description": "Refusal: the rental ends after the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseRefuses": "Your lease of {place} does not cover this rental.",
+  "@spaceRentalLeaseRefuses": {
+    "description": "Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseStarts": "Your lease of {place} starts on {date}. Choose a start on or after that day.",
+  "@spaceRentalLeaseStarts": {
+    "description": "Refusal: the rental starts before the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalLength": "Length",
   "@spaceRentalLength": {
     "description": "#4720 a place's rate card"
@@ -64786,6 +64836,10 @@
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOwnFloor": "It is our own floor",
+  "@spaceRentalOwnFloor": {
+    "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
@@ -64811,6 +64865,10 @@
   "@spaceRentalRateCardHint": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalRecordLease": "Record the lease",
+  "@spaceRentalRecordLease": {
+    "description": "Button after that refusal: opens the rented rooms, where the lease of the room is recorded"
+  },
   "spaceRentalRemoveLine": "Remove this price",
   "@spaceRentalRemoveLine": {
     "description": "#4720 a place's rate card"
@@ -64818,6 +64876,19 @@
   "spaceRentalRentOut": "Rent out",
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
+  "@spaceRentalRoomMembersOnly": {
+    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSetPrice": "Set the price",
+  "@spaceRentalSetPrice": {
+    "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
   },
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {

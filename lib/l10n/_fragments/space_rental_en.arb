@@ -275,5 +275,72 @@
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalSetPrice": "Set the price",
+  "@spaceRentalSetPrice": {
+    "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
+  },
+  "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
+  "@spaceRentalFloorNotLeased": {
+    "description": "Refusal: the place is on a floor the business rents itself and no active lease is recorded",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalRecordLease": "Record the lease",
+  "@spaceRentalRecordLease": {
+    "description": "Button after that refusal: opens the rented rooms, where the lease of the room is recorded"
+  },
+  "spaceRentalOwnFloor": "It is our own floor",
+  "@spaceRentalOwnFloor": {
+    "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
+  },
+  "spaceRentalFloorWhole": "You rent this floor from someone else: rent out its rooms one by one, not the whole floor.",
+  "@spaceRentalFloorWhole": {
+    "description": "Refusal: a rented floor cannot be rented out as a whole"
+  },
+  "spaceRentalLeaseStarts": "Your lease of {place} starts on {date}. Choose a start on or after that day.",
+  "@spaceRentalLeaseStarts": {
+    "description": "Refusal: the rental starts before the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseEnds": "Your lease of {place} ends on {date}. Choose an end on or before that day.",
+  "@spaceRentalLeaseEnds": {
+    "description": "Refusal: the rental ends after the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
+  "@spaceRentalRoomMembersOnly": {
+    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseRefuses": "Your lease of {place} does not cover this rental.",
+  "@spaceRentalLeaseRefuses": {
+    "description": "Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

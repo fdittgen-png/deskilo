@@ -200,7 +200,7 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
           ));
           return switch (outcome) {
             CommandDone() => null,
-            CommandRefused(:final refusal) => rentalRefusalText(l, refusal),
+            CommandRefused(:final refusal) => rentalRefusalText(l, refusal, place: building.label, format: format),
             CommandHeld() || CommandUnreached() => l.bookChartRefused,
           };
         },

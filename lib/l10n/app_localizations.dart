@@ -12724,6 +12724,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking
+  ///
+  /// In en, this message translates to:
+  /// **'This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.'**
+  String get bookingRentedFloorClosed;
+
   /// Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it
   ///
   /// In en, this message translates to:
@@ -77515,6 +77521,36 @@ abstract class AppLocalizations {
   /// **'Rental prices'**
   String get spaceRentalFeesTitle;
 
+  /// Refusal: the place is on a floor the business rents itself and no active lease is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'{place} stands on a floor you rent from someone else, and no active lease is recorded.'**
+  String spaceRentalFloorNotLeased(String place);
+
+  /// Refusal: a rented floor cannot be rented out as a whole
+  ///
+  /// In en, this message translates to:
+  /// **'You rent this floor from someone else: rent out its rooms one by one, not the whole floor.'**
+  String get spaceRentalFloorWhole;
+
+  /// Refusal: the rental ends after the business's own lease of the room
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} ends on {date}. Choose an end on or before that day.'**
+  String spaceRentalLeaseEnds(String place, String date);
+
+  /// Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} does not cover this rental.'**
+  String spaceRentalLeaseRefuses(String place);
+
+  /// Refusal: the rental starts before the business's own lease of the room
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} starts on {date}. Choose a start on or after that day.'**
+  String spaceRentalLeaseStarts(String place, String date);
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
@@ -77593,6 +77629,12 @@ abstract class AppLocalizations {
   /// **'Renting out spaces is switched off in this business.'**
   String get spaceRentalOff;
 
+  /// Button after that refusal: opens the rented rooms, where the floor is marked as the business's own
+  ///
+  /// In en, this message translates to:
+  /// **'It is our own floor'**
+  String get spaceRentalOwnFloor;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -77623,6 +77665,12 @@ abstract class AppLocalizations {
   /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.'**
   String get spaceRentalRateCardHint;
 
+  /// Button after that refusal: opens the rented rooms, where the lease of the room is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Record the lease'**
+  String get spaceRentalRecordLease;
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
@@ -77634,6 +77682,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rent out'**
   String get spaceRentalRentOut;
+
+  /// Refusal: a room of a rented floor is open to members, never to a billing customer
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.'**
+  String spaceRentalRoomMembersOnly(String place);
+
+  /// Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices
+  ///
+  /// In en, this message translates to:
+  /// **'Set the price'**
+  String get spaceRentalSetPrice;
 
   /// #4690 renting out a space
   ///
