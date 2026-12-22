@@ -1304,8 +1304,9 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
-- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -6175,7 +6176,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 1. Active **Sedes** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features).
 2. Abra [Sedes](https://fdittgen-png.github.io/deskilo/#/settings/sites) y toque **Añadir una sede**.
-3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. Solo el nombre es obligatorio, y el país empieza con el suyo.
+3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
 4. Guarde y elija después las plantas que le pertenecen.
 
 **Conviene saber**

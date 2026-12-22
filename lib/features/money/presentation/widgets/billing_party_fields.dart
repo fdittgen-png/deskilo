@@ -141,6 +141,7 @@ class BillingPartyFields {
   List<Widget> _person(AppLocalizations l10n, bool enabled) => [
     FieldPair(
       labels: (l10n.billingCustomerCourtesy, l10n.personalInfoFirstName),
+      minRoom: FieldPairMetrics.pairMinWidth,
       secondFlex: 2,
       first: AppTextField(
         key: const ValueKey('billing-customer-courtesy'),
@@ -170,6 +171,7 @@ class BillingPartyFields {
   List<Widget> _contact(AppLocalizations l10n, bool enabled) => [
     FieldPair(
       labels: (l10n.billingCustomerEmail, l10n.billingCustomerPhone),
+      minRoom: FieldPairMetrics.pairMinWidth,
       first: AppTextField(
         key: const ValueKey('billing-customer-email'),
         controller: fields['email'],

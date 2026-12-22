@@ -6,6 +6,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/features/events/domain/event_repository.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
@@ -114,6 +115,50 @@ void main() {
     final second = await proposed();
     expect((await events.fetchDecisionOverview('ws-1')).requests[second.id]!.alone, isFalse);
     expect(await alone(), hasLength(1));
+  });
+
+  testWidgets('a request about a person with an account waits for that person, whatever their status', (tester) async {
+    final app = await _open(tester);
+    final events = app.read(eventRepositoryProvider) as FakeEventRepository;
+    final spaces = app.read(workspaceRepositoryProvider);
+    final me = (await app.read(myMemberProvider.future))!.id;
+    final others = [
+      for (final m in await spaces.fetchMembers('ws-1'))
+        if (m.id != me && m.status == MemberStatus.active) m,
+    ];
+    final subject = others.firstWhere((m) => !m.isAdmin && !m.isOwner && !m.isManaged).id;
+    for (final status in [MemberStatus.paused, MemberStatus.exited]) {
+      for (final m in others) {
+        await spaces.updateMemberStatus(m.id, status);
+      }
+      for (final type in [EventType.payment, EventType.reservation, EventType.serviceCharge, EventType.usageRecordDelete]) {
+        final id = '${type.name}-${status.name}';
+        events.events.add(
+          WorkspaceEvent(
+            id: id,
+            workspaceId: 'ws-1',
+            type: type,
+            action: EventAction.submitted,
+            actorMemberId: me,
+            subjectMemberId: subject,
+            reservationId: type == EventType.reservation ? id : null,
+            payload: const {'amount_cents': 900},
+            status: EventStatus.pending,
+            createdAt: events.now(),
+          ),
+        );
+        final read = (await events.fetchDecisionOverview('ws-1')).requests[id]!;
+        expect((read.alone, read.short, read.away, read.waits.who.length), (false, false, true, 1), reason: id);
+        await expectLater(events.respond(id, accept: true), _refuses(PgCode.insufficientPrivilege));
+        // a booking's request ends with the booking, the others are taken back where they are listed
+        if (type == EventType.reservation) {
+          events.endBookingRequest(id);
+        } else {
+          await events.withdraw('ws-1', id, requestId: 'back-$id');
+        }
+        expect((await events.fetchEvent(id))!.status, EventStatus.withdrawn, reason: id);
+      }
+    }
   });
 
   testWidgets('a request is taken back by whoever asked, once, while nobody decided it', (tester) async {

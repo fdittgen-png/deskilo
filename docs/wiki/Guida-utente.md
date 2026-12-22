@@ -1304,8 +1304,9 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](#regole-di-convalida-ambito-per-ambito)).
-- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione, una spesa o un pagamento si riprende dove è stato fatto.
+- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
+- Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
@@ -6175,7 +6176,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features).
 2. Apra [Sedi](https://fdittgen-png.github.io/deskilo/#/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
 4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**

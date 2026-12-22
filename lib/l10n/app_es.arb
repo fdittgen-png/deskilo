@@ -23218,6 +23218,7 @@
   "requestFigureShare": "{figure} de la jornada completa",
   "requestFiguresFrom": "{figures}, desde el {date}",
   "requestIgnore": "Ignorar",
+  "requestPersonAway": "La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.",
   "requestRuleStuck": "Con su regla, nadie puede completarla por el momento.",
   "requestSince": "En espera desde: {when}",
   "requestWithdraw": "Retirar",

@@ -64931,6 +64931,12 @@ abstract class AppLocalizations {
   /// **'Ignore'**
   String get requestIgnore;
 
+  /// Under a waiting request about a person with an account who is paused or has left
+  ///
+  /// In en, this message translates to:
+  /// **'The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.'**
+  String get requestPersonAway;
+
   /// The rule of a waiting request asks for a yes nobody can give now
   ///
   /// In en, this message translates to:

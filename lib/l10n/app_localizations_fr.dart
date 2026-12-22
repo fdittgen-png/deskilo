@@ -41854,6 +41854,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestIgnore => 'Ignorer';
 
   @override
+  String get requestPersonAway =>
+      'La personne concernée n\'est pas active pour le moment. La demande attend son retour, ou d\'être retirée par la personne qui l\'a faite.';
+
+  @override
   String get requestRuleStuck =>
       'Avec sa règle, personne ne peut la faire aboutir pour le moment.';
 

@@ -23218,6 +23218,7 @@
   "requestFigureShare": "{figure} der Vollzeit",
   "requestFiguresFrom": "{figures}, ab {date}",
   "requestIgnore": "Ignorieren",
+  "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
   "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
   "requestSince": "Wartet seit: {when}",
   "requestWithdraw": "Zurückziehen",
