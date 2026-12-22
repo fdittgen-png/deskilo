@@ -6318,6 +6318,24 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get bankUndoConfirm;
 
+  /// What undoing one part does, in that dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.'**
+  String get bankUndoPartBody;
+
+  /// Title of the dialog that undoes what a movement paid on one of its invoices. amount is formatted, number is the invoice's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {amount} on {number}?'**
+  String bankUndoPartTitle(String amount, String number);
+
+  /// Tooltip of the undo button beside one invoice a movement paid. number is the invoice's own reference, shown as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo what was paid on {number}'**
+  String bankUndoPartTooltip(String number);
+
   /// #2380 Undo dialog: the label of the required reason field.
   ///
   /// In en, this message translates to:
@@ -11785,7 +11803,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'Chart of accounts'**
+  /// **'Books'**
   String get bookChartPageTitle;
 
   /// #4645 chart of accounts page
@@ -11821,8 +11839,8 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.'**
-  String get bookChartSuggestedIntro;
+  /// **'These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.'**
+  String bookChartSuggestedIntro(String day);
 
   /// #4645 chart of accounts page
   ///
@@ -12765,6 +12783,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A walk-up check-in must start today.'**
   String get bookingWalkUpTodayError;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the accounts from {day}'**
+  String booksApplyFrom(String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Files for {year}'**
+  String booksExportYear(String year);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{issuer} · {currency} · the year starts on {day}'**
+  String booksFacts(String issuer, String currency, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the accounts'**
+  String get booksFixAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Say who keeps the books'**
+  String get booksFixKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'My accountant does'**
+  String get booksKeeperAccountant;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'I do, here'**
+  String get booksKeeperMe;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}'**
+  String booksLeftOut(int count, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books, the accounts and the files'**
+  String get booksLinkText;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Add the accounts first: this country has no complete suggested list.'**
+  String get booksNeedAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'The books need the address of your business, and none could be read.'**
+  String get booksNoSite;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps your books?'**
+  String get booksQuestion;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get booksStepDone;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Journals and export'**
+  String get booksStepExport;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books'**
+  String get booksStepKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get booksStepNotNeeded;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get booksStepOpen;
 
   /// #2015 Bounded start-up: bootFailedBody
   ///
@@ -31902,6 +32022,84 @@ abstract class AppLocalizations {
   /// **'Voided'**
   String get handoffVoided;
 
+  /// The choice of the address the customer is billed at.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s own address'**
+  String get handoverAddressCustomer;
+
+  /// Label of the choice of the address the goods go to; also names that field in a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get handoverAddressField;
+
+  /// On the page and the printed confirmation: the address the goods go to, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address: {address}'**
+  String handoverAddressLine(String address);
+
+  /// On the page of a draft whose goods are delivered and that has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery address yet. An order is confirmed only with one.'**
+  String get handoverAddressMissing;
+
+  /// Under the choice of the address while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a choice, the customer’s default delivery address is taken, else its own address.'**
+  String get handoverAddressUnsaid;
+
+  /// Label of the choice how the goods of a quote or an order change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'How the goods change hands'**
+  String get handoverField;
+
+  /// On the page and the printed confirmation: how the goods change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods: {mode}'**
+  String handoverLine(String mode);
+
+  /// The goods stay where they are; the customer takes them over there as they stand.
+  ///
+  /// In en, this message translates to:
+  /// **'As they stand, where they are'**
+  String get handoverModeAsIs;
+
+  /// The goods are handed over at the counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over at the counter'**
+  String get handoverModeCounter;
+
+  /// The goods are brought to an address.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to an address'**
+  String get handoverModeDelivered;
+
+  /// The customer collects the goods.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected by the customer'**
+  String get handoverModePickup;
+
+  /// Under the choice while nothing is chosen for a new document: what the document takes then.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a choice: {mode}'**
+  String handoverModeUnsaid(String mode);
+
+  /// A warning on the page: the delivery address is in another country than the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
+  String get handoverTaxPlaceWarning;
+
   /// Shown when no class was held in the month chosen.
   ///
   /// In en, this message translates to:
@@ -37385,6 +37583,12 @@ abstract class AppLocalizations {
   /// **'Issued on {date}'**
   String invoicePdfIssuedOnDate(String date);
 
+  /// A sale's day on a printed invoice, in place of the month: on 22 Dec 2026
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String invoicePdfOnDate(String date);
+
   /// PDF footer page label
   ///
   /// In en, this message translates to:
@@ -39156,8 +39360,14 @@ abstract class AppLocalizations {
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
-  /// **'Map these roles in the book chart first: {roles}'**
+  /// **'These kinds of entry have no account yet: {roles}.'**
   String journalBlocked(String roles);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'These documents could not be booked: {documents}'**
+  String journalBlockedDocuments(String documents);
 
   /// FEC export (#2376): foreign-currency documents without a recorded rate
   ///
@@ -39180,7 +39390,7 @@ abstract class AppLocalizations {
   /// Shown as a text in accounting export journal (money).
   ///
   /// In en, this message translates to:
-  /// **'The journal is posted from a local book: set up the issuer\'s book chart first.'**
+  /// **'The journal needs books kept here: first say who keeps them.'**
   String get journalNeedsLocalBook;
 
   /// #3031 Posted export: purchases in another currency without a recorded rate.
@@ -39188,6 +39398,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: {documents}'**
   String journalNeedsRates(String documents);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}'**
+  String journalNothingPosted(int count);
 
   /// SAF-T Financial export (#2379): the postings before the fiscal year could not be read, with the period and the reason
   ///
@@ -39218,6 +39434,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.} other{The books hold {count} entries this version of the app does not know, so nothing is exported. Update the app first.}}'**
   String journalUnreadableEntries(int count);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}'**
+  String journalWithoutIssuer(int count, String first);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {date} (String).
   ///
@@ -50191,6 +50413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
+
+  /// The confirmation of an order was refused: its goods are delivered and it has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.'**
+  String get orderAddressRefused;
 
   /// at the top of the form that records a payment received before the order is invoiced
   ///
@@ -70388,6 +70616,12 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// Hint of that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.'**
+  String get settingHintSalesDefaultDeliveryMode;
+
   /// what the setting sales.delivery_charges does
   ///
   /// In en, this message translates to:
@@ -71533,6 +71767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
+
+  /// Name of the setting: how the goods of a new quote or order change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'How goods of new quotes and orders change hands'**
+  String get settingLabelSalesDefaultDeliveryMode;
 
   /// the name of the setting sales.delivery_charges
   ///
@@ -79375,6 +79615,12 @@ abstract class AppLocalizations {
   /// **'Also put it away into stock'**
   String get stockPutAwayAlso;
 
+  /// Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get stockPutAwayCheck;
+
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
@@ -79428,6 +79674,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lot code'**
   String get stockPutAwayLot;
+
+  /// Under a delivery or put-away form whose answer was lost or could not be read: it may be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery may be saved. Check the order before you try again.'**
+  String get stockPutAwayMayBeSaved;
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -94587,6 +94839,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace address'**
   String get workspaceAddressLabel;
+
+  /// Workspace settings: in place of the address printed on documents, when the business gave none
+  ///
+  /// In en, this message translates to:
+  /// **'No address yet. The owner enters it under Legal identity.'**
+  String get workspaceAddressMissing;
 
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///

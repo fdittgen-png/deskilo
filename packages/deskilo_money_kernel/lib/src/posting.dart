@@ -38,6 +38,10 @@ enum PostingBlock {
   /// rate recorded for it, named `reference (currency)`.
   missingRate,
 
+  /// Documents no issuer answers for (`documents_without_issuer`): they are
+  /// left out of the postings. The subject is the first one's number.
+  documentsWithoutIssuer,
+
   /// #3884 -- entries (or a block) this build does not know: a role, a kind,
   /// a journal or a block a newer server sends. The subject names the
   /// document. The entry is left out of the postings and, because a total
@@ -47,11 +51,15 @@ enum PostingBlock {
 }
 
 class PostingBlocker {
-  const PostingBlocker(this.block, this.subject);
+  const PostingBlocker(this.block, this.subject, {this.count = 1});
   final PostingBlock block;
 
   /// The role, currency or tax the block is about.
   final String subject;
+
+  /// How many documents the block is about; the server counts them for
+  /// [PostingBlock.documentsWithoutIssuer] only.
+  final int count;
 
   @override
   String toString() => 'PostingBlocker(${block.name}: $subject)';
@@ -201,9 +209,19 @@ class PostingSet {
       blockers.where((b) => b.block == PostingBlock.unreadable).length;
 }
 
+/// The one block the server names in snake case.
+const _documentsWithoutIssuerWire = 'documents_without_issuer';
+
 PostingBlocker _blockerFromJson(JsonReader r) {
   final wire = r.string('block');
   final subject = r.string('subject');
+  if (wire == _documentsWithoutIssuerWire) {
+    return PostingBlocker(
+      PostingBlock.documentsWithoutIssuer,
+      subject,
+      count: r.intOrNull('count') ?? 1,
+    );
+  }
   final block = PostingBlock.values.asNameMap()[wire];
   return block == null || block == PostingBlock.unreadable
       ? PostingBlocker(PostingBlock.unreadable, subject)

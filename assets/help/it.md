@@ -3001,6 +3001,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 **Da sapere**
 
 - Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
+- Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Abbina a una fattura** glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
@@ -3341,6 +3342,8 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Fatturato.** Un ordine confermato offre **Fatturare questo ordine**. Indichi le date della prestazione e di scadenza e scelga **Controllare la fattura**: la fattura è calcolata secondo le Sue impostazioni fiscali e confrontata con il totale che l'ordine ha fissato; se differisce (la data, i dati del cliente o i dati fiscali sono cambiati), Lei conferma di averla esaminata. **Emettere la fattura** la emette una sola volta: richiederlo, anche da parte di una seconda persona, dà la stessa fattura, e una risposta che non è tornata viene cercata nell'ordine prima di offrire qualsiasi altra cosa. La fattura riporta il riferimento del cliente e le **Condizioni di pagamento** indicate dall'ordine; poi l'ordine è fatturato e apre la sua fattura; non può più essere modificato né annullato. Un ordine con una modifica aperta viene fatturato quando la modifica è confermata o scartata. Quando l'ordine viene da un preventivo, il preventivo è fatturato con esso, con la stessa fattura.
 
 **Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
+
+**Come viene consegnata la merce, e dove va.** Con le consegne di merce attive, un preventivo e un ordine dicono come la merce viene consegnata: così com’è, al banco, ritirata dal cliente o spedita a un indirizzo. Un documento nuovo prende ciò che dice **Consegna della merce nei nuovi preventivi e ordini** nelle impostazioni; un ordine al banco si consegna al banco. Per una spedizione si sceglie un indirizzo del cliente: il suo o uno salvato nella sua scheda. Il documento conserva quell’indirizzo com’era al momento della scelta, anche se la scheda cambia dopo. Un ordine di merce da spedire si conferma solo con un indirizzo; la conferma stampa entrambi, e un ordine nato da un preventivo li riprende entrambi. Se la merce va in un paese diverso da quello del cliente, la pagina avvisa: l’IVA resta quella del cliente, come l’indirizzo sulla fattura.
 
 **Consegnato in parte o per intero.** La consegna parziale è consentita finché non dite altro. Impeditela per tutta l'azienda nelle impostazioni, in **Consegnare gli ordini in più volte**, oppure scegliete **Consegna parziale** su un gruppo di clienti, un cliente, un ordine o una sua riga: **Consentita**, **Non consentita: consegna completa** o ereditato. Vale il livello più vicino: la riga prima dell'ordine, l'ordine prima del cliente, il cliente prima del suo gruppo, il gruppo prima dell'azienda; una scelta ereditata dice da dove viene, per esempio «Ereditato: non consentita (gruppo di clienti)». Quando una riga non la consente, **Consegnare** inserisce tutto ciò che ne resta, blocca la quantità e dice perché. Se è solo quella riga, potete lasciarla per una consegna successiva; se è l'ordine stesso, tutto ciò che resta parte insieme, tranne le righe che consentono parti. Ciò che dicono l'ordine e le sue righe è fissato con la conferma; ciò che dicono il cliente, il suo gruppo e l'azienda è letto il giorno della consegna. Clienti e gruppi li imposta chi gestisce i clienti di fatturazione.
 
@@ -7807,25 +7810,25 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
-### Il piano dei conti
+### La contabilità
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
+Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell’anno con ogni documento.
 
 **Passaggi**
 
-1. Apra [Piano dei conti](app:/money/accounting/chart) in **Cassa e contabilità**, oppure dalla sua scheda nella pagina **Dati di base**. Con più sedi, scelga la sede nella barra.
-2. Una sede senza conti propone **Parti dal piano proposto**: legga i conti e il tipo di scrittura proposto per ciascuno, poi tocchi **Aggiungi questi conti**.
-3. Tocchi **Aggiungi un conto**, oppure un conto per modificarlo. Il codice è accanto al tipo; ogni problema è indicato sotto il suo campo.
-4. In **Tipi di scrittura**, tocchi **Modifica** accanto a un tipo, scelga il conto e il giorno da cui vale (oggi, se non lo cambia) e salvi.
+1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
+3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
+4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
 
 **Da sapere**
 
-- Clienti, Ricavi e Banca sono contrassegnati come **Obbligatorio**: un libro locale non può partire senza di essi.
-- Appena un tipo di scrittura registra su un conto, codice, tipo e registrazioni restano come sono. Aggiunga invece un nuovo conto e vi indirizzi il tipo di scrittura. Un conto che nessun tipo di scrittura usa può essere rimosso.
-- Una modifica vale dal suo giorno e non riscrive nulla di quanto registrato prima; le versioni precedenti sono elencate nella modifica.
-- Se l’aggiunta del piano proposto si è fermata a metà, la pagina propone di completarla e aggiunge solo ciò che manca.
+- I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.
+- Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
+- Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
+- Una modifica vale dal suo giorno e non riscrive nulla di precedente.
 
 ### Dove sono conservate le scritture
 
@@ -7835,7 +7838,7 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 
 **Passaggi**
 
-1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity) e vada alla sezione **Libro contabile**.
+1. Apra [Contabilità](app:/money/accounting/chart) e scelga **Chi tiene i conti**.
 2. Legga **Dove sono conservate le scritture**, accanto ai periodi di conservazione.
 3. Per un'impresa canadese le cui scritture sono conservate fuori dal Canada, inserisca **Autorizzazione della CRA a conservare le scritture fuori dal Canada** nelle impostazioni dello spazio, sotto **Luogo di conservazione delle scritture**.
 

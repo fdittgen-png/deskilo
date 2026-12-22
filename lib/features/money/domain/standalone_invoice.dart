@@ -86,6 +86,9 @@ class StandaloneLine {
   /// Whether a part of the line may be delivered, on a quotation or an order line; nothing said: the order's word.
   final SalesPolicies policies;
 
+  /// Whether the line supplies goods, from the stock or not: its way of changing hands is asked for.
+  bool get suppliesGoods => supply == 'goods';
+
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
 

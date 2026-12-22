@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
+import '../standalone/line_unit_text.dart';
 
 String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
     switch (kind) {
@@ -41,3 +43,15 @@ String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>
 /// #5002 -- the number a purchase order shows and prints: its series number once sent, "Draft" before.
 String purchaseOrderNumberText(AppLocalizations l10n, PurchaseOrder order) =>
     order.shownNumber ?? l10n.purchasesStateDraft;
+
+/// A quantity as [shown] with the unit of its line ("6 kg"); a line stored without a unit shows the number alone.
+String purchaseQuantityInUnit(AppLocalizations l10n, String shown, String unit) =>
+    unit.isEmpty ? shown : l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
+
+/// What arrived of [line] against what was ordered, each with its unit ("Coffee beans: 20 kg of 40 kg received").
+String purchaseOrderReceivedText(AppLocalizations l10n, AppFormat format, PurchaseOrderLine line) =>
+    l10n.purchaseOrderLineReceived(
+      line.description,
+      purchaseQuantityInUnit(l10n, format.quantity(line.receivedQuantity), line.unit),
+      purchaseQuantityInUnit(l10n, format.quantity(line.ordered), line.unit),
+    );

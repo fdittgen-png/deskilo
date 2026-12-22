@@ -4,6 +4,7 @@ import 'dart:collection';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import 'period_label.dart';
 
@@ -154,4 +155,33 @@ String Function(InvoiceLine line) invoiceLineTextOfBooks(
         : invoiceLineTextFor(strings, invoice, line,
             liveAssociation: liveAssociation);
   };
+}
+
+/// What the invoice covers: its month, or the day of a sale as the day it was
+/// supplied on ("on 22 Dec 2026").
+String invoicePeriodText(ReportStrings strings, Invoice invoice, DateFormat dateFormat) {
+  final label = invoicePeriodLabelOf(strings.documentDateLocale, invoice);
+  // a sale freezes its day as a plain ISO date; any other title stays as written
+  final day = _isoDate.hasMatch(label) ? DateTime.tryParse(label) : null;
+  return day == null ? label : strings.onDate(dateFormat.format(day));
+}
+
+final _isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
+/// The quantity of [line] with its unit in its number ("2 days"); a unit the
+/// business named itself stays as named.
+String lineQuantityText(ReportStrings strings, InvoiceLine line) {
+  final facts = line.exactFacts;
+  final count = facts == null ? null : num.tryParse(facts.quantity.text);
+  final words = count == null ? null : strings.unitQuantity(facts!.unit.code, count);
+  return words ?? line.printedQuantity;
+}
+
+/// The unit price a commercial [line] was entered with, as money of the
+/// document and with every decimal it was entered with; null for a line
+/// whose price is derived from its amount.
+String? lineUnitPriceText(InvoiceLine line, MoneyFormat currency) {
+  final entered = line.printedUnitPrice;
+  final price = entered == null ? null : num.tryParse(entered);
+  return price == null ? entered : currency.formatUnitPrice(price);
 }

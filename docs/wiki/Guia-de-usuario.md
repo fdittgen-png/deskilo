@@ -3138,6 +3138,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 **Conviene saber**
 
 - Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
+- Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Conciliar con una factura** se lo asigna. Una conciliación que creó un abono no se deshace así.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
@@ -3493,6 +3494,8 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Facturado.** Un pedido confirmado ofrece **Facturar este pedido**. Indique las fechas del servicio y de vencimiento y elija **Comprobar la factura**: la factura se calcula con sus propios ajustes fiscales y se compara con el total que el pedido fijó; si difiere (la fecha, los datos del cliente o los datos fiscales cambiaron), usted confirma que la ha revisado. **Emitir la factura** la emite una sola vez: volver a pedirlo, o que lo pida una segunda persona, da la misma factura, y una respuesta que no llegó se busca en el pedido antes de ofrecer cualquier otra cosa. La factura lleva la referencia del cliente y las **Condiciones de pago** que nombra el pedido; después el pedido queda facturado y abre su factura; ya no puede modificarse ni anularse. Un pedido con una modificación abierta se factura una vez confirmada o descartada la modificación. Cuando el pedido viene de un presupuesto, el presupuesto se factura con él, por la misma factura.
 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
+
+**Cómo se entrega la mercancía y adónde va.** Con las entregas de mercancía activadas, un presupuesto y un pedido dicen cómo se entrega la mercancía: tal como está, en el mostrador, recogida por el cliente o enviada a una dirección. Un documento nuevo toma lo que dice **Entrega de la mercancía en presupuestos y pedidos nuevos** en los ajustes; un pedido de mostrador se entrega en el mostrador. Para un envío elige una dirección del cliente: la suya o una guardada en su ficha. El documento conserva esa dirección tal como era al elegirla, aunque la ficha cambie después. Un pedido de mercancía por enviar solo se confirma con una dirección; la confirmación imprime ambas cosas, y un pedido hecho de un presupuesto toma las dos. Si la mercancía va a un país distinto del del cliente, la página avisa: el IVA sigue siendo el del cliente, igual que la dirección de la factura.
 
 **Entregado por partes o entero.** La entrega parcial está permitida mientras no diga otra cosa. Impídala para toda la empresa en los ajustes, en **Entregar los pedidos por partes**, o elija **Entrega parcial** en un grupo de clientes, un cliente, un pedido o una de sus líneas: **Permitida**, **No permitida: entrega completa** o heredado. Vale lo más cercano: la línea antes que el pedido, el pedido antes que el cliente, el cliente antes que su grupo, el grupo antes que la empresa; una elección heredada dice de dónde viene, por ejemplo «Heredado: no permitida (grupo de clientes)». Cuando una línea no la permite, **Entregar** pone todo lo que queda de ella, bloquea la cantidad y dice por qué. Si solo es esa línea, puede dejarla para una entrega posterior; si es el propio pedido, todo lo pendiente sale junto, salvo las líneas que permiten partes. Lo que dicen el pedido y sus líneas queda fijado con la confirmación; lo que dicen el cliente, su grupo y la empresa se lee el día de la entrega. Los clientes y los grupos los ajusta quien gestiona los clientes de facturación.
 
@@ -8257,25 +8260,25 @@ Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### El plan de cuentas
+### La contabilidad
 
 **Público:** Propietario · Administrador/a de facturación
 
-Lleva los libros en DesKilo y quiere ver en un solo lugar las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.
+Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos del año con todos los documentos.
 
 **Pasos**
 
-1. Abra [Plan de cuentas](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta en la página **Datos maestros**. Con varias sedes, elija la sede en la barra.
-2. Una sede sin cuentas ofrece **Empezar por el plan propuesto**: lea las cuentas y el tipo de asiento propuesto para cada una, y toque **Añadir estas cuentas**.
-3. Toque **Añadir una cuenta**, o una cuenta para editarla. El código está junto al tipo; cada problema se indica bajo su campo.
-4. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale (hoy, salvo que lo cambie) y guarde.
+1. Abra [Contabilidad](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta de la página **Datos maestros**. La página muestra tres pasos con su estado y se abre en el primero pendiente. Con varias sedes, elija la sede en la barra.
+2. Responda a **¿Quién lleva su contabilidad?**: **Yo, aquí** o **Mi asesor contable**. El emisor, la moneda y el inicio del año ya están rellenados; **Cambiar** los muestra. **Yo, aquí** añade también las cuentas propuestas.
+3. En **Cuentas**, añada una cuenta o toque una para editarla. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale, y guarde.
+4. En **Diarios y exportación**, toque un archivo. Un archivo que no se puede crear dice por qué, con un botón al paso que lo resuelve.
 
 **Conviene saber**
 
-- Clientes, Ingresos y Banco están marcados como **Obligatoria**: un libro local no puede empezar sin ellos.
-- En cuanto un tipo de asiento usa una cuenta, su código, su tipo y sus asientos se mantienen. Añada en su lugar una cuenta nueva y dirija a ella el tipo de asiento. Una cuenta que ningún tipo de asiento usa se puede quitar.
-- Un cambio vale desde su día y no reescribe nada registrado antes; las versiones anteriores aparecen en el cambio.
-- Si la adición del plan propuesto se detuvo a medias, la página ofrece completarla y solo añade lo que falta.
+- Las cuentas se aplican desde el inicio del año de su primer documento. Si empiezan más tarde, la página cuenta los documentos omitidos y ofrece aplicarlas desde ese día. Un periodo cerrado nunca cambia.
+- No se escribe ningún diario mientras las cuentas no contengan ningún documento del año: la página dice cuántos faltan.
+- Cuando un tipo de asiento usa una cuenta, su código, tipo y asientos no cambian. Una cuenta sin tipo de asiento se puede eliminar.
+- Un cambio vale desde su día y no reescribe nada anterior.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dónde se conservan los registros
@@ -8286,7 +8289,7 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 
 **Pasos**
 
-1. Abra [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity) y vaya a la sección **Libro contable**.
+1. Abra [Contabilidad](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) y elija **Quién lleva las cuentas**.
 2. Lea **Dónde se conservan los registros**, junto a los plazos de conservación.
 3. Para una empresa canadiense cuyos registros se guardan fuera de Canadá, introduzca **Autorización de la CRA para conservar los registros fuera de Canadá** en los ajustes del espacio, bajo **Lugar de conservación de los registros**.
 

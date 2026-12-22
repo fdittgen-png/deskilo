@@ -44,6 +44,11 @@ begin
     raise exception 'the order is not complete' using errcode = 'DKQ06',
       detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
   end if;
+  if v_o.order_type <> 'return' and public.document_delivery_address_missing(v_rev.header, v_rev.lines)
+     and public.feature_effective(p_workspace_id, 'goodsDelivery') is true then
+    raise exception 'the goods are delivered and the order says no address' using errcode = 'DKQ15',
+      detail = 'delivery_address';
+  end if;
   if v_o.reference is null then
     update public.customer_orders
        set reference = public.next_document_number(p_workspace_id, 'order')

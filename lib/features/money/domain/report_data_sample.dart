@@ -11,6 +11,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'report_data.dart';
 import 'report_facts.dart';
+import 'seller_address.dart';
 
 /// The words a sample invoice prints where a real one prints a number, a
 /// member and a position.
@@ -72,7 +73,7 @@ Map<String, Object?> sampleInvoiceReportData(
     memberAddress: '',
     workspaceName: workspace?.name ?? '',
     // What `create_invoice` snapshots as the issuer's address.
-    workspaceAddress: workspace?.address ?? '',
+    workspaceAddress: sellerAddressOf(workspace: workspace),
     issuerName: '',
     signature: '',
     vatTotals: [

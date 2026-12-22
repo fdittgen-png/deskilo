@@ -571,21 +571,17 @@ void main() {
   });
 
   testWidgets(
-      'the workspace address rides the same Save through the repository '
-      '(0060 — printed on invoice letterheads)', (tester) async {
+      'the address documents print is shown, not typed, in the settings', (tester) async {
     final workspace = await pumpWorkspaceSettings(tester);
-    final field = find.byKey(const Key('workspaceSettingsAddress'));
-    await tester.ensureVisible(field);
-    await tester.enterText(field, '  2 Place du Marché\n34120 Pézenas  ');
-    await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
-    await tester.pumpAndSettle();
-
-    // The fake trims like the server and writes it back onto the
-    // workspace — the saved address re-seeds the field on reload.
+    // the address is shown as documents print it and changed elsewhere: a Save of this form leaves it alone
+    final row = find.byKey(const Key('workspaceSettingsAddress'));
+    await tester.ensureVisible(row);
+    expect(find.descendant(of: row, matching: find.byType(EditableText)), findsNothing);
     expect(
-      workspace.workspaces[0].address,
-      '2 Place du Marché\n34120 Pézenas',
+      find.descendant(of: row, matching: find.text('No address yet. The owner enters it under Legal identity.')),
+      findsOneWidget,
     );
+    expect(workspace.workspaces[0].address, isEmpty);
   });
 
   testWidgets('cancelling the reset dialog does nothing', (tester) async {
@@ -688,9 +684,9 @@ void main() {
     }
 
     Future<void> saveAnUnrelatedField(WidgetTester tester) async {
-      final field = find.byKey(const Key('workspaceSettingsAddress'));
+      final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
       await tester.ensureVisible(field);
-      await tester.enterText(field, '2 Place du Marché');
+      await tester.enterText(field, 'https://chat.whatsapp.com/abc123');
       await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
@@ -710,7 +706,7 @@ void main() {
           reason: 'the server keeps what it has when the key is absent');
       expect(workspace.newMemberDefaults['ws-1'], configured,
           reason: 'the configured 50 % / pay-as-you-go survived the Save');
-      expect(workspace.workspaces[0].address, '2 Place du Marché',
+      expect(workspace.workspaces[0].whatsappGroup, 'https://chat.whatsapp.com/abc123',
           reason: 'the field that WAS edited still saved');
     });
 

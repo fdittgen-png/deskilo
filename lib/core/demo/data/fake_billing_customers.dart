@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
+import 'demo_orders_domain.dart' show DeliveryMode, defaultDeliveryModeOf;
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 import 'fake_sales_policies.dart';
 
@@ -28,6 +29,9 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     isCustomer: (workspaceId, subjectId) =>
         of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
   );
+
+  /// The way the space's settings hand over the goods of a new quote or order; unset, the default holds.
+  DeliveryMode Function() handoverMode = () => defaultDeliveryModeOf(null);
 
   /// The other addresses of these customers.
   @override
@@ -50,6 +54,51 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
 
   /// The calls the screen made, for tests.
   final List<String> calls = [];
+
+  /// The addresses a quote or an order of [subjectId] keeps, as the server copies them: the saved one [addressId], the
+  /// customer's own with [own], or without a choice its default one, else its own. None when the customer has no address;
+  /// refused when [addressId] is not one of its addresses in use.
+  ({Map<String, Object?>? addresses, bool refused}) documentAddresses(
+    String workspaceId,
+    String subjectId, {
+    String? addressId,
+    bool own = false,
+  }) {
+    final party = of(workspaceId).where((c) => c.subjectId == subjectId).firstOrNull;
+    final kept = addresses.inUse(workspaceId, subjectId);
+    final saved = kept
+        .where((a) => addressId == null ? !own && a.draft.defaultForDelivery : a.id == addressId)
+        .firstOrNull;
+    if (addressId != null && saved == null) return (addresses: null, refused: true);
+    final d = party?.draft ?? const BillingPartyDraft();
+    final mine = {
+      'recipient': party?.displayName ?? '',
+      'street': d.street,
+      'postal_code': d.postalCode,
+      'city': d.city,
+      'subdivision': d.subdivision,
+      'country_code': d.countryCode,
+    };
+    if (saved == null && d.street.isEmpty && d.postalCode.isEmpty && d.city.isEmpty) {
+      return (addresses: null, refused: false);
+    }
+    final wire = saved?.draft.toWire();
+    return (
+      addresses: {
+        'invoice': mine,
+        'delivery': wire == null
+            ? {...mine, 'source': 'customer'}
+            : {
+                ...wire..remove('default_for_delivery'),
+                if (wire['recipient'] == '') 'recipient': mine['recipient'],
+                if (wire['country_code'] == '') 'country_code': d.countryCode,
+                'source': 'saved',
+                'address_id': saved?.id,
+              },
+      },
+      refused: false,
+    );
+  }
 
   List<BillingParty> of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => []);
@@ -437,6 +486,10 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   Object? failReads;
 
   Map<String, CustomerAddress> _of(String workspaceId) => _addresses.putIfAbsent(workspaceId, () => {});
+
+  /// The addresses of [subjectId] that are not archived.
+  List<CustomerAddress> inUse(String workspaceId, String subjectId) =>
+      [for (final a in _of(workspaceId).values) if (a.subjectId == subjectId && !a.archived) a];
 
   /// Adds [address] to [workspaceId].
   void seed(String workspaceId, CustomerAddress address) => _of(workspaceId)[address.id] = address;

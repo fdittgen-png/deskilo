@@ -4222,6 +4222,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankUndoConfirm => 'Undo';
 
   @override
+  String get bankUndoPartBody =>
+      'Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return 'Undo $amount on $number?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Undo what was paid on $number';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Why it is undone';
 
   @override
@@ -7822,7 +7836,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This site has no accounts yet. Start from the suggested chart, or add your own.';
 
   @override
-  String get bookChartPageTitle => 'Chart of accounts';
+  String get bookChartPageTitle => 'Books';
 
   @override
   String get bookChartRefused =>
@@ -7857,8 +7871,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.';
+  String bookChartSuggestedIntro(String day) {
+    return 'These accounts will be added, each with the kind of entry it is for, from $day. You can change any of them afterwards.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8451,6 +8466,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingWalkUpTodayError => 'A walk-up check-in must start today.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Apply the accounts from $day';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'Files for $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · the year starts on $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Complete the accounts';
+
+  @override
+  String get booksFixKeeper => 'Say who keeps the books';
+
+  @override
+  String get booksKeeperAccountant => 'My accountant does';
+
+  @override
+  String get booksKeeperMe => 'I do, here';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents before $day have no accounts',
+      one: '1 document before $day has no accounts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText => 'Who keeps the books, the accounts and the files';
+
+  @override
+  String get booksNeedAccounts =>
+      'Add the accounts first: this country has no complete suggested list.';
+
+  @override
+  String get booksNoSite =>
+      'The books need the address of your business, and none could be read.';
+
+  @override
+  String get booksQuestion => 'Who keeps your books?';
+
+  @override
+  String get booksStepDone => 'Ready';
+
+  @override
+  String get booksStepExport => 'Journals and export';
+
+  @override
+  String get booksStepKeeper => 'Who keeps the books';
+
+  @override
+  String get booksStepNotNeeded => 'Not needed';
+
+  @override
+  String get booksStepOpen => 'To do';
 
   @override
   String get bootFailedBody =>
@@ -20366,6 +20448,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handoffVoided => 'Voided';
 
   @override
+  String get handoverAddressCustomer => 'The customer’s own address';
+
+  @override
+  String get handoverAddressField => 'Delivery address';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Delivery address: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'No delivery address yet. An order is confirmed only with one.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Without a choice, the customer’s default delivery address is taken, else its own address.';
+
+  @override
+  String get handoverField => 'How the goods change hands';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Goods: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'As they stand, where they are';
+
+  @override
+  String get handoverModeCounter => 'Handed over at the counter';
+
+  @override
+  String get handoverModeDelivered => 'Delivered to an address';
+
+  @override
+  String get handoverModePickup => 'Collected by the customer';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Without a choice: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
+
+  @override
   String get heldClassesNone => 'No class held in this month.';
 
   @override
@@ -24020,6 +24150,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoicePdfOnDate(String date) {
+    return 'on $date';
+  }
+
+  @override
   String get invoicePdfPage => 'Page';
 
   @override
@@ -25185,7 +25320,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Map these roles in the book chart first: $roles';
+    return 'These kinds of entry have no account yet: $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'These documents could not be booked: $documents';
   }
 
   @override
@@ -25205,11 +25345,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'The journal is posted from a local book: set up the issuer\'s book chart first.';
+      'The journal needs books kept here: first say who keeps them.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents of the year are not in the books, so no file was made.',
+      one: '1 document of the year is not in the books, so no file was made.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25240,6 +25392,19 @@ class AppLocalizationsEn extends AppLocalizations {
       other:
           'The books hold $count entries this version of the app does not know, so nothing is exported. Update the app first.',
       one: 'The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents belong to no address of your business, the first is $first. Nothing was written.',
+      one:
+          '1 document belongs to no address of your business: $first. Nothing was written.',
     );
     return '$_temp0';
   }
@@ -32012,6 +32177,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingWithTwinHint =>
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
+
+  @override
+  String get orderAddressRefused =>
+      'The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.';
 
   @override
   String get orderAdvanceHint =>
@@ -45011,6 +45180,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.';
+
+  @override
   String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
 
   @override
@@ -45717,6 +45890,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Record retention, US state (years)';
+
+  @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'How goods of new quotes and orders change hands';
 
   @override
   String get settingLabelSalesDeliveryCharges => 'Charge for delivery';
@@ -50607,6 +50784,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPutAwayAlso => 'Also put it away into stock';
 
   @override
+  String get stockPutAwayCheck => 'Check';
+
+  @override
   String get stockPutAwayCost => 'Cost of these goods';
 
   @override
@@ -50634,6 +50814,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayLot => 'Lot code';
+
+  @override
+  String get stockPutAwayMayBeSaved =>
+      'The delivery may be saved. Check the order before you try again.';
 
   @override
   String stockPutAwayNotStock(String line) {
@@ -60073,6 +60257,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceAddressLabel => 'Workspace address';
+
+  @override
+  String get workspaceAddressMissing =>
+      'No address yet. The owner enters it under Legal identity.';
 
   @override
   String get workspaceCodeCopied => 'Copied';

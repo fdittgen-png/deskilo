@@ -97,7 +97,7 @@ void main() {
   test('a commercial line prints its exact quantity, unit and entered price', () {
     final line = _lineOf(_invoice([invoiceLineFromSnapshot(_commercial('1.5'))]));
     expect(line['qty'], '1.5 h');
-    expect(line['unit_price'], '80');
+    expect(line['unit_price'], '€80.00');
   });
 
   test('a commercial line prints the net the server froze, never a split of its gross', () {
@@ -115,7 +115,7 @@ void main() {
       ]),
     );
     expect(line['qty'], '3');
-    expect(line['unit_price'], isNot('80'));
+    expect(line['unit_price'], isNot('€80.00'));
   });
 
   test('a line this reader cannot interpret prints no default quantity', () {

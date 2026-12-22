@@ -334,14 +334,17 @@ select ok((select bool_and(public.event_type_view_permissions(c.t) = string_to_a
 select throws_ok(format($t$insert into public.validation_policies (workspace_id, event_type) values (%L, 'invoice_payment_reversed')$t$,
           pg_temp.v('ws')), '23514', null, 'the undoing is a record: it can have no validation policy');
 
--- The locks and the recheck: the line, then the invoice, then its links.
-select ok(prosrc ~ ('bank_statement_lines where id = p_line_id for update[\s\S]*'
-                  || 'from public.invoices\s+where id = v_line.invoice_id and workspace_id = v_ws for update[\s\S]*'
-                  || 'from public.invoice_matches where invoice_id = v_invoice.id for update[\s\S]*'
-                  || 'from public.invoice_match_payments\s+where invoice_id = v_invoice.id'
-                  || ' and payment_ledger_id = v_line.payment_ledger_id for update'),
-          'the line is locked first, then the invoice, then its links, and the state is read again under them')
-  from pg_proc where oid = 'public.unmatch_bank_line_in_v1(uuid, text, uuid)'::regprocedure;
+-- The locks and the recheck: the line, then the invoice, then its links. The command locks the line and ends in the
+-- undoing of one part, which locks the rest.
+select ok((select prosrc ~ ('bank_statement_lines where id = p_line_id for update[\s\S]*'
+                         || 'return public.bank_line_unmatch_part\(v_ws, v_me, v_line, v_line.invoice_id, v_line.payment_ledger_id,')
+             from pg_proc where oid = 'public.unmatch_bank_line_in_v1(uuid, text, uuid)'::regprocedure)
+      and (select prosrc ~ ('from public.invoices\s+where id = p_invoice_id and workspace_id = p_ws for update[\s\S]*'
+                         || 'from public.invoice_matches where invoice_id = v_invoice.id for update[\s\S]*'
+                         || 'from public.invoice_match_payments\s+where invoice_id = v_invoice.id'
+                         || ' and payment_ledger_id = p_payment_ledger_id for update')
+             from pg_proc where proname = 'bank_line_unmatch_part' and pronamespace = 'public'::regnamespace),
+          'the line is locked first, then the invoice, then its links, and the state is read again under them');
 -- A match decided between the read and the lock reads as one that is gone.
 delete from public.invoice_match_payments where invoice_id = pg_temp.v('i7')::uuid;
 select is(pg_temp.undo('owner', pg_temp.v('l7'), 'gone meanwhile', '00000000-0000-4000-8000-0000065000ea') ->> 'refused',

@@ -298,7 +298,7 @@ void main() {
       final data = printed(const {'discount_percent': '5'});
       expect(data['order_discount'], '5%');
       final line = (data['lines']! as List).single as Map<String, Object?>;
-      expect((line['unit_price'], line['list_price'], line['discount']), ('9.50', '10.00', '5%'));
+      expect((line['unit_price'], line['list_price'], line['discount']), ('€9.50', '€10.00', '5%'));
       expect('$data', isNot(contains('8.5')));
       expect(printed(const {})['order_discount'], '');
       expect(printed(const {'discount_percent': '0'})['order_discount'], '');

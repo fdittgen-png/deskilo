@@ -3138,6 +3138,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 **Gut zu wissen**
 
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
+- Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Mit einer Rechnung abgleichen** ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
@@ -3493,6 +3494,8 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Berechnet.** Ein bestätigter Auftrag bietet **Diesen Auftrag berechnen**. Legen Sie Leistungs- und Fälligkeitsdatum fest und wählen Sie **Rechnung prüfen**: Die Rechnung wird nach Ihren eigenen Steuereinstellungen berechnet und dem Betrag gegenübergestellt, den der Auftrag festgeschrieben hat; weicht sie ab (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert), bestätigen Sie, dass Sie sie geprüft haben. **Rechnung ausstellen** stellt sie einmal aus: Erneutes Anfragen, auch durch eine zweite Person, ergibt dieselbe Rechnung, und eine Antwort, die nicht zurückkam, wird im Auftrag nachgesehen, bevor etwas anderes angeboten wird. Die Rechnung trägt die Referenz des Kunden und die **Zahlungsbedingungen**, die der Auftrag nennt; danach ist der Auftrag berechnet und öffnet seine Rechnung; er kann nicht mehr geändert oder storniert werden. Ein Auftrag mit einer offenen Änderung wird berechnet, sobald die Änderung bestätigt oder verworfen ist. Stammt der Auftrag aus einem Angebot, wird das Angebot mit ihm berechnet, durch dieselbe Rechnung.
 
 **Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
+
+**Wie die Ware übergeben wird und wohin sie geht.** Sind Warenlieferungen eingeschaltet, sagen Angebot und Auftrag, wie die Ware übergeben wird: wie sie steht, an der Theke, zur Abholung durch den Kunden oder als Lieferung an eine Adresse. Ein neues Dokument übernimmt, was in den Einstellungen unter **Übergabe der Ware bei neuen Angeboten und Aufträgen** steht; ein Thekenauftrag wird an der Theke übergeben. Für eine Lieferung wählen Sie eine Adresse des Kunden: seine eigene oder eine aus seinem Datensatz. Das Dokument behält diese Adresse so, wie sie bei der Auswahl war, auch wenn der Datensatz sich später ändert. Ein Auftrag über zu liefernde Ware wird nur mit einer Adresse bestätigt; die Auftragsbestätigung druckt beides, und ein Auftrag aus einem Angebot übernimmt beides. Geht die Ware in ein anderes Land als das des Kunden, warnt die Seite: Die MwSt. bleibt die des Kunden, ebenso die Adresse auf der Rechnung.
 
 **In Teilen oder vollständig geliefert.** Teillieferungen sind erlaubt, bis Sie etwas anderes sagen. Sperren Sie sie für das ganze Unternehmen in den Einstellungen unter **Aufträge in Teilen liefern**, oder wählen Sie **Teillieferung** bei einer Kundengruppe, einem Kunden, einem Auftrag oder einer seiner Zeilen: **Erlaubt**, **Gesperrt: nur vollständig** oder übernommen. Die nächstliegende Angabe gilt: die Zeile vor dem Auftrag, der Auftrag vor dem Kunden, der Kunde vor seiner Gruppe, die Gruppe vor dem Unternehmen; eine übernommene Wahl nennt ihre Herkunft, zum Beispiel „Übernommen: gesperrt (Kundengruppe)“. Ist eine Zeile gesperrt, füllt **Liefern** alles ein, was von ihr offen ist, sperrt die Menge und sagt, warum. Ist nur diese Zeile gesperrt, können Sie sie für eine spätere Lieferung zurücklassen; ist der Auftrag selbst gesperrt, geht alles Offene zusammen hinaus, außer den Zeilen, die Teile erlauben. Was beim Auftrag und seinen Zeilen steht, ist mit der Bestätigung fest; was Kunde, Gruppe und Unternehmen sagen, wird am Tag der Lieferung gelesen. Kunden und Gruppen stellt ein, wer die Rechnungskunden verwaltet.
 
@@ -8257,25 +8260,25 @@ Sie liefern Belege an Pennylane oder Business Central, und das andere System mus
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](#übertragungen-die-digitale-verbindung-zu-ihrem-buchhaltungssystem)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Der Kontenplan
+### Die Buchhaltung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie führen die Bücher in DesKilo und möchten die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht, an einer Stelle sehen.
+Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie möchten die Dateien des Jahres mit jedem Beleg darin.
 
 **Schritte**
 
-1. Öffnen Sie [Kontenplan](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über seine Karte auf der Seite **Stammdaten**. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
-2. Ein Standort ohne Konten bietet **Mit dem vorgeschlagenen Kontenplan beginnen**: Lesen Sie die Konten und die Buchungsart, für die jedes vorgeschlagen ist, und tippen Sie dann auf **Diese Konten anlegen**.
-3. Tippen Sie auf **Konto anlegen** oder auf ein Konto, um es zu bearbeiten. Die Nummer steht neben dem Typ; jedes Problem steht unter seinem Feld.
-4. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt (heute, wenn Sie nichts ändern), und speichern.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
+3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
+4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
 
 **Gut zu wissen**
 
-- Kunden, Erlöse und Bank sind als **Erforderlich** markiert: Ohne sie kann ein lokales Buch nicht beginnen.
-- Sobald eine Buchungsart auf ein Konto bucht, bleiben seine Nummer, sein Typ und seine Bebuchbarkeit, wie sie sind. Legen Sie stattdessen ein neues Konto an und richten Sie die Buchungsart darauf aus. Ein Konto, das keine Buchungsart verwendet, kann entfernt werden.
-- Eine Änderung gilt ab ihrem Tag und schreibt nichts um, was vorher gebucht wurde; die früheren Fassungen stehen in der Änderung.
-- Hat das Anlegen des vorgeschlagenen Kontenplans mittendrin aufgehört, bietet die Seite an, es zu vervollständigen, und legt nur an, was fehlt.
+- Die Konten gelten ab dem Beginn des Jahres mit Ihrem ersten Beleg. Beginnen Ihre später, zählt die Seite die ausgelassenen Belege und bietet an, die Konten ab diesem Tag anzuwenden. Eine abgeschlossene Periode wird nie geändert.
+- Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
+- Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
+- Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden
@@ -8286,7 +8289,7 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 
 **Schritte**
 
-1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) und gehen Sie zum Abschnitt **Buchführung**.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) und wählen Sie **Wer die Bücher führt**.
 2. Lesen Sie **Wo die Aufzeichnungen aufbewahrt werden**, neben den Aufbewahrungsfristen.
 3. Für ein kanadisches Unternehmen, dessen Aufzeichnungen außerhalb Kanadas liegen, tragen Sie **CRA-Genehmigung zur Aufbewahrung außerhalb Kanadas** in den Einstellungen des Raums unter **Aufbewahrungsort der Aufzeichnungen** ein.
 

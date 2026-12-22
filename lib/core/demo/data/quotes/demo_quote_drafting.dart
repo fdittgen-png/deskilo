@@ -40,8 +40,8 @@ class DemoQuoteDrafting {
     if (quoteId != null && expectedVersion != rev.version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
-    // as the server: a header sent replaces the stored day, none sent keeps it
-    final header = input.header ?? rev.header;
+    // as the server: a header sent replaces the stored day and is merged key by key, none sent keeps the stored one
+    final header = _b.headerStored(workspaceId, q.subjectId, input.header, rev.header, isNew: quoteId == null);
     // checked before anything is written, so a refused save leaves the draft as it was
     final dated = demoQuoteLinesDated(input.lines, header, on);
     // as the server: each line takes its configured price for the quote's customer and date

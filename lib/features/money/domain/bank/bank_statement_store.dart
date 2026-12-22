@@ -89,6 +89,26 @@ abstract interface class BankStatementRepository {
     required String requestId,
   });
 
+  /// Splits what is free of money in over [parts], all of them or none; what
+  /// no part takes stays its credit. The same [requestId] with the same parts
+  /// answers its first answer.
+  Future<BankLineStatus?> allocateLine(
+    String lineId, {
+    required List<BankSplitPart> parts,
+    required String note,
+    required String requestId,
+  });
+
+  /// Undoes what money in paid on [invoiceId] for [reason]; its other parts
+  /// stand and the money is free again. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> unallocateLine(
+    String lineId, {
+    required String invoiceId,
+    required String reason,
+    required String requestId,
+  });
+
   /// #5136 L3 -- money in becomes [memberId]'s payment with no invoice yet:
   /// it reads [BankLineStatus.recorded] and waits in /invoices "To do". Its
   /// undo is [unmatchIn], which reverses the payment and opens the line again.

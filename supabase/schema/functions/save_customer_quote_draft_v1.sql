@@ -53,6 +53,11 @@ begin
                    else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
                            from jsonb_each(coalesce(v_rev.header, '{}'::jsonb) || v_header) e
                           where e.value <> 'null'::jsonb) end;
+  -- a new quote that does not name how its goods change hands takes the business's way; named as null it stays unsaid
+  if p_quote_id is null and (p_header ? 'delivery_mode') is not true then
+    v_header := public.document_handover_defaults(p_workspace_id, 'sales') || v_header;
+  end if;
+  v_header := public.document_addresses_set(p_workspace_id, p_subject, v_header);
   -- the quote's day wanted replaces its lines' days, as an order's does
   v_wanted := public.document_day(v_header ->> 'requested_on');
   if v_wanted < v_on then
