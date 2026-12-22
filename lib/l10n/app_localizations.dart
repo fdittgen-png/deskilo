@@ -18163,6 +18163,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 other person} other{{count} other people}}'**
   String decidePeopleUnnamed(int count);
 
+  /// Said once when a second person gets the right to approve bills
+  ///
+  /// In en, this message translates to:
+  /// **'From now on {who} or you decide each other\'s bills.'**
+  String decideTogetherNow(String who);
+
   /// For whom a decision waits
   ///
   /// In en, this message translates to:
@@ -24288,6 +24294,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{actor} decided as the only person who could: {what} · {amount}'**
   String eventSoleDecision(String actor, String what, String amount);
+
+  /// Line of a decision taken alone when its amount is not said
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what}'**
+  String eventSoleDecisionPlain(String actor, String what);
 
   /// #2573 open the purchase an expense request was filed as
   ///
@@ -64475,11 +64487,95 @@ abstract class AppLocalizations {
   /// **'Block'**
   String get requestBlock;
 
+  /// The owner's own request that nobody else can decide
+  ///
+  /// In en, this message translates to:
+  /// **'Decide it yourself'**
+  String get requestDecideYourself;
+
+  /// Why the owner may decide it
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else can decide this request. Your decision is recorded as taken alone.'**
+  String get requestDecideYourselfHint;
+
+  /// A proposed discount (percent arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} off'**
+  String requestFigureDiscount(String percent);
+
+  /// A proposed amount for each half-day beyond the subscription
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} for each extra half-day'**
+  String requestFigureHalfDay(String figure);
+
+  /// A proposed figure against the one it replaces (both arrive formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{after} instead of {before}'**
+  String requestFigureInstead(String after, String before);
+
+  /// A proposed amount for each month; figure is the amount, or requestFigureInstead
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} a month'**
+  String requestFigureMonth(String figure);
+
+  /// The proposed share of the full time a member subscribes to, in percent
+  ///
+  /// In en, this message translates to:
+  /// **'{figure} of full time'**
+  String requestFigureShare(String figure);
+
+  /// The proposed figures and the first day they count
+  ///
+  /// In en, this message translates to:
+  /// **'{figures}, from {date}'**
+  String requestFiguresFrom(String figures, String date);
+
   /// Shown as a text in message requests card (directory).
   ///
   /// In en, this message translates to:
   /// **'Ignore'**
   String get requestIgnore;
+
+  /// The rule of a waiting request asks for a yes nobody can give now
+  ///
+  /// In en, this message translates to:
+  /// **'Under its rule nobody can complete it at the moment.'**
+  String get requestRuleStuck;
+
+  /// Since when a request waits (a day and time)
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting since {when}'**
+  String requestSince(String when);
+
+  /// Button: takes one's own waiting request back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get requestWithdraw;
+
+  /// What taking a request back does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changes, and nobody is asked any more. You can ask again later.'**
+  String get requestWithdrawBody;
+
+  /// Title of the question before a request is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this request?'**
+  String get requestWithdrawTitle;
+
+  /// Said after a request was taken back; line is the request
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: {line}'**
+  String requestWithdrawn(String line);
 
   /// #1643 calendar file: reservationCalendarFileButton
   ///
@@ -65824,6 +65920,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {from}, no end date'**
   String roomRentWindowOpen(String from);
+
+  /// On a validation rule: the people who can decide now
+  ///
+  /// In en, this message translates to:
+  /// **'Can decide now: {who}'**
+  String ruleCanDecideNow(String who);
+
+  /// On a validation rule: the reader is the only person who can decide
+  ///
+  /// In en, this message translates to:
+  /// **'Only you: you decide your own'**
+  String get ruleOnlyYou;
 
   /// SAF-T Financial export (#2379): why the contact is asked
   ///
@@ -73121,7 +73229,7 @@ abstract class AppLocalizations {
   /// #2871 setup run steps: setupApprovalsFlowOutcomeBody
   ///
   /// In en, this message translates to:
-  /// **'{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request.'**
+  /// **'{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.'**
   String setupApprovalsFlowOutcomeBody(int required);
 
   /// #2871 setup run steps: setupApprovalsFlowRequest
@@ -76528,7 +76636,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -91820,7 +91928,7 @@ abstract class AppLocalizations {
   /// #840 - the invariant, stated where the rules are set
   ///
   /// In en, this message translates to:
-  /// **'Whoever creates an event never validates it. It waits for someone else, or expires undecided.'**
+  /// **'Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.'**
   String get validationNoSelfDesc;
 
   /// #840 - summary chip when the owner exception is off
@@ -91862,7 +91970,7 @@ abstract class AppLocalizations {
   /// #840 - subtitle under that switch
   ///
   /// In en, this message translates to:
-  /// **'The single exception, and the owner\'s alone: an admin never validates their own act.'**
+  /// **'The owner validates their own even while somebody else could. An admin never validates their own act.'**
   String get validationOwnerSelfDesc;
 
   /// #840 - summary chip when the owner exception is on

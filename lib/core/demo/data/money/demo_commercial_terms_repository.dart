@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/commercial_terms_repository.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/package.dart';
@@ -214,6 +215,41 @@ class DemoCommercialTerms implements CommercialTermsRepository {
                 items: items,
               ),
             );
+    _fileProposal(memberId, _m.negotiations[memberId]!);
+  }
+
+  /// Files the request that decides the deal proposed for [memberId], as
+  /// propose_price_negotiation does; nothing where no events are kept.
+  void _fileProposal(String memberId, PriceNegotiation proposed) {
+    final events = _m.eventRepository;
+    final deal = proposed.pending;
+    if (events == null || deal == null) return;
+    events.events.add(
+      WorkspaceEvent(
+        id: 'negotiation-${events.events.length + 1}',
+        workspaceId: events.workspaceId,
+        type: EventType.priceNegotiation,
+        action: EventAction.submitted,
+        actorMemberId: events.respondingMemberId,
+        subjectMemberId: memberId,
+        payload: {
+          'fee_cents': deal.feeCents,
+          'overage_fee_cents': deal.overageFeeCents,
+          'discount_percent': deal.discountPercent,
+          'subscription_pct': deal.subscriptionPct,
+          'items': deal.items,
+          'item_count': deal.items.values.fold<int>(0, (n, prices) => n + prices.length),
+          'note': deal.note,
+          'valid_from': deal.validFrom.toIso8601String().substring(0, 10),
+          'default': {
+            'fee_cents': proposed.defaultFeeCents,
+            'overage_fee_cents': proposed.defaultOverageFeeCents,
+          },
+        },
+        status: EventStatus.pending,
+        createdAt: events.now(),
+      ),
+    );
   }
 }
 

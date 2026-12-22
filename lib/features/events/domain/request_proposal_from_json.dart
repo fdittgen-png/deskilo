@@ -4,6 +4,7 @@
 // payload of the event, which only somebody who may read that kind of request receives.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import 'event_payload_from_json.dart';
 import 'workspace_event.dart';
 
 /// What one figure of a proposal is.

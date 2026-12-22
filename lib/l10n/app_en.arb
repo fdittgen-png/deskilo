@@ -15790,6 +15790,15 @@
       }
     }
   },
+  "decideTogetherNow": "From now on {who} or you decide each other's bills.",
+  "@decideTogetherNow": {
+    "description": "Said once when a second person gets the right to approve bills",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "decideWaitingFor": "Waiting for: {who}",
   "@decideWaitingFor": {
     "description": "For whom a decision waits",
@@ -21040,6 +21049,18 @@
         "type": "String"
       },
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSoleDecisionPlain": "{actor} decided as the only person who could: {what}",
+  "@eventSoleDecisionPlain": {
+    "description": "Line of a decision taken alone when its amount is not said",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
         "type": "String"
       }
     }
@@ -53897,9 +53918,111 @@
   "@requestBlock": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestDecideYourself": "Decide it yourself",
+  "@requestDecideYourself": {
+    "description": "The owner's own request that nobody else can decide"
+  },
+  "requestDecideYourselfHint": "Nobody else can decide this request. Your decision is recorded as taken alone.",
+  "@requestDecideYourselfHint": {
+    "description": "Why the owner may decide it"
+  },
+  "requestFigureDiscount": "{percent} off",
+  "@requestFigureDiscount": {
+    "description": "A proposed discount (percent arrives formatted)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureHalfDay": "{figure} for each extra half-day",
+  "@requestFigureHalfDay": {
+    "description": "A proposed amount for each half-day beyond the subscription",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureInstead": "{after} instead of {before}",
+  "@requestFigureInstead": {
+    "description": "A proposed figure against the one it replaces (both arrive formatted)",
+    "placeholders": {
+      "after": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureMonth": "{figure} a month",
+  "@requestFigureMonth": {
+    "description": "A proposed amount for each month; figure is the amount, or requestFigureInstead",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFigureShare": "{figure} of full time",
+  "@requestFigureShare": {
+    "description": "The proposed share of the full time a member subscribes to, in percent",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "requestFiguresFrom": "{figures}, from {date}",
+  "@requestFiguresFrom": {
+    "description": "The proposed figures and the first day they count",
+    "placeholders": {
+      "figures": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "requestIgnore": "Ignore",
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
+  },
+  "requestRuleStuck": "Under its rule nobody can complete it at the moment.",
+  "@requestRuleStuck": {
+    "description": "The rule of a waiting request asks for a yes nobody can give now"
+  },
+  "requestSince": "Waiting since {when}",
+  "@requestSince": {
+    "description": "Since when a request waits (a day and time)",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "requestWithdraw": "Withdraw",
+  "@requestWithdraw": {
+    "description": "Button: takes one's own waiting request back"
+  },
+  "requestWithdrawBody": "Nothing changes, and nobody is asked any more. You can ask again later.",
+  "@requestWithdrawBody": {
+    "description": "What taking a request back does"
+  },
+  "requestWithdrawTitle": "Withdraw this request?",
+  "@requestWithdrawTitle": {
+    "description": "Title of the question before a request is taken back"
+  },
+  "requestWithdrawn": "Withdrawn: {line}",
+  "@requestWithdrawn": {
+    "description": "Said after a request was taken back; line is the request",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "reservationCalendarFileButton": "Save calendar file",
   "@reservationCalendarFileButton": {
@@ -55017,6 +55140,19 @@
         "type": "String"
       }
     }
+  },
+  "ruleCanDecideNow": "Can decide now: {who}",
+  "@ruleCanDecideNow": {
+    "description": "On a validation rule: the people who can decide now",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleOnlyYou": "Only you: you decide your own",
+  "@ruleOnlyYou": {
+    "description": "On a validation rule: the reader is the only person who can decide"
   },
   "saftContactIntro": "The authority's file names a contact person, and Luxembourg's a telephone too. It is written into this file only.",
   "@saftContactIntro": {
@@ -60969,7 +61105,7 @@
   "@setupApprovalsFlowOutcome": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcome"
   },
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.",
   "@setupApprovalsFlowOutcomeBody": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcomeBody",
     "placeholders": {
@@ -63706,7 +63842,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -76120,7 +76256,7 @@
   "@validationMinAmountDesc": {
     "description": "#982 validation domains: validationMinAmountDesc"
   },
-  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided.",
+  "validationNoSelfDesc": "Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.",
   "@validationNoSelfDesc": {
     "description": "#840 - the invariant, stated where the rules are set"
   },
@@ -76148,7 +76284,7 @@
   "@validationOwnerSelf": {
     "description": "#840 - switch: the owner may validate their own event"
   },
-  "validationOwnerSelfDesc": "The single exception, and the owner's alone: an admin never validates their own act.",
+  "validationOwnerSelfDesc": "The owner validates their own even while somebody else could. An admin never validates their own act.",
   "@validationOwnerSelfDesc": {
     "description": "#840 - subtitle under that switch"
   },

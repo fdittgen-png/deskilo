@@ -33,6 +33,12 @@ Future<String?> decideEvent(WidgetRef ref, String eventId,
   return null;
 }
 
+/// Takes back the waiting request [eventId] of [workspaceId], which the reader asked for. [requestId] stays the same for
+/// a retry of the same tap, so a lost answer never makes a second step. A refusal is thrown as the server gave it: the
+/// caller's guarded action says it, and refreshes the pages itself once it succeeded.
+Future<void> withdrawEvent(WidgetRef ref, {required String workspaceId, required String eventId, required String requestId}) =>
+    ref.read(eventRepositoryProvider).withdraw(workspaceId, eventId, requestId: requestId);
+
 /// #3587 — records this member's decision on [eventId] and reads the event
 /// back, because a quorum may keep it pending after this member's yes:
 /// [approved] once its effect happened, [pending] while it waits for other

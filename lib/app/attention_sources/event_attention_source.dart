@@ -35,6 +35,7 @@ final pendingDecisionsAttention = AttentionSource(
     eventsProvider,
     eventDecisionsProvider,
     validationPoliciesProvider,
+    decisionOverviewProvider,
     myPendingEventsProvider,
   ],
   lines: (ref) async => [

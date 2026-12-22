@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo/features/events/domain/event_decision.dart';
 import 'package:deskilo/features/events/domain/event_repository.dart';
+import 'package:deskilo/features/events/domain/request_waits_from_json.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -10,6 +13,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
+import '../../codes/sole_decision_kind.dart';
+import 'demo_request_waits.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
 
@@ -48,12 +53,23 @@ class FakeEventRepository implements EventRepository {
   /// decide which other members' events they read (#3293).
   Set<WorkspacePermission> Function()? viewerPermissions;
 
+  /// The people of this space with the rights they hold now: who can decide
+  /// a request is read from them. None for the suite's own tests, where
+  /// nobody is alone and no request names whom it waits for.
+  List<DemoPerson> Function()? people;
+
+  /// Whether the space keeps purchases, whose bills people decide.
+  bool Function()? purchasesOn;
+
   final events = <WorkspaceEvent>[];
   final decisions = <EventDecision>[];
 
   /// #3291 — what the space's other stores do once an event is decided,
   /// the effects respond_to_event applies (0101); none for the suite.
   Future<void> Function(WorkspaceEvent decided, {required bool accepted})? onDecided;
+
+  /// What the space's other stores drop when a request is taken back.
+  void Function(WorkspaceEvent withdrawn)? onWithdrawn;
   final policies = <ValidationPolicy>[];
 
   String _responding = 'member-1';
@@ -106,35 +122,20 @@ class FakeEventRepository implements EventRepository {
   }
 
   /// #3293 — events_select (0216): a type the member's permissions read
-  /// in this space ([eventTypeViewPermissions]), their own event as its
-  /// actor or subject, or a validator its rule names; a privacy incident
-  /// only with managePrivacy held now (0667). Somebody who is not an
-  /// active member of the space reads none of it.
+  /// in this space, their own event as its actor or subject, or a validator
+  /// its rule names ([demoReadsEvent]). Somebody who is not an active member
+  /// of the space reads none of it.
   bool _mayRead(WorkspaceEvent e, {bool ownCounts = true}) {
     if (decider == null) return true;
     final me = decider!();
-    if (me == null || me.status != MemberStatus.active) return false;
-    final held = viewerPermissions?.call() ?? const {};
-    // 0667 — RESTRICTIVE: a privacy incident is read with managePrivacy
-    // held now, whoever recorded it or is asked to validate it.
-    if (e.type == EventType.privacyIncident &&
-        !held.contains(WorkspacePermission.managePrivacy)) {
-      return false;
-    }
-    // #4136 (0802) — RESTRICTIVE: an attempt not checked is read with
-    // viewFinances, whatever else would grant it.
-    if (e.type == EventType.paymentAttemptUnreadable &&
-        !held.contains(WorkspacePermission.viewFinances)) {
-      return false;
-    }
-    if (ownCounts && (e.actorMemberId == me.id || e.subjectMemberId == me.id)) {
-      return true;
-    }
-    if (eventTypeViewPermissions(e.type.dbName).any(held.contains)) return true;
-    final policy = policyFor(e.type.dbName, policies);
-    return policy.validatorScope == 'members' ||
-        (policy.validatorScope == 'listed' &&
-            policy.eligibleAdminIds.contains(me.id));
+    if (me == null) return false;
+    return demoReadsEvent(
+      me,
+      viewerPermissions?.call() ?? const {},
+      e,
+      policyFor(e.type.dbName, policies),
+      ownCounts: ownCounts,
+    );
   }
 
   @override
@@ -163,11 +164,14 @@ class FakeEventRepository implements EventRepository {
         code: DkCode.dkn01,
       );
     }
+    // the owner who is the only one able to decide does so, recorded once
+    final alone = me != null && _rules.alone(event, me.id);
     if (decider != null &&
         (me == null ||
             !event.isDecidedBy(
               me,
               policy: policyFor(event.type.dbName, policies),
+              alone: alone,
             ))) {
       // #3293 — as respond_to_event: the actor, a member outside the
       // rule's scope and a former member never decide.
@@ -186,6 +190,7 @@ class FakeEventRepository implements EventRepository {
         decidedAt: _clock(),
       ),
     );
+    if (alone) _recordAlone(event, accept: accept);
     if (!accept) {
       events[i] = event.copyWith(
         status: EventStatus.rejected,
@@ -204,6 +209,86 @@ class FakeEventRepository implements EventRepository {
       );
       await onDecided?.call(events[i], accepted: true);
     }
+  }
+
+  /// Files the entry of [event], which the owner who asked decided alone. The
+  /// amount is said only where everybody who reads such entries may read that
+  /// kind of request.
+  void _recordAlone(WorkspaceEvent event, {required bool accept}) {
+    final amountIsRead = eventTypeViewPermissions(
+      event.type.dbName,
+    ).containsAll(eventTypeViewPermissions(EventType.soleDecision.dbName));
+    recordSoleDecision(event.actorMemberId, {
+      'what': (accept ? SoleDecisionKind.requestAccepted : SoleDecisionKind.requestDeclined).wire,
+      'event_id': event.id,
+      'event_type': event.type.dbName,
+      if (amountIsRead) 'amount_cents': ?event.payloadAmountMinor,
+    });
+  }
+
+  DemoRequestRules get _rules =>
+      DemoRequestRules(people: people?.call() ?? const [], policies: policies, decisions: decisions);
+
+  /// The signed-in member among the space's [people]; null when they are not
+  /// an active one.
+  DemoPerson? get _reader => people
+      ?.call()
+      .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
+      .firstOrNull;
+
+  /// The request each withdrawal was asked for, by its request id.
+  final _withdrawals = <String, String>{};
+
+  /// As withdraw_event_v1: by whoever asked, for the kinds taken back here,
+  /// while nobody decided it; a repeated request answers its first answer.
+  @override
+  Future<void> withdraw(
+    String workspaceId,
+    String eventId, {
+    required String requestId,
+  }) async {
+    final i = events.indexWhere((e) => e.id == eventId && e.workspaceId == workspaceId);
+    if (i < 0 || events[i].actorMemberId != respondingMemberId) {
+      throw _refused(DkCode.dkn01, 'a request is withdrawn by whoever asked', {'reason': 'event'});
+    }
+    final event = events[i];
+    if (!demoWithdrawable(event)) {
+      throw _refused(DkCode.dkn01, 'this kind of request is not withdrawn here', {'reason': 'kind'});
+    }
+    final asked = _withdrawals[requestId];
+    if (asked == eventId) return;
+    if (asked != null) throw _refused(DkCode.dkg30, 'this request id was already used for a different request');
+    if (event.status != EventStatus.pending && event.status != EventStatus.withdrawn) {
+      throw _refused(DkCode.dkd01, 'already decided', {'status': event.status.name});
+    }
+    _withdrawals[requestId] = eventId;
+    if (event.status == EventStatus.withdrawn) return;
+    events[i] = event.copyWith(
+      status: EventStatus.withdrawn,
+      decidedAt: _clock(),
+      payload: {...event.payload, 'withdrawn_by': respondingMemberId},
+    );
+    onWithdrawn?.call(events[i]);
+  }
+
+  static PostgrestException _refused(String code, String message, [Map<String, Object?>? details]) =>
+      PostgrestException(message: message, code: code, details: details == null ? null : jsonEncode(details));
+
+  /// As decision_waits_v1: the waiting requests the signed-in member reads,
+  /// and who else decides the bills when they do.
+  @override
+  Future<DecisionOverview> fetchDecisionOverview(String workspaceId) async {
+    if (failReads) throw StateError('what waits could not be read');
+    final me = _reader;
+    if (me == null) return const DecisionOverview();
+    final rules = _rules;
+    return DecisionOverview(
+      requests: {
+        for (final e in events)
+          if (e.workspaceId == workspaceId && e.isPending && _mayRead(e)) e.id: rules.waits(e, me),
+      },
+      bills: purchasesOn?.call() ?? false ? rules.bills(me) : null,
+    );
   }
 
   @override

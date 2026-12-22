@@ -8,6 +8,7 @@ import '../../../core/data/sweep_throttle.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
+import '../domain/request_waits_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 
@@ -82,6 +83,24 @@ class SupabaseEventRepository implements EventRepository {
       'p_accept': accept,
     });
   }
+
+  @override
+  Future<void> withdraw(
+    String workspaceId,
+    String eventId, {
+    required String requestId,
+  }) async {
+    await _client.rpc<dynamic>('withdraw_event_v1', params: {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_event_id': eventId,
+    });
+  }
+
+  @override
+  Future<DecisionOverview> fetchDecisionOverview(String workspaceId) async => DecisionOverview.fromJson(
+        await _client.rpc<dynamic>('decision_waits_v1', params: {'p_workspace_id': workspaceId}),
+      );
 
   @override
   Future<String> requestInvoiceWriteoff(

@@ -6,8 +6,12 @@
 // event repository asks it with the persona's effective permissions, so an
 // administrator whose matrix lacks viewFinances and issueInvoices reads
 // nobody else's payment there either.
+import 'package:deskilo/features/workspace/domain/feature_resolution.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 
+import 'event_repository.dart';
 import 'workspace_repository.dart';
 import 'workspace_roles_repository.dart';
 
@@ -25,6 +29,34 @@ Set<WorkspacePermission> Function() demoViewerPermissions(
       space.workspaces.where((w) => w.id == workspaceId).firstOrNull,
       custom: roles.grantedTo(actor()),
     );
+
+/// Wires [events] of the space [workspaceId] to its people: what [actor], the signed-in member, may read, and who can
+/// decide a waiting request.
+void wireEventPeople(
+  FakeEventRepository events,
+  FakeWorkspaceRepository space,
+  FakeWorkspaceRoles roles,
+  String workspaceId,
+  String Function() actor,
+) {
+  Workspace? workspace() => space.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  events
+    ..viewerPermissions = demoViewerPermissions(space, roles, workspaceId, actor)
+    ..people = (() => [
+      for (final m in [space.myMember, ...space.otherMembers])
+        (
+          member: m,
+          name: space.memberNames[m.id] ?? '',
+          rights: effectivePermissions(m, workspace(), custom: roles.grantedTo(m.id)),
+        ),
+    ])
+    ..purchasesOn = () => switch (workspace()) {
+      final Workspace w => effectiveFeatures(
+        resolveEnabledFeatures(w.featureFlags),
+      ).contains(WorkspaceFeature.purchases),
+      null => false,
+    };
+}
 
 /// Who reads an event of each type beyond the person who asked and the person it is about, as the server's
 /// event_type_entries rows say (1178; event_type_registry_test keeps the two equal). A type with no entry is read by
