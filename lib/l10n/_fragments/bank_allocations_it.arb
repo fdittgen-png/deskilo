@@ -1,0 +1,8 @@
+{
+  "@@locale": "it",
+  "bankLineAllocated": "{count, plural, one{{count} fattura} other{{count} fatture}} · {allocated} assegnati · {credit} a credito",
+  "bankLineAllocatedPending": "{allocation}: in attesa di approvazione",
+  "bankAllocationsTitle": "Dove è andato il denaro",
+  "bankAllocationsReceived": "{amount} ricevuti il {day}",
+  "bankAllocationsElsewhere": "{amount} non sono più credito: una fattura successiva li ha detratti, oppure sono stati spostati a un altro cliente."
+}

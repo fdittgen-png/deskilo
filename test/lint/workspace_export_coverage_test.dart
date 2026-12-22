@@ -304,7 +304,10 @@ const Map<String, String> _notExported = {
   'national_channel_acceptances':
       '#3159 — the receipt of a national e-invoicing channel (SdI, Verifactu) that '
           'accepted a submission of the space: the channel issues and keeps it; it '
-          'only opens the issuing gate of this server',
+          'says a test passed, and marks who issued before the operator recorded evidence',
+  'national_channel_authorisations':
+      'the production authorisations the operator of this server recorded: an issuer, a digest of '
+          'its connection here and a reference; they hold for this server\'s connection only',
   'provider_payouts':
       '#2380 — the payouts a payment provider reported: the provider issues and keeps '
           'them; the payments they carried are exported as ledger rows',
@@ -740,6 +743,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // whether a billing customer was made by an order for one sale: a mark of that billing identity, which travels with
     // it like the usual payment method above; the customer's row and party are exported as any customer's
     'one_time',
+    // the group a billing customer is sorted into: a mark of the same billing identity, which travels with it; the groups
+    // themselves are exported whole
+    'customer_group_id',
   },
   'services': {
     // #4293 — the place an item belongs at: this installation's own place row. The places of a

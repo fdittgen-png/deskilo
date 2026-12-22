@@ -60,6 +60,13 @@ trap 'rm -rf "$WORK"' EXIT
 
 "$PSQL" "$DB_URL" -X -At -c 'select 1' >/dev/null 2>&1 || fail "cannot reach the database"
 
+# The files are written with pgTAP, which a database has only while its tests run. Where it is missing it is created for
+# this run and removed at the end, so the database is left as it was found.
+if [ "$("$PSQL" "$DB_URL" -X -At -c "select count(*) from pg_extension where extname = 'pgtap'")" = 0 ]; then
+  trap '"$PSQL" "$DB_URL" -X -q -c "drop extension if exists pgtap" >/dev/null 2>&1; rm -rf "$WORK"' EXIT
+  "$PSQL" "$DB_URL" -X -q -v ON_ERROR_STOP=1 -c 'create extension pgtap with schema extensions' || fail "pgTAP could not be created"
+fi
+
 started=$SECONDS
 swept=0; total=0; unusable=""
 echo "--- the forbidden writes, on the rows the suite posts"

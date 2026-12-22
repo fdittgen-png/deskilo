@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3932 (0819): the Spanish connector's sandbox test opens the Spanish issuing
--- gate through the real writers, and nothing else moves. Walk: refused; a test
--- whose document the AEAT refused leaves it shut; an accepted one opens it
--- (a sandbox acceptance of that transmission); another issuer identity does
+-- #3932 (0819, 1280): the Spanish connector's sandbox test is recorded through
+-- the real writers, and nothing else moves. Walk: refused; a test whose
+-- document the AEAT refused is no passed test; an accepted one is, and live
+-- issuing stays shut (a sandbox acceptance of that transmission); another issuer identity does
 -- not inherit it. Throughout, the live chain (verifactu_records), the issued
 -- invoices and the transmissions of invoices are byte for byte what they were,
 -- and the next live record continues the live chain: a test record starts its
@@ -49,11 +49,17 @@ select set_config('es.before', pg_temp.snapshot(), false);
 create function pg_temp.refused() returns boolean language sql as $$
   select 'seller_country_unsupported' = any(public.invoice_essentials_missing(
     '00000000-0000-4000-8000-0000003932b1'::uuid, '00000000-0000-4000-8000-0000003932c1'::uuid,
-    jsonb_build_object('seller', jsonb_build_object('street','s','city','c','postal_code','41001',
+    jsonb_build_object('seller', jsonb_build_object('vat_id',(select vat_id from public.workspaces where id = '00000000-0000-4000-8000-0000003932b1'),
+                                                    'legal_id',(select legal_id from public.workspaces where id = '00000000-0000-4000-8000-0000003932b1'),
+                                                    'street','s','city','c','postal_code','41001',
                                                     'country','ES','vat_regime','vat_registered'),
                        'buyer', jsonb_build_object('name','Buyer','street','s','city','c','country','ES')),
     jsonb_build_array(jsonb_build_object('category','S','percent',21,'gross_cents',12100,
                                          'net_cents',10000,'vat_cents',2100))))
+$$;
+-- whether the test the AEAT accepted is the present configuration's
+create function pg_temp.tested() returns boolean language sql as $$
+  select (public.national_channel_states('00000000-0000-4000-8000-0000003932b1') #>> '{0,tested}')::boolean
 $$;
 -- one sandbox test through the real writers: prepare, claim, outcome
 create function pg_temp.test(p_hash text) returns uuid language plpgsql as $f$
@@ -83,7 +89,7 @@ select ok(pg_temp.refused(), 'a refused record keeps the gate shut');
 select is(pg_temp.acceptances(), 0, 'and records no acceptance');
 select set_config('es.t2', pg_temp.test('h2')::text, false);
 select is(pg_temp.verdict(current_setting('es.t2')::uuid, 'accepted'), 'true', 'the AEAT accepts the record');
-select ok(not pg_temp.refused(), 'an accepted record opens the gate, through the real writers');
+select ok(pg_temp.tested() and pg_temp.refused(), 'an accepted record is a passed test, through the real writers, and opens no live issuing');
 select is((select environment || '|' || (receipt ->> 'transmission_id')
              from public.national_channel_acceptances
             where workspace_id = '00000000-0000-4000-8000-0000003932b1' and channel = 'es_verifactu'),
@@ -91,9 +97,9 @@ select is((select environment || '|' || (receipt ->> 'transmission_id')
 select is(pg_temp.verdict(current_setting('es.t2')::uuid, 'accepted'), 'true', 'the same verdict read again');
 select is(pg_temp.acceptances(), 1, 'a replay changes nothing');
 update public.workspaces set vat_id = 'ESB99999999' where id = '00000000-0000-4000-8000-0000003932b1';
-select ok(pg_temp.refused(), 'another issuer identity does not inherit the sandbox acceptance');
+select ok(not pg_temp.tested(), 'another issuer identity does not inherit the sandbox acceptance');
 update public.workspaces set vat_id = '' where id = '00000000-0000-4000-8000-0000003932b1';
-select ok(not pg_temp.refused(), 'the tested identity does');
+select ok(pg_temp.tested(), 'the tested identity does');
 
 -- the live chain, the invoices and the invoices'' transmissions: unchanged
 select is(pg_temp.snapshot(), current_setting('es.before'),

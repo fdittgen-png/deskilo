@@ -847,6 +847,7 @@
     }
   },
   "journeyValidatorsMatch": "Pago conciliado — a la espera de la decisión de los validadores",
+  "journeyValidatorsPayment": "Se registró un pago de {amount}: espera la confirmación de los validadores",
   "journeyValidatorsWriteoff": "Cancelación del resto solicitada — a la espera de los validadores",
   "journeyIssuerRefunds": "Nota de crédito — reembolse {amount} a {name} y regístrelo",
   "@journeyIssuerRefunds": {
@@ -981,7 +982,7 @@
   "journeyHowPaymentWorkspace": "Espera el dinero. Pasado el plazo envía los niveles de recordatorio configurados — a mano o automáticamente.",
   "journeyHowPaymentMember": "Paga en línea (liquidado al instante) o por transferencia, y luego registra el pago para que el espacio lo sepa.",
   "journeyHowConfirmationWorkspace": "Otro admin confirma el pago declarado; el emisor concilia luego el pago registrado con la factura (Marcar pagada) — una regla de validación puede pasar la conciliación a los validadores. ¿Pagó de más? Una nota de crédito. ¿De menos? Parcialmente pagada, el resto se debe hasta pagarlo o cancelarlo.",
-  "journeyHowConfirmationMember": "Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos.",
+  "journeyHowConfirmationMember": "Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos, si tiene cuenta.",
   "journeyHowClosedWorkspace": "Pagada, resto cancelado o reembolsada: la factura pasa al archivo. Una factura errónea se marca como tal y se reemplaza — antes del pago, nunca después.",
   "journeyHowClosedMember": "El mes se lee saldado y la factura sigue legible para siempre: vista rápida, PDF, compartir.",
   "journeyTimelineTitle": "Cronología",
@@ -1167,7 +1168,7 @@
   "wizardTodoNone": "No queda nada abierto.",
   "wizardWhoValidators": "Validadores",
   "registerPaymentTitle": "Registrar un pago",
-  "registerPaymentHint": "Un pago que llegó al espacio: el socio lo confirma y luego puede conciliarse con una factura.",
+  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.",
   "registerPaymentMember": "Socio",
   "registerPaymentAmount": "Importe",
   "registerPaymentMethod": "Medio",

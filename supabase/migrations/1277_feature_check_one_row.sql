@@ -14,14 +14,16 @@
 --     zone file of the server.
 -- What an app of the last release does after the change: the same as before.
 
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+-- Installations hold older functions with other line breaks than these files, so a place is named by its words.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
 returns text language plpgsql as $f$
 begin
-  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
-  return replace(p_def, p_old, p_new);
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
 end;
 $f$;
-revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
 
 -- restates 0437
 create or replace function public.feature_raw(p_flags jsonb, p_key text)
@@ -68,27 +70,19 @@ $fn$;
 revoke execute on function public.time_zone_name_exact(text) from public, anon;
 grant execute on function public.time_zone_name_exact(text) to authenticated, service_role;
 
-do $patch$
+-- One row for the feature and one for each parent. Written whole, since an installation may hold it
+-- with other line breaks than the file that first wrote it. A cycle among the parents is a fault of the registry itself.
+-- restates 0227
+create or replace function public.feature_effective_in(p_flags jsonb, p_key text)
+returns boolean language plpgsql stable set search_path = public as $fn$
 declare
-  v_def text;
-begin
-  -- one row for the feature, one for each parent
-  v_def := pg_get_functiondef('public.feature_effective_in(jsonb, text)'::regprocedure);
-  v_def := pg_temp.anchor_replace(v_def, $o$  v_registry jsonb := public.feature_registry();
-$o$, $n$  v_parent text;
+  v_parent text;
   v_default boolean;
   v_on boolean;
-$n$);
-  v_def := pg_temp.anchor_replace(v_def, $o$  -- An unknown key is off: a gate must never open on a typo.
-  if not v_registry ? p_key then
-    return false;
-  end if;
+  v_key text := p_key;
+  v_depth int := 0;
+begin
   while v_key is not null loop
-    if not public.feature_raw(p_flags, v_key) then
-      return false;
-    end if;
-    v_key := v_registry -> v_key ->> 'parent';
-$o$, $n$  while v_key is not null loop
     select e.parent, e.default_on and e.core into v_parent, v_default
       from public.feature_registry_entries e where e.feature_key = v_key;
     -- An unknown key is off: a gate must never open on a typo. A parent without a row follows what is stored for it.
@@ -102,27 +96,36 @@ $o$, $n$  while v_key is not null loop
       return false;
     end if;
     v_key := v_parent;
-$n$);
-  if v_def is null then raise exception '1277: an anchor of feature_effective_in is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
+    v_depth := v_depth + 1;
+    if v_depth > 32 then
+      raise exception 'feature registry cycle at %', p_key using errcode = 'XX000';
+    end if;
+  end loop;
+  return true;
+end;
+$fn$;
+revoke execute on function public.feature_effective_in(jsonb, text) from public, anon;
+grant execute on function public.feature_effective_in(jsonb, text) to authenticated;
 
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.feature_available_in(text, text)'::regprocedure),
-    $o$  v_countries jsonb := public.feature_registry() -> p_key -> 'countries';$o$,
-    $n$  v_countries jsonb := (select to_jsonb(e.countries) from public.feature_registry_entries e where e.feature_key = p_key);$n$);
-  if v_def is null then raise exception '1277: the anchor of feature_available_in is not found exactly once' using errcode = 'P0001'; end if;
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.feature_available_in(text, text)'::regprocedure),
+    'v_countries\s+jsonb\s*:=[^;]*;',
+    $n$v_countries jsonb := (select to_jsonb(e.countries) from public.feature_registry_entries e where e.feature_key = p_key);$n$);
+  if v_def is null then raise exception '1277: the list of countries of feature_available_in is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- Only a name of letters, / and _ is tried: digits and signs could state an offset, which the setting takes and the
   -- list does not hold. A name the short way does not confirm is still looked up in the list, which has the last word.
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.validate_workspace_timezone()'::regprocedure),
-    $o$begin
-  if not exists ($o$,
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.validate_workspace_timezone()'::regprocedure),
+    '\mbegin\M',
     $n$begin
   if new.timezone ~ '^[A-Za-z_/]+$' and public.time_zone_name_exact(new.timezone) then
     return new;
-  end if;
-  if not exists ($n$);
-  if v_def is null then raise exception '1277: the anchor of validate_workspace_timezone is not found exactly once' using errcode = 'P0001'; end if;
+  end if;$n$);
+  if v_def is null then raise exception '1277: the start of validate_workspace_timezone is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;

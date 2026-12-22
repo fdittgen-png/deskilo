@@ -34,6 +34,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
@@ -276,6 +277,13 @@ class _Content extends ConsumerWidget {
             ),
           ),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
+        // what came in before the invoice, and its assignment once there is one
+        OrderAdvanceCard(
+          order: order,
+          workspaceId: workspaceId,
+          customer: names[order.subjectId] ?? '',
+          canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+        ),
         // a customer met once is said, and may be kept in the customer list
         OrderOneTimeCustomerCard(
           workspaceId: workspaceId,
@@ -301,6 +309,13 @@ class _Content extends ConsumerWidget {
             canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
             sourceNumber: order.reference ?? '',
             customer: (name: names[order.subjectId] ?? '', address: ''),
+            delivery: order.delivery,
+            // the list, the backlog and the order say what is left
+            onClosed: () => ref
+              ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)))
+              ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: order.id)))
+              ..invalidate(customerOrdersProvider(workspaceId))
+              ..invalidate(orderBacklogProvider(workspaceId)),
           ),
         ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],

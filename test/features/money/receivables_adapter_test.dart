@@ -7,12 +7,17 @@
 // note is a refund owed, and a hold, a rejected e-invoice, a finished
 // reminder ladder and a missing due date reach the line.
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/presentation/invoice_journey.dart';
 import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
+import 'package:deskilo/features/money/presentation/widgets/invoice_journey_view.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _issued = DateTime(2026, 11, 1, 9);
@@ -124,6 +129,42 @@ void main() {
     expect(r.awaitingCustomerConfirmation, isTrue);
     expect(r.paymentDeclared, isFalse);
     expect(r.declaredEventId, isNull);
+  });
+
+  test('one recorded for a customer without a login waits for the business, not for the customer', () async {
+    Member member(String userId) => Member(
+      id: 'member-1',
+      workspaceId: 'ws-1',
+      userId: userId,
+      isAdmin: false,
+      isOwner: false,
+      status: MemberStatus.active,
+    );
+    Future<Receivable> readFor(String userId) async {
+      final container = ProviderContainer(
+        overrides: [
+          eventsProvider.overrideWith((ref) async => [_payment(actor: 'admin-2')]),
+          workspaceMembersProvider.overrideWith((ref) async => [member(userId)]),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(invoiceEventFactsProvider, (_, _) {});
+      await container.read(eventsProvider.future);
+      await container.read(workspaceMembersProvider.future);
+      return ReceivablesReader(
+        matches: const {},
+        reminders: const {},
+        rules: const DunningRules(),
+        now: _now,
+        dayOf: (d) => DateTime(d.year, d.month, d.day),
+        eventFactsOf: container.read(invoiceEventFactsProvider),
+      ).read([_invoice()]).single;
+    }
+
+    final customer = await readFor('');
+    expect(customer.awaitingCustomerConfirmation, isFalse);
+    expect(customer.awaitingSecondApproval, isTrue);
+    expect((await readFor('user-1')).awaitingCustomerConfirmation, isTrue);
   });
 
   test('a confirmed payment on the account is to match', () {

@@ -6,10 +6,12 @@
 // #4356 -- the bar offers to book an appointment for a client.
 // #5255 -- on a session of "Mine" still to come, the practitioner asks for a substitute.
 // The requests to join a class waiting for a decision stand above the day, for whoever may decide them.
+// The rooms held stand above it too, and a room is reserved from here.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
@@ -29,12 +31,15 @@ import '../../../core/ui/kit/page_title.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
+import '../domain/session_room_reservations.dart';
 import '../domain/session_roster.dart';
+import '../providers/session_room_reservation_providers.dart';
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show AppointmentForClientButton;
 import 'session_join_requests_panel.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
 import 'session_substitute_sheet.dart';
+import 'widgets/session_room_holds.dart';
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
   const SessionRosterDayScreen({super.key, this.initialDay});
@@ -116,16 +121,24 @@ class _SessionRosterDayScreenState
     required bool teaches,
     required bool beside,
   }) {
-    final mine = teaches && (_mine ?? true);
+    // whoever holds a room for their own work without giving a class has something of their own too
+    final weekStart = startOfWeek(day, weekStartOf(appFormatOf(context)));
+    final held = ref.watch(sessionRoomHoldsProvider(roomHoldWeek(workspaceId, weekStart))).value;
+    final own = [for (final h in held ?? const <RoomHold>[]) if (h.mine) h]; // empty-ok: marked once read
+    final ofOwn = teaches || own.isNotEmpty;
+    final mine = ofOwn && (_mine ?? teaches);
     final list = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _DaySwitcher(day: day, onMove: _moveDay),
         CalendarWeekStrip(
-          weekStart: startOfWeek(day, weekStartOf(appFormatOf(context))),
+          weekStart: weekStart,
           selectedDay: day,
           today: addCalendarDays(day, -_offset),
-          groupsByDay: const {},
+          // the days the reader holds a room on
+          groupsByDay: {
+            for (final h in own) ref.watch(businessDateOfProvider)(h.heldFrom): const {CalendarGroup.bookings},
+          },
           countsByDay: const {},
           onSelect: (date) => _moveDay(calendarDaysBetween(day, date)),
         ),
@@ -135,8 +148,8 @@ class _SessionRosterDayScreenState
             onPressed: () => _moveDay(-_offset),
             child: Text(context.l10n.calendarToday),
           ),
-        // "Mine" is offered to someone who gives classes: to anyone else it is always empty.
-        if (teaches) ...[
+        // "Mine" is offered to someone who gives classes or holds a room: to anyone else it is always empty.
+        if (ofOwn) ...[
           const FormGap(),
           _ScopeChoice(
             key: const ValueKey('roster-scope-choice'),
@@ -149,6 +162,8 @@ class _SessionRosterDayScreenState
         ],
         // the requests to join waiting for whoever may decide them, whatever their day
         SessionJoinRequestsPanel(workspaceId: workspaceId),
+        RoomReserveButton(workspaceId: workspaceId, day: day),
+        SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart, mine: mine),
         const FormGap(),
         _Day(
           workspaceId: workspaceId,

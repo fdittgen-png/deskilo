@@ -3137,6 +3137,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Good to know**
 
+- A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3329,6 +3330,10 @@ Choose **Add a customer** and give a company or a name, the postal address, the 
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
+**Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
+
+**Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
+
 A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
 <!-- anchor: user.money.customers.access -->
@@ -3473,6 +3478,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown, and the method is not carried to the invoice.
 
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
+
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
 **Whom to talk to.** A customer's record lists, under **Contacts**, the persons you know at that customer (shown while sales orders are on). Whoever manages the customers adds one with **New contact**: a name, a function, an e-mail, a phone and a note, and may make one the **Preferred contact**. **Retire** keeps a contact on the orders that name it but suggests it for nothing new, and **Bring back** undoes it; **Erase** removes the person's data from the customer, and an order that named them keeps its own copy. In the order editor, **Contact** suggests the customer's contacts, the preferred one first, then, when the customer is linked to another business, the persons on that business's published card. Choose **Another person** to type someone, and **Save as contact** to keep them as a contact of the customer. The order keeps a copy of the person; once the order is confirmed, that copy is fixed, so a contact changed or erased later leaves it as it was. The order's page says **Contact:**, and sharing its confirmation proposes the contact's e-mail first, else the customer's.
@@ -3486,6 +3493,10 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Invoiced.** A confirmed order offers **Invoice this order**. Set the service and due dates and choose **Check the invoice**: the invoice is worked out by your own tax settings and set against the total the order froze; when it differs (the date, the customer's details or the tax facts changed), you confirm that you reviewed it. **Issue the invoice** issues it once: asking again, or a second person asking, gives the same invoice, and an answer that did not come back is looked up in the order before anything else is offered. The invoice carries the customer's reference and the **Payment terms** the order names, then the order is invoiced and opens its invoice; it can no longer be amended or cancelled. An order with an open amendment is invoiced once the amendment is confirmed or discarded. When the order came from a quote, the quote is invoiced with it, by the same invoice.
 
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
+
+**Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
+
+**What is left.** The list says **Partly delivered** or **Delivered** beside each order, and the chip **Partly delivered** shows only the orders that left in part. **Remaining to deliver** above the list turns it into one row per line with something left, the earliest day wanted first; tap a row to open its order. In the Demo, Atelier Lumi, a customer of a group, ordered six mugs and received four: two are left.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
 
@@ -4888,7 +4899,7 @@ Master data is the lists your business is set up with and that its pickers read:
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
-**Suppliers** and **Billing customers**.
+**Suppliers**, **Billing customers** and **Customer groups**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation
@@ -5187,7 +5198,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
@@ -5205,6 +5216,34 @@ The people booked into a class, who came and who did not: check them in as they 
 - A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Reserve a room
+
+**Audience:** Administrator · Owner
+
+A practitioner holds a room for a time, and nobody else is given a class, an appointment or a booking there.
+
+**Steps**
+
+1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
+3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
+6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
+
+**Good to know**
+
+- The right **Reserve rooms** lets a practitioner reserve for themselves only; it needs their own practitioner record. Whoever has **Manage services & packages** reserves for anyone and is not bound by the rules below.
+- The hours, the notice, the shortest and longest time, whether own clients are allowed and whether a reservation waits for an approval are set for the business and for each room (**Rooms: approval** and the settings beside it).
+- A reservation that waits for an approval already holds its room. If a manager moves it, somebody else decides on it.
+- Whoever may only see the roster reads that a room is **Taken** and when, never by whom or what for.
+- A class planned in a reservation is a draft until you tap **Publish**: customers see nothing before that. The planner refuses a class on a room somebody else holds.
+- A reservation in which people are already booked is neither moved nor cancelled; you are told how many they are. Move or call off those sessions first.
+- If the connection drops, tap **Reserve** again: the room is reserved only once.
+
+**See also:** [Roster](#roster) · [Timetable](#timetable)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join
@@ -7419,7 +7458,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - The token is stored on the server and never shown again.
 - The valid file is an EN 16931 invoice. Whether your country requires a platform, and which, is something to confirm with your accountant.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](#what-the-app-issues-and-what-stays-with-your-accountant).
-- In Italy no invoice is issued before the national platform (the SdI) has accepted one of the workspace's documents. **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the workspace issues; new credentials or another seller identity ask for a new test.
+- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
 **See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Legal identity](#your-legal-identity)
 

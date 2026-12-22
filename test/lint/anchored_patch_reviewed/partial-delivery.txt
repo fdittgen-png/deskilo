@@ -1,0 +1,4 @@
+# restates customer_order_json (1258, patched by 1266 and 1272) from its snapshot (supabase/schema/functions, pg_get_functiondef
+# of the replayed schema), which carries both patches (the discount and the prices, the goods still to deliver); against it the
+# change is the key `delivery` and its comment. pgTAP 717, 726, 872 and 895 read it.
+customer_order_json@1283

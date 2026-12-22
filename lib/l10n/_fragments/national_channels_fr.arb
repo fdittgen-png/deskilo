@@ -1,0 +1,22 @@
+{
+  "@@locale": "fr",
+  "nationalChannelsTitle": "Canaux nationaux de facturation électronique",
+  "nationalChannelsIntro": "Là où la loi fait passer chaque facture par une plateforme nationale, une entreprise émet des factures réelles une fois que vous avez enregistré son autorisation de production. Un test accepté par la plateforme n'ouvre pas l'émission réelle.",
+  "nationalChannelsEmpty": "Aucune entreprise de cette installation n'est reliée à un canal national.",
+  "nationalChannelsAuthorised": "Autorisation de production : enregistrée. Les factures réelles sont émises.",
+  "nationalChannelsKeptOpen": "Autorisation de production : manquante. Les factures sont émises comme avant jusqu'à ce que l'opérateur de l'installation l'enregistre.",
+  "nationalChannelsChanged": "Autorisation de production : plus valable. La connexion a changé depuis son enregistrement ; l'opérateur de l'installation l'enregistre à nouveau.",
+  "nationalChannelsWaiting": "Autorisation de production : manquante. Aucune facture réelle n'est émise tant que l'opérateur de l'installation ne l'a pas enregistrée.",
+  "nationalChannelsTested": "Test : accepté par la plateforme.",
+  "nationalChannelsNotTested": "Test : aucun accepté avec les réglages actuels.",
+  "nationalChannelsEvidence": "Référence {reference}, {day}",
+  "nationalChannelsRecord": "Enregistrer l'autorisation",
+  "nationalChannelsFormIntro": "Pour {name} ({taxNumbers}) et sa connexion actuelle. Une nouvelle connexion ou d’autres numéros fiscaux demandent un nouvel enregistrement.",
+  "nationalChannelsReference": "Référence de l'autorisation",
+  "nationalChannelsReferenceHelper": "Le numéro ou la référence de dossier donné par l'autorité. Jamais un mot de passe ni une clé.",
+  "nationalChannelsReferenceNeeded": "Saisissez la référence.",
+  "nationalChannelsDay": "Jour de l'autorisation",
+  "nationalChannelsDayNeeded": "Saisissez le jour, aujourd'hui ou avant.",
+  "nationalChannelsNotSaved": "L'autorisation n'a pas été enregistrée.",
+  "nationalChannelsRefused": "L'autorisation n'a pas été enregistrée : l'émetteur ou sa connexion a changé, ou la référence ou le jour n'est pas valable. Rouvrez la liste."
+}

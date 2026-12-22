@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "customerAddressesTitle": "Otras direcciones",
+  "customerAddressesNone": "Todavía no hay otra dirección.",
+  "customerAddressAdd": "Nueva dirección",
+  "customerAddressNewTitle": "Nueva dirección del cliente",
+  "customerAddressEditTitle": "Editar la dirección",
+  "customerAddressLabel": "Nombre de la dirección",
+  "customerAddressLabelHint": "Su propia palabra, por ejemplo Almacén",
+  "customerAddressRecipient": "Destinatario",
+  "customerAddressDefault": "Predeterminada para entregas",
+  "customerAddressDefaultHint": "Sustituye a la predeterminada que este cliente tiene ahora.",
+  "customerAddressLabelInvalid": "{max, plural, one{Dé a la dirección un nombre de {max} carácter como máximo.} other{Dé a la dirección un nombre de {max} caracteres como máximo.}}",
+  "customerAddressPlaceMissing": "Indique una calle, un código postal o una ciudad.",
+  "customerAddressTooLong": "Este texto es demasiado largo.",
+  "customerAddressCountryUnknown": "Elija un país de la lista.",
+  "customerAddressUnknown": "Esta dirección ya no es del cliente. No se ha guardado nada.",
+  "customerAddressArchivedRefused": "Una dirección archivada no puede ser la predeterminada. Recupérela primero.",
+  "customerAddressStale": "Alguien ha cambiado esta dirección entretanto. Ciérrela y ábrala de nuevo.",
+  "customerAddressSaveFailed": "La dirección no se ha guardado. Inténtelo de nuevo."
+}

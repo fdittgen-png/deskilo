@@ -53,7 +53,7 @@ class SessionRoom {
   final RoomPlace? place;
 }
 
-/// #4719 -- a booking in a class room's place that meets one of the room's planned classes: listed under the room, never a
+/// #4719 -- a booking in a class room's place that meets one of the room's planned classes or reservations: listed under the room, never a
 /// reason to refuse giving the room its place. The owner moves or cancels [reservationId], or the class.
 @immutable
 class RoomPlaceClash {
@@ -90,7 +90,7 @@ class RoomPlaceClash {
   final DateTime startsAt;
   final DateTime endsAt;
 
-  /// The class the booking meets, and when it starts.
+  /// The class the booking meets, and when it starts; '' when it meets a reservation of the room, which then starts there.
   final String className;
   final DateTime classStartsAt;
 }

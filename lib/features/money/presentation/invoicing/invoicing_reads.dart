@@ -15,6 +15,7 @@ import '../../application/unassigned_money.dart';
 import '../../domain/customer_statement.dart';
 import '../../domain/dunning.dart';
 import '../../domain/invoice_commands.dart';
+import '../../domain/invoice_queries.dart' show ReceiptDay;
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/credit_move_providers.dart';
@@ -138,6 +139,18 @@ final paymentCapacityProvider = FutureProvider.autoDispose
       },
       retry: (_, _) => null,
     );
+
+/// The day the payment behind an account credit was received; null when no
+/// match made the credit. One attempt, so a failure is said at once.
+final creditReceiptDayProvider = FutureProvider.autoDispose.family<ReceiptDay?, String>(
+  (ref, creditId) => ref
+      .watch(invoiceQueriesProvider)
+      .creditReceiptDay(
+        workspaceId: ref.watch(invoicingBusinessProvider.select((b) => b.id)),
+        creditLedgerId: creditId,
+      ),
+  retry: (_, _) => null,
+);
 
 /// Money received and not assigned, in ONE read: the workspace's ledger
 /// (one `fetchWorkspaceLedger`), the payments matches consumed (one read of
