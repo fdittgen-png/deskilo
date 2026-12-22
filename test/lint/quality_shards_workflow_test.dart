@@ -209,7 +209,6 @@ void main() {
       'static',
       'packages',
       'scope',
-      'classify',
       ..._databaseJobs,
     ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
@@ -406,7 +405,7 @@ void main() {
         final other = DatabaseJobs.values.singleWhere((g) => g != jobs);
         final job = _jobs()[id] as YamlMap;
         final env = job['env'] as YamlMap;
-        final output = 'needs.classify.outputs.${jobs.discipline}';
+        final output = 'needs.scope.outputs.${jobs.discipline}';
         expect(env['DB_VERDICT'], '\${{ $output }}', reason: id);
         expect(
           env['DB_REQUIRED'],
@@ -589,7 +588,8 @@ void main() {
     });
 
     test('QUALITY_SCOPE comes from the scope job only, on every job that '
-        'reads it', () {
+        'reads it; that job classifies the change with the scope it computed, '
+        'and with `full` when the calculator died', () {
       final top = workflow['env'] as YamlMap;
       expect(top.keys, isNot(contains('QUALITY_SCOPE')));
       const computed = "\${{ needs.scope.outputs.scope || 'full' }}";
@@ -597,19 +597,26 @@ void main() {
       for (final MapEntry(key: id, value: job) in jobs.entries) {
         final env = (job as YamlMap)['env'] as YamlMap?;
         final reads =
-            _run(job).contains('QUALITY_SCOPE') ||
-            id == 'classify' ||
-            id == 'report';
+            _run(job).contains('QUALITY_SCOPE') || id == 'report';
         if (!reads) continue;
         readers++;
         expect(env?['QUALITY_SCOPE'], computed, reason: '$id');
         expect(job['needs'] as YamlList, contains('scope'), reason: '$id');
       }
-      // the seven scoped shards, classify, code and report
-      expect(readers, 10);
+      // the seven scoped shards, code and report
+      expect(readers, 9);
+      final steps = ((jobs['scope'] as YamlMap)['steps'] as YamlList)
+          .cast<YamlMap>();
+      YamlMap step(String id) => steps.singleWhere((s) => s['id'] == id);
+      expect(step('compute')['continue-on-error'], isTrue);
+      expect(
+        (step('verdict')['env'] as YamlMap)['QUALITY_SCOPE'],
+        "\${{ steps.compute.outputs.scope || 'full' }}",
+      );
+      expect(steps.indexOf(step('compute')), lessThan(steps.indexOf(step('verdict'))));
       expect(
         RegExp('QUALITY_SCOPE:').allMatches(source).length,
-        readers,
+        readers + 1,
         reason: 'no other definition of QUALITY_SCOPE',
       );
     });

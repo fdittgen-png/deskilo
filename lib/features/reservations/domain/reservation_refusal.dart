@@ -29,11 +29,12 @@ enum ReservationRefusalKind {
   /// An occupancy refusal by another reservation (read by its words).
   alreadyReserved,
 
-  /// The permission refusal every booking write can raise (42501, by its
-  /// words).
+  /// The permission refusal every booking write can raise (DKN01, or 42501
+  /// from an older server; by its words, as DKN01 has more than one meaning).
   notAllowed,
 
-  /// The kiosk's answer to a badge it does not know (by its words).
+  /// The kiosk's answer to a badge it does not know (DKK47, or its words from
+  /// an older server).
   badgeRejected,
 
   /// The kiosk's answer to a check-out of a booking that is not checked in
@@ -126,10 +127,13 @@ class ReservationRefusal {
         parentTaken: values.parentTaken,
       );
     }
-    // What still has no code of its own: the hierarchy guard keeps Postgres's
-    // exclusion code (23P01), a taken seat is the exclusion constraint itself,
-    // and the permission refusal is 42501 for every write.
-    final kind = words.contains('that space is already reserved in that period')
+    // What is read by its words: the hierarchy guard keeps Postgres's exclusion
+    // code (23P01), a taken seat is the exclusion constraint itself, and the
+    // permission refusal shares DKN01 with a session that is no kiosk. An older
+    // server answers an unknown badge without its code, so its words stay too.
+    final kind = code == DkCode.dkk47
+        ? ReservationRefusalKind.badgeRejected
+        : words.contains('that space is already reserved in that period')
         ? ReservationRefusalKind.spaceChainTaken
         : words.contains('already reserved')
         ? ReservationRefusalKind.alreadyReserved

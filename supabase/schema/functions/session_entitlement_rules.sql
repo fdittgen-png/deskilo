@@ -7,13 +7,14 @@ CREATE OR REPLACE FUNCTION public.session_entitlement_rules()
 AS $function$
 begin
   if tg_op = 'UPDATE' and new.workspace_id <> old.workspace_id then
-    perform public.refuse('DKO03', '{"reason": "business_fixed"}'::jsonb, 'a session entitlement row stays with its business');
+    -- Raised here and not by public.refuse: this guard runs with the rights of whoever writes the row.
+    raise exception 'a session entitlement row stays with its business' using errcode = 'DKO03', detail = '{"reason": "business_fixed"}';
   end if;
   -- a member writing the table directly (its row policies) while the feature is off; a server command or trigger runs as
   -- its owner, never as `authenticated`, and is not refused here
   if current_user = 'authenticated' and auth.uid() is not null
      and not public.feature_effective(case when tg_op = 'DELETE' then old.workspace_id else new.workspace_id end, 'sessionPasses') then
-    perform public.refuse('DKN01', null, 'the session passes are off');
+    raise exception 'the session passes are off' using errcode = 'DKN01';
   end if;
   return case when tg_op = 'DELETE' then old else new end;
 end;
