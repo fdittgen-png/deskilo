@@ -55,4 +55,16 @@ void main() {
     expect(r.exitCode, 0, reason: out);
     expect(out, contains('boot status: 10 cases passed'));
   });
+
+  test('#5447 the browser walk refuses any server but this machine', () {
+    final node = Process.runSync('node', ['--version']);
+    if (node.exitCode != 0) {
+      markTestSkipped('node is not on PATH');
+      return;
+    }
+    final r = Process.runSync('node', ['tool/web/walk/run_test.mjs']);
+    final out = '${r.stdout}${r.stderr}'.trim();
+    expect(r.exitCode, 0, reason: out);
+    expect(out, contains('browser walk: 11 cases passed'));
+  });
 }
