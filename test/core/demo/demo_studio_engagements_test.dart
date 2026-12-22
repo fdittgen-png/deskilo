@@ -3,11 +3,13 @@
 // #4352 -- how Studio Brighton's practitioners work for it in the Demo: Dalia is an employee, linked to the member she is
 // in the studio; Emil an independent contractor, linked to the supplier his own studio is, which the studio's purchases
 // hold. Ada, the owner, reads both links through the Demo's reader.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/data/in_memory_practitioner_engagements.dart';
+import 'package:deskilo/features/sessions/data/in_memory_session_engagements.dart';
 import 'package:deskilo/features/sessions/domain/practitioner_engagements.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -22,7 +24,7 @@ void main() {
       final dalia = (await reader.engagements(
         demoStudioSpaceId,
         'demo-studio-dalia',
-      )).single;
+      )).firstWhere((e) => e.kind == EngagementKind.employee);
       expect(
         (dalia.kind, dalia.memberId, dalia.employed),
         (EngagementKind.employee, demoStudioDaliaMemberId, true),
@@ -35,6 +37,24 @@ void main() {
       );
     },
   );
+
+  test('Dalia is employed for the classes and contracted for the private lessons, which are given under the contract', () async {
+    final dalia = await reader.engagements(demoStudioSpaceId, 'demo-studio-dalia');
+    final employed = dalia.firstWhere((e) => e.kind == EngagementKind.employee);
+    final contracted = dalia.firstWhere((e) => e.kind == EngagementKind.contractor);
+    expect(employed.serviceIds, {demoStudioYogaFlowId, demoStudioPilatesMatId});
+    expect(contracted.serviceIds, {demoBrightonPrivateLessonId});
+    expect(contracted.supplierName, 'Dalia Okafor Coaching');
+    final today = DateTime(2026, 12, 21);
+    final sessions = InMemorySessionEngagements(
+      engagements: reader,
+      sessions: demoEngagementSessions(today),
+      now: () => today,
+    );
+    expect(await sessions.engagementOf(demoStudioSpaceId, 'brighton-dalia-lesson-early'), contracted.id);
+    expect(await sessions.engagementOf(demoStudioSpaceId, 'brighton-emil-massage'), 'demo-studio-engagement-emil');
+    expect(await sessions.waiting(demoStudioSpaceId), isEmpty);
+  });
 
   test('Emil is an independent contractor, linked to the supplier the studio buys from', () async {
     final emil = (await reader.engagements(

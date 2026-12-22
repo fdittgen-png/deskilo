@@ -32,6 +32,7 @@ import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_engagements_fields.dart';
 import 'practitioner_hours_fields.dart';
+import 'session_engagements_waiting.dart';
 import 'session_refused_text.dart';
 import 'widgets/session_setup_grid.dart';
 
@@ -54,10 +55,17 @@ class SessionPractitionersScreen extends ConsumerWidget {
       table: workspace == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
-              child: AsyncReadBody<List<SessionPractitioner>>.part(
-                value: ref.watch(sessionPractitionersProvider(workspace.id)),
-                onRetry: () => ref.invalidate(sessionPractitionersProvider(workspace.id)),
-                data: (all) => _Practitioners(workspaceId: workspace.id, all: all),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AsyncReadBody<List<SessionPractitioner>>.part(
+                    value: ref.watch(sessionPractitionersProvider(workspace.id)),
+                    onRetry: () => ref.invalidate(sessionPractitionersProvider(workspace.id)),
+                    data: (all) => _Practitioners(workspaceId: workspace.id, all: all),
+                  ),
+                  // the sessions still to come whose engagement is to be chosen
+                  SessionEngagementsWaiting(workspaceId: workspace.id),
+                ],
               ),
             ),
     );
@@ -180,6 +188,7 @@ abstract final class _Editor {
             practitionerId: held?.id,
             draft: engagements,
             refresh: refresh,
+            given: given,
           ),
           // #4690 -- what other features draw on a teacher's record (the business the teacher is)
           if (held != null)

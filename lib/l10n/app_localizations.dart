@@ -59939,11 +59939,23 @@ abstract class AppLocalizations {
   /// **'An engagement ends after it starts'**
   String get refusalSessionEngagementDates;
 
+  /// refusal: a completed session keeps its engagement
+  ///
+  /// In en, this message translates to:
+  /// **'A completed session keeps the engagement it was given under'**
+  String get refusalSessionEngagementFrozen;
+
   /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
   ///
   /// In en, this message translates to:
   /// **'An employee is linked to a member, a contractor or a supplied practitioner to a supplier'**
   String get refusalSessionEngagementLink;
+
+  /// refusal: a session given an engagement that has ended or is another practitioner's
+  ///
+  /// In en, this message translates to:
+  /// **'This engagement has ended or is not this practitioner\'s'**
+  String get refusalSessionEngagementNotInForce;
 
   /// #4352 practitioner engagements: the server refused two engagements of one kind at once
   ///
@@ -66255,6 +66267,18 @@ abstract class AppLocalizations {
   /// **'Also a supplier'**
   String get sessionEngagementAlsoSupplier;
 
+  /// session engagements: the label of the engagement chosen for a session
+  ///
+  /// In en, this message translates to:
+  /// **'Given as'**
+  String get sessionEngagementChoice;
+
+  /// session engagements: the engagement chosen for a session was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement saved'**
+  String get sessionEngagementChosen;
+
   /// #4352 practitioner engagements: the button that ends an engagement today
   ///
   /// In en, this message translates to:
@@ -66345,11 +66369,59 @@ abstract class AppLocalizations {
   /// **'It meets another engagement of the same kind'**
   String get sessionEngagementOverlap;
 
+  /// practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one
+  ///
+  /// In en, this message translates to:
+  /// **'Services under this engagement'**
+  String get sessionEngagementServices;
+
+  /// practitioner engagements: an engagement that names no service covers them all
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen: every service the practitioner gives.'**
+  String get sessionEngagementServicesHint;
+
   /// #4352 practitioner engagements: an engagement that goes on
   ///
   /// In en, this message translates to:
   /// **'since {from}'**
   String sessionEngagementSince(String from);
+
+  /// session engagements: a session several engagements could be given under
+  ///
+  /// In en, this message translates to:
+  /// **'Several engagements could be chosen'**
+  String get sessionEngagementWaitingChoose;
+
+  /// session engagements: a session whose engagement has ended by its day; kind is the engagement word
+  ///
+  /// In en, this message translates to:
+  /// **'Its engagement ({kind}) has ended by then'**
+  String sessionEngagementWaitingEnded(String kind);
+
+  /// session engagements: what the list of waiting sessions says
+  ///
+  /// In en, this message translates to:
+  /// **'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.'**
+  String get sessionEngagementWaitingHint;
+
+  /// session engagements: no session waits
+  ///
+  /// In en, this message translates to:
+  /// **'No session waits for an engagement.'**
+  String get sessionEngagementWaitingNone;
+
+  /// session engagements: a session no engagement covers
+  ///
+  /// In en, this message translates to:
+  /// **'No engagement covers this service on that day: change the practitioner\'s engagements'**
+  String get sessionEngagementWaitingNoneCovers;
+
+  /// session engagements: the heading of the sessions waiting for their engagement on the practitioners page
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions waiting for an engagement'**
+  String get sessionEngagementWaitingTitle;
 
   /// #4352 practitioner engagements: what the engagements say
   ///
