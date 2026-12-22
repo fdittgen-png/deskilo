@@ -195,8 +195,9 @@ select is(pg_temp.confirm(current_setting('o.bare')), 'ok', 'a draft without an 
 select is(pg_temp.save(null, 'c.home', '{"delivery_mode": "drone"}'), 'ERR DKQ06 delivery_mode', 'an unknown way is refused');
 select is(pg_temp.save(null, 'c.home', '{"delivery_mode": "delivered", "addresses": {"delivery": {"source": "customer", "street": "1 Forged"}}}'),
   'ERR DKQ06 addresses', 'an address is chosen, never written into the document');
-select is(pg_temp.save(null, 'c.home', '{"delivery_mode": "delivered", "addresses": {"invoice": {"street": "1 Forged"}}}'),
-  'ERR DKQ06 addresses', 'nor is the invoice''s');
+select is(pg_temp.told(pg_temp.newest('order', pg_temp.order_of('c.home', '{"delivery_mode": "delivered", "addresses":
+    {"invoice": {"street": "1 Forged"}, "delivery": {"source": "customer", "street": "1 Forged"}}}'))),
+  'delivered|customer|Home SARL|1 rue du Port|FR', 'and one sent as though the server had answered it is not taken');
 select is(pg_temp.save(null, 'c.home', pg_temp.saved('a.berlin')), 'ERR DKQ06 delivery_address', 'another customer''s address is refused');
 select is(pg_temp.save(null, 'c.home', pg_temp.saved('a.old')), 'ERR DKQ06 delivery_address', 'an archived address is refused');
 
@@ -214,7 +215,8 @@ select is((select concat_ws('|', r.frozen #>> '{header,addresses,delivery,street
 do $amend$ begin
   perform pg_temp.must(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.depot')));
 end $amend$;
-select is(left(pg_temp.save(current_setting('o.depot'), 'c.depot', '{}'), 1), '{', 'fixture: the amendment is saved');
+select is(left(pg_temp.save(current_setting('o.depot'), 'c.depot',
+  pg_temp.newest('order', current_setting('o.depot')) -> 'header'), 1), '{', 'a save may send the header back as it was answered');
 select is(pg_temp.told(pg_temp.newest('order', current_setting('o.depot'))), 'delivered|saved|Lager Nord|Hafenweg 3|DE',
   'an amendment keeps the address while nobody chooses another');
 select is(left(pg_temp.save(current_setting('o.depot'), 'c.depot', pg_temp.saved('a.berlin')), 1), '{', 'fixture: the address is chosen again');
@@ -296,7 +298,7 @@ select is(pg_temp.told(pg_temp.newest('order', current_setting('o.once'))), 'del
   'the address of a one-time customer follows its party while the draft is edited');
 
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace
-             and p.proname in ('document_handover_check', 'document_handover_defaults', 'document_addresses_set',
+             and p.proname in ('document_handover_clean', 'document_handover_defaults', 'document_addresses_set',
                                'document_delivery_address_missing', 'document_tax_place_warning')
              and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))), 0,
   'no app calls the inner functions');

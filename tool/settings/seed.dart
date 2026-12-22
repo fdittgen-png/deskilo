@@ -2494,6 +2494,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'order_handover_address',
+    row: (
+      key: 'sales.default_delivery_mode',
+      type: 'enum',
+      defaultValue: 'delivered',
+      min: null,
+      max: null,
+      unit: '',
+      group: 'billing',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: ['as_is', 'counter', 'pickup', 'delivered'],
+      source: 'document_handover_defaults',
+      note: 'How the goods of a new quote or order change hands when it does not say so itself, in a business that delivers goods: as_is, they stay where they are; counter, handed over at the counter; pickup, collected by the customer; delivered, brought to an address. A retail order is always handed over at the counter first.',
+    ),
+  ),
+  (
     since: 'till_price_registry',
     row: (
       key: 'counter.max_discount_percent',

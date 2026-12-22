@@ -228,6 +228,8 @@ abstract final class SettingDefaults {
   static const int reportsDesignImportMaxBytes = 2097152;
   /// `retention.us_years`
   static const int retentionUsYears = 0;
+  /// `sales.default_delivery_mode`
+  static const String salesDefaultDeliveryMode = 'delivered';
   /// `sales.delivery_charges`
   static const bool salesDeliveryCharges = true;
   /// `sales.max_order_discount_percent`
