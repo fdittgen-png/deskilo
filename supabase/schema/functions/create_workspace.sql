@@ -41,6 +41,8 @@ begin
   values (ws_id, auth.uid(), true, true, 'founder');
   update public.members set member_number = public.next_document_number(ws_id, 'member')
     where workspace_id = ws_id and user_id = auth.uid();
+  -- the site that stands for the business itself: its first document already has an issuer
+  perform public.ensure_default_site(ws_id);
   if p_with_twin then
     v_other := case when coalesce(p_environment, 'dev') = 'dev' then 'prod' else 'dev' end;
     insert into public.workspaces
@@ -53,6 +55,7 @@ begin
     values (twin_id, auth.uid(), true, true, 'founder');
     update public.members set member_number = public.next_document_number(twin_id, 'member')
       where workspace_id = twin_id and user_id = auth.uid();
+    perform public.ensure_default_site(twin_id);
   end if;
   return ws_id;
 end;

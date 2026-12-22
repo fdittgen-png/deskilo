@@ -664,10 +664,8 @@ const _overPatchCeiling = <String, int>{
   'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
-  'compute_postings': 5,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
-  'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
   'export_workspace_configuration': 15,

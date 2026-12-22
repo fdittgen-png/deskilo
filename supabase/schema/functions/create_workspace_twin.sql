@@ -30,6 +30,8 @@ begin
   update public.members set member_number = public.next_document_number(twin_id, 'member')
     where workspace_id = twin_id and user_id = auth.uid();
   perform public.import_workspace_configuration(twin_id, public.export_workspace_configuration(p_workspace_id), 'mirror');
+  -- after the copy, so that a default site it brought along is the one that stays
+  perform public.ensure_default_site(twin_id);
   return twin_id;
 end;
 $function$
