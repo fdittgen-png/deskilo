@@ -84,6 +84,7 @@
   "orderEventInvoiced": "Facturado con el n.º {number}",
   "orderEventCancelled": "Cancelado",
   "orderEventOther": "Modificado",
+  "orderHistoryEarlier": "Mostrar anteriores",
   "orderEventWhenWho": "{when} · {who}",
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {

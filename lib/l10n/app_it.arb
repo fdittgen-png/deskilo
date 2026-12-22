@@ -18035,6 +18035,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Mostra precedenti",
   "orderHistoryTitle": "Cronologia",
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
   "orderInvoice": "Fatturare questo ordine",
@@ -18087,6 +18088,7 @@
   "orderPaymentMethodLine": "Metodo di pagamento: {method}",
   "orderPaymentMethodNone": "Nessuno",
   "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
+  "orderPaymentVoid": "Fattura annullata",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",

@@ -34,6 +34,10 @@
       }
     }
   },
+  "orderPaymentVoid": "Invoice cancelled",
+  "@orderPaymentVoid": {
+    "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
+  },
   "billingCustomerPaymentMethod": "Usual payment method",
   "@billingCustomerPaymentMethod": {
     "description": "the label of the customer editor's field that says how the customer usually pays"

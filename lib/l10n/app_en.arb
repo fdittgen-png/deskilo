@@ -42150,6 +42150,10 @@
       }
     }
   },
+  "orderHistoryEarlier": "Show earlier",
+  "@orderHistoryEarlier": {
+    "description": "sales orders: the button under the history of an order that shows its earlier events"
+  },
   "orderHistoryTitle": "History",
   "@orderHistoryTitle": {
     "description": "sales orders: the card of an order listing who moved it and when"
@@ -42283,6 +42287,10 @@
         "type": "String"
       }
     }
+  },
+  "orderPaymentVoid": "Invoice cancelled",
+  "@orderPaymentVoid": {
+    "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
   },
   "orderProjectLine": "Project: {title}",
   "@orderProjectLine": {

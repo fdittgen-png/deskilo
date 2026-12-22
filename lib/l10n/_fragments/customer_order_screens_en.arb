@@ -238,6 +238,10 @@
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
   },
+  "orderHistoryEarlier": "Show earlier",
+  "@orderHistoryEarlier": {
+    "description": "sales orders: the button under the history of an order that shows its earlier events"
+  },
   "orderEventWhenWho": "{when} · {who}",
   "@orderEventWhenWho": {
     "description": "sales orders: history, when an event happened and the person who acted",

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The history card of an order's page: who moved the order and when, oldest
-// first, as the server reads it from the order's own rows. A history that could
-// not be read says so with a way to ask again: it is never shown as an order
-// nothing happened to.
+// The history card of an order's page: who moved the order and when, newest
+// first and a page at a time, as the server reads it from the order's own rows.
+// A history that could not be read says so with a way to ask again: it is never
+// shown as an order nothing happened to, and an earlier page that could not be
+// read leaves the events above it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -50,7 +51,7 @@ class OrderHistoryCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: AppSpacing.xs,
               children: [
-                for (final (i, event) in value.indexed)
+                for (final (i, event) in value.events.indexed)
                   Column(
                     key: ValueKey('order-event-$i'),
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,12 +66,34 @@ class OrderHistoryCard extends ConsumerWidget {
                       ),
                     ],
                   ),
+                ?_earlier(context, value, ref.read(customerOrderHistoryProvider(key).notifier).showEarlier),
               ],
             ),
             _ => const LinearProgressIndicator(),
           },
         ],
       ),
+    );
+  }
+
+  /// What stands under the events of [shown]: the way to the earlier ones, their reading, or why they were not read with
+  /// a way to ask [showEarlier] again; null when nothing is earlier.
+  Widget? _earlier(BuildContext context, OrderHistoryShown shown, VoidCallback showEarlier) {
+    final l10n = context.l10n;
+    if (shown.loading) return const LinearProgressIndicator();
+    if (shown.error case final error?) {
+      return ReadFailureBanner(
+        error: error,
+        refusal: error is OrderRefusal ? orderRefusalText(l10n, error) : null,
+        retryKey: const ValueKey('order-history-earlier-retry'),
+        onRetry: showEarlier,
+      );
+    }
+    if (shown.next == null) return null;
+    return TextButton(
+      key: const ValueKey('order-history-earlier'),
+      onPressed: showEarlier,
+      child: Text(l10n.orderHistoryEarlier),
     );
   }
 }

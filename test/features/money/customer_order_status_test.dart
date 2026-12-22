@@ -9,6 +9,10 @@
 // whole: a key this app does not know is read and sent back unchanged.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/demo/dataset/demo_cast.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_space_orders.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
@@ -193,6 +197,60 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('order-history-retry')));
     await _settle(tester);
     expect(find.descendant(of: history, matching: find.text(_en.orderEventCreated)), findsOneWidget);
+  });
+
+  testWidgets('a long history comes a page at a time; an earlier page not read keeps the events and asks again', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+    for (var i = 0; i < 45; i++) {
+      setup.orders.markDelivered('order-1');
+    }
+    setup.container.invalidate(customerOrderHistoryProvider((workspaceId: setup.workspaceId, orderId: 'order-1')));
+    await _settle(tester);
+    final history = find.byKey(const ValueKey('order-history'));
+    int shown(String words) => find.descendant(of: history, matching: find.text(words)).evaluate().length;
+    Future<void> tap(String key) async {
+      final button = find.byKey(ValueKey(key), skipOffstage: false);
+      await tester.ensureVisible(button);
+      await _settle(tester);
+      await tester.tap(button);
+      await _settle(tester);
+    }
+
+    await tester.scrollUntilVisible(history, 200);
+    expect((shown(_en.orderEventDelivered), shown(_en.orderEventCreated)), (20, 0), reason: 'the newest twenty');
+
+    setup.orders.failNext = Exception('offline');
+    await tap('order-history-earlier');
+    expect(shown(_en.orderEventDelivered), 20, reason: 'the first page stays');
+    expect(find.byKey(const ValueKey('order-history-earlier'), skipOffstage: false), findsNothing);
+    await tap('order-history-earlier-retry');
+    expect((shown(_en.orderEventDelivered), shown(_en.orderEventCreated)), (40, 0));
+
+    await tap('order-history-earlier');
+    expect((shown(_en.orderEventDelivered), shown(_en.orderEventConfirmed('1')), shown(_en.orderEventCreated)), (45, 1, 1),
+        reason: 'every event once');
+    expect(find.byKey(const ValueKey('order-history-earlier'), skipOffstage: false), findsNothing);
+  });
+
+  test('a page of the history reads its events and gives its cursor back as it came', () {
+    const next = {'at': '2026-12-20T09:00:00.123456+00:00', 'rank': 2, 'id': 'r-1'};
+    final page = OrderHistoryPage.fromJson(const {
+      'events': [
+        {'kind': 'cancelled', 'at': '2026-12-20T10:00:00Z', 'member_id': 'm-1', 'actor': 'Ada', 'reason': 'changed plans'},
+      ],
+      'next': next,
+    });
+    expect((page.events.single.kind, page.events.single.actor), (OrderEventKind.cancelled, 'Ada'));
+    expect(page.next, next);
+    expect(OrderHistoryPage.fromJson(const {'events': <Object?>[], 'next': null}).next, isNull);
+    expect(() => OrderHistoryPage.fromJson(const <Object?>[]), throwsA(anything), reason: 'never read as no history');
+  });
+
+  test('the Demo names the person who cancelled its cancelled order', () async {
+    final orders = demoCustomerOrders(DemoFixture.build(), DemoSpaceKey.home);
+    final cancelled = (await orders.orders(DemoSpaceKey.home.id, status: OrderStatus.cancelled)).orders.single;
+    final events = (await orders.history(DemoSpaceKey.home.id, cancelled.id)).events;
+    expect((events.first.kind, events.first.actor), (OrderEventKind.cancelled, demoCast.first.name));
   });
 
   test('the order JSON and the workspace export keep the stored word draft', () {

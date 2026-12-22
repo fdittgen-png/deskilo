@@ -31862,6 +31862,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderHistoryEarlier => 'Show earlier';
+
+  @override
   String get orderHistoryTitle => 'History';
 
   @override
@@ -31962,6 +31965,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Unpaid · $amount open';
   }
+
+  @override
+  String get orderPaymentVoid => 'Invoice cancelled';
 
   @override
   String orderProjectLine(String title) {

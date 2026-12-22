@@ -112,6 +112,30 @@ enum OrderEventKind {
   }
 }
 
+/// How many events of an order's history one page asks for.
+const int orderHistoryPageSize = 20;
+
+/// One page of an order's history, newest first, as `customer_order_history_v1` answers it asked by page.
+@immutable
+class OrderHistoryPage {
+  const OrderHistoryPage({required this.events, this.next});
+
+  /// Reads the answer {events, next}. Anything else is a shape the app does not read: said as a failure, never as an
+  /// order nothing happened to.
+  factory OrderHistoryPage.fromJson(Object? raw) {
+    final r = JsonReader.of(raw, context: 'customer_order_history_v1');
+    return OrderHistoryPage(
+      events: [for (final row in r.requiredList('events')) OrderEvent.fromJson(row)],
+      next: r.objectOrNull('next')?.json,
+    );
+  }
+
+  final List<OrderEvent> events;
+
+  /// The cursor of the page after this one, sent back as the server gave it; null when nothing is earlier.
+  final Map<String, Object?>? next;
+}
+
 /// One step of an order's story: what happened, when, and the member who did it.
 @immutable
 class OrderEvent {

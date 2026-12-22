@@ -18035,6 +18035,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Frühere anzeigen",
   "orderHistoryTitle": "Verlauf",
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderInvoice": "Diesen Auftrag berechnen",
@@ -18087,6 +18088,7 @@
   "orderPaymentMethodLine": "Zahlungsart: {method}",
   "orderPaymentMethodNone": "Keine",
   "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
+  "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
