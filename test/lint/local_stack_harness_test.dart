@@ -44,11 +44,18 @@ List<YamlMap> _steps(YamlMap job) =>
 List<YamlMap> _job(String id) =>
     _steps((_yaml('.github/workflows/quality.yml')['jobs'] as YamlMap)[id] as YamlMap);
 List<YamlMap> _database() => _job('database');
-/// The second database job: the lifecycle drills and the topology.
+/// The second database job: the lifecycle drills.
 List<YamlMap> _lifecycle() => _job('database_lifecycle');
+/// The fourth: the physical topology, on a stack of its own.
+List<YamlMap> _topology() => _job('database_topology');
 /// The third: the scripts that need two real sessions.
 List<YamlMap> _raceJob() => _job('database_races');
-const _databaseJobs = ['database', 'database_races', 'database_lifecycle'];
+const _databaseJobs = [
+  'database',
+  'database_races',
+  'database_lifecycle',
+  'database_topology',
+];
 Iterable<File> _files(String dir, String ext) =>
     filesWithExtension(dir, ext, recursive: true);
 String _run(YamlMap s) => '${s['run'] ?? ''}';
@@ -103,12 +110,14 @@ void main() {
 
   test('#2561 C2 the topology starts exactly two more stacks, each of its own '
       'directory, and its consumer needs all of them', () {
-    expect(
-      _database().where((s) => (s['with'] as YamlMap?)?['workdir'] != null),
-      isEmpty,
-      reason: 'the topology stacks start in the lifecycle job only',
-    );
-    final steps = _lifecycle();
+    for (final id in _databaseJobs.where((id) => id != 'database_topology')) {
+      expect(
+        _job(id).where((s) => (s['with'] as YamlMap?)?['workdir'] != null),
+        isEmpty,
+        reason: '$id: the topology stacks start in the topology job only',
+      );
+    }
+    final steps = _topology();
     final extra = steps
         .where((s) => s['uses'] == _action && (s['with'] as YamlMap?)?['workdir'] != null)
         .toList();
@@ -136,12 +145,12 @@ void main() {
       expect(_run(gate), contains('steps.$id.outcome'), reason: 'gate: $id');
     }
     expect(File('.github/quality-manifest.psv').readAsStringSync(),
-        contains('Physical topology|database-lifecycle|step|conditional|'));
+        contains('Physical topology|database-topology|step|conditional|'));
   });
 
   test('#2561 L2 the fault cases run alone, after the other topology files, '
       'and the stop lifts any fault first', () {
-    final consumer = _lifecycle().firstWhere((s) => s['id'] == 'topology');
+    final consumer = _topology().firstWhere((s) => s['id'] == 'topology');
     final calls = _run(consumer)
         .split('\n')
         .where((l) => l.trimLeft().startsWith('flutter test '))

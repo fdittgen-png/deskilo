@@ -41,5 +41,12 @@
   "refusalSessionTooManyUnpaid": "Tiene già {n, plural, one{{n} posto di lezione} other{{n} posti di lezione}} con abbonamento non pagato. Ne paghi uno, o attenda la scadenza della sua prenotazione, per acquistarne un altro.",
   "refusalSessionPurchasePending": "Questa lezione è già tenuta per Lei mentre si paga il suo abbonamento. Riprenda quell’acquisto.",
   "refusalSessionPurchaseCooldown": "Ha liberato un posto tenuto poco fa. Attenda {minutes, plural, one{{minutes} minuto} other{{minutes} minuti}} prima di tenere di nuovo una lezione.",
-  "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti."
+  "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti.",
+  "classBuyDetailsTitle": "I Suoi dati per la fattura",
+  "classBuyDetailsIntro": "L’attività Le emette la fattura con questi dati. Lei diventa un suo cliente, non un membro.",
+  "classBuyBuyerMissing": "Alla fattura manca ancora: {fields}.",
+  "classBuyBuyerName": "nome o azienda",
+  "classBuyNotInvoiceable": "Questa attività non può emetterLe fattura con questi dati. Controlli l’indirizzo e la partita IVA, oppure chieda all’attività.",
+  "settingLabelSessionsGuestPurchases": "Lezioni: vendere abbonamenti a chi non è membro",
+  "settingHintSessionsGuestPurchases": "Consente a chiunque abbia effettuato l’accesso di acquistare un abbonamento per una lezione aperta a tutti gli account. La persona conferma i propri dati per la fattura e diventa cliente dell’attività, mai membro. Disattivato: solo membri."
 }

@@ -9725,6 +9725,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classBuyAction => 'Comprar para esta clase';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'A la factura aún le falta: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'nombre o empresa';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9740,6 +9748,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get classBuyCovered => 'Un bono que usted tiene ya paga esta clase.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'El negocio le factura con estos datos. Usted pasa a ser su cliente, no un miembro.';
+
+  @override
+  String get classBuyDetailsTitle => 'Sus datos para la factura';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9782,6 +9797,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Aquí no se vende ningún bono que pague esta clase.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Este negocio no puede facturarle con estos datos. Compruebe su dirección y su número de IVA, o pregunte al negocio.';
 
   @override
   String get classBuyPass => 'Bono';
@@ -44373,6 +44392,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuánto espera una persona antes de reservar de nuevo una clase después de que una de sus reservas sin pagar haya vencido o se haya liberado. 0 lo permite de inmediato.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Permite que cualquier persona con sesión iniciada compre un bono para una clase abierta a todas las cuentas. Confirma sus datos para la factura y pasa a ser cliente del negocio, nunca miembro. Desactivado: solo miembros.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Cómo se une una persona a una clase o un curso cuyo servicio no fija su propia forma: reservando una plaza o enviando una solicitud que usted acepta o rechaza. Una sesión puede fijar la suya.';
 
@@ -45045,6 +45068,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Clases: espera antes de reservar de nuevo una clase';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Clases: vender bonos a personas que no son miembros';
 
   @override
   String get settingLabelSessionsJoinMode => 'Clases: forma de participar';

@@ -231,5 +231,39 @@
   "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
+  },
+  "classBuyDetailsTitle": "Your details for the invoice",
+  "@classBuyDetailsTitle": {
+    "description": "Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names."
+  },
+  "classBuyDetailsIntro": "The business invoices you with these details. You become its customer, not a member.",
+  "@classBuyDetailsIntro": {
+    "description": "Above that form: whose invoice it is and what the person becomes."
+  },
+  "classBuyBuyerMissing": "The invoice still needs: {fields}.",
+  "@classBuyBuyerMissing": {
+    "description": "Under that form, and as a refusal: what the invoice still needs before the place is held.",
+    "placeholders": {
+      "fields": {
+        "type": "String",
+        "example": "City, Country"
+      }
+    }
+  },
+  "classBuyBuyerName": "name or company",
+  "@classBuyBuyerName": {
+    "description": "One of the things the invoice may still need, in a list of field names."
+  },
+  "classBuyNotInvoiceable": "This business cannot invoice you with these details. Check your address and tax number, or ask the business.",
+  "@classBuyNotInvoiceable": {
+    "description": "A purchase refused: the business cannot issue an invoice to this person with these details."
+  },
+  "settingLabelSessionsGuestPurchases": "Classes: sell passes to people who are not members",
+  "@settingLabelSessionsGuestPurchases": {
+    "description": "The setting: whether people who are no members may buy a pass for a class."
+  },
+  "settingHintSessionsGuestPurchases": "Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.",
+  "@settingHintSessionsGuestPurchases": {
+    "description": "The hint of that setting."
   }
 }

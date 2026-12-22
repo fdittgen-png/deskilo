@@ -8,7 +8,12 @@ CREATE OR REPLACE FUNCTION public.class_buy_offer_v1(p_workspace uuid, p_session
 AS $function$
 declare
   actor uuid := public.class_account_v1();
-  v_who uuid := (public.class_buyer_of(p_workspace, actor)).id;
+  v_member public.members := public.class_buyer_of(p_workspace, actor);
+  v_guest boolean := v_member.user_id is null;
+  -- a guest's own purchases stay readable after the business stops selling to guests: they may still owe or be owed
+  v_who uuid := coalesce(v_member.id, public.class_guest_of(p_workspace, actor));
+  v_open boolean := not v_guest
+    or coalesce(public.session_rule_setting(p_workspace, 'sessions.guest_purchases') = 'true'::jsonb, false);
   v_s public.sessions;
   v_ws public.workspaces;
   v_sellable boolean;
@@ -21,9 +26,9 @@ begin
     perform public.refuse('DKN01', null, 'this class is not open to you');
   end if;
   select * into v_ws from public.workspaces w where w.id = p_workspace;
-  -- nothing on sale to an account that is no member: class_buy_v1 refuses its purchase
+  -- nothing on sale to an account that is no member unless the business sells to guests: class_buy_v1 refuses it
   v_sellable := coalesce(v_s.offered_price_minor, 0) > 0 and public.feature_effective(p_workspace, 'sessionPasses')
-    and v_who is not null
+    and v_open
     and public.feature_effective(p_workspace, 'standaloneInvoicing') and public.feature_effective(p_workspace, 'invoiceCreditNotes');
   return jsonb_build_object(
     'seller', v_ws.name, 'session_id', v_s.id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at,
@@ -31,7 +36,11 @@ begin
     'price_minor', v_s.offered_price_minor, 'currency', v_s.currency,
     'cancel_hours', (public.session_booking_rules(p_workspace, v_s.service_id) ->> 'cancel_hours')::int,
     'hold_minutes', (public.session_rule_setting(p_workspace, 'sessions.appointment_hold_minutes') #>> '{}')::int,
-    'covered', v_who is not null and public.session_entitlement_covers(p_workspace, v_who, v_s.id),
+    'covered', v_open and v_who is not null and public.session_entitlement_covers(p_workspace, v_who, v_s.id),
+    -- who the invoice will name: a guest confirms it before buying. Their last confirmed details, else their own profile
+    'guest', v_guest,
+    'buyer', case when v_guest and v_sellable then public.billing_party_clean(coalesce(
+       public.billing_party_buyer(p_workspace, v_who), (select to_jsonb(pr) from public.profiles pr where pr.id = actor))) end,
     'products', case when v_sellable then coalesce((
        select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'kind', p.kind, 'sessions', p.sessions,
                                            'validity_days', p.validity_days, 'price_minor', p.price_minor,
