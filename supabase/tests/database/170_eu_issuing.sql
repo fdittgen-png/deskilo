@@ -10,7 +10,7 @@
 -- tax number, the Spanish, Italian and French customer identifiers, and
 -- an exempt seller's own small-business exemption. Rolled back.
 begin;
-select plan(40);
+select plan(43);
 
 -- A seller in [cc] with one customer and one September month: the
 -- subscription at the standard rate and a supply priced at 0 %.
@@ -144,6 +144,27 @@ select ok(not ('buyer_tax_id' = any(pg_temp.missing(
 select is((select count(*)::int from public.invoices i join public.workspaces w on w.id = i.workspace_id
            where w.name = 'EU 2356 DE-st'), 0,
           'the readiness check issues nothing');
+
+-- a tested Italian seller: its first invoice waits for the production authorisation, and needs nothing issued before
+select set_config('eu.live', pg_temp.seller('IT','EUR','vat_registered','IT12345678901','RSSMRA80A01H501U', 'consumer',
+  'VRDLGI80A01H501U', tag => '-live')::text, true);
+select set_config('eu.ws', (select workspace_id::text from public.members where id = current_setting('eu.live')::uuid), true);
+insert into public.einvoice_credentials (workspace_id, provider, config)
+values (current_setting('eu.ws')::uuid, 'it_sdi', '{"endpoint":"https://live.example"}');
+do $$ begin
+  perform public.record_national_channel_acceptance_v1(current_setting('eu.ws')::uuid, 'IT', 'it_sdi', 'sandbox', '{"id":"t"}', now());
+end $$;
+select throws_ok($$select public.create_invoice(current_setting('eu.ws')::uuid, current_setting('eu.live')::uuid, '2026-09')$$,
+  'DKI01', null, 'a test acceptance alone leaves the first live invoice refused');
+insert into public.platform_admins (user_id) values (auth.uid()) on conflict do nothing;
+select set_config('request.jwt.claims',
+  json_build_object('sub', auth.uid(), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+select lives_ok($$select public.instance_national_channel_authorise_v1(current_setting('eu.ws')::uuid, 'IT', 'IT12345678901',
+  'RSSMRA80A01H501U', public.national_channel_connection(current_setting('eu.ws')::uuid, 'it_sdi'), 'AUT-170',
+  public.workspace_today(current_setting('eu.ws')::uuid) - 1)$$,
+  'the operator records the production authorisation');
+select lives_ok($$select public.create_invoice(current_setting('eu.ws')::uuid, current_setting('eu.live')::uuid, '2026-09')$$,
+  'and the first live invoice is issued');
 
 select * from finish();
 rollback;
