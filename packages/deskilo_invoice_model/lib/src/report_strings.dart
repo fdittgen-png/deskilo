@@ -197,7 +197,7 @@ class ReportStrings {
   final String Function(String country) taxRuleIssuing;
   static String _taxRuleIssuing(String country) => 'Invoicing rules for $country';
 
-  /// The name of the division of a rate into the taxes it is made of.
+  /// The name of the rule behind one tax rate, the rate already formatted.
   final String Function(String rate, String country) taxRuleRate;
   static String _taxRuleRate(String rate, String country) => 'Rate $rate for $country';
 
