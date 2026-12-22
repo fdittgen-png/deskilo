@@ -23,6 +23,9 @@ begin
    values ('Content 2356','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120',
            'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01');
   insert into public.members(workspace_id,user_id,subscription_pct,joined_at,customer_capacity)
    values (ws,um,1,'2026-01-01','consumer') returning id into mm;
@@ -53,6 +56,9 @@ insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_co
  values ('00000000-0000-4000-8000-000000258503','00000000-0000-0000-0000-000000000000','authenticated','authenticated','stranger@content2585.test','',now(),now(),now());
 insert into public.workspaces(name,country_code,currency_code,timezone,created_by,feature_flags)
  values ('Stranger 2585','FR','EUR','Europe/Paris','00000000-0000-4000-8000-000000258503','{"invoicing":true}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where vat_regime_confirmed_at is null;
 insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at)
  select id,'00000000-0000-4000-8000-000000258503',true,true,'2026-01-01' from public.workspaces where name = 'Stranger 2585';
 

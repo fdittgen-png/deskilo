@@ -19,7 +19,6 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/presentation/member_customer_capacity.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -36,6 +35,8 @@ import '../widgets/legal_identity_sections.dart';
 import '../widgets/legal_identity_vat_fields.dart';
 import '../widgets/swiss_letting_fields.dart';
 import '../widgets/uk_land_taxation_fields.dart';
+import '../widgets/usual_vat_rates.dart';
+import '../widgets/vat_answer_fields.dart';
 
 /// The workspace's LEGAL IDENTITY (0069) — owner-only, and the reason the
 /// e-invoice export can be valid at all.
@@ -43,8 +44,8 @@ import '../widgets/uk_land_taxation_fields.dart';
 /// EN 16931 has no default for any of this: BR-CO-26 wants an identifier,
 /// and which one depends on the VAT regime (BR-O-02 forbids the VAT id
 /// outside the scope of VAT; BR-E-02 requires it when exempt). So the
-/// screen asks for the regime first and then only for the field that
-/// regime actually needs.
+/// screen asks how the business stands towards VAT and keeps both numbers,
+/// whatever the answer.
 class LegalIdentityScreen extends ConsumerStatefulWidget {
   const LegalIdentityScreen({super.key});
 
@@ -61,8 +62,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   final _legalId = TextEditingController();
   final _reason = TextEditingController();
 
-  /// #4657 -- the reason stored when the page was read: shown whatever the regime while there is one.
-  String _storedReason = '';
   final _street = TextEditingController();
   final _city = TextEditingController();
   final _postalCode = TextEditingController();
@@ -118,10 +117,10 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
 
         workspaceId: workspace.id,
         vatRegime: vatRegimeWire(_regime),
-        // #4656 -- only the identifier the regime shows: one typed before the regime changed is not sent
-        vatId: _regime.requiresVatId ? _vatId.text : '',
-        legalId: _legalIdShown(workspace.countryCode) ? _legalId.text : '',
-        taxExemptionReason: _reason.text,
+        vatId: _vatId.text,
+        legalId: _legalId.text,
+        // who charges VAT states no reason not to
+        taxExemptionReason: _regime == VatRegime.vatRegistered ? '' : _reason.text,
         street: _street.text,
         city: _city.text,
         postalCode: _postalCode.text,
@@ -155,11 +154,10 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   /// #4656 -- the e-invoice block, brought on screen when it refuses a save.
   final _einvoiceAt = GlobalKey();
 
-  /// The registration number is asked where the regime takes no VAT number, and in Canada beside it as the QST number.
-  bool _legalIdShown(String country) =>
-      !_regime.requiresVatId ||
-      (_regime == VatRegime.vatRegistered &&
-          (vatFilingOf(country)?.legalIdentityFields ?? const <String>{}).contains('canadaTax'));
+  /// In Canada a business that charges VAT gives this number as its QST number, among the country's own fields.
+  bool _legalIdIsQst(String country) =>
+      _regime == VatRegime.vatRegistered &&
+      (vatFilingOf(country)?.legalIdentityFields ?? const <String>{}).contains('canadaTax');
 
   bool get _dirty => switch ((ref.read(currentWorkspaceProvider).value, _stored)) {
     (final workspace?, final stored?) => _signature((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode)) != stored,
@@ -191,13 +189,14 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       action: () => ref.read(legalIdentityProvider).save(
             _request((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode), _window == null ? layout?.addressWindow : _window!.window),
             currentTemplate: layout,
+            usualRates: usualVatRatesOf(ref, workspace.countryCode),
           ),
     );
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
     _stored = _signature((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode));
-    ref..invalidate(myWorkspacesProvider)..invalidate(invoicePdfTemplateProvider);
+    ref..invalidate(myWorkspacesProvider)..invalidate(invoicePdfTemplateProvider)..invalidate(vatRatesProvider);
     if (!mounted) return;
     AppSnack.success(
       context,
@@ -213,7 +212,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _regime = vatRegimeFromWire(workspace.vatRegime);
       _vatId.text = workspace.vatId;
       _legalId.text = workspace.legalId;
-      _reason.text = _storedReason = workspace.taxExemptionReason;
+      _reason.text = workspace.taxExemptionReason;
       // The structured street starts from the free-text address so the
       // owner completes rather than retypes.
       _street.text =
@@ -236,40 +235,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _einvoice.load(legal);
       _landTax.load(legal);
   }
-
-  /// What a VAT-registered space adds: the reverse charge, the tax point beside the filing period, the rates as a door
-  /// (a warning only without a rate, #3680: of rates read), the VAT account. Empty for a space that charges no VAT.
-  List<Widget> _identifierFields(AppLocalizations l10n) => [
-          // Only the identifier the declared regime needs — the other one
-          // would make the document invalid, not merely redundant.
-          if (_regime.requiresVatId)
-            AppTextField(
-              key: const ValueKey('legal-identity-vat-id'),
-              controller: _vatId,
-              textCapitalization: TextCapitalization.characters,
-              label: l10n.legalIdentityVatId,
-              help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
-            )
-          else
-            AppTextField(
-              key: const ValueKey('legal-identity-legal-id'),
-              controller: _legalId,
-              label: l10n.legalIdentityLegalId,
-              help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalLegalId),
-            ),
-          // #4657 -- why no VAT is charged: asked of a business that charges none, or shown while one is stored
-          if (_regime != VatRegime.vatRegistered || _storedReason.isNotEmpty) ...[
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('legal-identity-reason'),
-            controller: _reason,
-            maxLines: 2,
-            label: l10n.legalIdentityExemptionReason,
-            helper: InvoiceLegal.isAssociationKind(_sellerKind) ? l10n.invoiceLegalAssociationReasonHint : null,
-            help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatExemptionReason),
-          ),
-          ],
-      ];
 
   /// The fields only one country's law asks for.
   List<Widget> _countryFields() {
@@ -302,10 +267,15 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           title: l10n.legalSectionStatus,
           padded: true,
           children: [
-            LegalRegimeField(
+            VatAnswerFields(
               key: const ValueKey('legal-identity-regime-field'),
+              keyPrefix: 'legal-identity',
               value: _regime,
               onChanged: (value) => setState(() => _regime = value),
+              country: countryCode,
+              reference: watchWorkspaceTaxReference(ref),
+              reason: _reason,
+              reasonHelper: InvoiceLegal.isAssociationKind(_sellerKind) ? l10n.invoiceLegalAssociationReasonHint : null,
             ),
             // #919 -- an association that charges no VAT is out of its scope, not exempt within it: an exempt
             // e-invoice asks for a seller VAT number a non-profit does not have (BR-E-02).
@@ -316,7 +286,13 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                 text: l10n.legalIdentityAssociationRegime,
               ),
             const FormGap(),
-            ..._identifierFields(l10n),
+            SellerNumberFields(
+              keyPrefix: 'legal-identity',
+              country: countryCode,
+              legalId: _legalId,
+              vatId: _vatId,
+              showLegalId: !_legalIdIsQst(countryCode),
+            ),
           ],
         ),
         if (_regime == VatRegime.vatRegistered)

@@ -45,6 +45,8 @@ select set_config('t.a', public.create_workspace('MCP F', 'FR', 'EUR', 'Europe/P
 reset role;
 update public.workspaces set street = '1 Fixture Street', city = 'Fixtureville', feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"mcpAccess": true, "invoicing": true, "moneyTab": true}'
  where id = current_setting('t.a')::uuid;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = current_setting('t.a')::uuid;
 -- joined long before the pinned period: joined_at defaults to now() and a month
 -- before it reads as 'not yet a member', so a fixture on now() goes red at the
 -- month rollover (Paris is a month ahead of the database's UTC for an hour).

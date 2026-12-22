@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The state of the quote editor: the working draft as it is typed, and what the last save or sending answered. The
+// screen listens to it and draws.
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
+import '../../domain/customer_quote.dart';
+import '../../domain/standalone_invoice.dart' show DocumentTerms;
+import '../standalone/document_composer.dart' show CommercialDocumentDraft;
+import '../standalone/numbered_lines.dart';
+
+/// What the editor holds: the fields of the working draft, the quote and draft
+/// version it edits (null until the first save of a new quote) and where the
+/// save stands. A change tells its listeners; the screen rebuilds from it.
+class QuoteEditorForm extends ChangeNotifier {
+  QuoteEditorForm(this.quoteId);
+
+  final doc = CommercialDocumentDraft();
+
+  /// The day the customer wants the whole quote by; null: each line may have its own.
+  DateTime? wantedOn;
+
+  /// How the goods change hands and where they go.
+  DocumentHandover handover = const DocumentHandover();
+  String? quoteId;
+  int? version;
+  int? revision;
+  bool loaded = false;
+  bool busy = false;
+  String? said;
+
+  /// The facts the last refusal named; the business's own can be entered from here.
+  List<String> missing = const [];
+
+  /// A save or a sending begins: what the one before it answered no longer stands.
+  void start() {
+    busy = true;
+    said = null;
+    missing = const [];
+    notifyListeners();
+  }
+
+  /// The server refused with [answer]; [facts] are what it named as missing.
+  void refused(String answer, List<String> facts) {
+    busy = false;
+    said = answer;
+    missing = facts;
+    notifyListeners();
+  }
+
+  /// What the last refusal named is entered: it no longer stands.
+  void settled() {
+    said = null;
+    missing = const [];
+    notifyListeners();
+  }
+
+  /// Tells the screen something changed.
+  void changed() => notifyListeners();
+
+  /// Takes the working draft of [quote] into the form (once), without telling
+  /// anyone: it runs while the screen builds.
+  void load(CustomerQuote quote) {
+    loaded = true;
+    final draft = quote.draft;
+    if (draft == null) return;
+    doc
+      ..subject = quote.subjectId
+      ..startDate = draft.issuedOn
+      ..endDate = draft.validUntil
+      ..termsProfileId = draft.paymentTermProfileId;
+    wantedOn = draft.header.requestedOn;
+    handover = draft.header.handover;
+    doc.reference.text = draft.buyerReference;
+    doc.order.text = draft.purchaseOrder;
+    doc.notes.text = draft.notes;
+    version = draft.draftVersion;
+    revision = draft.revision;
+    doc.replaceLines(draft.lines);
+    // #4996 -- the lines read in the order of their numbers; a line without one is numbered
+    if (doc.numberStep case final step?) doc.startNumbering(step);
+  }
+
+  /// The draft as the server takes it; [namesTerms] while the business keeps payment-term profiles (#4712).
+  QuoteDraftInput? input(BuildContext context, {required bool namesTerms}) {
+    final subject = doc.subject;
+    if (subject == null) return null;
+    return QuoteDraftInput(
+      subjectId: subject,
+      issuedOn: doc.startDate,
+      validUntil: doc.endDate,
+      buyerReference: doc.referenceText,
+      purchaseOrder: doc.orderText,
+      notes: doc.notesText,
+      lines: doc.toLines(context),
+      terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
+      header: QuoteHeader(requestedOn: wantedOn, handover: handover),
+    );
+  }
+
+  /// #4817 -- what the form held when it was last loaded or saved: leaving with anything else asks first.
+  String _clean = '';
+
+  /// The draft as it stands, to compare (a line's identity, which a save hands out, is not an edit).
+  String _print(BuildContext context) {
+    final i = input(context, namesTerms: true);
+    if (i == null) return '';
+    return jsonEncode({
+      'subject': i.subjectId,
+      'issued': i.issuedOn?.toIso8601String(),
+      'until': i.validUntil?.toIso8601String(),
+      'reference': i.buyerReference,
+      'order': i.purchaseOrder,
+      'notes': i.notes,
+      'terms': i.terms?.profileId,
+      'header': i.header?.toWire(),
+      'lines': [for (final l in i.lines) {...l.toDatedWire()}..remove('line_id')],
+    });
+  }
+
+  /// The form as it stands is what was loaded or saved.
+  void markClean(BuildContext context) => _clean = _print(context);
+
+  /// The form holds edits that were never saved.
+  bool dirty(BuildContext context) => _print(context) != _clean;
+
+  @override
+  void dispose() {
+    doc.dispose();
+    super.dispose();
+  }
+}

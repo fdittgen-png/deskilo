@@ -30,6 +30,9 @@ values (pg_temp.u(101), 'Issuer 5113', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1)
        (pg_temp.u(102), 'Maison 5113 Genève', 'CH', 'CHF', 'Europe/Zurich', pg_temp.u(1),
         '{"invoicing": true}', 'not_subject', 'CHE-109.322.551', 'Rue du Rhône 1', 'Genève', '1204',
         'Rue du Rhône 1, 1204 Genève');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01'
   from generate_series(1, 7) n;

@@ -15,7 +15,8 @@
 # that run, once green, is the same evidence.
 # The source rules run here all the same, on plain Dart and without that slot (rules.py, started by preview.sh): a red one
 # is told after two to three minutes and the CI run is stopped.
-# Exit: 0 green; 1 red; 2 wrong use; 4 generated files were rebuilt: commit them and run it again; 6 in CI.
+# Exit: 0 green; 1 red; 2 wrong use; 4 generated files were rebuilt: commit them and run it again; 6 in CI;
+# 75 no verdict: the memory guard stopped the tests or the analyzer, and nothing else is red.
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
 T=$HOME/.claude/lane-tools
@@ -68,10 +69,16 @@ if grep -qE '^supabase/(migrations|tests/database|schema)/|^assets/instance/cont
   bash "$T/sql_check.sh" "$int" > "$work/sql" 2>&1 && ! grep -q 'NOT READY YET' "$work/sql" || { red+=("sql"); tail -12 "$work/sql"; }
 fi
 
+# The two-session scripts need a server, so they run in CI only. One that calls a changed function is named in the verdict
+# (22 Dec, #5439: a refusal got another code, the script still expected the old one, and the merge run was red).
+races=$(sed -nE 's#^supabase/schema/functions/(.*)\.sql$#\1#p' "$work/changed" | while read -r f; do grep -lw -- "$f" scripts/*race*.sh; done | sort -u | sed 's#.*/##' | tr '\n' ' ')
+racesaid=""
+[[ -n "$races" ]] && racesaid="; RACES NOT RUN HERE, before READY: gh workflow run db-preview.yml --ref <pushed lane branch> -f race=\"${races% }\""
+
 for pk in $(sed -nE 's#^packages/([^/]+)/.*#\1#p' "$work/changed" | sort -u); do
   [[ -d "packages/$pk/test" ]] || continue
-  if [[ "$pk" == deskilo_push ]]; then suite="$HOME/.claude/hooks/guarded-flutter-test.sh"; else suite="dart test"; fi
-  (cd "packages/$pk" && dart pub get && dart analyze --fatal-infos && $suite) > "$work/pk" 2>&1 || { red+=("package $pk"); tail -20 "$work/pk"; }
+  if [[ "$pk" == deskilo_push ]]; then runner="$HOME/.claude/hooks/guarded-flutter-test.sh"; else runner="dart test"; fi
+  (cd "packages/$pk" && dart pub get && dart analyze --fatal-infos && $runner) > "$work/pk" 2>&1 || { red+=("package $pk"); tail -20 "$work/pk"; }
 done
 
 # The long test slot of this Mac is taken, or somebody waits for it already.
@@ -98,19 +105,28 @@ if [[ "$files" -gt ${CHECK_LOCAL_FILES:-450} ]] || busy; then
   PREVIEW_NOREGEN=1 PREVIEW_FORCE=1 bash "$T/preview.sh" "$int" || { echo "CHECK RED ${sha:0:10}: [what preview.sh names above]"; exit 1; }
   suite_said
   [[ ${#red[@]} -gt 0 ]] && { echo "CHECK RED ${sha:0:10}: [database]; the LINT-PREVIEW above says the rest"; exit 1; }
-  echo "CHECK IN CI ${sha:0:10}: everything checked here is green$dbsaid; the LINT-PREVIEW above, once green, is the rest of the READY evidence"; exit 6
+  echo "CHECK IN CI ${sha:0:10}: everything checked here is green$dbsaid$racesaid; the LINT-PREVIEW above, once green, is the rest of the READY evidence"; exit 6
 fi
 # The analyzer has a slot of its own on this Mac, the tests have theirs: side by side they cost no more than one of them.
 ( bash "$T/analyze.sh" > "$work/analyze" 2>&1; echo $? > "$work/analyze.exit" ) &
 # shellcheck disable=SC2086 # one word per path
-bash "$T/tests.sh" test/lint test/i18n $picks > "$work/tests" 2>&1 || red+=("tests")
+bash "$T/tests.sh" test/lint test/i18n $picks > "$work/tests" 2>&1; x=$?
+# 99 and 75: the memory guard stopped it or had no room. That says nothing about the work.
+none=()
+if [[ $x == 99 || $x == 75 ]]; then none+=("tests"); elif [[ $x != 0 ]]; then red+=("tests"); fi
 tail -60 "$work/tests"
 wait
-[[ "$(cat "$work/analyze.exit" 2>/dev/null)" == 0 ]] || { red+=("analyze"); tail -20 "$work/analyze"; }
+x=$(cat "$work/analyze.exit" 2>/dev/null)
+if [[ "$x" == 99 || "$x" == 75 ]]; then none+=("analyze"); tail -5 "$work/analyze"
+elif [[ "$x" != 0 ]]; then red+=("analyze"); tail -20 "$work/analyze"; fi
 
 suite_said
 took="$((SECONDS - start)) s"
 if [[ ${#red[@]} -gt 0 ]]; then
   printf 'CHECK RED %s after %s:' "${sha:0:10}" "$took"; printf ' [%s]' "${red[@]}"; echo; exit 1
 fi
-echo "CHECK GREEN ${sha:0:10} in $took (base $int)$dbsaid"
+if [[ ${#none[@]} -gt 0 ]]; then
+  printf 'CHECK NO VERDICT %s after %s:' "${sha:0:10}" "$took"; printf ' [%s]' "${none[@]}"
+  echo " stopped for lack of memory, nothing is red$dbsaid$racesaid. In CI instead: CHECK_LOCAL_FILES=1 before the same command"; exit 75
+fi
+echo "CHECK GREEN ${sha:0:10} in $took (base $int)$dbsaid$racesaid"

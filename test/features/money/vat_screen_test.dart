@@ -187,7 +187,24 @@ void main() {
       'not show', (tester) async {
     await pumpVat(tester);
 
-    expect(find.byKey(const ValueKey('vat-regime-hint')), findsOneWidget);
+    final hint = find.byKey(const ValueKey('vat-regime-hint'));
+    expect(hint, findsOneWidget);
+    await tester.tap(find.descendant(of: hint, matching: find.byKey(const ValueKey('inline-banner-action'))));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('legal-identity-street')), findsOneWidget, reason: 'the hint leads where it says');
+  });
+
+  testWidgets('a screen reader hears which rate a row is', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpVat(tester);
+    await tester.tap(find.byKey(const ValueKey('vat-seed')));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('vat-rate-label-0')), 'Normal');
+    await tester.enterText(find.byKey(const ValueKey('vat-rate-label-1')), '');
+    await tester.pump();
+    expect(find.bySemanticsLabel('VAT rate Normal'), findsOneWidget);
+    expect(find.bySemanticsLabel('VAT rate 2'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('a plain member cannot reach the editor', (tester) async {

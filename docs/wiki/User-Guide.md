@@ -3430,6 +3430,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
+- When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
 **See also:** [Billing customers](#billing-customers) · [Paying invoices without a month](#paying-invoices-without-a-month)
 
@@ -7168,15 +7169,15 @@ You declare how your organisation stands with VAT. The choice decides which numb
 **Steps**
 
 1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. In **VAT regime**, choose **Outside the scope of VAT**, **VAT-exempt (small-business scheme)** or **VAT-registered (charges VAT)**.
+2. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**.
 3. Tap **Save**.
 
 **Good to know**
 
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
-- Exempt or registered: your VAT number is asked for.
+- Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, under the VAT-registered or the outside-the-scope regime. Invoices under the VAT-exempt regime are issued outside the app with your accountant.
+- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
 
 **See also:** [VAT number](#vat-number) · [Company registration number](#company-registration-number)
 

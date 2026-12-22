@@ -81,6 +81,8 @@ reset role;
 update public.workspaces set street = '1 Fixture Street', city = 'Fixtureville', feature_flags = coalesce(feature_flags, '{}'::jsonb)
   || '{"mcpAccess": true, "invoicing": true, "moneyTab": true, "adminInvoicing": true, "customRoles": true}'
  where id = current_setting('t.a')::uuid;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = current_setting('t.a')::uuid;
 insert into public.members (workspace_id, user_id, status, is_admin, subscription_pct)
 values (current_setting('t.a')::uuid, '00000000-0000-4000-8000-0000000298b2', 'active', true, 100),
        (current_setting('t.a')::uuid, '00000000-0000-4000-8000-0000000298c3', 'active', true, 100),

@@ -328,7 +328,9 @@ class _InvoiceFormState extends State<_InvoiceForm> {
       );
 
   Widget _missingBanner(InvoiceIssueBlock block) =>
-      InvoiceMissingBanner(l10n: widget.l10n, block: block, missing: _missing);
+      InvoiceMissingBanner(l10n: widget.l10n, block: block, missing: _missing, onFilled: () {
+        if (mounted) unawaited(_load());
+      });
 
   /// #4058 — the button names the amount; pressed only on a read preview.
   Widget _submitButton(BuildContext context, List<InvoiceLine> lines) {

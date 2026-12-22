@@ -37,6 +37,9 @@ insert into cases values (17, 'IT', 'it_sdi', 'sandbox', true, 'IT, another conn
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags,invoice_legal,vat_id)
 select pg_temp.w(n), 'B' || n, cc, case cc when 'PL' then 'PLN' when 'RO' then 'RON' else 'EUR' end, 'Europe/Rome',
        pg_temp.w(90), 'dev', '{"invoicing":true}', '{}', cc || (10000000000 + n) from cases;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where vat_regime_confirmed_at is null;
 insert into public.members(workspace_id,user_id,is_owner,is_admin,status)
 select pg_temp.w(n), pg_temp.w(90), true, true, 'active' from cases on conflict do nothing;
 insert into public.einvoice_credentials (workspace_id, provider, config)

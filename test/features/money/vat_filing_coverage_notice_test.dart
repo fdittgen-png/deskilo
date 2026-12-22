@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,7 +44,14 @@ String _text(WidgetTester tester) => tester
 void main() {
   testWidgets('a French space reads a writer tested here, with no acceptance recorded', (tester) async {
     await _pump(tester, 'FR');
-    expect(_text(tester), allOf(contains('test only'), contains('fr.vat_filing'), contains('no acceptance')));
+    expect(_text(tester), allOf(contains('test only'), contains('no acceptance'), isNot(contains('vat_filing'))));
+  });
+
+  testWidgets('what period and what basis a declaration covers are facts, not errors', (tester) async {
+    await _pump(tester, 'FR');
+    for (final key in const ['vat-decl-basis', 'vat-decl-period-note']) {
+      expect(tester.widget<InlineBanner>(find.byKey(ValueKey(key))).severity, InlineBannerSeverity.info, reason: key);
+    }
   });
 
   testWidgets('an Irish space reads that no module writes its return, and where to file it', (tester) async {

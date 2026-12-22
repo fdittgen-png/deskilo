@@ -71,6 +71,10 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat 
       QuoteRefusalKind.other => l10n.quoteUnreached,
     };
 
+/// The facts an incomplete quote lacks, as the server's stable keys; empty for any other refusal.
+List<String> quoteMissingFacts(QuoteRefusal refusal) =>
+    refusal.kind == QuoteRefusalKind.incomplete ? refusal.missing : const [];
+
 /// A date of the offer, in the reader's own locale.
 String quoteDate(BuildContext context, DateTime d) =>
     appFormatOf(context).dates(DateShape.date).format(d);

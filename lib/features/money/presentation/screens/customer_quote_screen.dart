@@ -47,6 +47,7 @@ import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
 import '../quotes/quote_page_parts.dart';
 import '../quotes/quote_text.dart';
+import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteScreen extends ConsumerStatefulWidget {
@@ -65,6 +66,9 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   bool _busy = false;
   String? _said;
 
+  /// The facts the last refusal named; the business's own can be entered from here.
+  List<String> _missing = const [];
+
   Future<void> _run(
     String workspaceId,
     Future<CommandOutcome<Object?>> Function(CustomerQuoteCommands) act, {
@@ -73,6 +77,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     setState(() {
       _busy = true;
       _said = null;
+      _missing = const [];
     });
     final outcome = await act(ref.read(customerQuoteCommandProvider));
     if (!mounted) return;
@@ -88,6 +93,10 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           quoteRefusalText(l10n, refusal, format: appFormatOf(context)),
         _ => l10n.quoteUnreached,
       };
+      _missing = switch (outcome) {
+        CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)) => quoteMissingFacts(refusal),
+        _ => const [],
+      };
     });
     if (leave && outcome is CommandDone) context.go(Routes.moneyQuotes);
   }
@@ -97,6 +106,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     setState(() {
       _busy = true;
       _said = null;
+      _missing = const [];
     });
     final outcome = await ref.read(customerOrderCommandProvider).fromQuote(workspaceId, quote.id);
     if (!mounted) return;
@@ -322,6 +332,15 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
               workspaceId: id,
               canIssue: canIssue,
               said: _said,
+              missing: _missing,
+              // entered: the refusal no longer holds, and the quote can be sent again
+              onFilled: () {
+                if (!mounted) return;
+                setState(() {
+                  _said = null;
+                  _missing = const [];
+                });
+              },
             ),
           ),
     );
@@ -336,6 +355,8 @@ class _Content extends ConsumerWidget {
     required this.workspaceId,
     required this.canIssue,
     required this.said,
+    required this.missing,
+    required this.onFilled,
   });
 
   final CustomerQuote quote;
@@ -344,6 +365,10 @@ class _Content extends ConsumerWidget {
 
   /// What the last action answered when it was not done.
   final String? said;
+
+  /// The facts [said] names, and what happens once the business's own are entered.
+  final List<String> missing;
+  final VoidCallback onFilled;
 
   /// Whether an accepted line offers its engagement: the feature is on, the
   /// person may issue, and the accepted revision is the one shown.
@@ -365,9 +390,11 @@ class _Content extends ConsumerWidget {
         if (said case final words?)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: Text(
-              words,
-              key: const ValueKey('quote-said'),
+            child: RefusalWithSellerFacts(
+              said: words,
+              saidKey: const ValueKey('quote-said'),
+              missing: missing,
+              onFilled: onFilled,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
