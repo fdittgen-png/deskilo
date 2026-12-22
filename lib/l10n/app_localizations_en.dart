@@ -36111,6 +36111,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'its unit has no exact conversion to the order line\'s';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Take the accepted quantity';
+
+  @override
   String get purchaseMatchTitle => 'Compared with the order';
 
   @override
@@ -50443,7 +50446,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'A draft order is made: nothing is ordered, priced or sent until you confirm it.';
+      'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand on hand · $onOrder on order · $promised promised';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand on hand · for all places: $onOrder on order, $promised promised';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50456,6 +50473,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in draft orders';
+  }
+
+  @override
   String get stockReorderIntro =>
       'What is at or below its reorder point, per site, and what to order from whom. Nothing is ordered here: a draft order waits for your confirmation.';
 
@@ -50464,8 +50486,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is at or below its reorder point.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand on hand · reorder point $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · reorder point $point';
   }
 
   @override
@@ -50477,6 +50499,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'No supplier chosen';
+
+  @override
+  String get stockReorderOnItsWay => 'On its way';
+
+  @override
+  String get stockReorderOpenDraft => 'Open the draft order';
 
   @override
   String get stockReorderPointActive => 'In use';
@@ -50543,6 +50571,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'What to order';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count order lines are not counted: their unit has no conversion',
+      one: '$count order line is not counted: its unit has no conversion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines need a price',
+      one: '$count line needs a price',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle => 'Enter the supplier\'s article reference.';

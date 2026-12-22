@@ -18,6 +18,11 @@ declare
   v_unit text;
   v_lines jsonb := '[]'::jsonb;
   v_order jsonb;
+  v_currency text;
+  v_same boolean;
+  v_quantity numeric;
+  v_lead int;
+  v_without int := 0;
 begin
   perform public.purchase_order_actor(p_workspace_id);
   if not (public.feature_effective(p_workspace_id, 'stockManagement')
@@ -31,6 +36,8 @@ begin
   v_digest := md5(coalesce(p_supplier_id::text, '') || '|' || p_lines::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'replenishment_draft', v_digest);
   if v_done is not null then return v_done; end if;
+  -- the order is saved in the business's currency, so only an article priced in it has a price to give
+  select upper(w.currency_code) into v_currency from public.workspaces w where w.id = p_workspace_id;
   for e in select value from jsonb_array_elements(p_lines) loop
     i := i + 1;
     v_item := public.stock_config_uuid(e, 'item_id', format('lines[%s].item_id', i - 1));
@@ -46,12 +53,31 @@ begin
       perform public.stock_config_refuse(format('lines[%s]', i - 1), 'mapping_unknown');
     end if;
     select s.name, s.inventory_unit into v_name, v_unit from public.services s where s.id = v_item;
+    -- at least the article's minimum, then up to its next whole multiple
+    v_quantity := greatest((e ->> 'quantity')::numeric, coalesce(v_m.min_order_quantity, 0));
+    if v_m.order_multiple is not null then
+      v_quantity := ceil(v_quantity / v_m.order_multiple) * v_m.order_multiple;
+    end if;
+    -- a price in another currency is never read as an amount of this one: the line stays at 0 and is counted
+    v_same := v_m.net_price_cents is not null and upper(v_m.price_currency) = v_currency;
+    if not v_same then
+      v_without := v_without + 1;
+    end if;
+    v_lead := greatest(v_lead, v_m.lead_days);
     v_lines := v_lines || jsonb_build_array(jsonb_build_object(
-      'service_id', v_item, 'description', v_m.article_ref || ' ' || v_name, 'quantity', e ->> 'quantity',
-      'unit', coalesce(public.supplier_mapping_unit(p_workspace_id, v_item, v_m.purchase_unit), v_unit), 'unit_price_cents', 0));
+      'service_id', v_item,
+      'description', coalesce(nullif(btrim(v_m.purchase_description), ''), v_m.article_ref || ' ' || v_name),
+      'quantity', v_quantity::text,
+      'unit', coalesce(public.supplier_mapping_unit(p_workspace_id, v_item, v_m.purchase_unit), v_unit),
+      'unit_price_cents', case when v_same then v_m.net_price_cents else 0 end));
   end loop;
+  -- the longest lead time of the articles decides the day; with none, the supplier's own
+  if v_lead is null and public.feature_effective(p_workspace_id, 'supplierContacts') then
+    select s.order_lead_days into v_lead from public.suppliers s where s.id = p_supplier_id and s.workspace_id = p_workspace_id;
+  end if;
   v_order := public.save_purchase_order_v1(p_workspace_id, md5(p_request_id::text || 'replenishment')::uuid, null,
-    jsonb_build_object('supplier_id', p_supplier_id, 'lines', v_lines));
+    jsonb_build_object('supplier_id', p_supplier_id, 'lines', v_lines,
+      'expected_on', public.workspace_today(p_workspace_id) + v_lead)) || jsonb_build_object('without_price', v_without);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'replenishment_draft', v_digest, v_order);
 end;
 $function$

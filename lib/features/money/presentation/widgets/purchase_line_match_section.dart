@@ -69,6 +69,7 @@ class PurchaseBillEntryMatch extends ConsumerWidget {
     required this.orderId,
     required this.currency,
     required this.proposed,
+    this.onTakeAccepted,
     super.key,
   });
 
@@ -77,6 +78,9 @@ class PurchaseBillEntryMatch extends ConsumerWidget {
   final String currency;
   final MatchBillLine? proposed;
 
+  /// Puts the accepted quantity of a line the bill charges too much of into the entry; null offers none.
+  final ValueChanged<LineComparison>? onTakeAccepted;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final of = ref.watch(orderBillsProvider((workspaceId: workspaceId, orderId: orderId))).value;
@@ -84,16 +88,23 @@ class PurchaseBillEntryMatch extends ConsumerWidget {
     final line = proposed;
     if (of == null || line == null) return const SizedBox.shrink();
     final comparison = compareBill(of: of, billCurrency: currency, proposed: [line], unitStep: step);
-    return PurchaseLineMatchView(view: BillMatchView(comparison: comparison, of: of), currency: currency);
+    return PurchaseLineMatchView(
+      view: BillMatchView(comparison: comparison, of: of),
+      currency: currency,
+      onTakeAccepted: onTakeAccepted,
+    );
   }
 }
 
 /// The comparison as read: each compared line, what is not compared, and the evidence.
 class PurchaseLineMatchView extends StatelessWidget {
-  const PurchaseLineMatchView({required this.view, required this.currency, super.key});
+  const PurchaseLineMatchView({required this.view, required this.currency, this.onTakeAccepted, super.key});
 
   final BillMatchView view;
   final String currency;
+
+  /// Set only while the bill is being entered: a bill that was saved is recorded as it stands on paper.
+  final ValueChanged<LineComparison>? onTakeAccepted;
 
   static String _reason(AppLocalizations l10n, LineMatchSkip why) => switch (why) {
     LineMatchSkip.noOrder => l10n.purchaseMatchSkipNoOrder,
@@ -124,6 +135,13 @@ class PurchaseLineMatchView extends StatelessWidget {
             Text(l10n.purchaseMatchPrice(money.formatMinor(c.priceDifferenceCents)), key: ValueKey('purchase-match-price-$no')),
           if (c.pendingElsewhere case final p? when !p.isZero)
             Text(l10n.purchaseMatchPending(measured(p)), key: ValueKey('purchase-match-pending-$no')),
+          // with nothing left to charge there is no quantity to take
+          if (onTakeAccepted case final take? when !c.unmatched.isZero && !c.available.isZero)
+            TextButton(
+              key: ValueKey('purchase-match-take-$no'),
+              onPressed: () => take(c),
+              child: Text(l10n.purchaseMatchTakeAccepted),
+            ),
         ],
       ),
     );

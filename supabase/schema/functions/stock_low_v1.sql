@@ -13,7 +13,9 @@ begin
              'point_id', r.point_id, 'item_id', r.item_id, 'item_name', r.item_name, 'unit', r.unit,
              'variant_id', r.variant_id, 'site_id', r.site_id, 'site_code', r.site_code,
              'on_hand', r.on_hand::text, 'reorder_point', r.reorder_point::text,
-             'proposed', r.proposed::text, 'since', r.since))
+             'proposed', r.proposed::text, 'since', r.since,
+             'on_order', r.on_order::text, 'in_drafts', r.in_drafts::text, 'promised', r.promised::text,
+             'projected', r.projected::text, 'all_places', r.all_places, 'unread', r.unread))
       from public.stock_low_rows(p_workspace_id, p_site_id) r), '[]'::jsonb));
 end;
 $function$

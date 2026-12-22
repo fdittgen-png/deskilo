@@ -3,7 +3,7 @@
 // #4294 (G8, client) -- Reorder: what is at or below its reorder point, per site, and what to
 // order from whom. "Low" is the server's reading of the ledger; the list of what to order groups it
 // by the supplier whose article is preferred, in that article's purchase unit. A group becomes a
-// DRAFT purchase order: nothing is ordered, priced or sent. A list that could not be read says so:
+// DRAFT purchase order: nothing is ordered or sent. A list that could not be read says so:
 // it is never shown as "nothing is low".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,13 +11,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/window_class.dart';
-import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -27,8 +23,9 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_config.dart' show StockPlaceConfig, stockAddress;
 import '../domain/stock_reorder.dart';
 import '../providers/stock_providers.dart';
-import 'stock_config_text.dart';
 import 'stock_read_failed.dart';
+import 'stock_reorder_figures.dart';
+import 'stock_reorder_order_list.dart';
 import 'stock_reorder_point_sheet.dart';
 import 'stock_sheet_opener.dart';
 
@@ -91,7 +88,7 @@ class StockReorderScreen extends ConsumerWidget {
                           _Panel(
                             keyName: 'stock-reorder-panel-order',
                             title: l10n.stockReorderToOrderTitle,
-                            child: _ToOrder(workspaceId: workspaceId),
+                            child: StockReorderOrderList(workspaceId: workspaceId),
                           ),
                         ],
                       ),
@@ -183,58 +180,15 @@ class _LowList extends ConsumerWidget {
               contentPadding: EdgeInsets.zero,
               title: Text(r.itemName),
               subtitle: Text(
-                l10n.stockReorderLowRow(
-                  r.siteCode,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.onHand), r.unit),
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.reorderPoint), r.unit),
-                ),
+                [
+                  l10n.stockReorderLowRow(
+                    r.siteCode,
+                    l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.reorderPoint), r.unit),
+                  ),
+                  ...stockFiguresLines(context, onHand: r.onHand, unit: r.unit, outlook: r.outlook),
+                ].join('\n'),
               ),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ToOrder extends ConsumerWidget {
-  const _ToOrder({required this.workspaceId});
-
-  final String workspaceId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final mayBuy = ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases);
-    return StockRead(
-      keyName: 'stock-reorder-order',
-      value: ref.watch(stockReplenishmentProvider(workspaceId)),
-      onRetry: () => ref.invalidate(stockReplenishmentProvider(workspaceId)),
-      isEmpty: (list) => list.isEmpty,
-      empty: l10n.stockReorderToOrderEmpty,
-      emptyIcon: Icons.shopping_cart_outlined,
-      data: (list) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final g in list.groups)
-            _GroupCard(workspaceId: workspaceId, group: g, mayBuy: mayBuy),
-          if (list.noSupplier.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.stockReorderNoSupplierTitle,
-              key: const ValueKey('stock-reorder-no-supplier'),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            Text(l10n.stockReorderNoSupplierHelp, style: Theme.of(context).textTheme.bodySmall),
-            for (final g in list.noSupplier)
-              ListTile(
-                key: ValueKey('stock-gap-${g.itemId}-${g.siteCode}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(g.itemName),
-                subtitle: Text(
-                  l10n.stockReorderGapRow(g.siteCode, l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(g.quantity), g.unit)),
-                ),
-              ),
-          ],
         ],
       ),
     );
@@ -344,89 +298,6 @@ class _PointsList extends ConsumerWidget {
                 );
               }(),
         ],
-      ),
-    );
-  }
-}
-
-class _GroupCard extends ConsumerStatefulWidget {
-  const _GroupCard({required this.workspaceId, required this.group, required this.mayBuy});
-
-  final String workspaceId;
-  final ReplenishmentGroup group;
-  final bool mayBuy;
-
-  @override
-  ConsumerState<_GroupCard> createState() => _GroupCardState();
-}
-
-class _GroupCardState extends ConsumerState<_GroupCard> {
-  /// One per draft: a retry after a lost answer is the same request and answers once; it is renewed
-  /// when a draft was made, so asking again later makes another deliberately.
-  var _requestId = newRequestId();
-  bool _busy = false;
-
-  Future<void> _draft(AppLocalizations l10n) async {
-    setState(() => _busy = true);
-    final problem = await guardSave(
-      domain: 'stock',
-      message: 'a replenishment draft was not made',
-      action: () async {
-        final draft = await ref.read(stockReorderProvider).createDraft(
-          widget.workspaceId,
-          supplierId: widget.group.supplierId,
-          lines: widget.group.lines,
-          requestId: _requestId,
-        );
-        _requestId = newRequestId();
-        if (!mounted) return;
-        AppSnack.success(context, l10n.stockReorderDraftCreated(draft.number ?? ''));
-        ref.invalidate(stockReplenishmentProvider(widget.workspaceId));
-      },
-      problem: (e) => stockProblemText(l10n, e),
-    );
-    if (!mounted) return;
-    if (problem != null) AppSnack.error(context, problem);
-    setState(() => _busy = false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final g = widget.group;
-    // a tinted block inside the block of what to order, not a second frame within the first
-    return Card.filled(
-      key: ValueKey('stock-order-group-${g.supplierId}'),
-      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(g.supplierName, style: Theme.of(context).textTheme.titleSmall),
-            const FormGap.small(),
-            for (final line in g.lines)
-              Text(
-                l10n.stockReorderGroupLine(
-                  line.itemName,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(line.quantity), line.unit),
-                  line.siteCode,
-                ),
-                key: ValueKey('stock-order-line-${line.pointId}'),
-              ),
-            const FormGap.small(),
-            Text(l10n.stockReorderDraftHelp, style: Theme.of(context).textTheme.bodySmall),
-            if (widget.mayBuy)
-              Align(
-                alignment: Alignment.centerRight,
-                child: FilledButton(
-                  key: ValueKey('stock-order-draft-${g.supplierId}'),
-                  onPressed: _busy ? null : () => _draft(l10n),
-                  child: Text(l10n.stockReorderCreateDraft),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }

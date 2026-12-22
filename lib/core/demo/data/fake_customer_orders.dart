@@ -25,8 +25,11 @@ import 'quotes/demo_quotes_domain.dart' show LinePriceReader, StandaloneDraft, S
 export 'fake_customer_order_rows.dart' show DemoOrderKind;
 export 'fake_customer_order_seams.dart';
 
+/// The lines of one order, as entered.
+typedef DemoOrderedLines = List<StandaloneLine>;
+
 /// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
-typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
+typedef DemoOrderLines = DemoOrderedLines Function(String workspaceId, String orderId);
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
   FakeCustomerOrderRepository({
@@ -93,6 +96,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// invoice; unset, the money-less widget tests read a placeholder invoice.
   StandaloneInvoiceCommands? invoicing;
   final Set<String> _delivered = {};
+
+  /// Whether an invoice takes its order's goods out of the stock itself (deliveries are switched off); unset, never.
+  bool Function()? goodsLeaveWithInvoice;
+
+  /// Whether no goods of [o] are left to deliver: all were delivered, or they left with its invoice.
+  bool _settled(DemoOrderRow o) =>
+      _delivered.contains(o.id) || (o.invoice != null && (goodsLeaveWithInvoice?.call() ?? false));
+
+  /// The orders of [workspaceId] whose goods may still be owed: confirmed or invoiced, not a return, not settled.
+  Iterable<DemoOrderRow> owing(String workspaceId) => _of(workspaceId).where(
+    (o) =>
+        const {OrderStatus.confirmed, OrderStatus.invoiced}.contains(o.status) &&
+        o.kind.type != OrderType.returnOrder &&
+        !_settled(o),
+  );
 
   /// Marks the goods of [orderId] as all delivered.
   void markDelivered(String orderId) {
@@ -223,7 +241,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o,
     currency: currency,
-    delivered: _delivered.contains(o.id),
+    delivered: _settled(o),
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it

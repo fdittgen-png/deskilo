@@ -109,7 +109,10 @@ class PurchaseOrderLine {
   AcceptedLine get accepted => (accepted: receivedQuantity, unitPriceCents: unitPriceCents);
 
   /// Its VAT at the stated rate; 0 when none is stated.
-  int get vatCents => ((netCents * (vatRatePercent ?? 0)) / 100).round();
+  int get vatCents => vatOn(netCents);
+
+  /// The VAT of [net], a part of the line, at the stated rate; 0 when none is stated.
+  int vatOn(int net) => ((net * (vatRatePercent ?? 0)) / 100).round();
 }
 
 /// One order as the server holds it.
