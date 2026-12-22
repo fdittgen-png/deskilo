@@ -282,7 +282,9 @@ void main() {
     // its preview) each restore the same lockfile-keyed pub cache: 18.
     // 2026-12-19: lint-preview's cross-cutting folders job (test/a11y, test/app, test/tool and the task recorder for an
     // item that touches presentation or routes) restores the same lockfile-keyed pub cache: 19.
-    expect(seen, 19, reason: 'cache steps counted on 2026-11-02: pub x7, '
+    // 2026-12-21: the package suites run in a job of their own beside the static gates and restore the same
+    // lockfile-keyed pub cache: 20.
+    expect(seen, 20, reason: 'cache steps counted on 2026-11-02: pub x7, '
         'pods, avd — a new one is a deliberate decision, bump with a reason');
   });
 }
