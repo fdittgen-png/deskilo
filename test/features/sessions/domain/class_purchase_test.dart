@@ -4,8 +4,10 @@
 // late money; a purchase answer that held a place against one that booked directly; a state this app does not know
 // read as unknown; and the time left of a hold, rounded up so a hold with seconds left never reads as ended.
 import 'package:deskilo/features/money/domain/late_deposits.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/domain/class_purchase.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/domain/session_booking_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _held = {
@@ -44,6 +46,24 @@ void main() {
     expect(offer.pending?.number, 'F-0042');
     expect(offer.late.single.state, ClassPurchaseState.lapsed);
     expect(offer.late.single.lateState, LateDepositState.keptAsCredit);
+  });
+
+  test('a guest offer carries the buyer to confirm; an offer of the release before is a member\'s', () {
+    final guest = classBuyOfferFromJson({
+      'seller': 'Studio Place',
+      'guest': true,
+      'buyer': {'first_name': 'Gaston', 'last_name': 'Roux', 'city': 'Lyon', 'country_code': 'FR'},
+    });
+    expect((guest.guest, guest.buyer.fullName, guest.buyer.city), (true, 'Gaston ROUX', 'Lyon'));
+    final member = classBuyOfferFromJson({'seller': 'Studio Place', 'buyer': null});
+    expect((member.guest, member.buyer), (false, PersonalInfo.empty));
+  });
+
+  test('what an invoice still needs from its buyer: a name or a company, a street, a city, a country', () {
+    expect(classBuyerMissing(PersonalInfo.empty), ClassBuyerField.values);
+    expect(classBuyerMissing(const PersonalInfo(company: 'Hugo SARL', street: '5 rue W', city: ' ', countryCode: 'FR')),
+        [ClassBuyerField.city]);
+    expect(classBuyerMissing(const PersonalInfo(lastName: 'Roux', street: '2 rue Y', city: 'Lyon', countryCode: 'fr')), isEmpty);
   });
 
   test('a purchase answer holds a place; a direct booking names only its state', () {
