@@ -183,6 +183,19 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
       expect(appsFindings('0999_x.sql', '-- risk: additive\nselect 1;'), hasLength(1));
     });
 
+    test('a comment behind a parameter is not read as the next parameter', () {
+      const commented = 'create function public.fn_b(p_x int, -- one, or two\n'
+          '  p_y int default 0) returns int as \$\$ select 1 \$\$ language sql;';
+      const plain = 'create or replace function public.fn_b(p_x int, p_y int default 0) '
+          'returns int as \$\$ select 1 \$\$ language sql;';
+      expect(run('-- apps: additive', plain, commented), isEmpty);
+      expect(
+        run('-- apps: additive', plain.replaceFirst(' default 0', ''), commented),
+        hasLength(1),
+        reason: 'a default taken away is still seen',
+      );
+    });
+
     test('additive passes a new function and a defaulted new parameter', () {
       expect(run('-- apps: additive', 'create table t(a int);'), isEmpty);
       expect(

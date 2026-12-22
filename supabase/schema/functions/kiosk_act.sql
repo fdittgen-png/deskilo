@@ -26,18 +26,18 @@ begin
   select * into v_kiosk from public.members
     where workspace_id = p_workspace_id and user_id = auth.uid()
       and status = 'active' and is_kiosk;
-  if v_kiosk.id is null then raise exception 'not a kiosk of this workspace'; end if;
+  if v_kiosk.id is null then raise exception 'not a kiosk of this workspace' using errcode = 'DKN01'; end if;
 
   select * into v_badge from public.member_badges
     where workspace_id = p_workspace_id
       and token_hash = public.badge_token_hash(p_badge_token)
       and revoked_at is null;
   if v_badge.id is null then
-    raise exception 'badge not recognized';
+    raise exception 'badge not recognized' using errcode = 'DKK47';
   end if;
   select * into v_subject from public.members
     where id = v_badge.member_id and status = 'active';
-  if v_subject.id is null then raise exception 'badge member not active'; end if;
+  if v_subject.id is null then raise exception 'badge member not active' using errcode = 'DKK27'; end if;
 
   select w.booking_rules, w.timezone into v_rules, v_tz
     from public.workspaces w where w.id = p_workspace_id;
@@ -55,14 +55,14 @@ begin
   end if;
 
   if p_action not in ('reserve', 'check_in') then
-    raise exception 'unknown kiosk action';
+    raise exception 'unknown kiosk action' using errcode = 'DKK41';
   end if;
   if not public.member_has_permission(v_subject.id, 'makeReservations') then
-    raise exception 'not allowed to make reservations' using errcode = '42501';
+    raise exception 'not allowed to make reservations' using errcode = 'DKN01';
   end if;
   if (p_seat_id is null) = (p_level_id is null)
      or p_starts_at is null or p_ends_at is null then
-    raise exception 'seat or level, and window required';
+    raise exception 'seat or level, and window required' using errcode = 'DKK41';
   end if;
 
   v_starts := p_starts_at;
@@ -153,7 +153,13 @@ begin
         )
         returning id into v_id;
         exit;
-      exception when others then
+      exception
+        -- the booking rules' own refusals, the place or its parent or child taken (the exclusion constraints and the
+        -- hierarchy guard) and a class there; a fault of the server is not an early part taken: it ends the call
+        when sqlstate 'DKK01' or sqlstate 'DKK02' or sqlstate 'DKK03' or sqlstate 'DKK04' or sqlstate 'DKK05' or sqlstate 'DKK06'
+          or sqlstate 'DKK07' or sqlstate 'DKK08' or sqlstate 'DKK09' or sqlstate 'DKK10' or sqlstate 'DKK11' or sqlstate 'DKK12'
+          or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK19' or sqlstate 'DKK26' or sqlstate 'DKK37'
+          or exclusion_violation then
         if v_attempt = 1 and v_snapped
            and v_starts < now() and now() < v_ends then
           v_starts := now();
@@ -172,7 +178,7 @@ begin
   if v_seat.id is not null and public.booking_place_hidden(v_subject.id, v_seat.id, null, null, null) then
     v_seat := null;
   end if;
-  if v_seat.id is null then raise exception 'unknown seat'; end if;
+  if v_seat.id is null then raise exception 'unknown seat' using errcode = 'DKK41'; end if;
 
   if p_action = 'check_in' then
     select r.* into v_res from public.reservations r
@@ -225,7 +231,13 @@ begin
       )
       returning id into v_id;
       exit;
-    exception when others then
+    exception
+      -- the booking rules' own refusals, the place or its parent or child taken (the exclusion constraints and the
+      -- hierarchy guard) and a class there; a fault of the server is not an early part taken: it ends the call
+      when sqlstate 'DKK01' or sqlstate 'DKK02' or sqlstate 'DKK03' or sqlstate 'DKK04' or sqlstate 'DKK05' or sqlstate 'DKK06'
+        or sqlstate 'DKK07' or sqlstate 'DKK08' or sqlstate 'DKK09' or sqlstate 'DKK10' or sqlstate 'DKK11' or sqlstate 'DKK12'
+        or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK19' or sqlstate 'DKK26' or sqlstate 'DKK37'
+        or exclusion_violation then
       if v_attempt = 1 and v_snapped
          and v_starts < now() and now() < v_ends then
         v_starts := now();
