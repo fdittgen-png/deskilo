@@ -195,4 +195,4 @@ revoke execute on function public.customer_order_payment(public.customer_orders)
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1276);
+select public.set_deskilo_schema_version(1278);
