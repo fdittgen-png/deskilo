@@ -127,9 +127,9 @@ $o$, $n$      -- Each function checks its own rights again, on its own metrics: 
           v_res := public.kpi_bank_movements(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
       end case;
 $n$);
-  if v_def is null then raise exception '1266: a bi_query_batch_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1269: a bi_query_batch_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
-select public.set_deskilo_schema_version(1266);
+select public.set_deskilo_schema_version(1269);
