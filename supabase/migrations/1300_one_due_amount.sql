@@ -20,7 +20,8 @@
 --   * A deposit, a class place and a pass count as paid once payments and credit notes settle their invoice.
 --   * invoice_match_blocker takes a payment again once a cancelled credit note leaves something due.
 --   * The late money of a lapsed deposit or place is still counted, though its invoice, credited in full, owes nothing.
--- The refusals of the functions written whole here carry codes instead of the general one; their words are unchanged.
+-- The refusals of the functions written whole here carry codes instead of the general one; their words are unchanged, and
+-- mcp_execute_v1 and mcp_outcome_of pass them on to an assistant as they did.
 
 -- What is settled of an invoice: its live credit notes, less what was paid back on them, and the confirmed payments, less
 -- what of them was kept as a credit on the account. A credit note carried by a settlement counts there, not here. A payout
@@ -460,6 +461,175 @@ end $fn$;
 revoke execute on function public.request_refund(uuid, text) from public, anon;
 grant execute on function public.request_refund(uuid, text) to authenticated;
 
+-- Carries out what an approval decided. An approved payout pays what was approved or less, never more: what is to be paid
+-- back may have grown since it was asked for.
+-- restates 0181: 7 of 53 lines change
+create or replace function public.apply_validated_decision_0181()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+as $fn$
+declare v_inv uuid; v_perms text[]; v_term jsonb;
+begin
+  if new.status = old.status or new.status <> 'confirmed' then return new; end if;
+  case new.type
+    when 'invoice_issue' then
+      perform set_config('deskilo.invoice_approved', '1', true);
+      v_inv := public.create_invoice(new.workspace_id, (new.payload->>'member_id')::uuid, new.payload->>'period', null,
+        coalesce((new.payload->>'detailed')::boolean, false), coalesce(new.payload->>'kind', 'full'),
+        coalesce((new.payload->>'allow_zero')::boolean, false), new.payload->>'buyer_reference', new.payload->>'purchase_order');
+      perform set_config('deskilo.invoice_approved', '', true);
+      update public.events set payload = payload || jsonb_build_object('invoice_id', v_inv) where id = new.id;
+    when 'invoice_void' then perform public.void_invoice((new.payload->>'invoice_id')::uuid);
+    when 'refund' then
+      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));
+      if exists (select 1 from public.invoice_matches m
+                  where m.invoice_id = (new.payload->>'invoice_id')::uuid
+                    and m.paid_cents > (new.payload->>'amount_cents')::bigint) then
+        raise exception 'more is to be paid back now than was approved' using errcode = 'DK409';
+      end if;
+    when 'member_status_change' then
+      -- #3858: a scheduled change is the store's to apply
+      if not (new.payload ? 'change_id') then
+        -- #4008: a member who left comes back as a new member
+        if new.payload->>'after' = 'active' then
+          perform public.member_return_as_new((new.payload->>'member_id')::uuid);
+        end if;
+        update public.members set status = new.payload->>'after' where id = (new.payload->>'member_id')::uuid;
+      end if;
+    when 'subscription_change' then
+      if not (new.payload ? 'change_id') then
+        v_term := public.member_share_at_once((new.payload->>'member_id')::uuid,
+          (new.payload->>'after')::int, new.actor_member_id, new.id);
+        update public.events set payload = payload || jsonb_build_object('effective_on', v_term -> 'effective_on')
+         where id = new.id;
+      end if;
+    when 'matrix_change' then
+      if new.payload ? 'permission' then
+        perform public.apply_role_permission_delta(new.workspace_id, new.payload->>'role',
+                  new.payload->>'permission', (new.payload->>'enabled')::boolean);
+      else
+        select array_agg(x) into v_perms from jsonb_array_elements_text(new.payload->'after') x;
+        update public.workspaces set role_permissions = jsonb_set(coalesce(role_permissions, '{}'::jsonb), array[new.payload->>'role'], coalesce(to_jsonb(v_perms), '[]'::jsonb)) where id = new.workspace_id;
+      end if;
+    else null;
+  end case;
+  return new;
+end $fn$;
+revoke execute on function public.apply_validated_decision_0181() from public, anon;
+
+-- ── the refusals above, as an assistant reads them ──────────────────────────────────────────────────────────────────
+
+-- An assistant that asks for a payout or decides one is told why it was refused, as before these refusals had codes.
+-- restates 1273: 2 of 80 lines change
+create or replace function public.mcp_execute_v1(p_installation_id uuid, p_workspace_id uuid, p_operation text, p_arguments jsonb, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+as $fn$
+declare
+  c public.mcp_call_context;
+  v_args jsonb := coalesce(p_arguments, '{}'::jsonb);
+  v_read boolean;
+  v_digest text;
+  v_stop jsonb;
+  v_retry integer;
+  v_out jsonb;
+  v_envelope jsonb;
+begin
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
+  c := public.mcp_authorize(p_installation_id, p_workspace_id, p_operation);
+  c.request_id := p_request_id;
+  if c.refusal is null and to_regprocedure(
+       format('public.%I(public.mcp_call_context, jsonb)', 'mcp_op_' || p_operation)) is null then
+    c.refusal := 'unknown_operation';
+  end if;
+  if c.refusal is not null then
+    return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, p_operation, p_workspace_id,
+      case when c.refusal = 'unknown_operation' then 'validation_error' else 'denied' end, null, c.refusal));
+  end if;
+  v_read := c.spec->>'mutation' = 'read';
+  if not v_read then
+    if p_request_id is null then
+      return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, p_operation, p_workspace_id,
+        'validation_error', null, 'invalid_arguments', jsonb_build_object('request_id', 'required')));
+    end if;
+    v_digest := md5(p_workspace_id::text || '|' || p_operation || '|' || (v_args - 'request_id')::text);
+    v_stop := public.mcp_idempotent(c, p_request_id, v_digest);
+    if v_stop is not null then return v_stop; end if;
+  end if;
+  -- #1630 — limited once authorised (a replay is not a new call), before work.
+  v_retry := public.mcp_limit_retry_after(p_workspace_id, c.client_id, not v_read);
+  if v_retry is not null then
+    return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, p_operation, p_workspace_id,
+      'rate_limited', null, 'rate_limited') || jsonb_build_object('data', jsonb_build_object('retry_after', v_retry)));
+  end if;
+  if not v_read and c.spec->>'confirmation' = 'native' then
+    v_stop := public.mcp_confirm(c, p_request_id, v_digest, v_args);
+    if v_stop is not null then return v_stop; end if;
+  end if;
+  begin
+    execute format('select public.%I($1, $2)', 'mcp_op_' || p_operation) into v_out using c, v_args;
+  exception
+    when invalid_parameter_value or invalid_text_representation or invalid_datetime_format
+      -- #3704: an assistant's setup choice that is no choice (DKS02) is invalid_arguments, as 22023 was
+      or sqlstate 'DKS02' then
+      v_out := public.mcp_outcome_of(sqlstate, sqlerrm);
+    when raise_exception or check_violation or exclusion_violation or unique_violation
+      -- #3810: a booking refusal carries its DKK code (0739).
+      or sqlstate 'DKK01' or sqlstate 'DKK02' or sqlstate 'DKK03' or sqlstate 'DKK04' or sqlstate 'DKK05' or sqlstate 'DKK06' or sqlstate 'DKK07' or sqlstate 'DKK08' or sqlstate 'DKK09' or sqlstate 'DKK10' or sqlstate 'DKK11' or sqlstate 'DKK12' or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK17' or sqlstate 'DKK18' or sqlstate 'DKK19' or sqlstate 'DKK20' or sqlstate 'DKK21' or sqlstate 'DKK22' or sqlstate 'DKK23' or sqlstate 'DKK25' or sqlstate 'DKK26' or sqlstate 'DKK27' or sqlstate 'DKK28' or sqlstate 'DKK29' or sqlstate 'DKK30' or sqlstate 'DKK31' or sqlstate 'DKK32' or sqlstate 'DKK33' or sqlstate 'DKK34' or sqlstate 'DKK35' or sqlstate 'DKK36' or sqlstate 'DKK37' or sqlstate 'DKK41'
+      -- #3811: an invoicing refusal carries its code (0742).
+      or sqlstate 'DKI01' or sqlstate 'DKI03' or sqlstate 'DKI04' or sqlstate 'DKI05' or sqlstate 'DKI06' or sqlstate 'DKI07' or sqlstate 'DKD01'
+      -- a payment or a payout refused for its amount, its document, or because nothing is due
+      or sqlstate 'DKI11' or sqlstate 'DKB02' or sqlstate 'DK409'
+      -- #3821: a permission refusal carries its code (0745).
+      or sqlstate 'DKN01'
+      -- #4647: a payment detail refusal carries its code (1104).
+      or sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
+      if v_read then raise; end if;
+      v_out := public.mcp_outcome_of(sqlstate, sqlerrm);
+  end;
+  v_envelope := public.mcp_envelope(p_request_id, p_operation, p_workspace_id, v_out->>'status',
+    case when v_out->>'status' = 'validation_error' then null else v_out->'data' end, v_out->>'code', v_out->'fields');
+  if not v_read and v_out->>'status' <> 'validation_error' then
+    insert into public.mcp_idempotency (installation_id, local_user_id, client_id, request_id,
+      workspace_id, operation, args_digest, status, outcome)
+    values (public.installation_id(), auth.uid(), c.client_id, p_request_id, p_workspace_id, p_operation, v_digest,
+            case when v_out->>'status' in ('completed', 'pending_validation') then 'applied' else 'refused' end,
+            v_envelope);
+  end if;
+  return public.mcp_usage_note(c.spec, v_envelope);
+end;
+$fn$;
+revoke execute on function public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid) from public, anon;
+
+-- restates 1141: 1 of 22 lines change
+create or replace function public.mcp_outcome_of(p_sqlstate text, p_message text)
+ RETURNS jsonb
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+as $fn$
+  select case
+    when p_sqlstate = '22023' and p_message ilike '%not in this workspace%'
+      then public.mcp_outcome('not_found', null, 'not_found')
+    -- #3704 DKS02: an assistant's setup choice that is no choice
+    when p_sqlstate in ('22023', '22P02', '22007', '22008', 'DKS02')
+      then public.mcp_outcome('validation_error', null, 'invalid_arguments')
+    -- #4647
+    when p_sqlstate in ('DKP03', 'DKP04', 'DKP05', 'DKP06', 'DKP07', 'DKP08')
+      then public.mcp_outcome('validation_error', null, case p_sqlstate
+        when 'DKP03' then 'iban_shape' when 'DKP04' then 'iban_check_digits' when 'DKP05' then 'bic_shape'
+        when 'DKP06' then 'qr_iban_range' when 'DKP07' then 'bank_code_shape' else 'paypal_space' end)
+    else public.mcp_outcome('conflict',
+           jsonb_build_object('reason', case when p_sqlstate = 'P0001' or p_sqlstate like 'DKK%'
+      or p_sqlstate in ('DKI01', 'DKI03', 'DKI04', 'DKI05', 'DKI06', 'DKI07', 'DKI11', 'DKB02', 'DK409', 'DKD01', 'DKN01') then left(p_message, 200) end), 'refused')
+  end;
+$fn$;
+revoke execute on function public.mcp_outcome_of(text, text) from public, anon, authenticated;
+
 -- ── what the business has to collect and to pay back ────────────────────────────────────────────────────────────────
 
 -- restates 0830
@@ -516,7 +686,7 @@ revoke execute on function public.business_receivable_rows(uuid) from public, an
 
 -- A payment that awaits its approval holds the reminders and leaves the balance as it is, which is why the collectible
 -- amount is not the amount due above.
--- restates 0331: 13 of 104 lines change
+-- restates 0331: 13 of 105 lines change
 create or replace function public.invoice_dunning_state_core(p_invoice_id uuid, p_at timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -907,7 +1077,7 @@ $fn$;
 revoke execute on function public.member_account(uuid) from public, anon;
 grant execute on function public.member_account(uuid) to authenticated;
 
--- ── seven functions changed at one place ──────────────────────────────────────────────────────────────────────────────
+-- ── six functions changed at one place ────────────────────────────────────────────────────────────────────────────────
 
 -- p_def with the one place that reads p_old written as p_new; null unless there is exactly one.
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -965,27 +1135,6 @@ begin
 end
 $patch$;
 
--- an approval pays out what was approved or less, never more: what is to be paid back may have grown since it was asked for
-do $patch$
-declare
-  v_def text;
-begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.apply_validated_decision_0181()'::regprocedure),
-    $o$when 'refund' then perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));$o$,
-    $n$when 'refund' then
-      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));
-      if exists (select 1 from public.invoice_matches m
-                  where m.invoice_id = (new.payload->>'invoice_id')::uuid
-                    and m.paid_cents > (new.payload->>'amount_cents')::bigint) then
-        raise exception 'more is to be paid back now than was approved' using errcode = 'DK409';
-      end if;$n$);
-  if v_def is null then
-    raise exception 'apply_validated_decision_0181: its anchor is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
-
 -- a deposit is paid once a confirmed payment and the credit notes of its invoice settle it
 do $patch$
 declare
@@ -1034,4 +1183,4 @@ begin
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1296);
+select public.set_deskilo_schema_version(1300);
