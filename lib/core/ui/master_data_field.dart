@@ -409,6 +409,9 @@ class _MasterDataFieldState extends State<MasterDataField> {
       displayStringForOption: (o) => o.label,
       optionsBuilder: (value) => optionsMatching(widget.options, value.text),
       onSelected: _take,
+      // Above the field where that is the larger side: a country at the end
+      // of a form leaves the form's Save free, with the keyboard up as well.
+      optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
       fieldViewBuilder: (context, textController, focusNode, onSubmit) => Focus(
         canRequestFocus: false,
         skipTraversal: true,

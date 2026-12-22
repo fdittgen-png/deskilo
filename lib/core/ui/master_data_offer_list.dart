@@ -15,7 +15,7 @@ class MasterDataOption {
   String get label => name == code ? code : '$name · $code';
 }
 
-/// The open list under the field.
+/// The open list, under the field or above it: where there is more room.
 class MasterDataOfferList extends StatefulWidget {
   const MasterDataOfferList({
     super.key,
@@ -75,6 +75,8 @@ class _MasterDataOfferListState extends State<MasterDataOfferList> {
     final marked = FocusManager.instance.highlightMode == FocusHighlightMode.traditional ? widget.marked : null;
     return Align(
       alignment: AlignmentDirectional.topStart,
+      // no taller than its entries, so a list above the field ends at the field
+      heightFactor: 1,
       child: Material(
         elevation: 4,
         child: ConstrainedBox(
