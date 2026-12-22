@@ -122,6 +122,7 @@ jobs:
         if: env.QUEUE_RUN == 'true'
         with:
           fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
         if: env.QUEUE_RUN == 'true'
         with:
@@ -194,6 +195,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
         with:
           sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
@@ -219,6 +221,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       - name: Restore the pinned secret scanner's archive
         uses: actions/cache@v4
         with:
@@ -431,6 +434,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -493,7 +497,8 @@ jobs:
   # 3,750 test-seconds and reached its 30-minute limit after every test had
   # passed (run 44848532543: 26.4 minutes). The two halves carry about 2,040 (gate:
   # lint, tool, i18n, perf, the demo slice) and 1,730 (this one) test-seconds. The
-  # rule is in tool/quality_rows/selection.dart.
+  # rule is in tool/quality_rows/shard_of.dart; no test here reads the git
+  # history, so the checkout is the one commit.
   gate2:
     name: quality · test · UX
     runs-on: ubuntu-latest
@@ -504,8 +509,6 @@ jobs:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -808,6 +811,12 @@ jobs:
         id: tests
         if: steps.scope.outputs.run == 'true'
         continue-on-error: true
+        # Three processes, in nine bundles: with four, both demo bundles ran
+        # beside two others and the runner ran out of memory (three times on
+        # 21 Dec 2026, each reported as a runner shutdown).
+        env:
+          TEST_CONCURRENCY: 3
+          TEST_BUNDLES_PER_CORE: 3
         run: bash scripts/test_shard_run.sh workspace
 
       - name: Shard envelope
@@ -1586,6 +1595,229 @@ jobs:
           bash scripts/db_dictionary.sh "$DB_URL" --advisory || rc=1
           exit $rc
 
+      # #1450 — the SQL tests inject a caller and `deno check` reads types;
+      # neither shows how an Edge function composes its clients. This runs
+      # the real payment handler with real signed-in users against the
+      # replayed database and a local provider stub.
+      - name: A member can start a payment
+        id: payments
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/edge_payment_check.sh
+
+      # #1637 — the money must actually arrive, and only when it did. The
+      # same real handlers, a stateful local Stripe boundary, locally
+      # signed events: paid, unpaid-then-async, async failure, duplicate,
+      # expiry, bad signature, wrong amount, unknown session, two
+      # deliveries at once, and the webhook that never comes.
+      - name: A Stripe payment settles
+        id: settlement
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/edge_payment_check.sh --settle stripe
+
+      # #1638 — PayPal: approval is not money. A stateful local PayPal
+      # (token, Orders v2 create/detail/capture, signature verification),
+      # the real handlers: capture once per order under a fixed request id,
+      # a lost capture reply, an order captured elsewhere, a verifier
+      # outage, a forged signature, a foreign amount/currency/reference.
+      - name: A PayPal payment settles
+        id: settlement_paypal
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/edge_payment_check.sh --settle paypal
+
+      # #1639 — Mollie and Wero, each with its own key and payments: the
+      # classic callback is a notification, the fetched payment must be the
+      # intent's in reference, amount, currency, method and mode.
+      - name: A Mollie or Wero payment settles
+        id: settlement_mollie
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/edge_payment_check.sh --settle mollie
+
+      # #1613/#1614 — a delegated (OAuth client) token through the real
+      # PostgREST: the facade answers, every raw table, business RPC,
+      # OpenAPI and GraphQL route is refused; a native session is unchanged.
+      - name: A delegated token reaches only the MCP facade
+        id: containment
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/mcp_containment_check.sh
+
+      # #1310 — OPERATIONS.md has documented the dump and the restore
+      # since the day it was written, and nothing had ever executed it.
+      # A backup procedure that has never been restored is a hope, not a
+      # recovery plan. Every pgTAP file rolls back, so this is the one
+      # fixture that persists: it is seeded, dumped, restored into a
+      # fresh database, and the copy is made to prove itself — equal row
+      # counts, a clean reconciliation per workspace, tenants intact.
+      #
+      # #1446 C5 — its seed is the only data that stays in the SHARED
+      # database, so it runs after every step that expects to find only
+      # its own rows there (the payment checks name theirs by run). The
+      # two-session scripts and the lifecycle drills have stacks of their
+      # own, in `quality · database races` and `quality · database lifecycle`.
+      # test/lint/local_stack_harness_test.dart holds this order.
+      - name: Restore drill
+        id: restore
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/restore_check.sh
+
+      # The MCP coverage evidence below is a Dart tool of this repository:
+      # the toolchain and the packages it resolves against.
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # #1632 — the MCP coverage map (contracts/mcp/coverage.json) against
+      # what actually ran: every pgTAP file it requires passed in THIS run,
+      # at THIS commit, and every implemented tool is mapped. A missing,
+      # empty, skipped, failed or stale report is red. Needs the Dart the
+      # step above installed; writes nothing to any database.
+      - name: Every MCP tool has executed evidence
+        id: mcp_coverage
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: |
+          flutter pub get
+          dart run tool/mcp_coverage.dart --pgtap report-pgtap.log --sha "$GITHUB_SHA"
+
+      - name: Rows
+        if: always()
+        run: |
+          mkdir -p report
+          if [ "$DB_REQUIRED" != "true" ]; then
+            # The classifier stood this job down: every row says so, with
+            # its reason, and the report cross-checks the classification.
+            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database.psv
+            cat report/database.psv
+            exit 0
+          fi
+          count=$(ls supabase/tests/database/*.sql | wc -l | tr -d ' ')
+          migrations=$(ls supabase/migrations/*.sql | wc -l | tr -d ' ')
+          tenancy=$(sed -n 's/.*tenancy matrix: \([0-9]*\) tables covered.*/\1/p' report-pgtap.log 2>/dev/null | head -1)
+          {
+            printf 'Migration safety|%s|%s migrations replayed from empty\n' \
+              "${{ steps.migrations.outcome }}" "$migrations"
+            printf 'Tenant isolation|%s|%s workspace-scoped tables swept for read, update and delete, both roles\n' \
+              "${{ steps.pgtap.outcome }}" "${tenancy:-0}"
+            printf 'Financial invariants|%s|append-only ledger, reconciliation, webhook idempotency\n' \
+              "${{ steps.pgtap.outcome }}"
+            printf 'Query budgets|%s|indexes exist, the planner uses them at 5 000 rows\n' \
+              "${{ steps.pgtap.outcome }}"
+            printf 'Policy drift|%s|live policies equal the set the migrations build\n' \
+              "${{ steps.policies.outcome }}"
+            printf 'Effective contract|%s|routines, grants, constraints and triggers of the replay equal the committed contract; the data dictionary is read from its catalogues (drift is a warning, refreshed after the merge)\n' \
+              "${{ steps.contract.outcome }}"
+            printf 'Restore drill|%s|seeded, dumped, restored into a fresh database, counts equal and reconciled\n' \
+              "${{ steps.restore.outcome }}"
+            printf 'Payments|%s|the real payment handler opens the caller'"'"'s intent; strangers and no token refused\n' \
+              "${{ steps.payments.outcome }}"
+            printf 'Payment settlement|%s|Stripe: paid credits once, unpaid does not, async success once, failure and expiry mark failed, bad signature and wrong amount refused, duplicate and concurrent delivery credit once, a lost webhook stays pending, reconciliation clean\n' \
+              "${{ steps.settlement.outcome }}"
+            printf 'PayPal settlement|%s|approved orders captured once under a fixed request id and settled from the capture; unapproved, forged, verifier outage and foreign amount/currency/reference refused before capture; lost capture reply and reordered callbacks credit once; reconciliation clean\n' \
+              "${{ steps.settlement_paypal.outcome }}"
+            printf 'Mollie and Wero settlement|%s|each method with its own key; paid credits once, open and authorized do not, canceled/expired/failed mark failed; wrong method, currency, amount, mode or reference and provider outage credit nothing; duplicate and concurrent callbacks credit once; next-generation payloads refused; reconciliation clean\n' \
+              "${{ steps.settlement_mollie.outcome }}"
+            printf 'MCP token containment|%s|a delegated token reaches POST /rpc/mcp_execute_v1 and nothing else through the real PostgREST; native sessions unchanged\n' \
+              "${{ steps.containment.outcome }}"
+            printf 'MCP coverage evidence|%s|every pgTAP file the MCP coverage map requires ran and passed in this run, at this commit\n' \
+              "${{ steps.mcp_coverage.outcome }}"
+          } > report/database.psv
+          cat report/database.psv
+
+      - name: What the database looked like when it failed
+        if: failure() || steps.migrations.outcome == 'failure' || steps.pgtap.outcome == 'failure'
+        run: supabase logs db || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-database-attempt-${{ github.run_attempt }}
+          path: report/
+
+      # #1335 — the steps above run continue-on-error so the report is
+      # always complete. This is what makes it a gate: the job fails when
+      # any of them did not SUCCEED — skipped included — and a database
+      # regression is reported apart from the Flutter job. Stood down, the
+      # only success that counts is the verdict read back from the artifact.
+      - name: Gate
+        if: always()
+        run: |
+          if [ "$DB_REQUIRED" != "true" ]; then
+            exec bash scripts/job_gate.sh \
+              "The verdict artifact=${{ steps.verdict_file.outcome }}" \
+              "Stand down only with the verdict on record=${{ steps.standdown.outcome }}"
+          fi
+          bash scripts/job_gate.sh \
+            "Migration safety=${{ steps.migrations.outcome }}" \
+            "Database disciplines=${{ steps.pgtap.outcome }}" \
+            "Policies equal the migrations=${{ steps.policies.outcome }}" \
+            "Effective contract=${{ steps.contract.outcome }}" \
+            "Restore drill=${{ steps.restore.outcome }}" \
+            "A member can start a payment=${{ steps.payments.outcome }}" \
+            "A Stripe payment settles=${{ steps.settlement.outcome }}" \
+            "A PayPal payment settles=${{ steps.settlement_paypal.outcome }}" \
+            "A Mollie or Wero payment settles=${{ steps.settlement_mollie.outcome }}" \
+            "A delegated token reaches only the MCP facade=${{ steps.containment.outcome }}" \
+            "Every MCP tool has executed evidence=${{ steps.mcp_coverage.outcome }}"
+
+  # The two-session checks, beside the disciplines above on a stack of their own.
+  # A race needs two real connections and waits on purpose, so its scripts run
+  # one after the other: seven minutes that pgTAP and the payment checks used to
+  # wait for. They need only a replayed database and nothing the disciplines
+  # leave behind. The `database` verdict stands this job down with the others,
+  # and `quality · report` fails on any result of it but success.
+  database_races:
+    name: quality · database races
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    needs: [tested, classify]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    env:
+      # The same verdict as `quality · database`, read the same way: only an
+      # explicit `not_applicable` stands the job down.
+      DB_VERDICT: ${{ needs.classify.outputs.database }}
+      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The verdict
+        run: |
+          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
+            echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
+          fi
+      - name: The verdict artifact
+        id: verdict_file
+        if: env.DB_REQUIRED != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: quality-classification-attempt-${{ github.run_attempt }}
+          path: report
+      - name: Stand down only with the verdict on record
+        id: standdown
+        if: env.DB_REQUIRED != 'true'
+        run: grep -E '^database\|not_applicable\|' report/classification.txt
+      # The CLI comes from the cache first, checked against a pinned SHA-256.
+      - uses: ./.github/actions/supabase-cli
+        if: env.DB_REQUIRED == 'true'
+
+      - name: Migration safety
+        id: migrations
+        if: env.DB_REQUIRED == 'true'
+        continue-on-error: true
+        uses: ./.github/actions/local-stack
+
       # #1232 — the one property no pgTAP file can make, because every
       # one of them runs in a single transaction and a race needs two
       # connections. Two real psql processes, one seat.
@@ -1659,82 +1891,11 @@ jobs:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
         run: bash scripts/purchase_decision_race.sh "$DB_URL"
 
-      # #1450 — the SQL tests inject a caller and `deno check` reads types;
-      # neither shows how an Edge function composes its clients. This runs
-      # the real payment handler with real signed-in users against the
-      # replayed database and a local provider stub.
-      - name: A member can start a payment
-        id: payments
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/edge_payment_check.sh
-
-      # #1637 — the money must actually arrive, and only when it did. The
-      # same real handlers, a stateful local Stripe boundary, locally
-      # signed events: paid, unpaid-then-async, async failure, duplicate,
-      # expiry, bad signature, wrong amount, unknown session, two
-      # deliveries at once, and the webhook that never comes.
-      - name: A Stripe payment settles
-        id: settlement
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/edge_payment_check.sh --settle stripe
-
-      # #1638 — PayPal: approval is not money. A stateful local PayPal
-      # (token, Orders v2 create/detail/capture, signature verification),
-      # the real handlers: capture once per order under a fixed request id,
-      # a lost capture reply, an order captured elsewhere, a verifier
-      # outage, a forged signature, a foreign amount/currency/reference.
-      - name: A PayPal payment settles
-        id: settlement_paypal
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/edge_payment_check.sh --settle paypal
-
-      # #1639 — Mollie and Wero, each with its own key and payments: the
-      # classic callback is a notification, the fetched payment must be the
-      # intent's in reference, amount, currency, method and mode.
-      - name: A Mollie or Wero payment settles
-        id: settlement_mollie
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/edge_payment_check.sh --settle mollie
-
-      # #1613/#1614 — a delegated (OAuth client) token through the real
-      # PostgREST: the facade answers, every raw table, business RPC,
-      # OpenAPI and GraphQL route is refused; a native session is unchanged.
-      - name: A delegated token reaches only the MCP facade
-        id: containment
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/mcp_containment_check.sh
-
-      # #1310 — OPERATIONS.md has documented the dump and the restore
-      # since the day it was written, and nothing had ever executed it.
-      # A backup procedure that has never been restored is a hope, not a
-      # recovery plan. Every pgTAP file rolls back, so this is the one
-      # fixture that persists: it is seeded, dumped, restored into a
-      # fresh database, and the copy is made to prove itself — equal row
-      # counts, a clean reconciliation per workspace, tenants intact.
-      #
-      # #1446 C5 — its seed is the only data that stays in the SHARED
-      # database, so it runs after every step that expects to find only
-      # its own rows there (the race scripts remove theirs, the payment
-      # checks name theirs by run). The lifecycle drills work in databases
-      # of their own, on the stack of `quality · database lifecycle`.
-      # test/lint/local_stack_harness_test.dart holds this order.
-      - name: Restore drill
-        id: restore
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: bash scripts/restore_check.sh
-
       # #1789 — the MCP races no pgTAP file can run: identical booking
       # intents, void and subscription requests under one request id, and
       # one person approving natively and through MCP at once. Two psql
       # sessions per case, the second observed WAITING on the first, then
-      # the counts. Its rows are named by run and stay; it runs after the
-      # restore drill so that drill reconciles only what it expects.
+      # the counts. Its rows are named by run and stay, so it runs last here.
       - name: Two sessions, one MCP intent
         id: mcp_races
         if: steps.migrations.outcome == 'success'
@@ -1742,29 +1903,6 @@ jobs:
         env:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
         run: bash scripts/db_race_check.sh "$DB_URL"
-
-      # The MCP coverage evidence below is a Dart tool of this repository:
-      # the toolchain and the packages it resolves against.
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-
-      # #1632 — the MCP coverage map (contracts/mcp/coverage.json) against
-      # what actually ran: every pgTAP file it requires passed in THIS run,
-      # at THIS commit, and every implemented tool is mapped. A missing,
-      # empty, skipped, failed or stale report is red. Needs the Dart the
-      # step above installed; writes nothing to any database.
-      - name: Every MCP tool has executed evidence
-        id: mcp_coverage
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: |
-          flutter pub get
-          dart run tool/mcp_coverage.dart --pgtap report-pgtap.log --sha "$GITHUB_SHA"
 
       - name: Rows
         if: always()
@@ -1774,63 +1912,31 @@ jobs:
             # The classifier stood this job down: every row says so, with
             # its reason, and the report cross-checks the classification.
             reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
-            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database.psv
-            cat report/database.psv
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-races" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-races.psv
+            cat report/database-races.psv
             exit 0
           fi
-          count=$(ls supabase/tests/database/*.sql | wc -l | tr -d ' ')
-          migrations=$(ls supabase/migrations/*.sql | wc -l | tr -d ' ')
-          tenancy=$(sed -n 's/.*tenancy matrix: \([0-9]*\) tables covered.*/\1/p' report-pgtap.log 2>/dev/null | head -1)
           {
-            printf 'Migration safety|%s|%s migrations replayed from empty\n' \
-              "${{ steps.migrations.outcome }}" "$migrations"
-            printf 'Tenant isolation|%s|%s workspace-scoped tables swept for read, update and delete, both roles\n' \
-              "${{ steps.pgtap.outcome }}" "${tenancy:-0}"
-            printf 'Financial invariants|%s|append-only ledger, reconciliation, webhook idempotency\n' \
-              "${{ steps.pgtap.outcome }}"
             printf 'Concurrency|%s|two sessions race for one seat, exactly one wins\n' \
               "${{ steps.race.outcome }}"
             printf 'Conditional writes|%s|two owners decide on one feature map, the second is refused under the lock\n' \
               "${{ steps.flags.outcome }}"
-            printf 'Query budgets|%s|indexes exist, the planner uses them at 5 000 rows\n' \
-              "${{ steps.pgtap.outcome }}"
-            printf 'Policy drift|%s|live policies equal the set the migrations build\n' \
-              "${{ steps.policies.outcome }}"
-            printf 'Effective contract|%s|routines, grants, constraints and triggers of the replay equal the committed contract; the data dictionary is read from its catalogues (drift is a warning, refreshed after the merge)\n' \
-              "${{ steps.contract.outcome }}"
-            printf 'Restore drill|%s|seeded, dumped, restored into a fresh database, counts equal and reconciled\n' \
-              "${{ steps.restore.outcome }}"
             printf 'MCP races|%s|two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP\n' \
               "${{ steps.mcp_races.outcome }}"
-            printf 'Payments|%s|the real payment handler opens the caller'"'"'s intent; strangers and no token refused\n' \
-              "${{ steps.payments.outcome }}"
-            printf 'Payment settlement|%s|Stripe: paid credits once, unpaid does not, async success once, failure and expiry mark failed, bad signature and wrong amount refused, duplicate and concurrent delivery credit once, a lost webhook stays pending, reconciliation clean\n' \
-              "${{ steps.settlement.outcome }}"
-            printf 'PayPal settlement|%s|approved orders captured once under a fixed request id and settled from the capture; unapproved, forged, verifier outage and foreign amount/currency/reference refused before capture; lost capture reply and reordered callbacks credit once; reconciliation clean\n' \
-              "${{ steps.settlement_paypal.outcome }}"
-            printf 'Mollie and Wero settlement|%s|each method with its own key; paid credits once, open and authorized do not, canceled/expired/failed mark failed; wrong method, currency, amount, mode or reference and provider outage credit nothing; duplicate and concurrent callbacks credit once; next-generation payloads refused; reconciliation clean\n' \
-              "${{ steps.settlement_mollie.outcome }}"
-            printf 'MCP token containment|%s|a delegated token reaches POST /rpc/mcp_execute_v1 and nothing else through the real PostgREST; native sessions unchanged\n' \
-              "${{ steps.containment.outcome }}"
-            printf 'MCP coverage evidence|%s|every pgTAP file the MCP coverage map requires ran and passed in this run, at this commit\n' \
-              "${{ steps.mcp_coverage.outcome }}"
-          } > report/database.psv
-          cat report/database.psv
+          } > report/database-races.psv
+          cat report/database-races.psv
 
       - name: What the database looked like when it failed
-        if: failure() || steps.migrations.outcome == 'failure' || steps.pgtap.outcome == 'failure'
+        if: failure() || steps.migrations.outcome == 'failure' || steps.race.outcome == 'failure'
         run: supabase logs db || true
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quality-database-attempt-${{ github.run_attempt }}
+          name: quality-database-races-attempt-${{ github.run_attempt }}
           path: report/
 
-      # #1335 — the steps above run continue-on-error so the report is
-      # always complete. This is what makes it a gate: the job fails when
-      # any of them did not SUCCEED — skipped included — and a database
-      # regression is reported apart from the Flutter job. Stood down, the
+      # Red when any step did not succeed, skipped included. Stood down, the
       # only success that counts is the verdict read back from the artifact.
       - name: Gate
         if: always()
@@ -1842,20 +1948,10 @@ jobs:
           fi
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
-            "Database disciplines=${{ steps.pgtap.outcome }}" \
-            "Policies equal the migrations=${{ steps.policies.outcome }}" \
-            "Effective contract=${{ steps.contract.outcome }}" \
             "Two sessions, one seat=${{ steps.race.outcome }}" \
             "Two owners, one decision=${{ steps.flags.outcome }}" \
             "Purchase decision and revocation=${{ steps.purchase_decision_race.outcome }}" \
-            "Restore drill=${{ steps.restore.outcome }}" \
-            "Two sessions, one MCP intent=${{ steps.mcp_races.outcome }}" \
-            "A member can start a payment=${{ steps.payments.outcome }}" \
-            "A Stripe payment settles=${{ steps.settlement.outcome }}" \
-            "A PayPal payment settles=${{ steps.settlement_paypal.outcome }}" \
-            "A Mollie or Wero payment settles=${{ steps.settlement_mollie.outcome }}" \
-            "A delegated token reaches only the MCP facade=${{ steps.containment.outcome }}" \
-            "Every MCP tool has executed evidence=${{ steps.mcp_coverage.outcome }}"
+            "Two sessions, one MCP intent=${{ steps.mcp_races.outcome }}"
 
   # The lifecycle half of the database work, beside the disciplines above on a
   # stack of its own: the install, resume and upgrade drills, the populated
@@ -2093,18 +2189,18 @@ jobs:
   # row is green or independently stood down by the classifier's own
   # artifact, AND every job it waits on actually succeeded: a classifier
   # that died, a cancelled code job, a database job that never reported —
-  # each is red here, whatever the table says. The two database jobs count
+  # each is red here, whatever the table says. The three database jobs count
   # alike: each is needed, each has its rows input, each must be `success`.
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, classify, gate, gate2, static, money, reservations, money2, workspace, rest, core, code, database, database_lifecycle]
+    needs: [tested, scope, classify, gate, gate2, static, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
-      # #2639 — this attempt's four row inputs by exact name, into the
+      # #2639 — this attempt's five row inputs by exact name, into the
       # flat layout quality_report.sh reads. Never a wildcard: another
       # attempt's rows must not sit beside the current ones. A missing
       # input is a red gate line below, and the report still renders.
@@ -2129,6 +2225,13 @@ jobs:
         with:
           name: quality-database-attempt-${{ github.run_attempt }}
           path: report
+      - name: Download the database race rows
+        id: dl_database_races
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: quality-database-races-attempt-${{ github.run_attempt }}
+          path: report
       - name: Download the database lifecycle rows
         id: dl_database_lifecycle
         uses: actions/download-artifact@v4
@@ -2151,6 +2254,7 @@ jobs:
           [ "${{ steps.dl_classification.outcome }}" = "success" ] || missing+=("dl_classification:quality-classification")
           [ "${{ steps.dl_code.outcome }}" = "success" ] || missing+=("dl_code:quality-code")
           [ "${{ steps.dl_database.outcome }}" = "success" ] || missing+=("dl_database:quality-database")
+          [ "${{ steps.dl_database_races.outcome }}" = "success" ] || missing+=("dl_database_races:quality-database-races")
           [ "${{ steps.dl_database_lifecycle.outcome }}" = "success" ] || missing+=("dl_database_lifecycle:quality-database-lifecycle")
           bash scripts/fallback_attempt_rows.sh report "${missing[@]}"
 
@@ -2180,8 +2284,10 @@ jobs:
             "quality · test · core, app, profile and a11y=${{ needs.core.result }}" \
             "analyze · l10n gate · test · coverage=${{ needs.code.result }}" \
             "quality · database=${{ needs.database.result }}" \
+            "quality · database races=${{ needs.database_races.result }}" \
             "quality · database lifecycle=${{ needs.database_lifecycle.result }}" \
             "Classification input=${{ steps.dl_classification.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_classification == 'recovered' && 'success' || steps.dl_classification.outcome) }}" \
             "Code rows input=${{ steps.dl_code.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_code == 'recovered' && 'success' || steps.dl_code.outcome) }}" \
             "Database rows input=${{ steps.dl_database.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database == 'recovered' && 'success' || steps.dl_database.outcome) }}" \
+            "Database race rows input=${{ steps.dl_database_races.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_races == 'recovered' && 'success' || steps.dl_database_races.outcome) }}" \
             "Database lifecycle rows input=${{ steps.dl_database_lifecycle.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_lifecycle == 'recovered' && 'success' || steps.dl_database_lifecycle.outcome) }}"
