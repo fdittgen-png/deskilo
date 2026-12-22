@@ -8,24 +8,30 @@ part of 'active_workspace_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The persisted active-profile choice (#89). At START-UP the user's
-/// DEFAULT profile wins (#322; server-first since #458, so a fresh install
-/// lands on it); in-session switches last until the next start. The
-/// device's memory is per account (#1823). Null: no space chosen yet.
+/// The business this session is in. At START-UP the person's DEFAULT profile
+/// wins (#322; server-first since #458, so a fresh install lands on it), else
+/// the device's memory, kept per account (#1823). From then on the business
+/// stays until the person changes it, signs out or loses it: a saved default
+/// that changes meanwhile counts at the next start only. Null: no space
+/// chosen yet.
 
 @ProviderFor(ActiveWorkspaceId)
 final activeWorkspaceIdProvider = ActiveWorkspaceIdProvider._();
 
-/// The persisted active-profile choice (#89). At START-UP the user's
-/// DEFAULT profile wins (#322; server-first since #458, so a fresh install
-/// lands on it); in-session switches last until the next start. The
-/// device's memory is per account (#1823). Null: no space chosen yet.
+/// The business this session is in. At START-UP the person's DEFAULT profile
+/// wins (#322; server-first since #458, so a fresh install lands on it), else
+/// the device's memory, kept per account (#1823). From then on the business
+/// stays until the person changes it, signs out or loses it: a saved default
+/// that changes meanwhile counts at the next start only. Null: no space
+/// chosen yet.
 final class ActiveWorkspaceIdProvider
     extends $AsyncNotifierProvider<ActiveWorkspaceId, String?> {
-  /// The persisted active-profile choice (#89). At START-UP the user's
-  /// DEFAULT profile wins (#322; server-first since #458, so a fresh install
-  /// lands on it); in-session switches last until the next start. The
-  /// device's memory is per account (#1823). Null: no space chosen yet.
+  /// The business this session is in. At START-UP the person's DEFAULT profile
+  /// wins (#322; server-first since #458, so a fresh install lands on it), else
+  /// the device's memory, kept per account (#1823). From then on the business
+  /// stays until the person changes it, signs out or loses it: a saved default
+  /// that changes meanwhile counts at the next start only. Null: no space
+  /// chosen yet.
   ActiveWorkspaceIdProvider._()
     : super(
         from: null,
@@ -45,12 +51,14 @@ final class ActiveWorkspaceIdProvider
   ActiveWorkspaceId create() => ActiveWorkspaceId();
 }
 
-String _$activeWorkspaceIdHash() => r'c0d424e0d05903537aee71b6478a4483a76a8525';
+String _$activeWorkspaceIdHash() => r'0ff2d6c704d648b599f06b3c6c1fa3d5f37050cd';
 
-/// The persisted active-profile choice (#89). At START-UP the user's
-/// DEFAULT profile wins (#322; server-first since #458, so a fresh install
-/// lands on it); in-session switches last until the next start. The
-/// device's memory is per account (#1823). Null: no space chosen yet.
+/// The business this session is in. At START-UP the person's DEFAULT profile
+/// wins (#322; server-first since #458, so a fresh install lands on it), else
+/// the device's memory, kept per account (#1823). From then on the business
+/// stays until the person changes it, signs out or loses it: a saved default
+/// that changes meanwhile counts at the next start only. Null: no space
+/// chosen yet.
 
 abstract class _$ActiveWorkspaceId extends $AsyncNotifier<String?> {
   FutureOr<String?> build();

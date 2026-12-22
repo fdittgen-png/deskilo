@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/storage/active_workspace_store.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/workspace.dart';
 import 'workspace_providers.dart';
 
 // #2577: the accounting page's gate, one set, reached through the providers seam.
@@ -14,26 +15,72 @@ export '../domain/workspace_permission.dart' show accountingPageRights;
 
 part 'active_workspace_providers.g.dart';
 
-/// The persisted active-profile choice (#89). At START-UP the user's
-/// DEFAULT profile wins (#322; server-first since #458, so a fresh install
-/// lands on it); in-session switches last until the next start. The
-/// device's memory is per account (#1823). Null: no space chosen yet.
+/// The business this session is in. At START-UP the person's DEFAULT profile
+/// wins (#322; server-first since #458, so a fresh install lands on it), else
+/// the device's memory, kept per account (#1823). From then on the business
+/// stays until the person changes it, signs out or loses it: a saved default
+/// that changes meanwhile counts at the next start only. Null: no space
+/// chosen yet.
 @Riverpod(keepAlive: true)
 class ActiveWorkspaceId extends _$ActiveWorkspaceId {
+  /// The business this session holds, and the connected installation it lives
+  /// on (null: this one). It outlives a rebuild, which [state] does not.
+  ({String workspaceId, String? source})? _chosen;
+
+  /// The account [_chosen] belongs to.
+  String? _account;
+
   @override
   Future<String?> build() async {
     final (account, store) = (ref.watch(currentAccountIdProvider), ref.watch(activeWorkspaceStoreProvider));
-    final defaultId = await ref.watch(defaultWorkspaceIdProvider.future);
-    if (defaultId != null || account == null) return defaultId;
-    return store.read(account);
+    if (account != _account) {
+      _account = account;
+      _chosen = null;
+    }
+    // Weak: a session that never lists its businesses does not start to here.
+    ref.listen(myWorkspacesProvider, weak: true, (_, list) {
+      if (_isGone(list)) ref.invalidateSelf();
+    });
+    if (ref.exists(myWorkspacesProvider) && _isGone(ref.read(myWorkspacesProvider))) _chosen = null;
+    if (_chosen case final chosen?) return chosen.workspaceId;
+
+    final String? start;
+    final bool settled;
+    try {
+      final defaultId = await ref.watch(defaultWorkspaceIdProvider.future);
+      // Before the sign-in has answered, the default reads as none and only the
+      // memory speaks: a first guess, not yet where the session starts.
+      settled = ref.mounted && signInAnswered(ref) && !ref.read(defaultWorkspaceIdProvider).isLoading;
+      start = defaultId ?? (account == null ? null : await store.read(account));
+    } on Object catch (e, st) {
+      final chosen = _chosen;
+      if (chosen == null) rethrow;
+      TraceLogger.instance.warn('workspace', 'saved default not read — choice kept',
+          error: e, stackTrace: st);
+      return chosen.workspaceId;
+    }
+    // A choice made while the default was read stands. An answer for an
+    // account that has left meanwhile settles nothing for the next one.
+    if (settled && start != null && account == _account) _chosen ??= (workspaceId: start, source: null);
+    return _chosen?.workspaceId ?? start;
   }
 
-  /// An explicit join/create result selects this session without changing
-  /// the saved account default or scheduling a late cross-context write.
+  /// Whether [list] says the person can no longer open the chosen business. A
+  /// list being read again, or one that failed, says nothing; a connected
+  /// business is never on this installation's list.
+  bool _isGone(AsyncValue<List<Workspace>> list) {
+    final chosen = _chosen;
+    if (chosen == null || chosen.source != null || list.isLoading || list.hasError) return false;
+    return !(list.value ?? const []).any((w) => w.id == chosen.workspaceId);
+  }
+
+  /// Selects a workspace of this installation for this session only (a tapped
+  /// notification, a conversation): the saved default stays.
   void activate(String workspaceId) {
     // #2562 -- a workspace of this installation is never read through a
     // connected installation just because a past selection named one.
     ref.read(selectedWorkspaceHostProvider.notifier).clear();
+    _chosen = (workspaceId: workspaceId, source: null);
     state = AsyncData(workspaceId);
   }
 
@@ -41,6 +88,7 @@ class ActiveWorkspaceId extends _$ActiveWorkspaceId {
   /// connected installation [source]: no saved default, no root-side write
   /// (the root server does not know this workspace).
   void activateConnected(String workspaceId, String source) {
+    _chosen = (workspaceId: workspaceId, source: source);
     state = AsyncData(workspaceId);
     ref.read(selectedWorkspaceHostProvider.notifier).select(workspaceId, source);
     // #2564 -- entering the SAME space again is no change of selection, so a
@@ -60,14 +108,25 @@ class ActiveWorkspaceId extends _$ActiveWorkspaceId {
     }
   }
 
+  /// Gives back the business a conversation borrowed the session from, on the
+  /// installation [source] it was selected on. Nothing happens once [account],
+  /// who lent it, is no longer the one signed in.
+  void giveBack(String workspaceId, {required String? account, String? source}) {
+    if (!ref.mounted || ref.read(currentAccountIdProvider) != account) return;
+    source == null ? activate(workspaceId) : activateConnected(workspaceId, source);
+  }
+
+  /// Enters a workspace and saves it as the next start's, on the device and on
+  /// the person's profile (#996). The session is in it at once; a save that
+  /// fails is traced and never takes the person out of it again.
   Future<void> select(String workspaceId) async {
-    ref.read(selectedWorkspaceHostProvider.notifier).clear();
-    if (ref.read(currentAccountIdProvider) case final account?) await ref.read(activeWorkspaceStoreProvider).write(account, workspaceId);
-    state = AsyncData(workspaceId);
-    // #996 — a switch is the new default: the next start lands where
-    // the user left, on the same side of the pair. Offline, the active
-    // store already moved; the default follows at the next switch.
+    final account = ref.read(currentAccountIdProvider);
+    activate(workspaceId);
     try {
+      if (account != null) await ref.read(activeWorkspaceStoreProvider).write(account, workspaceId);
+      // Saved only while it is still this person's choice: another account, or
+      // a business chosen meanwhile, has its own default.
+      if (!ref.mounted || ref.read(currentAccountIdProvider) != account || _chosen?.workspaceId != workspaceId) return;
       await ref.read(defaultWorkspaceIdProvider.notifier).set(workspaceId);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
