@@ -18,9 +18,7 @@ typedef DemoPromisedGoods = Future<List<DemoPromisedLine>> Function();
 /// The outlook of the items of [_ledger], from the business's purchase orders and what it promised. A business with
 /// neither (a test's bare ledger) expects and owes nothing.
 class DemoStockOutlook {
-  DemoStockOutlook(this._ledger, {FakePurchaseOrderRepository? orders, DemoPromisedGoods? promised})
-    : _orders = orders,
-      _promised = promised;
+  DemoStockOutlook(this._ledger, {this._orders, this._promised});
 
   final DemoStockLedger _ledger;
   final FakePurchaseOrderRepository? _orders;

@@ -22,9 +22,10 @@ List<String> stockFiguresLines(
   final onOrder = format.shownQuantity(outlook.onOrder);
   final promised = format.shownQuantity(outlook.promised);
   return [
-    outlook.allPlaces
-        ? l10n.stockReorderFiguresAllPlaces(held, onOrder, promised)
-        : l10n.stockReorderFigures(held, onOrder, promised),
+    if (outlook.allPlaces)
+      l10n.stockReorderFiguresAllPlaces(held, onOrder, promised)
+    else
+      l10n.stockReorderFigures(held, onOrder, promised),
     if (!outlook.inDrafts.isZero)
       l10n.stockReorderInDrafts(l10n.stockQuantityWithUnit(format.shownQuantity(outlook.inDrafts), unit)),
     if (outlook.unread > 0) l10n.stockReorderUnread(outlook.unread),
