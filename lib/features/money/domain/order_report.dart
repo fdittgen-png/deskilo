@@ -19,8 +19,7 @@ import 'quote_report.dart';
 typedef OrderPaperHead = ({String kind, String issuedBy});
 
 /// The data of [revision] of [order] to its customer for the `order` kind, under [letterhead] (the space's name and
-/// address). [handover] says how its goods change hands and where they go, worded; an order without goods says neither.
-/// [head] says the title of the order's kind, which heads the default layouts, and who issued it. The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
+/// address). [head] says the title of the order's kind, which heads the default layouts, and who issued it. The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
 /// revision names, else the customer's, over them.
 Map<String, Object?> orderReportData(
   CustomerOrder order,
@@ -28,13 +27,11 @@ Map<String, Object?> orderReportData(
   required QuoteCustomer customer,
   required QuoteFormats format,
   required OrderPaperHead head,
-  ({String mode, String address}) handover = (mode: '', address: ''),
   Map<String, Object?> letterhead = const {},
 }) {
   final amounts = revision.amounts;
   final net = amounts.fold<int>(0, (sum, a) => sum + a.netCents);
   final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
-  final holdsGoods = revision.lines.any((line) => line.supply == 'goods');
   return {
     ...letterhead,
     'order_kind': head.kind,
@@ -49,8 +46,6 @@ Map<String, Object?> orderReportData(
     'purchase_order': revision.buyerReference,
     'origin_quote': order.originQuoteReference ?? '',
     'order_discount': _orderDiscount(revision.header, format),
-    'handover': holdsGoods ? handover.mode : '',
-    'ship_to': holdsGoods ? handover.address : '',
     'lines': [
       for (final (i, line) in revision.lines.indexed)
         {
@@ -67,6 +62,13 @@ Map<String, Object?> orderReportData(
     'note': revision.notes,
     for (final key in quotePaymentClauseKeys) key: '',
   };
+}
+
+/// How the goods of [revision] change hands and where they go, as [words] say it on the paper; an order without goods says
+/// neither.
+Map<String, Object?> orderHandoverData(OrderRevision revision, ({String mode, String address}) words) {
+  final holdsGoods = revision.lines.any((line) => line.supply == 'goods');
+  return {'handover': holdsGoods ? words.mode : '', 'ship_to': holdsGoods ? words.address : ''};
 }
 
 /// [day] as the print writes it; empty when there is none.

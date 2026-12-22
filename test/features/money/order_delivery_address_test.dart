@@ -14,7 +14,6 @@ import 'package:deskilo/features/money/domain/customer_address.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
-import 'package:deskilo/features/money/domain/quote_report.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
@@ -48,6 +47,15 @@ const _beans = StandaloneLine(
   unitPrice: '10',
   supply: 'goods',
   itemId: 'item-beans',
+);
+
+const _day = StandaloneLine(
+  description: 'Workshop day',
+  quantity: '1',
+  unitCode: 'day',
+  unitLabel: 'd',
+  unEceCode: 'DAY',
+  unitPrice: '650',
 );
 
 /// One space: c-1 with an address of its own, a warehouse abroad it takes deliveries at and an archived one; c-2 without
@@ -307,17 +315,13 @@ void main() {
     await space.order('c-1');
     await space.orders.confirm(_ws, 'order-1', revision: 1, version: 1);
     final order = await space.orders.orderById(_ws, 'order-1');
-    Map<String, Object?> printed(OrderRevision revision) => orderReportData(
-      order,
-      revision,
-      customer: (name: 'Atelier Lumi', address: '1 rue du Port'),
-      format: quoteFormatsFor(language: 'en', formatLocale: 'en', currency: 'EUR'),
-      head: (kind: '', issuedBy: ''),
-      handover: handoverPrintWords(_en, revision.header.handover),
-    );
-    final data = printed(order.current!);
+    final revision = order.current!;
+    final words = handoverPrintWords(_en, revision.header.handover);
+    final data = orderHandoverData(revision, words);
     expect(data['handover'], _en.handoverLine(_en.handoverModeDelivered));
     expect(data['ship_to'], allOf(contains('Goods in'), contains('Hafenweg 3'), contains('10115 BERLIN')));
-    expect(data['client_address'], '1 rue du Port', reason: 'the customer is still billed at its own address');
+    space.orders.seedConfirmed(_ws, subjectId: 'c-1', lines: const [_day], orderedOn: _now);
+    final workshop = (await space.orders.orderById(_ws, 'order-2')).current!;
+    expect(orderHandoverData(workshop, words), {'handover': '', 'ship_to': ''});
   });
 }
