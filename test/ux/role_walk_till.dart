@@ -35,6 +35,20 @@ final tillWalks = [
     store: _categories,
   ),
   SurfaceWalk(
+    'an issued receipt',
+    row: 'lib/features/money/presentation/counter_receipt_view.dart::showCounterReceiptSheet::showAppSheet>_CounterReceiptSheet',
+    page: '/till/receipts',
+    taps: const ['counter-receipt-demo-receipt-baskets'],
+    facts: (app) async {
+      final book = await app.app.read(counterBookPortProvider).book(app.workspace.id);
+      final sale = book.receipts.firstWhere((r) => r.id == 'demo-receipt-baskets');
+      return [sale.number, sale.lines.first.label, grouped(sale.totalMinor)];
+    },
+    last: 'counter-receipt-share',
+    leave: 'back',
+    store: _receipts,
+  ),
+  SurfaceWalk(
     'a receipt put right',
     row: 'lib/features/money/presentation/counter_receipt_sheets.dart::showCounterCorrectSheet::showAppFormSheet>-',
     page: '/till/receipts',

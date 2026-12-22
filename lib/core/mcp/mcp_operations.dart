@@ -77,4 +77,5 @@ const Map<String, McpOperationSpec> mcpOperations = {
   'create_client': mcpOpCreateClient,
   'request_to_join_session': mcpOpRequestToJoinSession,
   'withdraw_join_request': mcpOpWithdrawJoinRequest,
+  'reserve_room': mcpOpReserveRoom,
 };

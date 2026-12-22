@@ -58,6 +58,8 @@ const Map<String, String> _reviewed = {
       'the workspace export coverage lint; #2861 the about sheet',
   'lib/features/workspace/domain/workspace_export_sources_money.dart':
       'workspace_export_sources.dart',
+  'lib/features/workspace/domain/workspace_export_sources_sessions.dart':
+      'workspace_export_sources.dart',
 };
 
 void main() {

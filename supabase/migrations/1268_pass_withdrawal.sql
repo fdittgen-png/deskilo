@@ -495,6 +495,9 @@ begin
               case when v_pp.credit_note_id is not null then v_pp.amount_minor end);
       return;
     end if;
+    -- the person's own lock, taken by every booking of theirs: none is paid with this pass between here and its end
+    perform pg_advisory_xact_lock(hashtextextended('session_member:' || b.member_id::text, 0))
+      from public.session_bookings b where b.id = v_pp.booking_id;
     -- the places still to come that this pass pays for, the next one first
     for v_booking, v_deadline in
       select b.id, b.cancel_deadline from public.session_entitlement_uses u join public.session_bookings b on b.id = u.booking_id

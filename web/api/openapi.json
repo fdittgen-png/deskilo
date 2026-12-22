@@ -116,7 +116,8 @@
                           "deskilo_book_appointment_for_client",
                           "deskilo_create_client",
                           "deskilo_request_to_join_session",
-                          "deskilo_withdraw_join_request"
+                          "deskilo_withdraw_join_request",
+                          "deskilo_reserve_room"
                         ]
                       },
                       "arguments": {
@@ -1271,7 +1272,8 @@
               "book_appointment_for_client",
               "create_client",
               "request_to_join_session",
-              "withdraw_join_request"
+              "withdraw_join_request",
+              "reserve_room"
             ]
           },
           "workspace_id": {
@@ -4176,6 +4178,81 @@
           "session_id"
         ],
         "x-operation": "withdraw_join_request",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "ReserveRoomInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "room": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "The room's name as the business calls it, as the person said it or as deskilo_list_roster_sessions names it. A name no room carries is answered with not_found.",
+            "examples": [
+              "Studio A"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "business",
+              "own_work"
+            ],
+            "description": "What the person needs the room for: business (the sessions they give for the business) or own_work (work of their own). Ask when they did not say.",
+            "examples": [
+              "own_work"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "When the reservation starts, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "When it ends, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A short note for whoever plans the rooms, in the person's own words. Omit when they gave none."
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "room",
+          "purpose",
+          "starts_at",
+          "ends_at"
+        ],
+        "x-operation": "reserve_room",
         "x-rpc": null,
         "x-handler": true
       }

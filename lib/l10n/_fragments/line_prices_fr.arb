@@ -1,0 +1,141 @@
+{
+  "linePriceNegotiated": "Prix négocié",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Remise négociée",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePricePromo": "Prix promotionnel",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceList": "Prix catalogue",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Prix saisi à la main",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceNone": "Aucun prix configuré",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceBesideList": "{source} (prix catalogue {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (prix catalogue {list}, moins {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceReset": "Reprendre le prix configuré",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "Le prix configuré n'a pas pu être lu. Réessayez.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceNothingToTake": "Aucun prix n'est configuré pour cet article dans cette unité et cette devise.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceMoved": "ligne {line} : {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "ligne {line} : {saved}, plus configuré",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Des prix configurés ont changé depuis l'enregistrement du brouillon ({lines}). Ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux prix, puis réessayez.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Brouillon enregistré avec les prix configurés, qui ont changé : {lines}. Vérifiez-les avant de continuer.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Brouillon enregistré, mais ses prix n'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "linePriceWhyUsed": "Prix appliqué : {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyList": "Prix catalogue remplacé : {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Convenu avec le client depuis le {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

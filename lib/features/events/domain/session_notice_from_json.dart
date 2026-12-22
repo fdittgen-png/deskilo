@@ -22,6 +22,12 @@ String lateCheckInServiceOf(WorkspaceEvent event) => switch (event.payload['serv
   _ => '',
 };
 
+/// The room a practitioner's reservation [event] asks for, by its name ('' when the payload names none).
+String reservedRoomOf(WorkspaceEvent event) => switch (event.payload['room']) {
+  final String name => name,
+  _ => '',
+};
+
 /// The name of the pass a pass-ending [event] speaks about, as it was sold ('' when the payload names none).
 String noticePassNameOf(WorkspaceEvent event) => switch (event.payload['pass']) {
   final String name => name,

@@ -69,6 +69,7 @@ const Set<String> workspacePermissionKeys = {
   'recordClientConsent',
   'administerClientRecords',
   'bookOwnAppointments',
+  'reserveRooms',
 };
 
 /// The event types a validation rule can be for (EventType.dbName, the
@@ -106,6 +107,7 @@ const Set<String> validationRuleKeys = {
   'commitment_variance',
   'session_late_check_in',
   'session_substitute',
+  'session_room_reservation',
   'badge_security_alert',
   'privacy_incident',
   'settlement_review',

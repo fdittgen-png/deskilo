@@ -26,6 +26,7 @@ import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../widgets/line_unit_picker.dart';
 import 'goods_unit_field.dart';
+import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'line_variant_field.dart';
 
@@ -87,7 +88,9 @@ class StandaloneLineForm {
       price = TextEditingController(text: from?.unitPrice),
       tags = TextEditingController(text: from?.pieceTags.join(', ')),
       lineNo = TextEditingController(text: from?.lineNo),
-      requestedOn = from?.requestedOn;
+      requestedOn = from?.requestedOn,
+      priced = from?.price,
+      pricedFor = from == null ? null : (from.itemId ?? from.serviceId, from.variantId, from.unitCode);
 
   /// The line this form was opened with: what it does not edit (the supply kind, the base quantity) is kept as it was.
   final StandaloneLine? _from;
@@ -125,6 +128,9 @@ class StandaloneLineForm {
   /// what the line saves: the catalogue is read to fill the line in, never to compute it.
   void pick(InvoiceService? service, {required String priceText}) {
     final typed = description.text.trim();
+    // the catalogue's price stands in the field until the customer's own is read
+    priced = LinePrice.none;
+    priceRequest++;
     serviceId = service?.id;
     serviceSupply = service?.supply;
     if (service == null) {
@@ -161,11 +167,43 @@ class StandaloneLineForm {
   /// The day a quotation's or an order's line is wanted by, as read or set; null: none of its own.
   DateTime? requestedOn;
 
+  /// Where the price in the field comes from, on a quotation's or an order's line; null when the server did not say.
+  LinePrice? priced;
+
+  /// Why the configured price is not in the field; null when nothing is wrong.
+  LinePriceProblem? priceProblem;
+
+  /// The number of the last question for the configured price: only the answer to that one counts.
+  int priceRequest = 0;
+
+  /// What the configured price in the field is for: the item or service, the variant and the unit.
+  Object? pricedFor;
+
+  /// The price the customer accepted for this line, which stays while the line sells the same; null when there is none.
+  AcceptedLinePrice? accepted;
+
+  /// Whether the line sells something of the catalogue, which may have a configured price.
+  bool get sells => itemId != null || serviceId != null;
+
+  /// The price in the field as decimal text, typed in [locale]; what was typed when it is no number.
+  String priceText(String locale) => decimalTextFromInput(price.text, locale: locale) ?? price.text.trim();
+
+  /// The person typed the price, or whether it includes the tax: it is theirs from now on, whatever is configured.
+  void priceTyped() {
+    priceRequest++;
+    priceProblem = null;
+    priced = sells ? LinePrice.manual : LinePrice.none;
+  }
+
   /// Makes the line sell [item] (or nothing from the stock): its unit becomes the item's, and an empty description
   /// takes the item's name. The unit is first the item's code alone; its label and UN/ECE code are the workspace unit's, set once the
   /// units of the business are read (`startGoodsLine`), never a table of this file.
   void sell(InvoiceGoodsItem? item) {
     if (item?.id != itemId) variantId = null;
+    // a price typed before the item was chosen is kept, as a typed one
+    final typed = price.text.trim().isNotEmpty && price.text.trim() != autoPrice && !(priced?.source.configured ?? false);
+    priceRequest++;
+    priced = item == null ? LinePrice.none : (typed ? LinePrice.manual : priced ?? LinePrice.none);
     itemId = item?.id;
     if (item != null) serviceId = null;
     goodsUnit = item == null ? null : (code: item.unit, label: item.unit, un: '');
@@ -174,6 +212,8 @@ class StandaloneLineForm {
   }
 
   void dispose() {
+    // an answer still to come finds no field to write to
+    priceRequest++;
     description.dispose();
     quantityField.dispose();
     price.dispose();
@@ -199,10 +239,10 @@ class StandaloneLineForm {
             label: keep ? from.unitLabel : (own == null ? _unitLabel(context, unit) : lineUnitName(context.l10n, code: own.code, label: own.label)),
             un: keep ? from.unEceCode : (own?.unEceCode ?? (listed.isEmpty ? '' : listed.first.un)),
           ),
-      unitPrice: decimalTextFromInput(price.text, locale: locale) ?? price.text.trim(),
+      unitPrice: priceText(locale),
       grossPrice: gross,
       vatRateId: () => rateId,
-    ).withRequestedOn(requestedOn).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
+    ).withPrice(priced).withRequestedOn(requestedOn).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
   }
 }
 
@@ -232,6 +272,7 @@ class StandaloneLineEditor extends StatelessWidget {
     this.pieces = false,
     this.units = const [],
     this.workspaceId = '',
+    this.pricing,
   });
 
   final int index;
@@ -256,11 +297,14 @@ class StandaloneLineEditor extends StatelessWidget {
   /// The business the line is sold by (the units and prices of an item are its stock's).
   final String workspaceId;
 
+  /// The configured prices of a quotation's or an order's lines; null on an invoice, whose lines have none.
+  final LinePricing? pricing;
+
   /// What the line is counted in: the item's own unit on a goods line, else the units to pick from.
   Widget _unitField(BuildContext context) {
     final l = context.l10n;
     return switch (form.goodsUnit) {
-      _? => GoodsUnitField(key: ValueKey('standalone-line-$index-goods-unit-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, locale: appFormatOf(context).locale),
+      _? => GoodsUnitField(key: ValueKey('standalone-line-$index-goods-unit-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, locale: appFormatOf(context).locale, pricing: pricing),
       null => LineUnitPicker(
         key: ValueKey('standalone-line-$index-unit'),
         workspaceId: workspaceId,
@@ -304,6 +348,7 @@ class StandaloneLineEditor extends StatelessWidget {
               if (v == held) return;
               form.pick(picked, priceText: text);
               onChanged();
+              if (pricing case final prices?) unawaited(prices.ask(form));
             }
           : null,
     );
@@ -355,12 +400,12 @@ class StandaloneLineEditor extends StatelessWidget {
                     ? (v) {
                         form.sell(goods.where((g) => g.id == v).firstOrNull);
                         onChanged();
-                        if (v != null) unawaited(startGoodsLine(ProviderScope.containerOf(context), form, v, (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label)), done: onChanged));
+                        if (v != null) unawaited(startGoodsLine(ProviderScope.containerOf(context), form, v, (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing), done: onChanged));
                       }
                     : null,
               ),
             ],
-            LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged),
+            LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, pricing: pricing),
             if ((services.isNotEmpty || form.serviceId != null) && form.itemId == null) ...[
               const FormGap(),
               _serviceField(context),
@@ -383,9 +428,13 @@ class StandaloneLineEditor extends StatelessWidget {
                 controller: form.price,
                 label: l.standaloneInvoiceLinePrice,
                 enabled: enabled,
-                onChanged: (_) => onChanged(),
+                onChanged: (_) {
+                  form.priceTyped();
+                  onChanged();
+                },
               ),
             ),
+            if (pricing case final prices?) LinePriceNote(index: index, line: form, pricing: prices, enabled: enabled),
             if (pieces && (sold?.byPiece ?? form.tags.text.isNotEmpty)) ...[
               const FormGap(),
               AppTextField(
@@ -405,7 +454,9 @@ class StandaloneLineEditor extends StatelessWidget {
               value: form.gross,
               onChanged: enabled
                   ? (v) {
-                      form.gross = v;
+                      form
+                        ..gross = v
+                        ..priceTyped();
                       onChanged();
                     }
                   : null,

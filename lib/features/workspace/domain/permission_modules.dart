@@ -60,7 +60,8 @@ PermissionModule _moduleOf(WorkspacePermission permission) =>
       WorkspacePermission.approveCounterDiscounts => PermissionModule.money,
       WorkspacePermission.viewRoster ||
       WorkspacePermission.checkInSessions ||
-      WorkspacePermission.bookOwnAppointments => PermissionModule.places,
+      WorkspacePermission.bookOwnAppointments ||
+      WorkspacePermission.reserveRooms => PermissionModule.places,
       WorkspacePermission.manageDocuments ||
       WorkspacePermission.designDocuments ||
       WorkspacePermission.exportData ||

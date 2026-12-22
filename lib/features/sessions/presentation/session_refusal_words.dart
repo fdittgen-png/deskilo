@@ -19,6 +19,7 @@ import '../domain/session_booking_refusal.dart';
 import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
+import 'session_room_refusal_words.dart';
 
 void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
 
@@ -48,7 +49,10 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   // #3635 (1097): a roster, a check-in or an attendance mark refused, the reason naming why
   DkCode.dko14 => _rosterWords(l10n, details),
   // #4690 (shared-room guard): the room's place, or a place above or below it, is booked then
-  DkCode.dko15 => l10n.refusalSessionRoomPlaceBooked,
+  // or a practitioner's reservation, or a block, holds the room
+  DkCode.dko15 => details == _roomReserved ? l10n.refusalSessionRoomReserved : l10n.refusalSessionRoomPlaceBooked,
+  // a room reservation refused, or its cancelling
+  DkCode.dko17 => sessionRoomRefusalWords(l10n, details),
   _ => null,
 };
 
@@ -224,6 +228,8 @@ String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(
 
 // the details 1065 raises, as the server writes them
 const _roomTaken = 'room_taken';
+// a session on a room reserved then
+const _roomReserved = 'room_reserved';
 const _roomRequired = 'room_required';
 const _roomTooSmall = 'room_too_small'; // #4804 (1179): more places than the room holds
 const _appointmentCapacity = 'appointment_capacity';

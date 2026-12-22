@@ -15,6 +15,7 @@ import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitHour, lineUnitJob, lineUnitPiece;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
+import '../standalone/line_pricing.dart' show linePricesRefusalText;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
 /// The status a person reads: a sent quote past its validity says expired.
@@ -54,7 +55,8 @@ StatusChip quoteStatusChip(AppLocalizations l10n, CustomerQuote q, {Key? key}) =
     StatusChip(key: key, label: _statusLabel(l10n, q), tone: _statusTone(q));
 
 /// What to say for a refusal of the server; nothing was written.
-String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal) =>
+/// [format] writes the prices a refused sending names; every other refusal needs none.
+String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat format = AppFormat.fallback}) =>
     switch (refusal.kind) {
       QuoteRefusalKind.stale => l10n.quoteStale,
       QuoteRefusalKind.state => l10n.quoteStateRefused,
@@ -63,6 +65,7 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal) =>
       QuoteRefusalKind.incomplete => l10n.quoteIncomplete(
         refusal.missing.isEmpty ? '-' : salesDocumentMissingList(l10n, refusal.missing),
       ),
+      QuoteRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,
       QuoteRefusalKind.other => l10n.quoteUnreached,
