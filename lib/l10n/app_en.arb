@@ -14802,32 +14802,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. It follows {module}, and its acceptance is recorded.",
+  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
   "@coverageVatFilingUnavailable": {
@@ -77088,6 +77073,15 @@
   "vatRateRemoveTooltip": "Remove",
   "@vatRateRemoveTooltip": {
     "description": "Tooltip of the remove-rate button"
+  },
+  "vatRateRowName": "VAT rate {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "vatRatesTile": "VAT rates",
   "@vatRatesTile": {

@@ -38,9 +38,9 @@ String vatFilingCoverageText(AppLocalizations l10n, CountryCoverage coverage) {
     CoverageStatus.unknown => l10n.coverageVatFilingUnknown(country),
     CoverageStatus.unavailable => l10n.coverageVatFilingUnavailable(country),
     CoverageStatus.needsSetup => l10n.coverageVatFilingNeedsSetup(country),
-    CoverageStatus.testOnly => l10n.coverageVatFilingTestOnly(cell.detail),
-    CoverageStatus.qualified => l10n.coverageVatFilingQualified(cell.detail),
-    CoverageStatus.stale => l10n.coverageVatFilingStale(cell.detail),
+    CoverageStatus.testOnly => l10n.coverageVatFilingTestOnly,
+    CoverageStatus.qualified => l10n.coverageVatFilingQualified,
+    CoverageStatus.stale => l10n.coverageVatFilingStale,
     CoverageStatus.catalogueOnly => l10n.coverageVatFilingCatalogueOnly(
       country,
     ),

@@ -11303,19 +11303,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'File della dichiarazione IVA: qualificato. Segue $module e la sua accettazione è registrata.';
-  }
+  String get coverageVatFilingQualified =>
+      'File della dichiarazione IVA: qualificato. La sua accettazione da parte dell\'amministrazione è registrata.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a $module. Controlli il file prima di presentarlo.';
-  }
+  String get coverageVatFilingStale =>
+      'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'File della dichiarazione IVA: solo in prova. Segue $module; è testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -59731,6 +59728,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Rimuovi';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Aliquota IVA $name';
+  }
 
   @override
   String get vatRatesTile => 'Aliquote IVA';

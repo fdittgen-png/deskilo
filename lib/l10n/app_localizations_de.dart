@@ -11326,19 +11326,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt $module, und ihre Annahme ist erfasst.';
-  }
+  String get coverageVatFilingQualified =>
+      'Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu $module. Prüfen Sie die Datei vor der Abgabe.';
-  }
+  String get coverageVatFilingStale =>
+      'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'Datei der Umsatzsteuererklärung: nur getestet. Sie folgt $module; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -59823,6 +59820,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Entfernen';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Umsatzsteuersatz $name';
+  }
 
   @override
   String get vatRatesTile => 'Steuersätze';

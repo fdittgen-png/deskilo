@@ -267,6 +267,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ref
             .watch(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.vatDeclarations);
+    final mayChangeIdentity = ref.watch(mayChangeLegalIdentityProvider);
     final changes = Listenable.merge([for (final draft in _drafts) draft.changes]);
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
@@ -280,7 +281,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
             InlineBanner(
               key: const ValueKey('vat-regime-hint'),
               icon: Icons.info_outline,
+              severity: InlineBannerSeverity.info,
               text: l10n.vatRegimeHint,
+              // The page behind the link is open to those who may change it.
+              actionLabel: mayChangeIdentity ? l10n.invoiceEInvoiceGapsOpenIdentity : null,
+              onAction: mayChangeIdentity ? () => context.push(Routes.legalIdentity) : null,
             ),
         ],
         sections: [

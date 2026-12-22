@@ -2,6 +2,15 @@
   "@@locale": "it",
   "vatTitle": "IVA",
   "vatIntro": "In DesKilo i prezzi sono IVA inclusa. Aggiungere aliquote non cambia nulla di ciò che i membri pagano: l'imposta viene estratta dal prezzo già applicato e mostrata in fattura.",
+  "vatRateRowName": "Aliquota IVA {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRegimeHint": "Questo spazio non è dichiarato soggetto a IVA, quindi le fatture non la espongono. Si cambia in Identità legale.",
   "vatEmpty": "Nessuna aliquota — le fatture non espongono IVA.",
   "vatSeed": "Usa le aliquote consuete",

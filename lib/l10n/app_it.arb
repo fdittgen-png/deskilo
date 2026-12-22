@@ -6003,32 +6003,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. Segue {module} e la sua accettazione è registrata.",
+  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. La sua accettazione da parte dell'amministrazione è registrata.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a {module}. Controlli il file prima di presentarlo.",
+  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. Segue {module}; è testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
   "@coverageVatFilingUnavailable": {
@@ -33279,6 +33264,15 @@
   },
   "vatRatePercentField": "Aliquota %",
   "vatRateRemoveTooltip": "Rimuovi",
+  "vatRateRowName": "Aliquota IVA {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatesTile": "Aliquote IVA",
   "vatRegimeHint": "Questo spazio non è dichiarato soggetto a IVA, quindi le fatture non la espongono. Si cambia in Identità legale.",
   "vatRegister347Empty": "Nessun cliente ha superato la soglia del modelo 347 nel {year}.",

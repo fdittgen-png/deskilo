@@ -11342,19 +11342,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'Fichier de déclaration de TVA : qualifié. Il suit $module, et son acceptation est enregistrée.';
-  }
+  String get coverageVatFilingQualified =>
+      'Fichier de déclaration de TVA : qualifié. Son acceptation par l\'administration est enregistrée.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus à $module. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingStale =>
+      'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus au fichier écrit ici. Vérifiez le fichier avant de le déposer.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'Fichier de déclaration de TVA : en test seulement. Il suit $module ; il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'Fichier de déclaration de TVA : en test seulement. Il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -59907,6 +59904,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Supprimer';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Taux de TVA $name';
+  }
 
   @override
   String get vatRatesTile => 'Taux de TVA';

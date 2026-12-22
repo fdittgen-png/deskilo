@@ -17011,23 +17011,23 @@ abstract class AppLocalizations {
   /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
   String coverageVatFilingNotApplicable(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: qualified. It follows {module}, and its acceptance is recorded.'**
-  String coverageVatFilingQualified(String module);
+  /// **'VAT return file: qualified. Its acceptance by the authority is recorded.'**
+  String get coverageVatFilingQualified;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.'**
-  String coverageVatFilingStale(String module);
+  /// **'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.'**
+  String get coverageVatFilingStale;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
-  String coverageVatFilingTestOnly(String module);
+  /// **'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  String get coverageVatFilingTestOnly;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
   ///
@@ -93106,6 +93106,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get vatRateRemoveTooltip;
+
+  /// VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate {name}'**
+  String vatRateRowName(String name);
 
   /// Tile leading to the VAT rate editor
   ///

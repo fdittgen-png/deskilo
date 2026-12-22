@@ -144,7 +144,7 @@ void main() {
       );
     });
 
-    test('VAT filing keeps its own sentences, the writer named', () {
+    test('VAT filing keeps its own sentences, without the internal name of its writer', () {
       final text = coverageText(
         _en,
         _with(
@@ -153,7 +153,8 @@ void main() {
         ),
         CoverageOperation.vatFiling,
       );
-      expect(text, _en.coverageVatFilingTestOnly('fr.vat_filing 2025'));
+      expect(text, _en.coverageVatFilingTestOnly);
+      expect(text, isNot(contains('vat_filing')));
     });
 
     test(

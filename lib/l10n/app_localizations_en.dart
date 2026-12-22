@@ -11218,19 +11218,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'VAT return file: qualified. It follows $module, and its acceptance is recorded.';
-  }
+  String get coverageVatFilingQualified =>
+      'VAT return file: qualified. Its acceptance by the authority is recorded.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'VAT return file: stale. The recorded proof no longer matches $module. Check the file before you file it.';
-  }
+  String get coverageVatFilingStale =>
+      'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'VAT return file: test only. It follows $module; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -59172,6 +59169,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Remove';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'VAT rate $name';
+  }
 
   @override
   String get vatRatesTile => 'VAT rates';
