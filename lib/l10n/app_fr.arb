@@ -5244,7 +5244,7 @@
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
   "classPriceBuyPlace": "Acheter cette place",
-  "classPriceCovered": "Couvert par votre abonnement",
+  "classPriceCovered": "Couvert par votre carte",
   "classPriceRefused": "{reason} Ce cours coûte {price}.",
   "classPriceVat": "{amount} TTC, TVA {rate}",
   "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",

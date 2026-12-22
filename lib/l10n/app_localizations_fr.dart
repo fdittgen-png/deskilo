@@ -10085,7 +10085,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classPriceBuyPlace => 'Acheter cette place';
 
   @override
-  String get classPriceCovered => 'Couvert par votre abonnement';
+  String get classPriceCovered => 'Couvert par votre carte';
 
   @override
   String classPriceRefused(String reason, String price) {

@@ -5244,7 +5244,7 @@
   "classFilterNone": "Nessun corso corrisponde a questi filtri.",
   "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
   "classPriceBuyPlace": "Acquista questo posto",
-  "classPriceCovered": "Coperta dal Suo abbonamento",
+  "classPriceCovered": "Coperta dal Suo carnet",
   "classPriceRefused": "{reason} Questa lezione costa {price}.",
   "classPriceVat": "{amount} IVA {rate} inclusa",
   "classPricesUnread": "Non è stato possibile leggere i prezzi delle lezioni.",
