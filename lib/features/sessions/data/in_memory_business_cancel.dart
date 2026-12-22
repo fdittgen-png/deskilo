@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/business_cancel.dart';
+import '../domain/session_roster.dart';
 import 'in_memory_session_roster.dart';
 
 /// The [BusinessCancelPort] of the in-memory rosters.

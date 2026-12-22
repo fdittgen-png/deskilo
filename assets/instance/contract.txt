@@ -6483,7 +6483,7 @@ routine public.session_bookings_notices() -> trigger | function | definer | vola
 routine public.session_books_for_anyone(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:cc5df3ae9851
 routine public.session_business_cancel_offer_v1(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:90df4886f140
 routine public.session_caller_member(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:dccbdf43eb83
-routine public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:6df62e30a8de
+routine public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:2cf92e9aabc1
 routine public.session_cancel_for_business_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_compensation_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bb727b86e6dd
 routine public.session_cancel_side(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:b54909c75d2b
 routine public.session_change_item_check(p_item jsonb, p_position integer) -> void | function | invoker | immutable | exec:service_role | body:6ae0347b02f7
@@ -6582,7 +6582,7 @@ routine public.session_pass_ending_drop_reason(p_n session_notices) -> text | fu
 routine public.session_pass_endings_queue(p_limit integer) -> integer | function | definer | volatile | exec:service_role | body:58cd358a6321
 routine public.session_pass_renewed(p_e session_entitlements) -> boolean | function | definer | stable | exec:service_role | body:d74bbc64804d
 routine public.session_place_invoice(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:03313a0b50d4
-routine public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:4d3d0d19417c
+routine public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:5a442028a024
 routine public.session_place_open_minor(p_booking_id uuid) -> bigint | function | definer | stable | exec:service_role | body:032c82b1f0bd
 routine public.session_place_paid_by(p_booking_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:6fe877eaf1c0
 routine public.session_place_payment(p_booking_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c13f83bf9527
@@ -6690,7 +6690,7 @@ routine public.session_wall_instant(p_day date, p_time time without time zone, p
 routine public.session_weeks_ahead(p_workspace_id uuid) -> integer | function | invoker | stable | exec:authenticated,service_role | body:adbedefe8f63
 routine public.session_withdrawal_answer(p_n session_withdrawal_notices) -> jsonb | function | definer | stable | exec:service_role | body:310b11732a4a
 routine public.session_withdrawal_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:f30438ad204e
-routine public.session_withdrawal_follow(p_notice uuid, p_by members) -> void | function | definer | volatile | exec:service_role | body:73f0c600d0a5
+routine public.session_withdrawal_follow(p_notice uuid, p_by members) -> void | function | definer | volatile | exec:service_role | body:40d52d0f9eac
 routine public.session_withdrawal_settle_v1(p_workspace_id uuid, p_notice_id uuid, p_action text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a60b24dcf8f0
 routine public.session_withdrawal_state(p_notice uuid) -> text | function | definer | stable | exec:service_role | body:9dbd0825675e
 routine public.session_withdrawals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:56ae92e7e18a

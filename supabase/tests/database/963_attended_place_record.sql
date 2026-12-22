@@ -178,7 +178,8 @@ end $$;
 select is(pg_temp.invoices() || ' invoices, ' || pg_temp.held(), '3 invoices, 7 left, credits 0 0', 'three classes, each paid once by each person');
 update public.session_bookings set state = 'attended', checked_in_at = now(), checked_in_via = 'roster' where session_id = pg_temp.u(705);
 update public.session_bookings set state = 'no_show' where session_id = pg_temp.u(706);
--- 707 began ten minutes ago, under rules that name no deadline
+-- 707 began ten minutes ago, under rules that name no deadline; the class seeded for that hour makes way
+delete from public.sessions where id = pg_temp.u(701);
 update public.sessions set starts_at = now() - interval '10 minutes', ends_at = now() + interval '50 minutes' where id = pg_temp.u(707);
 update public.session_bookings set cancel_deadline = null where session_id = pg_temp.u(707);
 
