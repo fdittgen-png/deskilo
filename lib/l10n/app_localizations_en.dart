@@ -31683,8 +31683,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAdvanceHint =>
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount received in advance: a credit on the customer\'s account';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'The payments of an order never pass its total. $amount can still be recorded.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Assign $amount to this invoice';
+  }
 
   @override
   String get orderCancelAction => 'Cancel the order';

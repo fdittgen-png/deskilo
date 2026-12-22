@@ -235,14 +235,20 @@ select ok(current_setting('adv.p4') ~ '^[0-9a-f-]{36}$', 'nor does it count for 
 
 -- ── returned ──
 do $returned$
-declare v_credit uuid; v_back uuid; v_line uuid;
+declare v_credit uuid; v_back uuid; v_statement uuid; v_line uuid;
 begin
   v_credit := pg_temp.confirmed(current_setting('adv.p4'));
   perform set_config('adv.before', pg_temp.advance(current_setting('adv.c')), false);
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
   values (pg_temp.u(101), current_setting('adv.customer')::uuid, 'charge', 'refund', 10000, 'Payment taken back',
           to_char(pg_temp.today(), 'YYYY-MM')) returning id into v_back;
-  --BANKLINE--
+  insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+  values (pg_temp.u(101), 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('a', 64), '2026-10-01', '2026-10-31')
+  returning id into v_statement;
+  insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash)
+  values (v_statement, pg_temp.u(101), 'FR7630006000011234567890189', 1, '2026-10-20', '2026-10-21', 10000, 'EUR', 'ADV1', 'RF1',
+          repeat('7', 64)) returning id into v_line;
   insert into public.bank_line_payment_reversals (workspace_id, line_id, payment_ledger_id, reversal_ledger_id, member_id,
                                                   amount_cents, reason, request_id, actor_member_id)
   values (pg_temp.u(101), v_line, v_credit, v_back, current_setting('adv.customer')::uuid, 10000, 'returned by the bank',

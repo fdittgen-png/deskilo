@@ -17941,7 +17941,11 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.",
+  "orderAdvanceReceived": "{amount} recibidos por adelantado: un saldo a favor en la cuenta del cliente",
+  "orderAdvanceTooHigh": "Los pagos de un pedido nunca superan su total. Aún se pueden registrar {amount}.",
   "orderAmountsOnConfirm": "Los importes se calculan al confirmar el pedido, según su propia configuración fiscal.",
+  "orderAssignAdvance": "Asignar {amount} a esta factura",
   "orderCancelAction": "Cancelar el pedido",
   "orderCancelKeep": "Conservar el pedido",
   "orderCancelReason": "¿Por qué se cancela? (opcional)",

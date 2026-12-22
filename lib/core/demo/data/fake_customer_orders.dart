@@ -9,6 +9,8 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
+import '../../codes/dk_code.dart';
+import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_document_dates.dart';
@@ -187,8 +189,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       notes: '',
     ),
     DemoOrderKind kind = const DemoOrderKind(),
+    CustomerOrderHeader header = const CustomerOrderHeader(),
   }) {
     final rev = DemoOrderRevision(1, orderedOn, _withIds(lines))
+      ..header = header.toWire()
       ..requestedOn = extras.requestedOn
       ..buyerReference = extras.buyerReference
       ..notes = extras.notes;
@@ -225,6 +229,26 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..paidMinor = paidMinor
       ..creditedMinor = creditedMinor
       ..invoiceVoided = voided;
+  }
+
+  /// What was recorded from [orderId] before its invoice, in order.
+  List<OrderPaymentInput> paymentsRecorded(String workspaceId, String orderId) => [
+    for (final a in _find(workspaceId, orderId).advances) a.input,
+  ];
+
+  /// The last order of [workspaceId], seeded, with [amountMinor] received in advance and confirmed: a credit of its
+  /// customer.
+  void seedAdvanceLast(String workspaceId, int amountMinor) {
+    final o = _of(workspaceId).last;
+    final id = 'advance-${o.id}-${o.advances.length + 1}';
+    o.advances.add(
+      DemoOrderAdvance(
+        paymentId: id,
+        requestId: id,
+        input: OrderPaymentInput(amountMinor: amountMinor, method: PaymentMethod.bankTransfer, paidOn: _today),
+        confirmed: true,
+      ),
+    );
   }
 
   /// The last order of [workspaceId], seeded and then promised to ship on [day]: the order's own ship day, which every
@@ -511,6 +535,30 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }) async {
     _check('setShipDates', write: true);
     return demoSetShipDates(_find(workspaceId, orderId), expectedVersion: expectedVersion, input: input);
+  }
+
+  /// As the server: a confirmed order without an invoice, the same request once, and never more than the order's total.
+  @override
+  Future<String> recordPayment(
+    String workspaceId,
+    String orderId, {
+    required OrderPaymentInput input,
+    required String requestId,
+  }) async {
+    _check('recordPayment', write: true);
+    final o = _find(workspaceId, orderId);
+    final had = o.advances.where((a) => a.requestId == requestId).firstOrNull;
+    if (had != null) {
+      if (!had.says(input)) throw const Refusal(code: DkCode.dkc15);
+      return had.paymentId;
+    }
+    if (o.kind.type == OrderType.returnOrder) throw const OrderRefusal(OrderRefusalKind.returnNotMoved);
+    if (o.status != OrderStatus.confirmed || o.invoice != null) throw const OrderRefusal(OrderRefusalKind.state);
+    final left = o.totalInForce - o.advances.fold<int>(0, (sum, a) => sum + a.amountMinor);
+    if (input.amountMinor > left) throw OrderRefusal(OrderRefusalKind.advanceTooHigh, missing: ['$left']);
+    final id = 'advance-${o.id}-${o.advances.length + 1}';
+    o.advances.add(DemoOrderAdvance(paymentId: id, requestId: requestId, input: input));
+    return id;
   }
 
   @override

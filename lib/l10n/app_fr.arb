@@ -17941,7 +17941,11 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
+  "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
+  "orderAdvanceTooHigh": "Les paiements d'une commande ne dépassent jamais son total. {amount} peuvent encore être enregistrés.",
   "orderAmountsOnConfirm": "Les montants sont calculés quand vous confirmez la commande, selon vos propres réglages fiscaux.",
+  "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderCancelAction": "Annuler la commande",
   "orderCancelKeep": "Garder la commande",
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",

@@ -358,6 +358,10 @@ enum OrderRefusalKind {
   /// DKQ12: a return line names a line not on the order returned, or takes back more than was delivered and not
   /// returned yet.
   returnExceeds,
+
+  /// DKC18: the payments of the order would pass its total; [OrderRefusal.missing] says what can still be recorded, in
+  /// minor units.
+  advanceTooHigh,
 }
 
 /// The fact the server names when the party of a customer met once is refused: it is no object, it is sent beside a
@@ -377,7 +381,7 @@ class OrderRefusal implements TypedRefusal {
 }
 
 /// The server's reads and writes of sales orders.
-abstract interface class CustomerOrderRepository implements OrderShipDatesWriter {
+abstract interface class CustomerOrderRepository implements OrderShipDatesWriter, OrderPaymentRecorder {
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).

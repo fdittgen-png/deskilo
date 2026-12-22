@@ -32009,8 +32009,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAdvanceHint =>
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount im Voraus erhalten: ein Guthaben auf dem Konto des Kunden';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Die Zahlungen eines Auftrags übersteigen nie seine Summe. $amount können noch erfasst werden.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return '$amount dieser Rechnung zuordnen';
+  }
 
   @override
   String get orderCancelAction => 'Auftrag stornieren';

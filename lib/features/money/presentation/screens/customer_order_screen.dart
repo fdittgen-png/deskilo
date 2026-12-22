@@ -34,6 +34,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
@@ -276,6 +277,13 @@ class _Content extends ConsumerWidget {
             ),
           ),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
+        // what came in before the invoice, and its assignment once there is one
+        OrderAdvanceCard(
+          order: order,
+          workspaceId: workspaceId,
+          customer: names[order.subjectId] ?? '',
+          canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+        ),
         // a customer met once is said, and may be kept in the customer list
         OrderOneTimeCustomerCard(
           workspaceId: workspaceId,

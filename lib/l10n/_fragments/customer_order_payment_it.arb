@@ -9,5 +9,9 @@
   "orderPaymentVoid": "Fattura annullata",
   "billingCustomerPaymentMethod": "Metodo di pagamento abituale",
   "billingCustomerPaymentMethodHelper": "Un nuovo ordine di questo cliente prende questo metodo.",
-  "billingCustomerPaymentMethodNotSaved": "Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate."
+  "billingCustomerPaymentMethodNotSaved": "Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate.",
+  "orderAdvanceReceived": "{amount} ricevuti in anticipo: un credito sul conto del cliente",
+  "orderAssignAdvance": "Assegna {amount} a questa fattura",
+  "orderAdvanceTooHigh": "I pagamenti di un ordine non superano mai il suo totale. Si possono ancora registrare {amount}.",
+  "orderAdvanceHint": "Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria."
 }

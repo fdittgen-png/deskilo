@@ -45,17 +45,35 @@ class DemoOrderRow {
   int creditedMinor = 0;
   bool invoiceVoided = false;
 
+  /// The payments recorded from the order before its invoice, the first one first.
+  final List<DemoOrderAdvance> advances = [];
+
   /// The ship days the seller promised, by line identity (`demoOrderShipKey` the order's own), at [shipVersion].
   final Map<String, DateTime> shipDates = {};
   int shipVersion = 0;
 
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
   /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
-  /// credit notes. A cancelled invoice counts for nothing.
-  Map<String, Object?> get paymentJson {
+  /// credit notes. A cancelled invoice counts for nothing. The confirmed advances are said beside it.
+  Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson};
+
+  /// What the confirmed payments recorded before the invoice still hold.
+  Map<String, Object?> get _advancesJson {
+    final held = advances.where((a) => a.confirmed).toList();
+    return {
+      'advance_minor': held.fold<int>(0, (sum, a) => sum + a.amountMinor),
+      'advances': [for (final a in held) {'payment_id': a.paymentId, 'left_minor': a.amountMinor}],
+    };
+  }
+
+  /// The total of the revision in force, which its advances never pass.
+  int get totalInForce =>
+      revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
+
+  Map<String, Object?> get _invoicePaymentJson {
     final i = invoice;
     if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0};
-    final total = revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
+    final total = totalInForce;
     final owed = invoiceVoided ? 0 : total - creditedMinor.clamp(0, total);
     final paid = paidMinor.clamp(0, owed);
     return {
@@ -70,6 +88,26 @@ class DemoOrderRow {
       'open_minor': owed - paid,
     };
   }
+}
+
+/// One payment recorded from a Demo order before its invoice, under the request that recorded it. It waits for its
+/// confirmation, as on the server; only a seed confirms one.
+class DemoOrderAdvance {
+  DemoOrderAdvance({required this.paymentId, required this.requestId, required this.input, this.confirmed = false});
+
+  final String paymentId;
+  final String requestId;
+  final OrderPaymentInput input;
+  final bool confirmed;
+
+  int get amountMinor => input.amountMinor;
+
+  /// Whether [other] says the same payment, so that the same request is no other one.
+  bool says(OrderPaymentInput other) =>
+      input.amountMinor == other.amountMinor &&
+      input.method == other.method &&
+      input.paidOn == other.paidOn &&
+      input.note == other.note;
 }
 
 /// One revision of a Demo order: the working draft or a confirmed one.

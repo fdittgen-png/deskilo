@@ -17941,7 +17941,11 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.",
+  "orderAdvanceReceived": "{amount} im Voraus erhalten: ein Guthaben auf dem Konto des Kunden",
+  "orderAdvanceTooHigh": "Die Zahlungen eines Auftrags übersteigen nie seine Summe. {amount} können noch erfasst werden.",
   "orderAmountsOnConfirm": "Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.",
+  "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
   "orderCancelAction": "Auftrag stornieren",
   "orderCancelKeep": "Auftrag behalten",
   "orderCancelReason": "Warum wird er storniert? (optional)",

@@ -1,0 +1,4 @@
+# restates customer_order_payment from its function snapshot of supabase/schema/functions (whole in 1278, which no later file
+# patched). It adds advance_minor and advances to the answer; the state, the invoice and the two amounts are unchanged.
+# pgTAP 865 and 882 run it.
+customer_order_payment@1281

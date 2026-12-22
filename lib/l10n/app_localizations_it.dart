@@ -31969,8 +31969,27 @@ class AppLocalizationsIt extends AppLocalizations {
       'Due spazi con lo stesso nome: uno per provare, uno reale. Entrambi appartengono a Lei.';
 
   @override
+  String get orderAdvanceHint =>
+      'Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria.';
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount ricevuti in anticipo: un credito sul conto del cliente';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'I pagamenti di un ordine non superano mai il suo totale. Si possono ancora registrare $amount.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Gli importi si calcolano quando conferma l\'ordine, secondo le Sue impostazioni fiscali.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Assegna $amount a questa fattura';
+  }
 
   @override
   String get orderCancelAction => 'Annulla l\'ordine';

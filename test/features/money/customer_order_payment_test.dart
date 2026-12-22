@@ -14,6 +14,7 @@ import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoice_order_payment.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
@@ -25,6 +26,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,11 +65,12 @@ Future<void> _settle(WidgetTester tester) async {
 
 /// Opens [screen] with sales orders [on], over fakes holding Atelier Lumi and four of its orders: order-1 confirmed
 /// and not invoiced, order-2 invoiced with 10.00 of its 24.00 paid, order-3 invoiced and paid, and order-4 a draft
-/// saved naming no method, which took the customer's.
+/// saved naming no method, which took the customer's. [before] seeds more orders, from order-5 on.
 Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _open(
   WidgetTester tester,
   Widget screen, {
   bool on = true,
+  void Function(FakeCustomerOrderRepository orders, String workspaceId)? before,
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -114,10 +117,12 @@ Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _op
     ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 16))
     ..seedInvoicedLast(workspaceId, 'INV-2026-0008', paidMinor: 2400);
   await orders.saveDraft(workspaceId, input: const OrderDraftInput(subjectId: 'c-1', lines: [_mugs]));
+  before?.call(orders, workspaceId);
   container
     ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(businessOrdersProvider(workspaceId))
     ..invalidate(billingCustomersProvider(workspaceId));
-  for (final id in ['order-1', 'order-2', 'order-3', 'order-4']) {
+  for (final id in ['order-1', 'order-2', 'order-3', 'order-4', 'order-5']) {
     container.invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: id)));
   }
   await _settle(tester);
@@ -274,5 +279,114 @@ void main() {
     expect(find.text(_en.invoicingStatusPartlyPaid('€14.00')), findsOneWidget);
     expect(find.text(_en.invoicingStatusPaidUndated), findsOneWidget);
     expect(find.textContaining(' open'), findsOneWidget, reason: 'orders 1 and 4 have no invoice: no payment to show');
+  });
+
+  test('the advances are read; an older server sends none', () {
+    final read = _payment({
+      'state': 'none',
+      'advance_minor': 4000,
+      'advances': [
+        {'payment_id': 'p-1', 'left_minor': 4000},
+      ],
+    });
+    expect((read.advanceMinor, read.advances.single.paymentId, read.advances.single.leftMinor), (4000, 'p-1', 4000));
+    expect(_payment({'state': 'unpaid'}).advances, isEmpty);
+  });
+
+  testWidgets('a payment is recorded from the order: its customer, its method, what is left, each can be changed', (
+    tester,
+  ) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
+      orders.seedConfirmed(
+        ws,
+        subjectId: 'c-1',
+        lines: const [_mugs],
+        orderedOn: DateTime(2026, 12, 17),
+        header: const CustomerOrderHeader().withPaymentMethod(PaymentMethod.card),
+      );
+    });
+    await tester.tap(find.byKey(const ValueKey('order-record-payment')));
+    await _settle(tester);
+    expect(find.text(_en.orderAdvanceHint), findsOneWidget);
+    expect(find.byKey(const ValueKey('register-payment-customer')), findsOneWidget);
+    expect(find.byKey(const ValueKey('register-payment-member')), findsNothing, reason: 'the order knows its customer');
+    final method = find.byKey(const ValueKey('register-payment-method'));
+    expect(find.descendant(of: method, matching: find.text(PaymentMethod.card.name)), findsOneWidget);
+    await tester.tap(method);
+    await _settle(tester);
+    await tester.tap(find.text(PaymentMethod.cash.name).last);
+    await _settle(tester);
+    // more than the order comes to: refused, with what can still be recorded, and the sheet stays
+    final amount = find.byKey(const ValueKey('register-payment-amount'));
+    await tester.enterText(amount, '9999');
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('register-payment-submit')));
+    await _settle(tester);
+    expect(find.text(_en.orderAdvanceTooHigh('€24.00')), findsOneWidget);
+    await tester.enterText(amount, '10');
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('register-payment-submit')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('register-payment-submit')), findsNothing, reason: 'recorded, the sheet is closed');
+    expect(orders.paymentsRecorded(workspaceId, 'order-5'), [
+      isA<OrderPaymentInput>()
+          .having((p) => p.amountMinor, 'amount', 1000)
+          .having((p) => p.method, 'method', PaymentMethod.cash),
+    ]);
+    expect(find.byKey(const ValueKey('order-advance')), findsNothing, reason: 'it waits for its confirmation');
+  });
+
+  testWidgets('an invoiced order proposes to assign its advance, and applies nothing by itself', (tester) async {
+    await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
+      orders
+        ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
+        ..seedAdvanceLast(ws, 1000)
+        ..seedInvoicedLast(ws, 'INV-2026-0011');
+    });
+    expect(find.text(_en.orderAdvanceReceived('€10.00')), findsOneWidget);
+    expect(find.text(_en.orderAssignAdvance('€10.00')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-record-payment')), findsNothing, reason: 'an invoiced order takes no advance');
+    await tester.tap(find.text(_en.orderAssignAdvance('€10.00')));
+    await _settle(tester);
+    expect(find.text(_en.moneyRecordPayment), findsWidgets, reason: 'the sheet that assigns any payment');
+  });
+
+  testWidgets('the page of the order\'s invoice records a payment with the order\'s method', (tester) async {
+    Invoice invoice(String id) => Invoice.fromRow({
+      'id': id,
+      'workspace_id': 'ws-1',
+      'member_id': 'c-1',
+      'member_name': 'Atelier Lumi',
+      'number': id,
+      'title': 'Order',
+      'signature': 'sig',
+      'currency': 'EUR',
+      'total_cents': 2400,
+      'issued_at': '2026-12-15T10:00:00Z',
+      'lines': const <Object?>[],
+    });
+    await _open(
+      tester,
+      Scaffold(
+        body: Column(
+          children: [
+            InvoiceOrderPayment(invoice: invoice('invoice-INV-2026-0007')),
+            InvoiceOrderPayment(invoice: invoice('invoice-of-no-order')),
+          ],
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('invoice-record-payment')), findsOneWidget, reason: 'only the invoice of an order');
+    await tester.tap(find.byKey(const ValueKey('invoice-record-payment')));
+    await _settle(tester);
+    expect(find.text('Atelier Lumi'), findsOneWidget);
+    expect(
+      tester.widget<EditableText>(
+        find.descendant(of: find.byKey(const ValueKey('register-payment-amount')), matching: find.byType(EditableText)),
+      ).controller.text,
+      '14',
+      reason: 'what is still open',
+    );
+    expect(find.text(_en.registerPaymentHint), findsOneWidget);
   });
 }
