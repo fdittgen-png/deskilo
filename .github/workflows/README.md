@@ -145,23 +145,24 @@ cancel only a superseded pull request; caches hold dependencies keyed on
 a lockfile. `test/lint/workflow_source_identity_test.dart` reads the YAML
 and holds that shape (#1446 C4, `docs/ci/CI_BASELINE.md`).
 
-The database work runs as four parallel jobs, each with a stack of its own:
+The database work runs as five parallel jobs, each with a stack of its own:
 `quality · database` (the replay, pgTAP, policies, contract, payments, restore
 drill, MCP), `quality · database races` (every script that needs two real
-sessions), `quality · database lifecycle` (install/resume/upgrade, the
-populated upgrade) and `quality · database topology` (the physical topology).
-Two classifier verdicts decide whether they run: `database` for the first three,
+sessions), `quality · database lifecycle` (install/resume/upgrade), `quality ·
+database archive` (the populated upgrade) and `quality · database topology` (the
+physical topology).
+Two classifier verdicts decide whether they run: `database` for the first four,
 which read SQL, contracts and the scripts they start, and `topology` for the
 last one, whose tests also run the app's own code. An app change that cannot
 reach the SQL jobs therefore runs the topology alone, or nothing. `quality ·
-report` needs all four and is red unless each succeeded.
+report` needs all five and is red unless each succeeded.
 Each job starts its local Supabase stack **once**, through
 `.github/actions/local-stack` — the migration replay from empty (images from GHCR as the job, #3144), with the
 database address as its output — and every discipline after it attaches
 to that stack; nothing under `scripts/` starts one. Fixtures that stay in
 the shared database (the restore seed) run after the steps that expect
 only their own rows there; the drills that need a database of their own
-run in the lifecycle job. A producer added later (MCP, auth) that is an ordinary
+run in the lifecycle and archive jobs. A producer added later (MCP, auth) that is an ordinary
 database test is one more step after `migrations`, never a second stack.
 `test/lint/local_stack_harness_test.dart` holds that shape (#1446 C5).
 

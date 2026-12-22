@@ -90,16 +90,18 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | --- | --- | --- | --- |
 | `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the secret scan, the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
-| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, and the demo files from `demo_h` to `demo_l` | 30 min |
-| `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the desk page guards that run in the two shards below | 30 min |
-| `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, and `test/ux/desk_guard_money_pages*` | 30 min |
+| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
+| `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
+| `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, `test/ux/desk_guard_money_pages*` and `test/ux/role_walk_*` | 30 min |
 | `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
-| `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/` | 30 min |
+| `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 30 min |
 | `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` on | 30 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/` | 30 min |
 | `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 30 min |
 
-The split follows measured file times. On 21 December 2026 one full run carried 11,600 test-seconds in eight shards, from 700 (reservations) to 2,720 (UX); the desk page guards moved by path prefix, so the three shards concerned carry 1,330 to 1,590 each. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
+The split follows measured file times. On 22 December 2026 one full run carried 9,350 test-seconds in eight shards, from 800 (core) to 2,270 (UX); the role walks, the demo walks, the nested pages and the invoicing walks moved by path prefix, so the shards carry 800 to 1,340 each. Core keeps the fewest, because its bundles need the most memory. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
+
+Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 
@@ -142,7 +144,7 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
-The work runs as four parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle with the populated upgrade (`quality · database lifecycle`) and the physical topology (`quality · database topology`).
+The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |

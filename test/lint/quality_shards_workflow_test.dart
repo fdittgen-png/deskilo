@@ -53,6 +53,7 @@ const _databaseJobs = [
   'database',
   'database_races',
   'database_lifecycle',
+  'database_archive',
   'database_topology',
 ];
 
@@ -311,6 +312,7 @@ void main() {
             'quality-database',
             'quality-database-races',
             'quality-database-lifecycle',
+            'quality-database-archive',
             'quality-database-topology',
             'quality-timings',
             'quality-report',
@@ -349,7 +351,7 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and the four '
+    test('the report reads exactly classification, code and the five '
         'database jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
@@ -357,6 +359,7 @@ void main() {
         'quality-database$_attempt',
         'quality-database-races$_attempt',
         'quality-database-lifecycle$_attempt',
+        'quality-database-archive$_attempt',
         'quality-database-topology$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
@@ -366,6 +369,7 @@ void main() {
         'dl_database',
         'dl_database_races',
         'dl_database_lifecycle',
+        'dl_database_archive',
         'dl_database_topology',
       ]) {
         expect(gate, contains('steps.$id.outcome'));
