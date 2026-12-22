@@ -16,6 +16,7 @@ import '../seed/demo_deposit_outcomes.dart' show demoKeptDepositKey;
 import 'demo_late_deposits.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
+import 'demo_withdrawals.dart';
 
 /// The money ports of the space [money] answers for, the goods ones over [stocks]' ledger.
 List<Override> demoMoneyPortOverrides(
@@ -65,6 +66,8 @@ List<Override> demoMoneyPortOverrides(
   ),
   // #3637 -- the deposits paid after their hold ended
   lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),
+  // no pass is sold online in the Demo
+  withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

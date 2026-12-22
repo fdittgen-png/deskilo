@@ -34,6 +34,7 @@ import '../invoice_followup_actions.dart' show matchInvoiceToPayment;
 import 'assign_payment_sheet.dart';
 import 'invoicing_reads.dart';
 import 'late_deposits_card.dart';
+import 'withdrawal_notices_card.dart';
 
 class PaymentsToMatchScreen extends ConsumerStatefulWidget {
   const PaymentsToMatchScreen({
@@ -194,19 +195,27 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
     );
   }
 
-  /// #3637 -- above the payments, the deposits money arrived for after their hold lapsed, while appointments are on.
+  /// Above the payments, for whoever reads the finances: the open withdrawal notices, whatever is switched on, and
+  /// (#3637) the deposits money arrived for after their hold lapsed, while appointments are on. At most half the height,
+  /// so the payments stay in view.
   Widget _withLateDeposits(Widget body) {
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    if (workspaceId == null ||
-        !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments)) {
-      return body;
-    }
+    if (workspaceId == null) return body;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LateDepositsCard(
-          workspaceId: workspaceId,
-          canSettle: ref.watch(mayManageBillingProvider),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 2),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                WithdrawalNoticesCard(workspaceId: workspaceId),
+                if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments))
+                  LateDepositsCard(workspaceId: workspaceId, canSettle: ref.watch(mayManageBillingProvider)),
+              ],
+            ),
+          ),
         ),
         Expanded(child: body),
       ],

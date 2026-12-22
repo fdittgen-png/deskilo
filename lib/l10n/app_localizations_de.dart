@@ -8493,6 +8493,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bootSlowTitle => 'Der Start dauert länger als üblich';
 
   @override
+  String get boughtPassesTitle => 'Online gekaufte Karten';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'Die Farbe $color wurde nicht übernommen: $pair wäre unlesbar.';
   }
@@ -39299,6 +39302,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'Der letzte Tag, hier eine Mitteilung zu diesem Kauf zu senden, ist vorbei.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
   String get regionalClock => 'Uhr';
 
   @override
@@ -54265,6 +54276,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefConfirmed => 'Bestätigt';
 
   @override
+  String get taxRefConfirmedBy => 'Bestätigt von';
+
+  @override
+  String get taxRefConfirmedOn => 'Bestätigt am (JJJJ-MM-TT)';
+
+  @override
   String get taxRefCouldNotSave =>
       'Die Version konnte nicht gespeichert werden';
 
@@ -54277,6 +54294,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Eine Rechnung darf in der Sprache ihres Kunden sein';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Ein einzelner Kurs an einem festen Termin ist ausgenommen';
 
   @override
   String get taxRefDomainAccountMap => 'Exportkonten und -schlüssel';
@@ -54340,6 +54361,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'USt-IdNr.-Muster';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Widerrufsfrist, online gekaufte Karten';
 
   @override
   String get taxRefDuty => 'Pflicht';
@@ -54575,6 +54600,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Grund für das Zurückziehen dieser geplanten Version';
+
+  @override
+  String get taxRefWithdrawalDays => 'Tage nach dem Kauf';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Nennen Sie, wer es bestätigt hat';
 
   @override
   String get taxRefYears => 'Jahre der Aufbewahrung';
@@ -59483,6 +59514,200 @@ class AppLocalizationsDe extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Diesen Kauf widerrufen';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Damit bezahlen Sie einen einzelnen Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden. Den Kurs können Sie wie oben beschrieben absagen.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Für diesen Kauf ist hier keine Widerrufsfrist hinterlegt. Sie können nach dem Kauf trotzdem eine Mitteilung senden; der Betrieb entscheidet darüber.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Wenn Sie es sich anders überlegen, können Sie hier bis $date eine Mitteilung senden. Was Sie nicht genutzt haben, wird dann gutgeschrieben.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Vom Betrieb geklärt: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'Der Betrieb liest Ihre Mitteilung und entscheidet. Bis dahin bleibt Ihre Karte unverändert.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Ihre Karte endet, sobald Sie die Mitteilung senden.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gebuchte Kurse, die diese Karte bezahlt, werden abgesagt.',
+      one: 'Ein gebuchter Kurs, den diese Karte bezahlt, wird abgesagt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Besuchte, versäumte oder zu spät abgesagte Kurse bleiben nach den Regeln des Betriebs genutzt. Der Rest wird gutgeschrieben.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Noch offen: Der Betrieb klärt die Gutschrift.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount gutgeschrieben, Gutschrift $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Ein einzelner Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Vom Betrieb abgelehnt: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gebuchte Kurse wurden abgesagt und zurückgegeben.',
+      one: 'Ein gebuchter Kurs wurde abgesagt und zurückgegeben.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept =>
+      'Der Betrieb hat den Betrag als Ihr Guthaben behalten.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Hier ist keine Widerrufsfrist hinterlegt. Über eine Mitteilung entscheidet der Betrieb.';
+
+  @override
+  String get withdrawNotSent =>
+      'Ihre Mitteilung konnte nicht gesendet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Alle Kurse wurden genutzt, daher wird nichts gutgeschrieben.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Eine Widerrufsmitteilung konnte hier bis $date gesendet werden.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'Zur Rechnung gibt es schon eine Gutschrift. Prüfen Sie den Rest und markieren Sie dies als geklärt.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'Die Gutschrift konnte nicht ausgestellt werden. Versuchen Sie es erneut oder klären Sie es selbst.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'Die Mitgliedschaft wurde genutzt. Legen Sie den Betrag fest, stellen Sie die Gutschrift zur Rechnung aus und markieren Sie dies als geklärt.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Widerrufsmitteilung eingegangen am $date um $time: $pass, Rechnung $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Mitteilung eingegangen';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Noch offen: Der Betrieb rechnet den gutgeschriebenen Betrag ab.';
+
+  @override
+  String get withdrawRefunded =>
+      'Der Betrieb hat den Betrag als erstattet vermerkt.';
+
+  @override
+  String get withdrawReleased => 'Der unbezahlte Platz wurde freigegeben.';
+
+  @override
+  String get withdrawSend => 'Mitteilung senden';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Nachricht: $text';
+  }
+
+  @override
+  String get withdrawToDecide =>
+      'Noch offen: Der Betrieb entscheidet über die Mitteilung.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Eine Widerrufsmitteilung kann hier bis $date gesendet werden.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kurse bleiben genutzt.',
+      one: 'Ein Kurs bleibt genutzt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Ihre Nachricht (optional)';
+
+  @override
+  String get withdrawalAccept => 'Annehmen';
+
+  @override
+  String get withdrawalByHand => 'Als geklärt markieren';
+
+  @override
+  String get withdrawalDecline => 'Ablehnen';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Eine Mitteilung annehmen oder die Gutschrift erneut versuchen entscheidet, wer Rechnungen ausstellt.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'Die Mitteilung konnte nicht aktualisiert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get withdrawalNote => 'Was die Person liest';
+
+  @override
+  String get withdrawalRetry => 'Gutschrift erneut versuchen';
+
+  @override
+  String get withdrawalUpdated => 'Mitteilung aktualisiert.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.';
+
+  @override
+  String get withdrawalsTitle => 'Widerrufsmitteilungen';
 
   @override
   String get wizardBack => 'Zurück';

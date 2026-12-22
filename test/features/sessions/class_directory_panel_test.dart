@@ -10,8 +10,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/demo/routing/demo_withdrawals.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/ui/form_commit_controls.dart';
+import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -117,6 +119,7 @@ Future<void> _open(WidgetTester tester, _Directory directory, {String? workspace
     Scaffold(body: ClassDirectoryButton(workspace: workspace)),
     overrides: [
       ...formatPinOverrides(),
+      withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
       classDirectoryProvider.overrideWith((ref, _) => directory),
       typedFileSaverProvider.overrideWithValue(_save),
       fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
