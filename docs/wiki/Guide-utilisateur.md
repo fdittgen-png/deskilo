@@ -5198,7 +5198,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose pas **Les miennes**. Les flèches passent à un autre jour.
+1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose **Les miennes** que si vous gardez une salle. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
 4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.
@@ -5216,6 +5216,34 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Réserver une salle
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit de cours, de rendez-vous ni de réservation.
+
+**Étapes**
+
+1. Ouvrez **Liste d'appel** ou le **Planning de la semaine**, allez au jour voulu et touchez **Réserver une salle**.
+2. Dites à quoi sert la salle : **Séances de l’entreprise** ou **Les clients de l’intervenant lui-même**. Rien n'est choisi à votre place. La personne qui gère les services choisit aussi l'intervenant, ou **Ménage ou entretien** pour bloquer la salle sans personne.
+3. Réglez le jour et les heures. Toutes les salles sont listées : les libres se choisissent, les autres sont grisées avec la raison (ce qui occupe la salle et jusqu'à quand, ou une règle de l'entreprise).
+4. Choisissez une salle et touchez **Réserver**. Elle figure alors sous **Salles réservées** ce jour-là, dans le **Planning de la semaine**, et pour l'intervenant sous **Mes salles cette semaine** dans **Les miennes**.
+5. Touchez une réservation pour l'ouvrir. **Déplacer la réservation** lui donne une autre salle, un autre jour ou une autre heure ; **Annuler la réservation** libère la salle.
+6. Dans une réservation pour les séances de l'entreprise, la personne qui planifie touche **Planifier un cours ici** : le formulaire s'ouvre avec la salle, le jour, l'heure et l'intervenant déjà remplis.
+
+**Bon à savoir**
+
+- Le droit **Réserver des salles** permet à un intervenant de réserver pour lui-même seulement ; il lui faut sa propre fiche d'intervenant. Qui a **Gérer les services et forfaits** réserve pour tous et n'est pas tenu par les règles ci-dessous.
+- Les heures, le délai, la durée la plus courte et la plus longue, l'accueil de ses propres clients et l'approbation se règlent pour l'entreprise et pour chaque salle (**Salles : approbation** et les réglages voisins).
+- Une réservation qui attend une approbation garde déjà sa salle. Si une personne qui gère les services la déplace, une autre personne décide.
+- Qui peut seulement voir la liste d'appel lit qu'une salle est **Prise** et quand, jamais par qui ni pour quoi.
+- Un cours planifié dans une réservation reste un brouillon jusqu'à ce que vous touchiez **Publier** : les clients ne voient rien avant. Le planning refuse un cours dans une salle gardée par quelqu'un d'autre.
+- Une réservation dans laquelle des personnes sont déjà inscrites n'est ni déplacée ni annulée ; leur nombre vous est indiqué. Déplacez ou annulez d'abord ces séances.
+- Si la connexion tombe, touchez à nouveau **Réserver** : la salle n'est réservée qu'une fois.
+
+**Voir aussi:** [Liste d'appel](#liste-dappel) · [Emploi du temps](#emploi-du-temps)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Demandes de participation

@@ -32,6 +32,7 @@ import '../../l10n/app_localizations.dart';
 import 'desk_planner_booked.dart' show PlannerBookedFormChoice;
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
+import 'planner_room_holds.dart';
 
 /// The words of a planned change: what it does to which class, on which day and at what time.
 class PlanChangeWords {
@@ -103,35 +104,36 @@ abstract final class PlannerEdits {
     };
   }
 
-  /// [change] added to the draft: the one command drag, form and keys share.
-  static Future<String?> plan(WidgetRef ref, String workspaceId, PlanChange change) async {
+  /// [change] added to the draft: the one command drag, form and keys share. A class on a room held for somebody else
+  /// stays out. Null when it was added, else why not in words.
+  static Future<String?> plan(WidgetRef ref, AppLocalizations l10n, String workspaceId, PlanChange change) async {
+    if ((await changesOnHeldRooms(ref, workspaceId, [change])).isNotEmpty) return refusalWords(l10n, heldRoomRefusal);
     final outcome = await ref.read(sessionPlanCommandsProvider).plan(workspaceId, change);
     ref.invalidate(sessionPlanDraftProvider(workspaceId));
-    return outcome.refusal == null ? null : 'refused';
+    return outcome.refusal == null ? null : refusalWords(l10n, outcome.refusal);
   }
 
   static Future<void> _planAndSay(BuildContext context, WidgetRef ref, String workspaceId, PlanChange change) async {
-    final outcome = await ref.read(sessionPlanCommandsProvider).plan(workspaceId, change);
-    ref.invalidate(sessionPlanDraftProvider(workspaceId));
-    if (outcome.refusal case final refusal? when context.mounted) {
-      AppSnack.error(context, refusalWords(context.l10n, refusal));
-    }
+    final refused = await plan(ref, context.l10n, workspaceId, change);
+    if (refused != null && context.mounted) AppSnack.error(context, refused);
   }
 
-  /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]).
-  static Future<void> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
+  /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]); true when
+  /// it went into the draft.
+  static Future<bool> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
     final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider), dayStartMinute: timetableDayStart(ref));
     if (at?.minute case final minute?) draft.startMinute = minute;
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;
+    draft.validUntil = at?.until;
     final fields = FormControllers({'entryDuration': '', 'entryCapacity': ''});
     final format = businessClockFormatOf(context);
     final first = weekStartOf(format);
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed) (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
-    await showScopedFormSheet(
+    return showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
         title: l10n.sessionPlannerNew,
@@ -139,10 +141,7 @@ abstract final class PlannerEdits {
         submitKey: const ValueKey('planner-entry-add'),
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
-        onSubmit: () async {
-          final refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
-          return refused ? l10n.sessionSaveFailed : null;
-        },
+        onSubmit: () => plan(ref, l10n, workspaceId, EntryPlanned(draft.build(fields))),
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
         ],
@@ -217,8 +216,9 @@ abstract final class PlannerEdits {
   }
 }
 
-/// Where a new class was clicked: its day, its hour and its room or practitioner.
-typedef NewClassAt = ({DateTime day, int minute, String? roomId, String? practitionerId});
+/// Where a new class was clicked: its day, its hour and its room or practitioner; [until] its last day, null for a weekly
+/// class without an end.
+typedef NewClassAt = ({DateTime day, int minute, String? roomId, String? practitionerId, DateTime? until});
 
 /// What a week's edits read: its days, its rooms and practitioners, its columns, and the wall time of an instant.
 typedef PlannerWeek = ({
@@ -256,6 +256,7 @@ class PlannerEditor {
         minute: week.minuteOf(at),
         roomId: week.source == PlanColumnSource.rooms ? column.id : null,
         practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
+        until: null,
       ));
 
   /// [session] dropped on [day] at [at] in [column]: its date moved (or only restaffed when it keeps its time).
@@ -293,8 +294,7 @@ class PlannerEditor {
         onSubmit: () async {
           final change = form.change(session);
           if (change == null) return null;
-          final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
-          return refused != null ? l10n.sessionSaveFailed : null;
+          return PlannerEdits.plan(ref, l10n, workspaceId, form.planned(session, entry, change));
         },
         builder: (context, refresh) => [
           if (place != null && canReserve)
