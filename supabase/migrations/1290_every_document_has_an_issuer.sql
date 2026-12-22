@@ -53,8 +53,9 @@ comment on column public.book_periods.issuer_missing is
 
 -- ── the site that stands for the business itself ───────────────────────────────────────────────────────────────────
 -- Gives a business its default site and answers that site's id; a business that has one keeps it, so it may be asked
--- any number of times. The oldest site in the business's own country becomes it, and hands its address and its numbers
--- to the business where the business has none. A business without such a site gets a new one with its name and country.
+-- any number of times. The oldest site in the business's own country and under its own numbers becomes it, and hands its
+-- address and its numbers to the business where the business has none. A business without such a site gets a new one
+-- with its name and country.
 create or replace function public.ensure_default_site(p_workspace_id uuid)
 returns uuid language plpgsql security definer set search_path = public as $fn$
 declare
@@ -73,10 +74,15 @@ begin
   v_country := case when public.country_known(v_ws.country_code, 'postal') then v_ws.country_code else '' end;
 
   -- Documents of the default site carry the business's country, so a site abroad cannot become it: its documents would
-  -- change their country and their tax with it.
+  -- change their country and their tax with it. Nor can one whose own numbers are not the business's: its documents
+  -- would name another company from here on.
   select * into v_site from public.sites s
    where s.workspace_id = p_workspace_id
      and (btrim(s.country_code) = '' or upper(btrim(s.country_code)) = v_ws.country_code)
+     and (btrim(coalesce(v_ws.legal_id, '')) = ''
+          or replace(s.legal_id, ' ', '') in ('', replace(v_ws.legal_id, ' ', '')))
+     and (btrim(coalesce(v_ws.vat_id, '')) = ''
+          or upper(replace(s.vat_id, ' ', '')) in ('', upper(replace(v_ws.vat_id, ' ', ''))))
    order by s.created_at, s.sort_order, s.id limit 1;
   if v_site.id is null then
     insert into public.sites (workspace_id, name, country_code, is_default)

@@ -203,7 +203,9 @@ insert into public.sites (id, workspace_id, name, street, postal_code, city, cou
   (pg_temp.u(401), pg_temp.u(103), 'Moulin', '3 rue du Moulin', '34200', 'Sète', '', '111', 'FR111', '2025-02-01'),
   (pg_temp.u(402), pg_temp.u(103), 'Annexe', '9 quai Nord', '34110', 'Frontignan', 'FR', '', '', '2025-06-01'),
   (pg_temp.u(403), pg_temp.u(104), 'Lieu', '1 place Haute', '75001', 'Paris', 'FR', '', '', '2025-02-01'),
-  (pg_temp.u(404), pg_temp.u(105), 'Kehl', 'Hauptstrasse 1', '77694', 'Kehl', 'DE', '', '', '2025-02-01');
+  (pg_temp.u(404), pg_temp.u(105), 'Kehl', 'Hauptstrasse 1', '77694', 'Kehl', 'DE', '', '', '2025-02-01'),
+  (pg_temp.u(405), pg_temp.u(105), 'Filiale', '2 rue Neuve', '67000', 'Strasbourg', 'FR', '444', '', '2025-03-01');
+update public.workspaces set legal_id = '333' where id = pg_temp.u(105);
 update public.workspaces set street = '12 rue Basse', postal_code = '59000', city = 'Lille', legal_id = '222'
  where id = pg_temp.u(104);
 insert into public.suppliers (workspace_id, supplier_number, name, status) values (pg_temp.u(103), '1', 'Fournitures SA', 'active');
@@ -242,8 +244,8 @@ select is((select (w.street, w.postal_code, w.city, w.legal_id, w.vat_id)::text 
   '("3 rue du Moulin",34200,Sète,111,FR111)', 'its address and numbers go to a business that has none');
 select is((select (w.street, w.postal_code, w.city, w.legal_id)::text from public.workspaces w where w.id = pg_temp.u(104)),
   '("12 rue Basse",59000,Lille,222)', 'a business with an address keeps its own');
-select is(pg_temp.sites(pg_temp.u(105)), 'Kehl:DE Frontalier:FR*',
-  'a site abroad does not stand for the business: it keeps its country and the business gets its own');
+select is(pg_temp.sites(pg_temp.u(105)), 'Kehl:DE Filiale:FR Frontalier:FR*',
+  'a site abroad, or one with another company''s number, does not stand for the business, which gets its own');
 
 -- ── the journal of a business of before ──
 select is(pg_temp.entries(pg_temp.books(pg_temp.u(103), '2026-04-01', '2026-04-30')),
