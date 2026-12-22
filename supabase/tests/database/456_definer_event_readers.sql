@@ -8,9 +8,9 @@
 -- its signature. The list is closed: a new reader fails until it applies the
 -- rule or is listed; an entry that no longer exists, no longer reads events,
 -- or now applies the rule fails too. test/lint/definer_event_readers_test.dart
--- checks each listed signature against the effective contract.
+-- checks each listed signature against the effective contract, and holds the list's length.
 begin;
-select plan(7);
+select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
@@ -160,7 +160,6 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 47, 'the list holds 47 reasoned exceptions');
 
 select * from finish();
 rollback;
