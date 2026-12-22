@@ -1,4 +1,4 @@
 # restates invoice_essentials_missing (1217, patched since) from its snapshot
 # (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every patch; against it the only
 # change is the question about VAT before the first invoice. pgTAP 150 runs it.
-invoice_essentials_missing@1301
+invoice_essentials_missing@1303

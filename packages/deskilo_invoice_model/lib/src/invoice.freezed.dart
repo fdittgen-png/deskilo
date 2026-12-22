@@ -1235,8 +1235,7 @@ mixin _$InvoiceParty {
 /// German VAT id, 'EM' an e-mail address).
  String get endpointScheme;/// #2358 — BT-39 / BT-54, the country subdivision: the ISO 3166-2
 /// county a CIUS-RO address must name ('RO-B'), the Italian province.
- String get subdivision;/// BG-11 — who answers for the seller's VAT in the country it sells in;
-/// null when it has nobody. Seller only.
+ String get subdivision;/// BG-11 — who answers for the seller's VAT abroad; null: nobody.
  TaxRepresentative? get taxRepresentative;
 /// Create a copy of InvoiceParty
 /// with the given fields replaced by the non-null parameter values.
@@ -1507,8 +1506,7 @@ class _InvoiceParty implements InvoiceParty {
 /// #2358 — BT-39 / BT-54, the country subdivision: the ISO 3166-2
 /// county a CIUS-RO address must name ('RO-B'), the Italian province.
 @override@JsonKey() final  String subdivision;
-/// BG-11 — who answers for the seller's VAT in the country it sells in;
-/// null when it has nobody. Seller only.
+/// BG-11 — who answers for the seller's VAT abroad; null: nobody.
 @override final  TaxRepresentative? taxRepresentative;
 
 /// Create a copy of InvoiceParty
