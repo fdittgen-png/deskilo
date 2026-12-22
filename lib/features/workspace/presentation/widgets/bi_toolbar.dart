@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
@@ -133,7 +134,7 @@ class BiToolbar extends StatelessWidget {
   }
 
   Future<void> _chooseCards(BuildContext context) async {
-    final chosen = await showDialog<({List<String> cards, bool standard})>(
+    final chosen = await showAppDialog<({List<String> cards, bool standard})>(
       context: context,
       builder: (_) => _CardsDialog(
         modules: modules,
