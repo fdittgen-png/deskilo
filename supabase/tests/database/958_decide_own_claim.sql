@@ -303,6 +303,11 @@ select pg_temp.setting('purchase.single_approval_below_units', 1000);
 select is(pg_temp.measured(pg_temp.pay(1000)), 'done, DKX11, done', 'a claim: below the amount, foreign with the same number, foreign and alone');
 select is(pg_temp.measured(pg_temp.reverse(current_setting('t.p')::jsonb ->> 'allocation_id')), 'done, DKX11, done', 'the reversal of its payment');
 select is(pg_temp.measured(pg_temp.offset_by('t.i9')), 'done, DKX11, done', 'its offset');
+-- a foreign document is approved only with its rate, which is not what this case is about
+select pg_temp.business_in('USD');
+select public.purchase_exchange_rate_write(pg_temp.ws(), current_setting('t.c3')::uuid, pg_temp.me(), jsonb_build_object('rate', '1.1', 'rate_date', '2026-05-01',
+  'source', (select code from public.exchange_rate_sources where active order by sort_order limit 1)));
+select pg_temp.business_in('EUR');
 select is(pg_temp.measured(pg_temp.apply(current_setting('t.c3'))), 'done, DKX11, done', 'a credit note');
 select is(pg_temp.measured(pg_temp.pay_bill(current_setting('t.o1'), 1000)), 'DKX11, DKX11, done',
   'the payment the business wants another person to record: no amount lifts it, being alone does');

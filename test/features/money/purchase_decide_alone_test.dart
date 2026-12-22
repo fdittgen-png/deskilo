@@ -211,7 +211,7 @@ void main() {
           'ws',
           ReimbursementCommand(
             obligationId: 'c', amountCents: 5000, revision: 1, requestId: 'q', paidOn: DateTime(2026, 11, 2),
-            method: PaymentMethod.cash, reference: '',
+            method: PaymentMethod.cash,
           ),
         );
         return null;
