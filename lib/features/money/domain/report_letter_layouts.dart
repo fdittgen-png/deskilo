@@ -421,9 +421,8 @@ $_quotePaymentClauses
     <text>{{ issued_by }}</text>''';
 
 /// #4623 — the body of an order confirmation: its reference, the day it was taken, the day it is wanted by and the day
-/// it ships, the
-/// customer's own reference and the quote it came from, the discount on the order, the lines, the net, the VAT per rate, the total, the notes, the
-/// payment clauses of the terms it names and the regards.
+/// it ships, the customer's own reference and the quote it came from, the discount on the order, the lines, the net, the
+/// VAT per rate, the total, the notes, the payment clauses of the terms it names and the regards.
 String _orderBody(LetterStrings s, String title, String linesTable) =>
     '''
     <text style="heading">$title {{ number }}</text>

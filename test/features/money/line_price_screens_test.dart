@@ -349,7 +349,7 @@ void main() {
     late List<LinePriceQuestion> asked;
 
     setUp(() {
-      document = (memberId: 'c-1', onDate: DateTime(2026, 11, 21), currency: null);
+      document = (memberId: 'c-1', onDate: DateTime(2026, 11, 21), currency: null, discount: null);
       open = [];
       asked = [];
       pricing = LinePricing(
@@ -375,10 +375,10 @@ void main() {
       final lines = [form(_less.price), form(LinePrice.manual), form(_less.price, id: 'accepted')];
       pricing.documentChanged(lines);
       expect(asked, isEmpty, reason: 'nothing changed');
-      document = (memberId: 'c-2', onDate: document.onDate, currency: null);
+      document = (memberId: 'c-2', onDate: document.onDate, currency: null, discount: null);
       pricing.documentChanged(lines);
       expect([for (final q in asked) q.memberId], ['c-2']);
-      document = (memberId: 'c-2', onDate: DateTime(2026, 12), currency: 'USD');
+      document = (memberId: 'c-2', onDate: DateTime(2026, 12), currency: 'USD', discount: null);
       pricing.documentChanged(lines);
       expect((asked.last.onDate, asked.last.currency), (DateTime(2026, 12), 'USD'));
       expect(asked, hasLength(2));
@@ -405,7 +405,7 @@ void main() {
       open[2].complete(_list);
       await taken;
       expect((num.parse(line.price.text), line.sellsAccepted), (52, false));
-      document = (memberId: 'c-2', onDate: document.onDate, currency: null);
+      document = (memberId: 'c-2', onDate: document.onDate, currency: null, discount: null);
       pricing.documentChanged([line]);
       expect(asked, hasLength(4), reason: 'it follows the document again');
     });

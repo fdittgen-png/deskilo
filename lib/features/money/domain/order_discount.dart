@@ -4,6 +4,7 @@
 // makes of each line's price is the server's to say.
 import 'package:meta/meta.dart';
 
+import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 
 /// The setting that holds the largest discount an order may have.
