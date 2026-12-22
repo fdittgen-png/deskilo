@@ -8,16 +8,25 @@ CREATE OR REPLACE FUNCTION public.customer_order_payment(o customer_orders)
 AS $function$
   select coalesce((
     select jsonb_build_object(
-             'state', case when x.open_minor <= 0 then 'paid' when x.paid_minor = 0 then 'unpaid' else 'partly' end,
+             'state', case when x.voided then 'void'
+                           when x.credited > 0 and x.owed <= 0 then 'credited'
+                           when x.open_minor <= 0 then 'paid' when x.paid_minor = 0 then 'unpaid' else 'partly' end,
              'invoice_id', x.invoice_id, 'paid_minor', x.paid_minor, 'open_minor', greatest(x.open_minor, 0))
-      from (select v.id as invoice_id, p.paid as paid_minor,
-                   case when m.status = 'confirmed' and (m.resolution <> 'under_accepted' or m.writeoff_at is not null)
-                        then 0 else v.total_cents - p.paid end as open_minor
+      from (select v.id as invoice_id, v.voided_at is not null as voided, c.credited, w.owed, p.paid as paid_minor,
+                   case when v.voided_at is not null
+                             or (m.status = 'confirmed' and (m.resolution <> 'under_accepted' or m.writeoff_at is not null))
+                        then 0 else w.owed - p.paid end as open_minor
               from public.customer_order_invoicings i
               join public.invoices v on v.id = i.invoice_id
               left join public.invoice_matches m on m.invoice_id = v.id
-              -- an overpayment pays the invoice, no more
-              cross join lateral (select case when m.status = 'confirmed' then least(m.paid_cents, v.total_cents)::bigint
+              -- a credit note's total is negative; one that was itself cancelled credits nothing
+              cross join lateral (select coalesce(-sum(n.total_cents), 0)::bigint as credited from public.invoices n
+                                   where n.workspace_id = v.workspace_id and n.credit_of_invoice_id = v.id
+                                     and n.voided_at is null) c
+              cross join lateral (select v.total_cents - c.credited as owed) w
+              -- an overpayment pays what is owed, no more
+              cross join lateral (select case when v.voided_at is null and m.status = 'confirmed'
+                                              then greatest(least(m.paid_cents, w.owed), 0)::bigint
                                               else 0::bigint end as paid) p
              where i.order_id = o.id) x),
     jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0));

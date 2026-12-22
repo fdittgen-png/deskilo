@@ -18,6 +18,7 @@ import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
+import 'document_vat_lines.dart';
 import 'quote_decision_sheet.dart';
 import 'quote_text.dart';
 
@@ -65,6 +66,7 @@ class QuoteSummaryCard extends StatelessWidget {
               quoteStatusChip(l10n, quote, key: const ValueKey('quote-status')),
             ],
           ),
+          if (shown?.totals case final totals?) DocumentVatLines(totals: totals),
           if (shown != null) ...[
             Text(
               l10n.quoteValidUntil(quoteDate(context, shown.validUntil)),

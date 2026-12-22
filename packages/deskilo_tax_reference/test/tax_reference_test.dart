@@ -54,4 +54,14 @@ void main() {
     expect(set.depositIsArrhes('GB'), isFalse, reason: 'no row: an ordinary deposit');
     expect(set.depositIsArrhes('ES'), isFalse, reason: 'a row that says no');
   });
+
+  test('a withdrawal period keeps its days and who confirmed them and when', () {
+    const value = {'days': 14, 'dated_class_excepted': true, 'confirmed_by': 'A. Lawyer', 'confirmed_on': '2026-12-01'};
+    final set = TaxReferenceSet.parse([
+      {'domain': 'withdrawal_period', 'country': 'ZZ', 'key': 'online_pass', 'valid_from': '2026-01-01', 'valid_to': null,
+        'value': value, 'source': 'test', 'confirmed': true},
+    ]);
+    expect(set.rows.single.value, isA<WithdrawalPeriodValue>());
+    expect(set.rows.single.value.toJson(), value);
+  });
 }

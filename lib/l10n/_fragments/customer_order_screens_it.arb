@@ -84,5 +84,49 @@
   "orderEventInvoiced": "Fatturato con il n. {number}",
   "orderEventCancelled": "Annullato",
   "orderEventOther": "Modificato",
-  "orderEventWhenWho": "{when} · {who}"
+  "orderHistoryEarlier": "Mostra precedenti",
+  "orderEventWhenWho": "{when} · {who}",
+  "documentVatRateLine": "IVA {rate}: {amount}",
+  "@documentVatRateLine": {
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the VAT, arrives formatted"
+      }
+    }
+  },
+  "documentNoVatLine": "Senza IVA: {reason}",
+  "@documentNoVatLine": {
+    "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "documentNoVatNotSubject": "l'azienda non è soggetta all'IVA",
+  "@documentNoVatNotSubject": {
+    "description": "reason in documentNoVatLine: the business is not subject to VAT"
+  },
+  "documentNoVatReverseCharge": "inversione contabile, l'imposta è a carico del cliente",
+  "@documentNoVatReverseCharge": {
+    "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatExport": "il cliente è fuori dall'UE",
+  "@documentNoVatExport": {
+    "description": "reason in documentNoVatLine: the customer is outside the EU"
+  },
+  "documentNoVatExempt": "la vendita è esente",
+  "@documentNoVatExempt": {
+    "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
+  },
+  "documentNoVatZeroRate": "l'aliquota è dello 0 %",
+  "@documentNoVatZeroRate": {
+    "description": "reason in documentNoVatLine: the rate is zero"
+  }
 }

@@ -56,5 +56,20 @@
   },
   "permCountStock": "Contare il magazzino alla cieca",
   "permConfigureTill": "Organizzare le casse",
-  "permOverrideTillPrice": "Modificare un prezzo alla cassa"
+  "permOverrideTillPrice": "Modificare un prezzo alla cassa",
+  "refusalStockShortAt": "{place}: {have} presenti, {asked} richiesti. Non è stato spostato nulla.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  }
 }

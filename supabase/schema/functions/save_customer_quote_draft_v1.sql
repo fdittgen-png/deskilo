@@ -58,7 +58,18 @@ begin
   if v_wanted < v_on then
     raise exception 'the day wanted is before the quote''s date' using errcode = 'DKQ06', detail = 'requested_on';
   end if;
+  if v_wanted > public.document_day_latest(v_on) then
+    raise exception 'the day wanted is too far from the quote''s date' using errcode = 'DKQ06', detail = 'requested_on';
+  end if;
   v_lines := public.document_lines_dated(p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb), v_wanted, v_on);
+  -- a line's own day has the same limit, and each line past it is named
+  select array_agg('line_' || i || '_requested_on' order by i) into v_chk
+    from jsonb_array_elements(v_lines) with ordinality t(e, i)
+   where public.document_day(e ->> 'requested_on') > public.document_day_latest(v_on);
+  if cardinality(v_chk) > 0 then
+    raise exception 'a line is wanted too far from the quote''s date' using errcode = 'DKQ06',
+      detail = array_to_string(v_chk, ',');
+  end if;
   -- every line that is not a typed price takes the configured one on the quote's date
   v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb),
                                           v_on, null, null, null);

@@ -38,17 +38,19 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
       );
 
   @override
-  Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
-    final rows = await _asRefusal(
+  Future<OrderHistoryPage> history(
+    String workspaceId,
+    String orderId, {
+    int limit = orderHistoryPageSize,
+    Map<String, Object?>? before,
+  }) async => OrderHistoryPage.fromJson(
+    await _asRefusal(
       () => _client.rpc<Object?>(
         'customer_order_history_v1',
-        params: {'p_workspace_id': workspaceId, 'p_order_id': orderId},
+        params: {'p_workspace_id': workspaceId, 'p_order_id': orderId, 'p_limit': limit, 'p_before': ?before},
       ),
-    );
-    // an answer that is no list is a shape the app does not read: said as a failure, never as "nothing happened"
-    if (rows is! List) throw FormatException('customer_order_history_v1 answered no list: $rows');
-    return [for (final row in rows) OrderEvent.fromJson(row)];
-  }
+    ),
+  );
 
   @override
   Future<CustomerOrder> orderById(String workspaceId, String orderId) async => CustomerOrder.fromJson(

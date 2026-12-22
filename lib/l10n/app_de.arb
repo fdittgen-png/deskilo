@@ -4477,6 +4477,7 @@
   "bootFailedTitle": "DesKilo konnte nicht starten",
   "bootSlowBody": "Es wird weiter versucht. Wenn nichts passiert, schließen Sie die App und öffnen Sie sie erneut.",
   "bootSlowTitle": "Der Start dauert länger als üblich",
+  "boughtPassesTitle": "Online gekaufte Karten",
   "brandColorRefused": "Die Farbe {color} wurde nicht übernommen: {pair} wäre unlesbar.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -7297,9 +7298,52 @@
   "documentLanguageHint": "Erinnerungen, Dokumente und Push-Nachrichten werden in dieser Sprache verfasst. Sobald Sie eine wählen, ändert ein Wechsel der App-Sprache sie nicht mehr.",
   "documentLanguageTitle": "Sprache von Schreiben und Benachrichtigungen",
   "documentLineIncomplete": "Zeile {number} ist nicht vollständig",
+  "documentNoVatExempt": "Der Umsatz ist steuerbefreit",
+  "@documentNoVatExempt": {
+    "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
+  },
+  "documentNoVatExport": "Der Kunde ist außerhalb der EU",
+  "@documentNoVatExport": {
+    "description": "reason in documentNoVatLine: the customer is outside the EU"
+  },
+  "documentNoVatLine": "Keine MwSt.: {reason}",
+  "@documentNoVatLine": {
+    "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "documentNoVatNotSubject": "Das Unternehmen ist nicht umsatzsteuerpflichtig",
+  "@documentNoVatNotSubject": {
+    "description": "reason in documentNoVatLine: the business is not subject to VAT"
+  },
+  "documentNoVatReverseCharge": "Reverse Charge, die Steuer schuldet der Kunde",
+  "@documentNoVatReverseCharge": {
+    "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatZeroRate": "Der Satz beträgt 0 %",
+  "@documentNoVatZeroRate": {
+    "description": "reason in documentNoVatLine: the rate is zero"
+  },
   "documentTermsCustomer": "Bedingungen des Kunden",
   "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.",
   "documentTermsLabel": "Zahlungsbedingungen",
+  "documentVatRateLine": "MwSt. {rate}: {amount}",
+  "@documentVatRateLine": {
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the VAT, arrives formatted"
+      }
+    }
+  },
   "documentsAdd": "Dokument hinzufügen",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"
@@ -17997,6 +18041,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Frühere anzeigen",
   "orderHistoryTitle": "Verlauf",
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderInvoice": "Diesen Auftrag berechnen",
@@ -18049,6 +18094,7 @@
   "orderPaymentMethodLine": "Zahlungsart: {method}",
   "orderPaymentMethodNone": "Keine",
   "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
+  "orderPaymentVoid": "Rechnung storniert",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
@@ -21498,6 +21544,21 @@
   "@refusalStockReturnSource": {
     "description": "#4172 refusal"
   },
+  "refusalStockShortAt": "{place}: {have} vorhanden, {asked} verlangt. Nichts wurde bewegt.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  },
   "refusalStockStale": "Jemand anderes hat dies geändert, seit Sie es geöffnet haben. Lesen Sie es erneut und nehmen Sie Ihre Änderung noch einmal vor.",
   "refusalStockTagBound": "Dieses Etikett ist bereits einem anderen Artikel, Ort oder Stück zugeordnet. Geben Sie es dort zuerst frei.",
   "refusalStockTagRetiredLately": "Dieses Etikett wurde erst kürzlich freigegeben und kann noch nicht erneut zugeordnet werden. Die Wartezeit ist eine Einstellung des Betriebs.",
@@ -21526,6 +21587,8 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "Der letzte Tag, hier eine Mitteilung zu diesem Kauf zu senden, ist vorbei.",
+  "refusalWithdrawEnded": "Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.",
   "regionalClock": "Uhr",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -30163,6 +30226,8 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Bestätigt von",
+  "taxRefConfirmedOn": "Bestätigt am (JJJJ-MM-TT)",
   "taxRefCouldNotSave": "Die Version konnte nicht gespeichert werden",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -30176,6 +30241,7 @@
     "description": "#2479 tax reference: Field: ISO currency code."
   },
   "taxRefCustomerLanguage": "Eine Rechnung darf in der Sprache ihres Kunden sein",
+  "taxRefDatedClassExcepted": "Ein einzelner Kurs an einem festen Termin ist ausgenommen",
   "taxRefDomainAccountMap": "Exportkonten und -schlüssel",
   "@taxRefDomainAccountMap": {
     "description": "#2481 tax reference: Tab: the accounts and tax codes accounting exports propose."
@@ -30245,6 +30311,7 @@
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
   },
+  "taxRefDomainWithdrawalPeriod": "Widerrufsfrist, online gekaufte Karten",
   "taxRefDuty": "Pflicht",
   "@taxRefDuty": {
     "description": "#2479 tax reference: Field: the e-invoicing duty."
@@ -30466,6 +30533,8 @@
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
   },
+  "taxRefWithdrawalDays": "Tage nach dem Kauf",
+  "taxRefWithdrawalNoName": "Nennen Sie, wer es bestätigt hat",
   "taxRefYears": "Jahre der Aufbewahrung",
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
@@ -33314,6 +33383,49 @@
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",
+  "withdrawAction": "Diesen Kauf widerrufen",
+  "withdrawBeforeDated": "Damit bezahlen Sie einen einzelnen Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden. Den Kurs können Sie wie oben beschrieben absagen.",
+  "withdrawBeforeNone": "Für diesen Kauf ist hier keine Widerrufsfrist hinterlegt. Sie können nach dem Kauf trotzdem eine Mitteilung senden; der Betrieb entscheidet darüber.",
+  "withdrawBeforeOpen": "Wenn Sie es sich anders überlegen, können Sie hier bis {date} eine Mitteilung senden. Was Sie nicht genutzt haben, wird dann gutgeschrieben.",
+  "withdrawByHand": "Vom Betrieb geklärt: {note}",
+  "withdrawConfirmDecided": "Der Betrieb liest Ihre Mitteilung und entscheidet. Bis dahin bleibt Ihre Karte unverändert.",
+  "withdrawConfirmEnds": "Ihre Karte endet, sobald Sie die Mitteilung senden.",
+  "withdrawConfirmUpcoming": "{count, plural, one{Ein gebuchter Kurs, den diese Karte bezahlt, wird abgesagt.} other{{count} gebuchte Kurse, die diese Karte bezahlt, werden abgesagt.}}",
+  "withdrawConfirmUsed": "Besuchte, versäumte oder zu spät abgesagte Kurse bleiben nach den Regeln des Betriebs genutzt. Der Rest wird gutgeschrieben.",
+  "withdrawCreditOpen": "Noch offen: Der Betrieb klärt die Gutschrift.",
+  "withdrawCredited": "{amount} gutgeschrieben, Gutschrift {number}.",
+  "withdrawDated": "Ein einzelner Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden.",
+  "withdrawDeclined": "Vom Betrieb abgelehnt: {note}",
+  "withdrawGivenBack": "{count, plural, one{Ein gebuchter Kurs wurde abgesagt und zurückgegeben.} other{{count} gebuchte Kurse wurden abgesagt und zurückgegeben.}}",
+  "withdrawKept": "Der Betrieb hat den Betrag als Ihr Guthaben behalten.",
+  "withdrawNoPeriod": "Hier ist keine Widerrufsfrist hinterlegt. Über eine Mitteilung entscheidet der Betrieb.",
+  "withdrawNotSent": "Ihre Mitteilung konnte nicht gesendet werden. Versuchen Sie es erneut.",
+  "withdrawNothingDue": "Alle Kurse wurden genutzt, daher wird nichts gutgeschrieben.",
+  "withdrawOver": "Eine Widerrufsmitteilung konnte hier bis {date} gesendet werden.",
+  "withdrawReasonCredited": "Zur Rechnung gibt es schon eine Gutschrift. Prüfen Sie den Rest und markieren Sie dies als geklärt.",
+  "withdrawReasonFailed": "Die Gutschrift konnte nicht ausgestellt werden. Versuchen Sie es erneut oder klären Sie es selbst.",
+  "withdrawReasonMembership": "Die Mitgliedschaft wurde genutzt. Legen Sie den Betrag fest, stellen Sie die Gutschrift zur Rechnung aus und markieren Sie dies als geklärt.",
+  "withdrawReceived": "Widerrufsmitteilung eingegangen am {date} um {time}: {pass}, Rechnung {number}.",
+  "withdrawReceivedTitle": "Mitteilung eingegangen",
+  "withdrawRefundOpen": "Noch offen: Der Betrieb rechnet den gutgeschriebenen Betrag ab.",
+  "withdrawRefunded": "Der Betrieb hat den Betrag als erstattet vermerkt.",
+  "withdrawReleased": "Der unbezahlte Platz wurde freigegeben.",
+  "withdrawSend": "Mitteilung senden",
+  "withdrawStatement": "Nachricht: {text}",
+  "withdrawToDecide": "Noch offen: Der Betrieb entscheidet über die Mitteilung.",
+  "withdrawUntil": "Eine Widerrufsmitteilung kann hier bis {date} gesendet werden.",
+  "withdrawUsed": "{count, plural, one{Ein Kurs bleibt genutzt.} other{{count} Kurse bleiben genutzt.}}",
+  "withdrawWords": "Ihre Nachricht (optional)",
+  "withdrawalAccept": "Annehmen",
+  "withdrawalByHand": "Als geklärt markieren",
+  "withdrawalDecline": "Ablehnen",
+  "withdrawalNeedsIssuer": "Eine Mitteilung annehmen oder die Gutschrift erneut versuchen entscheidet, wer Rechnungen ausstellt.",
+  "withdrawalNotUpdated": "Die Mitteilung konnte nicht aktualisiert werden. Versuchen Sie es erneut.",
+  "withdrawalNote": "Was die Person liest",
+  "withdrawalRetry": "Gutschrift erneut versuchen",
+  "withdrawalUpdated": "Mitteilung aktualisiert.",
+  "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
+  "withdrawalsTitle": "Widerrufsmitteilungen",
   "wizardBack": "Zurück",
   "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",

@@ -3,9 +3,10 @@
 -- nothing out; a delivery does, for part of a line and then the rest, the same request answering the same delivery and
 -- never more than is left (DKJ03). A quote's goods delivered before it is invoiced are not taken out again by the invoice,
 -- and voiding that invoice brings back what its quote's delivery took. With the feature off a delivery is refused (DKJ01).
+-- A line short of stock is refused with the item, the place, what is there and what is asked, and nothing moves.
 -- Stock is read as the movements leave it: what MAIN holds is the signed sum of the moves through it. Rolled back.
 begin;
-select plan(18);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00045610' || lpad(n::text, 4, '0'))::uuid;
@@ -170,6 +171,44 @@ select is(pg_temp.moves(), '5 moves|receipt,return_in,sale,sale,sale|MAIN 3',
 -- ── stock as the movements leave it ──
 select is(pg_temp.main_by_moves(), (select trim_scale(sum(quantity))::text from public.stock_balances
   where item_id = pg_temp.u(401) and location_id = pg_temp.loc('MAIN')), 'what MAIN holds is the signed sum of its moves');
+
+-- ── a short stock says where and how much ──
+update public.stock_locations set name = 'Main store' where id = pg_temp.loc('MAIN');
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values
+  (pg_temp.u(402), pg_temp.u(101), 'Bowls', 1000, true, 'piece', 'none', true),
+  (pg_temp.u(403), pg_temp.u(101), 'Plates', 1000, true, 'piece', 'none', true),
+  (pg_temp.u(404), pg_temp.u(101), 'Teas', 1000, true, 'piece', 'lot', true);
+select ok(pg_temp.run_as(1, format('select public.stock_move_v1(%L, %L, %L::jsonb, %L)::text', pg_temp.u(101), pg_temp.u(951),
+  jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(403), 'quantity', '4', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN'))),
+  'receipt')) like '{%', 'fixture: 4 plates at the main store, no bowl and no tea');
+-- delivers every line of an accepted quote of [p_lines] whole, under request r; a shortage as item|place|have|asked
+create function pg_temp.short(p_lines jsonb, r int) returns text language plpgsql as $f$
+declare v_q uuid; v_a text; d jsonb;
+begin
+  v_a := pg_temp.save(p_lines);
+  if v_a not like '{%' then return 'save ' || v_a; end if;
+  v_q := (v_a::jsonb ->> 'quote_id')::uuid;
+  perform pg_temp.run_as(1, format('select public.send_customer_quote_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_q));
+  perform pg_temp.run_as(1, format($s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', %L, 'email', 'mail')::text$s$,
+    pg_temp.u(101), v_q, pg_temp.today()));
+  v_a := pg_temp.run_as(1, format('select public.deliver_goods_v1(%L, %L, %L, %L::jsonb, %L)::text', pg_temp.u(101), 'quote', v_q,
+    (select jsonb_agg(jsonb_build_object('line_id', l ->> 'line_id', 'quantity', l ->> 'quantity'))
+       from public.customer_quote_revisions rv, jsonb_array_elements(rv.lines) l where rv.quote_id = v_q), pg_temp.u(r)));
+  if v_a not like 'ERR DKG03 {%' then return v_a; end if;
+  d := substr(v_a, 11)::jsonb;
+  return concat_ws('|', d ->> 'item', d ->> 'place', d ->> 'have', d ->> 'asked');
+end $f$;
+select is(pg_temp.short(jsonb_build_array(pg_temp.goods(pg_temp.u(402)) || '{"quantity": "12"}'), 961),
+  'Bowls|Main store|0|12', 'none there: the refusal names the item, the place, none and the 12 asked');
+select is(pg_temp.short(jsonb_build_array(pg_temp.goods(pg_temp.u(403)) || '{"quantity": "12"}'), 962),
+  'Plates|Main store|4|12', 'some there: 4 of the 12 asked');
+select is(pg_temp.short(jsonb_build_array(pg_temp.goods(pg_temp.u(403)) || '{"quantity": "3"}',
+                                          pg_temp.goods(pg_temp.u(403)) || '{"quantity": "3"}'), 963),
+  'Plates|Main store|4|6', 'two lines short together are told as one shortage: 4 there, 6 asked');
+select is(pg_temp.short(jsonb_build_array(pg_temp.goods(pg_temp.u(404)) || '{"quantity": "2"}'), 964),
+  'Teas|Main store|0|2', 'an item kept by lot says the same');
+select is((select trim_scale(sum(quantity))::text from public.stock_balances
+            where item_id = pg_temp.u(403) and location_id = pg_temp.loc('MAIN')), '4', 'and nothing was moved');
 
 select * from finish();
 rollback;

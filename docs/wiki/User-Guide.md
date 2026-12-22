@@ -3464,13 +3464,13 @@ Choose **New order**, pick the customer, set **Ordered on** and, when the custom
 
 A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted. Every line keeps the price it was confirmed at, also when you change its quantity, its day or its text. Only a new line, or one whose item, variant or unit you change, takes the configured price of the day. To give a kept line the price of the day, choose **Use the configured price** under its price.
 
-**Where it stands.** The list and the order say where each order stands: **Open** (not confirmed yet), **Confirmed**, **Invoiced** or **Cancelled**. A confirmed order whose amendment is not confirmed yet reads **Confirmed · change open**: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when.
+**Where it stands.** The list and the order say where each order stands: **Open** (not confirmed yet), **Confirmed**, **Invoiced** or **Cancelled**. A confirmed order whose amendment is not confirmed yet reads **Confirmed · change open**: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown.
 
 **What kind it is.** An order is a **Sales order**, a **Return order**, a **Project order** or a **Retail order**; choose it under **Order type** in the editor. An order made from a quote, and every order taken before the kinds existed, is a sales order. The kind can change until the order is confirmed for the first time, then it is fixed, also when you amend the order. A **return order** names, under **Order returned**, a confirmed or invoiced order of the same customer, and takes back only lines of that order, no more than was delivered and not returned yet by another return order; a cancelled return order frees what it held. For now a return order is a document: you confirm, print and cancel it, but no goods are delivered on it and it is not invoiced. A **project order** names one of your projects and is offered only while the project book is available (standalone invoicing on). A **retail order** is taken at the counter for later. All kinds share the order numbers. The list filters by kind with the picker above it, and the order and its printed title name the kind ("Return order" and its number).
 
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
-**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. Before the invoice nothing is shown, and the method is not carried to the invoice.
+**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown, and the method is not carried to the invoice.
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
@@ -5080,6 +5080,27 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.withdrawal -->
+### Withdraw from a pass bought online
+
+**Audience:** Member · Administrator · Owner
+
+Send a notice that you withdraw from a pass or a membership you bought online, and read what came of it.
+
+**Steps**
+
+1. Before you buy, the purchase dialog says until when a notice can be sent here for the pass, that no period is recorded, or that one class on a fixed date is left out.
+2. Open **Classes**, then **What I hold**, or the class directory in **Me** if you are not a member. **Passes bought online** lists your passes.
+3. Tap **Withdraw from this purchase**, read what is cancelled, add a message if you like, and tap **Send notice**.
+4. The dialog shows when the notice was received, what went back and what is still open. The same text stays under **Passes bought online**.
+
+**Good to know**
+
+- Booked classes still to come that the pass pays for are cancelled. Classes you attended, missed or cancelled too late stay used, under the business’s rules.
+- What was not used is credited with a credit note. The app moves no money: the business says whether it was refunded or kept as your credit.
+- Where no period is recorded, your notice is kept and your pass stays as it is until the business decides.
+- For the business: open notices stand on **Payments to match**, and each one on its invoice. Whoever manages the billing settles them; accepting a notice or trying its credit again also needs the right to issue invoices.
 
 <!-- anchor: user.sessions.notices -->
 ### Notices I get

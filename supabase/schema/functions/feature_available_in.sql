@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.feature_available_in(p_country text, p_key tex
  SET search_path TO 'public'
 AS $function$
 declare
-  v_countries jsonb := public.feature_registry() -> p_key -> 'countries';
+  v_countries jsonb := (select to_jsonb(e.countries) from public.feature_registry_entries e where e.feature_key = p_key);
   v_code text := upper(btrim(coalesce(p_country, '')));
 begin
   -- No list, or no known country: nothing is restricted.
