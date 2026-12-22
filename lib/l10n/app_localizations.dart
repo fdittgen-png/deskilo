@@ -12748,6 +12748,12 @@ abstract class AppLocalizations {
   /// **'Starting is taking longer than usual'**
   String get bootSlowTitle;
 
+  /// Withdrawing from a pass bought online: boughtPassesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Passes bought online'**
+  String get boughtPassesTitle;
+
   /// #1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable
   ///
   /// In en, this message translates to:
@@ -17610,6 +17616,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Reminder shared for {number}} other{{count} reminders shared for {number}}}'**
   String customerStoryReminders(int count, String number);
+
+  /// the billing customer record: the button that links the customer to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Link to a supplier'**
+  String get customerSupplierLink;
+
+  /// the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'You owe this supplier: {amount}'**
+  String customerSupplierOwed(String amount);
+
+  /// the billing customer record: the title of the choice of supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Which supplier is this customer?'**
+  String get customerSupplierPickTitle;
+
+  /// the billing customer record: asks whether the customer is also a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Is this customer also one of your suppliers?'**
+  String get customerSupplierQuestion;
+
+  /// the billing customer record: why a supplier is offered first
+  ///
+  /// In en, this message translates to:
+  /// **'Same name as the customer'**
+  String get customerSupplierSuggested;
 
   /// Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with.
   ///
@@ -22653,7 +22689,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The platform accepted the test document: this workspace issues invoices.'**
+  /// **'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.'**
   String get einvoiceTestAccepted;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22683,7 +22719,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
+  /// **'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
   String get einvoiceTestIntro;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22749,7 +22785,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'Open issuing with a test document'**
+  /// **'Try the platform with a test document'**
   String get einvoiceTestTitle;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -39180,7 +39216,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.'**
+  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.'**
   String get journeyHowConfirmationMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -39452,6 +39488,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment matched — awaiting the validators\' decision'**
   String get journeyValidatorsMatch;
+
+  /// the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of {amount} was recorded — awaiting the validators\' confirmation'**
+  String journeyValidatorsPayment(String amount);
 
   /// Shown as a text in invoice journey view (money).
   ///
@@ -48968,6 +49010,120 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
+  /// National e-invoicing channel: nationalChannelsAuthorised
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: recorded. Live invoices are issued.'**
+  String get nationalChannelsAuthorised;
+
+  /// National e-invoicing channel: nationalChannelsChanged
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.'**
+  String get nationalChannelsChanged;
+
+  /// National e-invoicing channel: nationalChannelsDay
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the authorisation'**
+  String get nationalChannelsDay;
+
+  /// National e-invoicing channel: nationalChannelsDayNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the day, today or earlier.'**
+  String get nationalChannelsDayNeeded;
+
+  /// National e-invoicing channel: nationalChannelsEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No business of this installation is connected to a national channel.'**
+  String get nationalChannelsEmpty;
+
+  /// National e-invoicing channel: nationalChannelsEvidence
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {reference}, {day}'**
+  String nationalChannelsEvidence(String reference, String day);
+
+  /// National e-invoicing channel: nationalChannelsFormIntro
+  ///
+  /// In en, this message translates to:
+  /// **'For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.'**
+  String nationalChannelsFormIntro(String name, String taxNumbers);
+
+  /// National e-invoicing channel: nationalChannelsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.'**
+  String get nationalChannelsIntro;
+
+  /// National e-invoicing channel: nationalChannelsKeptOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.'**
+  String get nationalChannelsKeptOpen;
+
+  /// National e-invoicing channel: nationalChannelsNotSaved
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded.'**
+  String get nationalChannelsNotSaved;
+
+  /// National e-invoicing channel: nationalChannelsNotTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: none accepted with the present settings.'**
+  String get nationalChannelsNotTested;
+
+  /// National e-invoicing channel: nationalChannelsRecord
+  ///
+  /// In en, this message translates to:
+  /// **'Record the authorisation'**
+  String get nationalChannelsRecord;
+
+  /// National e-invoicing channel: nationalChannelsReference
+  ///
+  /// In en, this message translates to:
+  /// **'Reference of the authorisation'**
+  String get nationalChannelsReference;
+
+  /// National e-invoicing channel: nationalChannelsReferenceHelper
+  ///
+  /// In en, this message translates to:
+  /// **'The number or file reference the authority gave. Never a password or a key.'**
+  String get nationalChannelsReferenceHelper;
+
+  /// National e-invoicing channel: nationalChannelsReferenceNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference.'**
+  String get nationalChannelsReferenceNeeded;
+
+  /// National e-invoicing channel: nationalChannelsRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.'**
+  String get nationalChannelsRefused;
+
+  /// National e-invoicing channel: nationalChannelsTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: accepted by the platform.'**
+  String get nationalChannelsTested;
+
+  /// National e-invoicing channel: nationalChannelsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'National e-invoicing channels'**
+  String get nationalChannelsTitle;
+
+  /// National e-invoicing channel: nationalChannelsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.'**
+  String get nationalChannelsWaiting;
+
   /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
@@ -49976,11 +50132,41 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// at the top of the form that records a payment received before the order is invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  String get orderAdvanceHint;
+
+  /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded in advance, awaiting confirmation'**
+  String orderAdvancePending(String amount);
+
+  /// on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received in advance: a credit on the customer\'s account'**
+  String orderAdvanceReceived(String amount);
+
+  /// the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
+  String orderAdvanceTooHigh(String amount);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
   /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
   String get orderAmountsOnConfirm;
+
+  /// the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {amount} to this invoice'**
+  String orderAssignAdvance(String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -61385,6 +61571,18 @@ abstract class AppLocalizations {
   /// **'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.'**
   String get refusalVatReturn;
 
+  /// Withdrawing from a pass bought online: refusalWithdrawClosed
+  ///
+  /// In en, this message translates to:
+  /// **'The last day to send a notice for this purchase here is over.'**
+  String get refusalWithdrawClosed;
+
+  /// Withdrawing from a pass bought online: refusalWithdrawEnded
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase ended unpaid: there is nothing to withdraw from.'**
+  String get refusalWithdrawEnded;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -61472,7 +61670,7 @@ abstract class AppLocalizations {
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -72425,7 +72623,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowEinvoicingChannel
   ///
   /// In en, this message translates to:
-  /// **'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.'**
+  /// **'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.'**
   String get setupGrowEinvoicingChannel;
 
   /// #2875 setup grow steps: setupGrowEinvoicingIncomplete
@@ -81742,6 +81940,12 @@ abstract class AppLocalizations {
   /// **'Someone changed this link meanwhile; it is shown again as it is now.'**
   String get supplierPartyChanged;
 
+  /// the choice of whom a supplier is: the row is a billing customer, not a member
+  ///
+  /// In en, this message translates to:
+  /// **'Billing customer'**
+  String get supplierPartyCustomerTag;
+
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
@@ -81751,8 +81955,14 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'This supplier or member is no longer here.'**
+  /// **'This supplier, member or customer is no longer here.'**
   String get supplierPartyGone;
+
+  /// the supplier record: the billing customer it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a billing customer: {name}'**
+  String supplierPartyIsCustomer(String name);
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
@@ -81763,7 +81973,7 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Link to a member'**
+  /// **'Link to a member or customer'**
   String get supplierPartyLink;
 
   /// #3855/#4690 the supplier record: the member it also is
@@ -81781,19 +81991,19 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Linking a supplier to a member needs the purchases and billing customers rights.'**
+  /// **'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.'**
   String get supplierPartyNotAllowed;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Which member is this supplier?'**
+  /// **'Which member or billing customer is this supplier?'**
   String get supplierPartyPickTitle;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Is this supplier also one of your members?'**
+  /// **'Is this supplier also one of your members or billing customers?'**
   String get supplierPartyQuestion;
 
   /// #3855/#4690 the supplier record: the member it also is
@@ -84952,6 +85162,18 @@ abstract class AppLocalizations {
   /// **'Confirmed'**
   String get taxRefConfirmed;
 
+  /// Withdrawing from a pass bought online: taxRefConfirmedBy
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by'**
+  String get taxRefConfirmedBy;
+
+  /// Withdrawing from a pass bought online: taxRefConfirmedOn
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed on (YYYY-MM-DD)'**
+  String get taxRefConfirmedOn;
+
   /// #2477 tax reference: Snackbar: the server refused the version.
   ///
   /// In en, this message translates to:
@@ -84975,6 +85197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An invoice may be in its customer\'s language'**
   String get taxRefCustomerLanguage;
+
+  /// Withdrawing from a pass bought online: taxRefDatedClassExcepted
+  ///
+  /// In en, this message translates to:
+  /// **'One class on a fixed date is left out'**
+  String get taxRefDatedClassExcepted;
 
   /// #2481 tax reference: Tab: the accounts and tax codes accounting exports propose.
   ///
@@ -85101,6 +85329,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT id patterns'**
   String get taxRefDomainVatIdPattern;
+
+  /// Withdrawing from a pass bought online: taxRefDomainWithdrawalPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal period, passes bought online'**
+  String get taxRefDomainWithdrawalPeriod;
 
   /// #2479 tax reference: Field: the e-invoicing duty.
   ///
@@ -85509,6 +85743,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason for withdrawing this planned version'**
   String get taxRefWithdrawReason;
+
+  /// Withdrawing from a pass bought online: taxRefWithdrawalDays
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the purchase'**
+  String get taxRefWithdrawalDays;
+
+  /// Withdrawing from a pass bought online: taxRefWithdrawalNoName
+  ///
+  /// In en, this message translates to:
+  /// **'Name who confirmed it'**
+  String get taxRefWithdrawalNoName;
 
   /// #2571 retention: taxRefYears
   ///
@@ -93081,6 +93327,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place} — {app}'**
   String windowTitleNoBusiness(String place, String app);
+
+  /// Withdrawing from a pass bought online: withdrawAction
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from this purchase'**
+  String get withdrawAction;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeDated
+  ///
+  /// In en, this message translates to:
+  /// **'This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.'**
+  String get withdrawBeforeDated;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeNone
+  ///
+  /// In en, this message translates to:
+  /// **'No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.'**
+  String get withdrawBeforeNone;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeOpen
+  ///
+  /// In en, this message translates to:
+  /// **'If you change your mind, you can send a notice here until {date}. What you have not used is then credited.'**
+  String withdrawBeforeOpen(String date);
+
+  /// Withdrawing from a pass bought online: withdrawByHand
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by the business: {note}'**
+  String withdrawByHand(String note);
+
+  /// Withdrawing from a pass bought online: withdrawConfirmDecided
+  ///
+  /// In en, this message translates to:
+  /// **'The business reads your notice and decides. Until then your pass stays as it is.'**
+  String get withdrawConfirmDecided;
+
+  /// Withdrawing from a pass bought online: withdrawConfirmEnds
+  ///
+  /// In en, this message translates to:
+  /// **'Your pass ends as soon as you send the notice.'**
+  String get withdrawConfirmEnds;
+
+  /// Withdrawing from a pass bought online: withdrawConfirmUpcoming
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}'**
+  String withdrawConfirmUpcoming(int count);
+
+  /// Withdrawing from a pass bought online: withdrawConfirmUsed
+  ///
+  /// In en, this message translates to:
+  /// **'Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.'**
+  String get withdrawConfirmUsed;
+
+  /// Withdrawing from a pass bought online: withdrawCreditOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the credit is settled by the business.'**
+  String get withdrawCreditOpen;
+
+  /// Withdrawing from a pass bought online: withdrawCredited; amount arrives formatted, number is the credit note's reference
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} credited, credit note {number}.'**
+  String withdrawCredited(String amount, String number);
+
+  /// Withdrawing from a pass bought online: withdrawDated
+  ///
+  /// In en, this message translates to:
+  /// **'One class on a fixed date: no withdrawal notice can be sent here for it.'**
+  String get withdrawDated;
+
+  /// Withdrawing from a pass bought online: withdrawDeclined
+  ///
+  /// In en, this message translates to:
+  /// **'Declined by the business: {note}'**
+  String withdrawDeclined(String note);
+
+  /// Withdrawing from a pass bought online: withdrawGivenBack
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}'**
+  String withdrawGivenBack(int count);
+
+  /// Withdrawing from a pass bought online: withdrawKept
+  ///
+  /// In en, this message translates to:
+  /// **'The business kept the money as your credit.'**
+  String get withdrawKept;
+
+  /// Withdrawing from a pass bought online: withdrawNoPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'No withdrawal period is recorded here. The business decides on a notice you send.'**
+  String get withdrawNoPeriod;
+
+  /// Withdrawing from a pass bought online: withdrawNotSent
+  ///
+  /// In en, this message translates to:
+  /// **'Your notice could not be sent. Try again.'**
+  String get withdrawNotSent;
+
+  /// Withdrawing from a pass bought online: withdrawNothingDue
+  ///
+  /// In en, this message translates to:
+  /// **'Every class was used, so nothing is credited.'**
+  String get withdrawNothingDue;
+
+  /// Withdrawing from a pass bought online: withdrawOver
+  ///
+  /// In en, this message translates to:
+  /// **'A withdrawal notice could be sent here until {date}.'**
+  String withdrawOver(String date);
+
+  /// Withdrawing from a pass bought online: withdrawReasonCredited
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice already has a credit note. Check what is left, then mark this as settled.'**
+  String get withdrawReasonCredited;
+
+  /// Withdrawing from a pass bought online: withdrawReasonFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note could not be issued. Try again, or settle it yourself.'**
+  String get withdrawReasonFailed;
+
+  /// Withdrawing from a pass bought online: withdrawReasonMembership
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.'**
+  String get withdrawReasonMembership;
+
+  /// Withdrawing from a pass bought online: withdrawReceived; date and time arrive formatted, number is the invoice's reference
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal notice received on {date} at {time}: {pass}, invoice {number}.'**
+  String withdrawReceived(String date, String time, String pass, String number);
+
+  /// Withdrawing from a pass bought online: withdrawReceivedTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Notice received'**
+  String get withdrawReceivedTitle;
+
+  /// Withdrawing from a pass bought online: withdrawRefundOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the business settles the credited money.'**
+  String get withdrawRefundOpen;
+
+  /// Withdrawing from a pass bought online: withdrawRefunded
+  ///
+  /// In en, this message translates to:
+  /// **'The business marked the money as refunded.'**
+  String get withdrawRefunded;
+
+  /// Withdrawing from a pass bought online: withdrawReleased
+  ///
+  /// In en, this message translates to:
+  /// **'The unpaid place was let go.'**
+  String get withdrawReleased;
+
+  /// Withdrawing from a pass bought online: withdrawSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send notice'**
+  String get withdrawSend;
+
+  /// Withdrawing from a pass bought online: withdrawStatement
+  ///
+  /// In en, this message translates to:
+  /// **'Message: {text}'**
+  String withdrawStatement(String text);
+
+  /// Withdrawing from a pass bought online: withdrawToDecide
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the business decides on the notice.'**
+  String get withdrawToDecide;
+
+  /// Withdrawing from a pass bought online: withdrawUntil
+  ///
+  /// In en, this message translates to:
+  /// **'A withdrawal notice can be sent here until {date}.'**
+  String withdrawUntil(String date);
+
+  /// Withdrawing from a pass bought online: withdrawUsed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One class stays used.} other{{count} classes stay used.}}'**
+  String withdrawUsed(int count);
+
+  /// Withdrawing from a pass bought online: withdrawWords
+  ///
+  /// In en, this message translates to:
+  /// **'Your message (optional)'**
+  String get withdrawWords;
+
+  /// Withdrawing from a pass bought online: withdrawalAccept
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get withdrawalAccept;
+
+  /// Withdrawing from a pass bought online: withdrawalByHand
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as settled'**
+  String get withdrawalByHand;
+
+  /// Withdrawing from a pass bought online: withdrawalDecline
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get withdrawalDecline;
+
+  /// Withdrawing from a pass bought online: withdrawalNeedsIssuer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting a notice or trying its credit again is decided by somebody who issues invoices.'**
+  String get withdrawalNeedsIssuer;
+
+  /// Withdrawing from a pass bought online: withdrawalNotUpdated
+  ///
+  /// In en, this message translates to:
+  /// **'The notice could not be updated. Try again.'**
+  String get withdrawalNotUpdated;
+
+  /// Withdrawing from a pass bought online: withdrawalNote
+  ///
+  /// In en, this message translates to:
+  /// **'What the person reads'**
+  String get withdrawalNote;
+
+  /// Withdrawing from a pass bought online: withdrawalRetry
+  ///
+  /// In en, this message translates to:
+  /// **'Try the credit again'**
+  String get withdrawalRetry;
+
+  /// Withdrawing from a pass bought online: withdrawalUpdated
+  ///
+  /// In en, this message translates to:
+  /// **'Notice updated.'**
+  String get withdrawalUpdated;
+
+  /// Withdrawing from a pass bought online: withdrawalsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.'**
+  String get withdrawalsIntro;
+
+  /// Withdrawing from a pass bought online: withdrawalsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal notices'**
+  String get withdrawalsTitle;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

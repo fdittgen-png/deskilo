@@ -23,6 +23,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../providers/session_holding_providers.dart';
+import 'bought_passes_card.dart';
 import 'session_product_words.dart';
 import 'widgets/session_setup_grid.dart';
 
@@ -65,6 +66,8 @@ class SessionHoldingsScreen extends ConsumerWidget {
                     ),
                     data: (holdings) => _Holdings(holdings: holdings, today: today),
                   ),
+                  const FormGap(),
+                  BoughtPassesCard(workspace: workspaceId),
                 ],
               ),
             ),

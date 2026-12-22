@@ -81,6 +81,9 @@ InvoiceJourney? _journey(
   final invoices = watch
       ? ref.watch(invoicesProvider).value
       : ref.read(invoicesProvider).value;
+  final withoutLogin = watch
+      ? ref.watch(_membersWithoutLoginProvider)
+      : ref.read(_membersWithoutLoginProvider);
   // #3742 — no journey on the default rules: none until the business's own
   // are read.
   if (rules == null) return null;
@@ -91,13 +94,27 @@ InvoiceJourney? _journey(
     rules: rules,
     at: (now: now, today: dayOf(now)),
     facts: withCredits(
-      journeyFactsOf(invoice, match, events ?? const []),
+      journeyFactsOf(
+        invoice,
+        match,
+        events ?? const [],
+        memberHasLogin: !withoutLogin.contains(invoice.memberId),
+      ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
     ),
     replacedByNumber: replacedByNumber,
   );
 }
+
+/// The members without a login, customers included: nobody can wait for them
+/// to confirm a payment. One who is not read counts as having a login.
+final _membersWithoutLoginProvider = Provider.autoDispose<Set<String>>(
+  (ref) => {
+    for (final m in ref.watch(workspaceMembersProvider).value ?? const []) // empty-ok: until the members are read, the customer is named as before
+      if (m.isManaged) m.id,
+  },
+);
 
 String invoiceStepLabel(AppLocalizations l10n, InvoiceStep step) =>
     switch (step) {
@@ -271,6 +288,7 @@ String invoiceMoveText(
     InvoiceMove.memberConfirmsPayment => issuer
         ? (l10n.journeyIssuerMemberConfirms(name, recorded))
         : (l10n.journeyMemberConfirms(recorded)),
+    InvoiceMove.validatorsConfirmPayment => l10n.journeyValidatorsPayment(recorded),
     InvoiceMove.issuerMatchesPayment => issuer
         ? (l10n.journeyIssuerMatches(registered))
         : (l10n.journeyMemberRegistered(registered)),
@@ -384,8 +402,14 @@ final invoiceEventFactsProvider =
     Provider.autoDispose<InvoiceEventFacts Function(Invoice, InvoiceMatch?)>(
       (ref) {
         final events = ref.watch(eventsProvider).value ?? const []; // empty-ok: a failed read is the source `declarations`, whose figures and actions the invoicing screens withhold
+        final withoutLogin = ref.watch(_membersWithoutLoginProvider);
         return (invoice, match) => (
-          journey: journeyFactsOf(invoice, match, events),
+          journey: journeyFactsOf(
+            invoice,
+            match,
+            events,
+            memberHasLogin: !withoutLogin.contains(invoice.memberId),
+          ),
           declaration: declarationOf(invoice, events),
         );
       },

@@ -8513,6 +8513,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bootSlowTitle => 'Der Start dauert länger als üblich';
 
   @override
+  String get boughtPassesTitle => 'Online gekaufte Karten';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'Die Farbe $color wurde nicht übernommen: $pair wäre unlesbar.';
   }
@@ -11694,6 +11697,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Mit Lieferant verknüpfen';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'Sie schulden diesem Lieferanten: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Welcher Lieferant ist dieser Kunde?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Ist dieser Kunde auch einer Ihrer Lieferanten?';
+
+  @override
+  String get customerSupplierSuggested => 'Gleicher Name wie der Kunde';
+
+  @override
   String get dashboardTrendDown => 'Gesunken';
 
   @override
@@ -14817,7 +14838,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'Die Plattform hat das Testdokument angenommen: Dieser Bereich stellt Rechnungen aus.';
+      'Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14836,7 +14857,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'Die nationale Plattform muss ein Dokument dieses Bereichs annehmen, bevor er hier Rechnungen ausstellt. Senden Sie ihr ein Testdokument: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
+      'Senden Sie der nationalen Plattform ein Testdokument, um die Verbindung zu prüfen: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.';
 
   @override
   String get einvoiceTestMember => 'Mitglied, dessen Proforma gesendet wird';
@@ -14877,8 +14898,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Testdokument gesendet. Fragen Sie die Plattform in einigen Minuten nach ihrem Urteil.';
 
   @override
-  String get einvoiceTestTitle =>
-      'Die Ausstellung mit einem Testdokument öffnen';
+  String get einvoiceTestTitle => 'Die Plattform mit einem Testdokument prüfen';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -25476,7 +25496,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse.';
+      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25674,6 +25694,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Zahlung zugeordnet — Entscheidung der Prüfer steht aus';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Eine Zahlung von $amount wurde erfasst — sie wartet auf die Bestätigung der Prüfer';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31619,6 +31644,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myVisitsTitle => 'Meine Besuche';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Produktivzulassung: erfasst. Echte Rechnungen werden ausgestellt.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Produktivzulassung: nicht mehr gültig. Die Verbindung hat sich seit der Erfassung geändert; der Betreiber der Installation erfasst sie neu.';
+
+  @override
+  String get nationalChannelsDay => 'Tag der Zulassung';
+
+  @override
+  String get nationalChannelsDayNeeded =>
+      'Geben Sie den Tag ein, heute oder früher.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'Kein Betrieb dieser Installation ist mit einem nationalen Kanal verbunden.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Referenz $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'Für $name ($taxNumbers) und die aktuelle Verbindung. Eine neue Verbindung oder andere Steuernummern brauchen eine neue Erfassung.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Wo das Gesetz jede Rechnung über eine nationale Plattform leitet, stellt ein Betrieb echte Rechnungen aus, sobald Sie seine Produktivzulassung erfassen. Ein von der Plattform angenommener Test öffnet die echte Ausstellung nicht.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Produktivzulassung: fehlt. Rechnungen werden wie bisher ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
+  String get nationalChannelsNotSaved => 'Die Zulassung wurde nicht erfasst.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: mit den aktuellen Einstellungen noch keiner angenommen.';
+
+  @override
+  String get nationalChannelsRecord => 'Zulassung erfassen';
+
+  @override
+  String get nationalChannelsReference => 'Referenz der Zulassung';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'Die Nummer oder das Aktenzeichen der Behörde. Nie ein Passwort oder ein Schlüssel.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Geben Sie die Referenz ein.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'Die Zulassung wurde nicht erfasst: Der Aussteller oder seine Verbindung hat sich geändert, oder die Referenz oder der Tag ist ungültig. Öffnen Sie die Liste erneut.';
+
+  @override
+  String get nationalChannelsTested => 'Test: von der Plattform angenommen.';
+
+  @override
+  String get nationalChannelsTitle => 'Nationale E-Rechnungskanäle';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Produktivzulassung: fehlt. Es wird keine echte Rechnung ausgestellt, bis der Betreiber der Installation sie erfasst.';
+
+  @override
   String get navBookClass => 'Kurs buchen';
 
   @override
@@ -32192,8 +32288,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAdvanceHint =>
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount im Voraus erfasst, wartet auf Bestätigung';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount im Voraus erhalten: ein Guthaben auf dem Konto des Kunden';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Die Zahlungen eines Auftrags übersteigen nie seine Summe. $amount können noch erfasst werden.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return '$amount dieser Rechnung zuordnen';
+  }
 
   @override
   String get orderCancelAction => 'Auftrag stornieren';
@@ -39564,6 +39684,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'Der letzte Tag, hier eine Mitteilung zu diesem Kauf zu senden, ist vorbei.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
   String get regionalClock => 'Uhr';
 
   @override
@@ -39611,7 +39739,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -46812,7 +46940,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt Rechnungen aus, sobald die Plattform ein Dokument dieses Bereichs angenommen hat.';
+      'Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt echte Rechnungen aus, sobald der Betreiber der Installation die Produktivzulassung erfasst hat.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {
@@ -52649,12 +52777,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.';
 
   @override
+  String get supplierPartyCustomerTag => 'Rechnungskunde';
+
+  @override
   String get supplierPartyFailed =>
       'Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.';
 
   @override
   String get supplierPartyGone =>
-      'Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.';
+      'Dieser Lieferant, dieses Mitglied oder dieser Kunde ist nicht mehr hier.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Auch Rechnungskunde: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -52662,7 +52798,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Mit Mitglied verknüpfen';
+  String get supplierPartyLink => 'Mit Mitglied oder Kunde verknüpfen';
 
   @override
   String get supplierPartyNoMember =>
@@ -52674,14 +52810,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.';
+      'Einen Lieferanten mit einem Mitglied oder Rechnungskunden zu verknüpfen, braucht die Rechte für Einkauf und Rechnungskunden.';
 
   @override
-  String get supplierPartyPickTitle => 'Welches Mitglied ist dieser Lieferant?';
+  String get supplierPartyPickTitle =>
+      'Welches Mitglied oder welcher Rechnungskunde ist dieser Lieferant?';
 
   @override
   String get supplierPartyQuestion =>
-      'Ist dieser Lieferant auch eines Ihrer Mitglieder?';
+      'Ist dieser Lieferant auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden?';
 
   @override
   String get supplierPartySuggested => 'Gleicher Name wie der Lieferant';
@@ -54544,6 +54681,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefConfirmed => 'Bestätigt';
 
   @override
+  String get taxRefConfirmedBy => 'Bestätigt von';
+
+  @override
+  String get taxRefConfirmedOn => 'Bestätigt am (JJJJ-MM-TT)';
+
+  @override
   String get taxRefCouldNotSave =>
       'Die Version konnte nicht gespeichert werden';
 
@@ -54556,6 +54699,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Eine Rechnung darf in der Sprache ihres Kunden sein';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Ein einzelner Kurs an einem festen Termin ist ausgenommen';
 
   @override
   String get taxRefDomainAccountMap => 'Exportkonten und -schlüssel';
@@ -54619,6 +54766,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'USt-IdNr.-Muster';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Widerrufsfrist, online gekaufte Karten';
 
   @override
   String get taxRefDuty => 'Pflicht';
@@ -54854,6 +55005,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Grund für das Zurückziehen dieser geplanten Version';
+
+  @override
+  String get taxRefWithdrawalDays => 'Tage nach dem Kauf';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Nennen Sie, wer es bestätigt hat';
 
   @override
   String get taxRefYears => 'Jahre der Aufbewahrung';
@@ -59762,6 +59919,200 @@ class AppLocalizationsDe extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Diesen Kauf widerrufen';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Damit bezahlen Sie einen einzelnen Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden. Den Kurs können Sie wie oben beschrieben absagen.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Für diesen Kauf ist hier keine Widerrufsfrist hinterlegt. Sie können nach dem Kauf trotzdem eine Mitteilung senden; der Betrieb entscheidet darüber.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Wenn Sie es sich anders überlegen, können Sie hier bis $date eine Mitteilung senden. Was Sie nicht genutzt haben, wird dann gutgeschrieben.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Vom Betrieb geklärt: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'Der Betrieb liest Ihre Mitteilung und entscheidet. Bis dahin bleibt Ihre Karte unverändert.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Ihre Karte endet, sobald Sie die Mitteilung senden.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gebuchte Kurse, die diese Karte bezahlt, werden abgesagt.',
+      one: 'Ein gebuchter Kurs, den diese Karte bezahlt, wird abgesagt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Besuchte, versäumte oder zu spät abgesagte Kurse bleiben nach den Regeln des Betriebs genutzt. Der Rest wird gutgeschrieben.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Noch offen: Der Betrieb klärt die Gutschrift.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount gutgeschrieben, Gutschrift $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Ein einzelner Kurs an einem festen Termin: Dafür kann hier keine Widerrufsmitteilung gesendet werden.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Vom Betrieb abgelehnt: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gebuchte Kurse wurden abgesagt und zurückgegeben.',
+      one: 'Ein gebuchter Kurs wurde abgesagt und zurückgegeben.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept =>
+      'Der Betrieb hat den Betrag als Ihr Guthaben behalten.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Hier ist keine Widerrufsfrist hinterlegt. Über eine Mitteilung entscheidet der Betrieb.';
+
+  @override
+  String get withdrawNotSent =>
+      'Ihre Mitteilung konnte nicht gesendet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Alle Kurse wurden genutzt, daher wird nichts gutgeschrieben.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Eine Widerrufsmitteilung konnte hier bis $date gesendet werden.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'Zur Rechnung gibt es schon eine Gutschrift. Prüfen Sie den Rest und markieren Sie dies als geklärt.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'Die Gutschrift konnte nicht ausgestellt werden. Versuchen Sie es erneut oder klären Sie es selbst.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'Die Mitgliedschaft wurde genutzt. Legen Sie den Betrag fest, stellen Sie die Gutschrift zur Rechnung aus und markieren Sie dies als geklärt.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Widerrufsmitteilung eingegangen am $date um $time: $pass, Rechnung $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Mitteilung eingegangen';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Noch offen: Der Betrieb rechnet den gutgeschriebenen Betrag ab.';
+
+  @override
+  String get withdrawRefunded =>
+      'Der Betrieb hat den Betrag als erstattet vermerkt.';
+
+  @override
+  String get withdrawReleased => 'Der unbezahlte Platz wurde freigegeben.';
+
+  @override
+  String get withdrawSend => 'Mitteilung senden';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Nachricht: $text';
+  }
+
+  @override
+  String get withdrawToDecide =>
+      'Noch offen: Der Betrieb entscheidet über die Mitteilung.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Eine Widerrufsmitteilung kann hier bis $date gesendet werden.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kurse bleiben genutzt.',
+      one: 'Ein Kurs bleibt genutzt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Ihre Nachricht (optional)';
+
+  @override
+  String get withdrawalAccept => 'Annehmen';
+
+  @override
+  String get withdrawalByHand => 'Als geklärt markieren';
+
+  @override
+  String get withdrawalDecline => 'Ablehnen';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Eine Mitteilung annehmen oder die Gutschrift erneut versuchen entscheidet, wer Rechnungen ausstellt.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'Die Mitteilung konnte nicht aktualisiert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get withdrawalNote => 'Was die Person liest';
+
+  @override
+  String get withdrawalRetry => 'Gutschrift erneut versuchen';
+
+  @override
+  String get withdrawalUpdated => 'Mitteilung aktualisiert.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.';
+
+  @override
+  String get withdrawalsTitle => 'Widerrufsmitteilungen';
 
   @override
   String get wizardBack => 'Zurück';

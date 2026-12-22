@@ -3168,7 +3168,7 @@ Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
-Un fornitore che è anche uno dei suoi membri (un insegnante che le vende tappetini, un membro che ripara le sue sedie) può essere collegato a quel membro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro** e poi il membro; un membro con il nome del fornitore compare per primo. La scheda indica allora **Anche membro**, e la pagina del membro **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che il membro le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
 
 Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
 
@@ -3187,6 +3187,8 @@ Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **A
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
+
+Un cliente può essere anche uno dei suoi fornitori. Se lei può gestire acquisti e clienti fatturati, la sua scheda chiede **Questo cliente è anche uno dei suoi fornitori?**: scelga **Collega a un fornitore** e poi il fornitore; un fornitore con il nome del cliente compare per primo. La scheda indica allora **Anche fornitore** e ciò che lei deve a quel fornitore, una riga per valuta; non viene mai tolto da ciò che il cliente le deve. Scelga la riga per aprire il fornitore e torni indietro per ritrovare il cliente. Solo chi può aprire i fornitori vede tutto questo.
 
 ### Accesso con account per un cliente fatturato
 
@@ -3322,6 +3324,8 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 **La sua valuta.** Un ordine è nella valuta della vostra azienda: tutti i suoi prezzi sono in quella valuta, mostrata in **Valuta** nell'editor e sull'ordine. Una volta confermato l'ordine, la sua valuta è fissata, anche quando lo modificate. Una riga non ha una valuta propria. L'elenco mostra l'importo di ogni ordine nella sua valuta e somma solo importi di una stessa valuta: ordini confermati in due valute danno due totali, mai uno.
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla, e il metodo non passa alla fattura.
+
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Anche la pagina della fattura dell'ordine ha **Registra un pagamento**, con lo stesso metodo e ciò che resta aperto.
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine (%)**. Un preventivo non ha questo sconto.
 
@@ -4839,6 +4843,26 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
+
+### Recedere da un abbonamento acquistato online
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Invii un avviso di recesso per un abbonamento acquistato online e legga com’è andata.
+
+**Passaggi**
+
+1. Prima dell’acquisto, la finestra dice fino a quando si può inviare qui un avviso per l’abbonamento, che nessun periodo è registrato, o che una sola lezione a data fissa è esclusa.
+2. Apra **Lezioni** e **I miei carnet e abbonamenti**, oppure l’elenco delle lezioni in **Io** se non è membro. **Abbonamenti acquistati online** mostra i suoi abbonamenti.
+3. Tocchi **Recedere da questo acquisto**, legga che cosa viene annullato, aggiunga un messaggio se vuole e tocchi **Invia avviso**.
+4. La finestra mostra quando l’avviso è stato ricevuto, che cosa è stato restituito e che cosa resta aperto. Lo stesso testo resta in **Abbonamenti acquistati online**.
+
+**Da sapere**
+
+- Le lezioni prenotate future pagate dall’abbonamento vengono annullate. Le lezioni frequentate, mancate o annullate troppo tardi restano usate, secondo le regole dell’azienda.
+- Ciò che non è stato usato viene accreditato con una nota di credito. L’app non sposta denaro: l’azienda indica se la somma è stata rimborsata o tenuta come credito.
+- Se nessun periodo è registrato, il suo avviso viene conservato e l’abbonamento resta com’è finché l’azienda decide.
+- Per l’azienda: gli avvisi aperti si trovano nella schermata dei pagamenti da abbinare, e ciascuno sulla sua fattura. Li definisce chi gestisce la fatturazione; accettare un avviso o riprovare l’accredito richiede anche il diritto di emettere fatture.
 
 ### Avvisi che ricevo
 
@@ -7037,7 +7061,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Il token è conservato sul server e non viene mai più mostrato.
 - Il file valido è una fattura EN 16931. Se il Suo Paese richieda una piattaforma, e quale, lo confermi con il Suo commercialista.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
-- In Italia nessuna fattura viene emessa prima che la piattaforma nazionale (lo SdI) abbia accettato un documento dello spazio. **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, lo spazio emette; nuove credenziali o un'altra identità del venditore richiedono una nuova prova.
+- In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
 **Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
 
@@ -9955,7 +9979,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Da sapere**
 
-- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore.
+- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Un pagamento che registra per qualcuno senza account attende invece i suoi validatori.
 - I membri che non usano le notifiche push trovano comunque tutto sotto **Eventi**.
 - Alla prima visita di Prenota, la scheda **Primi passi** mostra ai proprietari che cosa manca ancora. I membri hanno i loro brevi suggerimenti. Veda [La scheda Primi passi e i suggerimenti](help:user.start.get-started).
 

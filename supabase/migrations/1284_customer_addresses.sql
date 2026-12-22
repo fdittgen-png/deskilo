@@ -326,7 +326,7 @@ begin
     $n$  delete from public.member_notes where from_member_id = v_me.id;
   perform public.customer_addresses_erase(p_workspace_id, v_me.id);$n$);
   if v_def is null then
-    raise exception '1282: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1284: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -348,11 +348,11 @@ begin
     $n$  perform public.customer_addresses_erase(p_workspace, p_member);
   delete from public.billing_parties where member_id = p_member;$n$);
   if v_def is null then
-    raise exception '1282: one_time_customer_release anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1284: one_time_customer_release anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1282);
+select public.set_deskilo_schema_version(1284);

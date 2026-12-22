@@ -3312,7 +3312,7 @@ Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance i
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
 
 A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
 
@@ -3332,6 +3332,8 @@ A customer added by mistake is never deleted: open it and choose **Archive**. Af
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
+
+A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
@@ -3474,6 +3476,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown, and the method is not carried to the invoice.
+
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
@@ -5087,6 +5091,27 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.withdrawal -->
+### Withdraw from a pass bought online
+
+**Audience:** Member · Administrator · Owner
+
+Send a notice that you withdraw from a pass or a membership you bought online, and read what came of it.
+
+**Steps**
+
+1. Before you buy, the purchase dialog says until when a notice can be sent here for the pass, that no period is recorded, or that one class on a fixed date is left out.
+2. Open **Classes**, then **What I hold**, or the class directory in **Me** if you are not a member. **Passes bought online** lists your passes.
+3. Tap **Withdraw from this purchase**, read what is cancelled, add a message if you like, and tap **Send notice**.
+4. The dialog shows when the notice was received, what went back and what is still open. The same text stays under **Passes bought online**.
+
+**Good to know**
+
+- Booked classes still to come that the pass pays for are cancelled. Classes you attended, missed or cancelled too late stay used, under the business’s rules.
+- What was not used is credited with a credit note. The app moves no money: the business says whether it was refunded or kept as your credit.
+- Where no period is recorded, your notice is kept and your pass stays as it is until the business decides.
+- For the business: open notices stand on **Payments to match**, and each one on its invoice. Whoever manages the billing settles them; accepting a notice or trying its credit again also needs the right to issue invoices.
 
 <!-- anchor: user.sessions.notices -->
 ### Notices I get
@@ -7404,7 +7429,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - The token is stored on the server and never shown again.
 - The valid file is an EN 16931 invoice. Whether your country requires a platform, and which, is something to confirm with your accountant.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](#what-the-app-issues-and-what-stays-with-your-accountant).
-- In Italy no invoice is issued before the national platform (the SdI) has accepted one of the workspace's documents. **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the workspace issues; new credentials or another seller identity ask for a new test.
+- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
 **See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Legal identity](#your-legal-identity)
 

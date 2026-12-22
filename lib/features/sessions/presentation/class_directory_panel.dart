@@ -32,6 +32,7 @@ import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
+import 'bought_passes_card.dart';
 import 'class_booked_dialog.dart';
 import 'class_buy_dialog.dart';
 import 'class_day_chips.dart';
@@ -281,6 +282,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
       key: ValueKey(offset),
       padding: AppSpacing.gutterAll,
       children: [
+        // the person's own directory is where someone who is no member finds what they bought
+        if (ws == null && offset == 0) const BoughtPassesCard(workspace: null),
         if (ws != null) ...[
           AppCommitSwitchRow(
             key: const ValueKey('workspace-public-classes'),

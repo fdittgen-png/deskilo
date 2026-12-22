@@ -31,9 +31,9 @@ const _sharedThenSeed = [
   'payments', 'settlement', // own rows, by run
   'restore', // the seed persists: after the two above
 ];
-/// The two-session steps of the races job, in order; the rows of the last one
-/// stay in its database.
-const _races = ['race', 'flags', 'purchase_decision_race', 'mcp_races'];
+/// The step of the races job; scripts/races_run.sh holds the list of what it
+/// starts, each on a copy of the database.
+const _races = ['race'];
 const _ownDatabases = ['lifecycle', 'archive'];
 
 YamlMap _yaml(String path) =>
@@ -227,8 +227,7 @@ void main() {
       expect(ids, isNot(contains(id)), reason: '$id runs in the races job');
     }
     final races = _raceJob().map((s) => '${s['id']}').toList();
-    expect(races.where(_races.contains), _races,
-        reason: 'the scripts whose rows stay run last');
+    expect(races.where(_races.contains), _races);
     final raceGate = _run(_raceJob().firstWhere((s) => s['name'] == 'Gate'));
     for (final id in _races) {
       expect(raceGate, contains('steps.$id.outcome'), reason: 'gate: $id');
@@ -272,6 +271,9 @@ void main() {
     final scripts = {
       for (final s in [for (final id in _databaseJobs) ..._job(id)])
         ...RegExp(r'scripts/[a-z_]+\.sh').allMatches(_run(s)).map((m) => m[0]!),
+      // Two of these may meet on one copy, so the rule holds for them too.
+      for (final l in File('scripts/races_run.sh').readAsLinesSync())
+        if (RegExp(r'^scripts/[a-z_]+\.sh$').hasMatch(l)) l,
     };
     expect(scripts, hasLength(greaterThanOrEqualTo(7)), reason: '$scripts');
     final dml = RegExp(r'^\s*(insert|update|delete|truncate)\s',

@@ -23,6 +23,10 @@ Set<String> _rowsIn(String markdown) => {
 String _relative(String path) =>
     path.startsWith('./') ? path.substring(2) : path;
 
+/// The inventory of this tree. Reading and classifying every test file takes
+/// seconds, so the tests below share one.
+final _entries = classify();
+
 void main() {
   test('the header paragraph is the stated invariant', () {
     expect(
@@ -41,8 +45,7 @@ void main() {
   });
 
   test('every test file is in the inventory, and nothing else is', () {
-    final entries = classify();
-    final listed = _rowsIn(render(entries));
+    final listed = _rowsIn(render(_entries));
     final actual = {for (final e in testFiles()) _relative(e.path)};
 
     expect(actual.difference(listed), isEmpty,
@@ -65,7 +68,7 @@ void main() {
   });
 
   test('every action is one the triage allows', () {
-    for (final e in classify()) {
+    for (final e in _entries) {
       expect(actions, contains(e.action), reason: e.path);
     }
   });
@@ -81,7 +84,7 @@ void main() {
   test('no test file needs refactoring: every one states its invariant '
       'and is deterministic', () {
     final needing = [
-      for (final e in classify())
+      for (final e in _entries)
         if (e.action == 'KEEP+REFACTOR') '${e.path}: ${e.invariant}',
     ]..sort();
     expect(
@@ -107,14 +110,14 @@ void main() {
   });
 
   test('reviewed dispositions name real files and survivors', () {
-    final files = {for (final e in classify()) e.path};
+    final files = {for (final e in _entries) e.path};
     expect(dispositionProblems(reviewedDispositions, files), isEmpty);
   });
 
   test('the recovery proof is conditional integration, run by its script',
       () {
-    final row = classify()
-        .singleWhere((e) => e.path == 'test/core/instance/local_recovery_test.dart');
+    final row = _entries.singleWhere(
+        (e) => e.path == 'test/core/instance/local_recovery_test.dart');
     expect(row.layer, 'integration');
     expect(row.execution, contains('DESKILO_RECOVERY_FIXTURE'));
     expect(row.execution, contains('scripts/recovery/application.py'));

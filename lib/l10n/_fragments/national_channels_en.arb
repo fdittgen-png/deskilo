@@ -1,0 +1,95 @@
+{
+  "@@locale": "en",
+  "nationalChannelsTitle": "National e-invoicing channels",
+  "@nationalChannelsTitle": {
+    "description": "National e-invoicing channel: nationalChannelsTitle"
+  },
+  "nationalChannelsIntro": "Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.",
+  "@nationalChannelsIntro": {
+    "description": "National e-invoicing channel: nationalChannelsIntro"
+  },
+  "nationalChannelsEmpty": "No business of this installation is connected to a national channel.",
+  "@nationalChannelsEmpty": {
+    "description": "National e-invoicing channel: nationalChannelsEmpty"
+  },
+  "nationalChannelsAuthorised": "Production authorisation: recorded. Live invoices are issued.",
+  "@nationalChannelsAuthorised": {
+    "description": "National e-invoicing channel: nationalChannelsAuthorised"
+  },
+  "nationalChannelsKeptOpen": "Production authorisation: missing. Invoices are issued as before until the installation's operator records it.",
+  "@nationalChannelsKeptOpen": {
+    "description": "National e-invoicing channel: nationalChannelsKeptOpen"
+  },
+  "nationalChannelsChanged": "Production authorisation: no longer valid. The connection changed since it was recorded; the installation's operator records it again.",
+  "@nationalChannelsChanged": {
+    "description": "National e-invoicing channel: nationalChannelsChanged"
+  },
+  "nationalChannelsWaiting": "Production authorisation: missing. No live invoice is issued until the installation's operator records it.",
+  "@nationalChannelsWaiting": {
+    "description": "National e-invoicing channel: nationalChannelsWaiting"
+  },
+  "nationalChannelsTested": "Test: accepted by the platform.",
+  "@nationalChannelsTested": {
+    "description": "National e-invoicing channel: nationalChannelsTested"
+  },
+  "nationalChannelsNotTested": "Test: none accepted with the present settings.",
+  "@nationalChannelsNotTested": {
+    "description": "National e-invoicing channel: nationalChannelsNotTested"
+  },
+  "nationalChannelsEvidence": "Reference {reference}, {day}",
+  "@nationalChannelsEvidence": {
+    "description": "National e-invoicing channel: nationalChannelsEvidence",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsRecord": "Record the authorisation",
+  "@nationalChannelsRecord": {
+    "description": "National e-invoicing channel: nationalChannelsRecord"
+  },
+  "nationalChannelsFormIntro": "For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.",
+  "@nationalChannelsFormIntro": {
+    "description": "National e-invoicing channel: nationalChannelsFormIntro",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "taxNumbers": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsReference": "Reference of the authorisation",
+  "@nationalChannelsReference": {
+    "description": "National e-invoicing channel: nationalChannelsReference"
+  },
+  "nationalChannelsReferenceHelper": "The number or file reference the authority gave. Never a password or a key.",
+  "@nationalChannelsReferenceHelper": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceHelper"
+  },
+  "nationalChannelsReferenceNeeded": "Enter the reference.",
+  "@nationalChannelsReferenceNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceNeeded"
+  },
+  "nationalChannelsDay": "Day of the authorisation",
+  "@nationalChannelsDay": {
+    "description": "National e-invoicing channel: nationalChannelsDay"
+  },
+  "nationalChannelsDayNeeded": "Enter the day, today or earlier.",
+  "@nationalChannelsDayNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsDayNeeded"
+  },
+  "nationalChannelsNotSaved": "The authorisation was not recorded.",
+  "@nationalChannelsNotSaved": {
+    "description": "National e-invoicing channel: nationalChannelsNotSaved"
+  },
+  "nationalChannelsRefused": "The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.",
+  "@nationalChannelsRefused": {
+    "description": "National e-invoicing channel: nationalChannelsRefused"
+  }
+}

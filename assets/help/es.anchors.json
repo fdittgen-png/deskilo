@@ -240,6 +240,7 @@
   "user.sessions.booking": "Clases",
   "user.sessions.requests": "Pedir unirse a una clase",
   "user.sessions.held": "Mis bonos y abonos",
+  "user.sessions.withdrawal": "Desistir de un bono comprado en línea",
   "user.sessions.notices": "Avisos que recibo",
   "user.sessions.appointments": "Reservar una cita",
   "user.members.client-records": "Llevar el expediente de un cliente",

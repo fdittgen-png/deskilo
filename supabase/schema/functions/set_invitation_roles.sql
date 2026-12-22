@@ -14,6 +14,14 @@ declare
   v_keys text[] := coalesce(p_role_keys, '{}'::text[]);
 begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
+  -- Who asks comes first: an active member of the business. The sentence is the one below, so the answer does not say
+  -- whether the invitation exists.
+  select m.id into v_me from public.members m
+   where m.workspace_id = p_workspace_id and m.user_id = auth.uid()
+     and m.status = 'active';
+  if v_me is null then
+    raise exception 'only the person who created an invitation sets its roles' using errcode = 'DKN01';
+  end if;
   select * into v_inv from public.invitations
    where workspace_id = p_workspace_id and code = upper(btrim(p_code));
   if v_inv.id is null or v_inv.created_by is distinct from auth.uid() then
@@ -25,9 +33,6 @@ begin
   if v_inv.is_admin or v_inv.member_id is not null then
     raise exception 'this invitation carries no roles';
   end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid()
-     and m.status = 'active';
   foreach v_key in array v_keys loop
     select * into v_role from public.workspace_roles r
      where r.workspace_id = p_workspace_id and r.key = v_key;

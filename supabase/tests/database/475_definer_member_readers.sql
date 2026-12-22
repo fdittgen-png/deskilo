@@ -26,6 +26,8 @@ insert into listed (sig, reason) values
    'who moved one order of the business, under the right to issue or to read finances (customer_orders_readable): members are read only to name the member who acted, whose id the order''s own rows already carry'),
   ('class_feed_v1(uuid,integer,uuid)',
    'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),
+  ('class_passes_v1(uuid)',
+   'the passes the caller bought online: members are read only for the caller''s own rows, beside the guest record keyed to their account (class_guest_keys); no other person''s purchase is returned'),
   ('class_reserve_v1(uuid,uuid,uuid)',
    'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
   ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
@@ -269,7 +271,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 84, 'the list holds 84 reasoned exceptions');
+select ok((select count(*) from listed) = 85, 'the list holds 85 reasoned exceptions');
 
 select * from finish();
 rollback;

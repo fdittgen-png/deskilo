@@ -8484,6 +8484,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bootSlowTitle => 'El inicio tarda más de lo habitual';
 
   @override
+  String get boughtPassesTitle => 'Bonos comprados en línea';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'El color $color no se aplicó: $pair sería ilegible.';
   }
@@ -11645,6 +11648,24 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Vincular a un proveedor';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'Usted debe a este proveedor: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => '¿Qué proveedor es este cliente?';
+
+  @override
+  String get customerSupplierQuestion =>
+      '¿Este cliente es también uno de sus proveedores?';
+
+  @override
+  String get customerSupplierSuggested => 'Mismo nombre que el cliente';
+
+  @override
   String get dashboardTrendDown => 'Baja';
 
   @override
@@ -14765,7 +14786,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'La plataforma aceptó el documento de prueba: este espacio emite facturas.';
+      'La plataforma aceptó el documento de prueba: este espacio está listo para pasar a real. Las facturas reales esperan la autorización de producción.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14784,7 +14805,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'La plataforma nacional debe aceptar un documento de este espacio antes de que emita facturas aquí. Envíele un documento de prueba: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.';
+      'Envíe a la plataforma nacional un documento de prueba para comprobar la conexión: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.';
 
   @override
   String get einvoiceTestMember => 'Miembro cuya proforma se envía';
@@ -14826,7 +14847,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Documento de prueba enviado. Pida el veredicto de la plataforma en unos minutos.';
 
   @override
-  String get einvoiceTestTitle => 'Abrir la emisión con un documento de prueba';
+  String get einvoiceTestTitle =>
+      'Probar la plataforma con un documento de prueba';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -25384,7 +25406,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos.';
+      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos, si tiene cuenta.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25583,6 +25605,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Pago conciliado — a la espera de la decisión de los validadores';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Se registró un pago de $amount: espera la confirmación de los validadores';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31511,6 +31538,77 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myVisitsTitle => 'Mis visitas';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Autorización de producción: registrada. Se emiten facturas reales.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Autorización de producción: ya no es válida. La conexión cambió desde que se registró; el operador de la instalación la registra de nuevo.';
+
+  @override
+  String get nationalChannelsDay => 'Día de la autorización';
+
+  @override
+  String get nationalChannelsDayNeeded => 'Introduzca el día, hoy o antes.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'Ningún negocio de esta instalación está conectado a un canal nacional.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Referencia $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'Para $name ($taxNumbers) y su conexión actual. Una conexión nueva u otros números fiscales requieren un nuevo registro.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Donde la ley envía cada factura por una plataforma nacional, un negocio emite facturas reales cuando usted registra su autorización de producción. Una prueba aceptada por la plataforma no abre la emisión real.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Autorización de producción: falta. Las facturas se emiten como antes hasta que el operador de la instalación la registre.';
+
+  @override
+  String get nationalChannelsNotSaved => 'La autorización no se registró.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Prueba: ninguna aceptada con los ajustes actuales.';
+
+  @override
+  String get nationalChannelsRecord => 'Registrar la autorización';
+
+  @override
+  String get nationalChannelsReference => 'Referencia de la autorización';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'El número o la referencia que dio la autoridad. Nunca una contraseña ni una clave.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Introduzca la referencia.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'La autorización no se registró: el emisor o su conexión cambió, o la referencia o el día no es válido. Abra la lista de nuevo.';
+
+  @override
+  String get nationalChannelsTested => 'Prueba: aceptada por la plataforma.';
+
+  @override
+  String get nationalChannelsTitle =>
+      'Canales nacionales de factura electrónica';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Autorización de producción: falta. No se emite ninguna factura real hasta que el operador de la instalación la registre.';
+
+  @override
   String get navBookClass => 'Reservar una clase';
 
   @override
@@ -32079,8 +32177,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos espacios con el mismo nombre: uno para probar, otro que es real. Ambos son suyos.';
 
   @override
+  String get orderAdvanceHint =>
+      'Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount registrados por adelantado, a la espera de confirmación';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount recibidos por adelantado: un saldo a favor en la cuenta del cliente';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Los pagos de un pedido nunca superan su total. Aún se pueden registrar $amount.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Los importes se calculan al confirmar el pedido, según su propia configuración fiscal.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Asignar $amount a esta factura';
+  }
 
   @override
   String get orderCancelAction => 'Cancelar el pedido';
@@ -39429,6 +39551,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta declaración del IVA no se puede cambiar así: su periodo está presentado o se solapa con una declaración presentada, el periodo no es válido, o la empresa no está dada de alta en el IVA. Prepárela de nuevo, o declare el cambio en el periodo siguiente.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'Ya pasó el último día para enviar aquí un aviso sobre esta compra.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Esta compra terminó sin pagarse: no hay nada de lo que desistir.';
+
+  @override
   String get regionalClock => 'Reloj';
 
   @override
@@ -39476,7 +39606,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: el socio lo confirma y luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
@@ -46681,7 +46811,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas una vez que la plataforma ha aceptado un documento de este espacio.';
+      'Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas reales cuando el operador de la instalación ha registrado la autorización de producción.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {
@@ -52480,11 +52610,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Alguien cambió este vínculo mientras tanto; se muestra como está ahora.';
 
   @override
+  String get supplierPartyCustomerTag => 'Cliente facturado';
+
+  @override
   String get supplierPartyFailed =>
       'No se pudo cambiar el vínculo. Inténtelo de nuevo.';
 
   @override
-  String get supplierPartyGone => 'Este proveedor o miembro ya no está aquí.';
+  String get supplierPartyGone =>
+      'Este proveedor, miembro o cliente ya no está aquí.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'También cliente facturado: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -52492,7 +52631,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Vincular a un miembro';
+  String get supplierPartyLink => 'Vincular a un miembro o cliente';
 
   @override
   String get supplierPartyNoMember =>
@@ -52504,14 +52643,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.';
+      'Vincular un proveedor a un miembro o a un cliente facturado requiere los permisos de compras y clientes facturados.';
 
   @override
-  String get supplierPartyPickTitle => '¿Qué miembro es este proveedor?';
+  String get supplierPartyPickTitle =>
+      '¿Qué miembro o cliente facturado es este proveedor?';
 
   @override
   String get supplierPartyQuestion =>
-      '¿Este proveedor es también uno de sus miembros?';
+      '¿Este proveedor es también uno de sus miembros o clientes facturados?';
 
   @override
   String get supplierPartySuggested => 'Mismo nombre que el proveedor';
@@ -54354,6 +54494,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxRefConfirmed => 'Confirmado';
 
   @override
+  String get taxRefConfirmedBy => 'Confirmado por';
+
+  @override
+  String get taxRefConfirmedOn => 'Confirmado el (AAAA-MM-DD)';
+
+  @override
   String get taxRefCouldNotSave => 'No se pudo guardar la versión';
 
   @override
@@ -54365,6 +54511,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Una factura puede estar en el idioma de su cliente';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Se excluye una sola clase en una fecha fija';
 
   @override
   String get taxRefDomainAccountMap => 'Cuentas y códigos de exportación';
@@ -54429,6 +54579,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'Formatos de NIF-IVA';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Plazo de desistimiento, bonos comprados en línea';
 
   @override
   String get taxRefDuty => 'Obligación';
@@ -54662,6 +54816,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Motivo para retirar esta versión prevista';
+
+  @override
+  String get taxRefWithdrawalDays => 'Días después de la compra';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Indique quién lo confirmó';
 
   @override
   String get taxRefYears => 'Años de conservación';
@@ -59557,6 +59717,197 @@ class AppLocalizationsEs extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Desistir de esta compra';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Esto paga una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento. Puede cancelar la clase como se indica arriba.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Aquí no hay registrado ningún plazo de desistimiento para esta compra. Aun así puede enviar un aviso después de comprar; la empresa decide.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Si cambia de opinión, puede enviar un aviso aquí hasta el $date. Lo que no haya usado se abona entonces.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Resuelto por la empresa: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'La empresa lee su aviso y decide. Hasta entonces su bono sigue igual.';
+
+  @override
+  String get withdrawConfirmEnds => 'Su bono termina en cuanto envíe el aviso.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se cancelan $count clases reservadas que paga este bono.',
+      one: 'Se cancela una clase reservada que paga este bono.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Las clases a las que asistió, faltó o canceló demasiado tarde cuentan como usadas, según las reglas de la empresa. El resto se abona.';
+
+  @override
+  String get withdrawCreditOpen => 'Pendiente: la empresa resuelve el abono.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount abonados, nota de crédito $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Una sola clase en una fecha fija: aquí no se puede enviar un aviso de desistimiento.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Rechazado por la empresa: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se cancelaron y devolvieron $count clases reservadas.',
+      one: 'Se canceló y devolvió una clase reservada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept =>
+      'La empresa guardó el importe como saldo a su favor.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Aquí no hay registrado ningún plazo de desistimiento. La empresa decide sobre el aviso que envíe.';
+
+  @override
+  String get withdrawNotSent =>
+      'No se pudo enviar su aviso. Inténtelo de nuevo.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Se usaron todas las clases, así que no se abona nada.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Se podía enviar aquí un aviso de desistimiento hasta el $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'La factura ya tiene una nota de crédito. Compruebe lo que queda y marque esto como resuelto.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'No se pudo emitir la nota de crédito. Inténtelo de nuevo o resuélvalo usted.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'La membresía se usó. Decida qué abonar, emita la nota de crédito en la factura y marque esto como resuelto.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Aviso de desistimiento recibido el $date a las $time: $pass, factura $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Aviso recibido';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Pendiente: la empresa liquida el importe abonado.';
+
+  @override
+  String get withdrawRefunded =>
+      'La empresa marcó el importe como reembolsado.';
+
+  @override
+  String get withdrawReleased => 'Se liberó la plaza no pagada.';
+
+  @override
+  String get withdrawSend => 'Enviar aviso';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Mensaje: $text';
+  }
+
+  @override
+  String get withdrawToDecide => 'Pendiente: la empresa decide sobre el aviso.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Se puede enviar aquí un aviso de desistimiento hasta el $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases quedan como usadas.',
+      one: 'Una clase queda como usada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Su mensaje (opcional)';
+
+  @override
+  String get withdrawalAccept => 'Aceptar';
+
+  @override
+  String get withdrawalByHand => 'Marcar como resuelto';
+
+  @override
+  String get withdrawalDecline => 'Rechazar';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Aceptar un aviso o reintentar su abono lo decide alguien que emite facturas.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'No se pudo actualizar el aviso. Inténtelo de nuevo.';
+
+  @override
+  String get withdrawalNote => 'Lo que leerá la persona';
+
+  @override
+  String get withdrawalRetry => 'Reintentar el abono';
+
+  @override
+  String get withdrawalUpdated => 'Aviso actualizado.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.';
+
+  @override
+  String get withdrawalsTitle => 'Avisos de desistimiento';
 
   @override
   String get wizardBack => 'Atrás';

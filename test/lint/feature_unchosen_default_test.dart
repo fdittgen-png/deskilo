@@ -21,7 +21,9 @@ String _latestFeatureRaw() {
       .toList();
   final sql = files.last.readAsStringSync();
   final start = sql.indexOf('create or replace function public.feature_raw(');
-  return sql.substring(start, sql.indexOf(r'$$;', start));
+  // a body may carry any dollar tag: it ends at the tag that opened it
+  final tag = RegExp(r'\$\w*\$').firstMatch(sql.substring(start))!.group(0)!;
+  return sql.substring(start, sql.indexOf('$tag;', start));
 }
 
 void main() {
@@ -56,7 +58,7 @@ void main() {
 
   test('the live feature_raw answers an absent key with default AND core', () {
     final body = _latestFeatureRaw();
-    expect(body, contains("->> 'default'"));
-    expect(body, contains("->> 'core'"));
+    // the row of the feature holds both; the database test compares the answers
+    expect(body, contains('select e.default_on and e.core from public.feature_registry_entries e'));
   });
 }

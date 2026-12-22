@@ -11022,6 +11022,10 @@
   "@bootSlowTitle": {
     "description": "#2015 Bounded start-up: bootSlowTitle"
   },
+  "boughtPassesTitle": "Passes bought online",
+  "@boughtPassesTitle": {
+    "description": "Withdrawing from a pass bought online: boughtPassesTitle"
+  },
   "brandColorRefused": "The colour {color} was not applied: {pair} would be unreadable.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -15235,6 +15239,31 @@
       }
     }
   },
+  "customerSupplierLink": "Link to a supplier",
+  "@customerSupplierLink": {
+    "description": "the billing customer record: the button that links the customer to a supplier"
+  },
+  "customerSupplierOwed": "You owe this supplier: {amount}",
+  "@customerSupplierOwed": {
+    "description": "the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerSupplierPickTitle": "Which supplier is this customer?",
+  "@customerSupplierPickTitle": {
+    "description": "the billing customer record: the title of the choice of supplier"
+  },
+  "customerSupplierQuestion": "Is this customer also one of your suppliers?",
+  "@customerSupplierQuestion": {
+    "description": "the billing customer record: asks whether the customer is also a supplier"
+  },
+  "customerSupplierSuggested": "Same name as the customer",
+  "@customerSupplierSuggested": {
+    "description": "the billing customer record: why a supplier is offered first"
+  },
   "dashboardTrendDown": "Down",
   "@dashboardTrendDown": {
     "description": "Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with."
@@ -19313,7 +19342,7 @@
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
   },
-  "einvoiceTestAccepted": "The platform accepted the test document: this workspace issues invoices.",
+  "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19333,7 +19362,7 @@
   "@einvoiceTestFailed": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestIntro": "The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
+  "einvoiceTestIntro": "Send the national platform a test document to check the connection: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
   "@einvoiceTestIntro": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19382,7 +19411,7 @@
   "@einvoiceTestSent": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestTitle": "Open issuing with a test document",
+  "einvoiceTestTitle": "Try the platform with a test document",
   "@einvoiceTestTitle": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -33135,7 +33164,7 @@
   "@journeyHowClosedWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -33433,6 +33462,15 @@
   "journeyValidatorsMatch": "Payment matched — awaiting the validators' decision",
   "@journeyValidatorsMatch": {
     "description": "Shown as a text in invoice journey view (money)."
+  },
+  "journeyValidatorsPayment": "A payment of {amount} was recorded — awaiting the validators' confirmation",
+  "@journeyValidatorsPayment": {
+    "description": "the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "journeyValidatorsWriteoff": "Write-off of the remainder requested — awaiting the validators",
   "@journeyValidatorsWriteoff": {
@@ -41395,6 +41433,98 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Production authorisation: recorded. Live invoices are issued.",
+  "@nationalChannelsAuthorised": {
+    "description": "National e-invoicing channel: nationalChannelsAuthorised"
+  },
+  "nationalChannelsChanged": "Production authorisation: no longer valid. The connection changed since it was recorded; the installation's operator records it again.",
+  "@nationalChannelsChanged": {
+    "description": "National e-invoicing channel: nationalChannelsChanged"
+  },
+  "nationalChannelsDay": "Day of the authorisation",
+  "@nationalChannelsDay": {
+    "description": "National e-invoicing channel: nationalChannelsDay"
+  },
+  "nationalChannelsDayNeeded": "Enter the day, today or earlier.",
+  "@nationalChannelsDayNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsDayNeeded"
+  },
+  "nationalChannelsEmpty": "No business of this installation is connected to a national channel.",
+  "@nationalChannelsEmpty": {
+    "description": "National e-invoicing channel: nationalChannelsEmpty"
+  },
+  "nationalChannelsEvidence": "Reference {reference}, {day}",
+  "@nationalChannelsEvidence": {
+    "description": "National e-invoicing channel: nationalChannelsEvidence",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsFormIntro": "For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.",
+  "@nationalChannelsFormIntro": {
+    "description": "National e-invoicing channel: nationalChannelsFormIntro",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "taxNumbers": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsIntro": "Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.",
+  "@nationalChannelsIntro": {
+    "description": "National e-invoicing channel: nationalChannelsIntro"
+  },
+  "nationalChannelsKeptOpen": "Production authorisation: missing. Invoices are issued as before until the installation's operator records it.",
+  "@nationalChannelsKeptOpen": {
+    "description": "National e-invoicing channel: nationalChannelsKeptOpen"
+  },
+  "nationalChannelsNotSaved": "The authorisation was not recorded.",
+  "@nationalChannelsNotSaved": {
+    "description": "National e-invoicing channel: nationalChannelsNotSaved"
+  },
+  "nationalChannelsNotTested": "Test: none accepted with the present settings.",
+  "@nationalChannelsNotTested": {
+    "description": "National e-invoicing channel: nationalChannelsNotTested"
+  },
+  "nationalChannelsRecord": "Record the authorisation",
+  "@nationalChannelsRecord": {
+    "description": "National e-invoicing channel: nationalChannelsRecord"
+  },
+  "nationalChannelsReference": "Reference of the authorisation",
+  "@nationalChannelsReference": {
+    "description": "National e-invoicing channel: nationalChannelsReference"
+  },
+  "nationalChannelsReferenceHelper": "The number or file reference the authority gave. Never a password or a key.",
+  "@nationalChannelsReferenceHelper": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceHelper"
+  },
+  "nationalChannelsReferenceNeeded": "Enter the reference.",
+  "@nationalChannelsReferenceNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceNeeded"
+  },
+  "nationalChannelsRefused": "The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.",
+  "@nationalChannelsRefused": {
+    "description": "National e-invoicing channel: nationalChannelsRefused"
+  },
+  "nationalChannelsTested": "Test: accepted by the platform.",
+  "@nationalChannelsTested": {
+    "description": "National e-invoicing channel: nationalChannelsTested"
+  },
+  "nationalChannelsTitle": "National e-invoicing channels",
+  "@nationalChannelsTitle": {
+    "description": "National e-invoicing channel: nationalChannelsTitle"
+  },
+  "nationalChannelsWaiting": "Production authorisation: missing. No live invoice is issued until the installation's operator records it.",
+  "@nationalChannelsWaiting": {
+    "description": "National e-invoicing channel: nationalChannelsWaiting"
+  },
   "navBookClass": "Book a class",
   "@navBookClass": {
     "description": "#4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same"
@@ -42105,9 +42235,49 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "@orderAdvanceHint": {
+    "description": "at the top of the form that records a payment received before the order is invoiced"
+  },
+  "orderAdvancePending": "{amount} recorded in advance, awaiting confirmation",
+  "@orderAdvancePending": {
+    "description": "on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceReceived": "{amount} received in advance: a credit on the customer's account",
+  "@orderAdvanceReceived": {
+    "description": "on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderAdvanceTooHigh": "The payments of an order never pass its total. {amount} can still be recorded.",
+  "@orderAdvanceTooHigh": {
+    "description": "the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderAssignAdvance": "Assign {amount} to this invoice",
+  "@orderAssignAdvance": {
+    "description": "the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderCancelAction": "Cancel the order",
   "@orderCancelAction": {
@@ -51458,6 +51628,14 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "The last day to send a notice for this purchase here is over.",
+  "@refusalWithdrawClosed": {
+    "description": "Withdrawing from a pass bought online: refusalWithdrawClosed"
+  },
+  "refusalWithdrawEnded": "This purchase ended unpaid: there is nothing to withdraw from.",
+  "@refusalWithdrawEnded": {
+    "description": "Withdrawing from a pass bought online: refusalWithdrawEnded"
+  },
   "regionalClock": "Clock",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -51519,7 +51697,7 @@
   "@registerPaymentDone": {
     "description": "Shown as a text in register payment sheet (money)."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },
@@ -60280,7 +60458,7 @@
   "@setupGrowDocumentsSaved": {
     "description": "#2875 setup grow steps: setupGrowDocumentsSaved"
   },
-  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues invoices once the platform has accepted a document of this workspace.",
+  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues live invoices once the installation's operator has recorded the production authorisation.",
   "@setupGrowEinvoicingChannel": {
     "description": "#2875 setup grow steps: setupGrowEinvoicingChannel"
   },
@@ -67817,13 +67995,26 @@
   "@supplierPartyChanged": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
+  "supplierPartyCustomerTag": "Billing customer",
+  "@supplierPartyCustomerTag": {
+    "description": "the choice of whom a supplier is: the row is a billing customer, not a member"
+  },
   "supplierPartyFailed": "The link could not be changed. Try again.",
   "@supplierPartyFailed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyGone": "This supplier or member is no longer here.",
+  "supplierPartyGone": "This supplier, member or customer is no longer here.",
   "@supplierPartyGone": {
     "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyIsCustomer": "Also a billing customer: {name}",
+  "@supplierPartyIsCustomer": {
+    "description": "the supplier record: the billing customer it also is",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "supplierPartyIsMember": "Also a member: {name}",
   "@supplierPartyIsMember": {
@@ -67832,7 +68023,7 @@
       "name": {}
     }
   },
-  "supplierPartyLink": "Link to a member",
+  "supplierPartyLink": "Link to a member or customer",
   "@supplierPartyLink": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
@@ -67844,15 +68035,15 @@
   "@supplierPartyNoNetting": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyNotAllowed": "Linking a supplier to a member needs the purchases and billing customers rights.",
+  "supplierPartyNotAllowed": "Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.",
   "@supplierPartyNotAllowed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyPickTitle": "Which member is this supplier?",
+  "supplierPartyPickTitle": "Which member or billing customer is this supplier?",
   "@supplierPartyPickTitle": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyQuestion": "Is this supplier also one of your members?",
+  "supplierPartyQuestion": "Is this supplier also one of your members or billing customers?",
   "@supplierPartyQuestion": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
@@ -70200,6 +70391,14 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confirmed by",
+  "@taxRefConfirmedBy": {
+    "description": "Withdrawing from a pass bought online: taxRefConfirmedBy"
+  },
+  "taxRefConfirmedOn": "Confirmed on (YYYY-MM-DD)",
+  "@taxRefConfirmedOn": {
+    "description": "Withdrawing from a pass bought online: taxRefConfirmedOn"
+  },
   "taxRefCouldNotSave": "The version could not be saved",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -70215,6 +70414,10 @@
   "taxRefCustomerLanguage": "An invoice may be in its customer's language",
   "@taxRefCustomerLanguage": {
     "description": "#3850 document languages: taxRefCustomerLanguage"
+  },
+  "taxRefDatedClassExcepted": "One class on a fixed date is left out",
+  "@taxRefDatedClassExcepted": {
+    "description": "Withdrawing from a pass bought online: taxRefDatedClassExcepted"
   },
   "taxRefDomainAccountMap": "Export accounts and codes",
   "@taxRefDomainAccountMap": {
@@ -70299,6 +70502,10 @@
   "taxRefDomainVatIdPattern": "VAT id patterns",
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
+  },
+  "taxRefDomainWithdrawalPeriod": "Withdrawal period, passes bought online",
+  "@taxRefDomainWithdrawalPeriod": {
+    "description": "Withdrawing from a pass bought online: taxRefDomainWithdrawalPeriod"
   },
   "taxRefDuty": "Duty",
   "@taxRefDuty": {
@@ -70594,6 +70801,14 @@
   "taxRefWithdrawReason": "Reason for withdrawing this planned version",
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
+  },
+  "taxRefWithdrawalDays": "Days after the purchase",
+  "@taxRefWithdrawalDays": {
+    "description": "Withdrawing from a pass bought online: taxRefWithdrawalDays"
+  },
+  "taxRefWithdrawalNoName": "Name who confirmed it",
+  "@taxRefWithdrawalNoName": {
+    "description": "Withdrawing from a pass bought online: taxRefWithdrawalNoName"
   },
   "taxRefYears": "Years to keep",
   "@taxRefYears": {
@@ -77009,6 +77224,245 @@
         "example": "DesKilo"
       }
     }
+  },
+  "withdrawAction": "Withdraw from this purchase",
+  "@withdrawAction": {
+    "description": "Withdrawing from a pass bought online: withdrawAction"
+  },
+  "withdrawBeforeDated": "This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.",
+  "@withdrawBeforeDated": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeDated"
+  },
+  "withdrawBeforeNone": "No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.",
+  "@withdrawBeforeNone": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeNone"
+  },
+  "withdrawBeforeOpen": "If you change your mind, you can send a notice here until {date}. What you have not used is then credited.",
+  "@withdrawBeforeOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeOpen",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawByHand": "Settled by the business: {note}",
+  "@withdrawByHand": {
+    "description": "Withdrawing from a pass bought online: withdrawByHand",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawConfirmDecided": "The business reads your notice and decides. Until then your pass stays as it is.",
+  "@withdrawConfirmDecided": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmDecided"
+  },
+  "withdrawConfirmEnds": "Your pass ends as soon as you send the notice.",
+  "@withdrawConfirmEnds": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmEnds"
+  },
+  "withdrawConfirmUpcoming": "{count, plural, one{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}",
+  "@withdrawConfirmUpcoming": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmUpcoming",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawConfirmUsed": "Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.",
+  "@withdrawConfirmUsed": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmUsed"
+  },
+  "withdrawCreditOpen": "Still open: the credit is settled by the business.",
+  "@withdrawCreditOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawCreditOpen"
+  },
+  "withdrawCredited": "{amount} credited, credit note {number}.",
+  "@withdrawCredited": {
+    "description": "Withdrawing from a pass bought online: withdrawCredited; amount arrives formatted, number is the credit note's reference",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawDated": "One class on a fixed date: no withdrawal notice can be sent here for it.",
+  "@withdrawDated": {
+    "description": "Withdrawing from a pass bought online: withdrawDated"
+  },
+  "withdrawDeclined": "Declined by the business: {note}",
+  "@withdrawDeclined": {
+    "description": "Withdrawing from a pass bought online: withdrawDeclined",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawGivenBack": "{count, plural, one{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}",
+  "@withdrawGivenBack": {
+    "description": "Withdrawing from a pass bought online: withdrawGivenBack",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawKept": "The business kept the money as your credit.",
+  "@withdrawKept": {
+    "description": "Withdrawing from a pass bought online: withdrawKept"
+  },
+  "withdrawNoPeriod": "No withdrawal period is recorded here. The business decides on a notice you send.",
+  "@withdrawNoPeriod": {
+    "description": "Withdrawing from a pass bought online: withdrawNoPeriod"
+  },
+  "withdrawNotSent": "Your notice could not be sent. Try again.",
+  "@withdrawNotSent": {
+    "description": "Withdrawing from a pass bought online: withdrawNotSent"
+  },
+  "withdrawNothingDue": "Every class was used, so nothing is credited.",
+  "@withdrawNothingDue": {
+    "description": "Withdrawing from a pass bought online: withdrawNothingDue"
+  },
+  "withdrawOver": "A withdrawal notice could be sent here until {date}.",
+  "@withdrawOver": {
+    "description": "Withdrawing from a pass bought online: withdrawOver",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawReasonCredited": "The invoice already has a credit note. Check what is left, then mark this as settled.",
+  "@withdrawReasonCredited": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonCredited"
+  },
+  "withdrawReasonFailed": "The credit note could not be issued. Try again, or settle it yourself.",
+  "@withdrawReasonFailed": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonFailed"
+  },
+  "withdrawReasonMembership": "The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.",
+  "@withdrawReasonMembership": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonMembership"
+  },
+  "withdrawReceived": "Withdrawal notice received on {date} at {time}: {pass}, invoice {number}.",
+  "@withdrawReceived": {
+    "description": "Withdrawing from a pass bought online: withdrawReceived; date and time arrive formatted, number is the invoice's reference",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "pass": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawReceivedTitle": "Notice received",
+  "@withdrawReceivedTitle": {
+    "description": "Withdrawing from a pass bought online: withdrawReceivedTitle"
+  },
+  "withdrawRefundOpen": "Still open: the business settles the credited money.",
+  "@withdrawRefundOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawRefundOpen"
+  },
+  "withdrawRefunded": "The business marked the money as refunded.",
+  "@withdrawRefunded": {
+    "description": "Withdrawing from a pass bought online: withdrawRefunded"
+  },
+  "withdrawReleased": "The unpaid place was let go.",
+  "@withdrawReleased": {
+    "description": "Withdrawing from a pass bought online: withdrawReleased"
+  },
+  "withdrawSend": "Send notice",
+  "@withdrawSend": {
+    "description": "Withdrawing from a pass bought online: withdrawSend"
+  },
+  "withdrawStatement": "Message: {text}",
+  "@withdrawStatement": {
+    "description": "Withdrawing from a pass bought online: withdrawStatement",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawToDecide": "Still open: the business decides on the notice.",
+  "@withdrawToDecide": {
+    "description": "Withdrawing from a pass bought online: withdrawToDecide"
+  },
+  "withdrawUntil": "A withdrawal notice can be sent here until {date}.",
+  "@withdrawUntil": {
+    "description": "Withdrawing from a pass bought online: withdrawUntil",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawUsed": "{count, plural, one{One class stays used.} other{{count} classes stay used.}}",
+  "@withdrawUsed": {
+    "description": "Withdrawing from a pass bought online: withdrawUsed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawWords": "Your message (optional)",
+  "@withdrawWords": {
+    "description": "Withdrawing from a pass bought online: withdrawWords"
+  },
+  "withdrawalAccept": "Accept",
+  "@withdrawalAccept": {
+    "description": "Withdrawing from a pass bought online: withdrawalAccept"
+  },
+  "withdrawalByHand": "Mark as settled",
+  "@withdrawalByHand": {
+    "description": "Withdrawing from a pass bought online: withdrawalByHand"
+  },
+  "withdrawalDecline": "Decline",
+  "@withdrawalDecline": {
+    "description": "Withdrawing from a pass bought online: withdrawalDecline"
+  },
+  "withdrawalNeedsIssuer": "Accepting a notice or trying its credit again is decided by somebody who issues invoices.",
+  "@withdrawalNeedsIssuer": {
+    "description": "Withdrawing from a pass bought online: withdrawalNeedsIssuer"
+  },
+  "withdrawalNotUpdated": "The notice could not be updated. Try again.",
+  "@withdrawalNotUpdated": {
+    "description": "Withdrawing from a pass bought online: withdrawalNotUpdated"
+  },
+  "withdrawalNote": "What the person reads",
+  "@withdrawalNote": {
+    "description": "Withdrawing from a pass bought online: withdrawalNote"
+  },
+  "withdrawalRetry": "Try the credit again",
+  "@withdrawalRetry": {
+    "description": "Withdrawing from a pass bought online: withdrawalRetry"
+  },
+  "withdrawalUpdated": "Notice updated.",
+  "@withdrawalUpdated": {
+    "description": "Withdrawing from a pass bought online: withdrawalUpdated"
+  },
+  "withdrawalsIntro": "Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.",
+  "@withdrawalsIntro": {
+    "description": "Withdrawing from a pass bought online: withdrawalsIntro"
+  },
+  "withdrawalsTitle": "Withdrawal notices",
+  "@withdrawalsTitle": {
+    "description": "Withdrawing from a pass bought online: withdrawalsTitle"
   },
   "wizardBack": "Back",
   "@wizardBack": {

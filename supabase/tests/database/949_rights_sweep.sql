@@ -296,7 +296,7 @@ language sql immutable as $$
       or p_message ~* ('not[ _]allowed|not permitted|(you|admins|members) may not|you belong to|hosts only'
            || '|not an? (active |current )?(member|admin|administrator|owner|kiosk)|not the owner'
            || '|(owner|administrator) required|membership unavailable|no membership|needs the right'
-           || '|^only (the |an? |its )?(active )?(workspace )?(owners?|co-owners?|admins?|administrators?|members?|issuer|role managers|validators?|space''s controller|someone who|somebody who|the person who|person who|whoever|people who|those who)')
+           || '|^only (the |an? |its )?(active )?(workspace )?(owners?|co-owners?|admins?|administrators?|members?|issuer|instance operator|role managers|validators?|space''s controller|someone who|somebody who|the person who|person who|whoever|people who|those who)')
 $$;
 
 -- A plausible value for one argument, as SQL text.

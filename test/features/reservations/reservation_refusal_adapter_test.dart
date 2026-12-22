@@ -10,7 +10,6 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/core/storage/booking_intent_store.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -128,7 +127,7 @@ void main() {
   test('an unknown badge at kiosk_identify is the kiosk\'s own refusal, never the transport\'s '
       'error', () async {
     final error = await _identify(
-      _client((r) async => _postgrestError(r, code: PgCode.raiseException, message: 'badge not recognized')),
+      _client((r) async => _postgrestError(r, code: DkCode.dkk47, message: 'badge not recognized')),
     );
     expect(error, isA<ReservationRefused>());
     expect((error! as ReservationRefused).refusal.kind, ReservationRefusalKind.badgeRejected);

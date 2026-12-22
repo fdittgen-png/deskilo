@@ -8426,6 +8426,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bootSlowTitle => 'Starting is taking longer than usual';
 
   @override
+  String get boughtPassesTitle => 'Passes bought online';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'The colour $color was not applied: $pair would be unreadable.';
   }
@@ -11577,6 +11580,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Link to a supplier';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'You owe this supplier: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Which supplier is this customer?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Is this customer also one of your suppliers?';
+
+  @override
+  String get customerSupplierSuggested => 'Same name as the customer';
+
+  @override
   String get dashboardTrendDown => 'Down';
 
   @override
@@ -14663,7 +14684,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'The platform accepted the test document: this workspace issues invoices.';
+      'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14682,7 +14703,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
+      'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
 
   @override
   String get einvoiceTestMember => 'Member whose proforma is sent';
@@ -14723,7 +14744,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test document sent. Ask the platform for its verdict in a few minutes.';
 
   @override
-  String get einvoiceTestTitle => 'Open issuing with a test document';
+  String get einvoiceTestTitle => 'Try the platform with a test document';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -25212,7 +25233,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.';
+      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25409,6 +25430,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Payment matched — awaiting the validators\' decision';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'A payment of $amount was recorded — awaiting the validators\' confirmation';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31297,6 +31323,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Production authorisation: recorded. Live invoices are issued.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.';
+
+  @override
+  String get nationalChannelsDay => 'Day of the authorisation';
+
+  @override
+  String get nationalChannelsDayNeeded => 'Enter the day, today or earlier.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'No business of this installation is connected to a national channel.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Reference $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'For $name ($taxNumbers) and its present connection. A new connection or other tax numbers need a new record.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.';
+
+  @override
+  String get nationalChannelsNotSaved => 'The authorisation was not recorded.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: none accepted with the present settings.';
+
+  @override
+  String get nationalChannelsRecord => 'Record the authorisation';
+
+  @override
+  String get nationalChannelsReference => 'Reference of the authorisation';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'The number or file reference the authority gave. Never a password or a key.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Enter the reference.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.';
+
+  @override
+  String get nationalChannelsTested => 'Test: accepted by the platform.';
+
+  @override
+  String get nationalChannelsTitle => 'National e-invoicing channels';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.';
+
+  @override
   String get navBookClass => 'Book a class';
 
   @override
@@ -31865,8 +31961,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAdvanceHint =>
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount recorded in advance, awaiting confirmation';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount received in advance: a credit on the customer\'s account';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'The payments of an order never pass its total. $amount can still be recorded.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Assign $amount to this invoice';
+  }
 
   @override
   String get orderCancelAction => 'Cancel the order';
@@ -39158,6 +39278,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.';
 
   @override
+  String get refusalWithdrawClosed =>
+      'The last day to send a notice for this purchase here is over.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'This purchase ended unpaid: there is nothing to withdraw from.';
+
+  @override
   String get regionalClock => 'Clock';
 
   @override
@@ -39205,7 +39333,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -46325,7 +46453,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.';
+      'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {
@@ -52075,10 +52203,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone changed this link meanwhile; it is shown again as it is now.';
 
   @override
+  String get supplierPartyCustomerTag => 'Billing customer';
+
+  @override
   String get supplierPartyFailed => 'The link could not be changed. Try again.';
 
   @override
-  String get supplierPartyGone => 'This supplier or member is no longer here.';
+  String get supplierPartyGone =>
+      'This supplier, member or customer is no longer here.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Also a billing customer: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -52086,7 +52223,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Link to a member';
+  String get supplierPartyLink => 'Link to a member or customer';
 
   @override
   String get supplierPartyNoMember =>
@@ -52098,14 +52235,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Linking a supplier to a member needs the purchases and billing customers rights.';
+      'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.';
 
   @override
-  String get supplierPartyPickTitle => 'Which member is this supplier?';
+  String get supplierPartyPickTitle =>
+      'Which member or billing customer is this supplier?';
 
   @override
   String get supplierPartyQuestion =>
-      'Is this supplier also one of your members?';
+      'Is this supplier also one of your members or billing customers?';
 
   @override
   String get supplierPartySuggested => 'Same name as the supplier';
@@ -53933,6 +54071,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefConfirmed => 'Confirmed';
 
   @override
+  String get taxRefConfirmedBy => 'Confirmed by';
+
+  @override
+  String get taxRefConfirmedOn => 'Confirmed on (YYYY-MM-DD)';
+
+  @override
   String get taxRefCouldNotSave => 'The version could not be saved';
 
   @override
@@ -53944,6 +54088,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'An invoice may be in its customer\'s language';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'One class on a fixed date is left out';
 
   @override
   String get taxRefDomainAccountMap => 'Export accounts and codes';
@@ -54007,6 +54155,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'VAT id patterns';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Withdrawal period, passes bought online';
 
   @override
   String get taxRefDuty => 'Duty';
@@ -54237,6 +54389,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Reason for withdrawing this planned version';
+
+  @override
+  String get taxRefWithdrawalDays => 'Days after the purchase';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Name who confirmed it';
 
   @override
   String get taxRefYears => 'Years to keep';
@@ -59095,6 +59253,197 @@ class AppLocalizationsEn extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Withdraw from this purchase';
+
+  @override
+  String get withdrawBeforeDated =>
+      'This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'If you change your mind, you can send a notice here until $date. What you have not used is then credited.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Settled by the business: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'The business reads your notice and decides. Until then your pass stays as it is.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Your pass ends as soon as you send the notice.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count booked classes that this pass pays for are cancelled.',
+      one: 'One booked class that this pass pays for is cancelled.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Still open: the credit is settled by the business.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount credited, credit note $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'One class on a fixed date: no withdrawal notice can be sent here for it.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Declined by the business: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count booked classes were cancelled and given back.',
+      one: 'One booked class was cancelled and given back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept => 'The business kept the money as your credit.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'No withdrawal period is recorded here. The business decides on a notice you send.';
+
+  @override
+  String get withdrawNotSent => 'Your notice could not be sent. Try again.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Every class was used, so nothing is credited.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'A withdrawal notice could be sent here until $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'The invoice already has a credit note. Check what is left, then mark this as settled.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'The credit note could not be issued. Try again, or settle it yourself.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Withdrawal notice received on $date at $time: $pass, invoice $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Notice received';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Still open: the business settles the credited money.';
+
+  @override
+  String get withdrawRefunded => 'The business marked the money as refunded.';
+
+  @override
+  String get withdrawReleased => 'The unpaid place was let go.';
+
+  @override
+  String get withdrawSend => 'Send notice';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Message: $text';
+  }
+
+  @override
+  String get withdrawToDecide =>
+      'Still open: the business decides on the notice.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'A withdrawal notice can be sent here until $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes stay used.',
+      one: 'One class stays used.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Your message (optional)';
+
+  @override
+  String get withdrawalAccept => 'Accept';
+
+  @override
+  String get withdrawalByHand => 'Mark as settled';
+
+  @override
+  String get withdrawalDecline => 'Decline';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Accepting a notice or trying its credit again is decided by somebody who issues invoices.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'The notice could not be updated. Try again.';
+
+  @override
+  String get withdrawalNote => 'What the person reads';
+
+  @override
+  String get withdrawalRetry => 'Try the credit again';
+
+  @override
+  String get withdrawalUpdated => 'Notice updated.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.';
+
+  @override
+  String get withdrawalsTitle => 'Withdrawal notices';
 
   @override
   String get wizardBack => 'Back';

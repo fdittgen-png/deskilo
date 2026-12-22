@@ -44,7 +44,10 @@ begin
     'products', case when v_sellable then coalesce((
        select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'kind', p.kind, 'sessions', p.sessions,
                                            'validity_days', p.validity_days, 'price_minor', p.price_minor,
-                                           'currency', p.currency)
+                                           'currency', p.currency,
+                                           'withdrawal', public.class_withdrawal_terms(
+                                             public.member_issuer_country(p_workspace, v_who),
+                                             public.workspace_today(p_workspace), p.sessions) - 'rule_id')
                         order by p.price_minor, p.name, p.id)
          from public.session_entitlement_products p
         where p.workspace_id = p_workspace and p.currency = v_ws.currency_code
