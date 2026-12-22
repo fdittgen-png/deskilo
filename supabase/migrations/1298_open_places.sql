@@ -163,7 +163,7 @@ $fn$;
 revoke execute on function public.session_place_take(uuid, uuid, boolean) from public, anon, authenticated;
 
 drop function if exists public.session_book_core(uuid, uuid, uuid, boolean, boolean, timestamptz);
--- restates 1293: 7 of 106 lines change
+-- restates 1297: 7 of 106 lines change
 CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false, p_hold_until timestamp with time zone DEFAULT NULL::timestamp with time zone, p_may_owe boolean DEFAULT false)
  RETURNS session_bookings
  LANGUAGE plpgsql
@@ -564,4 +564,4 @@ $function$;
 revoke execute on function public.session_offers_tick() from public, anon, authenticated;
 grant execute on function public.session_offers_tick() to service_role;
 
-select public.set_deskilo_schema_version(1294);
+select public.set_deskilo_schema_version(1298);
