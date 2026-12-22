@@ -717,13 +717,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _find(workspaceId, orderId);
     final rev = _inForce(o);
     if (invoicing case final commands?) {
-      final draft = StandaloneDraft(draftId: o.draft, subjectMemberId: o.subjectId, serviceDate: serviceDate,
-          dueOn: dueOn, buyerReference: rev.buyerReference, lines: rev.lines, terms: DocumentTerms(rev.termsProfileId),
+      final draft = StandaloneDraft(draftId: o.draft, revision: o.draftRevision, subjectMemberId: o.subjectId,
+          serviceDate: serviceDate, dueOn: dueOn, buyerReference: rev.buyerReference, lines: rev.lines, terms: DocumentTerms(rev.termsProfileId),
           paymentMethod: rev.header[CustomerOrderHeader.paymentMethodKey] as String? ?? '');
       final prepared = await demoPrepareInvoice(
           commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id));
       o
         ..draft = prepared.draftId
+        ..draftRevision = prepared.prep.draftRevision
         ..digest = prepared.digest;
       return prepared.prep;
     }

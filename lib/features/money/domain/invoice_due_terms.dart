@@ -41,6 +41,9 @@ Map<String, Object?> withDueTerms(
   final terms = coherentPaymentTerms(strings, '${legal[key] ?? ''}', issuedAt: invoice.issuedAt, dueAt: dueAt);
   return {
     ...legal,
-    key: invoice.paymentMethod.isEmpty ? terms : termsWithMethod(terms, strings.paymentMethodLine(invoice.paymentMethod)),
+    key: switch (invoice.paymentMethod) {
+      '' => terms,
+      final method => termsWithMethod(terms, strings.paymentMethodLine(method)),
+    },
   };
 }
