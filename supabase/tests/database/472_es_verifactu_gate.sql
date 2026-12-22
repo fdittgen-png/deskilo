@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3932 (0819, 1272): the Spanish connector's sandbox test is recorded through
+-- #3932 (0819, 1275): the Spanish connector's sandbox test is recorded through
 -- the real writers, and nothing else moves. Walk: refused; a test whose
 -- document the AEAT refused is no passed test; an accepted one is, and live
 -- issuing stays shut (a sandbox acceptance of that transmission); another issuer identity does
