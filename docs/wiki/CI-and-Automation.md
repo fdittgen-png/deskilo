@@ -144,7 +144,7 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
-The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
+The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |
@@ -205,7 +205,7 @@ Two dispatched workflows answer before a branch is handed in. They gate nothing;
 | [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | One job runs `test/lint`, `test/i18n` and the test files or folders given with `-f picks="..."`, bundled into a few test processes as the merge run bundles them. Beside it a second job runs every static gate, each to its end. One run answers for all of it, and a red one ends with a summary that names each failing test and its reason. `-f crosscut=true` adds the cross-cutting folders, for a change of presentation, the app shell or a route that merges without a merge run; `-f parts=1` to `6` says on how many runners the tests run: two by default, about 170 files each. With `-f paths="..."` it runs those paths and nothing else |
 | [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
 
-pgTAP runs four files at a time. A file that takes a lock, shares a fixture key, or reads or moves a sequence runs alone afterwards; `scripts/pgtap_run.sh` reads that rule from the files on every run.
+pgTAP runs four files at a time and the race scripts run six at a time, each on a copy of the replayed database that nothing else uses meanwhile (`scripts/lib/db_copies.sh`): in one database they would wait for each other's locks and sequences. The nightly run takes the pgTAP files one after another in the database itself, so a file that leaves something behind still shows. A new race script is named in `scripts/races_run.sh`; a test fails when it is missing there.
 
 ## Efficiency of the checks
 

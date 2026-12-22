@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// scripts/races_run.sh runs the scripts that need two real sessions, side by
+// side on copies of the database. The first test pins that none is missing from
+// its list; the others run it over harmless scripts of the same names and pin
+// that a red one is named, fails the run, and reaches the right row of the
+// quality report.
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'database_stand_ins.dart';
+
+/// The scripts the runner lists, by path.
+List<String> _listed() => [
+  for (final m in RegExp(
+    r'^scripts/[a-z_]+\.sh$',
+    multiLine: true,
+  ).allMatches(File('scripts/races_run.sh').readAsStringSync()))
+    m[0]!,
+];
+
+/// Runs the runner with [names] in a folder where every script only says which
+/// database it was given; the one called [red] fails.
+Future<({StandInRun run, String outputs})> _races({
+  List<String> names = const [],
+  String red = '',
+}) async {
+  final tree = Directory.systemTemp.createTempSync('races_');
+  addTearDown(() => tree.deleteSync(recursive: true));
+  Directory('${tree.path}/scripts/lib').createSync(recursive: true);
+  for (final f in ['races_run.sh', 'lib/db_copies.sh']) {
+    File('scripts/$f').copySync('${tree.path}/scripts/$f');
+  }
+  for (final f in _listed()) {
+    File('${tree.path}/$f').writeAsStringSync(
+      'echo "on \$1"; echo "${f.endsWith('/$red') ? 'both sessions won' : 'one won'}"; '
+      'exit ${f.endsWith('/$red') ? 1 : 0}\n',
+    );
+  }
+  final outputs = File('${tree.path}/outputs')..createSync();
+  final run = await runWithStandIns(
+    ['scripts/races_run.sh', localUrl, ...names],
+    environment: {'GITHUB_OUTPUT': outputs.path},
+    workingDirectory: tree.path,
+  );
+  return (run: run, outputs: outputs.readAsStringSync());
+}
+
+void main() {
+  test('every script with two sessions is in the list, once', () {
+    final listed = _listed();
+    expect(listed.toSet(), hasLength(listed.length));
+    final twoSessions = RegExp(r'(_race|race_check|concurrency_check)\.sh$');
+    expect(
+      listed,
+      containsAll([
+        for (final f in Directory('scripts').listSync())
+          if (twoSessions.hasMatch(f.path)) f.path,
+      ]),
+      reason: 'name it in scripts/races_run.sh, or no run ever starts it',
+    );
+    for (final f in listed) {
+      expect(File(f).existsSync(), isTrue, reason: '$f is listed but missing');
+    }
+  });
+
+  test(
+    'all run, each on a copy, and every row of the report is green',
+    () async {
+      final (:run, :outputs) = await _races();
+      expect(run.exitCode, 0, reason: run.output);
+      for (final f in _listed()) {
+        expect(run.output, contains('::group::${f.split('/').last}: success'));
+      }
+      expect(
+        RegExp(
+          r'^on .*/test_copy_[1-6]$',
+          multiLine: true,
+        ).allMatches(run.output),
+        hasLength(_listed().length),
+      );
+      expect(outputs, 'concurrency=success\nflags=success\nmcp=success\n');
+      expect(
+        run.lastIndexOf('drop database if exists test_copy_6 '),
+        isNot(-1),
+      );
+    },
+  );
+
+  test('a red script fails the run, is named with its last words, and turns its own row red', () async {
+    for (final (script, rows) in [
+      (
+        'feature_flags_race.sh',
+        'concurrency=success\nflags=failure\nmcp=success\n',
+      ),
+      ('db_race_check.sh', 'concurrency=success\nflags=success\nmcp=failure\n'),
+      (
+        'till_last_lot_race.sh',
+        'concurrency=failure\nflags=success\nmcp=success\n',
+      ),
+    ]) {
+      final (:run, :outputs) = await _races(red: script);
+      expect(run.exitCode, 1, reason: script);
+      final end = run.output.substring(run.output.lastIndexOf('::error::'));
+      expect(end, startsWith('::error::$script failed:'));
+      expect(end, contains('both sessions won'));
+      expect(outputs, rows);
+    }
+  });
+
+  test('named scripts run alone and say nothing for the report', () async {
+    final (:run, :outputs) = await _races(names: ['stock_transfer_race.sh']);
+    expect(run.exitCode, 0, reason: run.output);
+    expect('::group::'.allMatches(run.output), hasLength(1));
+    expect(outputs, isEmpty);
+  });
+
+  test('a name that is no script is refused before anything runs', () async {
+    for (final name in ['no_such_race.sh', '../x.sh']) {
+      final (:run, outputs: _) = await _races(names: [name]);
+      expect(run.exitCode, 1, reason: name);
+      expect(run.calls, isEmpty);
+    }
+  });
+}

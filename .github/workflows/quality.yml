@@ -107,28 +107,36 @@ jobs:
   # other run, every doubt (no int, no merge base, a failed fetch, diff or
   # calculator, an answer that is not a list of known ids) and a job that
   # died are `full`: every consumer reads `needs.scope.outputs.scope || 'full'`.
+  #
+  # The same job classifies the change, below: two jobs in a row waited twice
+  # for a runner before the first database job could start (3.7 minutes on 22
+  # December 2026 while another merge run held the runners).
   scope:
-    name: scope of the run
+    name: classify the change
     runs-on: ubuntu-latest
     needs: [tested]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 10
     outputs:
       scope: ${{ steps.compute.outputs.scope }}
+      database: ${{ steps.verdict.outputs.database }}
+      topology: ${{ steps.verdict.outputs.topology }}
+      web: ${{ steps.verdict.outputs.web }}
     env:
       QUEUE_RUN: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) }}
     steps:
       - uses: actions/checkout@v4
-        if: env.QUEUE_RUN == 'true'
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
-        if: env.QUEUE_RUN == 'true'
         with:
           sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
+      # A calculator that dies leaves no scope, which every reader takes for
+      # `full`: it must not keep the classification below from running.
       - name: Compute the scope
         id: compute
+        continue-on-error: true
         run: |
           set -uo pipefail
           emit() {
@@ -166,45 +174,29 @@ jobs:
           fi
           emit "$out" "int/$int, merge base $mb, calculator of the base"
 
-  # #1446 C2 — which work this change REQUIRES, decided by the checked-in
-  # classifier from the complete diff (full git data, NUL-delimited names,
-  # renames counted twice) through .github/actions/classify-change — the
-  # same invocation web.yml makes, so there is one decision and no path
-  # list to drift from it. It selects work, never whether a run may
-  # report: every required context below still reports. Anything the
-  # classifier cannot prove independent runs everything; so does every
-  # push to master, the nightly run, a manual dispatch, a diff it could
-  # not read completely, and a classifier that died — a missing verdict
-  # is `required`, never `not_applicable`.
-  # #3753 -- this job, the static gates and the test shards stop when the run
-  # is cancelled (`!cancelled()`, as the database job since #3318): with
-  # `always()` the jobs of a superseded head ran to their end and the new head
-  # waited behind them. The two required aggregates keep `always()`.
-  classify:
-    name: classify the change
-    runs-on: ubuntu-latest
-    needs: [tested, scope]
-    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
-    timeout-minutes: 5
-    outputs:
-      database: ${{ steps.verdict.outputs.database }}
-      topology: ${{ steps.verdict.outputs.topology }}
-      web: ${{ steps.verdict.outputs.web }}
-    env:
-      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none # every commit, file contents only when read
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
-        with:
-          sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
-      - id: verdict
+      # #1446 C2 — which work this change REQUIRES, decided by the checked-in
+      # classifier from the complete diff (full git data, NUL-delimited names,
+      # renames counted twice) through .github/actions/classify-change — the
+      # same invocation web.yml makes, so there is one decision and no path
+      # list to drift from it. It selects work, never whether a run may
+      # report: every required context below still reports. Anything the
+      # classifier cannot prove independent runs everything; so does every
+      # push to master, the nightly run, a manual dispatch, a diff it could
+      # not read completely, and a classifier that died — a missing verdict
+      # is `required`, never `not_applicable`.
+      - name: Classify the change
+        id: verdict
         uses: ./.github/actions/classify-change
+        env:
+          QUALITY_SCOPE: ${{ steps.compute.outputs.scope || 'full' }}
         with:
           artifact: quality-classification-attempt-${{ github.run_attempt }}
 
+  # #3753 -- the job above, the static gates and the test shards stop when the run
+  # is cancelled (`!cancelled()`, as the database job since #3318): with
+  # `always()` the jobs of a superseded head ran to their end and the new head
+  # waited behind them. The two required aggregates keep `always()`.
+  #
   # #3475 -- the static gates run beside the tests, not before them: the gate
   # job used to run its preconditions (secret scan, l10n, codegen, the package
   # suites, analyze, the browser startup proof) and THEN its 7 minutes of tests,
@@ -1513,7 +1505,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     # #3318 — still run if classification fails, but let cancellation stop
     # this long job and release the PR's concurrency slot for its new head.
     # `always()` also survives cancellation and strands the replacement.
@@ -1525,13 +1517,13 @@ jobs:
       # database row as such, with the classifier's reason, and BOTH this
       # job and the report accept that only with the classification
       # artifact in hand.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -1827,18 +1819,18 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -1933,18 +1925,18 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2060,18 +2052,18 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2179,19 +2171,19 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # A verdict of its own: this job runs the app's repositories and
       # providers, which most changes touch, while the SQL jobs do not. Read as
       # theirs is: only an explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.topology }}
-      DB_REQUIRED: ${{ needs.classify.outputs.topology != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.topology }}
+      DB_REQUIRED: ${{ needs.scope.outputs.topology != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2348,7 +2340,7 @@ jobs:
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, classify, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
+    needs: [tested, scope, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -2442,7 +2434,7 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "classify the change=${{ needs.classify.result }}" \
+            "classify the change=${{ needs.scope.result }}" \
             "quality · test · gates=${{ needs.gate.result }}" \
             "quality · test · UX=${{ needs.gate2.result }}" \
             "quality · static gates=${{ needs.static.result }}" \
