@@ -92,7 +92,8 @@ class BookableSession {
 
   int get placesLeft => capacity - taken < 0 ? 0 : capacity - taken;
 
-  BookableSession withPlaces({required int taken, required int waiting}) => BookableSession(
+  /// The same session with [taken] places and [waiting] people, and [priced] as it is unless a new price is said.
+  BookableSession withPlaces({required int taken, required int waiting, bool? priced}) => BookableSession(
     id: id,
     serviceName: serviceName,
     startsAt: startsAt,
@@ -100,7 +101,7 @@ class BookableSession {
     capacity: capacity,
     taken: taken,
     waiting: waiting,
-    priced: priced,
+    priced: priced ?? this.priced,
     courseSeriesId: courseSeriesId,
     roomName: roomName,
     practitionerId: practitionerId,

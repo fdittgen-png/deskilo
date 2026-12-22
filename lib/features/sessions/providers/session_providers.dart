@@ -25,6 +25,7 @@ import '../domain/session_timetable.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
+export '../data/in_memory_place_payments.dart' show InMemoryPlacePayments; // what paid the places of the Demo's rosters
 export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port
@@ -44,6 +45,7 @@ export '../domain/appointments.dart'; // #3637: the Demo's appointments answer t
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
 export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
+export '../domain/roster_payment.dart' show PlacePaidBy, PlacePaidKind, PlacePayment;
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it

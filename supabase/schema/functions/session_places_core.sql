@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.session_places_core(p_workspace_id uuid, p_fro
  SET search_path TO 'public'
 AS $function$
   select s.id,
-         (select count(*)::int from public.session_bookings b where b.session_id = s.id and b.state in ('booked', 'held', 'offered')),
+         public.session_places_taken(s.id),
          (select count(*)::int from public.session_bookings b where b.session_id = s.id and b.state = 'waiting')
     from public.sessions s
    where s.workspace_id = p_workspace_id and s.state = 'scheduled'

@@ -185,7 +185,7 @@ String _zifferOf(_Leg leg, TaxReferenceSet onDay) {
           );
     });
   }
-  if (leg.line.role != BookRole.revenue) return '';
+  if (leg.line.role != BookRole.revenue && leg.line.role != BookRole.revenueGoods) return '';
   final category = [
     for (final r in onDay.where(TaxDomain.rate, country: chMwstSpec.country))
       if (r.value case RateValue(group: final g, :final category)

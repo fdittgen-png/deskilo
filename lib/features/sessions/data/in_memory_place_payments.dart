@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the classes in memory cost and what the people hold, for the Demo and the tests, with the server's rules: the pass
+// is tried first and goes down by one, a place without one stays open, and an open place is settled once, by a pass or by
+// an invoice. The invoice is a number only: the Demo's books are not touched from here.
+import '../domain/roster_payment.dart';
+
+/// The prices of the classes and the passes of the people, beside the rosters in memory.
+class InMemoryPlacePayments {
+  /// [prices] by session, in minor units of [currency] (a class without one is free); [passes] the classes left by member.
+  InMemoryPlacePayments({required this.currency, required Map<String, int> prices, Map<String, int> passes = const {}})
+    : _prices = {...prices},
+      _passes = {...passes};
+
+  final String currency;
+  final Map<String, int> _prices;
+  final Map<String, int> _passes;
+  int _invoices = 0;
+
+  /// What a place of [memberId] in [sessionId] made at the desk or the door owes: paid by a pass held, else open.
+  PlacePayment placeOf(String sessionId, String memberId) {
+    final price = _prices[sessionId] ?? 0;
+    if (price == 0) return PlacePayment(currency: currency);
+    final paid = _take(memberId);
+    return PlacePayment(currency: currency, openMinor: paid == null ? price : null, paidBy: paid);
+  }
+
+  /// One class from what [memberId] holds, or null when nothing is left.
+  PlacePaidBy? _take(String memberId) {
+    final left = _passes[memberId] ?? 0;
+    if (left == 0) return null;
+    _passes[memberId] = left - 1;
+    return PlacePaidBy(PlacePaidKind.pass, left: left - 1);
+  }
+
+  /// [memberId] holds a pass of [classes] from now on, as one sold or granted at the desk.
+  void sold(String memberId, int classes) => _passes[memberId] = (_passes[memberId] ?? 0) + classes;
+
+  /// The place [payment] of [memberId] was cancelled: the class its pass gave comes back.
+  void cancelled(String memberId, PlacePayment? payment) {
+    if (payment?.paidBy?.kind == PlacePaidKind.pass) sold(memberId, 1);
+  }
+
+  /// Whether [memberId] holds a class that would pay a place.
+  bool holds(String memberId) => (_passes[memberId] ?? 0) > 0;
+
+  /// What pays an open place of [memberId] by [how]; null when they hold nothing to take.
+  PlacePaidBy? pay(String memberId, SettleHow how) => switch (how) {
+    SettleHow.pass => _take(memberId),
+    SettleHow.invoice => PlacePaidBy(PlacePaidKind.invoice, number: 'INV-${++_invoices}'),
+  };
+}

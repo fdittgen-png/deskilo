@@ -12292,11 +12292,23 @@ abstract class AppLocalizations {
   /// **'Prepaid expenses'**
   String get bookRolePrepayments;
 
+  /// Kind of entry of the books: a purchase line bought for resale, apart from running costs
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase of goods for resale'**
+  String get bookRolePurchasesGoods;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Revenue'**
   String get bookRoleRevenue;
+
+  /// Kind of entry of the books: an invoice line that sells goods, apart from services
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of goods'**
+  String get bookRoleRevenueGoods;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -61169,6 +61181,24 @@ abstract class AppLocalizations {
   /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
   String get refusalRetentionHold;
 
+  /// refusal DKO14 nothing_open
+  ///
+  /// In en, this message translates to:
+  /// **'This place owes nothing.'**
+  String get refusalRosterNothingOpen;
+
+  /// refusal DKO14 settled
+  ///
+  /// In en, this message translates to:
+  /// **'This place was settled another way meanwhile. Nothing was charged.'**
+  String get refusalRosterPlaceSettled;
+
+  /// refusal DKO14 purchase_running
+  ///
+  /// In en, this message translates to:
+  /// **'This place is being paid online. Wait until that payment ends.'**
+  String get refusalRosterPurchaseRunning;
+
   /// #4529 service categories: refusalServiceCategory
   ///
   /// In en, this message translates to:
@@ -66100,6 +66130,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {from}, no end date'**
   String roomRentWindowOpen(String from);
+
+  /// an open place whose invoice the server refused; what arrives as a list of the missing facts in words
+  ///
+  /// In en, this message translates to:
+  /// **'This class cannot be invoiced yet. Missing: {what}.'**
+  String rosterCannotInvoice(String what);
+
+  /// the roster: issues an invoice of this one class
+  ///
+  /// In en, this message translates to:
+  /// **'Charge this class'**
+  String get rosterCharge;
+
+  /// after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: invoice {number} issued, {amount}.'**
+  String rosterCharged(String person, String number, String amount);
+
+  /// a roster row: the person holds no pass and owes the class; price arrives formatted, with or without the words for VAT
+  ///
+  /// In en, this message translates to:
+  /// **'No pass · {price} open'**
+  String rosterOpenNoPass(String price);
+
+  /// above the people of a class: how many places are owed and their sum; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} open} other{{count} open}} · {amount}'**
+  String rosterOpenTotal(int count, String amount);
+
+  /// a roster row: the class is owed, by somebody who holds a pass or in a business without passes; price arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid · {price} open'**
+  String rosterOpenUnpaid(String price);
+
+  /// a roster row: an invoice of the class was issued; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Charged · invoice {number}'**
+  String rosterPaidInvoice(String number);
+
+  /// a roster row: the invoice of the class was credited whole, so nothing is owed; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Charged · invoice {number}, credited'**
+  String rosterPaidInvoiceCredited(String number);
+
+  /// a roster row: a membership covers the place
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get rosterPaidMembership;
+
+  /// a roster row: the person is paying for the place online at this moment
+  ///
+  /// In en, this message translates to:
+  /// **'Being paid online'**
+  String get rosterPaidOnline;
+
+  /// a roster row: the place is paid, by something this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get rosterPaidOther;
+
+  /// a roster row: a pass that counts no classes paid the place
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get rosterPaidPass;
+
+  /// a roster row: a pass paid the place, with the classes left on it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Pass · none left} one{Pass · {count} left} other{Pass · {count} left}}'**
+  String rosterPaidPassLeft(int count);
+
+  /// a roster row: a trial paid the place
+  ///
+  /// In en, this message translates to:
+  /// **'Trial class'**
+  String get rosterPaidTrial;
+
+  /// after a pass was sold from an open place: the pass counts once its invoice is paid
+  ///
+  /// In en, this message translates to:
+  /// **'Pass sold to {person}. Once its invoice is paid, choose “Use a pass” to pay this class.'**
+  String rosterPassSoldPays(String person);
+
+  /// after an open place was settled with a pass
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: the pass paid this class.'**
+  String rosterPassUsed(String person);
+
+  /// the name of the menu that settles a person's open place, for a tooltip and a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {person}'**
+  String rosterPaymentActions(String person);
+
+  /// the price of a class with the VAT inside; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String rosterPriceVat(String amount);
+
+  /// the settlement of a place lost its answer; the button beside it says Try again
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.'**
+  String get rosterSettleLost;
+
+  /// the roster: takes the class from a pass the person holds
+  ///
+  /// In en, this message translates to:
+  /// **'Use a pass'**
+  String get rosterUsePass;
 
   /// SAF-T Financial export (#2379): why the contact is asked
   ///

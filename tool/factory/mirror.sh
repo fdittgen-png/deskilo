@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# mirror.sh: copies the lane tools of this machine into tool/factory/lane, with the licence line, so the repository holds what
+# runs. Run it from a checkout after a tool has changed, read the diff and commit it. PGlite itself is not copied (see README).
+set -euo pipefail
+from=${LANE_TOOLS:-$HOME/.claude/lane-tools}; to=tool/factory/lane
+[[ -d "$to" && -d "$from" ]] || { echo "mirror: run it from a checkout, on the machine with the tools" >&2; exit 2; }
+licence='# SPDX-License-Identifier: AGPL-3.0-or-later'
+copy() { # <installed name> <name here>
+  if grep -q 'SPDX-License-Identifier' "$from/$1" || [[ "$1" == *.txt ]]; then cat "$from/$1" > "$to/$2"
+  elif head -1 "$from/$1" | grep -q '^#!'; then { head -1 "$from/$1"; echo "$licence"; tail -n +2 "$from/$1"; } > "$to/$2"
+  else { echo "$licence"; cat "$from/$1"; } > "$to/$2"; fi
+}
+for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh \
+  red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py; do
+  copy "$f" "$f"
+done
+copy preview_parts.sh preview.sh
+mkdir -p "$to/pg/extension"
+cp "$from"/pg/*.mjs "$from/pg/platform.sql" "$to/pg/"
+cp "$from"/pg/extension/* "$to/pg/extension/"
+chmod +x "$to"/*.sh "$to"/db.py
+git status --short "$to"
