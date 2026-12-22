@@ -13,6 +13,7 @@ declare
   v_rules jsonb;
   v_late boolean;
   v_side text;
+  v_begun boolean;
   v_me uuid;
   v_promoted uuid;
 begin
@@ -28,9 +29,18 @@ begin
     return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id,
       'state', 'cancelled', 'late', v_b.cancelled_late, 'side', v_b.cancelled_side, 'replayed', false));
   end if;
+  if v_b.state in ('attended', 'no_show') then
+    perform public.refuse('DKO09', '{"reason": "attendance_marked"}'::jsonb,
+                          'the attendance of this place is marked: it is corrected first');
+  end if;
   select r.rules into v_rules from public.session_rule_versions r
    where r.workspace_id = p_workspace_id and r.service_id = v_s.service_id and r.version = v_b.rule_version;
   v_side := public.session_cancel_side(p_workspace_id, v_b.member_id);
+  v_begun := v_s.starts_at <= now();
+  -- a place only held may still lapse after the start: that runs as the person's side, and gives nothing back below
+  if v_side = 'person' and v_begun and v_b.state = 'booked' then
+    perform public.refuse('DKO09', '{"reason": "closed"}'::jsonb, 'this class has begun');
+  end if;
   -- late is the person's cost: the business that cancels after the deadline has decided it, the person has not
   v_late := v_side = 'person' and v_b.state = 'booked' and v_b.cancel_deadline is not null and now() > v_b.cancel_deadline;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
@@ -38,7 +48,7 @@ begin
      set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
          cancelled_at = now(), cancelled_by = v_me, cancelled_late = v_late, cancelled_side = v_side
    where id = v_b.id;
-  if not v_late or coalesce(v_rules ->> 'late_cost', 'credit') = 'nothing' then
+  if not (v_side = 'person' and v_begun) and (not v_late or coalesce(v_rules ->> 'late_cost', 'credit') = 'nothing') then
     perform public.session_entitlement_give_back(p_workspace_id, v_b.id);
   end if;
   if v_b.state in ('booked', 'held', 'offered') then

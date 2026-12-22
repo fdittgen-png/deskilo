@@ -18,6 +18,9 @@ import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import 'validation_trail.dart';
 
+// the event whose trail this shows, for the document that raised it
+export '../../domain/workspace_event.dart';
+
 /// The decision trail of [eventId], resolved from the repository.
 class EventValidationTrail extends ConsumerWidget {
   const EventValidationTrail({

@@ -32,17 +32,13 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
+  "siteNameMissing": "Ein Standort braucht einen Namen.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
+  },
   "siteStreet": "Straße",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "sitePostalCode": "Postleitzahl",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
-  },
-  "siteCity": "Ort",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
   },
   "siteLegalId": "Registrierung der Betriebsstätte",
   "@siteLegalId": {

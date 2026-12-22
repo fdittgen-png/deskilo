@@ -35,7 +35,7 @@ final _cut = <String, Map<String, String>>{
   },
   supplierForm.name: {
     'fr at 2.0, 390x844': 'the label of the supplier number is cut',
-    for (final c in ['fr at 2.0, 1366x768', 'de at 2.0, 1366x768']) c: 'the label of the postcode is cut',
+    'de at 2.0, 390x844': 'the label of the street, which is the customer form\'s, is cut',
   },
   serviceForm.name: {
     for (final c in _cases)
@@ -43,8 +43,7 @@ final _cut = <String, Map<String, String>>{
   },
   siteDialog.name: {
     'fr at 2.0, 390x844': 'the label of the establishment number is cut',
-    for (final c in _cases)
-      if (c.language == 'de') _nameOf(c): 'the label of the establishment number is cut',
+    'de at 2.0, 390x844': 'the labels of the street and of the establishment number are cut',
   },
 };
 

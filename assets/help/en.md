@@ -1250,7 +1250,9 @@ Somebody asked you to confirm something, and you want to answer.
 **Good to know**
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
-- Nobody confirms their own request: it waits for another person, or for the rule's exception ([validation rules](help:user.validation.overview)).
+- Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
+- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.
+- If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
@@ -1272,7 +1274,7 @@ You want one place that answers: does anything need me today?
 
 - This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
 - One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
-- You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
+- You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
 - **Yours** is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.
 - When a part of the list could not be read, a line above the headings says so ("1 part could not be read, so something may be missing"); tap the line of that part to read it again. The rest of the list still shows.
 - It also lists configuration that is not done: "Set up: …" for each required area of the setup list that is not ready (only for someone who configures the space), and "… switched-on features wait for “…”" when a switched-off feature holds others back. A tap opens the screen where it is set up, or **Features**.
@@ -1298,7 +1300,8 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 - A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
-- The banner on top applies to every rule: **Nobody validates their own**.
+- The banner on top applies to every rule: **Nobody validates their own**. An owner who is the only person able to decide does so, and it is recorded.
+- Each card says who can decide under it now: **Can decide now:** with the names, or **Only you: you decide your own**. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example "2 approvals, but only 1 person can approve".
 - You need the permission to configure validation policies; owners always have it.
 
 **See also:** [Required validations](help:user.validation.required-count) · [The role matrix](help:user.roles.matrix)
@@ -1372,7 +1375,7 @@ For some acts an administrator's approval alone is not enough.
 
 **Audience:** Owner
 
-You run a space on your own and need to be able to settle your own requests.
+Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers **Decide it yourself**.
 
 ![](assets/help/images/user-validation-owner-self.en.b8fa17aa9.jpg)
 
@@ -1384,7 +1387,7 @@ You run a space on your own and need to be able to settle your own requests.
 
 **Good to know**
 
-- Off, an owner's own request waits for someone else. On, the owner settles it.
+- Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.
 - This is the owner's exception alone: an administrator never validates their own act.
 - The switch appears when your workspace has the validation chain feature on.
 
@@ -2479,6 +2482,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](help:user.validation.overview). Only then does it settle your balance.
+- While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Finance alerts](help:user.money.alerts)
@@ -3210,7 +3214,7 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
@@ -3277,6 +3281,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
+- When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
@@ -4825,12 +4830,13 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
+- If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
@@ -4997,6 +5003,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 - A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
+- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
@@ -5873,7 +5880,8 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street**, **Post code**, **City** and the levels that belong to it.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+4. Save, then choose the levels that belong to it.
 
 **Good to know**
 
@@ -6159,6 +6167,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A field left empty keeps the tariff.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
+- While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands)
@@ -6372,7 +6381,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 
 With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
-A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own.
+A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
 With the **Classes on request** feature on, a class or a course also has a **Way to join**: **As the business sets it** (the setting Classes: way to join, **Book a place** unless you change it), **Book a place**, or **On request**. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.
 
@@ -6805,15 +6814,15 @@ You declare how your organisation stands with VAT. The choice decides which numb
 **Steps**
 
 1. Open [Legal identity & e-invoicing](app:/legal-identity).
-2. In **VAT regime**, choose **Outside the scope of VAT**, **VAT-exempt (small-business scheme)** or **VAT-registered (charges VAT)**.
+2. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**.
 3. Tap **Save**.
 
 **Good to know**
 
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
-- Exempt or registered: your VAT number is asked for.
+- Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, under the VAT-registered or the outside-the-scope regime. Invoices under the VAT-exempt regime are issued outside the app with your accountant.
+- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
@@ -9980,7 +9989,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 
 **Good to know**
 
-- Nobody validates their own act. It waits for someone else, unless the owner exception is switched on.
+- Nobody validates their own act. It waits for someone else, unless the owner exception is switched on or the owner is the only person able to decide. Then the owner decides, and it is recorded.
 - Every decision is recorded: who, when, on what.
 - A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.
 
@@ -10041,7 +10050,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 **Good to know**
 
 - The editor itself says **Not enough eligible validators.** when a count clearly exceeds the people available. It does not catch every case.
-- A solo owner who asks for something for themselves is waiting for someone else: either add an administrator, or switch on **The owner may validate their own** under **Chained validations**.
+- A solo owner decides their own request where the rule asks for one person: it offers **Decide it yourself**. A rule that asks for two stays as written and waits: add an administrator, or lower its number.
 - Pausing or removing an administrator can leave a rule short. Recount after every change of team.
 
 **Result** Every rule can be answered by people who exist.
@@ -10107,7 +10116,7 @@ Answer two questions: do members pay you for the space, and do you want the lega
 |---|---|---|
 | 1. No money | The space is free, or members are friends who share the rent outside the app | You leave the money features off. Members book; nobody is billed. |
 | 2. Statements and payments, invoices outside | You already have an accountant or an invoicing tool, or you work in a country DesKilo cannot issue invoices for | Members have a monthly statement, you record the payments you receive, and you export the figures for your accountant. The legal invoices are produced elsewhere. |
-| 3. Invoices issued by DesKilo | You are in France or Germany, and you are either VAT-registered or outside the scope of VAT (an association, for example) | DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them. |
+| 3. Invoices issued by DesKilo | You are in France or Germany, and you are settled on whether you charge VAT | DesKilo produces signed, numbered invoices from what was booked, with your legal identity printed on them. |
 
 **Steps**
 
@@ -10118,8 +10127,8 @@ Answer two questions: do members pay you for the space, and do you want the lega
 **Good to know**
 
 - In-app invoice issuing exists today for a workspace in **France** or **Germany**. In any other country, use path 2: statements stay available.
-- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge, export and VAT-exempt invoices must be reviewed and issued outside the app with your accountant.
-- A seller on the small-business exemption scheme (franchise en base, Kleinunternehmer) cannot issue invoices in the app: the server refuses the exempt VAT category. Keep path 2, and issue those invoices elsewhere.
+- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.
+- A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.
 - Switching a feature off stops new business of that kind; it deletes nothing.
 - You can stay on path 2 forever. Many associations do.
 
@@ -10257,7 +10266,7 @@ You tell DesKilo who is selling, so every invoice names you correctly. This is t
 The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these ready:
 
 - your organisation type: a business, or a non-profit association;
-- your VAT regime: outside the scope of VAT, VAT-exempt (small-business scheme), or VAT-registered. The app can issue invoices for the first and the last only; with the small-business exemption, the screen records your status but invoices must be issued elsewhere (path 2);
+- your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
 - the reason no VAT is charged, if you charge none.
@@ -10266,7 +10275,7 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 
 **Steps**
 
-1. Open [Legal identity & e-invoicing](app:/legal-identity) and work from the top: the **VAT regime** first, then the identifiers, the address and the **Invoice mentions**.
+1. Open [Legal identity & e-invoicing](app:/legal-identity) and work from the top: the answer to **Do you charge VAT?** first, then the identifiers, the address and the **Invoice mentions**.
 2. Fill the payment terms, the late-payment mentions and the other mentions your country requires (see [Your legal identity](help:user.money.legal.identity)).
 3. Tap **Save**, then read the invoice template once with your accountant (see [The invoice PDF template](help:user.money.reports.invoice-template)).
 
@@ -10286,6 +10295,10 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - Invoices already issued keep the identity they were signed with; a change applies to the next ones.
 - Only an owner or an active co-owner can open this screen, and the **Invoices** feature must be on.
 - A space made from a template does not carry your identity: enter it again. A deployment between the two sides of a pair does carry it.
+- You can change the answer later: your VAT number and your registration number are both kept.
+- If the business has no VAT rate yet, saving the answer adds the usual rates of your country, even when you charge no VAT: you still buy with VAT.
+- The first invoice waits until the question is answered. When an invoice, a month or a quote lacks something of yours, **Enter it now** opens **What your invoices must state**. It asks only what is missing: the address, the answer about VAT or a number. Tap **Save** and you are back in your document.
+- Someone who may not change the settings of the business reads what is missing and who can enter it.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Organisation type](help:user.money.legal.seller-kind)
 

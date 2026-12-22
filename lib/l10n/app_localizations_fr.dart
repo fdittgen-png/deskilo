@@ -2233,6 +2233,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places de cours à régler, $amount',
+      one: '$count place de cours à régler, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2316,6 +2327,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'bankLines':
           'Les mouvements bancaires à rapprocher n’ont pas pu être lus',
       'vatReturns': 'Les déclarations de TVA n’ont pas pu être lues',
+      'openClassPlaces': 'Les places de cours à régler n’ont pas pu être lues',
       'accountingConnections': 'Les liaisons comptables n’ont pas pu être lues',
       'other': 'Une partie de cette liste n’a pas pu être lue',
     });
@@ -10074,6 +10086,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.';
 
   @override
+  String get classPriceBuyPlace => 'Acheter cette place';
+
+  @override
+  String get classPriceCovered => 'Couvert par votre carte';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason Ce cours coûte $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount TTC, TVA $rate';
+  }
+
+  @override
+  String get classPricesUnread => 'Les prix des cours n’ont pas pu être lus.';
+
+  @override
   String get classPublishInMe => 'Publier dans Mon espace';
 
   @override
@@ -11346,19 +11377,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'Fichier de déclaration de TVA : qualifié. Il suit $module, et son acceptation est enregistrée.';
-  }
+  String get coverageVatFilingQualified =>
+      'Fichier de déclaration de TVA : qualifié. Son acceptation par l\'administration est enregistrée.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus à $module. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingStale =>
+      'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus au fichier écrit ici. Vérifiez le fichier avant de le déposer.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'Fichier de déclaration de TVA : en test seulement. Il suit $module ; il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'Fichier de déclaration de TVA : en test seulement. Il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -12146,6 +12174,11 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$count autre personne',
     );
     return '$_temp0';
+  }
+
+  @override
+  String decideTogetherNow(String who) {
+    return 'Désormais, $who ou vous décidez des factures l\'un de l\'autre.';
   }
 
   @override
@@ -16096,6 +16129,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String eventSoleDecision(String actor, String what, String amount) {
     return '$actor a décidé, étant la seule personne à le pouvoir : $what · $amount';
+  }
+
+  @override
+  String eventSoleDecisionPlain(String actor, String what) {
+    return '$actor a décidé, étant la seule personne à le pouvoir : $what';
   }
 
   @override
@@ -23546,7 +23584,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Le numéro de TVA manque — un vendeur exonéré doit l\'indiquer.';
+      'Le numéro de TVA manque — une entreprise qui facture la TVA doit l\'indiquer.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23960,6 +23998,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'Le numéro d\'inscription à la TVQ de l\'entreprise délivré par Revenu Québec, sous la forme 1234567890 TQ0001, dans l\'identité légale (la facture perçoit la TVQ)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'La situation de l’entreprise au regard de la TVA : une réponse à choisir parmi trois';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -27239,7 +27281,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Hors du champ de la TVA », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
+      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Notre activité est hors du champ de la TVA (association, organisme public) », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
 
   @override
   String get legalIdentityCity => 'Ville';
@@ -27256,24 +27298,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get legalIdentityLegalId => 'Numéro d\'immatriculation';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Numéro d’immatriculation ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Code postal';
 
   @override
-  String get legalIdentityRegime => 'Régime de TVA';
-
-  @override
-  String get legalIdentityRegimeExempt => 'Exonéré de TVA (franchise en base)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Le régime détermine le numéro exigé par la norme : un numéro d’immatriculation hors champ de la TVA, un numéro de TVA en franchise.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Hors du champ de la TVA';
-
-  @override
-  String get legalIdentityRegimeVatRegistered =>
-      'Assujetti à la TVA (facture la TVA)';
 
   @override
   String get legalIdentitySaved => 'Identité légale enregistrée.';
@@ -41757,7 +41790,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestBlock => 'Bloquer';
 
   @override
+  String get requestDecideFailed =>
+      'Votre décision n\'a pas pu être enregistrée. Réessayez.';
+
+  @override
+  String get requestDecideYourself => 'Décider vous-même';
+
+  @override
+  String get requestDecideYourselfHint =>
+      'Personne d\'autre ne peut décider de cette demande. Votre décision est enregistrée comme prise seul.';
+
+  @override
+  String requestFigureDiscount(String percent) {
+    return '$percent de remise';
+  }
+
+  @override
+  String requestFigureHalfDay(String figure) {
+    return '$figure par demi-journée supplémentaire';
+  }
+
+  @override
+  String requestFigureInstead(String after, String before) {
+    return '$after au lieu de $before';
+  }
+
+  @override
+  String requestFigureMonth(String figure) {
+    return '$figure par mois';
+  }
+
+  @override
+  String requestFigureShare(String figure) {
+    return '$figure du temps plein';
+  }
+
+  @override
+  String requestFiguresFrom(String figures, String date) {
+    return '$figures, à partir du $date';
+  }
+
+  @override
   String get requestIgnore => 'Ignorer';
+
+  @override
+  String get requestRuleStuck =>
+      'Avec sa règle, personne ne peut la faire aboutir pour le moment.';
+
+  @override
+  String requestSince(String when) {
+    return 'En attente depuis : $when';
+  }
+
+  @override
+  String get requestWithdraw => 'Retirer';
+
+  @override
+  String get requestWithdrawBody =>
+      'Rien ne change, et plus personne n\'est sollicité. Vous pourrez refaire la demande plus tard.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'La demande n\'a pas pu être retirée. Réessayez.';
+
+  @override
+  String get requestWithdrawTitle => 'Retirer cette demande ?';
+
+  @override
+  String requestWithdrawn(String line) {
+    return 'Retirée : $line';
+  }
 
   @override
   String get reservationCalendarFileButton =>
@@ -42727,6 +42829,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rosterUsePass => 'Utiliser une carte';
 
   @override
+  String ruleCanDecideNow(String who) {
+    return 'Peuvent décider maintenant : $who';
+  }
+
+  @override
+  String get ruleOnlyYou => 'Vous seul : vous décidez des vôtres';
+
+  @override
   String get saftContactIntro =>
       'Le fichier de l’administration nomme une personne de contact, et celui du Luxembourg aussi un téléphone. Elle n’est écrite que dans ce fichier.';
 
@@ -43218,6 +43328,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Place $seat aujourd\'hui';
   }
+
+  @override
+  String get sellerFactsAnswerRequired =>
+      'Choisissez l’une des trois réponses.';
+
+  @override
+  String get sellerFactsEnter => 'Le saisir maintenant';
+
+  @override
+  String get sellerFactsIntro =>
+      'Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Un propriétaire, ou une autre personne qui peut modifier les réglages de l’entreprise, peut le saisir.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Laissez vide si votre organisation n’a pas de numéro.';
+
+  @override
+  String get sellerFactsRequired => 'Vos factures doivent l’indiquer.';
+
+  @override
+  String get sellerFactsTitle => 'Ce que vos factures doivent indiquer';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Cela ne ressemble pas à un numéro de TVA : vérifiez les lettres et les chiffres.';
 
   @override
   String seriesBookedCount(int count) {
@@ -47620,7 +47759,7 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'Dès qu\'une approbation est donnée.',
       zero: 'Dès que $required approbations sont données.',
     );
-    return '$_temp0 Un refus la clôt, et personne n\'approuve sa propre demande.';
+    return '$_temp0 Un refus la clôt, et personne n\'approuve sa propre demande, sauf un propriétaire qui est seul à le pouvoir.';
   }
 
   @override
@@ -49765,9 +49904,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutViewWeek => 'Afficher une semaine';
 
   @override
-  String get siteCity => 'Ville';
-
-  @override
   String get siteDelete => 'Supprimer ce site';
 
   @override
@@ -49784,7 +49920,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteName => 'Nom du site';
 
   @override
-  String get sitePostalCode => 'Code postal';
+  String get siteNameMissing => 'Un site a besoin d\'un nom.';
 
   @override
   String get siteRegistrationHint =>
@@ -49795,9 +49931,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get siteStreet => 'Rue';
-
-  @override
-  String get siteVatId => 'Numéro de TVA (cette entité)';
 
   @override
   String get sitesAdd => 'Ajouter un site';
@@ -49856,6 +49989,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',
       'billPaid': 'Facture payée',
+      'requestAccepted': 'Propre demande acceptée',
+      'requestDeclined': 'Propre demande refusée',
       'other': 'Décidé',
     });
     return '$_temp0';
@@ -53762,7 +53897,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Choisissez le pays du fournisseur.';
+      'Choisissez le pays de l\'entreprise.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53773,10 +53908,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierLookupEnterManually => 'Saisir manuellement';
 
   @override
-  String get supplierLookupFind => 'Rechercher la société';
-
-  @override
-  String get supplierLookupIdentifier => 'Numéro de TVA';
+  String get supplierLookupFind => 'Rechercher par numéro de TVA';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53792,7 +53924,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
+      'Saisissez le numéro de TVA de l\'entreprise. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53801,10 +53933,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'La réponse du registre n\'a pas pu être lue. Réessayez, ou continuez manuellement.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Ou saisissez les informations ci-dessous.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53822,7 +53950,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.';
+      'La recherche a été refusée : vous ne pouvez pas l\'utiliser ici, ou la vérification de TVA est désactivée.';
 
   @override
   String get supplierLookupRetry => 'Réessayer';
@@ -54034,9 +54162,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersEmpty => 'Aucun fournisseur pour le moment.';
 
   @override
-  String get suppliersFieldCity => 'Ville';
-
-  @override
   String get suppliersFieldContact => 'Contact';
 
   @override
@@ -54051,15 +54176,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Laissez vide pour le prochain numéro libre.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Code postal';
-
-  @override
-  String get suppliersFieldTaxId => 'Identifiant fiscal';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'N° de TVA avec préfixe pays.';
 
   @override
   String suppliersHeld(String amount) {
@@ -54131,9 +54247,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Rechercher par nom, numéro ou numéro fiscal';
-
-  @override
-  String get suppliersSectionCompany => 'Entreprise';
 
   @override
   String get suppliersSectionTax => 'Fiscalité';
@@ -59523,7 +59636,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get validationNoSelfDesc =>
-      'Celui qui crée un événement ne le valide jamais. Il attend quelqu\'un d\'autre, ou expire sans décision.';
+      'Celui qui crée un événement ne le valide jamais. Il attend quelqu\'un d\'autre, ou expire sans décision. Un propriétaire qui est la seule personne à pouvoir décider le fait, et c\'est enregistré.';
 
   @override
   String get validationNoSelfShort => 'Jamais le sien';
@@ -59545,7 +59658,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get validationOwnerSelfDesc =>
-      'La seule exception, et elle est au propriétaire seul : un admin ne valide jamais son propre acte.';
+      'Le propriétaire valide le sien même quand quelqu\'un d\'autre le pourrait. Un admin ne valide jamais son propre acte.';
 
   @override
   String get validationOwnerSelfShort => 'Le propriétaire peut valider le sien';
@@ -59966,6 +60079,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Taxe';
+
+  @override
+  String get vatAnswerCharges => 'Nous facturons la TVA';
+
+  @override
+  String get vatAnswerOtherText => 'Utiliser un autre texte';
+
+  @override
+  String get vatAnswerOutside =>
+      'Notre activité est hors du champ de la TVA (association, organisme public)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Sans TVA, vos factures indiquent : $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Facturez-vous la TVA ?';
+
+  @override
+  String get vatAnswerSmall =>
+      'Nous sommes sous le seuil des petites entreprises (franchise en base)';
 
   @override
   String get vatChangeByLaw => 'Changement par la loi';
@@ -60397,6 +60532,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Supprimer';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Taux de TVA $name';
+  }
 
   @override
   String get vatRatesTile => 'Taux de TVA';

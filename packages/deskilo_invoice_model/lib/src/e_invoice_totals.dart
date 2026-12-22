@@ -67,6 +67,16 @@ class EInvoiceTotals {
   final int moneyCents;
 }
 
+/// BT-32 — the tax registration an exempt [seller] without a VAT number states:
+/// its registration number, without the spaces it is printed with. Empty for
+/// everyone else: a VAT number (BT-31) says it already, and a seller outside the
+/// scope of VAT is named by its legal registration alone (BT-30).
+String sellerTaxRegistrationOf(InvoiceParty seller) =>
+    vatRegimeFromWire(seller.vatRegime).acceptsTaxRegistration &&
+        seller.vatId.isEmpty
+    ? seller.legalId.replaceAll(' ', '')
+    : '';
+
 EInvoiceTotals eInvoiceTotalsOf({
   required Invoice invoice,
   required InvoiceParty seller,

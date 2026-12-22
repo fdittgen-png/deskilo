@@ -160,7 +160,8 @@ class DemoTradeCityData with DemoOwnStores {
     ));
     data.accessories.seedSmallCatalog(workspaceId: city.id);
     seedCityCharger(data.chargingStations, city.prefix);
-    events.viewerPermissions = demoViewerPermissions(
+    wireEventPeople(
+      events,
       space,
       data.roles,
       city.id,

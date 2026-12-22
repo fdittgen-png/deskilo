@@ -800,12 +800,13 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
 **Gut zu wissen**
 
+- Bezahlt nichts, was Sie besitzen, den Kurs, wird die Buchung abgelehnt und die Meldung nennt den Preis des Kurses. Solange der Betrieb eine Karte dafür verkauft, steht **Diesen Platz kaufen** neben der Meldung. Konnten die Preise nicht gelesen werden, sagt die Seite das und zeigt keinen; buchen können Sie trotzdem.
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
@@ -979,6 +980,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung, und eine fehlende Karte hält an der Tür niemanden auf: Ein bezahlter Kurs nimmt, was die Person hält; gibt es nichts zu nehmen, bleibt der Platz **offen**. Dasselbe gilt, wenn Sie für jemand anderen buchen. Wer für sich selbst bucht oder sich selbst hinzufügt, braucht wie bisher eine Karte, ebenso jede Person, die Ihr Assistent hinzufügt.
 - Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
+- Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
@@ -1896,7 +1898,8 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 1. Schalten Sie **Standorte** in [Funktionen](app:/features) ein.
 2. Öffnen Sie [Standorte](app:/settings/sites) und tippen Sie auf **Standort hinzufügen**.
-3. Füllen Sie **Name des Standorts**, **Straße**, **Postleitzahl**, **Ort** und die Etagen aus, die dazugehören.
+3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Nur der Name ist Pflicht, und das Land beginnt mit Ihrem eigenen.
+4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
 
 **Gut zu wissen**
 

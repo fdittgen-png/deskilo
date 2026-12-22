@@ -167,18 +167,9 @@ Start four agent sessions in the root checkout, each with a stable name so the o
 
 ## Restarting a session
 
-**The Lead**, after a restart or context compaction:
+One line per window brings a session back: see [Session skills](Session-Skills). The session then reads memory, disk, queue, worktrees and its handoff note in one call (`tool/factory/lane/session_start.sh`) and goes on where it stopped. The merge queue and the autopilot run on their own; the Lead starts them again only when they are down.
 
-1. Read the project rules ([CLAUDE.md](https://github.com/fdittgen-png/deskilo/blob/master/CLAUDE.md), [AGENT_RULES.md](https://github.com/fdittgen-png/deskilo/blob/master/docs/AGENT_RULES.md)) and this page.
-2. List the open batch PRs (`gh pr list --search 'head:milestone'`) and the int branches (`git ls-remote origin 'refs/heads/int/v3-r*'`).
-3. Restart the autopilot at the open batch's number, or at the newest int's number if no PR is open: `bash ~/.claude/lead-tools/autopilot.sh <N>` in the background.
-4. List the lane sessions and ask each for its current item and head. Re-issue the queue.
-
-**A lane**, after a restart:
-
-1. Read this page and the issue it holds.
-2. Find its worktree and branch, merge the newest int, and continue from the last green step.
-3. Send the Lead a status line: item, head, what is left.
+A session that ends writes its handoff note first and pushes all its work, so nothing depends on a conversation.
 
 ## Rules that do not change
 

@@ -20,6 +20,9 @@ values (pg_temp.u(101), 'Milano 4105', 'IT', 'EUR', 'Europe/Rome', pg_temp.u(1),
        (pg_temp.u(102), 'Paris 4105', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'not_subject', '{"invoicing": true}'),
        (pg_temp.u(103), 'Boston 4105', 'US', 'USD', 'America/New_York', pg_temp.u(1), 'not_subject',
         '{"invoicing": true, "salesTax": true}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', now()),
        (pg_temp.u(202), pg_temp.u(102), pg_temp.u(1), true, true, 'active', now()),

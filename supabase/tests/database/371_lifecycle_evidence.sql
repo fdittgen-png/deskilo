@@ -73,10 +73,16 @@ begin
   values ('Lifecycle A', 'FR', 'EUR', 'Europe/Paris', uo, '1 rue du Pilote', 'Pézenas', '34120', 'vat_registered', 'FR12345678901',
           '{"moneyTab": true, "invoicing": true, "numberSequences": true, "accountingBook": true, "accountingPeriods": true, "accountingConnectors": true}'::jsonb)
   returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
   values ('Lifecycle B', 'DE', 'EUR', 'Europe/Berlin', ub,
           '{"moneyTab": true, "invoicing": true, "accountingBook": true, "accountingConnectors": true}'::jsonb)
   returning id into wb;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = wb;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at) values (ws, uo, true, true, '2026-01-01') returning id into mo;
   insert into public.members (workspace_id, user_id, subscription_pct, joined_at, customer_capacity) values (ws, um, 1, '2026-01-01', 'consumer') returning id into mm;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at) values (wb, ub, true, true, '2026-01-01') returning id into mb;

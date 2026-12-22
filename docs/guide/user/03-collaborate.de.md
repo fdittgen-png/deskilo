@@ -126,7 +126,9 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 **Gut zu wissen**
 
 - Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.
-- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel ([Validierungsregeln](help:user.validation.overview)).
+- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie ([Validierungsregeln](help:user.validation.overview)).
+- Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung, eine Ausgabe oder eine Zahlung nehmen Sie dort zurück, wo Sie sie erfasst haben.
+- Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage **Selbst entscheiden** an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.
 - Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
@@ -149,7 +151,7 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 
 - Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle (n)“.
 - Eine Zeile steht für eine Art von Arbeit: „2 Beitrittsanfragen annehmen“ ist eine Zeile für zwei Personen, während jede zu bestätigende Anfrage eine eigene Zeile ist. Wartet nichts, sagt der Bildschirm **Nichts wartet auf Sie**.
-- Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
+- Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, noch unbezahlte Kursplätze, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
 - **Für Sie** ist Ihre eigene Arbeit in diesem Unternehmen, nach allem, worauf das Unternehmen wartet: ein Ihnen angebotener Kursplatz, den Sie annehmen, bevor das Angebot endet (öffnet die Kurse); eine Ihrer Buchungen ohne Antwort (öffnet die Buchungsseite, die den Server erneut fragt); Ihre noch zu zahlenden Belege dieses Unternehmens, wobei der zuerst fällige bestimmt, wo die Zeile steht (öffnet Ihre Finanzen für dieses Unternehmen); Nachrichtenanfragen zum Annehmen oder Ignorieren (öffnen Ihre Nachrichten); und Ihr Assistentenzugang, der bald endet. Ein Mitglied ohne weitere Berechtigung sieht nur diesen Abschnitt.
 - Konnte ein Teil der Liste nicht gelesen werden, sagt es eine Zeile über den Überschriften („1 Teil konnte nicht gelesen werden, es kann also etwas fehlen“); tippen Sie auf die Zeile dieses Teils, um ihn erneut zu lesen. Der Rest der Liste wird trotzdem angezeigt.
 - Er listet auch Konfiguration, die noch fehlt: „Einzurichten: …“ für jeden erforderlichen Bereich der Einrichtungsliste, der nicht bereit ist (nur für jemanden, der den Space konfiguriert), und „… eingeschaltete Funktionen warten auf „…““, wenn eine ausgeschaltete Funktion andere zurückhält. Ein Tippen öffnet den Bildschirm, auf dem es eingerichtet wird, oder **Funktionen**.
@@ -176,7 +178,8 @@ Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätige
 
 - Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, verspätetes Einchecken in einen Kurs, Vertretungen für eine Einheit, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.
 - Jede Entscheidung ist ein Ereignis: wer entschieden hat, wann und worüber. Nichts wird stillschweigend validiert.
-- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**.
+- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**. Ein Inhaber, der als Einziger entscheiden kann, tut es, und das wird festgehalten.
+- Jede Karte sagt, wer jetzt nach ihr entscheiden kann: **Können jetzt entscheiden:** mit den Namen oder **Nur Sie: Sie entscheiden über Ihr Eigenes**. Eine Regel, die mehr Personen verlangt, als Sie haben, bleibt, wie Sie sie geschrieben haben, und ihre Karte sagt es, zum Beispiel „2 Freigaben, aber nur 1 Person kann freigeben“.
 - Sie brauchen die Berechtigung, Validierungsregeln zu konfigurieren; Inhaber haben sie immer.
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Die Rollenmatrix](help:user.roles.matrix)
@@ -254,7 +257,7 @@ Für manche Handlungen genügt die Zustimmung eines Administrators allein nicht.
 
 **Zielgruppe:** Inhaber
 
-Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledigen können.
+Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen trotzdem selbst erledigen. Allein in Ihrem Space brauchen Sie keinen Schalter: Die Anfrage bietet **Selbst entscheiden** an.
 
 <p><img src="images/user-validation-owner-self.de.jpg" width="280"></p>
 
@@ -266,7 +269,7 @@ Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledige
 
 **Gut zu wissen**
 
-- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen. Ist es an, erledigt der Inhaber sie selbst.
+- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen, außer niemand sonst kann sie entscheiden und die Regel verlangt eine Person: Dann entscheidet der Inhaber, und das wird festgehalten. Ist es an, erledigt der Inhaber sie selbst, auch wenn jemand anderes es könnte.
 - Das ist allein die Ausnahme des Inhabers: Ein Administrator validiert nie seine eigene Handlung.
 - Der Schalter erscheint, wenn Ihr Workspace die Funktion Validierungskette eingeschaltet hat.
 

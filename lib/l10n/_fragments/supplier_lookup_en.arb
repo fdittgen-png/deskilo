@@ -1,27 +1,19 @@
 {
   "@@locale": "en",
-  "supplierLookupFind": "Find company details",
+  "supplierLookupFind": "Find by VAT number",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Or enter the details yourself below.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupEnterManually": "Enter manually",
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Enter the supplier's VAT number. The registry answers with what it holds; you review everything before saving.",
+  "supplierLookupIntro": "Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choose the supplier's country.",
+  "supplierLookupCountryMissing": "Choose the country of the business.",
   "@supplierLookupCountryMissing": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "VAT number",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "With or without the country prefix; spaces, dots and dashes are ignored.",
@@ -94,7 +86,7 @@
   "@supplierLookupMalformed": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.",
+  "supplierLookupRefused": "The lookup was refused: you may not use it here, or VAT verification is switched off.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },

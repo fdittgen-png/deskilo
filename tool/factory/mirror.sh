@@ -16,6 +16,9 @@ for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py first_tests
   copy "$f" "$f"
 done
 copy preview_parts.sh preview.sh
+# the shared memory budget all of them book from, and what a session reads at its start
+copy ram.py ram.py
+copy session_start.sh session_start.sh
 mkdir -p "$to/pg/extension"
 cp "$from"/pg/*.mjs "$from/pg/platform.sql" "$to/pg/"
 cp "$from"/pg/extension/* "$to/pg/extension/"

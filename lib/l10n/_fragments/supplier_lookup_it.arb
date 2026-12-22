@@ -1,27 +1,19 @@
 {
   "@@locale": "it",
-  "supplierLookupFind": "Cerca i dati dell'azienda",
+  "supplierLookupFind": "Cerca con la partita IVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oppure inserisca i dati qui sotto.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupEnterManually": "Inserire manualmente",
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Inserisca la partita IVA del fornitore. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.",
+  "supplierLookupIntro": "Inserisca la partita IVA dell'azienda. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Scelga il paese del fornitore.",
+  "supplierLookupCountryMissing": "Scelga il paese dell'azienda.",
   "@supplierLookupCountryMissing": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "Partita IVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Con o senza prefisso paese; spazi, punti e trattini sono ignorati.",
@@ -94,7 +86,7 @@
   "@supplierLookupMalformed": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La ricerca è stata rifiutata: Lei non gestisce i fornitori qui, oppure la verifica IVA è disattivata.",
+  "supplierLookupRefused": "La ricerca è stata rifiutata: Lei non può usarla qui, oppure la verifica IVA è disattivata.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },

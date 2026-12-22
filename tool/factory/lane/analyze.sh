@@ -22,7 +22,8 @@ done
 trap 'rm -rf "$LOCK"' EXIT
 echo $$ > "$LOCK/pid"; echo "$PWD" > "$LOCK/what"
 start=$SECONDS
-dart analyze --fatal-infos "$@"
+# 22 Dec: 4.7 GB (measured peak) from the one memory budget of this Mac, taken after the lock; 75 also means no room.
+python3 "$HOME/.claude/lane-tools/ram.py" run analyze 4700 1200 -- dart analyze --fatal-infos "$@"
 status=$?
 echo "analyze.sh: exit $status for $PWD (waited ${waited}s, ran $((SECONDS - start))s)" >&2
 exit $status

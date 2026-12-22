@@ -2207,6 +2207,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionSettleClassPlaces(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count class places open, $amount',
+      one: '$count class place open, $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionShareReminders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2285,6 +2296,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'eInvoiceInbox': 'The supplier e-invoices received could not be read',
       'bankLines': 'The bank movements to match could not be read',
       'vatReturns': 'The VAT returns could not be read',
+      'openClassPlaces': 'The class places still open could not be read',
       'accountingConnections': 'The accounting connections could not be read',
       'other': 'A part of this list could not be read',
     });
@@ -9958,6 +9970,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
 
   @override
+  String get classPriceBuyPlace => 'Buy this place';
+
+  @override
+  String get classPriceCovered => 'Covered by your pass';
+
+  @override
+  String classPriceRefused(String reason, String price) {
+    return '$reason This class costs $price.';
+  }
+
+  @override
+  String classPriceVat(String amount, String rate) {
+    return '$amount incl. VAT $rate';
+  }
+
+  @override
+  String get classPricesUnread =>
+      'The prices of the classes could not be read.';
+
+  @override
   String get classPublishInMe => 'Publish in Me';
 
   @override
@@ -11222,19 +11254,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'VAT return file: qualified. It follows $module, and its acceptance is recorded.';
-  }
+  String get coverageVatFilingQualified =>
+      'VAT return file: qualified. Its acceptance by the authority is recorded.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'VAT return file: stale. The recorded proof no longer matches $module. Check the file before you file it.';
-  }
+  String get coverageVatFilingStale =>
+      'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'VAT return file: test only. It follows $module; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -12012,6 +12041,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 other person',
     );
     return '$_temp0';
+  }
+
+  @override
+  String decideTogetherNow(String who) {
+    return 'From now on $who or you decide each other\'s bills.';
   }
 
   @override
@@ -15902,6 +15936,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String eventSoleDecision(String actor, String what, String amount) {
     return '$actor decided as the only person who could: $what · $amount';
+  }
+
+  @override
+  String eventSoleDecisionPlain(String actor, String what) {
+    return '$actor decided as the only person who could: $what';
   }
 
   @override
@@ -23265,7 +23304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'The VAT number is missing — an exempt seller must state one.';
+      'The VAT number is missing — a business that charges VAT must state it.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23673,6 +23712,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'The business\'s QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'How the business stands towards VAT: one of three answers to choose';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -26923,7 +26966,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
+      'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
 
   @override
   String get legalIdentityCity => 'City';
@@ -26939,23 +26982,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalIdentityLegalId => 'Company registration number';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Company registration number ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Post code';
 
   @override
-  String get legalIdentityRegime => 'VAT regime';
-
-  @override
-  String get legalIdentityRegimeExempt => 'VAT-exempt (small-business scheme)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Outside the scope of VAT';
-
-  @override
-  String get legalIdentityRegimeVatRegistered => 'VAT-registered (charges VAT)';
 
   @override
   String get legalIdentitySaved => 'Legal identity saved.';
@@ -41278,7 +41313,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestBlock => 'Block';
 
   @override
+  String get requestDecideFailed =>
+      'Your decision could not be saved. Try again.';
+
+  @override
+  String get requestDecideYourself => 'Decide it yourself';
+
+  @override
+  String get requestDecideYourselfHint =>
+      'Nobody else can decide this request. Your decision is recorded as taken alone.';
+
+  @override
+  String requestFigureDiscount(String percent) {
+    return '$percent off';
+  }
+
+  @override
+  String requestFigureHalfDay(String figure) {
+    return '$figure for each extra half-day';
+  }
+
+  @override
+  String requestFigureInstead(String after, String before) {
+    return '$after instead of $before';
+  }
+
+  @override
+  String requestFigureMonth(String figure) {
+    return '$figure a month';
+  }
+
+  @override
+  String requestFigureShare(String figure) {
+    return '$figure of full time';
+  }
+
+  @override
+  String requestFiguresFrom(String figures, String date) {
+    return '$figures, from $date';
+  }
+
+  @override
   String get requestIgnore => 'Ignore';
+
+  @override
+  String get requestRuleStuck =>
+      'Under its rule nobody can complete it at the moment.';
+
+  @override
+  String requestSince(String when) {
+    return 'Waiting since $when';
+  }
+
+  @override
+  String get requestWithdraw => 'Withdraw';
+
+  @override
+  String get requestWithdrawBody =>
+      'Nothing changes, and nobody is asked any more. You can ask again later.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'The request could not be withdrawn. Try again.';
+
+  @override
+  String get requestWithdrawTitle => 'Withdraw this request?';
+
+  @override
+  String requestWithdrawn(String line) {
+    return 'Withdrawn: $line';
+  }
 
   @override
   String get reservationCalendarFileButton => 'Save calendar file';
@@ -42233,6 +42337,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rosterUsePass => 'Use a pass';
 
   @override
+  String ruleCanDecideNow(String who) {
+    return 'Can decide now: $who';
+  }
+
+  @override
+  String get ruleOnlyYou => 'Only you: you decide your own';
+
+  @override
   String get saftContactIntro =>
       'The authority\'s file names a contact person, and Luxembourg\'s a telephone too. It is written into this file only.';
 
@@ -42718,6 +42830,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Seat $seat today';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Choose one of the three answers.';
+
+  @override
+  String get sellerFactsEnter => 'Enter it now';
+
+  @override
+  String get sellerFactsIntro =>
+      'Only what is still missing is asked. Save it, and you are back in your document.';
+
+  @override
+  String get sellerFactsOwner =>
+      'An owner, or another person who may change the settings of the business, can enter this.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Leave it empty if your organisation has no number.';
+
+  @override
+  String get sellerFactsRequired => 'Your invoices must state this.';
+
+  @override
+  String get sellerFactsTitle => 'What your invoices must state';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'This does not look like a VAT number: check its letters and digits.';
 
   @override
   String seriesBookedCount(int count) {
@@ -47047,7 +47187,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: 'Once $required approvals are in.',
       one: 'Once one approval is in.',
     );
-    return '$_temp0 One refusal closes it, and nobody approves their own request.';
+    return '$_temp0 One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.';
   }
 
   @override
@@ -49154,9 +49294,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutViewWeek => 'Show a week';
 
   @override
-  String get siteCity => 'City';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -49173,7 +49310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteName => 'Site name';
 
   @override
-  String get sitePostalCode => 'Post code';
+  String get siteNameMissing => 'A site needs a name.';
 
   @override
   String get siteRegistrationHint =>
@@ -49184,9 +49321,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteStreet => 'Street';
-
-  @override
-  String get siteVatId => 'VAT number (this entity)';
 
   @override
   String get sitesAdd => 'Add a site';
@@ -49245,6 +49379,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',
       'billPaid': 'Bill paid',
+      'requestAccepted': 'Own request accepted',
+      'requestDeclined': 'Own request declined',
       'other': 'Decided',
     });
     return '$_temp0';
@@ -53109,7 +53245,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupContinueManually => 'Continue manually';
 
   @override
-  String get supplierLookupCountryMissing => 'Choose the supplier\'s country.';
+  String get supplierLookupCountryMissing =>
+      'Choose the country of the business.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53120,10 +53257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupEnterManually => 'Enter manually';
 
   @override
-  String get supplierLookupFind => 'Find company details';
-
-  @override
-  String get supplierLookupIdentifier => 'VAT number';
+  String get supplierLookupFind => 'Find by VAT number';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53139,7 +53273,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.';
+      'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53148,9 +53282,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'The registry\'s answer could not be read. Retry, or continue manually.';
-
-  @override
-  String get supplierLookupManualHint => 'Or enter the details yourself below.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53168,7 +53299,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.';
+      'The lookup was refused: you may not use it here, or VAT verification is switched off.';
 
   @override
   String get supplierLookupRetry => 'Retry';
@@ -53378,9 +53509,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersEmpty => 'No supplier yet.';
 
   @override
-  String get suppliersFieldCity => 'City';
-
-  @override
   String get suppliersFieldContact => 'Contact';
 
   @override
@@ -53395,15 +53523,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leave blank for the next free number.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postal code';
-
-  @override
-  String get suppliersFieldTaxId => 'Tax identifier';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53475,9 +53594,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
-
-  @override
-  String get suppliersSectionCompany => 'Company';
 
   @override
   String get suppliersSectionTax => 'Tax';
@@ -58793,7 +58909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationNoSelfDesc =>
-      'Whoever creates an event never validates it. It waits for someone else, or expires undecided.';
+      'Whoever creates an event never validates it. It waits for someone else, or expires undecided. An owner who is the only person able to decide does so, and it is recorded.';
 
   @override
   String get validationNoSelfShort => 'Never your own';
@@ -58815,7 +58931,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationOwnerSelfDesc =>
-      'The single exception, and the owner\'s alone: an admin never validates their own act.';
+      'The owner validates their own even while somebody else could. An admin never validates their own act.';
 
   @override
   String get validationOwnerSelfShort => 'Owner may validate their own';
@@ -59232,6 +59348,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Tax';
+
+  @override
+  String get vatAnswerCharges => 'We charge VAT';
+
+  @override
+  String get vatAnswerOtherText => 'Use another text';
+
+  @override
+  String get vatAnswerOutside =>
+      'Our activity is outside VAT (association, public body)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Without VAT, your invoices print: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Do you charge VAT?';
+
+  @override
+  String get vatAnswerSmall => 'We are below the limit for small businesses';
 
   @override
   String get vatChangeByLaw => 'Change by law';
@@ -59659,6 +59796,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Remove';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'VAT rate $name';
+  }
 
   @override
   String get vatRatesTile => 'VAT rates';

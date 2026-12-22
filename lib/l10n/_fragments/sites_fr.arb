@@ -32,17 +32,13 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
+  "siteNameMissing": "Un site a besoin d'un nom.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
+  },
   "siteStreet": "Rue",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "sitePostalCode": "Code postal",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
-  },
-  "siteCity": "Ville",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
   },
   "siteLegalId": "SIRET de l'établissement",
   "@siteLegalId": {

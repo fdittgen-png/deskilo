@@ -274,12 +274,10 @@ regionalFormatLocale
 regionalFormatLocaleAuto
 regionalFormatsTitle
 repartitionRuleNotSaved
-siteCity
 siteDelete
 siteDeleteHint
 siteLegalId
 siteName
-sitePostalCode
 siteSaved
 siteStreet
 sitesAdd
@@ -315,14 +313,11 @@ suppliersBankSaved
 suppliersBankValid
 suppliersEdit
 suppliersEmpty
-suppliersFieldCity
 suppliersFieldContact
 suppliersFieldGroup
 suppliersFieldName
 suppliersFieldNumber
 suppliersFieldNumberHelp
-suppliersFieldPostalCode
-suppliersFieldTaxId
 suppliersIntro
 suppliersRefused
 suppliersRestore

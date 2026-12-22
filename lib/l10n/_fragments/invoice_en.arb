@@ -624,9 +624,9 @@
   "@invoiceGapVatNotSupported": {
     "description": "Gap: the workspace charges VAT, which the app cannot break down"
   },
-  "invoiceGapMissingVatId": "The VAT number is missing — an exempt seller must state one.",
+  "invoiceGapMissingVatId": "The VAT number is missing — a business that charges VAT must state it.",
   "@invoiceGapMissingVatId": {
-    "description": "Gap: BR-E-02 — exempt seller without a VAT identifier"
+    "description": "Gap: BR-S-02 — a seller that charges VAT without its VAT number"
   },
   "invoiceGapMissingLegalId": "The company registration number is missing (SIREN, HRB, CIF…) — nothing identifies you on the invoice.",
   "@invoiceGapMissingLegalId": {
@@ -676,25 +676,9 @@
   "@legalIdentityIntro": {
     "description": "Screen intro paragraph"
   },
-  "legalIdentityRegime": "VAT regime",
-  "@legalIdentityRegime": {
-    "description": "VAT regime dropdown label"
-  },
   "legalIdentityRegimeNotSubject": "Outside the scope of VAT",
   "@legalIdentityRegimeNotSubject": {
     "description": "VAT regime option: category O"
-  },
-  "legalIdentityRegimeExempt": "VAT-exempt (small-business scheme)",
-  "@legalIdentityRegimeExempt": {
-    "description": "VAT regime option: category E"
-  },
-  "legalIdentityRegimeVatRegistered": "VAT-registered (charges VAT)",
-  "@legalIdentityRegimeVatRegistered": {
-    "description": "VAT regime option: charges VAT"
-  },
-  "legalIdentityRegimeHint": "The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.",
-  "@legalIdentityRegimeHint": {
-    "description": "Explains that the regime drives which id is required"
   },
   "legalIdentityVatId": "VAT number",
   "@legalIdentityVatId": {

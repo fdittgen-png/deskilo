@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'e_invoice_totals.dart' show sellerTaxRegistrationOf;
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
@@ -21,12 +22,13 @@ enum EInvoiceGap {
   /// replacement clears it.
   vatNotSupported,
 
-  /// Category `E` or `S` without the seller VAT identifier (BR-E-02 /
-  /// BR-S-02).
+  /// Category `S` without the seller VAT identifier (BR-S-02).
   missingVatId,
 
-  /// Category `O` without a company registration number — nothing would
-  /// identify the seller (BR-CO-26), and BR-O-02 forbids the VAT id.
+  /// The company registration number is missing where nothing else identifies
+  /// the seller: category `O` (BR-CO-26, and BR-O-02 forbids the VAT id), or
+  /// category `E` with neither a VAT number nor a tax representative
+  /// (BR-E-02), where the registration number is stated as BT-32.
   missingLegalId,
 
   /// Category `E` with neither a VATEX code nor a written reason
@@ -152,6 +154,35 @@ bool _qrIbanGap(PaymentAccount account, Invoice invoice) =>
       rules: account.rules,
     );
 
+/// BR-E-02 — whether an exempt [seller] states one of the three identifiers the
+/// norm accepts: its VAT number (BT-31), its registration number (BT-32) or the
+/// VAT number of its tax representative (BT-63).
+bool _statesTaxIdentity(InvoiceParty seller) =>
+    seller.vatId.isNotEmpty ||
+    sellerTaxRegistrationOf(seller).isNotEmpty ||
+    (seller.taxRepresentative?.vatId ?? '').isNotEmpty;
+
+/// What the [seller]'s own identity lacks under its [regime]: a number that
+/// names it, and the reason why it charges no VAT where the norm wants one.
+/// [rules] are the national rules of the account the document names.
+List<EInvoiceGap> _sellerIdentityGaps(
+  InvoiceParty seller,
+  VatRegime regime,
+  NationalInvoiceRules rules,
+) {
+  final hasExemptionReason = seller.taxExemptionReason.isNotEmpty ||
+      regime.exemptionReasonCode(seller.country, rules: rules).isNotEmpty;
+  return [
+    if (regime.requiresVatId && seller.vatId.isEmpty)
+      EInvoiceGap.missingVatId,
+    if (regime.forbidsVatId && seller.legalId.isEmpty ||
+        regime.acceptsTaxRegistration && !_statesTaxIdentity(seller))
+      EInvoiceGap.missingLegalId,
+    if (regime == VatRegime.exempt && !hasExemptionReason)
+      EInvoiceGap.missingExemptionReason,
+  ];
+}
+
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -164,19 +195,12 @@ EInvoiceReadiness checkEInvoiceReadiness({
   required TaxReferenceSet reference,
 }) {
   final regime = vatRegimeFromWire(seller.vatRegime);
-  final hasExemptionReason = seller.taxExemptionReason.isNotEmpty ||
-      regime.exemptionReasonCode(seller.country, rules: account.national).isNotEmpty;
   return EInvoiceReadiness([
     // A VAT-charging seller must show tax. With the breakdown present the
     // document is as valid as any other — that is the whole point of 0072.
     if (regime == VatRegime.vatRegistered && invoice.vatCents == 0)
       EInvoiceGap.vatNotSupported,
-    if (regime.requiresVatId && seller.vatId.isEmpty)
-      EInvoiceGap.missingVatId,
-    if (regime.forbidsVatId && seller.legalId.isEmpty)
-      EInvoiceGap.missingLegalId,
-    if (regime == VatRegime.exempt && !hasExemptionReason)
-      EInvoiceGap.missingExemptionReason,
+    ..._sellerIdentityGaps(seller, regime, account.national),
     if (seller.country.isEmpty) EInvoiceGap.missingSellerCountry,
     if (buyer.country.isEmpty) EInvoiceGap.missingBuyerCountry,
     if (buyer.vatId.isNotEmpty && !looksLikeEuVatId(buyer.vatId, reference: reference))

@@ -184,6 +184,8 @@ select pg_temp.u(w), 'Studio Hire ' || w, 'FR', 'EUR', 'Europe/Paris', pg_temp.u
    '{"member": ["makeReservations", "reserveRooms"], "admin": ["manageServices", "viewRoster"]}',
    'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'
   from unnest(array[101, 102]) w;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 -- 201 the owner; 202 Emil and 203 Dalia practise; 204 Mia is an administrator with the rights each case gives her;
 -- 206 is Noor, who practises too; user 5 is a stranger; 207 owns the other business
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)

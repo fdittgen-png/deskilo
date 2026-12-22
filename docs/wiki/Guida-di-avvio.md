@@ -1316,7 +1316,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 
 **Da sapere**
 
-- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario.
+- Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
 
@@ -1379,7 +1379,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 **Da sapere**
 
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
-- Un proprietario solo che chiede qualcosa per sé attende qualcun altro: aggiunga un amministratore, oppure attivi **La proprietà può convalidare il proprio** sotto **Convalide concatenate**.
+- Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.
 
 **Risultato** Ogni regola può ricevere risposta da persone che esistono.
@@ -1448,7 +1448,7 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 |---|---|---|
 | 1. Nessun denaro | Lo spazio è gratuito, oppure i membri sono amici che dividono l'affitto fuori dall'app | Lascia spente le funzioni economiche. I membri prenotano; nessuno riceve una fattura. |
 | 2. Estratti conto e pagamenti, fatture all'esterno | Ha già un commercialista o uno strumento di fatturazione, oppure lavora in un paese per cui DesKilo non può emettere fatture | I membri hanno un estratto conto mensile, Lei registra i pagamenti ricevuti ed esporta le cifre per il commercialista. Le fatture legali vengono prodotte altrove. |
-| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed è soggetto a IVA oppure fuori campo IVA (un'associazione, per esempio) | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
+| 3. Fatture emesse da DesKilo | Si trova in Francia o in Germania ed sa se addebita l'IVA | DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata. |
 
 **Passaggi**
 
@@ -1459,8 +1459,8 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 **Da sapere**
 
 - L'emissione di fatture nell'app esiste oggi per uno spazio in **Francia** o in **Germania**. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.
-- Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile, esportazioni e fatture esenti da IVA vanno verificate ed emesse fuori dall'app con il Suo commercialista.
-- Un venditore in regime di franchigia per le piccole imprese (franchise en base, Kleinunternehmer) non può emettere fatture nell'app: il server rifiuta la categoria IVA esente. Resti sul percorso 2 ed emetta quelle fatture altrove.
+- Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
+- Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
 - Può restare sul percorso 2 per sempre. Molte associazioni lo fanno.
 
@@ -1603,7 +1603,7 @@ Dice a DesKilo chi vende, così che ogni fattura La indichi correttamente. È la
 La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity). Tenga pronti:
 
 - il tipo di organizzazione: un'impresa oppure un'associazione senza scopo di lucro;
-- il Suo regime IVA: fuori campo IVA, esente da IVA (regime delle piccole imprese) oppure soggetto a IVA. L'app può emettere fatture solo per il primo e per l'ultimo; con la franchigia per le piccole imprese la schermata registra il Suo stato, ma le fatture vanno emesse altrove (percorso 2);
+- la Sua risposta a **Addebita l’IVA?**: **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**. DesKilo emette fatture in tutti e tre i casi;
 - il numero di registrazione e, se ne ha uno, il numero di partita IVA;
 - il Suo indirizzo postale, come figura nella registrazione;
 - il motivo per cui non viene applicata l'IVA, se non ne applica.
@@ -1612,7 +1612,7 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 
 **Passaggi**
 
-1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity) e proceda dall'alto: prima il **Regime IVA**, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
+1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity) e proceda dall'alto: prima la risposta a **Addebita l’IVA?**, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 2. Compili le condizioni di pagamento, le menzioni sui ritardi di pagamento e le altre menzioni richieste dal Suo paese (vedi [La Sua identità legale](Guida-utente#la-sua-identità-legale)).
 3. Tocchi **Salva**, poi legga una volta il modello di fattura insieme al commercialista (vedi [Il modello PDF della fattura](Guida-utente#il-modello-pdf-della-fattura)).
 
@@ -1632,6 +1632,10 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 - Le fatture già emesse conservano l'identità con cui sono state firmate; una modifica vale per le successive.
 - Solo un proprietario o un comproprietario attivo può aprire questa schermata, e la funzione **Fatture** deve essere attiva.
 - Uno spazio creato da un modello non porta con sé la Sua identità: la inserisca di nuovo. Un trasferimento tra i due lati di una coppia la include.
+- Può cambiare la risposta in seguito: la partita IVA e il numero di registrazione restano entrambi conservati.
+- Se l'impresa non ha ancora nessuna aliquota IVA, salvando la risposta si aggiungono le aliquote abituali del Suo paese, anche se non addebita l'IVA: Lei acquista comunque con IVA.
+- La prima fattura attende la risposta alla domanda. Quando a una fattura, a un mese o a un preventivo manca un Suo dato, **Inserirlo ora** apre **Che cosa devono indicare le Sue fatture**. Viene chiesto solo ciò che manca: l'indirizzo, la risposta sull'IVA o un numero. Tocchi **Salva** e tornerà al Suo documento.
+- Chi non può modificare le impostazioni dell'impresa legge che cosa manca e chi può inserirlo.
 
 **Vedi anche:** [Regime IVA](Guida-utente#regime-iva) · [La piattaforma di fatturazione elettronica](Guida-utente#la-piattaforma-di-fatturazione-elettronica) · [Tipo di organizzazione](Guida-utente#tipo-di-organizzazione)
 

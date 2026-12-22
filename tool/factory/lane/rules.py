@@ -129,6 +129,9 @@ def main():
     out = tempfile.mkdtemp(prefix='deskilo-rules-')
     running = []
     try:
+        # The one memory budget of this Mac, after the lock (two processes of 0.9 GB).
+        if subprocess.run(['python3', HERE + '/ram.py', 'take', 'rules', '1800', str(os.getpid()), '600']).returncode:
+            print('rules: no room in memory; no verdict'); return 75
         for name, p in packages(os.path.abspath(donor)).items():
             if name not in pk or not p['rootUri'].startswith('file://' + ROOT): pk[name] = p
         os.makedirs(out + '/shim/lib')

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The supplier form: a task (a sheet on a phone, a dialog on a tablet, a
-// panel beside the suppliers at the desk) with the fields in three named
-// groups, Find company details above them, and the save step
-// (supplier_save_step.dart), which saves while the form is open.
+// panel beside the suppliers at the desk) with the part every business is
+// entered in (core's party_fields.dart), what only a supplier has below it,
+// and the save step (supplier_save_step.dart), which saves while the form is
+// open.
 import 'dart:async';
 
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
@@ -11,19 +12,16 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../../../../core/jurisdiction/address_region_draft.dart';
-import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/address_region_field.dart';
-import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../domain/supplier_prefill.dart';
+import '../../../../core/ui/party_fields.dart';
+import '../../../../core/ui/postal_address_fields.dart';
+import 'party_lookup.dart';
 import 'supplier_form_parts.dart';
-import 'supplier_lookup_dialog.dart';
 import 'supplier_save_step.dart';
 
 /// What the supplier form was closed with.
@@ -47,16 +45,17 @@ class SupplierDialogOpenExisting extends SupplierDialogResult {
 }
 
 /// Asks for a supplier's master data and saves it with [onSave] (the id
-/// saved, or null when nothing was sent); null when cancelled. With
-/// [lookupWorkspaceId] the form offers Find company details, which fills
-/// the fields from a registry for review; [existing] is what the duplicate
-/// checks read.
+/// saved, or null when nothing was sent); null when cancelled. [business] is
+/// the person's own: a new supplier starts in its `country`, and with
+/// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
+/// fields from a registry for review. [existing] is what the duplicate checks
+/// read.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
   Supplier? supplier, {
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
-  String? lookupWorkspaceId,
+  required ({String country, String? lookupWorkspaceId}) business,
   List<Supplier> existing = const [],
 }) => showTask<SupplierDialogResult>(
   context,
@@ -64,29 +63,40 @@ Future<SupplierDialogResult?> showSupplierDialog(
   builder: (_) => _SupplierDialog(
     supplier: supplier,
     onSave: onSave,
-    lookupWorkspaceId: lookupWorkspaceId,
+    homeCountry: business.country,
+    lookupWorkspaceId: business.lookupWorkspaceId,
     existing: existing,
     reference: reference,
   ),
 );
 
-/// The form's field keys → the widget keys the recorder and the tests
-/// drive, in the order the fields appear.
-const _widgetKeys = {
-  'name': 'supplier-name',
-  'number': 'supplier-number',
-  'taxId': 'supplier-tax-id',
-  'street': 'supplier-street',
-  'postalCode': 'supplier-postal',
-  'city': 'supplier-city',
-  'countryCode': 'supplier-country',
-  'contact': 'supplier-contact',
+/// The widget keys of the part every business is entered in, as the recorder and the tests drive them here.
+const PartyKeys _partyKeys = (
+  vat: 'supplier-tax-id',
+  name: 'supplier-name',
+  address: (
+    street: 'supplier-street',
+    postalCode: 'supplier-postal',
+    city: 'supplier-city',
+    country: 'supplier-country',
+    region: 'supplier-region',
+  ),
+);
+
+/// What the server takes of each shared field.
+const _limits = {
+  PartyFields.vat: TextLimits.supplierTaxIdEntered,
+  PartyFields.name: TextLimits.supplierName,
+  PostalAddressFields.street: TextLimits.supplierStreet,
+  PostalAddressFields.postalCode: TextLimits.supplierPostalCode,
+  PostalAddressFields.city: TextLimits.supplierCity,
 };
 
 class _SupplierDialog extends StatefulWidget {
   const _SupplierDialog({
     required this.supplier,
     required this.onSave,
+    required this.homeCountry,
     required this.lookupWorkspaceId,
     required this.existing,
     required this.reference,
@@ -94,6 +104,7 @@ class _SupplierDialog extends StatefulWidget {
 
   final Supplier? supplier;
   final Future<String?> Function(SupplierDraft draft) onSave;
+  final String homeCountry;
   final String? lookupWorkspaceId;
   final List<Supplier> existing;
   final TaxReferenceSet reference;
@@ -103,32 +114,36 @@ class _SupplierDialog extends StatefulWidget {
 }
 
 class _SupplierDialogState extends State<_SupplierDialog> {
-  late final SupplierDraft _start = widget.supplier == null
-      ? const SupplierDraft(name: '')
-      : SupplierDraft.of(widget.supplier!);
+  /// The supplier as it was read; null for a new one.
+  late final Supplier? _read = widget.supplier;
+
+  /// The business the form opened with.
+  late final PartyValues _start = switch (_read) {
+    null => PartyValues.startingIn(widget.homeCountry),
+    final s => PartyValues(
+      name: s.name,
+      vatId: s.taxIdEntered,
+      address: (
+        street: s.street,
+        postalCode: s.postalCode,
+        city: s.city,
+        country: s.countryCode,
+        subdivision: s.subdivision,
+      ),
+    ),
+  };
   late final FormControllers _fields = FormControllers({
-    'name': _start.name,
-    'number': _start.number,
-    'taxId': _start.taxId,
-    'street': _start.street,
-    'postalCode': _start.postalCode,
-    'city': _start.city,
-    'countryCode': _start.countryCode,
-    'contact': _start.contact,
+    ...PartyFields.texts(_start),
+    _number: _read?.number ?? '',
+    _contact: _read?.contact ?? '',
   });
-  late bool _group = _start.taxIdKind == SupplierIdKind.vatGroup;
+  late bool _group = _read?.taxIdKind == SupplierIdKind.vatGroup;
 
-  /// #3649 -- the country as settled, the region chosen for it, and why it cannot be saved.
-  late AddressRegionDraft _region = AddressRegionDraft(country: _start.countryCode, region: _start.subdivision);
+  /// The part every business is entered in.
+  late final PartyFields _party = PartyFields(_fields, keys: _partyKeys, start: _start);
 
-  /// The registry's answer under review, when the form was filled by one.
-  SupplierPrefill? _prefill;
-
-  /// Where each field's value came from; a field the person changes after
-  /// the lookup moves to [FieldProvenance.userEdited] and back when the
-  /// retrieved value is restored.
-  Map<String, FieldProvenance> _provenance = const {};
-  Map<String, String> _filled = const {};
+  /// What the registry filled in.
+  late final PartyLookup _lookup = PartyLookup(_party);
 
   /// What the save step says, and whether it is under way.
   late final SupplierSaveStep _step = SupplierSaveStep(
@@ -143,13 +158,13 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   @override
   void initState() {
     super.initState();
-    for (final key in _widgetKeys.keys) {
+    for (final key in _fields.values.keys) {
       _fields[key].addListener(_onEdited);
     }
-    _step.addListener(_onStep);
+    _step.addListener(_redraw);
   }
 
-  void _onStep() => setState(() {});
+  void _redraw() => setState(() {});
 
   @override
   void dispose() {
@@ -158,107 +173,44 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     super.dispose();
   }
 
-  void _onEdited() {
-    _step.edited(_draft());
-    final prefill = _prefill;
-    if (prefill == null) return;
-    final next = <String, FieldProvenance>{};
-    for (final entry in prefill.provenance.entries) {
-      final unchanged = _fields[entry.key].text == _filled[entry.key];
-      next[entry.key] = unchanged ? entry.value : FieldProvenance.userEdited;
-    }
-    if (next.toString() != _provenance.toString()) {
-      setState(() => _provenance = next);
-    }
-  }
+  /// An edit: the save step's words follow what the form now holds.
+  void _onEdited() => _step.edited(_draft());
 
-  SupplierDraft _draft() => SupplierDraft(
-    id: _start.id,
-    name: _fields.text('name'),
-    number: _fields.text('number'),
-    taxId: _fields.text('taxId'),
-    taxIdKind: _group ? SupplierIdKind.vatGroup : SupplierIdKind.vat,
-    street: _fields.text('street'),
-    postalCode: _fields.text('postalCode'),
-    city: _fields.text('city'),
-    countryCode: _fields.text('countryCode'),
-    subdivision: _region.regionOf(_fields.text('countryCode')),
-    contact: _fields.text('contact'),
-  );
-
-  Future<void> _lookup() async {
-    final outcome = await showSupplierLookupDialog(
-      context,
-      workspaceId: widget.lookupWorkspaceId!,
-      existing: widget.existing,
-      countryCode: _fields.text('countryCode'),
-      identifier: _fields.text('taxId'),
-      base: _draft(),
+  /// The supplier as entered.
+  SupplierDraft _draft() {
+    final party = _party.read();
+    return SupplierDraft(
+      id: _read?.id,
+      name: party.name,
+      number: _fields.text(_number),
+      taxId: party.vatId,
+      taxIdKind: _group ? SupplierIdKind.vatGroup : SupplierIdKind.vat,
+      street: party.address.street,
+      postalCode: party.address.postalCode,
+      city: party.address.city,
+      countryCode: party.address.country,
+      subdivision: party.address.subdivision,
+      contact: _fields.text(_contact),
     );
-    if (!mounted || outcome == null) return;
-    switch (outcome) {
-      case SupplierLookupExisting(:final supplier):
-        _open(supplier);
-      case SupplierLookupManual(:final countryCode, :final identifier):
-        _fields['countryCode'].text = countryCode;
-        _fields['taxId'].text = identifier;
-      case SupplierLookupReviewed(:final prefill):
-        _apply(prefill);
-    }
   }
 
-  void _apply(SupplierPrefill prefill) {
-    final d = prefill.draft;
-    final values = {
-      'name': d.name,
-      'taxId': d.taxId,
-      'street': d.street,
-      'postalCode': d.postalCode,
-      'city': d.city,
-      'countryCode': d.countryCode,
-    };
-    // filled by the registry, not typed: still work a way out asks about
+  /// A choice or an answer changed the form without a key being typed: still work a way out asks about.
+  void _changed() {
     TaskSession.maybeOf(context)?.markChanged();
-    setState(() {
-      _prefill = prefill;
-      _provenance = {...prefill.provenance};
-      _filled = values;
-      _region = AddressRegionDraft(country: d.countryCode, region: d.subdivision);
-    });
-    // After the state holds the answer, so the listeners compare against it.
-    values.forEach((key, value) => _fields[key].text = value);
+    _redraw();
+    _onEdited();
   }
 
-  String? _helper(AppLocalizations l10n, String key, {String? otherwise}) {
-    final prefill = _prefill;
-    if (prefill == null) return otherwise;
-    final provider = supplierLookupProviderName(l10n, prefill.result.providerId);
-    return switch (_provenance[key]) {
-      null => otherwise,
-      FieldProvenance.retrieved => l10n.supplierFieldRetrieved(provider),
-      FieldProvenance.validated => l10n.supplierFieldValidated(provider),
-      FieldProvenance.notReturned => l10n.supplierFieldNotReturned,
-      FieldProvenance.userEdited => l10n.supplierFieldEdited,
-    };
+  /// Asks the registry; a supplier that already carries the number is opened instead.
+  Future<void> _find(BuildContext context, String workspaceId) async {
+    final existing = await _lookup.ask(
+      context,
+      workspaceId: workspaceId,
+      existing: widget.existing,
+      redraw: _changed,
+    );
+    if (mounted && existing != null) _open(existing);
   }
-
-  Widget _field(
-    AppLocalizations l10n,
-    String key,
-    String label, {
-    required int maxLength,
-    String? helper,
-    bool autofocus = false,
-  }) => AppTextField(
-    key: ValueKey(_widgetKeys[key]!),
-    controller: _fields[key],
-    label: label,
-    helper: _helper(l10n, key, otherwise: helper),
-    error: key == _nameField ? _step.value.nameError : null,
-    autofocus: autofocus,
-    enabled: !_step.value.busy,
-    maxLength: maxLength,
-  );
 
   /// Says [text] to a screen reader and brings the save step's words into
   /// view, which sit under the last field of a form that may be scrolled.
@@ -279,51 +231,6 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     });
   }
 
-  /// #3649 -- the region is checked once the address is edited: a supplier
-  /// stored before its country asked for one keeps saving as it is.
-  String? _regionProblem(SupplierDraft draft) {
-    final start = _start;
-    final edited =
-        start.id == null ||
-        draft.street != start.street ||
-        draft.postalCode != start.postalCode ||
-        draft.city != start.city ||
-        draft.countryCode != start.countryCode ||
-        draft.subdivision != start.subdivision;
-    if (!edited) return null;
-    final refusal = postalLayoutOf(draft.countryCode).regionRefusal(draft.subdivision);
-    return refusal == null ? null : regionRefusalText(context.l10n, refusal);
-  }
-
-  /// The one place the settled country, its region and the refusal change.
-  void _editRegion(void Function(AddressRegionDraft region) change) => setState(() => change(_region));
-
-  /// The country, then the region its addresses have.
-  List<Widget> _countryAndRegion(AppLocalizations l10n) => [
-    CountryField(
-      textKey: ValueKey(_widgetKeys['countryCode']!),
-      controller: _fields['countryCode'],
-      helper: _helper(l10n, 'countryCode'),
-      error: _step.value.countryError,
-      enabled: !_step.value.busy,
-      list: CountryList.postal, // #4536: a supplier anywhere
-      onSettled: (code) => _editRegion((r) => r.settle(code)),
-    ),
-    AddressRegionField(
-      key: ValueKey('supplier-region-${_region.country}'),
-      fieldKey: 'supplier-region',
-      country: _region.country,
-      value: _region.region,
-      error: _region.problem,
-      enabled: !_step.value.busy,
-      onChanged: (v) {
-        TaskSession.maybeOf(context)?.markChanged();
-        _editRegion((r) => r.choose(v));
-        _onEdited();
-      },
-    ),
-  ];
-
   /// Closes the task with [result]; what was typed is not asked about, the person chose this way out.
   void _done(SupplierDialogResult result) {
     TaskSession.maybeOf(context)?.completed();
@@ -333,19 +240,14 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   Future<void> _submit() async {
     // Save answers under the fields: the keyboard and a field's open list of choices give way to it
     FocusManager.instance.primaryFocus?.unfocus();
-    final draft = _draft();
-    final region = _regionProblem(draft);
-    if (region != null) {
-      _editRegion(
-        (r) => r
-          ..settle(draft.countryCode)
-          ..problem = region,
-      );
-      _announce(region);
+    final refused = _party.problems(context.l10n);
+    if (refused.isNotEmpty) {
+      _redraw();
+      _announce(refused.values.first);
       return;
     }
     final id = await _step.submit(
-      draft,
+      _draft(),
       context.l10n,
       announce: _announce,
     );
@@ -358,85 +260,63 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final prefill = _prefill;
+    final state = _step.value;
+    final workspaceId = widget.lookupWorkspaceId;
     return SupplierFormFrame(
-      title: widget.supplier == null ? l10n.suppliersAdd : l10n.suppliersEdit,
-      busy: _step.value.busy,
+      title: _read == null ? l10n.suppliersAdd : l10n.suppliersEdit,
+      busy: state.busy,
       onSubmit: _submit,
       children: [
-        if (widget.lookupWorkspaceId != null) ...[
-          // the shortcut first: it fills most of what follows
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilledButton.tonalIcon(
-              key: const ValueKey('supplier-find-details'),
-              onPressed: _lookup,
-              icon: const Icon(Icons.travel_explore_outlined),
-              label: Text(l10n.supplierLookupFind),
-            ),
+        ..._party.widgets(
+          l10n,
+          _changed,
+          extras: FieldExtras(
+            enabled: !state.busy,
+            errors: {PartyFields.name: ?state.nameError, PostalAddressFields.country: ?state.countryError},
+            helper: (key) => _lookup.helper(l10n, key),
+            limits: _limits,
           ),
-          const FormGap.small(),
-          Text(
-            l10n.supplierLookupManualHint,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          slots: PartySlots(
+            belowVat: workspaceId == null
+                ? null
+                : PartyFindButton(
+                    buttonKey: const ValueKey('supplier-find-details'),
+                    onPressed: state.busy ? null : (context) => _find(context, workspaceId),
+                  ),
+            review: _lookup.review,
+            contact: [
+              AppTextField(
+                key: const ValueKey('supplier-contact'),
+                controller: _fields[_contact],
+                label: l10n.suppliersFieldContact,
+                enabled: !state.busy,
+                maxLength: TextLimits.supplierContact,
+              ),
+            ],
           ),
-        ],
-        if (prefill != null) ...[const FormGap(), SupplierReviewHeader(prefill: prefill)],
-        FormSection(
-          title: l10n.suppliersSectionCompany,
-          children: [
-            _field(
-              l10n,
-              'name',
-              l10n.suppliersFieldName,
-              maxLength: TextLimits.supplierName,
-              autofocus: prefill == null,
-            ),
-            _field(
-              l10n,
-              'number',
-              l10n.suppliersFieldNumber,
-              helper: l10n.suppliersFieldNumberHelp,
-              maxLength: TextLimits.supplierNumber,
-            ),
-            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
-          ],
         ),
-        FormSection(
-          title: l10n.suppliersSectionTax,
-          children: [
-            _field(
-              l10n,
-              'taxId',
-              l10n.suppliersFieldTaxId,
-              helper: l10n.suppliersFieldTaxIdHelp,
-              maxLength: TextLimits.supplierTaxIdEntered,
-            ),
-            AppCheckbox(
-              key: const ValueKey('supplier-group'),
-              value: _group,
-              title: l10n.suppliersFieldGroup,
-              onChanged: (v) => setState(() => _group = v),
-            ),
-          ],
+        const FormGap(),
+        AppTextField(
+          key: const ValueKey('supplier-number'),
+          controller: _fields[_number],
+          label: l10n.suppliersFieldNumber,
+          helper: l10n.suppliersFieldNumberHelp,
+          enabled: !state.busy,
+          maxLength: TextLimits.supplierNumber,
         ),
-        FormSection(
-          title: l10n.addressTitle,
-          children: [
-            _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
-            SupplierPostalAndCity(
-              postal: _field(l10n, 'postalCode', l10n.suppliersFieldPostalCode, maxLength: TextLimits.supplierPostalCode),
-              city: _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
-            ),
-            ..._countryAndRegion(l10n),
-          ],
+        const FormGap.small(),
+        AppCheckbox(
+          key: const ValueKey('supplier-group'),
+          value: _group,
+          title: l10n.suppliersFieldGroup,
+          onChanged: (v) => setState(() => _group = v),
         ),
-        SupplierSaveStatus(key: _statusKey, state: _step.value, onOpen: _open),
+        SupplierSaveStatus(key: _statusKey, state: state, onOpen: _open),
       ],
     );
   }
 }
 
-/// The supplier form's name field: where the name's own error shows.
-const _nameField = 'name';
+/// The controllers of what only a supplier's form holds.
+const _number = 'number';
+const _contact = 'contact';

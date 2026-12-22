@@ -2266,7 +2266,7 @@
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
-<li>Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario.</li>
+<li>Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.</li>
 <li>Cada decisión queda registrada: quién, cuándo, sobre qué.</li>
 <li>Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.</li>
 </ul>
@@ -2356,7 +2356,7 @@
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>El propio editor dice <strong>No hay suficientes validadores elegibles.</strong> cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.</li>
-<li>Un propietario solo que pide algo para sí mismo está esperando a otra persona: añada un administrador, o active <strong>La propiedad puede validar lo propio</strong> en <strong>Validaciones encadenadas</strong>.</li>
+<li>Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece <strong>Decidirlo usted mismo</strong>. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.</li>
 <li>Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.</li>
 </ul>
 <p><strong>Resultado</strong> Toda regla puede recibir respuesta de personas que existen.</p>
@@ -2420,7 +2420,7 @@
 </tr>
 <tr>
 <td>3. Facturas emitidas por DesKilo</td>
-<td>Está en Francia o en Alemania, y está registrado en el IVA o fuera de su ámbito (una asociación, por ejemplo)</td>
+<td>Está en Francia o en Alemania, y sabe si cobra IVA</td>
 <td>DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa.</td>
 </tr>
 </tbody>
@@ -2434,8 +2434,8 @@
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Hoy la emisión de facturas dentro de la aplicación existe para un espacio en <strong>Francia</strong> o <strong>Alemania</strong>. En cualquier otro país, use la vía 2: los extractos siguen disponibles.</li>
-<li>El servidor se niega a emitir, y la lista <strong>Complete estos datos antes de emitir</strong> explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo, las exportaciones y las facturas exentas de IVA deben revisarse y emitirse fuera de la aplicación con su gestor.</li>
-<li>Un vendedor acogido al régimen de franquicia (franchise en base, Kleinunternehmer) no puede emitir facturas en la aplicación: el servidor rechaza la categoría de IVA exenta. Quédese en la vía 2 y emita esas facturas en otro sitio.</li>
+<li>El servidor se niega a emitir, y la lista <strong>Complete estos datos antes de emitir</strong> explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.</li>
+<li>Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.</li>
 <li>Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.</li>
 <li>Puede quedarse en la vía 2 para siempre. Muchas asociaciones lo hacen.</li>
 </ul>
@@ -2555,7 +2555,7 @@
 <p>La pantalla es <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identidad legal y facturación electrónica</a>. Tenga a mano:</p>
 <ul>
 <li>el tipo de organización: una empresa o una asociación sin ánimo de lucro;</li>
-<li>su régimen de IVA: fuera del ámbito del IVA, exento de IVA (régimen de franquicia) o registrado en el IVA. La aplicación solo puede emitir facturas para el primero y el último; con la franquicia, la pantalla registra su situación pero las facturas deben emitirse en otro sitio (vía 2);</li>
+<li>su respuesta a <strong>¿Cobra IVA?</strong>: <strong>Nuestra actividad está fuera del IVA (asociación, organismo público)</strong>, <strong>Estamos por debajo del límite de las pequeñas empresas</strong> o <strong>Cobramos IVA</strong>. DesKilo emite facturas en los tres casos;</li>
 <li>su número de registro y, si lo tiene, su número de IVA;</li>
 <li>su dirección postal, tal como figura en su registro;</li>
 <li>el motivo por el que no se cobra IVA, si no cobra ninguno.</li>
@@ -2564,7 +2564,7 @@
 </blockquote>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identidad legal y facturación electrónica</a> y trabaje de arriba abajo: primero el <strong>Régimen de IVA</strong>, después los identificadores, la dirección y las <strong>Menciones de facturación</strong>.</li>
+<li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identidad legal y facturación electrónica</a> y trabaje de arriba abajo: primero la respuesta a <strong>¿Cobra IVA?</strong>, después los identificadores, la dirección y las <strong>Menciones de facturación</strong>.</li>
 <li>Rellene las condiciones de pago, las menciones de demora y las demás menciones que exija su país (véase <a href="es.html#user.money.legal.identity">Su identidad legal</a>).</li>
 <li>Pulse <strong>Guardar</strong> y lea la plantilla de factura una vez con su gestor (véase <a href="es.html#user.money.reports.invoice-template">La plantilla PDF de factura</a>).</li>
 </ol>
@@ -2586,6 +2586,10 @@
 <li>Las facturas ya emitidas conservan la identidad con la que se firmaron; un cambio se aplica a las siguientes.</li>
 <li>Solo un propietario o un copropietario activo puede abrir esta pantalla, y la función <strong>Facturas</strong> debe estar activada.</li>
 <li>Un espacio creado a partir de una plantilla no incluye su identidad: introdúzcala de nuevo. Un despliegue entre los dos lados de un par sí la incluye.</li>
+<li>Puede cambiar la respuesta más adelante: se conservan tanto su número de IVA como su número de registro.</li>
+<li>Si la empresa aún no tiene ningún tipo de IVA, al guardar la respuesta se añaden los tipos habituales de su país, aunque no cobre IVA: usted sigue comprando con IVA.</li>
+<li>La primera factura espera hasta que se responda a la pregunta. Cuando a una factura, a un mes o a un presupuesto le falta un dato suyo, <strong>Introducirlo ahora</strong> abre <strong>Lo que sus facturas deben indicar</strong>. Solo pide lo que falta: la dirección, la respuesta sobre el IVA o un número. Pulse <strong>Guardar</strong> y volverá a su documento.</li>
+<li>Quien no puede cambiar los ajustes de la empresa lee qué falta y quién puede introducirlo.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html">Régimen de IVA</a> · <a href="es.html">La plataforma de facturación electrónica</a> · <a href="es.html">Tipo de organización</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-legal--top.es.b8fa17aa9.jpg" alt="Su identidad legal y qué preguntar a su gestor"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Su identidad legal y qué preguntar a su gestor">⤢</button></figure></div></article><article class="section no-media" id="setup.money.invoicing" data-roles="owner billing"><header><h3>Facturar a mano o automáticamente <a class="permalink" href="#setup.money.invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>Usted decide si una persona pulsa los botones cada mes o si lo hace DesKilo.</p>

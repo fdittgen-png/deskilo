@@ -5,6 +5,9 @@
 // server decides both on every write; what it answers here only says what a page may offer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/codes/decision_waits.dart';
+
+export '../../../core/codes/decision_waits.dart';
 export '../../../core/codes/sole_decision_kind.dart';
 
 /// Why somebody may take a decision on what is their own.
@@ -18,21 +21,6 @@ enum OwnDecisionRule {
   /// The rule [raw] names. Null: no rule lifts it, and so for a word this app does not know, which offers nothing.
   static OwnDecisionRule? fromWire(String? raw) => values.where((v) => v.name == raw).firstOrNull;
 }
-
-/// For whom a decision waits: the names the server gives (at most five) and how many more people there are.
-typedef DecisionWaits = ({List<String> who, int more});
-
-/// Nobody is named.
-const DecisionWaits noDecisionWaits = (who: [], more: 0);
-
-/// The `who` and `more` of [json], as every answer about a decision carries them.
-DecisionWaits decisionWaitsOf(JsonReader json) => (
-  who: [
-    for (final name in json.list('who'))
-      if (name is String) name,
-  ],
-  more: json.intOrNull('more') ?? 0,
-);
 
 /// The next step on a payable when it is a decision on what is the reader's own.
 class ObligationOwn {

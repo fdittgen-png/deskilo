@@ -30,7 +30,7 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 |---|---|---|
 | 1. Sin dinero | El espacio es gratuito, o los miembros son amigos que reparten el alquiler fuera de la aplicación | Deja las funciones de dinero desactivadas. Los miembros reservan; nadie recibe facturas. |
 | 2. Extractos y pagos, facturas fuera | Ya tiene un gestor o una herramienta de facturación, o trabaja en un país para el que DesKilo no puede emitir facturas | Los miembros tienen un extracto mensual, usted registra los pagos que recibe y exporta las cifras para su gestor. Las facturas legales se producen en otro sitio. |
-| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y está registrado en el IVA o fuera de su ámbito (una asociación, por ejemplo) | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
+| 3. Facturas emitidas por DesKilo | Está en Francia o en Alemania, y sabe si cobra IVA | DesKilo produce facturas firmadas y numeradas a partir de lo reservado, con su identidad legal impresa. |
 
 **Pasos**
 
@@ -41,8 +41,8 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 **Conviene saber**
 
 - Hoy la emisión de facturas dentro de la aplicación existe para un espacio en **Francia** o **Alemania**. En cualquier otro país, use la vía 2: los extractos siguen disponibles.
-- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo, las exportaciones y las facturas exentas de IVA deben revisarse y emitirse fuera de la aplicación con su gestor.
-- Un vendedor acogido al régimen de franquicia (franchise en base, Kleinunternehmer) no puede emitir facturas en la aplicación: el servidor rechaza la categoría de IVA exenta. Quédese en la vía 2 y emita esas facturas en otro sitio.
+- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
+- Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
 - Puede quedarse en la vía 2 para siempre. Muchas asociaciones lo hacen.
 
@@ -185,7 +185,7 @@ Usted indica a DesKilo quién vende, para que cada factura le nombre correctamen
 La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity). Tenga a mano:
 
 - el tipo de organización: una empresa o una asociación sin ánimo de lucro;
-- su régimen de IVA: fuera del ámbito del IVA, exento de IVA (régimen de franquicia) o registrado en el IVA. La aplicación solo puede emitir facturas para el primero y el último; con la franquicia, la pantalla registra su situación pero las facturas deben emitirse en otro sitio (vía 2);
+- su respuesta a **¿Cobra IVA?**: **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**. DesKilo emite facturas en los tres casos;
 - su número de registro y, si lo tiene, su número de IVA;
 - su dirección postal, tal como figura en su registro;
 - el motivo por el que no se cobra IVA, si no cobra ninguno.
@@ -194,7 +194,7 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 
 **Pasos**
 
-1. Abra [Identidad legal y facturación electrónica](app:/legal-identity) y trabaje de arriba abajo: primero el **Régimen de IVA**, después los identificadores, la dirección y las **Menciones de facturación**.
+1. Abra [Identidad legal y facturación electrónica](app:/legal-identity) y trabaje de arriba abajo: primero la respuesta a **¿Cobra IVA?**, después los identificadores, la dirección y las **Menciones de facturación**.
 2. Rellene las condiciones de pago, las menciones de demora y las demás menciones que exija su país (véase [Su identidad legal](help:user.money.legal.identity)).
 3. Pulse **Guardar** y lea la plantilla de factura una vez con su gestor (véase [La plantilla PDF de factura](help:user.money.reports.invoice-template)).
 
@@ -214,6 +214,10 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - Las facturas ya emitidas conservan la identidad con la que se firmaron; un cambio se aplica a las siguientes.
 - Solo un propietario o un copropietario activo puede abrir esta pantalla, y la función **Facturas** debe estar activada.
 - Un espacio creado a partir de una plantilla no incluye su identidad: introdúzcala de nuevo. Un despliegue entre los dos lados de un par sí la incluye.
+- Puede cambiar la respuesta más adelante: se conservan tanto su número de IVA como su número de registro.
+- Si la empresa aún no tiene ningún tipo de IVA, al guardar la respuesta se añaden los tipos habituales de su país, aunque no cobre IVA: usted sigue comprando con IVA.
+- La primera factura espera hasta que se responda a la pregunta. Cuando a una factura, a un mes o a un presupuesto le falta un dato suyo, **Introducirlo ahora** abre **Lo que sus facturas deben indicar**. Solo pide lo que falta: la dirección, la respuesta sobre el IVA o un número. Pulse **Guardar** y volverá a su documento.
+- Quien no puede cambiar los ajustes de la empresa lee qué falta y quién puede introducirlo.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
 

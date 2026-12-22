@@ -29,7 +29,7 @@
   "setupApprovalsFlowValidators": "{required, plural, one{1 su {people} approva} other{{required} su {people} approvano}}",
   "setupApprovalsFlowWho": "{owners, plural, one{Il proprietario} other{{owners} proprietari}} e {admins, plural, =0{nessun amministratore} one{1 amministratore} other{{admins} amministratori}}",
   "setupApprovalsFlowOutcome": "Si applica",
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Non appena c'è un'approvazione.} other{Non appena ci sono {required} approvazioni.}} Un rifiuto la chiude, e nessuno approva la propria richiesta.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Non appena c'è un'approvazione.} other{Non appena ci sono {required} approvazioni.}} Un rifiuto la chiude, e nessuno approva la propria richiesta, salvo un titolare che sia l'unico a poterlo fare.",
   "setupApprovalsPreviewRequest": "La Sua richiesta",
   "setupApprovalsPreviewWaiting": "{required, plural, one{In attesa di 1 approvazione} other{In attesa di {required} approvazioni}}",
   "setupPricingLevelsBasis": "Un livello è la quota delle mezze giornate in cui il suo spazio è aperto nel mese: 100 % le comprende tutte, e una mezza giornata oltre la quota di un membro è addebitata alla tariffa aggiuntiva della sua fascia. Questo mese il suo spazio è aperto {days, plural, one{1 giorno} other{{days} giorni}}:",

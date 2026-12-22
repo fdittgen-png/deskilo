@@ -11,6 +11,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 Zeile} other{{count} Zeilen}}",
   "overviewAttentionAll": "{count, plural, one{Alle ({count})} other{Alle ({count})}}",
   "attentionKindYours": "Für Sie",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{{count} angebotenen Kursplatz annehmen, bevor das Angebot endet} other{{count} angebotene Kursplätze annehmen, bevor die Angebote enden}}",
   "attentionCheckLostBookings": "{count, plural, one{{count} Ihrer Buchungen ohne Antwort prüfen} other{{count} Ihrer Buchungen ohne Antwort prüfen}}",
   "attentionPayMyDocuments": "{count, plural, one{{count} Ihrer Belege bezahlen} other{{count} Ihrer Belege bezahlen}}",

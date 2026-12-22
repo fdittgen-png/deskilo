@@ -21,6 +21,7 @@ import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/money/application/save_legal_identity.dart';
 import 'package:deskilo/features/money/domain/address_window.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _request = (
@@ -59,11 +60,22 @@ class _IdentityRefuses extends FakeWorkspaceRepository {
 }
 
 void main() {
+  test('the usual rates never replace the rates a business has', () async {
+    const own = VatRate(id: 'own', label: 'Own', percent: 7, isDefault: true);
+    final money = DemoMoney()..vatRates = const [own];
+    await LegalIdentity(money.reportTemplates, FakeWorkspaceRepository.withWorkspace(), money.taxReporting).save(
+      _request,
+      currentTemplate: null,
+      usualRates: const [VatRate(label: 'Standard', percent: 20, isDefault: true)],
+    );
+    expect(money.vatRates, const [own]);
+  });
+
   test('the template is written first, so a refused identity leaves only '
       'a window', () async {
     final money = DemoMoney();
     final workspace = _IdentityRefuses();
-    final command = LegalIdentity(money.reportTemplates, workspace);
+    final command = LegalIdentity(money.reportTemplates, workspace, money.taxReporting);
 
     await expectLater(
       command.save(_request, currentTemplate: InvoicePdfTemplate.empty),
@@ -84,7 +96,7 @@ void main() {
     final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
-    await LegalIdentity(money.reportTemplates, workspace)
+    await LegalIdentity(money.reportTemplates, workspace, money.taxReporting)
         .save(_request, currentTemplate: InvoicePdfTemplate.empty);
 
     expect(money.pdfTemplate.addressWindow,
@@ -103,7 +115,7 @@ void main() {
     // that only means to move the envelope window.
     const existing = InvoicePdfTemplate(header: 'Association Pézenas');
 
-    await LegalIdentity(money.reportTemplates, workspace)
+    await LegalIdentity(money.reportTemplates, workspace, money.taxReporting)
         .save(_request, currentTemplate: existing);
 
     final written = money.pdfTemplate;
@@ -122,7 +134,7 @@ void main() {
     final money = DemoMoney()..pdfTemplate = stored;
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
-    await LegalIdentity(money.reportTemplates, workspace)
+    await LegalIdentity(money.reportTemplates, workspace, money.taxReporting)
         .save(_request, currentTemplate: null);
 
     expect(identical(money.pdfTemplate, stored), isTrue,
@@ -135,7 +147,7 @@ void main() {
     final money = DemoMoney()..pdfTemplate = stored;
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
-    await LegalIdentity(money.reportTemplates, workspace)
+    await LegalIdentity(money.reportTemplates, workspace, money.taxReporting)
         .save(_request, currentTemplate: stored);
 
     expect(identical(money.pdfTemplate, stored), isTrue);
@@ -151,7 +163,7 @@ void main() {
     final money = DemoMoney()..pdfTemplate = stored;
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
-    await LegalIdentity(money.reportTemplates, workspace).save(
+    await LegalIdentity(money.reportTemplates, workspace, money.taxReporting).save(
       (
         workspaceId: _request.workspaceId,
         vatRegime: _request.vatRegime,

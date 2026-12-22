@@ -47,11 +47,12 @@ enum MySessionAct {
   /// Take a place offered.
   take;
 
-  /// The acts [item] offers at [now]: none for a class that ended or a state this build does not know.
+  /// The acts [item] offers at [now]: none for a class that ended or a state this build does not know. A booked place
+  /// is cancelled until the class begins.
   static List<MySessionAct> of(MySessionItem item, DateTime now) {
     if (!item.endsAt.isAfter(now)) return const [];
     return switch (item.state) {
-      SessionBookingState.booked => const [cancel],
+      SessionBookingState.booked when item.startsAt.isAfter(now) => const [cancel],
       SessionBookingState.waiting => const [giveUp],
       SessionBookingState.offered when (item.offeredUntil?.isAfter(now) ?? false) && item.memberId != null =>
         const [giveUp, take],

@@ -17,6 +17,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../events/presentation/widgets/waiting_request.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -114,15 +115,13 @@ class NegotiationCard extends ConsumerWidget {
                 )),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              deal == null
-                  ? (pending != null
-                      ? (l10n.negotiationPending)
-                      : (l10n.negotiationOnTariff))
-                  : (l10n.negotiationActiveSince(
-                          monthFormat.format(deal.validFrom))),
+              deal != null
+                  ? l10n.negotiationActiveSince(monthFormat.format(deal.validFrom))
+                  : pending != null ? l10n.negotiationPending : l10n.negotiationOnTariff,
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
+            WaitingPriceDeal(memberId: memberId, currency: currency, proposed: pending != null),
             const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(builder: (context, constraints) => compact(constraints)
                 ? const SizedBox.shrink() : Row(children: [
@@ -281,11 +280,10 @@ Future<void> showPriceNegotiationSheet(
           ),
           if (current.pending != null) ...[
             const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.negotiationPending,
-              key: const ValueKey('negotiation-sheet-pending'),
-              style: TextStyle(color: Theme.of(sheetContext).colorScheme.error),
-            ),
+            Text(l10n.negotiationPending, key: const ValueKey('negotiation-sheet-pending'),
+              style: TextStyle(color: Theme.of(sheetContext).colorScheme.error)),
+            // what this sheet read is over once the request is: it closes
+            WaitingPriceDeal(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
           ],
           const SizedBox(height: AppSpacing.md),
           AppDropdownField<int?>(

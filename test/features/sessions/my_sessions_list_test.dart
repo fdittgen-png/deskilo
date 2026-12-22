@@ -60,6 +60,8 @@ void main() {
         reason: 'a host that names no membership offers no taking');
     expect(acts(_item('o', SessionBookingState.offered, offeredUntil: _now, member: 'm')), [MySessionAct.giveUp],
         reason: 'an offer that lapsed is not taken');
+    expect(acts(_item('b', SessionBookingState.booked, inHours: 0)), isEmpty,
+        reason: 'a class that has begun is no longer cancelled by the person');
     expect(acts(_item('b', SessionBookingState.booked, inHours: -3)), isEmpty);
     expect(acts(_item('u', SessionBookingState.unknown)), isEmpty);
     expect(acts(_item('c', SessionBookingState.cancelled)), isEmpty);

@@ -23,6 +23,7 @@ AS $function$
             or (c.category_id is not null and e.product -> 'category_ids' ? c.category_id::text))
        and not exists (select 1 from public.session_entitlement_freezes f
                         where f.entitlement_id = e.id and c.day between f.from_date and f.to_date)
+       and not exists (select 1 from public.session_place_purchases pp where pp.entitlement_id = e.id and pp.state <> 'paid')
        and (case when e.sessions_left is not null
                  then e.sessions_left >= case when e.unit = 'hour' then c.hours else 1 end
                  when (e.product ->> 'quota') is not null
