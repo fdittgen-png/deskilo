@@ -378,7 +378,7 @@
   },
   "customerSupplierOwed": "You owe this supplier: {amount}",
   "@customerSupplierOwed": {
-    "description": "the billing customer record: what the business owes the supplier the customer also is, one line per currency",
+    "description": "the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)",
     "placeholders": {
       "amount": {
         "type": "String"

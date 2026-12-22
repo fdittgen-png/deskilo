@@ -12,9 +12,11 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
@@ -243,7 +245,7 @@ class SupplierRoleTile extends ConsumerWidget {
 }
 
 /// What the business owes one supplier, a line per currency and never one sum; a balance that could not be read says so
-/// and is no zero.
+/// with Try again, and is no zero.
 class _OwedToSupplier extends ConsumerWidget {
   const _OwedToSupplier({required this.workspaceId, required this.supplierId});
 
@@ -254,7 +256,12 @@ class _OwedToSupplier extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = ref.watch(supplierBalancesProvider(workspaceId));
-    if (read.hasError) return Text(l10n.suppliersPayablesUnavailable);
+    if (read.hasError) {
+      return ReadFailureBanner(
+        error: read.error!,
+        onRetry: () => ref.invalidate(supplierBalancesProvider(workspaceId)),
+      );
+    }
     final format = appFormatOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,7 +289,7 @@ Future<String?> _pickParty(
   final rows = [...choices]
     ..sort((a, b) {
       final bySuggestion = (b.suggestion == null ? 0 : 1) - (a.suggestion == null ? 0 : 1);
-      return bySuggestion != 0 ? bySuggestion : a.name.compareTo(b.name);
+      return bySuggestion != 0 ? bySuggestion : compareNames(a.name, b.name);
     });
   return showAppDialog<String>(
     context: context,

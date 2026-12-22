@@ -219,25 +219,30 @@ class BillingCustomerRecord extends ConsumerWidget {
           HeldClassesCard(workspaceId: workspaceId, hostWorkspaceId: targetWorkspaceId),
         // #4164 B2 — the customer's own account access: its grants are read
         // by who manages the customers only.
-        if (canManage)
-          _Section(
-            title: l10n.billingAccessAction,
-            children: [
-              Text(l10n.billingAccessIntro),
-              _door(
-                key: ValueKey('billing-customer-access-$id'),
-                icon: Icons.key_outlined,
-                label: l10n.billingCustomerManage,
-                onPressed: () => showBillingAccessDialog(
-                  context,
-                  commands: ref.read(billingAccessCommandProvider),
-                  workspaceId: workspaceId,
-                  customer: customer,
-                  now: ref.read(clockProvider).now,
-                ),
-              ),
-            ],
+        if (canManage) _access(context, ref),
+      ],
+    );
+  }
+
+  /// The customer's own account access, and the task that grants or ends it.
+  Widget _access(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return _Section(
+      title: l10n.billingAccessAction,
+      children: [
+        Text(l10n.billingAccessIntro),
+        _door(
+          key: ValueKey('billing-customer-access-${customer.subjectId}'),
+          icon: Icons.key_outlined,
+          label: l10n.billingCustomerManage,
+          onPressed: () => showBillingAccessDialog(
+            context,
+            commands: ref.read(billingAccessCommandProvider),
+            workspaceId: workspaceId,
+            customer: customer,
+            now: ref.read(clockProvider).now,
           ),
+        ),
       ],
     );
   }

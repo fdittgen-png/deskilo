@@ -23,7 +23,6 @@ const demoCustomerSupplier = Supplier(
   street: '1 rue du Port',
   postalCode: '34120',
   city: 'Pézenas',
-  countryCode: 'FR',
 );
 
 /// The Demo's suppliers: [others], the member and the billing customer who also supply, and their links.
