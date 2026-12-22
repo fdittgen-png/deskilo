@@ -27223,10 +27223,6 @@
   "shortcutViewDay": "Mostra un giorno",
   "shortcutViewMonth": "Mostra un mese",
   "shortcutViewWeek": "Mostra una settimana",
-  "siteCity": "Città",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
   "siteDelete": "Elimina questa sede",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27247,9 +27243,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "CAP",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Una sede ha bisogno di un nome.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Solo se la sede è un'entità giuridica distinta — di solito è uno spazio separato. Vuoto: valgono i numeri dello spazio.",
   "@siteRegistrationHint": {
@@ -27262,10 +27258,6 @@
   "siteStreet": "Via",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "Partita IVA (questa entità)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Aggiungi una sede",
   "@sitesAdd": {
@@ -29716,7 +29708,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Scelga il paese del fornitore.",
+  "supplierLookupCountryMissing": "Scelga il paese dell'azienda.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29733,12 +29725,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Cerca i dati dell'azienda",
+  "supplierLookupFind": "Cerca con la partita IVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "Partita IVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Con o senza prefisso paese; spazi, punti e trattini sono ignorati.",
@@ -29753,7 +29741,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Inserisca la partita IVA del fornitore. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.",
+  "supplierLookupIntro": "Inserisca la partita IVA dell'azienda. Il registro risponde con ciò che possiede; Lei verifica tutto prima di salvare.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29763,10 +29751,6 @@
   },
   "supplierLookupMalformed": "La risposta del registro non è leggibile. Riprovi, oppure continui manualmente.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oppure inserisca i dati qui sotto.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Il registro non conosce questa partita IVA. Verifichi il numero e il paese, oppure continui manualmente.",
@@ -29785,7 +29769,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La ricerca è stata rifiutata: Lei non gestisce i fornitori qui, oppure la verifica IVA è disattivata.",
+  "supplierLookupRefused": "La ricerca è stata rifiutata: Lei non può usarla qui, oppure la verifica IVA è disattivata.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -29978,10 +29962,6 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Città",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contatto",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
@@ -30001,18 +29981,6 @@
   "suppliersFieldNumberHelp": "Lasciare vuoto per il prossimo numero libero.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "CAP",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Identificativo fiscale",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "Partita IVA con prefisso paese.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "In sospeso: {amount}",
   "@suppliersHeld": {
@@ -30117,10 +30085,6 @@
   },
   "suppliersSavedOpen": "Apri",
   "suppliersSearch": "Cerca per nome, numero o codice fiscale",
-  "suppliersSectionCompany": "Azienda",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Imposte",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"

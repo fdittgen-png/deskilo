@@ -219,6 +219,11 @@ class MoneyViewData {
   /// verification VIES gives a member's VAT number.
   bool get supplierLookupOn => _on(WorkspaceFeature.viesVerification);
 
+  /// Whether a customer's form may ask the same registry. The server answers for a business that has suppliers, to who
+  /// holds `manageBilling`; managing the customers alone is not enough, so the form says no before the server does.
+  bool get customerLookupOn =>
+      supplierLookupOn && _on(WorkspaceFeature.supplyExpenses) && permissionNames.contains('manageBilling');
+
   /// #4518 — the suppliers' contacts, their roles and the terms agreed with each supplier.
   bool get supplierContactsOn => _on(WorkspaceFeature.supplierContacts);
 

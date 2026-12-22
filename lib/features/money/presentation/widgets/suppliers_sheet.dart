@@ -16,6 +16,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
@@ -28,8 +29,8 @@ import 'supplier_contacts_dialog.dart';
 import 'supplier_dialogs.dart';
 
 /// #2567 — opens the suppliers of [workspaceId]. The caller decides when to
-/// offer it; the server decides who may write. [lookupOn] offers Find
-/// company details in the form (the `viesVerification` flag).
+/// offer it; the server decides who may write. [lookupOn] offers Find by VAT
+/// number in the form (the `viesVerification` flag).
 Future<void> showSuppliersSheet(
   BuildContext context,
   String workspaceId, {
@@ -90,7 +91,10 @@ class SuppliersView extends ConsumerWidget {
       context,
       supplier,
       reference: reference,
-      lookupWorkspaceId: lookupOn ? workspaceId : null,
+      business: (
+        country: ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
+        lookupWorkspaceId: lookupOn ? workspaceId : null,
+      ),
       existing: existing,
       onSave: (draft) => command.save(workspaceId, draft),
     );

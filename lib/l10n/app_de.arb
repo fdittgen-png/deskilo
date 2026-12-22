@@ -27223,10 +27223,6 @@
   "shortcutViewDay": "Einen Tag zeigen",
   "shortcutViewMonth": "Einen Monat zeigen",
   "shortcutViewWeek": "Eine Woche zeigen",
-  "siteCity": "Ort",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
   "siteDelete": "Diesen Standort löschen",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27247,9 +27243,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Postleitzahl",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Ein Standort braucht einen Namen.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Nur wenn der Standort eine eigene juristische Person ist — das ist meist ein eigener Arbeitsbereich. Leer: die Nummern des Arbeitsbereichs gelten.",
   "@siteRegistrationHint": {
@@ -27262,10 +27258,6 @@
   "siteStreet": "Straße",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "USt-IdNr. (diese Einheit)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Standort hinzufügen",
   "@sitesAdd": {
@@ -29716,7 +29708,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Wählen Sie das Land des Lieferanten.",
+  "supplierLookupCountryMissing": "Wählen Sie das Land des Unternehmens.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29733,12 +29725,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Firmendaten suchen",
+  "supplierLookupFind": "Mit der USt-IdNr. suchen",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "USt-IdNr.",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Mit oder ohne Länderpräfix; Leerzeichen, Punkte und Bindestriche werden ignoriert.",
@@ -29753,7 +29741,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
+  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29763,10 +29751,6 @@
   },
   "supplierLookupMalformed": "Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oder tragen Sie die Angaben unten selbst ein.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Das Register kennt diese USt-IdNr. nicht. Prüfen Sie Nummer und Land oder fahren Sie manuell fort.",
@@ -29785,7 +29769,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.",
+  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -29978,10 +29962,6 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ort",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Kontakt",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
@@ -30001,18 +29981,6 @@
   "suppliersFieldNumberHelp": "Leer lassen für die nächste freie Nummer.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Postleitzahl",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Steuernummer",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -30117,10 +30085,6 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
-  "suppliersSectionCompany": "Unternehmen",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Steuer",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"
