@@ -93,7 +93,7 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
-  '1278_national_channel_authorisation.sql': _Fixture(
+  '1280_national_channel_authorisation.sql': _Fixture(
     'supabase/tests/database/955_national_channel_authorisation.sql',
   ),
   '1253_one_time_customer.sql': _NoOwnerRows(

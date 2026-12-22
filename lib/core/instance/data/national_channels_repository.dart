@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The operator's side of the national channels, through the installation the
-// app is signed in to (migration 1278).
+// app is signed in to (migration 1280).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 

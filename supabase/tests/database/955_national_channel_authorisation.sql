@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Live issuing through a national channel opens with the operator's evidence, and nobody who issues is closed (1278).
+-- Live issuing through a national channel opens with the operator's evidence, and nobody who issues is closed (1280).
 --  * The state before: every country and channel the earlier rule accepted, on a test and on a production acceptance,
 --    with and without a stored connection, a changed connection, and a site that issues under its own tax number. That
 --    rule is kept here word for word as the oracle: whoever it lets issue still issues after the file's own update.
@@ -76,7 +76,7 @@ create function pg_temp.can_issue(n int, p_vat text default null) returns boolea
 select is((select count(*)::int from rule_before where issues), 17, 'the earlier rule let the sixteen and the changed production one issue');
 select is((select count(*)::int from cases where pg_temp.can_issue(n)), 0, 'without the update nobody would issue');
 
--- BEGIN UPGRADE 1278_national_channel_authorisation.sql
+-- BEGIN UPGRADE 1280_national_channel_authorisation.sql
 update public.national_channel_acceptances a
    set kept_open_binding = case when a.environment = 'production' then '*'
                                 else public.national_channel_binding(a.workspace_id, a.channel) end,
