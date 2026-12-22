@@ -6,9 +6,11 @@
 -- 1,559.20 settles it. The older figure is refused everywhere, and an app of the last release that calls the right amount
 -- a part of it settles the invoice all the same. Then: an unpaid, a partly paid and a paid invoice, two credit notes (the
 -- newest is paid back first), a cancelled one, one without an invoice, a payout already made in full, a payment whose
--- excess was kept as a credit, and payments and payouts that await their approval. Rolled back.
+-- excess was kept as a credit, and payments and payouts that await their approval. A customer's statement and account say
+-- the balance that is owed: a settled invoice keeps what its payments did not cover beside the credit note that covers it.
+-- A credit note cancelled after the lowered amount was paid leaves the rest to be collected. Rolled back.
 begin;
-select plan(59);
+select plan(77);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -48,13 +50,17 @@ create or replace function pg_temp.sopen(p_req int, p_till uuid, p_float bigint)
   select pg_temp.key(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_open_v1(%L, %L, %L, %s, null::jsonb)::text',
     pg_temp.u(101), pg_temp.u(p_req), p_till, p_float)), 'session_id')
 $f$;
+-- the customer the documents below are for: member 203, or the one t.payer names
+create or replace function pg_temp.payer() returns uuid language sql stable as $f$
+  select pg_temp.u(coalesce(nullif(current_setting('t.payer', true), ''), '203')::int)
+$f$;
 -- invoice p_n of the payer; a credit note is negative and names what it credits; p_days sets the later one later
 create or replace function pg_temp.inv(p_n int, p_cents int, p_credits int default null, p_days int default 0, p_void boolean default false)
 returns void language sql as $f$
   insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
                                workspace_name, issuer_name, signature, period, kind, source, service_date, due_on, issued_at,
                                credit_of_invoice_id, voided_at)
-  select pg_temp.u(p_n), w.id, pg_temp.u(203), pg_temp.u(201), 'N-' || p_n, 'Course', '[]'::jsonb, p_cents, 'EUR', 'Payer', 'One amount',
+  select pg_temp.u(p_n), w.id, pg_temp.payer(), pg_temp.u(201), 'N-' || p_n, 'Course', '[]'::jsonb, p_cents, 'EUR', 'Payer', 'One amount',
          'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(w.id) - 20, public.workspace_today(w.id) + 10,
          now() - make_interval(days => 20 - p_days), case when p_credits is not null then pg_temp.u(p_credits) end,
          case when p_void then now() end
@@ -65,7 +71,7 @@ create or replace function pg_temp.paid(p_n int, p_cents int, p_resolution text 
 declare v_ledger uuid; v text;
 begin
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
-  select w.id, pg_temp.u(203), 'credit', 'payment', p_cents, 'Transfer', to_char(public.workspace_today(w.id), 'YYYY-MM'), public.workspace_today(w.id)
+  select w.id, pg_temp.payer(), 'credit', 'payment', p_cents, 'Transfer', to_char(public.workspace_today(w.id), 'YYYY-MM'), public.workspace_today(w.id)
     from public.workspaces w where w.id = pg_temp.u(101)
   returning id into v_ledger;
   v := pg_temp.run_as(pg_temp.u(1), format('select public.match_invoice(%L, %L, %L, %L)::text', pg_temp.u(p_n), v_ledger, p_resolution, 'note'));
@@ -92,6 +98,28 @@ create or replace function pg_temp.listed(variadic p_ns int[]) returns text lang
   select coalesce(string_agg(r.number || ' ' || r.still_due_cents || ' ' || r.bucket, ', ' order by r.number), 'nothing')
     from public.business_receivable_rows(pg_temp.u(101)) r where r.id in (select pg_temp.u(x) from unnest(p_ns) x)
 $f$;
+-- the payer's balance: on the statement (what they owe) / in the account (what they are owed)
+create or replace function pg_temp.net() returns text language sql as $f$
+  select coalesce((select sum(s.amount_cents) from public.customer_statement_items(pg_temp.u(101), pg_temp.payer(), now() + interval '1 hour') s), 0)
+         || ' / ' || (pg_temp.run_as(pg_temp.u(1), format('select public.member_account(%L)::text', pg_temp.payer()))::jsonb ->> 'net_position_cents')
+$f$;
+-- the lines of the payer's statement before p_cutoff: number, what is left, state, and whether credit notes cover it
+create or replace function pg_temp.lines(p_cutoff timestamptz default now() + interval '1 hour') returns text language sql as $f$
+  select coalesce(string_agg(case when s.kind = 'credit' then 'credit ' || (s.line ->> 'left_cents')
+                                  else concat_ws(' ', s.line ->> 'number', s.line ->> 'still_due_cents', s.line ->> 'state',
+                                                 case when (s.line ->> 'credited')::boolean then 'credited' end) end,
+                             ', ' order by s.kind desc, s.sort_key), 'nothing')
+    from public.customer_statement_items(pg_temp.u(101), pg_temp.payer(), p_cutoff) s
+$f$;
+-- the payer's account: open invoices in total, refunds and credit
+create or replace function pg_temp.account() returns text language sql as $f$
+  select concat_ws(' ', a ->> 'open_total_cents', a ->> 'refunds_due_cents', a ->> 'credit_cents')
+    from (select pg_temp.run_as(pg_temp.u(1), format('select public.member_account(%L)::text', pg_temp.payer()))::jsonb as a) x
+$f$;
+-- why invoice p_n takes no payment, or open
+create or replace function pg_temp.closed(p_n int) returns text language sql as $f$
+  select coalesce(public.invoice_match_blocker(pg_temp.u(p_n)), 'open')
+$f$;
 -- what the reminders would ask for
 create or replace function pg_temp.collectible(p_n int) returns text language sql as $f$
   select public.invoice_dunning_state_core(pg_temp.u(p_n), now()) ->> 'collectible_cents'
@@ -110,7 +138,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'one-due-' || n || '@deskilo.test', '', now(), now(), now()
-  from generate_series(1, 3) n;
+  from generate_series(1, 8) n;
 -- Spain: a receipt is issued without a fiscal chain, so the till takes an invoice's payment
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags) values
   (pg_temp.u(101), 'One amount', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'vat_registered',
@@ -119,6 +147,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active');
+-- the customers whose statements are read, one per case
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), false, false, 'active' from generate_series(4, 8) n;
 insert into public.setting_values (scope, workspace_id, key, value) values
   ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
 -- no rule holds a payment, until the last part adds one
@@ -172,8 +203,8 @@ select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matche
 
 -- ── a declared payment, as the payer ──
 create or replace function pg_temp.declared(p_req int, p_cents int) returns text language sql as $f$
-  select left(pg_temp.run_as(pg_temp.u(3), format('select public.record_standalone_payment_v1(%L, %L, %s, %L, %L, public.workspace_today(%L), array[%L]::uuid[], %L)::text',
-    pg_temp.u(101), pg_temp.u(203), p_cents, 'transfer', 'bank_transfer', pg_temp.u(101), pg_temp.u(304), pg_temp.u(p_req))), 9)
+  select left(pg_temp.run_as(pg_temp.u(3), format('select public.record_standalone_payment_v1(%L, %L, %s, %L, %L, %L, array[%L]::uuid[], %L)::text',
+    pg_temp.u(101), pg_temp.u(203), p_cents, 'transfer', 'bank_transfer', public.workspace_today(pg_temp.u(101)), pg_temp.u(304), pg_temp.u(p_req))), 9)
 $f$;
 select is(pg_temp.declared(9003, 173680),
           'ERR DKC07', 'the older amount is not declared');
@@ -295,6 +326,61 @@ select is((select string_agg((x ->> 'invoice_number') || ' ' || (x ->> 'amount_m
             where x ->> 'invoice_id' in (pg_temp.u(319)::text, pg_temp.u(320)::text)),
           'N-319 9000', 'the recorded payments name the 90.00 that came in and not the credit made from it');
 
+-- ── the customer's statement and account ──
+select set_config('t.payer', '204', false);
+select pg_temp.inv(504, 373680), pg_temp.inv(554, -17760, 504, 1);
+select is(pg_temp.net() || ', ' || pg_temp.lines(),
+          '355920 / -355920, N-504 373680 open, N-554 -17760 credit_note', '3,736.80 with a credit note of 177.60: 3,559.20 is owed');
+select is(pg_temp.paid(504, 355920),
+          '355920 exact confirmed', 'which settles it');
+select is(pg_temp.net(),
+          '0 / 0', 'and nothing is owed on either side');
+select is(pg_temp.lines(),
+          'N-504 17760 partly_paid credited, N-554 -17760 credit_note', 'the invoice keeps the 177.60 its credit note covers');
+select is(pg_temp.account(),
+          '17760 17760 0', 'and so it does in the account');
+select is(pg_temp.lines(now() - interval '1 day'),
+          'N-504 373680 open, N-554 -17760 credit_note', 'the statement of the day before does not know the payment');
+
+select set_config('t.payer', '205', false);
+select pg_temp.inv(505, 10000), pg_temp.inv(555, -3000, 505, 1);
+select is(pg_temp.paid(505, 9000, 'over_credit_note'),
+          '9000 over_credit_note confirmed', '90.00 on 70.00 due, the excess kept as a credit');
+select is(pg_temp.net() || ', ' || pg_temp.account(),
+          '-2000 / 2000, 3000 3000 2000', 'the 20.00 are the customer''s, once');
+select is(pg_temp.lines(),
+          'N-505 3000 partly_paid credited, N-555 -3000 credit_note, credit 2000', 'as a credit, not on the invoice');
+
+select set_config('t.payer', '206', false);
+select pg_temp.inv(506, 10000);
+select is(pg_temp.paid(506, 10000) || ', ' || pg_temp.lines() || ', ' || pg_temp.net() || ', ' || pg_temp.account(),
+          '10000 exact confirmed, nothing, 0 / 0, 0 0 0', 'a settled invoice without a credit note is on neither');
+
+select set_config('t.payer', '207', false);
+select pg_temp.inv(507, 10000), pg_temp.paid(507, 9000, 'under_accepted'), pg_temp.inv(557, -3000, 507, 1);
+select is(pg_temp.net() || ', ' || pg_temp.lines(),
+          '-2000 / 2000, N-507 1000 partly_paid credited, N-557 -3000 credit_note', '20.00 of a credit note of 30.00 are to be paid back');
+select is(pg_temp.payout(557),
+          '2000 refunded confirmed, booked 2000 refund', 'they are');
+select is(pg_temp.net() || ', ' || pg_temp.lines() || ', ' || pg_temp.account(),
+          '0 / 0, N-507 1000 partly_paid credited, N-557 -1000 credit_note, 1000 1000 0', 'and nothing is owed: the 10.00 that closed the invoice stay on both');
+
+-- ── a credit note cancelled after the lowered amount was paid ──
+select set_config('t.payer', '208', false);
+select pg_temp.inv(508, 10000), pg_temp.inv(558, -3000, 508, 1);
+select is(pg_temp.paid(508, 7000) || ', ' || pg_temp.closed(508),
+          '7000 exact confirmed, matched', '70.00 settle the invoice, which takes no more');
+select pg_temp.run_as(pg_temp.u(1), format('select public.void_invoice(%L)::text', pg_temp.u(558)));
+select is(pg_temp.says(508, 558) || ', ' || pg_temp.net() || ', ' || pg_temp.lines(),
+          '3000 / 0, 3000 / -3000, N-508 3000 partly_paid', 'the credit note cancelled, its 30.00 are due again');
+select is(pg_temp.paid(508, 3000) || ', ' || pg_temp.net(),
+          '10000 exact confirmed, 0 / 0', 'and are collected');
+select pg_temp.inv(509, 10000), pg_temp.paid(509, 12000, 'over_forced'), pg_temp.inv(510, 10000), pg_temp.paid(510, 9000, 'under_accepted');
+update public.invoice_matches set writeoff_at = now() where invoice_id = pg_temp.u(510);
+select is(pg_temp.closed(509) || ' ' || pg_temp.closed(510),
+          'matched matched', 'an intended overpayment and a remainder written off stay closed');
+select set_config('t.payer', '', false);
+
 -- ── what awaits its approval ──
 insert into public.validation_policies (workspace_id, event_type, required_count)
 values (pg_temp.u(101), 'invoice_payment', 1), (pg_temp.u(101), 'refund', 1);
@@ -303,6 +389,8 @@ select is(pg_temp.paid(321, 6000, 'under_accepted'),
           '6000 under_accepted pending', 'a first payment awaits its approval');
 select is(pg_temp.says(321, 421) || ', ' || pg_temp.collectible(321),
           '1000 / 0, 7000', 'it is no longer due, not yet collected, and nothing is paid back for it');
+select is(pg_temp.closed(321),
+          'matched', 'and the invoice takes no other payment meanwhile');
 select pg_temp.inv(422, -4000, 313, 2);
 select is(pg_temp.says(313, 413, 422),
           '0 / 3000 4000', 'a paid invoice has a second credit note');

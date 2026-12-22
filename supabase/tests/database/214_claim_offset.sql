@@ -5,7 +5,7 @@
 -- 35.00; offsets of 45.00, 10.00 and 25.00).
 --   A offset in full   B offset in part, then the rest   C refusals
 --   D the claim applied to an invoice   E a validation policy that would hold
---   the match   F history
+--   the match   F an invoice with a credit note
 -- Two sessions racing the last of a claim: scripts/reimbursement_offset_race.sh (#4203).
 begin;
 select plan(31);
@@ -218,11 +218,13 @@ select is((select (ledger = (select count(*) from public.ledger_entries) and all
 delete from public.validation_policies where workspace_id = current_setting('t.a')::uuid;
 
 -- ── F: an invoice with a credit note ───────────────────────────────────
--- June 35.00, credited 20.00: a claim is offset against the 15.00 left.
+-- June 35.00, credited 20.00: a claim is offset against the 15.00 left. The command that issues a credit note takes a
+-- standalone invoice only, and June is a monthly one: the row is written as that command writes it.
 insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
-                             workspace_name, issuer_name, signature, source, credit_of_invoice_id)
+                             workspace_name, issuer_name, signature, kind, source, period, service_date, due_on, credit_of_invoice_id)
 select i.workspace_id, i.member_id, i.issuer_member_id, 'CN-214', 'Credit', '[]'::jsonb, -2000, i.currency, i.member_name,
-       i.workspace_name, i.issuer_name, 'sig', 'standalone', i.id
+       i.workspace_name, i.issuer_name, 'sig', 'full', 'standalone', null, public.workspace_today(i.workspace_id),
+       public.workspace_today(i.workspace_id), i.id
   from public.invoices i where i.id = current_setting('t.ijun')::uuid;
 select ok((pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1501, 1, 50)::text) like '%exceeds what the invoice still owes%', 'F: more than what the credit note leaves due is refused');
 select is(pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1500, 1, 51) ->> 'resolution', 'exact', 'F: what it leaves due settles the invoice');
