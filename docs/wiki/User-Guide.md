@@ -5275,6 +5275,30 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 
 **See also:** [Roster](#roster) · [Timetable](#timetable)
 
+<!-- anchor: user.sessions.room-hire -->
+### Hire a room for your own clients
+
+**Audience:** Administrator · Owner
+
+A practitioner who reserves a room for their own clients pays its price. They read it before they confirm and find it in the reservation afterwards.
+
+**Steps**
+
+1. Under **Session rooms**, tap **Hire prices** on a room and set what an hour, a half day or a day costs, for every practitioner or for one of them.
+2. Open a practitioner and tap **Choose the customer**: their rooms are invoiced to this customer. Without one they cannot reserve a room for their own clients.
+3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
+4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
+5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+
+**Good to know**
+
+- The price is read by the practitioner and by whoever may see the finances. Whoever only manages the services reads that a price applies.
+- The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
+- Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
+- When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+
+**See also:** [Reserve a room](#reserve-a-room)
+
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join
 

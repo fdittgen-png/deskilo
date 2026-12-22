@@ -247,6 +247,7 @@
   "user.members.client-records": "Keep a customer's client record",
   "user.sessions.roster": "Roster",
   "user.sessions.reserve-room": "Reserve a room",
+  "user.sessions.room-hire": "Hire a room for your own clients",
   "user.sessions.requests.decide": "Requests to join",
   "user.sessions.book-for-client": "Book for a client",
   "user.sessions.customers": "Clients",

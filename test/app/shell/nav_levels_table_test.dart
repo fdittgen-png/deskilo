@@ -90,6 +90,7 @@ const _keysBefore = <String>{
   // #4620 -- the studio group; #4836 -- the classes to book are its page too.
   'drawer-nav-classes',
   'drawer-session-roster',
+  'drawer-session-my-rooms',
   // the studio's customers.
   'drawer-session-customers',
   'drawer-session-timetable',

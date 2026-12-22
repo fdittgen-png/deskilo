@@ -5275,6 +5275,30 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 
 **Véase también:** [Lista de asistencia](#lista-de-asistencia) · [Horario](#horario)
 
+<!-- anchor: user.sessions.room-hire -->
+### Alquilar una sala para sus propios clientes
+
+**Público:** Administrador/a · Propietario
+
+Un profesional que reserva una sala para sus propios clientes paga su precio. Lo lee antes de confirmar y lo encuentra después en la reserva.
+
+**Pasos**
+
+1. En la lista de salas, toque **Precios de alquiler** en una sala y fije lo que cuesta una hora, medio día o un día, para todos los profesionales o para uno de ellos.
+2. Abra un profesional y toque **Elegir el cliente**: sus salas se facturan a ese cliente. Sin él no puede reservar una sala para sus propios clientes.
+3. Cuando un profesional reserva una sala para **Clientes propios del profesional**, el formulario muestra el precio, cómo se calcula y hasta cuándo la cancelación es gratuita. No se envía nada antes de haber leído el precio.
+4. Toque la reserva para leer su precio, lo cobrado y la factura. **Cancelar la reserva** dice primero lo que cuesta cancelar.
+5. Un profesional que no ve la lista de asistencia abre **Mis salas** desde el menú o desde el calendario de **Yo**.
+
+**Conviene saber**
+
+- El precio lo leen el profesional y quien puede ver las finanzas. Quien solo gestiona los servicios lee que se aplica un precio.
+- El precio se guarda al reservar: cambiar los precios después no lo cambia. Si cambia mientras el formulario está abierto, mire primero el nuevo.
+- Cancelar demasiado tarde cuesta la parte que fijó la empresa. No cuesta nada cuando cancela la empresa, o cuando ella misma reservó o movió la sala.
+- Cuando la empresa reserva una sala para un profesional o mueve su reserva, se le avisa. El aviso nombra la sala y la hora, no el precio, y abre la reserva.
+
+**Véase también:** [Reservar una sala](#reservar-una-sala)
+
 <!-- anchor: user.sessions.requests.decide -->
 ### Solicitudes para unirse
 

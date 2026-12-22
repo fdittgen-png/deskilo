@@ -28,6 +28,22 @@ String reservedRoomOf(WorkspaceEvent event) => switch (event.payload['room']) {
   _ => '',
 };
 
+/// The reservation a notice about a room speaks of, and when it runs; a part the payload does not name is null.
+({String? reservationId, DateTime? startsAt, DateTime? endsAt}) noticedRoomOf(WorkspaceEvent event) {
+  DateTime? at(String key) => switch (event.payload[key]) {
+    final String text => DateTime.tryParse(text),
+    _ => null,
+  };
+  return (
+    reservationId: switch (event.payload['room_reservation_id']) {
+      final String id when id.isNotEmpty => id,
+      _ => null,
+    },
+    startsAt: at('starts_at'),
+    endsAt: at('ends_at'),
+  );
+}
+
 /// The name of the pass a pass-ending [event] speaks about, as it was sold ('' when the payload names none).
 String noticePassNameOf(WorkspaceEvent event) => switch (event.payload['pass']) {
   final String name => name,

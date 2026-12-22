@@ -113,7 +113,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
   // #3636 -- the week planner is a daily page of the studio; its setup holds the resources and the products.
   // #4836 -- the classes to book are its page too, first.
   'studio': {
-    'studio': ['nav-classes', 'session-roster', 'session-customers', 'session-planner', 'session-timetable'],
+    'studio': ['nav-classes', 'session-roster', 'session-my-rooms', 'session-customers', 'session-planner', 'session-timetable'],
     'studio-setup': ['session-rooms', 'session-practitioners', 'session-products'],
   },
   'sales': {
