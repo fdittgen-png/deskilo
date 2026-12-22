@@ -39,6 +39,10 @@ enum SessionBookingRefusal {
   purchaseCooldown('purchase_cooldown'),
   guestPurchaseOff('guest_purchase_off'),
   buyerIncomplete('buyer_incomplete'),
+  // a withdrawal notice refused: its last day is over, one class on a fixed date is left out, the purchase ended unpaid
+  withdrawClosed('withdraw_closed'),
+  withdrawDatedClass('withdraw_dated_class'),
+  withdrawEnded('withdraw_ended'),
   // a compensation on arrhes refused: not arrhes, no paid deposit, more than the deposit, or no right to issue it
   compensation('compensation'),
   // the desk's reassignment of an appointment refused: the practitioner does not give the service, is not free then

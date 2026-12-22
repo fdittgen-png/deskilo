@@ -10963,6 +10963,10 @@
   "@bootSlowTitle": {
     "description": "#2015 Bounded start-up: bootSlowTitle"
   },
+  "boughtPassesTitle": "Passes bought online",
+  "@boughtPassesTitle": {
+    "description": "Withdrawing from a pass bought online: boughtPassesTitle"
+  },
   "brandColorRefused": "The colour {color} was not applied: {pair} would be unreadable.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -50622,6 +50626,14 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "The last day to send a notice for this purchase here is over.",
+  "@refusalWithdrawClosed": {
+    "description": "Withdrawing from a pass bought online: refusalWithdrawClosed"
+  },
+  "refusalWithdrawEnded": "This purchase ended unpaid: there is nothing to withdraw from.",
+  "@refusalWithdrawEnded": {
+    "description": "Withdrawing from a pass bought online: refusalWithdrawEnded"
+  },
   "regionalClock": "Clock",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -69194,6 +69206,14 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confirmed by",
+  "@taxRefConfirmedBy": {
+    "description": "Withdrawing from a pass bought online: taxRefConfirmedBy"
+  },
+  "taxRefConfirmedOn": "Confirmed on (YYYY-MM-DD)",
+  "@taxRefConfirmedOn": {
+    "description": "Withdrawing from a pass bought online: taxRefConfirmedOn"
+  },
   "taxRefCouldNotSave": "The version could not be saved",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -69209,6 +69229,10 @@
   "taxRefCustomerLanguage": "An invoice may be in its customer's language",
   "@taxRefCustomerLanguage": {
     "description": "#3850 document languages: taxRefCustomerLanguage"
+  },
+  "taxRefDatedClassExcepted": "One class on a fixed date is left out",
+  "@taxRefDatedClassExcepted": {
+    "description": "Withdrawing from a pass bought online: taxRefDatedClassExcepted"
   },
   "taxRefDomainAccountMap": "Export accounts and codes",
   "@taxRefDomainAccountMap": {
@@ -69293,6 +69317,10 @@
   "taxRefDomainVatIdPattern": "VAT id patterns",
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
+  },
+  "taxRefDomainWithdrawalPeriod": "Withdrawal period, passes bought online",
+  "@taxRefDomainWithdrawalPeriod": {
+    "description": "Withdrawing from a pass bought online: taxRefDomainWithdrawalPeriod"
   },
   "taxRefDuty": "Duty",
   "@taxRefDuty": {
@@ -69588,6 +69616,14 @@
   "taxRefWithdrawReason": "Reason for withdrawing this planned version",
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
+  },
+  "taxRefWithdrawalDays": "Days after the purchase",
+  "@taxRefWithdrawalDays": {
+    "description": "Withdrawing from a pass bought online: taxRefWithdrawalDays"
+  },
+  "taxRefWithdrawalNoName": "Name who confirmed it",
+  "@taxRefWithdrawalNoName": {
+    "description": "Withdrawing from a pass bought online: taxRefWithdrawalNoName"
   },
   "taxRefYears": "Years to keep",
   "@taxRefYears": {
@@ -76003,6 +76039,245 @@
         "example": "DesKilo"
       }
     }
+  },
+  "withdrawAction": "Withdraw from this purchase",
+  "@withdrawAction": {
+    "description": "Withdrawing from a pass bought online: withdrawAction"
+  },
+  "withdrawBeforeDated": "This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.",
+  "@withdrawBeforeDated": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeDated"
+  },
+  "withdrawBeforeNone": "No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.",
+  "@withdrawBeforeNone": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeNone"
+  },
+  "withdrawBeforeOpen": "If you change your mind, you can send a notice here until {date}. What you have not used is then credited.",
+  "@withdrawBeforeOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawBeforeOpen",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawByHand": "Settled by the business: {note}",
+  "@withdrawByHand": {
+    "description": "Withdrawing from a pass bought online: withdrawByHand",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawConfirmDecided": "The business reads your notice and decides. Until then your pass stays as it is.",
+  "@withdrawConfirmDecided": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmDecided"
+  },
+  "withdrawConfirmEnds": "Your pass ends as soon as you send the notice.",
+  "@withdrawConfirmEnds": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmEnds"
+  },
+  "withdrawConfirmUpcoming": "{count, plural, =1{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}",
+  "@withdrawConfirmUpcoming": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmUpcoming",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawConfirmUsed": "Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.",
+  "@withdrawConfirmUsed": {
+    "description": "Withdrawing from a pass bought online: withdrawConfirmUsed"
+  },
+  "withdrawCreditOpen": "Still open: the credit is settled by the business.",
+  "@withdrawCreditOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawCreditOpen"
+  },
+  "withdrawCredited": "{amount} credited, credit note {number}.",
+  "@withdrawCredited": {
+    "description": "Withdrawing from a pass bought online: withdrawCredited",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawDated": "One class on a fixed date: no withdrawal notice can be sent here for it.",
+  "@withdrawDated": {
+    "description": "Withdrawing from a pass bought online: withdrawDated"
+  },
+  "withdrawDeclined": "Declined by the business: {note}",
+  "@withdrawDeclined": {
+    "description": "Withdrawing from a pass bought online: withdrawDeclined",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawGivenBack": "{count, plural, =1{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}",
+  "@withdrawGivenBack": {
+    "description": "Withdrawing from a pass bought online: withdrawGivenBack",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawKept": "The business kept the money as your credit.",
+  "@withdrawKept": {
+    "description": "Withdrawing from a pass bought online: withdrawKept"
+  },
+  "withdrawNoPeriod": "No withdrawal period is recorded here. The business decides on a notice you send.",
+  "@withdrawNoPeriod": {
+    "description": "Withdrawing from a pass bought online: withdrawNoPeriod"
+  },
+  "withdrawNotSent": "Your notice could not be sent. Try again.",
+  "@withdrawNotSent": {
+    "description": "Withdrawing from a pass bought online: withdrawNotSent"
+  },
+  "withdrawNothingDue": "Every class was used, so nothing is credited.",
+  "@withdrawNothingDue": {
+    "description": "Withdrawing from a pass bought online: withdrawNothingDue"
+  },
+  "withdrawOver": "A withdrawal notice could be sent here until {date}.",
+  "@withdrawOver": {
+    "description": "Withdrawing from a pass bought online: withdrawOver",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawReasonCredited": "The invoice already has a credit note. Check what is left, then mark this as settled.",
+  "@withdrawReasonCredited": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonCredited"
+  },
+  "withdrawReasonFailed": "The credit note could not be issued. Try again, or settle it yourself.",
+  "@withdrawReasonFailed": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonFailed"
+  },
+  "withdrawReasonMembership": "The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.",
+  "@withdrawReasonMembership": {
+    "description": "Withdrawing from a pass bought online: withdrawReasonMembership"
+  },
+  "withdrawReceived": "Withdrawal notice received on {date} at {time}: {pass}, invoice {number}.",
+  "@withdrawReceived": {
+    "description": "Withdrawing from a pass bought online: withdrawReceived",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "pass": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawReceivedTitle": "Notice received",
+  "@withdrawReceivedTitle": {
+    "description": "Withdrawing from a pass bought online: withdrawReceivedTitle"
+  },
+  "withdrawRefundOpen": "Still open: the business settles the credited money.",
+  "@withdrawRefundOpen": {
+    "description": "Withdrawing from a pass bought online: withdrawRefundOpen"
+  },
+  "withdrawRefunded": "The business marked the money as refunded.",
+  "@withdrawRefunded": {
+    "description": "Withdrawing from a pass bought online: withdrawRefunded"
+  },
+  "withdrawReleased": "The unpaid place was let go.",
+  "@withdrawReleased": {
+    "description": "Withdrawing from a pass bought online: withdrawReleased"
+  },
+  "withdrawSend": "Send notice",
+  "@withdrawSend": {
+    "description": "Withdrawing from a pass bought online: withdrawSend"
+  },
+  "withdrawStatement": "Message: {text}",
+  "@withdrawStatement": {
+    "description": "Withdrawing from a pass bought online: withdrawStatement",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawToDecide": "Still open: the business decides on the notice.",
+  "@withdrawToDecide": {
+    "description": "Withdrawing from a pass bought online: withdrawToDecide"
+  },
+  "withdrawUntil": "A withdrawal notice can be sent here until {date}.",
+  "@withdrawUntil": {
+    "description": "Withdrawing from a pass bought online: withdrawUntil",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawUsed": "{count, plural, =1{One class stays used.} other{{count} classes stay used.}}",
+  "@withdrawUsed": {
+    "description": "Withdrawing from a pass bought online: withdrawUsed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withdrawWords": "Your message (optional)",
+  "@withdrawWords": {
+    "description": "Withdrawing from a pass bought online: withdrawWords"
+  },
+  "withdrawalAccept": "Accept",
+  "@withdrawalAccept": {
+    "description": "Withdrawing from a pass bought online: withdrawalAccept"
+  },
+  "withdrawalByHand": "Mark as settled",
+  "@withdrawalByHand": {
+    "description": "Withdrawing from a pass bought online: withdrawalByHand"
+  },
+  "withdrawalDecline": "Decline",
+  "@withdrawalDecline": {
+    "description": "Withdrawing from a pass bought online: withdrawalDecline"
+  },
+  "withdrawalNeedsIssuer": "Accepting a notice or trying its credit again is decided by somebody who issues invoices.",
+  "@withdrawalNeedsIssuer": {
+    "description": "Withdrawing from a pass bought online: withdrawalNeedsIssuer"
+  },
+  "withdrawalNotUpdated": "The notice could not be updated. Try again.",
+  "@withdrawalNotUpdated": {
+    "description": "Withdrawing from a pass bought online: withdrawalNotUpdated"
+  },
+  "withdrawalNote": "What the person reads",
+  "@withdrawalNote": {
+    "description": "Withdrawing from a pass bought online: withdrawalNote"
+  },
+  "withdrawalRetry": "Try the credit again",
+  "@withdrawalRetry": {
+    "description": "Withdrawing from a pass bought online: withdrawalRetry"
+  },
+  "withdrawalUpdated": "Notice updated.",
+  "@withdrawalUpdated": {
+    "description": "Withdrawing from a pass bought online: withdrawalUpdated"
+  },
+  "withdrawalsIntro": "Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.",
+  "@withdrawalsIntro": {
+    "description": "Withdrawing from a pass bought online: withdrawalsIntro"
+  },
+  "withdrawalsTitle": "Withdrawal notices",
+  "@withdrawalsTitle": {
+    "description": "Withdrawing from a pass bought online: withdrawalsTitle"
   },
   "wizardBack": "Back",
   "@wizardBack": {

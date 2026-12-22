@@ -17,6 +17,7 @@ export 'tax_domain.dart';
 
 part 'tax_value_documents.dart';
 part 'tax_value_postal.dart';
+part 'tax_value_withdrawal.dart';
 
 /// The country every country shares: a row for `*` applies where the
 /// country has no row of its own for the same key.
@@ -101,6 +102,7 @@ sealed class TaxValue {
           percent: r.number('percent'),
           components: r.objects('components', RateComponent.fromReader),
         ),
+      TaxDomain.withdrawalPeriod => WithdrawalPeriodValue.read(r),
       TaxDomain.retention => RetentionValue(years: r.integer('years'), from: r.string('from')),
       TaxDomain.country => CountryValue(
           currency: r.string('currency'),

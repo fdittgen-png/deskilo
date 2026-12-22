@@ -464,8 +464,9 @@ revoke execute on function public.session_withdrawal_answer(public.session_withd
 -- Carries the notice [p_notice] out: an unpaid place is let go as a release does; a paid pass gives back the places still
 -- to come (session_cancel_core, so a late cancellation keeps its session under the business's rule), ends, and is credited
 -- for the sessions not used. Each part is tried on its own: a failure is written as credit_open and never undoes the
--- notice. The caller holds the purchase's lock.
-create or replace function public.session_withdrawal_follow(p_notice uuid)
+-- notice. The credit note is issued by [p_by], the member of the business who decided it, or (null) on the person's own
+-- action as the end of a hold does. The caller holds the purchase's lock and has asked the right to issue.
+create or replace function public.session_withdrawal_follow(p_notice uuid, p_by public.members default null)
 returns void language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_n public.session_withdrawal_notices;
@@ -474,6 +475,7 @@ declare
   v_inv public.invoices;
   v_actor public.members;
   v_booking uuid;
+  v_deadline timestamptz;
   v_back int := 0;
   v_used int := 0;
   v_total int;
@@ -493,13 +495,17 @@ begin
       return;
     end if;
     -- the places still to come that this pass pays for, the next one first
-    for v_booking in
-      select b.id from public.session_entitlement_uses u join public.session_bookings b on b.id = u.booking_id
+    for v_booking, v_deadline in
+      select b.id, b.cancel_deadline from public.session_entitlement_uses u join public.session_bookings b on b.id = u.booking_id
         join public.sessions s on s.id = b.session_id
        where u.entitlement_id = v_n.entitlement_id and u.state = 'used' and b.state = 'booked' and s.starts_at > now()
        order by s.starts_at, b.id
     loop
       perform public.session_cancel_core(v_n.workspace_id, md5('session_withdrawal:' || v_booking::text)::uuid, v_booking);
+      -- late is judged by when the notice came, not by when the business got to it: in time, the session goes back
+      if v_deadline is null or v_n.received_at <= v_deadline then
+        perform public.session_entitlement_give_back(v_n.workspace_id, v_booking);
+      end if;
       -- given back unless the cancellation was late and costs the session here
       if not exists (select 1 from public.session_entitlement_uses u where u.booking_id = v_booking and u.state = 'used') then
         v_back := v_back + 1;
@@ -534,7 +540,11 @@ begin
     return;
   end if;
   select * into strict v_inv from public.invoices i where i.id = v_n.invoice_id;
-  select * into v_actor from public.members m where m.id = v_inv.issuer_member_id;
+  if p_by.id is not null then
+    v_actor := p_by;
+  else
+    select * into v_actor from public.members m where m.id = v_inv.issuer_member_id;
+  end if;
   begin
     -- the invoice has one line, one pass: the share not used is a quantity of it
     v_credit := public.invoice_credit_note_lines_core(v_n.workspace_id, v_n.invoice_id,
@@ -551,7 +561,7 @@ begin
     from public.invoices c where c.id = (v_credit ->> 'invoice_id')::uuid;
 end;
 $fn$;
-revoke execute on function public.session_withdrawal_follow(uuid) from public, anon, authenticated;
+revoke execute on function public.session_withdrawal_follow(uuid, public.members) from public, anon, authenticated;
 
 -- ── 7. the person ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- The signed-in person withdraws from their purchase [p_purchase], in their own words or none: the notice is kept with
@@ -674,6 +684,7 @@ grant execute on function public.session_withdrawals_v1(uuid) to authenticated;
 --   to_decide    accept (carried out as a notice in time is) or decline, saying why
 --   credit_open  retry, or by_hand once they settled it themselves, saying how
 --   refund_open  refunded or kept_as_credit, once the money went that way; the app moves no money
+-- accept and retry can issue a credit note, so they also ask the right to issue invoices, and that member is its issuer.
 -- The action a notice already ended with, sent again, answers the same.
 create or replace function public.session_withdrawal_settle_v1(p_workspace_id uuid, p_notice_id uuid, p_action text, p_note text default '')
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -682,10 +693,15 @@ declare
   v_state text;
   v_note text := btrim(coalesce(p_note, ''));
   v_step text;
+  v_me public.members;
 begin
   if public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'manageBilling') then
     perform public.refuse('DKN01', null, 'a notice is settled by whoever manages the billing');
   end if;
+  if p_action in ('accept', 'retry') and not public.has_permission(p_workspace_id, 'issueInvoices') then
+    perform public.refuse('DKN01', null, 'a credit note is issued by whoever may issue invoices');
+  end if;
+  select * into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   select * into v_n from public.session_withdrawal_notices n where n.workspace_id = p_workspace_id and n.id = p_notice_id;
   if v_n.id is null then
     perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'no such notice');
@@ -705,11 +721,10 @@ begin
   if p_action <> 'retry' then
     insert into public.session_withdrawal_steps (workspace_id, notice_id, account_id, step, note, by_member_id)
     values (v_n.workspace_id, v_n.id, v_n.account_id,
-            case p_action when 'accept' then 'accepted' when 'decline' then 'declined' else p_action end, v_note,
-            (select m.id from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid()));
+            case p_action when 'accept' then 'accepted' when 'decline' then 'declined' else p_action end, v_note, v_me.id);
   end if;
   if p_action in ('accept', 'retry') then
-    perform public.session_withdrawal_follow(v_n.id);
+    perform public.session_withdrawal_follow(v_n.id, v_me);
   end if;
   return jsonb_build_object('id', v_n.id, 'state', public.session_withdrawal_state(v_n.id));
 end;

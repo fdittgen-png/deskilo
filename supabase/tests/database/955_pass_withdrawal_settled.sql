@@ -4,7 +4,7 @@
 -- one as a member does and reads it later. Whoever reads the customers' invoices reads the notices, whoever manages the
 -- billing settles them, each action only where a notice stands. Both exports carry them. Rolled back.
 begin;
-select plan(22);
+select plan(27);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00051751' || lpad(n::text, 4, '0'))::uuid;
@@ -145,6 +145,26 @@ $f$;
 insert into public.setting_values (scope, workspace_id, key, value, note)
 values ('workspace', pg_temp.u(101), 'sessions.guest_purchases', 'true'::jsonb, 'the studio sells to guests');
 
+-- 10 Fanny manages the billing and issues no invoice
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(10), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'wd-955-10@example.test', '', now(), now(), now());
+insert into public.workspace_roles (id, workspace_id, key, permissions) values (pg_temp.u(810), pg_temp.u(101), 'billing', array['manageBilling']);
+insert into public.members (id, workspace_id, user_id, status, joined_at) values (pg_temp.u(210), pg_temp.u(101), pg_temp.u(10), 'active', '2026-01-01');
+insert into public.workspace_role_members (workspace_id, member_id, role_id) values (pg_temp.u(101), pg_temp.u(210), pg_temp.u(810));
+-- 11 Ines manages the billing and issues invoices, nothing else
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(11), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'wd-955-11@example.test', '', now(), now(), now());
+insert into public.workspace_roles (id, workspace_id, key, permissions) values (pg_temp.u(811), pg_temp.u(101), 'invoicing', array['manageBilling', 'issueInvoices']);
+insert into public.members (id, workspace_id, user_id, status, joined_at) values (pg_temp.u(211), pg_temp.u(101), pg_temp.u(11), 'active', '2026-01-01');
+insert into public.workspace_role_members (workspace_id, member_id, role_id) values (pg_temp.u(101), pg_temp.u(211), pg_temp.u(811));
+-- how many steps a notice has, and who issued the credit note of a purchase
+create function pg_temp.steps(p_notice text) returns bigint language sql volatile as $f$
+  select count(*) from public.session_withdrawal_steps s where s.notice_id = pg_temp.f(pg_temp.v(p_notice), 'id')::uuid
+$f$;
+create function pg_temp.issuer(p pg_temp.bought) returns uuid language sql volatile as $f$
+  select i.issuer_member_id from public.invoices i where i.credit_of_invoice_id = p.invoice
+$f$;
+
 -- ── no row: the business decides ────────────────────────────────────────────────────────────────────────────────────
 call pg_temp.buy(2, 1001, 701, 901);
 call pg_temp.buy(3, 1002, 701, 901);
@@ -153,11 +173,19 @@ insert into pg_temp.r values ('clara', pg_temp.withdraw(3, 1102, (pg_temp.b(3, 7
 select is(pg_temp.act(2, 'bruno', 'accept'), 'ERR DKN01', 'a member does not decide their own notice');
 select is(pg_temp.act(1, 'bruno', 'refunded'), 'ERR DKO08 not_allowed', 'nothing is refunded before it is decided');
 select is(pg_temp.act(1, 'bruno', 'decline'), 'ERR DKO08 not_allowed', 'a notice is not declined without a reason');
-select is(pg_temp.act(1, 'bruno', 'decline', 'The course was over') || ' ' || pg_temp.act(1, 'bruno', 'decline', 'The course was over'),
+select is(pg_temp.act(10, 'bruno', 'accept'), 'ERR DKN01', 'who issues no invoice does not accept: that issues a credit note');
+select is(pg_temp.steps('bruno') || ' ' || pg_temp.stands(pg_temp.b(2, 701)), '0 active 1 0 0', 'and nothing is written');
+select is(pg_temp.act(10, 'bruno', 'decline', 'The course was over') || ' ' || pg_temp.act(1, 'bruno', 'decline', 'The course was over'),
           'declined declined', 'declined with one, once');
 select is(pg_temp.stands(pg_temp.b(2, 701)), 'active 1 0 0', 'the pass goes on');
-select is(pg_temp.act(1, 'clara', 'accept'), 'refund_open', 'an accepted notice is carried out');
-select is(pg_temp.stands(pg_temp.b(3, 701)), 'revoked 0 1 -6000', 'as one in time is');
+-- her notice came two hours ago, an hour before her free cancellation ended
+alter table public.session_withdrawal_notices disable trigger user;
+update public.session_withdrawal_notices set received_at = now() - make_interval(hours => 2) where purchase_id = (pg_temp.b(3, 701)).id;
+alter table public.session_withdrawal_notices enable trigger user;
+update public.session_bookings set cancel_deadline = now() - make_interval(hours => 1) where id = (pg_temp.b(3, 701)).booking;
+select is(pg_temp.act(11, 'clara', 'accept'), 'refund_open', 'an accepted notice is carried out');
+select is(pg_temp.stands(pg_temp.b(3, 701)), 'revoked 0 1 -6000', 'as one in time is: how long the decision took costs her nothing');
+select is(pg_temp.issuer(pg_temp.b(3, 701)), pg_temp.u(211), 'its credit note issued by the member who accepted it');
 select is(pg_temp.act(1, 'clara', 'refunded') || ' ' || pg_temp.act(1, 'clara', 'refunded') || ' ' || pg_temp.act(1, 'clara', 'kept_as_credit'),
           'settled settled ERR DKO08 not_allowed', 'the money is settled once');
 
@@ -172,6 +200,8 @@ select is(pg_temp.fs(pg_temp.v('dora'), 'state', 'reason', 'given_back', 'credit
           'the notice stands, its place given back, the credit still open');
 select is(pg_temp.stands(pg_temp.b(4, 702)), 'revoked 0 0 0', 'the pass has ended and no credit note exists');
 do $$ begin perform set_config('t.fault', '', true); end $$;
+select is(pg_temp.act(10, 'dora', 'retry') || ' ' || pg_temp.steps('dora') || ' ' || pg_temp.stands(pg_temp.b(4, 702)),
+          'ERR DKN01 1 revoked 0 0 0', 'who issues no invoice does not try it again, and nothing is written');
 select is(pg_temp.act(1, 'dora', 'retry'), 'refund_open', 'tried again, it is credited');
 select is(pg_temp.stands(pg_temp.b(4, 702)), 'revoked 0 1 -6000', 'once');
 
@@ -190,6 +220,7 @@ insert into pg_temp.r values ('list before', pg_temp.run_as(5, 'select (public.c
 select is(pg_temp.fs(pg_temp.v('list before'), 'pass', 'can_send', 'upcoming', 'notice'), 'Cinq cours true 1 -', 'Gaston reads his pass and that he can send a notice');
 insert into pg_temp.r values ('gaston', pg_temp.withdraw(5, 1105, (pg_temp.b(5, 704)).id, 'Bonjour'));
 select is(pg_temp.fs(pg_temp.v('gaston'), 'state', 'credit_minor'), 'refund_open 6000', 'and sends it');
+select is(pg_temp.issuer(pg_temp.b(5, 704)) = (select g.member_id from public.class_guest_keys g where g.workspace_id = pg_temp.u(101) and g.account_id = pg_temp.u(5)), true, 'credited on his own action: no member of the business acted');
 insert into pg_temp.r values ('list after', pg_temp.run_as(5, 'select (public.class_passes_v1() -> 0)::text'));
 select is(pg_temp.v('list after')::jsonb -> 'notice', pg_temp.v('gaston')::jsonb - 'replayed', 'the acknowledgement stays readable, with its time');
 select is(pg_temp.run_as(8, 'select public.class_passes_v1()::text'), '[]', 'a stranger reads none');

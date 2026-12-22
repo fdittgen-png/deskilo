@@ -4827,6 +4827,26 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
 
+### Eine online gekaufte Karte widerrufen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Senden Sie eine Widerrufsmitteilung zu einer online gekauften Karte oder Mitgliedschaft und lesen Sie, was daraus wurde.
+
+**Schritte**
+
+1. Vor dem Kauf sagt das Fenster, bis wann hier eine Mitteilung zur Karte gesendet werden kann, dass keine Frist hinterlegt ist, oder dass ein einzelner Kurs an einem festen Termin ausgenommen ist.
+2. Öffnen Sie **Kurse**, dann **Meine Karten und Mitgliedschaften**, oder das Kursverzeichnis unter **Ich**, wenn Sie kein Mitglied sind. **Online gekaufte Karten** zeigt Ihre Karten.
+3. Tippen Sie auf **Diesen Kauf widerrufen**, lesen Sie, was abgesagt wird, schreiben Sie auf Wunsch eine Nachricht und tippen Sie auf **Mitteilung senden**.
+4. Das Fenster zeigt, wann die Mitteilung einging, was zurückging und was noch offen ist. Derselbe Text bleibt unter **Online gekaufte Karten** stehen.
+
+**Gut zu wissen**
+
+- Kommende gebuchte Kurse, die die Karte bezahlt, werden abgesagt. Besuchte, versäumte oder zu spät abgesagte Kurse bleiben nach den Regeln des Betriebs genutzt.
+- Was nicht genutzt wurde, wird mit einer Gutschrift gutgeschrieben. Die App bewegt kein Geld: Der Betrieb vermerkt, ob der Betrag erstattet oder als Guthaben behalten wurde.
+- Ist keine Frist hinterlegt, wird Ihre Mitteilung aufbewahrt, und Ihre Karte bleibt unverändert, bis der Betrieb entscheidet.
+- Für den Betrieb: Offene Mitteilungen stehen bei den Zahlungen, die noch zuzuordnen sind, und jede auf ihrer Rechnung. Wer die Abrechnung verwaltet, klärt sie; eine Mitteilung annehmen oder die Gutschrift erneut versuchen verlangt auch das Recht, Rechnungen auszustellen.
+
 ### Meine Hinweise
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber

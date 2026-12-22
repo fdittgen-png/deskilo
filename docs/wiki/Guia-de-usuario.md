@@ -5075,6 +5075,27 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 - Las fechas congeladas retrasan el fin de un bono otros tantos días; una sesión en esas fechas no se paga con él.
 - Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.
 
+<!-- anchor: user.sessions.withdrawal -->
+### Desistir de un bono comprado en línea
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Envíe un aviso de desistimiento de un bono o una membresía que compró en línea y lea en qué quedó.
+
+**Pasos**
+
+1. Antes de comprar, la ventana dice hasta cuándo se puede enviar aquí un aviso sobre el bono, que no hay plazo registrado, o que una sola clase en una fecha fija queda excluida.
+2. Abra **Clases** y toque **Mis bonos y abonos**, o el directorio de clases en **Yo** si no es miembro. **Bonos comprados en línea** muestra sus bonos.
+3. Toque **Desistir de esta compra**, lea lo que se cancela, añada un mensaje si quiere y toque **Enviar aviso**.
+4. La ventana muestra cuándo se recibió el aviso, qué se devolvió y qué sigue pendiente. El mismo texto queda en **Bonos comprados en línea**.
+
+**Conviene saber**
+
+- Las clases reservadas pendientes que paga el bono se cancelan. Las clases a las que asistió, faltó o canceló demasiado tarde cuentan como usadas, según las reglas de la empresa.
+- Lo que no se usó se abona con una nota de crédito. La aplicación no mueve dinero: la empresa indica si el importe se reembolsó o se guardó como saldo.
+- Si no hay plazo registrado, su aviso se conserva y su bono sigue igual hasta que la empresa decida.
+- Para la empresa: los avisos pendientes están en la pantalla de pagos por asignar, y cada uno en su factura. Los resuelve quien gestiona la facturación; aceptar un aviso o reintentar su abono requiere también el derecho a emitir facturas.
+
 <!-- anchor: user.sessions.notices -->
 ### Avisos que recibo
 

@@ -20,6 +20,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
@@ -226,6 +227,8 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         ]),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
         Text(l.classBuyCancelPolicy(offer.cancelHours)),
+        if (chosen != null)
+          if (withdrawalBeforeSale(l, format, chosen.withdrawal) case final terms?) spoken(terms, 'class-buy-withdrawal'),
         Text(l.classBuyHoldFor(offer.holdMinutes)),
       ],
       for (final late in offer.late)

@@ -120,6 +120,9 @@ String? _purchaseWords(AppLocalizations l10n, SessionBookingRefusal reason, Stri
     _detailNumber(details, 'minutes') ?? SettingDefaults.sessionsClassReholdCooldownMinutes,
   ),
   SessionBookingRefusal.guestPurchaseOff => l10n.refusalSessionGuestPurchaseOff,
+  SessionBookingRefusal.withdrawClosed => l10n.refusalWithdrawClosed,
+  SessionBookingRefusal.withdrawDatedClass => l10n.withdrawDated,
+  SessionBookingRefusal.withdrawEnded => l10n.refusalWithdrawEnded,
   SessionBookingRefusal.buyerIncomplete => classBuyerMissingText(l10n, [
     for (final field in ClassBuyerField.values)
       if ((details ?? '').contains('"${field.name}"')) field,
