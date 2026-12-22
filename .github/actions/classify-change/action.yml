@@ -25,8 +25,11 @@ inputs:
 
 outputs:
   database:
-    description: required | not_applicable — the database job
+    description: required | not_applicable — the SQL jobs (database, its races and its lifecycle drills)
     value: ${{ steps.verdict.outputs.database }}
+  topology:
+    description: required | not_applicable — the physical topology job
+    value: ${{ steps.verdict.outputs.topology }}
   web:
     description: required | not_applicable — the browser build
     value: ${{ steps.verdict.outputs.web }}

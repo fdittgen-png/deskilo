@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 
 import 'customer_contact.dart';
 import 'customer_order_type.dart';
+import 'order_discount.dart';
 import 'payment_method.dart';
 
 /// The header store of an order revision: the fields of the order's header
@@ -74,6 +75,26 @@ class CustomerOrderHeader {
   /// taken away. The other keys stay.
   CustomerOrderHeader withContact(OrderContact? contact) =>
       CustomerOrderHeader({..._values, contactKey: contact?.toWire()});
+
+  /// The header key of the discount on the whole order, as the server names it (also in what it refuses).
+  static const discountKey = 'discount_percent';
+
+  /// The discount as this header holds it, decimal text; empty when there is none. A text that is no discount is kept
+  /// as typed, so the server refuses it instead of the order losing it.
+  String get discountText => switch (_values[discountKey]) { null => '', final value => '$value' };
+
+  /// The discount on the order in percent, as decimal text; null when there is none or the text is not one.
+  String? get discountPercent => orderDiscountOf(discountText);
+
+  /// [discountPercent] as a number, for the page and the print to write in the reader's format.
+  num? get discountRate => num.tryParse(discountPercent ?? '');
+
+  /// This header with the discount [text], decimal text as typed; empty names none, which the server reads as the
+  /// discount taken away. The other keys stay.
+  CustomerOrderHeader withDiscount(String text) => CustomerOrderHeader({
+    ..._values,
+    discountKey: text.isEmpty ? null : orderDiscountOf(text) ?? text,
+  });
 
   /// The project a project order is for, as this header names it.
   String? get projectId => switch (_values[OrderTypeKeys.project]) {

@@ -2437,6 +2437,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'order_discount',
+    row: (
+      key: 'sales.max_order_discount_percent',
+      type: 'int',
+      defaultValue: 100,
+      min: 0,
+      max: 100,
+      unit: '',
+      group: 'billing',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'the discount on a sales order',
+      note: 'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.',
+    ),
+  ),
+  (
     since: 'till_price_registry',
     row: (
       key: 'counter.max_discount_percent',

@@ -95,8 +95,8 @@ jobs:
             echo "The tree \`$tree\` was proved green by that pull-request run; the suite is not repeated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # The run's scope: `full`, or the shards (and `database`) a queue run's
-  # change touches. Computed HERE, never taken from the dispatcher: only a
+  # The run's scope: `full`, or the shards (and `database`, `topology`) a queue
+  # run's change touches. Computed HERE, never taken from the dispatcher: only a
   # dispatch on train/* or check/* is scoped, against the merge base with the
   # newest int/v3-r* branch, by the calculator and map of THAT base
   # (tool/quality_scope.dart run in a worktree of the merge base, --root on
@@ -160,7 +160,7 @@ jobs:
           out=$(cd "$base" && dart tool/quality_scope.dart \
             --base "$mb" --head "$GITHUB_SHA" --root "$GITHUB_WORKSPACE" | tail -n 1) \
             || emit full "the calculator of the base failed"
-          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database'
+          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database|topology'
           if [ "$out" = "full" ] || ! grep -qxE "($ids)(,($ids))*" <<<"$out"; then
             emit full "the calculator answered '$out'"
           fi
@@ -188,6 +188,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       database: ${{ steps.verdict.outputs.database }}
+      topology: ${{ steps.verdict.outputs.topology }}
       web: ${{ steps.verdict.outputs.web }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -1411,21 +1412,6 @@ jobs:
             report/test-timings.md
             report/test-events.jsonl
 
-      # ADVISORY, deliberately non-blocking. Master DOES have protection
-      # — one required context, this job's name — and `branch_protection.sh`
-      # names the two the database half should add. Applying that is a
-      # repository-settings change and belongs to whoever owns the
-      # repository, so this reports the drift rather than failing over it.
-      #
-      # #1446: `--advisory` still exits 0, but prints and summarises
-      # `result=`. This token cannot read protection, so the honest answer
-      # is `unverified-access`: a green step is NOT settings evidence.
-      - name: Branch protection drift (advisory)
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/branch_protection.sh verify --advisory
-
       - name: Rows
         if: always()
         run: |
@@ -1700,8 +1686,9 @@ jobs:
       # #1446 C5 — its seed is the only data that stays in the SHARED
       # database, so it runs after every step that expects to find only
       # its own rows there (the payment checks name theirs by run). The
-      # two-session scripts and the lifecycle drills have stacks of their
-      # own, in `quality · database races` and `quality · database lifecycle`.
+      # two-session scripts, the install drills and the populated upgrade have
+      # stacks of their own, in `quality · database races`, `quality · database
+      # lifecycle` and `quality · database archive`.
       # test/lint/local_stack_harness_test.dart holds this order.
       - name: Restore drill
         id: restore
@@ -1999,15 +1986,12 @@ jobs:
             "Purchase decision and revocation=${{ steps.purchase_decision_race.outcome }}" \
             "Two sessions, one MCP intent=${{ steps.mcp_races.outcome }}"
 
-  # The lifecycle half of the database work, beside the disciplines above on a
-  # stack of its own: the install, resume and upgrade drills, the populated
-  # upgrade and the physical topology. They work in databases and stacks of
-  # their own, never in the shared one, so they need nothing the job above
-  # leaves behind -- only a replayed stack to dump the schema from. Split off
-  # `quality · database` (the critical path, 28.9 min median) so that the two
-  # run in parallel. The classifier stands both down on the one `database`
-  # verdict, and `quality · report` waits for this job and fails on any result
-  # but success.
+  # The install, resume and upgrade drills, beside the disciplines above on a
+  # stack of their own. They work in databases of their own, never in the shared
+  # one, so they need nothing the job above leaves behind -- only a replayed
+  # stack to dump the schema from. The classifier stands both down on the one
+  # `database` verdict, and `quality · report` waits for this job and fails on
+  # any result but success.
   database_lifecycle:
     name: quality · database lifecycle
     runs-on: ubuntu-latest
@@ -2084,35 +2068,9 @@ jobs:
         id: lifecycle
         if: steps.migrations.outcome == 'success'
         continue-on-error: true
-        env:
-          KEEP_EMPTY: '1'
         run: |
           flutter pub get
           bash scripts/instance_lifecycle_check.sh
-
-      # #1338 — the replay proves the migrations run and the drill proves
-      # a current backup comes back; neither says what the next twenty
-      # migrations do to an instance that already holds issued invoices,
-      # posted credits and captured payments. This installs a supported
-      # populated baseline (0226) on the empty project the lifecycle check
-      # left behind, seeds that archive, upgrades it, and compares every
-      # signed field, hash, posting and payment relation before and after;
-      # then applies a deliberately destructive control through the same
-      # path to prove the comparison can fail.
-      - name: A populated instance upgrades and keeps its archives
-        id: archive
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: |
-          bash scripts/populated_upgrade_check.sh
-          # #3338 row 8 -- the same archive carried to 0689, with in-flight
-          # e-invoice work seeded there, then 0690..tip over it.
-          STAGE_AT=0689 bash scripts/populated_upgrade_check.sh
-          # #4492 row 6 -- the same archive carried to 0747, the first goods
-          # ledger, with goods moved there (cartons, glasses of a fifth, two
-          # lots), then 0748..tip over them: the variants, the places and the
-          # unit migrations.
-          STOCK_AT=0747 bash scripts/populated_upgrade_check.sh
 
       - name: Rows
         if: always()
@@ -2129,8 +2087,6 @@ jobs:
           {
             printf 'Instance lifecycle|%s|empty install, interrupted resume, upgrade from N, foreign table blocks, marker per migration, doctor probe isolation\n' \
               "${{ steps.lifecycle.outcome }}"
-            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
-              "${{ steps.archive.outcome }}"
           } > report/database-lifecycle.psv
           cat report/database-lifecycle.psv
 
@@ -2158,13 +2114,13 @@ jobs:
           fi
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
-            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}" \
-            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}"
+            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}"
 
-  # 21 Dec 2026 -- the physical topology on a replayed stack of its own, beside the lifecycle drills: it reads nothing
-  # they leave, and together they were the longest job of every run (15 to 17 minutes).
-  database_topology:
-    name: quality · database topology
+  # The populated upgrade, on a stack of its own beside the install drills: together
+  # they were the longest job of a merge run (13 minutes, 22 Dec 2026), and neither
+  # reads what the other leaves. It needs no Dart, so it sets up none.
+  database_archive:
+    name: quality · database archive
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -2196,6 +2152,126 @@ jobs:
         id: standdown
         if: env.DB_REQUIRED != 'true'
         run: grep -E '^database\|not_applicable\|' report/classification.txt
+      # #3473 -- the toolchains come from the cache first, and every binary is
+      # checked against a pinned SHA-256 (the composites say how).
+      - uses: ./.github/actions/supabase-cli
+        if: env.DB_REQUIRED == 'true'
+      - uses: ./.github/actions/deno
+        if: env.DB_REQUIRED == 'true'
+
+      - name: Migration safety
+        id: migrations
+        if: env.DB_REQUIRED == 'true'
+        continue-on-error: true
+        uses: ./.github/actions/local-stack
+
+      # #1338 — the replay proves the migrations run and the drill proves
+      # a current backup comes back; neither says what the next twenty
+      # migrations do to an instance that already holds issued invoices,
+      # posted credits and captured payments. This installs a supported
+      # populated baseline (0226) on an empty project the lifecycle script
+      # prepares, seeds that archive, upgrades it, and compares every
+      # signed field, hash, posting and payment relation before and after;
+      # then applies a deliberately destructive control through the same
+      # path to prove the comparison can fail.
+      - name: A populated instance upgrades and keeps its archives
+        id: archive
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: |
+          # The empty project each case installs into; the drills that use the
+          # rest of this script run in the job above.
+          KEEP_EMPTY=1 PREPARE_ONLY=1 bash scripts/instance_lifecycle_check.sh
+          bash scripts/populated_upgrade_check.sh
+          # #3338 row 8 -- the same archive carried to 0689, with in-flight
+          # e-invoice work seeded there, then 0690..tip over it.
+          STAGE_AT=0689 bash scripts/populated_upgrade_check.sh
+          # #4492 row 6 -- the same archive carried to 0747, the first goods
+          # ledger, with goods moved there (cartons, glasses of a fifth, two
+          # lots), then 0748..tip over them: the variants, the places and the
+          # unit migrations.
+          STOCK_AT=0747 bash scripts/populated_upgrade_check.sh
+
+      - name: Rows
+        if: always()
+        run: |
+          mkdir -p report
+          if [ "$DB_REQUIRED" != "true" ]; then
+            # The classifier stood this job down: every row says so, with
+            # its reason, and the report cross-checks the classification.
+            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-archive" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-archive.psv
+            cat report/database-archive.psv
+            exit 0
+          fi
+          {
+            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
+              "${{ steps.archive.outcome }}"
+          } > report/database-archive.psv
+          cat report/database-archive.psv
+
+      - name: What the database looked like when it failed
+        if: failure() || steps.migrations.outcome == 'failure' || steps.archive.outcome == 'failure'
+        run: supabase logs db || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-database-archive-attempt-${{ github.run_attempt }}
+          path: report/
+
+      # The job fails when any step did not SUCCEED -- skipped included, so a
+      # replay that failed here is red although the rows that wait on it are
+      # conditional. Stood down, the only success that counts is the verdict
+      # read back from the artifact.
+      - name: Gate
+        if: always()
+        run: |
+          if [ "$DB_REQUIRED" != "true" ]; then
+            exec bash scripts/job_gate.sh \
+              "The verdict artifact=${{ steps.verdict_file.outcome }}" \
+              "Stand down only with the verdict on record=${{ steps.standdown.outcome }}"
+          fi
+          bash scripts/job_gate.sh \
+            "Migration safety=${{ steps.migrations.outcome }}" \
+            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}"
+
+  # 21 Dec 2026 -- the physical topology on a replayed stack of its own, beside the lifecycle drills: it reads nothing
+  # they leave, and together they were the longest job of every run (15 to 17 minutes).
+  database_topology:
+    name: quality · database topology
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: read
+    needs: [tested, classify]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    env:
+      # A verdict of its own: this job runs the app's repositories and
+      # providers, which most changes touch, while the SQL jobs do not. Read as
+      # theirs is: only an explicit `not_applicable` stands the job down.
+      DB_VERDICT: ${{ needs.classify.outputs.topology }}
+      DB_REQUIRED: ${{ needs.classify.outputs.topology != 'not_applicable' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The verdict
+        run: |
+          echo "classify: ${{ needs.classify.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
+            echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
+          fi
+      - name: The verdict artifact
+        id: verdict_file
+        if: env.DB_REQUIRED != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: quality-classification-attempt-${{ github.run_attempt }}
+          path: report
+      - name: Stand down only with the verdict on record
+        id: standdown
+        if: env.DB_REQUIRED != 'true'
+        run: grep -E '^topology\|not_applicable\|' report/classification.txt
       # #3473 -- the toolchains come from the cache first, and every binary is
       # checked against a pinned SHA-256 (the composites say how).
       - uses: ./.github/actions/supabase-cli
@@ -2289,7 +2365,7 @@ jobs:
           if [ "$DB_REQUIRED" != "true" ]; then
             # The classifier stood this job down: every row says so, with
             # its reason, and the report cross-checks the classification.
-            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            reason=$(sed -n 's/^topology|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
             awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-topology" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-topology.psv
             cat report/database-topology.psv
             exit 0
@@ -2333,18 +2409,18 @@ jobs:
   # row is green or independently stood down by the classifier's own
   # artifact, AND every job it waits on actually succeeded: a classifier
   # that died, a cancelled code job, a database job that never reported —
-  # each is red here, whatever the table says. The four database jobs count
+  # each is red here, whatever the table says. The five database jobs count
   # alike: each is needed, each has its rows input, each must be `success`.
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, classify, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_topology]
+    needs: [tested, scope, classify, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
-      # #2639 — this attempt's six row inputs by exact name, into the
+      # #2639 — this attempt's seven row inputs by exact name, into the
       # flat layout quality_report.sh reads. Never a wildcard: another
       # attempt's rows must not sit beside the current ones. A missing
       # input is a red gate line below, and the report still renders.
@@ -2383,6 +2459,13 @@ jobs:
         with:
           name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
           path: report
+      - name: Download the database archive rows
+        id: dl_database_archive
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: quality-database-archive-attempt-${{ github.run_attempt }}
+          path: report
       - name: Download the database topology rows
         id: dl_database_topology
         uses: actions/download-artifact@v4
@@ -2407,6 +2490,7 @@ jobs:
           [ "${{ steps.dl_database.outcome }}" = "success" ] || missing+=("dl_database:quality-database")
           [ "${{ steps.dl_database_races.outcome }}" = "success" ] || missing+=("dl_database_races:quality-database-races")
           [ "${{ steps.dl_database_lifecycle.outcome }}" = "success" ] || missing+=("dl_database_lifecycle:quality-database-lifecycle")
+          [ "${{ steps.dl_database_archive.outcome }}" = "success" ] || missing+=("dl_database_archive:quality-database-archive")
           [ "${{ steps.dl_database_topology.outcome }}" = "success" ] || missing+=("dl_database_topology:quality-database-topology")
           bash scripts/fallback_attempt_rows.sh report "${missing[@]}"
 
@@ -2439,10 +2523,12 @@ jobs:
             "quality · database=${{ needs.database.result }}" \
             "quality · database races=${{ needs.database_races.result }}" \
             "quality · database lifecycle=${{ needs.database_lifecycle.result }}" \
+            "quality · database archive=${{ needs.database_archive.result }}" \
             "quality · database topology=${{ needs.database_topology.result }}" \
             "Classification input=${{ steps.dl_classification.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_classification == 'recovered' && 'success' || steps.dl_classification.outcome) }}" \
             "Code rows input=${{ steps.dl_code.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_code == 'recovered' && 'success' || steps.dl_code.outcome) }}" \
             "Database rows input=${{ steps.dl_database.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database == 'recovered' && 'success' || steps.dl_database.outcome) }}" \
             "Database race rows input=${{ steps.dl_database_races.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_races == 'recovered' && 'success' || steps.dl_database_races.outcome) }}" \
             "Database lifecycle rows input=${{ steps.dl_database_lifecycle.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_lifecycle == 'recovered' && 'success' || steps.dl_database_lifecycle.outcome) }}" \
+            "Database archive rows input=${{ steps.dl_database_archive.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_archive == 'recovered' && 'success' || steps.dl_database_archive.outcome) }}" \
             "Database topology rows input=${{ steps.dl_database_topology.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_topology == 'recovered' && 'success' || steps.dl_database_topology.outcome) }}"

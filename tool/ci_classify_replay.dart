@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3475 -- replays the change classifier over recorded diffs, so the scoped
-// verdict can be set beside the recorded outcome of the FULL database job.
+// verdicts can be set beside the recorded outcome of the FULL database jobs.
 //
 //   dart run tool/ci_classify_replay.dart <inputs.txt>
 //
@@ -17,11 +17,13 @@
 // REPLAY_NO_CLOSURE=1 replays the path rules alone (what v5 decided), for the
 // comparison.
 //
-// Prints a markdown table: label, files, verdict, reason, recorded outcome.
+// Prints a markdown table: label, files, the verdict on the SQL jobs and on the
+// topology, the reason of each, the recorded outcome.
 import 'dart:io';
 
 import 'ci_classify/classify.dart';
 import 'ci_classify/closure.dart';
+import 'quality_rows/scope.dart';
 
 String _git(List<String> args) {
   final r = Process.runSync('git', args, stdoutEncoding: null);
@@ -42,10 +44,11 @@ void main(List<String> args) {
   final scratch = Directory.systemTemp.createTempSync('ci_replay');
   stdout
     ..writeln(
-      '| diff | files | database verdict | reason | recorded full database job |',
+      '| diff | files | discipline | verdict | reason | recorded full database jobs |',
     )
-    ..writeln('|---|---|---|---|---|');
-  var scoped = 0, full = 0;
+    ..writeln('|---|---|---|---|---|---|');
+  final required = {for (final d in serverScopeIds) d: 0};
+  var diffs = 0;
   for (final line in File(args.first).readAsLinesSync()) {
     final f = line.trim().split(RegExp(r'\s+'));
     if (f.length < 3 || line.trim().startsWith('#')) continue;
@@ -78,27 +81,31 @@ void main(List<String> args) {
           problem: parsed.problem,
           closure: Platform.environment['REPLAY_NO_CLOSURE'] == '1'
               ? null
-              : () => databaseClosure(tree.path),
+              : (jobs) => databaseClosure(tree.path, jobs: jobs),
         ),
       );
-      final v = verdicts.firstWhere((x) => x.discipline == 'database');
-      if (v.required) {
-        full++;
-      } else {
-        scoped++;
+      for (final v in verdicts) {
+        if (!serverScopeIds.contains(v.discipline)) continue;
+        if (v.required) {
+          required.update(v.discipline, (n) => n + 1);
+        }
+        final reason = v.reason.replaceAll('|', '/');
+        stdout.writeln(
+          '| $label | ${parsed.paths.length} | ${v.discipline} | ${v.required ? '**required**' : 'not_applicable'} | ${reason.length > 110 ? '${reason.substring(0, 107)}...' : reason} | $outcome |',
+        );
       }
-      final reason = v.reason.replaceAll('|', '/');
-      stdout.writeln(
-        '| $label | ${parsed.paths.length} | ${v.required ? '**required**' : 'not_applicable'} | ${reason.length > 110 ? '${reason.substring(0, 107)}...' : reason} | $outcome |',
-      );
+      diffs++;
       tree.deleteSync(recursive: true);
     } on Object catch (e) {
-      full++;
+      diffs++;
+      required.updateAll((_, n) => n + 1);
       stdout.writeln(
-        '| $label | ? | **required** | the replay could not read it: $e | $outcome |',
+        '| $label | ? | all | **required** | the replay could not read it: $e | $outcome |',
       );
     }
   }
-  stdout.writeln('\n$scoped scoped out, $full required.');
+  stdout.writeln(
+    '\n$diffs diffs; required by: ${required.entries.map((e) => '${e.key} ${e.value}').join(', ')}.',
+  );
   scratch.deleteSync(recursive: true);
 }

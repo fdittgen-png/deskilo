@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3475 -- the database job stands down for a Dart file only when that file is
+// #3475 -- a database job stands down for a Dart file only when that file is
 // OUTSIDE the proven import closure of the Dart the job runs; every doubt runs
 // the full job and names itself. This pins the proof: the directive reader,
 // the invocation reader (the job's own commands, from quality.yml), the closure,
 // the verdict, and -- over the real tree -- that a change to any file INSIDE the
 // closure flips the verdict to required (a production mutant, not only the
-// green path).
+// green path). The SQL jobs and the physical topology each have a closure and a
+// verdict of their own; the last groups pin that neither borrows the other's.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -63,15 +64,48 @@ const _goodJob = '''  database:
       - run: |
           flutter test --no-pub test/topology/a_test.dart --reporter expanded''';
 
-ChangeSet _pr(List<String> paths, {DbClosure Function()? closure}) => ChangeSet(
+/// The SQL jobs beside a topology job, each with an entry point of its own and
+/// one that both reach.
+const _splitJobs = '''  database:
+    name: quality · database
+    steps:
+      - run: bash scripts/run.sh
+  database_races:
+    name: quality · database races
+    steps:
+      - uses: ./.github/actions/stack
+  database_topology:
+    name: quality · database topology
+    steps:
+      - run: flutter test --no-pub test/topology/a_test.dart''';
+
+/// [_repo] with [_splitJobs]: `tool/check.dart` belongs to the SQL jobs,
+/// `tool/stack.dart` too (a local action runs it), the test to the topology.
+void _splitRepo() {
+  _repo(job: _splitJobs);
+  _write(
+    '.github/actions/stack/action.yml',
+    'runs:\n  steps:\n    - run: dart run tool/stack.dart\n',
+  );
+  _write('tool/stack.dart', '');
+}
+
+ChangeSet _pr(
+  List<String> paths, {
+  DbClosure Function(DatabaseJobs jobs)? closure,
+}) => ChangeSet(
   paths: paths,
   baseKnown: true,
   event: 'pull_request',
   closure: closure,
 );
 
-Verdict _db(ChangeSet c) =>
-    classify(c).firstWhere((v) => v.discipline == 'database');
+/// The verdict on the SQL jobs.
+Verdict _db(ChangeSet c) => _on(c, DatabaseJobs.sql);
+
+/// The verdict on one group of database jobs.
+Verdict _on(ChangeSet c, DatabaseJobs jobs) =>
+    classify(c).firstWhere((v) => v.discipline == jobs.discipline);
 
 void main() {
   setUp(() => _tmp = Directory.systemTemp.createTempSync('closure'));
@@ -225,9 +259,9 @@ class X {}
   });
 
   group('the verdict', () {
-    DbClosure Function() closure() {
+    DbClosure Function(DatabaseJobs) closure() {
       _repo();
-      return () => databaseClosure(_tmp.path);
+      return (_) => databaseClosure(_tmp.path);
     }
 
     test('a file outside the closure stands the database job down, naming the proof', () {
@@ -239,7 +273,7 @@ class X {}
       );
       expect(v.required, isFalse);
       expect(v.reason, contains('outside the import closure'));
-      expect(v.psv, endsWith('|v7'));
+      expect(v.psv, endsWith('|v8'));
     });
 
     test('a file INSIDE the closure selects the job (the mutant flips the verdict)', () {
@@ -274,7 +308,7 @@ class X {}
         final v = _db(
           _pr([
             'lib/features/money/domain/unrelated.dart',
-          ], closure: () => databaseClosure(_tmp.path)),
+          ], closure: (_) => databaseClosure(_tmp.path)),
         );
         expect(v.required, isTrue);
         expect(v.reason, contains('could not be proven'));
@@ -286,7 +320,7 @@ class X {}
       final v = _db(
         _pr([
           'lib/features/money/domain/unrelated.dart',
-        ], closure: () => throw StateError('boom')),
+        ], closure: (_) => throw StateError('boom')),
       );
       expect(v.required, isTrue);
       expect(v.reason, contains('the closure computation failed'));
@@ -300,34 +334,39 @@ class X {}
       );
     });
 
-    test('SQL, a workflow, a script, the classifier, a lockfile, a non-Dart '
-        'file and an unknown path still select, closure or not', () {
-      for (final path in [
-        'supabase/migrations/0999_x.sql',
-        '.github/workflows/quality.yml',
-        'scripts/run.sh',
-        'tool/ci_classify/closure.dart',
-        'pubspec.lock',
-        'lib/features/money/domain/data.json',
-        'packages/deskilo_pkg/pubspec.yaml',
-        'assets/instance/contract.txt',
-        'something/new.txt',
-      ]) {
-        final v = _db(
-          _pr([
+    test(
+      'SQL, a workflow, a script, the classifier, a lockfile, a non-Dart '
+      'file and an unknown path still select both groups, closure or not',
+      () {
+        for (final path in [
+          'supabase/migrations/0999_x.sql',
+          '.github/workflows/quality.yml',
+          'scripts/run.sh',
+          'tool/ci_classify/closure.dart',
+          'pubspec.lock',
+          'lib/features/money/domain/data.json',
+          'packages/deskilo_pkg/pubspec.yaml',
+          'assets/instance/contract.txt',
+          'something/new.txt',
+        ]) {
+          final change = _pr([
             path,
             'lib/features/money/domain/unrelated.dart',
-          ], closure: closure()),
-        );
-        expect(v.required, isTrue, reason: path);
-      }
-    });
+          ], closure: closure());
+          for (final jobs in DatabaseJobs.values) {
+            expect(_on(change, jobs).required, isTrue, reason: '$path $jobs');
+          }
+        }
+      },
+    );
 
     test(
       'the hand-kept topology prefixes of v5 stay a floor under the proof',
       () {
-        final v = _db(_pr(['lib/core/session/new.dart'], closure: closure()));
-        expect(v.required, isTrue);
+        final change = _pr(['lib/core/session/new.dart'], closure: closure());
+        expect(_on(change, DatabaseJobs.topology).required, isTrue);
+        // they name what the topology runs; the SQL jobs never see it
+        expect(_db(change).required, isFalse);
       },
     );
 
@@ -336,7 +375,7 @@ class X {}
       final v = _db(
         _pr(
           ['docs/x.md'],
-          closure: () {
+          closure: (_) {
             asked = true;
             return const DbClosure({}, 'boom');
           },
@@ -347,48 +386,147 @@ class X {}
     });
   });
 
+  group('the SQL jobs and the topology are judged apart', () {
+    DbClosure closureOf(DatabaseJobs jobs) =>
+        databaseClosure(_tmp.path, jobs: jobs);
+
+    /// The groups a change of [path] alone selects.
+    Set<DatabaseJobs> selected(String path) => {
+      for (final jobs in DatabaseJobs.values)
+        if (_on(_pr([path], closure: closureOf), jobs).required) jobs,
+    };
+
+    test('each group reads its own jobs, and follows a local action', () {
+      _splitRepo();
+      expect(invokedEntryPoints(_tmp.path).entries, {
+        'tool/check.dart',
+        'tool/stack.dart',
+      });
+      expect(
+        invokedEntryPoints(_tmp.path, jobs: DatabaseJobs.topology).entries,
+        {'test/topology/a_test.dart'},
+      );
+    });
+
+    test('a file selects the groups that reach it, and no other', () {
+      _splitRepo();
+      expect(selected('lib/core/b.dart'), {DatabaseJobs.topology});
+      expect(selected('tool/check.dart'), {DatabaseJobs.sql});
+      expect(selected('tool/stack.dart'), {DatabaseJobs.sql});
+      expect(selected('packages/deskilo_pkg/lib/p.dart'), {
+        DatabaseJobs.sql,
+        DatabaseJobs.topology,
+      });
+      expect(selected('lib/features/money/domain/unrelated.dart'), isEmpty);
+      expect(selected('tool/a_generator.dart'), isEmpty);
+    });
+
+    test('a workflow without the topology job is a doubt about that group '
+        'only', () {
+      _repo();
+      final topology = closureOf(DatabaseJobs.topology);
+      expect(topology.problem, contains('database_topology'));
+      expect(closureOf(DatabaseJobs.sql).proven, isTrue);
+      expect(selected('lib/features/money/domain/unrelated.dart'), {
+        DatabaseJobs.topology,
+      });
+    });
+
+    test('a local action that is not in the tree is a problem', () {
+      _splitRepo();
+      Directory('${_tmp.path}/.github/actions').deleteSync(recursive: true);
+      expect(
+        invokedEntryPoints(_tmp.path).problem,
+        contains('.github/actions/stack/action.yml'),
+      );
+    });
+  });
+
   group('the real tree', () {
     final repo = Directory.current.path;
+    late final closures = {
+      for (final jobs in DatabaseJobs.values)
+        jobs: databaseClosure(repo, jobs: jobs),
+    };
 
-    test('the database job\'s Dart can be read and its closure proven', () {
-      final inv = invokedEntryPoints(repo);
-      expect(inv.problem, isNull, reason: '${inv.problem}');
+    test('the Dart of each group can be read and its closure proven', () {
+      final entries = {
+        for (final jobs in DatabaseJobs.values)
+          jobs: invokedEntryPoints(repo, jobs: jobs),
+      };
+      for (final MapEntry(key: jobs, value: inv) in entries.entries) {
+        expect(inv.problem, isNull, reason: '$jobs ${inv.problem}');
+        expect(closures[jobs]!.problem, isNull, reason: '$jobs');
+      }
       expect(
-        inv.entries,
+        entries[DatabaseJobs.sql]!.entries,
         containsAll([
-          'test/topology/three_stacks_test.dart',
           'tool/mcp_coverage.dart',
           'tool/instance_lifecycle_check.dart',
         ]),
       );
-      final c = databaseClosure(repo);
-      expect(c.problem, isNull, reason: '${c.problem}');
-      // the closure is small next to the app: that is what makes the proof worth having
+      expect(
+        entries[DatabaseJobs.topology]!.entries,
+        contains('test/topology/three_stacks_test.dart'),
+      );
+      // a closure is small next to the app: that is what makes the proof worth
+      // having, and the SQL jobs' is a fraction of the topology's
       final lib = Directory('lib')
           .listSync(recursive: true)
           .whereType<File>()
           .where((f) => f.path.endsWith('.dart'))
           .length;
-      final inLib = c.files.where((f) => f.startsWith('lib/')).length;
+      final inLib = closures[DatabaseJobs.topology]!.files
+          .where((f) => f.startsWith('lib/'))
+          .length;
       expect(inLib, lessThan(lib ~/ 2));
+      expect(closures[DatabaseJobs.sql]!.files.length, lessThan(100));
     });
 
-    test('a change to ANY file inside the closure selects the job; a change '
-        'outside it (and outside the v5 path rules) stands it down', () {
-      final c = databaseClosure(repo);
-      expect(c.proven, isTrue);
-      final sources = [
-        for (final f in c.files)
-          if (f.startsWith('lib/') ||
-              f.startsWith('packages/') ||
-              f.startsWith('test/'))
-            f,
+    test('every database job of the workflow is in exactly one group', () {
+      final workflow = File('.github/workflows/quality.yml').readAsStringSync();
+      final keys = [
+        for (final m in RegExp(
+          r'^  (database\w*):\s*$',
+          multiLine: true,
+        ).allMatches(workflow))
+          m.group(1)!,
       ];
-      expect(sources, isNotEmpty);
-      for (final inside in sources) {
-        final v = _db(_pr([inside], closure: () => c));
-        expect(v.required, isTrue, reason: 'inside the closure: $inside');
+      expect(keys, contains('database_topology'));
+      for (final key in keys) {
+        expect(
+          DatabaseJobs.values.where((jobs) => jobs.holds(key)),
+          hasLength(1),
+          reason: key,
+        );
       }
+    });
+
+    test('no database job names a file under test/ that is not Dart: the path '
+        'rule that calls fixtures and baselines independent rests on it', () {
+      // `provider.test/return` is a host name, not a path
+      final testPath = RegExp(r'''(?<![\w.])test/[^\s'"`,;)]*''');
+      for (final MapEntry(key: jobs, value: closure) in closures.entries) {
+        final sources = databaseJobSources(repo, jobs: jobs);
+        expect(sources.problem, isNull);
+        final texts = {
+          ...sources.texts,
+          for (final f in closure.files) f: File(f).readAsStringSync(),
+        };
+        for (final MapEntry(key: name, value: text) in texts.entries) {
+          for (final line in text.split('\n')) {
+            final code = line.trimLeft();
+            if (code.startsWith('#') || code.startsWith('//')) continue;
+            for (final m in testPath.allMatches(code)) {
+              expect(m.group(0), endsWith('.dart'), reason: '$name: $code');
+            }
+          }
+        }
+      }
+    });
+
+    test('a change to ANY file inside a closure selects its group; a change '
+        'outside it (and outside the v5 path rules) stands it down', () {
       // every Dart file of lib/ and packages/ is either in the closure or stood down
       final all = <String>[
         for (final root in ['lib', 'packages'])
@@ -399,25 +537,32 @@ class X {}
                 f.path.startsWith('lib/') && f.path.endsWith('.dart'))
               f.path,
       ];
-      var outside = 0;
-      for (final path in all) {
-        final v = _db(_pr([path], closure: () => c));
-        if (c.files.contains(path)) {
-          expect(v.required, isTrue, reason: path);
-        } else if (!v.required) {
-          outside++;
-          expect(
-            v.reason,
-            contains('independent of the database'),
-            reason: path,
-          );
+      for (final MapEntry(key: jobs, value: c) in closures.entries) {
+        expect(c.files, isNotEmpty);
+        for (final inside in c.files) {
+          final v = _on(_pr([inside], closure: (_) => c), jobs);
+          expect(v.required, isTrue, reason: '$jobs, inside: $inside');
         }
+        var outside = 0;
+        for (final path in all) {
+          final v = _on(_pr([path], closure: (_) => c), jobs);
+          if (c.files.contains(path)) {
+            expect(v.required, isTrue, reason: '$jobs $path');
+          } else if (!v.required) {
+            outside++;
+            expect(
+              v.reason,
+              contains('independent of the ${jobs.discipline}'),
+              reason: path,
+            );
+          }
+        }
+        expect(
+          outside,
+          greaterThan(1000),
+          reason: 'most of the app stands the $jobs jobs down',
+        );
       }
-      expect(
-        outside,
-        greaterThan(1000),
-        reason: 'most of the app stands the job down',
-      );
     });
   });
 }

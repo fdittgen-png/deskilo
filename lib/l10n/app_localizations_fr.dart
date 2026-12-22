@@ -27217,11 +27217,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Remise négociée';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Le prix négocié serait $price';
+  }
+
+  @override
   String get linePriceNone => 'Aucun prix configuré';
 
   @override
   String get linePriceNothingToTake =>
       'Aucun prix n\'est configuré pour cet article dans cette unité et cette devise.';
+
+  @override
+  String get linePriceOrderDiscount => 'Remise sur la commande';
 
   @override
   String get linePricePromo => 'Prix promotionnel';
@@ -32098,6 +32106,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'Une commande admet au plus $percent.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'la remise sur la commande, un pourcentage de 0 à 100 avec deux décimales au plus';
+
+  @override
+  String get orderDiscountField => 'Remise sur la commande';
+
+  @override
+  String get orderDiscountHelper =>
+      'À la place des prix convenus avec le client. Elle est déduite de chaque prix catalogue ; les prix saisis à la main restent.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Remise sur la commande : $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Saisissez un pourcentage de 0 à 100 avec deux décimales au plus.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'La remise sur cette commande est trop élevée : au plus $percent est autorisé.';
+  }
+
+  @override
   String get orderDocName => 'Commande client';
 
   @override
@@ -36498,6 +36536,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseMatchSkipUnit =>
       'son unité n\'a pas de conversion exacte vers celle de la ligne de commande';
+
+  @override
+  String get purchaseMatchTakeAccepted => 'Reprendre la quantité acceptée';
 
   @override
   String get purchaseMatchTitle => 'Comparaison avec la commande';
@@ -44795,6 +44836,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Années pendant lesquelles un espace américain conserve ses pièces quand son État demande plus que la règle fédérale. Une durée plus longue s\'applique à toutes les pièces ; une durée plus courte ne change rien. 0 signifie que la règle de conservation s\'applique. Pas un conseil juridique : vérifiez le délai de votre État.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n\'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.';
 
@@ -45502,6 +45547,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Conservation aux États-Unis, État (années)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Remise maximale sur une commande (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -51022,7 +51071,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.';
+      'Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n\'est commandé ni envoyé tant que vous ne le confirmez pas.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand en stock · $onOrder en commande · $promised promis';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand en stock · pour tous les lieux : $onOrder en commande, $promised promis';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -51035,6 +51098,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted dans des brouillons de commande';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.';
 
@@ -51043,8 +51111,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n’est au niveau de son seuil ou en dessous.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand en stock · seuil $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · seuil $point';
   }
 
   @override
@@ -51056,6 +51124,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Aucun fournisseur choisi';
+
+  @override
+  String get stockReorderOnItsWay => 'En route';
+
+  @override
+  String get stockReorderOpenDraft => 'Ouvrir le brouillon de commande';
 
   @override
   String get stockReorderPointActive => 'Utilisé';
@@ -51122,6 +51196,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Que commander';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lignes de commande ne sont pas comptées : leur unité n\'a pas de conversion',
+      one:
+          '$count ligne de commande n\'est pas comptée : son unité n\'a pas de conversion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont besoin d’un prix',
+      one: '$count ligne a besoin d’un prix',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>

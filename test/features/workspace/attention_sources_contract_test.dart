@@ -435,6 +435,7 @@ final _fixtures = <String, _Fixture>{
               siteCode: 'A',
               onHand: ExactQuantity.parse('1'),
               reorderPoint: ExactQuantity.parse('5'),
+              outlook: StockOutlook(onOrder: ExactQuantity.zero, inDrafts: ExactQuantity.zero, promised: ExactQuantity.zero),
               since: _since(i),
             ),
         ],

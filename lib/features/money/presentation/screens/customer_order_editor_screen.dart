@@ -111,7 +111,7 @@ class _OrderForm extends ChangeNotifier {
     origins = draft.lineOrigins;
     dates = draft.lineDates;
     doc.replaceLines(draft.lines);
-    acceptPrices(doc.lines, draft.acceptedLines);
+    acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
   }
@@ -154,7 +154,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   bool get _isNew => widget.orderId == newOrderId;
 
-  /// The configured prices of the lines, asked for the order's customer, date and currency.
+  /// The configured prices of the lines, asked for the order's customer, date, currency and discount.
   LinePricing? _pricing;
 
   /// What the last save changed in the prices shown, or that they could not be read back; null when nothing did.
@@ -163,7 +163,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
   /// The configured prices of the lines of [workspaceId]'s order, made once the draft is in the form.
   LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
     read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
-    document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: _form.header.currency),
+    document: () => (
+      memberId: _form.doc.subject,
+      onDate: _form.doc.startDate,
+      currency: _form.header.currency,
+      discount: _form.header.discountPercent,
+    ),
     format: () => appFormatOf(context),
     currency: ref.read(invoicingBusinessProvider).currency,
     changed: _form.changed,
@@ -225,7 +230,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form.doc.takeLineIds(saved ?? const <StandaloneLine>[]);
         // the server chose the configured prices: they are shown, and said when they are not the ones shown before
         _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
-        if (read?.draft case final draft?) acceptPrices(_form.doc.lines, draft.acceptedLines);
+        if (read?.draft case final draft?) {
+          acceptPrices(_form.doc.lines, draft.acceptedLines, discount: draft.header.discountPercent);
+        }
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         _form.dates = read?.draft?.lineDates ?? _form.dates;
@@ -237,7 +244,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         ref.invalidate(customerOrdersProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
-        _say(orderRefusalText(l10n, refusal), busy: true);
+        _say(orderRefusalText(l10n, refusal, format: appFormatOf(context)), busy: true);
       case _:
         _say(l10n.orderUnreached, busy: true);
     }

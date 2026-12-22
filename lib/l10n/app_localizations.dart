@@ -41906,6 +41906,12 @@ abstract class AppLocalizations {
   /// **'Negotiated discount'**
   String get linePriceNegotiatedDiscount;
 
+  /// beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated price would be {price}'**
+  String linePriceNegotiatedWouldBe(String price);
+
   /// #5077 quotations and orders: nothing is configured for the item of the line
   ///
   /// In en, this message translates to:
@@ -41917,6 +41923,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No price is configured for this item in this unit and currency.'**
   String get linePriceNothingToTake;
+
+  /// where an order line's price comes from: the discount on the whole order taken off the list price
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get linePriceOrderDiscount;
 
   /// #5077 quotations and orders: where a line price comes from: the promotion of the item
   ///
@@ -49784,6 +49796,48 @@ abstract class AppLocalizations {
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
 
+  /// under the order discount field: the percentage typed is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'At most {percent} is allowed on an order.'**
+  String orderDiscountAboveMost(String percent);
+
+  /// what an order refused for its discount lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the discount on the order, a percentage from 0 to 100 with at most two decimals'**
+  String get orderDiscountFact;
+
+  /// the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get orderDiscountField;
+
+  /// under the order discount field: what the discount replaces and what it leaves alone
+  ///
+  /// In en, this message translates to:
+  /// **'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.'**
+  String get orderDiscountHelper;
+
+  /// on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount: {percent}'**
+  String orderDiscountLine(String percent);
+
+  /// under the order discount field: what was typed is no such percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100 with at most two decimals.'**
+  String get orderDiscountShape;
+
+  /// an order is not saved or confirmed because its discount is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'The discount on this order is too high: at most {percent} is allowed.'**
+  String orderDiscountTooHigh(String percent);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -56582,6 +56636,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'its unit has no exact conversion to the order line\'s'**
   String get purchaseMatchSkipUnit;
+
+  /// Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead
+  ///
+  /// In en, this message translates to:
+  /// **'Take the accepted quantity'**
+  String get purchaseMatchTakeAccepted;
 
   /// #4964 bill line comparison
   ///
@@ -69302,6 +69362,12 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// what the setting sales.max_order_discount_percent does
+  ///
+  /// In en, this message translates to:
+  /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
+  String get settingHintSalesMaxOrderDiscount;
+
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
@@ -70411,6 +70477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
+
+  /// the name of the setting sales.max_order_discount_percent
+  ///
+  /// In en, this message translates to:
+  /// **'Largest discount on an order (%)'**
+  String get settingLabelSalesMaxOrderDiscount;
 
   /// Shown as a text in settings labels (workspace).
   ///
@@ -79054,8 +79126,24 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'A draft order is made: nothing is ordered, priced or sent until you confirm it.'**
+  /// **'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.'**
   String get stockReorderDraftHelp;
+
+  /// Reorder page: what is on hand with its unit, what sent orders bring and what customers were promised, in the same unit
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · {onOrder} on order · {promised} promised'**
+  String stockReorderFigures(String onHand, String onOrder, String promised);
+
+  /// Reorder page: as the three figures, for an item with a reorder point at several sites; the orders are those of the whole business
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · for all places: {onOrder} on order, {promised} promised'**
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  );
 
   /// #4294 reorder: a label or a message
   ///
@@ -79068,6 +79156,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item}: {quantity} for {site}'**
   String stockReorderGroupLine(String item, String quantity, String site);
+
+  /// Reorder page: a quantity with its unit that stands in draft purchase orders
+  ///
+  /// In en, this message translates to:
+  /// **'{drafted} in draft orders'**
+  String stockReorderInDrafts(String drafted);
 
   /// #4294 reorder: a label or a message
   ///
@@ -79084,8 +79178,8 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'{site} · {onHand} on hand · reorder point {point}'**
-  String stockReorderLowRow(String site, String onHand, String point);
+  /// **'{site} · reorder point {point}'**
+  String stockReorderLowRow(String site, String point);
 
   /// #4294 reorder: a label or a message
   ///
@@ -79104,6 +79198,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier chosen'**
   String get stockReorderNoSupplierTitle;
+
+  /// Reorder page: in place of the order button, a sent order already brings the item
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get stockReorderOnItsWay;
+
+  /// Reorder page: button that opens the draft purchase order just made
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft order'**
+  String get stockReorderOpenDraft;
 
   /// #4294 reorder points: a label or a message
   ///
@@ -79218,6 +79324,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What to order'**
   String get stockReorderToOrderTitle;
+
+  /// Reorder page: how many open order lines could not be converted to the item unit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}'**
+  String stockReorderUnread(int count);
+
+  /// Reorder page: lines of the draft order just made that have no price yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line needs a price} other{{count} lines need a price}}'**
+  String stockReorderWithoutPrice(int count);
 
   /// #4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)
   ///

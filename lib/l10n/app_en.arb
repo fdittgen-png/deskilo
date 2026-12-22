@@ -35596,6 +35596,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Negotiated price would be {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "No configured price",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -35603,6 +35612,10 @@
   "linePriceNothingToTake": "No price is configured for this item in this unit and currency.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Order discount",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Promotion price",
   "@linePricePromo": {
@@ -41942,6 +41955,49 @@
       }
     }
   },
+  "orderDiscountAboveMost": "At most {percent} is allowed on an order.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "the discount on the order, a percentage from 0 to 100 with at most two decimals",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Order discount",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Order discount: {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Enter a percentage from 0 to 100 with at most two decimals.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "The discount on this order is too high: at most {percent} is allowed.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Sales order",
   "@orderDocName": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -47555,6 +47611,10 @@
   "purchaseMatchSkipUnit": "its unit has no exact conversion to the order line's",
   "@purchaseMatchSkipUnit": {
     "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchTakeAccepted": "Take the accepted quantity",
+  "@purchaseMatchTakeAccepted": {
+    "description": "Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead"
   },
   "purchaseMatchTitle": "Compared with the order",
   "@purchaseMatchTitle": {
@@ -57860,6 +57920,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.",
   "@settingHintSecurityBadgeIdentifyPerSourceLimit": {
     "description": "Shown as a text in settings labels (workspace)."
@@ -58604,6 +58668,10 @@
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans from one place",
   "@settingLabelSecurityBadgeIdentifyPerSourceLimit": {
@@ -65479,9 +65547,39 @@
       }
     }
   },
-  "stockReorderDraftHelp": "A draft order is made: nothing is ordered, priced or sent until you confirm it.",
+  "stockReorderDraftHelp": "A draft order is made with your supplier's prices, quantities and lead time: nothing is ordered or sent until you confirm it.",
   "@stockReorderDraftHelp": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderFigures": "{onHand} on hand · {onOrder} on order · {promised} promised",
+  "@stockReorderFigures": {
+    "description": "Reorder page: what is on hand with its unit, what sent orders bring and what customers were promised, in the same unit",
+    "placeholders": {
+      "onHand": {
+        "type": "String"
+      },
+      "onOrder": {
+        "type": "String"
+      },
+      "promised": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReorderFiguresAllPlaces": "{onHand} on hand · for all places: {onOrder} on order, {promised} promised",
+  "@stockReorderFiguresAllPlaces": {
+    "description": "Reorder page: as the three figures, for an item with a reorder point at several sites; the orders are those of the whole business",
+    "placeholders": {
+      "onHand": {
+        "type": "String"
+      },
+      "onOrder": {
+        "type": "String"
+      },
+      "promised": {
+        "type": "String"
+      }
+    }
   },
   "stockReorderGapRow": "{site} · {quantity} proposed",
   "@stockReorderGapRow": {
@@ -65510,6 +65608,15 @@
       }
     }
   },
+  "stockReorderInDrafts": "{drafted} in draft orders",
+  "@stockReorderInDrafts": {
+    "description": "Reorder page: a quantity with its unit that stands in draft purchase orders",
+    "placeholders": {
+      "drafted": {
+        "type": "String"
+      }
+    }
+  },
   "stockReorderIntro": "What is at or below its reorder point, per site, and what to order from whom. Nothing is ordered here: a draft order waits for your confirmation.",
   "@stockReorderIntro": {
     "description": "#4294 reorder: a label or a message"
@@ -65518,14 +65625,11 @@
   "@stockReorderLowEmpty": {
     "description": "#4294 reorder: a label or a message"
   },
-  "stockReorderLowRow": "{site} · {onHand} on hand · reorder point {point}",
+  "stockReorderLowRow": "{site} · reorder point {point}",
   "@stockReorderLowRow": {
     "description": "#4294 reorder: a label or a message",
     "placeholders": {
       "site": {
-        "type": "String"
-      },
-      "onHand": {
         "type": "String"
       },
       "point": {
@@ -65544,6 +65648,14 @@
   "stockReorderNoSupplierTitle": "No supplier chosen",
   "@stockReorderNoSupplierTitle": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderOnItsWay": "On its way",
+  "@stockReorderOnItsWay": {
+    "description": "Reorder page: in place of the order button, a sent order already brings the item"
+  },
+  "stockReorderOpenDraft": "Open the draft order",
+  "@stockReorderOpenDraft": {
+    "description": "Reorder page: button that opens the draft purchase order just made"
   },
   "stockReorderPointActive": "In use",
   "@stockReorderPointActive": {
@@ -65646,6 +65758,24 @@
   "stockReorderToOrderTitle": "What to order",
   "@stockReorderToOrderTitle": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderUnread": "{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}",
+  "@stockReorderUnread": {
+    "description": "Reorder page: how many open order lines could not be converted to the item unit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockReorderWithoutPrice": "{count, plural, one{{count} line needs a price} other{{count} lines need a price}}",
+  "@stockReorderWithoutPrice": {
+    "description": "Reorder page: lines of the draft order just made that have no price yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "stockRequiredArticle": "Enter the supplier's article reference.",
   "@stockRequiredArticle": {

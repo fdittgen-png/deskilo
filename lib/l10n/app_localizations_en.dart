@@ -26902,11 +26902,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Negotiated discount';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Negotiated price would be $price';
+  }
+
+  @override
   String get linePriceNone => 'No configured price';
 
   @override
   String get linePriceNothingToTake =>
       'No price is configured for this item in this unit and currency.';
+
+  @override
+  String get linePriceOrderDiscount => 'Order discount';
 
   @override
   String get linePricePromo => 'Promotion price';
@@ -31727,6 +31735,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'At most $percent is allowed on an order.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'the discount on the order, a percentage from 0 to 100 with at most two decimals';
+
+  @override
+  String get orderDiscountField => 'Order discount';
+
+  @override
+  String get orderDiscountHelper =>
+      'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Order discount: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Enter a percentage from 0 to 100 with at most two decimals.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'The discount on this order is too high: at most $percent is allowed.';
+  }
+
+  @override
   String get orderDocName => 'Sales order';
 
   @override
@@ -36071,6 +36109,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseMatchSkipUnit =>
       'its unit has no exact conversion to the order line\'s';
+
+  @override
+  String get purchaseMatchTakeAccepted => 'Take the accepted quantity';
 
   @override
   String get purchaseMatchTitle => 'Compared with the order';
@@ -44284,6 +44325,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.';
 
@@ -44967,6 +45012,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Record retention, US state (years)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Largest discount on an order (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -50397,7 +50446,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'A draft order is made: nothing is ordered, priced or sent until you confirm it.';
+      'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand on hand · $onOrder on order · $promised promised';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand on hand · for all places: $onOrder on order, $promised promised';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50410,6 +50473,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in draft orders';
+  }
+
+  @override
   String get stockReorderIntro =>
       'What is at or below its reorder point, per site, and what to order from whom. Nothing is ordered here: a draft order waits for your confirmation.';
 
@@ -50418,8 +50486,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is at or below its reorder point.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand on hand · reorder point $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · reorder point $point';
   }
 
   @override
@@ -50431,6 +50499,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'No supplier chosen';
+
+  @override
+  String get stockReorderOnItsWay => 'On its way';
+
+  @override
+  String get stockReorderOpenDraft => 'Open the draft order';
 
   @override
   String get stockReorderPointActive => 'In use';
@@ -50497,6 +50571,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'What to order';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count order lines are not counted: their unit has no conversion',
+      one: '$count order line is not counted: its unit has no conversion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines need a price',
+      one: '$count line needs a price',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle => 'Enter the supplier\'s article reference.';

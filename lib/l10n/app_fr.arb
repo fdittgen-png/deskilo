@@ -15840,6 +15840,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Le prix négocié serait {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "Aucun prix configuré",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -15847,6 +15856,10 @@
   "linePriceNothingToTake": "Aucun prix n'est configuré pour cet article dans cette unité et cette devise.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Remise sur la commande",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Prix promotionnel",
   "@linePricePromo": {
@@ -17906,6 +17919,49 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDiscountAboveMost": "Une commande admet au plus {percent}.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "la remise sur la commande, un pourcentage de 0 à 100 avec deux décimales au plus",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Remise sur la commande",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "À la place des prix convenus avec le client. Elle est déduite de chaque prix catalogue ; les prix saisis à la main restent.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Remise sur la commande : {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Saisissez un pourcentage de 0 à 100 avec deux décimales au plus.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "La remise sur cette commande est trop élevée : au plus {percent} est autorisé.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Commande client",
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
@@ -19969,6 +20025,7 @@
   "purchaseMatchSkipNotOnOrder": "la commande n'a pas cette ligne (un service, du fret ou un autre frais)",
   "purchaseMatchSkipOtherCurrency": "elle est dans une autre devise que la commande, ce qui n'est pas encore pris en charge",
   "purchaseMatchSkipUnit": "son unité n'a pas de conversion exacte vers celle de la ligne de commande",
+  "purchaseMatchTakeAccepted": "Reprendre la quantité acceptée",
   "purchaseMatchTitle": "Comparaison avec la commande",
   "purchaseMatchUnmatched": "{quantity} non couvert par des marchandises acceptées · {amount} HT d'exposition",
   "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
@@ -25086,6 +25143,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeLockoutFailures": "Nombre d'essais de code PIN erronés autorisés sur un badge pendant la durée de verrouillage. Peut seulement être diminué.",
@@ -25453,6 +25514,10 @@
   "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",
@@ -28384,15 +28449,20 @@
   "stockRegistrySearch": "Trouver un article par nom, code-barres ou adresse",
   "stockReorderCreateDraft": "Créer un brouillon de commande",
   "stockReorderDraftCreated": "Brouillon de commande {number} créé. Rien n’a été commandé ni envoyé.",
-  "stockReorderDraftHelp": "Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderDraftHelp": "Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n'est commandé ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderFigures": "{onHand} en stock · {onOrder} en commande · {promised} promis",
+  "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
   "stockReorderGapRow": "{site} · {quantity} proposé",
   "stockReorderGroupLine": "{item} : {quantity} pour {site}",
+  "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
   "stockReorderIntro": "Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.",
   "stockReorderLowEmpty": "Rien n’est au niveau de son seuil ou en dessous.",
-  "stockReorderLowRow": "{site} · {onHand} en stock · seuil {point}",
+  "stockReorderLowRow": "{site} · seuil {point}",
   "stockReorderLowTitle": "Stock bas",
   "stockReorderNoSupplierHelp": "Ces articles sont bas, mais aucun article fournisseur n’est marqué comme préféré : choisissez-en un dans les articles fournisseur de l’article.",
   "stockReorderNoSupplierTitle": "Aucun fournisseur choisi",
+  "stockReorderOnItsWay": "En route",
+  "stockReorderOpenDraft": "Ouvrir le brouillon de commande",
   "stockReorderPointActive": "Utilisé",
   "stockReorderPointAdd": "Ajouter un seuil",
   "stockReorderPointInactive": "inutilisé",
@@ -28412,6 +28482,8 @@
   "stockReorderTitle": "Réapprovisionnement",
   "stockReorderToOrderEmpty": "Il n’y a rien à commander.",
   "stockReorderToOrderTitle": "Que commander",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
   "stockRequiredArticle": "Saisissez la référence d’article du fournisseur.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"

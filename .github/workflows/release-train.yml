@@ -259,6 +259,9 @@ jobs:
       RESULT_WEB: ${{ needs.web.result }}
       TRACK: ${{ inputs.track }}
     steps:
+      # For the scripts that read the cause and keep one issue open.
+      - uses: actions/checkout@v5
+
       - name: Compose the per-leg report
         id: compose
         run: |
@@ -318,6 +321,10 @@ jobs:
                   [ -n "$log" ] && break
                   sleep 10
                 done
+                cause=$(printf '%s\n' "$log" | bash scripts/ci/failure_cause.sh)
+                if [ -n "$cause" ]; then
+                  { echo '```'; printf '%s\n' "$cause"; echo '```'; echo; echo "The end of the log:"; } >> report.md
+                fi
                 echo '```' >> report.md
                 if [ -n "$log" ]; then
                   printf '%s\n' "$log" \
@@ -325,7 +332,7 @@ jobs:
                     | cut -c1-400 >> report.md
                 else
                   notes=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${job_id}/annotations" \
-                    --jq '.[] | select(.annotation_level != "warning")
+                    --jq '.[] | select(.annotation_level != "warning" and .annotation_level != "notice")
                           | "\(.annotation_level): \(.message)"' 2>/dev/null || true)
                   if [ -n "$notes" ]; then
                     printf '%s\n' "$notes" >> report.md
@@ -349,12 +356,13 @@ jobs:
 
       - name: Open the failure issue (the notification)
         if: ${{ steps.compose.outputs.failed_count != '0' }}
+        env:
+          COUNT: ${{ steps.compose.outputs.failed_count }}
+          LEGS: ${{ steps.compose.outputs.failed_legs }}
         run: |
-          set -euo pipefail
-          gh issue create \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Release train ($TRACK): ${{ steps.compose.outputs.failed_count }} leg(s) failed — ${{ steps.compose.outputs.failed_legs }}" \
-            --body-file report.md
+          # The same legs failing again comment on the issue that is open, whatever the track.
+          bash scripts/ci/one_open_issue.sh \
+            "Release train ($TRACK): $COUNT leg(s) failed — $LEGS" report.md "leg(s) failed — $LEGS"
 
       - name: E-mail the failure report
         if: ${{ steps.compose.outputs.failed_count != '0' && env.HAS_SMTP == 'true' }}
