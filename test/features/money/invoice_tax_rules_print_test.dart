@@ -3,6 +3,7 @@
 // The reprint of a document names the tax rules its legal snapshot froze, in
 // the built-in sheet, the shipped bands and the letter layout; the original
 // and a document without the key print byte for byte what they printed before.
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -95,6 +96,13 @@ Future<Uint8List> _print(
   return bytes!;
 }
 
+/// Every byte of [pdf] but the moment of printing: the writer stamps the
+/// clock and a file id drawn from it, so two prints a second apart differ there.
+String _unstamped(Uint8List pdf) => latin1
+    .decode(pdf)
+    .replaceAll(RegExp(r'/ID\s*\[[^\]]*\]'), '')
+    .replaceAll(RegExp(r'/(CreationDate|ModDate)\s*\([^)]*\)'), '');
+
 String _text(Uint8List pdf) => pdfPageLines(pdf).join(' ').replaceAll(RegExp(r'\s+'), ' ');
 
 void main() {
@@ -124,17 +132,20 @@ void main() {
 
       testWidgets('without the key the reprint is byte-identical', (tester) async {
         final older = taxRuledInvoice(null);
-        final reprint = await _print(tester, older, design);
-        expect(reprint, await _print(tester, older, _before(design)));
+        final reprint = _unstamped(await _print(tester, older, design));
+        expect(reprint, _unstamped(await _print(tester, older, _before(design))));
         // A key that names nothing readable prints as no key at all.
-        expect(await _print(tester, taxRuledInvoice(const {'gate': 3, 'components': 'x'}), design), reprint);
+        final odd = taxRuledInvoice(const {'gate': 3, 'components': 'x'});
+        expect(_unstamped(await _print(tester, odd, design)), reprint);
       });
 
       testWidgets('the original and a proforma are unchanged', (tester) async {
         final ruled = taxRuledInvoice(invoiceTaxRules);
         final older = taxRuledInvoice(null);
-        expect(await _print(tester, ruled, design, copy: false), await _print(tester, older, design, copy: false));
-        expect(await _print(tester, ruled, design, proforma: true), await _print(tester, older, design, proforma: true));
+        expect(_unstamped(await _print(tester, ruled, design, copy: false)),
+            _unstamped(await _print(tester, older, design, copy: false)));
+        expect(_unstamped(await _print(tester, ruled, design, proforma: true)),
+            _unstamped(await _print(tester, older, design, proforma: true)));
       });
     });
   }

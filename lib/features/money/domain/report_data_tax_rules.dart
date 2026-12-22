@@ -6,32 +6,26 @@ import 'package:intl/intl.dart';
 
 import 'invoice_tax_rules.dart';
 
-/// The `tax_rules` placeholder of [invoice]'s reprint, one row per rule with
-/// its sentence under `line`, in the document's conventions ([strings]).
+/// The sentences naming the tax rules on [invoice]'s reprint, in the
+/// document's conventions ([strings]).
 ///
-/// Nothing for the original, which stays as it was issued, for a proforma,
-/// which was issued under no rule, and for a document that froze none: the
-/// designs then print exactly what they printed before.
-Map<String, Object?> invoiceTaxRuleData(
+/// None for the original, which stays as it was issued, for a proforma, which
+/// was issued under no rule, and for a document that froze none: each then
+/// prints exactly what it printed before.
+List<String> reprintTaxRuleLines(
   ReportStrings strings,
   Invoice invoice, {
   required bool copy,
   required bool proforma,
-}) {
-  if (!copy || proforma) return const {};
-  final day = DateFormat.yMMMd(strings.documentDateLocale).format;
-  final lines = taxRuleLinesOf(strings, invoice, day: day);
-  return {
-    if (lines.isNotEmpty)
-      'tax_rules': [
-        for (final line in lines) {'line': line},
-      ],
-  };
-}
+}) => !copy || proforma
+    ? const []
+    : taxRuleLinesOf(strings, invoice, day: DateFormat.yMMMd(strings.documentDateLocale).format);
 
-/// The sentences [data] holds under `tax_rules`, for the sheet that prints
-/// without a design.
-List<String> taxRuleLinesIn(Map<String, Object?> data) => switch (data['tax_rules']) {
-  final List<Map<String, String>> rows => [for (final row in rows) ?row['line']],
-  _ => const [],
+/// The `tax_rules` placeholder: a row per sentence of [lines] under `line`,
+/// and no key at all when there is none.
+Map<String, Object?> invoiceTaxRuleData(List<String> lines) => {
+  if (lines.isNotEmpty)
+    'tax_rules': [
+      for (final line in lines) {'line': line},
+    ],
 };

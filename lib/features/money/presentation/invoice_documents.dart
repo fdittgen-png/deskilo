@@ -297,6 +297,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
   final periodLabel = invoicePeriodLabelOf(language, invoice);
+  final taxRules = reprintTaxRuleLines(documentStringsOf(locale), invoice, copy: options.copy, proforma: proforma);
   final reportData = {
     ...invoiceReportData(
       documentStringsOf(locale),
@@ -310,7 +311,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       reference: options.reference,
     ),
     ...invoiceBalanceData(documentStringsOf(locale), invoice.currency, options.balance),
-    ...invoiceTaxRuleData(documentStringsOf(locale), invoice, copy: options.copy, proforma: proforma),
+    ...invoiceTaxRuleData(taxRules),
   };
   // #476: a proforma renders its OWN bands when the owner set them —
   // else the invoice's, as it always did.
@@ -397,7 +398,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     paper: paper,
     invoice: invoice,
     balance: options.balance,
-    taxRules: taxRuleLinesIn(reportData),
+    taxRules: taxRules,
     reportImages: reportImages,
     lineText: (line) => invoiceLineTextFor(words, invoice, line,
         liveAssociation: association),

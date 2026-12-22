@@ -134,6 +134,10 @@ String _balanceRows(LetterStrings s, String balance) =>
     "{% unless remaining_to_pay contains currency %}{{ ' ' | append: currency }}{% endunless %}</cell></row>"
     '{% else %}<row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>{% endif %}';
 
+/// The tax rules a reprint names, the last small print of an invoice's body:
+/// a note on the copy, so it stands below what the law makes the document say.
+const _taxRuleNotes = '\n    {% for rule in tax_rules %}<text style="small">{{ rule.line }}</text>{% endfor %}';
+
 String _esc(String s) => s
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -233,8 +237,7 @@ $linesTable
       {% for v in vat %}<row><cell>{{ v.rate }}</cell><cell>{{ v.net }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}
     </table>
     {% endif %}
-$mentions
-    {% for rule in tax_rules %}<text style="small">{{ rule.line }}</text>{% endfor %}''',
+$mentions$_taxRuleNotes''',
     'statement' => '''
     <text style="heading">$title — {{ period }}</text>
     <text style="small">$issuedOn {{ issued }}</text>

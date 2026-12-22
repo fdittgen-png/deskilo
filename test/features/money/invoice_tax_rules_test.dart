@@ -2,7 +2,6 @@
 //
 // The dated tax rules of a legal snapshot: what is read of them, and what the
 // invoice's own page says.
-import 'package:deskilo/features/money/domain/invoice_tax_rules.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sections.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

@@ -13,6 +13,7 @@ export 'src/e_invoice_totals.dart';
 export 'src/eas_schemes.dart';
 export 'src/einvoice_format.dart';
 export 'src/einvoice_input.dart';
+export 'src/frozen_tax_rules.dart';
 export 'src/invoice.dart';
 export 'src/invoice_cii.dart';
 export 'src/invoice_credit_note.dart';

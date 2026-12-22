@@ -220,8 +220,8 @@ Future<void> quickViewInvoice(
       if (!proforma)
         ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
             invoiceBalanceFor(ref, invoice)),
-      ...invoiceTaxRuleData(documentStringsOf(locale), invoice,
-          copy: rendersCopy(ref), proforma: proforma),
+      ...invoiceTaxRuleData(reprintTaxRuleLines(documentStringsOf(locale), invoice,
+          copy: rendersCopy(ref), proforma: proforma)),
     }, template.texts);
     var bands = proforma
         ? (template.proformaBands ?? template.invoiceBands)
