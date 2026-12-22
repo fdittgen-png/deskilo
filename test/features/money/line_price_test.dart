@@ -3,7 +3,12 @@
 // Where a quote or order line's price comes from, as the app reads and sends it: the server's words, the map beside the
 // lines of every revision (a sent or confirmed one too), the one key a save sends, the refusal naming both prices, and
 // the list price and discount the order confirmation prints.
+import 'dart:convert';
+
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/features/money/data/supabase_customer_order_repository.dart';
+import 'package:deskilo/features/money/data/supabase_customer_quote_repository.dart';
+import 'package:deskilo/features/money/data/supabase_line_price_reader.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
@@ -14,7 +19,10 @@ import 'package:deskilo/features/money/presentation/quotes/quote_text.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 final _en = AppLocalizationsEn();
 const _format = AppFormat(locale: 'en', currencyCode: 'EUR');
@@ -117,6 +125,70 @@ void main() {
       expect((found.price.listUnitPrice, found.price.discountPercent), ('50', '10'));
       final none = ConfiguredLinePrice.fromJson(const {'found': false, 'unit_price': null, 'source': 'none'});
       expect((none.unitPrice, none.price.source), (null, LinePriceSource.none));
+    });
+  });
+
+  group('the server', () {
+    /// The client whose server answers [body] with [status]; what was asked goes to [seen].
+    SupabaseClient client(String body, {int status = 200, void Function(http.Request)? seen}) => SupabaseClient(
+      'http://localhost',
+      'anon',
+      httpClient: MockClient((request) async {
+        seen?.call(request);
+        return http.Response(body, status, headers: {'content-type': 'application/json'}, request: request);
+      }),
+    );
+
+    test('is asked for the price of the line on the document', () async {
+      late Map<String, Object?> params;
+      final reader = SupabaseLinePriceReader(
+        client(
+          '{"found":true,"unit_price":"270","basis":"gross","list_unit_price":"300","source":"negotiated_price"}',
+          seen: (request) {
+            expect(request.url.path, endsWith('/rpc/order_line_price_v1'));
+            params = (jsonDecode(request.body) as Map).cast<String, Object?>();
+          },
+        ),
+      );
+      final price = await reader.linePrice(
+        'w',
+        LinePriceQuestion(itemId: 'item-mug', unit: 'box', memberId: 'c-1', quantity: 'two', onDate: DateTime(2026, 12, 4)),
+      );
+      expect((price.unitPrice, price.price.source), ('270', LinePriceSource.negotiatedPrice));
+      expect(params, {
+        'p_workspace_id': 'w',
+        'p_member_id': 'c-1',
+        'p_item_id': 'item-mug',
+        'p_variant_id': null,
+        'p_unit': 'box',
+        'p_quantity': null,
+        'p_on_date': '2026-12-04',
+        'p_currency': null,
+      });
+    });
+
+    test('refuses moved prices by a kind of their own, for an order and a quote', () async {
+      final refused = client(
+        '{"code":"DKQ13","message":"refused","details":"line_1_unit_price:50:42,line_2_unit_price:7:","hint":null}',
+        status: 400,
+      );
+      const facts = ['line_1_unit_price:50:42', 'line_2_unit_price:7:'];
+      await expectLater(
+        SupabaseCustomerOrderRepository(refused).confirm('w', 'o', revision: 1, version: 1),
+        throwsA(
+          isA<OrderRefusal>()
+              .having((r) => r.kind, 'kind', OrderRefusalKind.pricesChanged)
+              .having((r) => r.missing, 'missing', facts),
+        ),
+      );
+      await expectLater(
+        SupabaseCustomerQuoteRepository(refused).send('w', 'q', revision: 1, version: 1),
+        throwsA(
+          isA<QuoteRefusal>()
+              .having((r) => r.kind, 'kind', QuoteRefusalKind.pricesChanged)
+              .having((r) => r.missing, 'missing', facts),
+        ),
+      );
     });
   });
 

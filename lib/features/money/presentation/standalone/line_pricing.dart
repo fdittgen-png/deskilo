@@ -164,14 +164,13 @@ class LinePricing {
       ?linePriceFact(l10n, format(), line.priced, unitPrice: _shown(line), currency: _currency, key: key),
   ];
 
-  /// What to say of a save that kept the draft: which prices it changed, or that [saved] could not be read back while
-  /// a price is the server's to choose; null when what is shown is what was saved.
+  /// What to say of a save that kept the draft: which prices it changed, or that a price the server chose could not be
+  /// read back (all of [saved], or one line of it); null when what is shown is what was saved.
   String? afterSave(AppLocalizations l10n, List<StandaloneLineForm> lines, List<StandaloneLine>? saved) {
-    if (saved == null) {
-      final open = lines.any((l) => l.sells && l.priced?.source != LinePriceSource.manual);
-      return open ? l10n.linePricesUnchecked : null;
-    }
-    final moved = takeSaved(lines, saved);
+    final read = {for (final s in saved ?? const <StandaloneLine>[]) ?s.lineId};
+    final unseen = lines.any((l) => l.sells && l.priced?.source != LinePriceSource.manual && !read.contains(l.lineId));
+    final moved = takeSaved(lines, saved ?? const []);
+    if (unseen) return l10n.linePricesUnchecked;
     return moved.isEmpty ? null : l10n.linePricesTaken(linePriceChangesText(l10n, moved, format(), currency: _currency));
   }
 }
