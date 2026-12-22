@@ -52,7 +52,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
 select pg_temp.u(100 + n), 'Partial delivery ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 1 then 1 else 4 end),
        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "services": true, "stockManagement": true,
-         "goodsDelivery": true, "billingCustomers": true, "salesOrders": true}',
+         "goodsDelivery": true, "billingCustomers": true, "salesOrders": true, "configurableSettings": true}',
        '{"admin": ["manageStock", "issueInvoices"]}',
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas' from generate_series(1, 2) n;
@@ -93,11 +93,15 @@ create function pg_temp.policy(n int, p_ws uuid, p_scope text, p_id text, p_allo
   select pg_temp.run_as(n, format('select public.set_sales_policy_v1(%L, %L, %L, %L, %L)::text', p_ws, p_scope, p_id, p_policy, p_allowed),
     p_claims)
 $$;
--- sets the business's own value
-create function pg_temp.business(p_allowed boolean) returns text language sql as $$
-  select pg_temp.run_as(1, format('select public.set_setting(%L, ''sales.partial_delivery'', %L::jsonb, ''partial delivery test'')::text',
-    pg_temp.u(101), to_jsonb(p_allowed)))
-$$;
+-- sets the business's own value; a refusal stops the file, or every case after it would read the default
+create function pg_temp.business(p_allowed boolean) returns text language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.run_as(1, format('select public.set_setting(%L, ''sales.partial_delivery'', %L::jsonb, ''partial delivery test'')::text',
+    pg_temp.u(101), to_jsonb(p_allowed)));
+  if v like 'ERR %' then raise exception 'the business value was refused: %', v; end if;
+  return v;
+end $f$;
 -- what the five levels give for the customer in the group; a level given as null says nothing
 create function pg_temp.winner(p_line boolean, p_order boolean, p_customer boolean, p_group boolean, p_business boolean)
 returns text language plpgsql as $f$
