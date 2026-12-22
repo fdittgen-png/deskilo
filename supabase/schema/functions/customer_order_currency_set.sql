@@ -17,7 +17,9 @@ begin
     from public.customer_order_revisions r
    where r.order_id = p_order.id and r.status = 'confirmed'
    order by r.revision desc limit 1;
-  v_currency := coalesce(p_rev.header ->> 'currency', v_fixed, v_business);
+  -- an order never confirmed is priced in no currency yet: it follows the business's, whatever its draft held or the
+  -- save sent, so a draft saved before the business changed its currency is not stuck in the old one
+  v_currency := case when v_fixed is null then v_business else coalesce(p_rev.header ->> 'currency', v_fixed) end;
   if v_fixed is not null and v_currency <> v_fixed then
     raise exception 'an order keeps its currency once it was confirmed' using errcode = 'DKQ03', detail = 'currency';
   end if;
