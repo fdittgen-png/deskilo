@@ -41,15 +41,15 @@ begin
   if v_draft.id is null then
     insert into public.standalone_invoice_drafts
       (workspace_id, subject_member_id, service_date, due_on, purchase_order, lines, origin_order_id,
-       payment_term_profile_id)
+       payment_term_profile_id, payment_method)
     values (p_workspace_id, v_o.subject_member_id, p_service_date, p_due_on, v_rev.buyer_reference, v_rev.lines, v_o.id,
-            v_rev.payment_term_profile_id)
+            v_rev.payment_term_profile_id, v_rev.header ->> 'payment_method')
     returning * into v_draft;
   else
     perform set_config('deskilo.order_invoicing', v_draft.id::text, true);
     update public.standalone_invoice_drafts
        set service_date = p_service_date, due_on = p_due_on, revision = revision + 1,
-           payment_term_profile_id = v_rev.payment_term_profile_id
+           payment_term_profile_id = v_rev.payment_term_profile_id, payment_method = v_rev.header ->> 'payment_method'
      where id = v_draft.id returning * into v_draft;
     perform set_config('deskilo.order_invoicing', '', true);
   end if;
