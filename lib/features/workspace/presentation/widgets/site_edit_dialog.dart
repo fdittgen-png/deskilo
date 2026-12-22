@@ -159,7 +159,6 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
                   l10n,
                   () => setState(() {}),
                   nameLabel: l10n.siteName,
-                  extras: FieldExtras(errors: _errors),
                   asksVat: ownEntity,
                   slots: PartySlots(belowVat: Text(l10n.siteRegistrationHint, style: hint)),
                 ),

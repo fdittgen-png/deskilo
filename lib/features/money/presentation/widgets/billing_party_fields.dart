@@ -114,7 +114,7 @@ class BillingPartyFields {
         belowVat: lookupWorkspaceId == null
             ? null
             : PartyFindButton(
-                key: const ValueKey('billing-customer-find-vat'),
+                buttonKey: const ValueKey('billing-customer-find-vat'),
                 onPressed: enabled
                     ? (context) => _lookup.ask(context, workspaceId: lookupWorkspaceId, redraw: refresh)
                     : null,

@@ -16,7 +16,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
@@ -92,7 +91,7 @@ class SuppliersView extends ConsumerWidget {
       supplier,
       reference: reference,
       business: (
-        country: ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
+        country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
       ),
       existing: existing,

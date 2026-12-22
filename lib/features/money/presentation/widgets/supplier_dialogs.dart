@@ -280,7 +280,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
             belowVat: workspaceId == null
                 ? null
                 : PartyFindButton(
-                    key: const ValueKey('supplier-find-details'),
+                    buttonKey: const ValueKey('supplier-find-details'),
                     onPressed: state.busy ? null : (context) => _find(context, workspaceId),
                   ),
             review: _lookup.review,

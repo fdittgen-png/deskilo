@@ -132,7 +132,10 @@ class PartyLookup {
 
 /// The button under the VAT number that asks the registry; [onPressed] is null while the form saves.
 class PartyFindButton extends StatelessWidget {
-  const PartyFindButton({super.key, required this.onPressed});
+  const PartyFindButton({super.key, required this.buttonKey, required this.onPressed});
+
+  /// Names the button itself, for the tests and the task recorder.
+  final ValueKey<String> buttonKey;
 
   final Future<void> Function(BuildContext context)? onPressed;
 
@@ -140,6 +143,7 @@ class PartyFindButton extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: FilledButton.tonalIcon(
+      key: buttonKey,
       onPressed: switch (onPressed) {
         null => null,
         final ask => () => unawaited(ask(context)),

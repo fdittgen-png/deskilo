@@ -122,6 +122,10 @@ class MoneyViewData {
     permissionNames: purchasePermissionNames(ref),
   );
 
+  /// The country a new customer or supplier starts in: the business's own, or '' while it is not read. For a button that
+  /// opens the form; nothing is watched.
+  static String homeCountry(WidgetRef ref) => ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
+
   final Workspace? workspace;
   final Member? member;
   final AsyncValue<Statement?> statementAsync;

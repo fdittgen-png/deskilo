@@ -116,7 +116,7 @@ void main() {
     await tester.tap(_save);
     await tester.pumpAndSettle();
     expect(again, isEmpty);
-    expect(find.text('This is not in the list: pick one'), findsOneWidget);
+    expect(find.text('This is not a valid entry. Pick one from the list.'), findsOneWidget);
   });
 
   testWidgets('a new site asks as a customer does, starts in the workspace\'s country and needs only its name', (
