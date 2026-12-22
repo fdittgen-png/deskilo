@@ -1,4 +1,4 @@
-# lane_map.txt -- which tests a changed path adds to the touched run (lane_ready.sh; the Lead reuses it in int_check).
+# lane_map.txt -- which tests a changed path adds to the check of a branch (check.sh and preview.sh read it).
 # One rule per line: <path prefix of a changed file>  <test path or token> [...]
 # A test path is a file or a folder (ending in /). Tokens:
 #   FAST      the path is covered by the fast group (test/lint, test/i18n, test/parity, test/features/task_recorder)
@@ -10,3 +10,9 @@ lib/core/ui/              test/core/ui/
 lib/l10n/_fragments/      FAST
 lib/l10n/                 FAST
 lib/features/task_recorder/ FAST
+# 18 Dec: the flag ritual. A new WorkspaceFeature or repository provider must pass these five (CR1 missed them).
+# A rule with * is a glob (fnmatch on the prefix + anything after it).
+lib/features/workspace/domain/workspace_feature.dart  test/features/workspace/workspace_feature_test.dart test/features/workspace/features_screen_test.dart test/core/demo/demo_scope_test.dart test/parity/vat_forms_availability_parity_test.dart test/core/demo/demo_feature_audit_test.dart
+lib/features/workspace/domain/feature_manifest  test/features/workspace/workspace_feature_test.dart test/features/workspace/features_screen_test.dart test/core/demo/demo_scope_test.dart test/parity/vat_forms_availability_parity_test.dart test/core/demo/demo_feature_audit_test.dart
+lib/features/workspace/domain/feature_lifecycle.dart  test/features/workspace/workspace_feature_test.dart test/features/workspace/features_screen_test.dart test/core/demo/demo_scope_test.dart test/parity/vat_forms_availability_parity_test.dart test/core/demo/demo_feature_audit_test.dart
+lib/features/*/providers/  test/features/workspace/workspace_feature_test.dart test/features/workspace/features_screen_test.dart test/core/demo/demo_scope_test.dart test/parity/vat_forms_availability_parity_test.dart test/core/demo/demo_feature_audit_test.dart

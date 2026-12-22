@@ -46,16 +46,30 @@ LOCK_DIR=${GUARD_LOCK_DIR:-/tmp/deskilo-guarded-test.lock}
 for a in "$@"; do
   if [[ "$a" == *_test.dart && ! -e "$a" ]]; then echo "guarded-flutter-test: no such test file: $a (nothing queued)" >&2; exit 2; fi
 done
-small=0; nfiles=0; skip_next=0; small_args=()
+# 21 Dec: an option that changes only what is printed, named or waited for no longer sends a small run into
+# the long queue ("--reporter compact" did); it is kept. `unbundled` counts the test files that would each get a process.
+small=0; nfiles=0; skip_next=0; keep_next=0; small_args=(); small_opts=(); unbundled=0
 for a in "$@"; do
   if (( skip_next )); then skip_next=0; continue; fi
+  if (( keep_next )); then keep_next=0; small_opts+=("$a"); continue; fi
   case "$a" in
     -j|--concurrency) skip_next=1 ;;
     -j*|--concurrency=*) ;;
-    *_test.dart) [[ -f "$a" ]] && { nfiles=$((nfiles + 1)); small_args+=("$a"); } || nfiles=99 ;;
-    *) nfiles=99 ;;
+    --reporter|-r|--file-reporter|--name|--plain-name|--timeout) small_opts+=("$a"); keep_next=1 ;;
+    --reporter=*|--file-reporter=*|--name=*|--plain-name=*|--timeout=*|--no-pub) small_opts+=("$a") ;;
+    *_test.dart) unbundled=$((unbundled + 1)); [[ -f "$a" ]] && { nfiles=$((nfiles + 1)); small_args+=("$a"); } || nfiles=99 ;;
+    *) nfiles=99; [[ -d "$a" ]] && unbundled=$((unbundled + $(find "$a" -name '*_test.dart' | wc -l))) ;;
   esac
 done
+# no path at all means the whole suite of the folder this runs in
+if (( nfiles == 0 && unbundled == 0 )) && [[ -d test ]]; then unbundled=$(find test -name '*_test.dart' | wc -l | tr -d ' '); fi
+# 21 Dec: 59 runs of 100 files or more took 1,037 of a day's 1,728 test minutes, and the lanes waited 709
+# minutes for the lock. The same files in a few bundled entry files need a fifth of the time, so a long list goes there.
+if (( unbundled > ${GUARD_MAX_FILES:-40} )) && [[ ${GUARD_BUNDLED:-0} != 1 ]]; then
+  echo "guarded-flutter-test: $unbundled test files, one process each, is too slow for the shared Mac (limit ${GUARD_MAX_FILES:-40}). Nothing was run." >&2
+  echo "  Same files, a fifth of the time:  bash ~/.claude/lane-tools/tests.sh <the same files or folders>" >&2
+  exit 2
+fi
 (( nfiles >= 1 && nfiles <= 5 )) && small=1
 SMALL_LOCK=${GUARD_SMALL_LOCK_DIR:-/tmp/deskilo-guarded-small.lock}
 lane=long
@@ -80,7 +94,7 @@ if [[ ${GUARD_NO_LOCK:-0} != 1 && $small == 1 ]]; then
   done
 fi
 if [[ $lane == small ]]; then
-  set -- --concurrency=1 "${small_args[@]}"
+  set -- --concurrency=1 "${small_opts[@]+"${small_opts[@]}"}" "${small_args[@]}"
   TOTAL_MB=${GUARD_SMALL_TOTAL_MB:-3584}
   (( MIN_LEVEL < 40 )) && MIN_LEVEL=40
   echo "guarded-flutter-test: small lane (-j 1, kill at ${TOTAL_MB} MB or level < ${MIN_LEVEL}%)" >&2
@@ -91,17 +105,25 @@ elif [[ ${GUARD_NO_LOCK:-0} != 1 ]]; then
   # while free memory >= SLOT2_MIN_FREE % (60) and disk >= 10 GB; in slot 2 it is killed earlier (level < 40 %,
   # tree > SLOT2_TOTAL_MB, 5120), so under pressure the second run dies first, never the first run or the Mac.
   LOCK2_DIR=${GUARD_LOCK2_DIR:-/tmp/deskilo-guarded-test-2.lock}
-  until mkdir "$LOCK_DIR" 2>/dev/null; do
+  # 14 Dec: waiting long runs are served in order: GUARD_PRIORITY=1 (a blocked item's fix)
+  # first, then oldest first. Tickets of dead waiters are dropped.
+  QDIR=/tmp/deskilo-guard-queue; mkdir -p "$QDIR"
+  TICKET="$QDIR/$([[ ${GUARD_PRIORITY:-0} == 1 ]] && echo 0 || echo 1)-$(date +%s)-$$"; : > "$TICKET"
+  trap 'rm -f "$TICKET"' EXIT
+  head_of_queue() { local t p; for t in $(ls "$QDIR" | sort); do p=${t##*-}; kill -0 "$p" 2>/dev/null || { rm -f "$QDIR/$t"; continue; }; [[ "$QDIR/$t" == "$TICKET" ]]; return; done; return 0; }
+  until head_of_queue && mkdir "$LOCK_DIR" 2>/dev/null; do
     free_pct=$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 0)
     disk_gb=$(df -g / | awk 'NR==2 {print $4}')
-    if (( nfiles >= 1 && nfiles <= 30 && free_pct >= ${SLOT2_MIN_FREE:-70} && disk_gb >= 10 )); then
+    # 14 Dec: slot 2 also takes LONG runs (a whole test/lint), when >= 5 GB memory is free at its start.
+    free_mb=$(vm_stat | awk -v pg="$(sysctl -n hw.pagesize)" '/Pages free|Pages inactive|Pages speculative/ {gsub(/\./,"",$NF); s+=$NF} END{printf "%d", s*pg/1048576}')
+    if [[ ${GUARD_NO_SLOT2:-0} != 1 ]] && head_of_queue && (( free_mb >= ${SLOT2_MIN_FREE_MB:-5120} && disk_gb >= 10 )); then
       h2=$(cat "$LOCK2_DIR/pid" 2>/dev/null)
       if [[ -n "$h2" ]] && ! kill -0 "$h2" 2>/dev/null; then rm -rf "$LOCK2_DIR"; fi
       if mkdir "$LOCK2_DIR" 2>/dev/null; then
         LOCK_DIR=$LOCK2_DIR; SLOT2=1
         TOTAL_MB=${SLOT2_TOTAL_MB:-5120}
-        (( MIN_LEVEL < 40 )) && MIN_LEVEL=40
-        echo "guarded-flutter-test: second slot (free ${free_pct}%; kill at ${TOTAL_MB} MB or level < ${MIN_LEVEL}%)" >&2
+        MIN_LEVEL=${SLOT2_MIN_LEVEL:-15}
+        echo "guarded-flutter-test: second slot (free ${free_mb} MB; kill at ${TOTAL_MB} MB or level < ${MIN_LEVEL}%; re-queued if stopped)" >&2
         break
       fi
     fi
@@ -118,6 +140,7 @@ elif [[ ${GUARD_NO_LOCK:-0} != 1 ]]; then
     (( waited % 60 == 0 )) && echo "guarded-flutter-test: waiting for the shared test lock (held by pid ${holder:-?}, $(cat "$LOCK_DIR/what" 2>/dev/null)) — ${waited}s" >&2
     sleep 5; waited=$((waited + 5))
   done
+  rm -f "$TICKET"
   echo $$ > "$LOCK_DIR/pid"; echo "$PWD ${*:0:3}" > "$LOCK_DIR/what"
   trap 'rm -rf "$LOCK_DIR"' EXIT
 fi
@@ -129,18 +152,30 @@ for a in "${args[@]+"${args[@]}"}"; do
 done
 # 6 Dec: the second slot runs one file at a time (it killed itself at 37 % free with -j 3 beside a first run).
 if [[ ${SLOT2:-0} == 1 ]]; then
-  kept=()
+  # 22 Dec: a value written as a word of its own ("--concurrency 3") goes with its option; left behind, it
+  # was read as a test path and turned the run red.
+  kept=(); drop_next=0
   for a in "${args[@]+"${args[@]}"}"; do
+    if (( drop_next )); then drop_next=0; continue; fi
     case "$a" in
-      -j*|--concurrency*) ;;
+      -j|--concurrency) drop_next=1 ;;
+      -j*|--concurrency=*) ;;
       *) kept+=("$a") ;;
     esac
   done
-  args=(--concurrency=1 "${kept[@]+"${kept[@]}"}"); has_concurrency=1
+  args=(--concurrency=2 "${kept[@]+"${kept[@]}"}"); has_concurrency=1   # 14 Dec: -j 2 (a whole lint at -j 1 is too slow)
 fi
 [[ $has_concurrency == 0 ]] && args=(--concurrency=3 "${args[@]+"${args[@]}"}")
+# 11 Dec (Lead): one hung test held the shared lock 40 min at 0 % CPU (usb_serial_posix_test) and queued every lane.
+# Every test gets a per-test timeout (GUARD_TEST_TIMEOUT, default 120s) unless the caller passes --timeout.
+has_timeout=0
+for a in "${args[@]+"${args[@]}"}"; do case "$a" in --timeout|--timeout=*) has_timeout=1 ;; esac; done
+[[ $has_timeout == 0 ]] && args=(--timeout="${GUARD_TEST_TIMEOUT:-120s}" "${args[@]+"${args[@]}"}")
 
 : >"$LOG"  # the file exists before tail starts (b5, 30 Nov: tail raced the redirect and echoed nothing)
+# 18 Dec (b5's report): a run started from the WRONG directory runs that worktree's tests and returns their verdict.
+# Name the directory first and last, so a caller can see whose tests these were.
+echo "guarded-flutter-test: running in $PWD: ${args[*]: -3}" >&2
 flutter test "${args[@]}" >"$LOG" 2>&1 &
 root=$!
 tail -n +1 -f "$LOG" &
@@ -171,20 +206,31 @@ kill_tree() {
 
 start=$SECONDS
 verdict=""
+# 11 Dec: a run whose log gains no byte for GUARD_STALL_SECONDS (300) is hung (a blocked native read ignores --timeout).
+STALL=${GUARD_STALL_SECONDS:-300}; last_size=-1; last_change=$SECONDS
 while kill -0 $root 2>/dev/null; do
   sleep 2
   line=$(sample)
   pids=${line%%|*}
   read -r maxT maxP total <<<"${line##*|}"
   level=$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 100)
+  eff_total=$TOTAL_MB; eff_level=$MIN_LEVEL
+  if [[ ${SLOT2:-0} != 1 && $lane == long && -d /tmp/deskilo-guarded-test-2.lock ]]; then
+    (( eff_total > 5120 )) && eff_total=5120; (( eff_level > 10 )) && eff_level=10
+  fi
   if (( maxT > TESTER_MB )); then
     verdict="flutter_tester pid $maxP reached ${maxT} MB (limit ${TESTER_MB} MB)"
-  elif (( total > TOTAL_MB )); then
-    verdict="the test run reached ${total} MB in total (limit ${TOTAL_MB} MB)"
-  elif (( level < MIN_LEVEL )); then
-    verdict="system free-memory level fell to ${level}% (limit ${MIN_LEVEL}%)"
+  elif (( total > eff_total )); then
+    verdict="the test run reached ${total} MB in total (limit ${eff_total} MB)"
+  elif (( level < eff_level )); then
+    verdict="system free-memory level fell to ${level}% (limit ${eff_level}%)"; pressure=1
   elif (( SECONDS - start > MAX_SECONDS )); then
     verdict="the run exceeded ${MAX_SECONDS} s"
+  fi
+  size=$(stat -f %z "$LOG" 2>/dev/null || echo 0)
+  if (( size != last_size )); then last_size=$size; last_change=$SECONDS
+  elif [[ -z $verdict ]] && (( SECONDS - last_change > STALL )); then
+    verdict="no output for ${STALL} s: a test is hung (last line: $(tail -1 "$LOG" | cut -c1-160))"
   fi
   if [[ -n $verdict ]]; then
     kill_tree "$pids"
@@ -198,6 +244,13 @@ sleep 0.3
 kill $tailer 2>/dev/null
 wait $tailer 2>/dev/null
 
+if [[ -n $verdict && ${SLOT2:-0} == 1 && ${pressure:-0} == 1 ]]; then
+  # 14 Dec: the younger (slot-2) run stopped under memory pressure is re-queued, never lost: it frees its
+  # slot and waits again for the main lock (slot 2 barred for this retry).
+  echo; echo "GUARD: slot 2 stopped under memory pressure ($verdict); re-queued for the main lock"
+  rm -rf "$LOCK_DIR"; kill "$tailer" 2>/dev/null
+  GUARD_NO_SLOT2=1 exec "$0" "$@"
+fi
 if [[ -n $verdict ]]; then
   echo
   echo "GUARD: killed the test run — $verdict."
@@ -205,4 +258,5 @@ if [[ -n $verdict ]]; then
   echo "GUARD: full log: $LOG"
   exit 99
 fi
+echo "guarded-flutter-test: exit $status for $PWD" >&2
 exit $status

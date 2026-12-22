@@ -196,11 +196,11 @@ Path filters are literal YAML rules, not transitive dependency analysis. An appa
 
 ## Previews of a branch
 
-Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate.
+Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one that reaches more than 500 test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before.
 
 | Workflow | What it runs |
 | --- | --- |
-| [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | `test/lint` and `test/i18n` in two parts, the static gates and the codegen gate. With `-f crosscut=true` also the cross-cutting folders in ten legs, for a change of presentation, the app shell or a route that merges without a merge run; every merge run has those folders. Each part takes every n-th file of the sorted list, so every file lands in exactly one part. With `-f paths="..."` it runs those paths and nothing else |
+| [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | One job runs `test/lint`, `test/i18n` and the test files or folders given with `-f picks="..."`, bundled into a few test processes as the merge run bundles them. Beside it a second job runs every static gate, each to its end. One run answers for all of it, and a red one ends with a summary that names each failing test and its reason. `-f crosscut=true` adds the cross-cutting folders, for a change of presentation, the app shell or a route that merges without a merge run; `-f parts=1` to `6` says on how many runners the tests run: two by default, about 170 files each. With `-f paths="..."` it runs those paths and nothing else |
 | [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
 
 pgTAP runs four files at a time. A file that takes a lock, shares a fixture key, or reads or moves a sequence runs alone afterwards; `scripts/pgtap_run.sh` reads that rule from the files on every run.
@@ -231,6 +231,12 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 21 December 2026 | A migration item waited 10 to 16 minutes for a database check before its merge run started, and that run repeats the check | Both start together; a red database check still stops the merge run |
 | 21 December 2026 | A change that reaches every test but no database work ran all database jobs | Its merge run stands them down on the classifier's verdict |
 | 21 December 2026 | Of 51 merged items without a migration, 39 ran all four database jobs, most of them only because the topology tests import app code | The topology has a verdict of its own: 11 of the 51 run all four, 20 the topology alone, 20 none |
+| 21 December 2026 | A browser that never answered held a job for 21 minutes, until the job's limit ended a merge run that was green everywhere else | The browser start has 3 minutes and one more try; a job that only reached its limit runs once more |
+| 21 December 2026 | 27 of 44 red previews were a generated file nobody had rebuilt (20) or the code-health baseline (7) | The commands that start a check rebuild what the change makes stale and read the code health first, in about a minute |
+| 22 December 2026 | On the development machine 59 of 724 test runs named 100 files or more; they took 1,037 of the day's 1,728 test minutes, and the sessions waited 709 minutes for the test slot | One command runs the analyzer, the lint folder and every picked test bundled: under 6 minutes instead of 18 to 25. The test guard refuses more than 40 separately started files |
+| 22 December 2026 | A branch with a migration was checked three times: on the development machine, in a lint preview and in its merge run | The local check stands in for the lint preview wherever a merge run follows |
+| 22 December 2026 | A trigger function that called a helper only the server may call cost an item two database previews | The SQL check, which needs no database and takes seconds, names it |
+| 22 December 2026 | A lint preview started one job per shard and compiled every picked test file on its own | The picked tests run bundled in one or a few jobs: the same 325 files took 11.7 job-minutes instead of 20.6 |
 
 ## Scheduled health and maintenance
 
@@ -358,7 +364,18 @@ gh workflow run web.yml --repo fdittgen-png/deskilo \
 
 ## Local preparation and maintenance
 
-Use the repository's pinned Flutter version and an isolated branch. Start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. Documentation changes need the applicable documentation/help checks. The complete suite belongs in CI; avoid launching several full local suites while other sessions share the machine. Use the shared guarded Flutter runner where configured by the local collaboration setup.
+Use the repository's pinned Flutter version and an isolated branch. On the shared development machine these commands, kept in [`tool/factory`](https://github.com/fdittgen-png/deskilo/tree/master/tool/factory), run from the branch's worktree:
+
+| When | Command | What it does | Takes |
+| --- | --- | --- | --- |
+| While working | `guarded-flutter-test.sh` with up to five touched test files, `tests.sh` with more files or a folder | Runs only those tests; `tests.sh` bundles them into a few processes, and a file that fails in a bundle is judged by a run of its own | seconds to minutes |
+| A migration, before each database preview | `sql_check.sh` | Parses every changed statement and compares the snapshots, digests and migrations with each other, without a database | seconds |
+| Done, with a migration or more than 500 picked test files | `check.sh` | Rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the secret scan and the suites of touched packages, all to their end | about 6 minutes |
+| Done, any other branch | `preview.sh` | Rebuilds stale generated files, then starts one lint preview with the tests of the touched areas | about 2 minutes here, then the run |
+
+A red answer names everything it found: fix all of it, then ask once more. Without these commands, start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. The complete suite belongs in CI.
+
+The test guard lets one long and one short run work at a time, ends a run that grows past its memory limits, and refuses more than 40 separately started files.
 
 For database changes, prove the actual RLS/RPC/trigger behavior with pgTAP or the relevant real-database harness. A mocked adapter does not prove a database authorization rule. Live-project health inspection and deployments are separate from ephemeral CI verification.
 
