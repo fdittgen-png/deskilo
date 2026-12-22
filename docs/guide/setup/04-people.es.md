@@ -356,7 +356,7 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Conviene saber**
 
-- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error.
+- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Un pago que registre para alguien sin cuenta espera en su lugar a sus validadores.
 - Los miembros que no usan notificaciones push encuentran todo igualmente en **Eventos**.
 - En la primera visita a Reservar, la tarjeta **Primeros pasos** muestra a los propietarios lo que aún falta. Los miembros tienen sus propios consejos breves. Véase [La tarjeta Primeros pasos y los consejos](help:user.start.get-started).
 

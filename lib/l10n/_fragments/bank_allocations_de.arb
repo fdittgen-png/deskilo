@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "bankLineAllocated": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {credit} Guthaben",
+  "bankLineAllocatedPending": "{allocation}: wartet auf Freigabe",
+  "bankAllocationsTitle": "Wohin das Geld ging",
+  "bankAllocationsReceived": "{amount} erhalten am {day}",
+  "bankAllocationsElsewhere": "{amount} sind kein Guthaben mehr: Eine spätere Rechnung hat sie abgezogen, oder sie wurden auf einen anderen Kunden übertragen."
+}

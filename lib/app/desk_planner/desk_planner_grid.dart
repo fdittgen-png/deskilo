@@ -16,6 +16,7 @@ import '../../core/time/day_axis.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import 'desk_planner_block.dart';
+import 'planner_room_holds.dart';
 
 /// The key of a day's header.
 Key _dayKey(DateTime day) => ValueKey('planner-day-${day.year}-${day.month}-${day.day}');
@@ -62,6 +63,7 @@ class DeskPlannerGrid extends StatelessWidget {
     this.onDay,
     this.actions,
     this.roomBooked = const [],
+    this.held,
     super.key,
   });
 
@@ -86,6 +88,24 @@ class DeskPlannerGrid extends StatelessWidget {
 
   /// #4690 1b -- when the placed rooms' places are booked on the floor plan: shown in the rooms' columns only.
   final List<RoomBookedSpan> roomBooked;
+
+  /// The rooms held for a practitioner or blocked, drawn under the classes; null where they are not shown.
+  final PlannerHolds? held;
+
+  /// The blocks of the rooms held on [day], drawn along [axis] in columns [column] wide.
+  List<Widget> _heldOn(DateTime day, DayAxis axis, double column, double height) => switch (held) {
+    final h? => plannerHoldBlocks(h, (
+      day: day,
+      axis: axis,
+      columns: columns,
+      source: source,
+      column: column,
+      height: height,
+      pixelsPerMinute: _Metrics.pixelsPerMinute,
+      dayOf: dayOf,
+    )).toList(),
+    null => const [],
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +146,7 @@ class DeskPlannerGrid extends StatelessWidget {
                               column: column,
                               height: height,
                               otherName: otherName,
+                              held: _heldOn(day, axes[i], column, height),
                             ),
                         ],
                       ),
@@ -274,6 +295,7 @@ class _Day extends StatelessWidget {
     required this.height,
     required this.otherName,
     this.booked = const [],
+    this.held = const [],
   });
 
   final DateTime day;
@@ -286,6 +308,9 @@ class _Day extends StatelessWidget {
   final double height;
   final String Function(PlannedSession session) otherName;
   final List<RoomBookedSpan> booked;
+
+  /// The blocks of the rooms held that day.
+  final List<Widget> held;
 
   /// The column and the instant a point of this day falls on, on the quarter hour.
   (PlanColumn, DateTime)? _at(Offset local) {
@@ -346,6 +371,7 @@ class _Day extends StatelessWidget {
               ),
             ),
           ..._bookedBlocks(theme, format, l10n.sessionPlannerRoomBooked),
+          ...held,
           for (final s in sessions)
             if (columns.indexWhere((c) => c.id == planColumnIdOf(source, s)) case final at when at >= 0)
               Positioned(

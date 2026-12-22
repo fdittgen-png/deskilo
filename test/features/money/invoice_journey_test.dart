@@ -101,6 +101,7 @@ InvoiceJourney _journey(
   List<WorkspaceEvent> events = const [],
   DateTime? now,
   String replacedBy = '',
+  bool memberHasLogin = true,
 }) =>
     InvoiceJourney.of(
       invoice: invoice,
@@ -108,7 +109,7 @@ InvoiceJourney _journey(
       reminder: reminder,
       rules: _rules,
       at: (now: now ?? kTestNow, today: _day(now ?? kTestNow)),
-      facts: journeyFactsOf(invoice, match, events),
+      facts: journeyFactsOf(invoice, match, events, memberHasLogin: memberHasLogin),
       replacedByNumber: replacedBy,
     );
 
@@ -164,6 +165,19 @@ void main() {
       expect(j.move, InvoiceMove.memberConfirmsPayment);
       expect(j.move.who, InvoiceMover.member);
       expect(j.facts.recordedForMemberCents, 25000);
+    });
+
+    test('one recorded for a customer without a login waits for the validators', () {
+      final j = _journey(
+        _invoice(),
+        memberHasLogin: false,
+        events: [
+          _payment(id: 'e1', status: EventStatus.pending, actor: 'admin-2'),
+        ],
+      );
+      expect(j.move, InvoiceMove.validatorsConfirmPayment);
+      expect(j.move.who, InvoiceMover.validators);
+      expect(j.steps[InvoiceStep.confirmation], InvoiceStepState.current);
     });
 
     test('a CONFIRMED payment booked after issue waits for its match', () {

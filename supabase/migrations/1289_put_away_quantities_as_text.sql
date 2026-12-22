@@ -336,4 +336,4 @@ end;
 $function$;
 revoke execute on function public.stock_put_away_apply(uuid, uuid, uuid, uuid, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1287);
+select public.set_deskilo_schema_version(1289);

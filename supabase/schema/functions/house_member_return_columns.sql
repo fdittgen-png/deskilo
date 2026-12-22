@@ -17,5 +17,6 @@ AS $function$
                      "plan_id", "subscription_pct", "overage_policy", "is_kiosk",
                      "max_active_reservations", "max_simultaneous_reservations",
                      "can_reserve_level", "payment_terms", "home_site_id",
-                     "vat_treatment", "vat_exemption_reason", "payment_term_profile_id", "one_time"]}'::jsonb
+                     "vat_treatment", "vat_exemption_reason", "payment_term_profile_id", "one_time",
+                     "customer_group_id"]}'::jsonb
 $function$

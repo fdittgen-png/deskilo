@@ -8,10 +8,12 @@
 // #4623 SO2 -- each space's orders and quotes know each other: an order is made
 // from an accepted quote, and the quote names its order. Atelier Lumi's quote
 // for twenty aprons, accepted last week, became the order confirmed that day.
-// #4623 SO5 -- the Demo delivers from orders too: the telephone order's six
-// mugs leave the store on the Thursday of its week (seedDemoOrderDelivery).
+// #4623 SO5 -- the Demo delivers from orders too: four of the telephone
+// order's six mugs leave the store on the Thursday of its week, two are left
+// to deliver (seedDemoOrderDelivery).
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
+import 'data/demo_orders_domain.dart' show SalesPolicyScope;
 import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
 import 'data/fake_customer_order_story.dart' show DemoOrderActor;
 import 'data/fake_customer_orders.dart';
@@ -43,14 +45,20 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         // a customer met once is made, edited and let go among the space's own customers
         ..oneTimeCustomers = fixture.stores.at(key).billingCustomers
         // a new order takes its customer's usual method, as the space's customers keep it
-        ..usualMethodOf = (workspaceId, subjectId) => fixture.stores
+        ..usualMethodOf = ((workspaceId, subjectId) => fixture.stores
             .at(key)
             .billingCustomers
             .of(workspaceId)
             .where((c) => c.subjectId == subjectId)
             .firstOrNull // empty-ok: a customer the space does not keep has no usual method
             ?.paymentMethod
-            ?.wireName;
+            ?.wireName)
+        // what a customer, its group and the space say of partial deliveries, as the space's customers keep it
+        ..partialDeliveryOf = ((workspaceId, subjectId) => fixture.stores
+            .at(key)
+            .billingCustomers
+            .policies
+            .holds(workspaceId, SalesPolicyScope.customer, subjectId));
       quotes.orderOf = orders.orderOfQuote;
       if (key != DemoSpaceKey.home) return orders;
       final today = DateTime(now.year, now.month, now.day);
@@ -90,8 +98,9 @@ DateTime _mondayOf(DateTime now) {
   return addCalendarDays(today, 1 - today.weekday);
 }
 
-/// #4623 SO5 -- the deliveries of [key]'s space deliver from its orders; in the reference space the telephone order's
-/// goods leave the store on the Thursday of its week (today, when Thursday is still to come).
+/// #4623 SO5 -- the deliveries of [key]'s space deliver from its orders; in the reference space a part of the
+/// telephone order's mugs leaves the store on the Thursday of its week (today, when Thursday is still to come); the rest
+/// is left to deliver.
 Future<void> seedDemoOrderDelivery(
   DemoFixture fixture,
   DemoSpaceKey key,
@@ -99,23 +108,30 @@ Future<void> seedDemoOrderDelivery(
   DemoInvoiceGoods goods,
 ) async {
   final orders = demoCustomerOrders(fixture, key);
-  final port = demoGoodsDeliveryOf(money, () => goods, money.clock)..orderLines = orders.linesInForce;
+  final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
+    ..orderLines = orders.linesInForce
+    ..orderDelivery = orders.deliveryOf;
+  orders.deliveredOf = port.takenOf;
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
-  for (final order in (await orders.orders(key.id)).orders) {
+  // the rows themselves: the first read of the deliveries may still seed after its screen closed
+  for (final order in orders.owing(key.id).toList()) {
     // the telephone order: confirmed, taken without a quote, with goods
-    if (order.status.name != 'confirmed' || order.originQuoteId != null) continue;
+    if (order.status.name != 'confirmed' || order.quoteId != null) continue;
     if (!orders.linesInForce(key.id, order.id).any((l) => l.supply == 'goods')) continue;
     await port.deliverOrderGoods(key.id, order.id,
+        quantities: {DemoNames.of(DemoName.mugs): _mugsDelivered},
         requestId: 'demo-seed-order-delivery-${order.id}', at: thursday.isAfter(now) ? now : thursday);
-    orders.markDelivered(order.id); // all of its goods left
   }
 }
 
+/// How many of the telephone order's six mugs left the store.
+const _mugsDelivered = '4';
+
 /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
 /// [monday], confirmed, wanted three days later and promised to ship the day
-/// before -- aprons, and six mugs from the store (#4623: delivered on the
+/// before -- aprons, and six mugs from the store (four of them delivered on the
 /// Thursday); and the draft of another
 /// for Hanna Weiss, taken [today].
 void _seedTelephoneOrders(

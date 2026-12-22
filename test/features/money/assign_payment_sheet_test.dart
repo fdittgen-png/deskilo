@@ -283,7 +283,9 @@ void main() {
       'oldest first, the last one a part, with the note ready', (tester) async {
     await open(tester);
     expect(find.text('Anna Alder'), findsOneWidget);
-    expect(find.textContaining('Received'), findsOneWidget);
+    expect(find.text('Allocate existing payment'), findsOneWidget, reason: 'nothing new is recorded here');
+    expect(find.textContaining('Received on'), findsOneWidget);
+    expect(find.textContaining('Received'), findsNWidgets(2), reason: 'the amount and the day');
     expect(_text(tester, 'older'), '50');
     expect(_text(tester, 'newer'), '70', reason: '120.00 minus 50.00');
     expect(

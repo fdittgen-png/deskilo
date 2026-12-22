@@ -10,9 +10,10 @@
 -- cancelling are refused while people are booked, and too late for the practitioner. The same request id answers again.
 -- Nobody writes the table directly; whoever may only see the room reads that it is taken, not for whom. An assistant is
 -- refused the commands and reserves for its person through reserve_room, once the person confirmed it. With the feature
--- off nobody reserves, and what is reserved still holds and can be cancelled. Rolled back.
+-- off nobody reserves, and what is reserved still holds and can be cancelled. For a time asked about, each room says
+-- whether it is free, or why not in the words a reservation would meet. Rolled back.
 begin;
-select plan(132);
+select plan(144);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -468,6 +469,43 @@ select is((select count(*)::int from pg_proc p cross join unnest(array['anon', '
                                 'session_room_reservation_of', 'mcp_op_reserve_room', 'mcp_target_reserve_room')), 0,
   'no client calls what the commands are made of');
 
+-- ── which rooms are free at a time ────────────────────────────────────────────────────────────────────────────────
+-- what person [p_user] is told of each room, in the order it is listed: free, waits, or the reason and who holds it
+create function pg_temp.check_at(p_user int, p_purpose text, p_day int, p_from text, p_to text, p_moving int default null)
+returns text language sql as $f$
+  select pg_temp.run_as(p_user, format($q$select string_agg(split_part(c ->> 'name', ' ', 1) || ' ' || case
+             when (c ->> 'waits')::boolean then 'waits' when (c ->> 'free')::boolean then 'free'
+             else concat_ws(' ', c #>> '{refusal,reason}', c #>> '{refusal,by}', c #>> '{refusal,from}') end, ', ' order by o)
+    from jsonb_array_elements(public.session_room_reserve_check_v1(%L, %L, %L, %L, %L)) with ordinality t(c, o)$q$,
+    pg_temp.u(101), p_purpose, pg_temp.at(p_day, p_from), pg_temp.at(p_day, p_to),
+    case when p_moving is null then null else pg_temp.rid(p_moving) end))
+$f$;
+do $$ begin
+  perform pg_temp.reserve(2, 9301, 401, 'business', 28, '09:00', '12:00');
+  perform pg_temp.reserve(1, 9302, 403, 'not_bookable', 28, '09:00', '10:00');
+  perform pg_temp.reserve(2, 9303, 403, 'own_work', 28, '14:00', '15:00');
+  perform pg_temp.session(760, 502, 402, 28, '10:00', '11:00');
+end $$;
+select is(pg_temp.check_at(2, 'business', 28, '09:30', '10:30'),
+  'Quiet room_taken reservation 09:00, Studio room_taken class 10:00, Treatment room_taken reservation 09:00',
+  'each room says what holds it then, and from when; a room not in use is not listed');
+select is(pg_temp.check_at(2, 'own_work', 28, '12:00', '13:00'), 'Quiet waits, Studio own_work_closed, Treatment free',
+  'for his own work Emil reads a free room, one that waits for an approval, and one not open to it');
+select is(pg_temp.check_at(1, 'own_work', 28, '12:00', '13:00'), 'Quiet free, Studio free, Treatment free',
+  'whoever manages the services is not bound by the rules');
+select is(pg_temp.check_at(2, 'own_work', 28, '06:00', '07:00'), 'Quiet hours 08:00, Studio own_work_closed, Treatment hours 08:00',
+  'a time outside the hours names them');
+select is(pg_temp.check_at(2, null, 28, '10:00', '11:30', 9301), 'Quiet free, Studio room_taken class 10:00, Treatment free',
+  'a reservation that moves does not stand in its own way');
+select is(pg_temp.check_at(1, null, 28, '14:30', '15:30', 9303), 'Quiet waits, Studio waits, Treatment waits',
+  'a request a manager moves still waits for somebody else');
+select is(pg_temp.check_at(3, null, 28, '10:00', '11:30', 9301), 'ERR DKO17 {"reason": "unknown"}', 'nobody asks about another''s reservation');
+select is(pg_temp.check_at(2, 'not_bookable', 28, '12:00', '13:00') || '/' || pg_temp.check_at(4, 'business', 28, '12:00', '13:00'),
+  'ERR DKO17 {"reason": "purpose"}/ERR DKO17 {"reason": "not_own"}',
+  'a block is asked for by whoever manages the services, and a reservation by a practitioner');
+select is(pg_temp.check_at(2, 'business', 28, '13:00', '12:00'), 'ERR DKO17 {"reason": "times"}', 'a time that ends before it starts is refused');
+select is(pg_temp.check_at(5, 'business', 28, '12:00', '13:00'), 'ERR DKN01', 'a stranger is told nothing');
+
 -- ── the assistant ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- Emil and Carl each connected an assistant that may reserve a room
 insert into auth.identities (id, provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -526,6 +564,7 @@ select is(pg_temp.ask(4, 9206, 'Treatment room', 'own_work', 26, '10:00', '11:00
 -- ── the feature and the right taken away ──────────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"sessionRoomReservations": false}' where id = pg_temp.u(101);
 select is(pg_temp.reserve(2, 9080, 401, 'business', 21, '09:00', '10:00'), 'ERR DKN01', 'with the feature off nobody reserves');
+select is(pg_temp.check_at(1, 'business', 28, '12:00', '13:00'), 'ERR DKN01', 'nor asks which rooms are free');
 select is(pg_temp.session(720, 502, 402, 11, '13:00', '14:00'), 'DKO15 room_reserved', 'what is reserved still holds its room');
 select is(pg_temp.f(pg_temp.cancel(1, 9081, 9047), 'state'), 'cancelled', 'and can still be cancelled');
 update public.workspaces set feature_flags = feature_flags || '{"sessionRoomReservations": true}',
@@ -535,6 +574,14 @@ select is(pg_temp.reserve(2, 9082, 401, 'business', 21, '09:00', '10:00'), 'ERR 
 select is(pg_temp.move(2, 9083, 9130, 8, '15:00', '16:00') || '/' || pg_temp.f(pg_temp.cancel(2, 9084, 9062), 'state'), 'ERR DKN01/cancelled',
   'nor moves one, but gives his own up');
 select is(pg_temp.ask(2, 9207, 'Treatment room', 'own_work', 27, '10:00', '11:00'), 'denied:not_exposed', 'and his assistant puts nothing to him');
+
+-- ── a room given its place while it is reserved ───────────────────────────────────────────────────────────────────
+insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at)
+values (pg_temp.u(101), pg_temp.u(204), pg_temp.u(602), pg_temp.at(28, '14:30'), pg_temp.at(28, '16:00'));
+update public.session_rooms set place_kind = 'level', place_id = pg_temp.u(601) where id = pg_temp.u(403);
+select is(pg_temp.run_as(1, format('select string_agg(concat_ws(%L, c ->> %L, c ->> %L, coalesce(c ->> %L, %L), to_char((c ->> %L)::timestamptz at time zone %L, %L)), %L) from jsonb_array_elements(public.session_room_place_clashes_v1(%L, %L)) c',
+            '|', 'place', 'class', 'session_id', 'none', 'class_starts_at', 'Europe/Paris', 'HH24:MI', ',', pg_temp.u(101), pg_temp.u(403))),
+  'Studio A||none|14:00', 'the booking that meets a reservation of the room is listed, with no class to name');
 
 select * from finish();
 rollback;
