@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../../instance/national_channels.dart';
 import '../demo_money.dart';
 
 /// #2591 — the demo's e-invoice transmission and its channel credentials,
@@ -167,6 +168,12 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   /// #3883 — offered where the configured channel is the SdI, the one whose
   /// verdict opens an issuing gate; the demo's test awaits until a test
   /// settles it.
+  /// What the demo server says of the business's issuers; a test sets it.
+  List<NationalChannelIssuer> nationalChannels = const [];
+
+  @override
+  Future<List<NationalChannelIssuer>> fetchNationalChannels(String workspaceId) async => nationalChannels;
+
   @override
   Future<EInvoiceTestState> fetchEInvoiceTest(String workspaceId) async =>
       _m.einvoiceGateway.provider == EInvoiceProvider.itSdi

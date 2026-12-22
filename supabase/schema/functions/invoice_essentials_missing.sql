@@ -143,7 +143,7 @@ begin
   -- and Romania (e-Factura). Dart twin: `nationalChannelRequired`.
   if not coalesce((v_gate ->> 'supported')::boolean, false)
      or (coalesce((v_gate ->> 'national_channel_required')::boolean, false)
-         and not public.national_channel_accepted(p_workspace_id, v_cc)) then
+         and not public.national_channel_issuing_open(p_workspace_id, v_cc, v_seller ->> 'vat_id', v_seller ->> 'legal_id')) then
     v_missing := array_append(v_missing, 'seller_country_unsupported'::text);
   end if;
   -- #2363 — a site where the State's VAT does not apply (the Canary Islands'
