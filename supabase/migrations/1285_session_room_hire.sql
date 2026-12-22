@@ -1364,6 +1364,8 @@ begin
        and x.occupied && tstzrange(p_from, p_to, '[)')), '[]'::jsonb);
 end;
 $function$;
+revoke execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) from public, anon;
+grant execute on function public.session_room_reservations_v1(uuid, timestamptz, timestamptz) to authenticated;
 
 -- ── 9. the exports ──────────────────────────────────────────────────────────────────────────────────────────────────
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
@@ -1382,4 +1384,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1283);
+select public.set_deskilo_schema_version(1285);
