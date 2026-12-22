@@ -85,8 +85,7 @@ class OrderPrint {
           currency: revision.currency ?? letterhead.currency,
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
-        issuedBy: letterhead.name,
-        kind: orderDocumentKind(l10n, order.type),
+        head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
         letterhead: {
           'workspace': letterhead.name,
           'workspace_address': letterhead.address,

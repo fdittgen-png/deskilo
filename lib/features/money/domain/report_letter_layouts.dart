@@ -11,8 +11,8 @@ import 'package:deskilo_document_model/paper.dart';
 
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
-import 'order_report.dart' show orderHeading;
 import 'report_kind.dart';
+import 'report_order_heading.dart';
 import 'report_till_layouts.dart';
 
 /// The words a default layout needs, in the reader's language.

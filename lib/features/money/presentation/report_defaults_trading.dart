@@ -10,8 +10,8 @@ import 'package:meta/meta.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
-import '../domain/order_report.dart' show orderHeading;
 import '../domain/report_kind.dart';
+import '../domain/report_order_heading.dart';
 import 'report_defaults_stock_expiry.dart';
 import 'report_defaults_till.dart';
 

@@ -8,9 +8,9 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/vat/tax_reference_active.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
-import '../domain/order_report.dart' show orderHeading;
 import '../domain/report_kind.dart';
 import '../domain/report_letter_layouts.dart';
+import '../domain/report_order_heading.dart';
 import 'report_defaults.dart';
 import 'report_kind_labels.dart';
 

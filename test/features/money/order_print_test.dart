@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
+import 'package:deskilo/features/money/domain/report_order_heading.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
 import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
@@ -325,7 +326,7 @@ void main() {
         order.current!,
         customer: (name: 'Atelier Lumi', address: '3 rue des Arts'),
         format: formats(),
-        issuedBy: 'Atelier du Marché',
+        head: (kind: 'Order confirmation', issuedBy: 'Atelier du Marché'),
       );
       expect(data['number'], 'ORD-2026-0007');
       expect(data['ordered'], '16/11/2026');
@@ -345,7 +346,7 @@ void main() {
         order.current!,
         customer: (name: '', address: ''),
         format: formats(),
-        issuedBy: '',
+        head: (kind: '', issuedBy: ''),
       );
       expect(data['wanted'], '');
     });
@@ -358,8 +359,7 @@ void main() {
         order.current!,
         customer: (name: 'Atelier Lumi', address: '3 rue des Arts'),
         format: quoteFormatsFor(language: l10n.localeName, formatLocale: l10n.localeName, currency: 'EUR'),
-        issuedBy: 'Camille',
-        kind: orderDocumentKind(l10n, order.type),
+        head: (kind: orderDocumentKind(l10n, order.type), issuedBy: 'Camille'),
         letterhead: const {'workspace': 'Atelier du Marché', 'workspace_address': '4 avenue de Castelnau'},
       );
     }
