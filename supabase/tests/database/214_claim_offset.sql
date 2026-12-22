@@ -79,6 +79,9 @@ select set_config('t.a', public.create_workspace('Reimburse A', 'FR', 'EUR', 'Eu
 select pg_temp.act_as(pg_temp.u(5));
 select set_config('t.b', public.create_workspace('Reimburse B', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 reset role;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
        || '{"services": true, "supplyExpenses": true, "purchases": true, "invoicing": true,

@@ -58,6 +58,9 @@ begin
           '{"moneyTab": true, "invoicing": true, "numberSequences": true}'::jsonb,
           '1 rue du Pilote', 'Pézenas', '34120', 'exempt')
   returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at, customer_capacity)
   values (ws, u_o, true, true, 'active', '2026-01-01', 'consumer'),
          (ws, u_m, false, false, 'active', '2026-01-01', 'consumer');

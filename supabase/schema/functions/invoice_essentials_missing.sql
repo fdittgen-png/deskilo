@@ -56,6 +56,13 @@ begin
     v_missing := v_missing || public.invoice_region_missing(v_seller, v_buyer, v_country);
     return v_missing;
   end if;
+  -- The first invoice is the last moment to ask how the business stands towards VAT: every document keeps the answer.
+  -- A business that has issued before is not stopped; a seller under a sales tax has no such question and left above.
+  if exists (select 1 from public.workspaces w
+              where w.id = p_workspace_id and w.vat_regime_confirmed_at is null)
+     and not exists (select 1 from public.invoices i where i.workspace_id = p_workspace_id) then
+    v_missing := array_append(v_missing, 'seller_regime_unconfirmed'::text);
+  end if;
   -- #2359/#2363 — up to the `simplified_invoice` threshold of the seller's
   -- country (VAT Notice 700 §16.4, RD 1619/2012 art. 4), VAT included, a less
   -- detailed invoice is enough, and it names no customer.

@@ -22,6 +22,9 @@ begin
    values ('Dated 5114 ' || tag, 'CA', 'CAD', 'America/Toronto', uo, '100 Main St', 'Montreal', 'H2X 1Y4',
            'vat_registered', '123456789 RT0001', '1234567890 TQ0001', '{"invoicing":true}', '{"subdivision": "ON"}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2020-01-01');
   insert into public.vat_rates(workspace_id,label,percent,is_default,valid_from) values (ws,'GST+QST',14.975,true,'2000-01-01');
   perform set_config('request.jwt.claims', json_build_object('sub',uo,'role','authenticated')::text, true);

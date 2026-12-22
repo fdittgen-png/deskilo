@@ -46,6 +46,9 @@ begin
    values ('Receipt batch 2585','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120',
            'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true,"invoiceSettlement":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01');
   insert into public.members(workspace_id,user_id,subscription_pct,joined_at,customer_capacity)
    values (ws,um,1,'2026-01-01','consumer') returning id into mm;
@@ -64,6 +67,9 @@ begin
   -- A stranger owns another workspace.
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,feature_flags)
    values ('Stranger batch 2585','FR','EUR','Europe/Paris',us,'{"invoicing":true}');
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where vat_regime_confirmed_at is null;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at)
    select id,us,true,true,'2026-01-01' from public.workspaces where name = 'Stranger batch 2585';
   perform set_config('deskilo.r.ws', ws::text, false);
