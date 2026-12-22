@@ -267,8 +267,8 @@ void main() {
 
   testWidgets('a gap of the business is said once, with one Fix, and the bar '
       'waits', (tester) async {
-    repo.missing['anna'] = ['seller_address'];
-    repo.missing['ben'] = ['seller_address'];
+    repo.missing['anna'] = ['seller_region'];
+    repo.missing['ben'] = ['seller_region'];
     await pump(tester);
     expect(_key('invoice-month-business-notice'), findsOneWidget);
     expect(_key('invoice-month-business-fix'), findsOneWidget);
@@ -283,6 +283,25 @@ void main() {
     expect(_key('invoice-month-business-notice'), findsNothing);
     final again = tester.widget<FilledButton>(find.descendant(of: _key('invoice-month-issue'), matching: find.byType(FilledButton)));
     expect(again.onPressed, isNotNull);
+  });
+
+  testWidgets("the business's address is entered in the short sheet, over the flow", (tester) async {
+    repo.missing['anna'] = ['seller_address'];
+    repo.missing['ben'] = ['seller_address'];
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegimeConfirmedAt: DateTime.utc(2026));
+    await pump(tester, workspace: workspace);
+    await tester.tap(_key('invoice-month-business-fix'));
+    await _settle(tester);
+    await tester.enterText(_key('legal-identity-street'), '4 rue des Lilas');
+    await tester.enterText(_key('legal-identity-postal-code'), '34120');
+    await tester.enterText(_key('legal-identity-city'), 'Pézenas');
+    repo.missing.clear();
+    await tester.tap(_key('seller-facts-save'));
+    await _settle(tester);
+    expect(workspace.workspaces.first.city, 'Pézenas');
+    expect(fixedBusiness, 0, reason: 'nobody was sent to another page');
+    expect(_key('invoice-month-business-notice'), findsNothing);
   });
 
   testWidgets('#4948 a readiness read that fails leaves the row out until it '
@@ -373,8 +392,8 @@ void main() {
   testWidgets('a business Fix reads everyone again and undoes no untick', (
     tester,
   ) async {
-    repo.missing['anna'] = ['seller_address'];
-    repo.missing['ben'] = ['seller_address'];
+    repo.missing['anna'] = ['seller_region'];
+    repo.missing['ben'] = ['seller_region'];
     await pump(tester);
     await tester.tap(_key('invoice-month-select-ben'));
     await _settle(tester);
@@ -427,7 +446,7 @@ void main() {
         busy: false,
         onRetry: () {},
         onFixCustomer: (_) async {},
-        onFixBusiness: () async {},
+        onFixBusiness: (_) async {},
       ),
       size: const Size(390, 844),
       overrides: standardTestOverrides(money: repo),

@@ -10,8 +10,11 @@ import 'vatex_codes.dart';
 ///  * [notSubject] → category `O`. BR-O-02 FORBIDS a seller VAT or tax
 ///    registration identifier; BR-CO-26 still needs an identifier, so the
 ///    legal registration number (BT-30) carries it.
-///  * [exempt] → category `E`. BR-E-02 REQUIRES a seller VAT (or tax
-///    registration) identifier and BR-E-10 an exemption reason.
+///  * [exempt] → category `E`. BR-E-02 REQUIRES a seller VAT identifier
+///    (BT-31), a tax registration identifier (BT-32) or the VAT number of a
+///    tax representative (BT-63), and BR-E-10 an exemption reason. A small
+///    business that was given no VAT number states its registration number as
+///    BT-32.
 ///  * [vatRegistered] → category `S`. BR-S-02 REQUIRES a seller VAT
 ///    identifier and BR-S-05 the rate on every position, which is what the
 ///    workspace's VAT rates (0072) supply. An invoice issued before any
@@ -67,10 +70,13 @@ extension VatRegimeRules on VatRegime {
         VatRegime.vatRegistered => '',
       };
 
-  /// Whether a seller VAT / tax registration identifier is REQUIRED
-  /// (category E per BR-E-02, category S per BR-S-02) — or forbidden
-  /// (category O, BR-O-02).
-  bool get requiresVatId => this != VatRegime.notSubject;
+  /// Whether the seller must state its own VAT number: it charges VAT, so it
+  /// was given one (category S, BR-S-02).
+  bool get requiresVatId => this == VatRegime.vatRegistered;
+
+  /// Whether the registration number may stand in for a VAT number the seller
+  /// was never given (category E, BR-E-02 accepts BT-32 in place of BT-31).
+  bool get acceptsTaxRegistration => this == VatRegime.exempt;
 
   /// Category O must not carry one.
   bool get forbidsVatId => this == VatRegime.notSubject;

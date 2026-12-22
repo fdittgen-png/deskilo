@@ -6009,32 +6009,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. Segue {module} e la sua accettazione è registrata.",
+  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. La sua accettazione da parte dell'amministrazione è registrata.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a {module}. Controlli il file prima di presentarlo.",
+  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. Segue {module}; è testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
   "@coverageVatFilingUnavailable": {
@@ -12918,7 +12903,7 @@
   "invoiceGapMissingSellerCity": "la città dell'indirizzo dello spazio",
   "invoiceGapMissingSellerCountry": "Manca il paese dello spazio.",
   "invoiceGapMissingSellerPostalCode": "il codice postale dell'indirizzo dello spazio",
-  "invoiceGapMissingVatId": "Manca la partita IVA — un venditore esente deve indicarla.",
+  "invoiceGapMissingVatId": "Manca la partita IVA — un'azienda che applica l'IVA deve indicarla.",
   "invoiceGapNoChargeLines": "Questa fattura non ha righe di addebito — il mese era interamente coperto dai pagamenti, quindi non c’è nulla da trasmettere.",
   "invoiceGapPublicSectorRefs": "Destinata a una piattaforma pubblica senza numero di impegno né codice servizio — Chorus Pro rifiuta la maggior parte dei depositi senza uno dei due.",
   "@invoiceGapPublicSectorRefs": {
@@ -13266,6 +13251,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: una di tre risposte da scegliere",
   "invoiceMissingSellerRegion": "La regione dell'indirizzo dell'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell'identità legale, in «Indirizzo di fatturazione elettronica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -15701,7 +15687,7 @@
   "ledgerCategoryExpense": "Rimborso spesa",
   "ledgerCategoryOverage": "Eccedenza",
   "ledgerCategorySubscription": "Abbonamento",
-  "legalIdentityAssociationRegime": "Un'associazione senza attività commerciale non è soggetta a IVA: scelga «Fuori campo IVA», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l'associazione.",
+  "legalIdentityAssociationRegime": "Un'associazione senza attività commerciale non è soggetta a IVA: scelga «La nostra attività è fuori campo IVA (associazione, ente pubblico)», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l'associazione.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15709,12 +15695,9 @@
   "legalIdentityExemptionReason": "Motivo del mancato addebito dell'IVA",
   "legalIdentityIntro": "Ciò che una fattura elettronica EN 16931 deve dichiarare su di Lei. Le fatture già emesse conservano l’identità con cui sono state firmate.",
   "legalIdentityLegalId": "Numero di registrazione",
+  "legalIdentityLegalIdNamed": "Numero di registrazione dell’impresa ({name})",
   "legalIdentityPostalCode": "Codice postale",
-  "legalIdentityRegime": "Regime IVA",
-  "legalIdentityRegimeExempt": "Esente IVA (regime forfettario)",
-  "legalIdentityRegimeHint": "Il regime decide quale numero richiede la norma: un numero di registrazione fuori campo IVA, una partita IVA se esente.",
   "legalIdentityRegimeNotSubject": "Fuori dal campo di applicazione dell'IVA",
-  "legalIdentityRegimeVatRegistered": "Soggetto IVA (applica IVA)",
   "legalIdentitySaved": "Identità legale salvata.",
   "legalIdentitySubtitle": "Regime IVA, identificativi e le condizioni di pagamento predefinite dello spazio",
   "legalIdentityTitle": "Identità legale e fatturazione elettronica",
@@ -24315,6 +24298,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Scelga una delle tre risposte.",
+  "sellerFactsEnter": "Inserirlo ora",
+  "sellerFactsIntro": "Viene chiesto solo ciò che manca ancora. Salvi e tornerà al Suo documento.",
+  "sellerFactsOwner": "Può inserirlo un proprietario o un’altra persona che può modificare le impostazioni dell’impresa.",
+  "sellerFactsRegistrationIfAny": "Lo lasci vuoto se la Sua organizzazione non ha un numero.",
+  "sellerFactsRequired": "Le Sue fatture devono indicarlo.",
+  "sellerFactsTitle": "Che cosa devono indicare le Sue fatture",
+  "sellerFactsVatIdFormat": "Non sembra una partita IVA: controlli le lettere e le cifre.",
   "seriesBookedCount": "{count, plural, one{1 prenotazione creata} other{{count} prenotazioni create}}",
   "seriesPreviewAllowanceBasis": "Ogni data viene scalata dal pacchetto del proprio mese.",
   "seriesPreviewBookOthers": "{count, plural, one{Prenota l'altra data} other{Prenota le altre {count} date}}",
@@ -33166,6 +33157,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Addebitiamo l’IVA",
+  "vatAnswerOtherText": "Usare un altro testo",
+  "vatAnswerOutside": "La nostra attività è fuori campo IVA (associazione, ente pubblico)",
+  "vatAnswerPrints": "Senza IVA, le Sue fatture riportano: {text}",
+  "vatAnswerQuestion": "Addebita l’IVA?",
+  "vatAnswerSmall": "Siamo sotto il limite delle piccole imprese",
   "vatChangeByLaw": "Modifica per legge",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -33612,6 +33609,15 @@
   },
   "vatRatePercentField": "Aliquota %",
   "vatRateRemoveTooltip": "Rimuovi",
+  "vatRateRowName": "Aliquota IVA {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatesTile": "Aliquote IVA",
   "vatRegimeHint": "Questo spazio non è dichiarato soggetto a IVA, quindi le fatture non la espongono. Si cambia in Identità legale.",
   "vatRegister347Empty": "Nessun cliente ha superato la soglia del modelo 347 nel {year}.",

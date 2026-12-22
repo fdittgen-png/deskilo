@@ -157,6 +157,8 @@ do $$ begin perform pg_temp.features('{"sessionPasses": true}'); end $$;
 update public.workspaces set vat_regime = 'not_subject' where id = pg_temp.u(101);
 select is(pg_temp.prices(3), '701 2000 EUR no VAT, 702 2500 EUR no VAT', 'a business that charges no VAT names none');
 update public.workspaces set vat_regime = 'vat_registered' where id = pg_temp.u(101);
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 update public.vat_rates set is_default = false where workspace_id = pg_temp.u(101);
 select is(pg_temp.prices(3), '701 2000 EUR ?%, 702 2500 EUR 5.5%', 'without any rate the percent is not known, and not said to be zero');
 update public.vat_rates set is_default = true where id = pg_temp.u(601);

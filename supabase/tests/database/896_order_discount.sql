@@ -49,6 +49,9 @@ select pg_temp.u(100 + n), 'Discounted orders ' || n, 'FR', 'EUR', 'Europe/Paris
        '{"moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "salesOrders": true, "services": true, "stockManagement": true, "priceNegotiations": true}',
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas', '{}' from generate_series(1, 2) n;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where vat_regime_confirmed_at is null;
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(100 + n), pg_temp.u(n), true, true, 'active', '2026-01-01' from generate_series(1, 2) n;
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)

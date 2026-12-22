@@ -428,7 +428,7 @@ class _VatDeclarationsScreenState
                 if (watchWorkspaceTaxReference(ref) case final reference?)
                   InlineBanner(
                     key: const ValueKey('vat-decl-basis'),
-                    icon: Icons.event_available_outlined,
+                    icon: Icons.event_available_outlined, severity: InlineBannerSeverity.info,
                     text: _basisNote(l10n, reference),
                   ),
                 VatTaxPointNotice(
@@ -443,7 +443,7 @@ class _VatDeclarationsScreenState
                   VatFilingCoverageNotice(country: workspace.countryCode, reference: reference, day: now.toIso8601String().substring(0, 10)),
                 InlineBanner(
                   key: const ValueKey('vat-decl-period-note'),
-                  icon: Icons.date_range_outlined,
+                  icon: Icons.date_range_outlined, severity: InlineBannerSeverity.info,
                   text: vatWords(l10n).vatDeclPeriodNote(
                       vatDeclarationPeriodName(l10n, filing)),
                 ),

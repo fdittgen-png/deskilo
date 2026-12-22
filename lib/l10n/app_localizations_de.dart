@@ -11358,19 +11358,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt $module, und ihre Annahme ist erfasst.';
-  }
+  String get coverageVatFilingQualified =>
+      'Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu $module. Prüfen Sie die Datei vor der Abgabe.';
-  }
+  String get coverageVatFilingStale =>
+      'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'Datei der Umsatzsteuererklärung: nur getestet. Sie folgt $module; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -23550,7 +23547,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Die Umsatzsteuer-Identifikationsnummer fehlt — ein steuerbefreiter Verkäufer muss sie angeben.';
+      'Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23965,6 +23962,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'Die QST-Registrierungsnummer des Betriebs von Revenu Québec im Format 1234567890 TQ0001 in der rechtlichen Identität (die Rechnung erhebt QST)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -27234,7 +27235,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Nicht steuerbar“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.';
+      'Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.';
 
   @override
   String get legalIdentityCity => 'Stadt';
@@ -27250,26 +27251,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get legalIdentityLegalId => 'Registernummer';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Registernummer des Unternehmens ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Postleitzahl';
-
-  @override
-  String get legalIdentityRegime => 'Steuerregime';
-
-  @override
-  String get legalIdentityRegimeExempt =>
-      'Umsatzsteuerfrei (Kleinunternehmerregelung)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Das Regime entscheidet, welche Nummer die Norm verlangt: eine Registernummer außerhalb der Umsatzsteuer, eine USt-IdNr. bei Steuerbefreiung.';
 
   @override
   String get legalIdentityRegimeNotSubject =>
       'Nicht der Umsatzsteuer unterliegend';
-
-  @override
-  String get legalIdentityRegimeVatRegistered =>
-      'Umsatzsteuerpflichtig (berechnet USt.)';
 
   @override
   String get legalIdentitySaved => 'Rechtliche Identität gespeichert.';
@@ -43276,6 +43267,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Platz $seat heute';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Wählen Sie eine der drei Antworten.';
+
+  @override
+  String get sellerFactsEnter => 'Jetzt eintragen';
+
+  @override
+  String get sellerFactsIntro =>
+      'Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.';
+
+  @override
+  String get sellerFactsRequired => 'Ihre Rechnungen müssen das angeben.';
+
+  @override
+  String get sellerFactsTitle => 'Was Ihre Rechnungen angeben müssen';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.';
 
   @override
   String seriesBookedCount(int count) {
@@ -59936,6 +59955,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatAnnualSummaryTax => 'Steuer';
 
   @override
+  String get vatAnswerCharges => 'Wir berechnen Umsatzsteuer';
+
+  @override
+  String get vatAnswerOtherText => 'Anderen Text verwenden';
+
+  @override
+  String get vatAnswerOutside =>
+      'Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Ohne Umsatzsteuer steht auf Ihren Rechnungen: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Berechnen Sie Umsatzsteuer?';
+
+  @override
+  String get vatAnswerSmall =>
+      'Wir liegen unter der Grenze für Kleinunternehmer';
+
+  @override
   String get vatChangeByLaw => 'Änderung per Gesetz';
 
   @override
@@ -60365,6 +60406,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Entfernen';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Umsatzsteuersatz $name';
+  }
 
   @override
   String get vatRatesTile => 'Steuersätze';

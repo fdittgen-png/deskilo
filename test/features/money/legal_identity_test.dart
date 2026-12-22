@@ -80,15 +80,17 @@ void main() {
   }
 
   testWidgets(
-      'outside the scope of VAT the screen asks for the REGISTRATION '
-      'number, and saving it persists the identity', (tester) async {
-    final workspace = await pumpIdentity(tester);
+      'outside VAT the screen has both numbers, and saving persists the '
+      'identity and the usual rates of the country', (tester) async {
+    final money = DemoMoney()..vatRates = const [];
+    final french = FakeWorkspaceRepository.withWorkspace();
+    french.workspaces[0] = french.workspaces[0].copyWith(countryCode: 'FR');
+    final workspace = await pumpIdentity(tester, workspace: french, money: money);
 
     expect(find.byKey(const ValueKey('legal-identity-legal-id')),
         findsOneWidget);
-    expect(find.byKey(const ValueKey('legal-identity-vat-id')), findsNothing,
-        reason: 'BR-O-02 forbids a tax id in this regime — do not ask '
-            'for one');
+    expect(find.text('Company registration number (SIREN)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('legal-identity-vat-id')), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const ValueKey('legal-identity-legal-id')),
@@ -112,22 +114,30 @@ void main() {
     expect(saved.postalCode, '34120');
     expect(saved.vatRegime, 'not_subject');
     expect(find.text('Legal identity saved.'), findsOneWidget);
+    // a business without VAT still buys with VAT
+    expect(money.vatRates.map((rate) => rate.percent), [20, 10, 5.5, 2.1]);
+    expect(money.vatRates.where((rate) => rate.isDefault).single.percent, 20);
   });
 
   testWidgets(
-      'switching to the exempt regime swaps the field for the VAT number',
+      'a small business prints its legal text, or one of its own',
       (tester) async {
-    final workspace = await pumpIdentity(tester);
+    final french = FakeWorkspaceRepository.withWorkspace();
+    french.workspaces[0] = french.workspaces[0].copyWith(countryCode: 'FR');
+    final workspace = await pumpIdentity(tester, workspace: french);
 
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
+    await tester.tap(find.text('We are below the limit for small businesses').last);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('legal-identity-vat-id')),
         findsOneWidget);
     expect(find.byKey(const ValueKey('legal-identity-legal-id')),
-        findsNothing);
+        findsOneWidget);
+    expect(find.textContaining('art. 293 B du CGI'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('legal-identity-other-text')));
+    await tester.pump();
 
     await tester.enterText(
       find.byKey(const ValueKey('legal-identity-vat-id')),
@@ -147,25 +157,23 @@ void main() {
     expect(saved.taxExemptionReason, 'Franchise en base de TVA');
   });
 
-  // #4656 -- a registration number typed before the regime changed is not sent with the VAT number that replaced it.
-  testWidgets('switching the regime after typing saves only the identifier shown', (tester) async {
+  testWidgets('three changes of the answer about VAT keep both numbers', (tester) async {
     final workspace = await pumpIdentity(tester);
     await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');
-    await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
-    await tester.pump();
-    await tester.pump(_menuAnimation);
-    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
-    await tester.pump();
-    await tester.pump(_menuAnimation);
     await tester.enterText(find.byKey(const ValueKey('legal-identity-vat-id')), 'FR12812345678');
+    for (final answer in const ['vat_registered', 'exempt', 'vat_registered']) {
+      await tester.tap(find.byKey(ValueKey('legal-identity-regime-$answer')));
+      await tester.pump();
+    }
     await reveal(tester, const ValueKey('legal-identity-save'));
     await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
     await tester.pump();
     await tester.pump(_menuAnimation);
 
     final saved = workspace.workspaces.single;
+    expect(saved.vatRegime, 'vat_registered');
     expect(saved.vatId, 'FR12812345678');
-    expect(saved.legalId, isEmpty, reason: 'the hidden registration number is not sent');
+    expect(saved.legalId, '812345678');
   });
 
   // #4656 -- a refused e-invoice address is said where the person is, not only on its field far above.
@@ -190,7 +198,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.tap(find.text('We charge VAT').last);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('legal-identity-vat-warning')),
@@ -210,7 +218,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pump();
     await tester.pump(_menuAnimation);
-    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.tap(find.text('We charge VAT').last);
     await tester.pump();
     await tester.pump(_menuAnimation);
     expect(find.byKey(const ValueKey('legal-identity-vat-warning')), findsOneWidget);
@@ -295,7 +303,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.tap(find.text('We charge VAT').last);
     await tester.pumpAndSettle();
 
     await reveal(tester, const ValueKey('legal-identity-exigibility'));
@@ -326,7 +334,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.tap(find.text('We charge VAT').last);
     await tester.pumpAndSettle();
 
     const field = ValueKey('legal-identity-declaration-period');
@@ -382,7 +390,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
+    await tester.tap(find.text('We are below the limit for small businesses').last);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('legal-identity-association-regime')),
@@ -394,7 +402,7 @@ void main() {
     await pumpIdentity(tester);
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
+    await tester.tap(find.text('We are below the limit for small businesses').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('legal-identity-association-regime')),
         findsNothing);
@@ -422,16 +430,25 @@ void main() {
 
     bool has(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
 
-    testWidgets('a VAT-registered business is not asked why no VAT is charged; an exempt one is', (tester) async {
-      await open(tester);
+    testWidgets('a business that charges VAT is not asked why it charges none; another reads its legal text', (tester) async {
+      await open(tester, reason: 'Article 261 du CGI');
       expect(has('legal-identity-reason'), isFalse);
+      expect(has('legal-identity-legal-text'), isFalse);
       await open(tester, regime: 'exempt');
+      expect(has('legal-identity-legal-text'), isTrue);
+      expect(has('legal-identity-reason'), isFalse);
+      await open(tester, regime: 'exempt', reason: 'Article 261 du CGI');
       expect(has('legal-identity-reason'), isTrue);
     });
 
-    testWidgets('a reason stored before still shows for a VAT-registered business', (tester) async {
-      await open(tester, reason: 'Article 293 B du CGI');
-      expect(has('legal-identity-reason'), isTrue);
+    testWidgets('the answer "We charge VAT" clears a stored reason', (tester) async {
+      await open(tester, regime: 'exempt', reason: 'Article 261 du CGI');
+      await tester.tap(find.byKey(const ValueKey('legal-identity-regime-vat_registered')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('legal-identity-regime-exempt')));
+      await tester.pump();
+      expect(has('legal-identity-reason'), isFalse);
+      expect(has('legal-identity-legal-text'), isTrue);
     });
 
     testWidgets('a German business does not see the French payment lines; a French one does', (tester) async {

@@ -36,32 +36,17 @@
       }
     }
   },
-  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. Segue {module}; è testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. Segue {module} e la sua accettazione è registrata.",
+  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. La sua accettazione da parte dell'amministrazione è registrata.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a {module}. Controlli il file prima di presentarlo.",
+  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
   "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
   "@coverageVatFilingCatalogueOnly": {

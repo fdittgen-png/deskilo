@@ -2,6 +2,15 @@
   "@@locale": "de",
   "vatTitle": "Mehrwertsteuer",
   "vatIntro": "Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.",
+  "vatRateRowName": "Umsatzsteuersatz {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRegimeHint": "Dieser Space ist nicht als umsatzsteuerpflichtig deklariert, Rechnungen weisen daher keine Steuer aus. Das ändert sich unter Rechtliche Identität.",
   "vatEmpty": "Noch kein Satz — Rechnungen weisen keine Mehrwertsteuer aus.",
   "vatSeed": "Übliche Sätze übernehmen",

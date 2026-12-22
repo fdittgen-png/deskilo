@@ -10,6 +10,7 @@ import 'invoice_line_snapshot.dart';
 import 'invoice_maturity.dart';
 import 'line_track.dart';
 import 'match_resolution.dart';
+import 'tax_representative.dart';
 import 'vat_rate.dart';
 
 part 'invoice.freezed.dart';
@@ -211,6 +212,9 @@ sealed class InvoiceParty with _$InvoiceParty {
     /// #2358 — BT-39 / BT-54, the country subdivision: the ISO 3166-2
     /// county a CIUS-RO address must name ('RO-B'), the Italian province.
     @Default('') String subdivision,
+
+    /// BG-11 — who answers for the seller's VAT abroad; null: nobody.
+    TaxRepresentative? taxRepresentative,
   }) = _InvoiceParty;
 
   /// Reads one party out of the invoice's `parties` jsonb. Named away
@@ -239,6 +243,7 @@ sealed class InvoiceParty with _$InvoiceParty {
     endpointId: JsonReader.of(json).stringOr('endpoint_id'),
     endpointScheme: JsonReader.of(json).stringOr('endpoint_scheme'),
     subdivision: JsonReader.of(json).stringOr('subdivision'),
+    taxRepresentative: taxRepresentativeFromSnapshot(JsonReader.of(json).objectOrNull('tax_representative')),
   );
 }
 
@@ -466,7 +471,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     source: row['source'] as String? ?? 'monthly',
     creditOfInvoiceId: row['credit_of_invoice_id'] as String?,
     detailed: row['details'] != null,
-    detailLedger: _detailLedgerOf(row),
+    detailLedger: invoiceDetailLedgerOf(row),
     vatTotals: [
       for (final total in (row['vat_totals'] as List? ?? const []))
         InvoiceVatTotal.fromJson(total as Map),
@@ -508,9 +513,3 @@ List<InvoiceVatTotal> vatBreakdownOf(
         for (final l in invoice.lines)
           (amountCents: l.amountCents, vatPercent: l.vatPercent),
       ], zeroCategory: zeroCategory, reference: reference);
-
-List<InvoiceDetailEntry> _detailLedgerOf(Map<String, Object?> row) => [
-  for (final entry
-      in ((row['details'] as Map?)?['ledger'] as List? ?? const []))
-    invoiceDetailFromSnapshot(entry as Map),
-];

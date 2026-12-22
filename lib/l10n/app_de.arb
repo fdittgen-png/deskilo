@@ -6009,32 +6009,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt {module}, und ihre Annahme ist erfasst.",
+  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu {module}. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie folgt {module}; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für {country}, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.",
   "@coverageVatFilingUnavailable": {
@@ -12918,7 +12903,7 @@
   "invoiceGapMissingSellerCity": "die Stadt der Workspace-Adresse",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",
   "invoiceGapMissingSellerPostalCode": "die Postleitzahl der Workspace-Adresse",
-  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — ein steuerbefreiter Verkäufer muss sie angeben.",
+  "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapNoChargeLines": "Diese Rechnung hat keine Belastungsposition — ihr Monat war vollständig durch Zahlungen gedeckt, es gibt nichts zu übermitteln.",
   "invoiceGapPublicSectorRefs": "Für eine öffentliche Plattform bestimmt, ohne Auftragsnummer und ohne Dienststellencode — Chorus Pro lehnt die meisten Einreichungen ohne eines von beiden ab.",
   "@invoiceGapPublicSectorRefs": {
@@ -13266,6 +13251,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten",
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -15701,7 +15687,7 @@
   "ledgerCategoryExpense": "Auslagenerstattung",
   "ledgerCategoryOverage": "Mehrnutzung",
   "ledgerCategorySubscription": "Abo",
-  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Nicht steuerbar“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
+  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -15709,12 +15695,9 @@
   "legalIdentityExemptionReason": "Grund der Steuerbefreiung",
   "legalIdentityIntro": "Was eine EN-16931-E-Rechnung über Sie aussagen muss. Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden.",
   "legalIdentityLegalId": "Registernummer",
+  "legalIdentityLegalIdNamed": "Registernummer des Unternehmens ({name})",
   "legalIdentityPostalCode": "Postleitzahl",
-  "legalIdentityRegime": "Steuerregime",
-  "legalIdentityRegimeExempt": "Umsatzsteuerfrei (Kleinunternehmerregelung)",
-  "legalIdentityRegimeHint": "Das Regime entscheidet, welche Nummer die Norm verlangt: eine Registernummer außerhalb der Umsatzsteuer, eine USt-IdNr. bei Steuerbefreiung.",
   "legalIdentityRegimeNotSubject": "Nicht der Umsatzsteuer unterliegend",
-  "legalIdentityRegimeVatRegistered": "Umsatzsteuerpflichtig (berechnet USt.)",
   "legalIdentitySaved": "Rechtliche Identität gespeichert.",
   "legalIdentitySubtitle": "USt-Regime, Registernummern und die Standard-Zahlungsbedingungen des Space",
   "legalIdentityTitle": "Rechtliche Identität & E-Rechnung",
@@ -24315,6 +24298,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
+  "sellerFactsEnter": "Jetzt eintragen",
+  "sellerFactsIntro": "Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.",
+  "sellerFactsOwner": "Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.",
+  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.",
+  "sellerFactsRequired": "Ihre Rechnungen müssen das angeben.",
+  "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
+  "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
   "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
@@ -33166,6 +33157,12 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "Wir berechnen Umsatzsteuer",
+  "vatAnswerOtherText": "Anderen Text verwenden",
+  "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",
+  "vatAnswerPrints": "Ohne Umsatzsteuer steht auf Ihren Rechnungen: {text}",
+  "vatAnswerQuestion": "Berechnen Sie Umsatzsteuer?",
+  "vatAnswerSmall": "Wir liegen unter der Grenze für Kleinunternehmer",
   "vatChangeByLaw": "Änderung per Gesetz",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -33612,6 +33609,15 @@
   },
   "vatRatePercentField": "Satz %",
   "vatRateRemoveTooltip": "Entfernen",
+  "vatRateRowName": "Umsatzsteuersatz {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatesTile": "Steuersätze",
   "vatRegimeHint": "Dieser Space ist nicht als umsatzsteuerpflichtig deklariert, Rechnungen weisen daher keine Steuer aus. Das ändert sich unter Rechtliche Identität.",
   "vatRegister347Empty": "Kein Kunde hat {year} die Grenze des Modelo 347 überschritten.",
