@@ -11603,6 +11603,19 @@
   "handoffTransfersQuoted": "Der Bericht zitiert die Übertragungsliste des Jahres: {files, plural, one{{files} ausgegebene Datei} other{{files} ausgegebene Dateien}} und {deliveries, plural, one{{deliveries} an eine Verbindung übermitteltes Dokument} other{{deliveries} an eine Verbindung übermittelte Dokumente}}, jeweils mit SHA-256",
   "handoffUnsupportedCurrency": "{number}: für ihre Währung ist keine geprüfte Zahl von Nachkommastellen hinterlegt",
   "handoffVoided": "Storniert",
+  "handoverAddressCustomer": "Eigene Adresse des Kunden",
+  "handoverAddressField": "Lieferadresse",
+  "handoverAddressLine": "Lieferadresse: {address}",
+  "handoverAddressMissing": "Noch keine Lieferadresse. Ein Auftrag wird nur mit einer bestätigt.",
+  "handoverAddressUnsaid": "Ohne Auswahl gilt die Standard-Lieferadresse des Kunden, sonst seine eigene Adresse.",
+  "handoverField": "Wie die Ware übergeben wird",
+  "handoverLine": "Ware: {mode}",
+  "handoverModeAsIs": "Wie sie stehen, an ihrem Ort",
+  "handoverModeCounter": "Übergabe an der Theke",
+  "handoverModeDelivered": "Lieferung an eine Adresse",
+  "handoverModePickup": "Abholung durch den Kunden",
+  "handoverModeUnsaid": "Ohne Auswahl: {mode}",
+  "handoverTaxPlaceWarning": "Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.",
   "heldClassesNone": "In diesem Monat wurde kein Kurs gehalten.",
   "heldClassesTitle": "Für diesen Kunden gehaltene Kurse",
   "heldClassesTotal": "{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}} insgesamt",
@@ -13620,6 +13633,7 @@
   "invoicePdfIssuedByName": "Ausgestellt von {name}",
   "invoicePdfIssuedOn": "Ausgestellt am",
   "invoicePdfIssuedOnDate": "Ausgestellt am {date}",
+  "invoicePdfOnDate": "am {date}",
   "invoicePdfPage": "Seite",
   "invoicePdfPaymentReference": "Zahlungsreferenz",
   "invoicePdfPayments": "Zahlungen",
@@ -18042,6 +18056,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "Die Ware wird geliefert, aber der Auftrag hat keine Lieferadresse. Wählen Sie im Auftrag eine Adresse oder eine andere Übergabe.",
   "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.",
   "orderAdvancePending": "{amount} im Voraus erfasst, wartet auf Bestätigung",
   "orderAdvanceReceived": "{amount} im Voraus erhalten: ein Guthaben auf dem Konto des Kunden",
@@ -25432,6 +25447,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.",
   "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25809,6 +25825,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Übergabe der Ware bei neuen Angeboten und Aufträgen",
   "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
   "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag (%)",
   "@settingLabelSalesMaxOrderDiscount": {
@@ -28309,6 +28326,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Prüfen",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Kosten dieser Waren",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -28349,6 +28370,10 @@
   "stockPutAwayLot": "Chargencode",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "Die Lieferung ist möglicherweise gespeichert. Prüfen Sie die Bestellung, bevor Sie es erneut versuchen.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line}: kein Lagerartikel, bleibt also unzugeordnet. Führen Sie ihn im Katalog auf Lager, um ihn einzulagern.",
   "@stockPutAwayNotStock": {
@@ -33863,6 +33888,7 @@
   "workbookStateUnknown": "nicht lesbar; es wird nichts behauptet",
   "workbookWide": "Catalogs, RolePermissions, Validations und Fields zeigen einen Wert, wo die Vorlage ihn festlegt, sonst seinen Zustand",
   "workspaceAddressLabel": "Adresse des Workspace",
+  "workspaceAddressMissing": "Noch keine Adresse. Der Inhaber trägt sie unter Rechtliche Identität ein.",
   "workspaceCodeCopied": "Kopiert",
   "workspaceCodeCopy": "ID kopieren",
   "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.",

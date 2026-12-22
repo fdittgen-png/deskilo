@@ -46,8 +46,16 @@ begin
           coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes,
           public.document_lines_past_dropped(public.customer_order_lines_from_quote(v_rev), public.workspace_today(p_workspace_id)),
           v_rev.payment_term_profile_id,
-          public.customer_order_header_defaults(p_workspace_id, v_q.subject_member_id)
-            || jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)))
+          -- the quote's way of handing over and its addresses as it holds them; a quote that says no way leaves the
+          -- order a new document, which takes the business's
+          public.document_addresses_set(p_workspace_id, v_q.subject_member_id,
+            public.customer_order_header_defaults(p_workspace_id, v_q.subject_member_id)
+            || case when v_rev.header ? 'delivery_mode'
+                    then jsonb_build_object('delivery_mode', v_rev.header -> 'delivery_mode')
+                    else public.document_handover_defaults(p_workspace_id, 'sales') end
+            || case when v_rev.header ? 'addresses'
+                    then jsonb_build_object('addresses', v_rev.header -> 'addresses') else '{}'::jsonb end
+            || jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id))))
   returning * into v_new;
   insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
   select p_workspace_id, 'order', d.prefix, d.date_part, d.reset

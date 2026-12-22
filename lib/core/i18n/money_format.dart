@@ -107,6 +107,19 @@ class MoneyFormat {
         spaceAlphabetic: spaceAlphabetic,
       );
 
+  /// A MAJOR-unit price of one unit: the currency's own decimals at least, up
+  /// to the six a unit price may be entered with, so 0.0125 never reads 0.01.
+  String formatUnitPrice(num major) {
+    if (_unavailable case final text?) return text;
+    final exact = NumberFormat.currency(
+      locale: _format.locale,
+      name: code,
+      symbol: _format.currencySymbol,
+      decimalDigits: Currencies.minorDigits(code),
+    )..maximumFractionDigits = 6;
+    return _spaced(exact.format(major), exact.currencySymbol, spaceAlphabetic: spaceAlphabetic);
+  }
+
   /// The locale it spells amounts in.
   String get locale => _format.locale;
 

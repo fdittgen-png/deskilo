@@ -12,6 +12,10 @@ begin
   -- An unknown document is refused in the words for another business's.
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to refund' using errcode = 'DKN01'; end if;
+  -- The payout below pays the amount the rule was asked about: nothing moves the invoice or its credit note in between.
+  perform 1 from public.invoices i
+   where i.id in (p_invoice_id, v_inv.credit_of_invoice_id) order by i.id for update;
+  select * into v_inv from public.invoices where id = p_invoice_id;
   v_amount := abs(v_inv.total_cents);
   -- Whoever approves reads what will be paid out, and is not asked about nothing. A cancelled or paid out credit note is
   -- refused by the payout itself, in its own words.

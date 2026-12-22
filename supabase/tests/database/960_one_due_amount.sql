@@ -10,7 +10,7 @@
 -- the balance that is owed: a settled invoice keeps what its payments did not cover beside the credit note that covers it.
 -- A credit note cancelled after the lowered amount was paid leaves the rest to be collected. Rolled back.
 begin;
-select plan(78);
+select plan(82);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -408,6 +408,32 @@ select set_config('t.asked', pg_temp.run_as(pg_temp.u(1), format('select public.
 select is((select e.status || ' ' || (e.payload ->> 'amount_cents') from public.events e
             where e.id = pg_temp.key(current_setting('t.asked'), 'event_id')::uuid),
           'pending 2000', 'whoever approves a payout reads what will be paid back, not the whole credit note');
+-- approves the payout the setting p_asked holds, as the owner: what was paid back on credit note p_n, or the refusal
+create or replace function pg_temp.approve(p_asked text, p_n int) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  begin
+    update public.events set status = 'confirmed', decided_at = now()
+     where id = pg_temp.key(current_setting(p_asked), 'event_id')::uuid;
+    select m.paid_cents::text into v from public.invoice_matches m where m.invoice_id = pg_temp.u(p_n);
+  exception when others then
+    v := 'ERR ' || sqlstate;
+  end;
+  perform set_config('request.jwt.claims', '', true);
+  return coalesce(v, 'nothing');
+end
+$f$;
+update public.invoice_matches set paid_cents = 10000 where invoice_id = pg_temp.u(324);
+select is(pg_temp.says(324, 424),
+          '0 / 3000', 'meanwhile the invoice is paid whole, and 30.00 are to be paid back');
+select is(pg_temp.approve('t.asked', 424),
+          'ERR DK409', 'the approval of 20.00 does not pay out 30.00');
+update public.invoice_matches set paid_cents = 8000 where invoice_id = pg_temp.u(324);
+select is(pg_temp.approve('t.asked', 424),
+          '1000', 'and pays 10.00 when only that is due');
+select is(pg_temp.says(324, 424),
+          '0 / 0', 'which leaves nothing to pay back');
 
 -- ── nobody asks for these figures from outside ──
 select is((select count(*)::int from unnest(array['public.invoice_settled_cents(uuid)', 'public.invoice_still_due_cents(uuid)',

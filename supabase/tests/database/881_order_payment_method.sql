@@ -3,7 +3,7 @@
 -- method unless the issuer names one (or names none); an order made from a quote takes it too. A save that sends no
 -- header keeps it, a method sent replaces it and a method sent as null takes it away. The confirmation freezes it with
 -- the header: the customer's usual method changed afterwards moves no order, and an amendment carries it. The invoice
--- draft of the order has no place for a method, nor has the invoice: the order keeps saying it. Rolled back.
+-- draft of the order takes the method, the invoice copies it, and the order keeps saying it. Rolled back.
 begin;
 select plan(21);
 
@@ -140,11 +140,7 @@ select is(pg_temp.code(pg_temp.run_as(1, format('select public.amend_customer_or
 select is(pg_temp.method(pg_temp.order_of(pg_temp.save('pm.a', null, null, null)), 1), 'cash',
   'a new order of that customer takes the new usual method');
 
--- ── PM-4: the invoice draft has no place for a method; the order keeps saying it ──
-select is((select count(*)::int from information_schema.columns
-            where table_schema = 'public' and table_name in ('standalone_invoice_drafts', 'invoices')
-              and column_name like '%method%'), 0,
-  'neither the invoice draft nor the invoice has a column for a method: the method stays on the order');
+-- ── PM-4: the invoice draft takes the method and the invoice copies it; the order keeps saying it ──
 select is(pg_temp.code(pg_temp.run_as(1, format(
   $s$select public.prepare_order_invoice_v1(%L, %L, pg_temp.today(), pg_temp.today() + 30)::text$s$,
   pg_temp.u(101), current_setting('o.q')))), 'DKQ03', 'fixture: a draft order is not invoiced');
@@ -160,6 +156,10 @@ begin
     pg_temp.u(101), current_setting('o.q'), v_prep ->> 'draft_revision', gen_random_uuid()));
 end $invoice$;
 select is(pg_temp.read(current_setting('o.q')::uuid) ->> 'status', 'invoiced', 'fixture: the order of the quote is invoiced');
+select is((select coalesce(d.payment_method, '(none)') || '|' || coalesce(i.payment_method, '(none)')
+             from public.standalone_invoice_drafts d join public.invoices i on i.id = d.issued_invoice_id
+            where d.origin_order_id = current_setting('o.q')::uuid), 'bank_transfer|bank_transfer',
+  'the draft and the invoice of the order say the method the order agreed on');
 select is(pg_temp.read(current_setting('o.q')::uuid) #>> '{revisions,0,header,payment_method}', 'bank_transfer',
   'the invoiced order still says how it is paid');
 

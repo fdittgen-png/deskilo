@@ -10,6 +10,7 @@ import '../domain/audit_trail.dart';
 import '../domain/gobd_package.dart';
 import '../domain/readable_handover.dart';
 import '../domain/records_location.dart';
+import '../domain/seller_address.dart';
 import 'accounting_export_run.dart';
 
 extension ReadableHandoverExport on AccountingExportRun {
@@ -29,7 +30,7 @@ extension ReadableHandoverExport on AccountingExportRun {
       GobdRequest(
         supplierName: company.name,
             currency: workspace.currencyCode, // #4938
-        supplierLocation: workspace.address,
+        supplierLocation: sellerAddressOf(workspace: workspace),
         dayOf: workspaceDayOf,
         from: DateTime(year),
         to: DateTime(year, 12, 31),

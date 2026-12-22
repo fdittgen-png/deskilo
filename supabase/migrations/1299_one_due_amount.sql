@@ -10,6 +10,7 @@
 --   * credit_note_refund_due_cents: what the customer has beyond the total, given to the newest credit note first.
 --   * match_invoice_part measures the first payment of an invoice against the amount due, as it did every further one.
 --   * settle_credit_invoice and request_refund pay back what is due and refuse nothing at all (DKI11).
+--   * An approved payout never pays more than was approved; when more is due by then it is asked for again.
 --   * business_receivable_rows lists a credit note only while something is to be paid back on it.
 --   * The reminders and the customer figures find the credit notes by the invoice they credit.
 --   * workspace_recorded_payments_v1 leaves out a part paid from an account credit: its money was already recorded.
@@ -432,6 +433,10 @@ begin
   -- An unknown document is refused in the words for another business's.
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to refund' using errcode = 'DKN01'; end if;
+  -- The payout below pays the amount the rule was asked about: nothing moves the invoice or its credit note in between.
+  perform 1 from public.invoices i
+   where i.id in (p_invoice_id, v_inv.credit_of_invoice_id) order by i.id for update;
+  select * into v_inv from public.invoices where id = p_invoice_id;
   v_amount := abs(v_inv.total_cents);
   -- Whoever approves reads what will be paid out, and is not asked about nothing. A cancelled or paid out credit note is
   -- refused by the payout itself, in its own words.
@@ -902,7 +907,7 @@ $fn$;
 revoke execute on function public.member_account(uuid) from public, anon;
 grant execute on function public.member_account(uuid) to authenticated;
 
--- ── six functions changed at one line ──────────────────────────────────────────────────────────────────────────────
+-- ── seven functions changed at one place ──────────────────────────────────────────────────────────────────────────────
 
 -- p_def with the one place that reads p_old written as p_new; null unless there is exactly one.
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -955,6 +960,27 @@ begin
     $n$v_due := public.invoice_still_due_cents(i.id);$n$);
   if v_def is null then
     raise exception 'offset_member_claim_v1: its anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- an approval pays out what was approved or less, never more: what is to be paid back may have grown since it was asked for
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.apply_validated_decision_0181()'::regprocedure),
+    $o$when 'refund' then perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));$o$,
+    $n$when 'refund' then
+      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));
+      if exists (select 1 from public.invoice_matches m
+                  where m.invoice_id = (new.payload->>'invoice_id')::uuid
+                    and m.paid_cents > (new.payload->>'amount_cents')::bigint) then
+        raise exception 'more is to be paid back now than was approved' using errcode = 'DK409';
+      end if;$n$);
+  if v_def is null then
+    raise exception 'apply_validated_decision_0181: its anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end

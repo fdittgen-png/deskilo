@@ -20597,6 +20597,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get handoffVoided => 'Storniert';
 
   @override
+  String get handoverAddressCustomer => 'Eigene Adresse des Kunden';
+
+  @override
+  String get handoverAddressField => 'Lieferadresse';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Lieferadresse: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'Noch keine Lieferadresse. Ein Auftrag wird nur mit einer bestätigt.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Ohne Auswahl gilt die Standard-Lieferadresse des Kunden, sonst seine eigene Adresse.';
+
+  @override
+  String get handoverField => 'Wie die Ware übergeben wird';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Ware: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'Wie sie stehen, an ihrem Ort';
+
+  @override
+  String get handoverModeCounter => 'Übergabe an der Theke';
+
+  @override
+  String get handoverModeDelivered => 'Lieferung an eine Adresse';
+
+  @override
+  String get handoverModePickup => 'Abholung durch den Kunden';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Ohne Auswahl: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
+
+  @override
   String get heldClassesNone => 'In diesem Monat wurde kein Kurs gehalten.';
 
   @override
@@ -24295,6 +24343,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String invoicePdfIssuedOnDate(String date) {
     return 'Ausgestellt am $date';
+  }
+
+  @override
+  String invoicePdfOnDate(String date) {
+    return 'am $date';
   }
 
   @override
@@ -32359,6 +32412,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onboardingWithTwinHint =>
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
+
+  @override
+  String get orderAddressRefused =>
+      'Die Ware wird geliefert, aber der Auftrag hat keine Lieferadresse. Wählen Sie im Auftrag eine Adresse oder eine andere Übergabe.';
 
   @override
   String get orderAdvanceHint =>
@@ -45494,6 +45551,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.';
+
+  @override
   String get settingHintSalesDeliveryCharges =>
       'Es wird dadurch noch nichts berechnet.';
 
@@ -46216,6 +46277,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Aufbewahrung in den USA, Bundesstaat (Jahre)';
+
+  @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'Übergabe der Ware bei neuen Angeboten und Aufträgen';
 
   @override
   String get settingLabelSalesDeliveryCharges => 'Lieferung berechnen';
@@ -51177,6 +51242,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPutAwayAlso => 'Auch ins Lager einlagern';
 
   @override
+  String get stockPutAwayCheck => 'Prüfen';
+
+  @override
   String get stockPutAwayCost => 'Kosten dieser Waren';
 
   @override
@@ -51204,6 +51272,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPutAwayLot => 'Chargencode';
+
+  @override
+  String get stockPutAwayMayBeSaved =>
+      'Die Lieferung ist möglicherweise gespeichert. Prüfen Sie die Bestellung, bevor Sie es erneut versuchen.';
 
   @override
   String stockPutAwayNotStock(String line) {
@@ -60775,6 +60847,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceAddressLabel => 'Adresse des Workspace';
+
+  @override
+  String get workspaceAddressMissing =>
+      'Noch keine Adresse. Der Inhaber trägt sie unter Rechtliche Identität ein.';
 
   @override
   String get workspaceCodeCopied => 'Kopiert';

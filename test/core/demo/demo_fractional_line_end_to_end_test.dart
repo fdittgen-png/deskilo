@@ -288,8 +288,9 @@ void main() {
     );
     final data = dataOf(invoice);
     final printed = (data['lines']! as List).single as Map;
-    expect(printed['qty'], '1.5 h');
-    expect(printed['unit_price'], '80');
+    // in the document's language, French
+    expect(printed['qty'], '1,5 heures');
+    expect('${printed['unit_price']}', matches(RegExp(r'^80,00\s€$')));
     expect('${data['net_total']}', contains('120'));
     expect('${data['vat_total']}', contains('24'));
     expect(pdf, isNotNull);

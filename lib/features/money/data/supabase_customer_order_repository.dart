@@ -271,7 +271,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
   /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
   /// take back; DKQ13 a configured price that moved since the save, with both prices; DKQ14 a discount above the
-  /// business's maximum; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
+  /// business's maximum; DKQ15 goods to deliver without an address; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
   /// [oneTimePartyFact]. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -293,6 +293,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq12 => OrderRefusalKind.returnExceeds,
         DkCode.dkq13 => OrderRefusalKind.pricesChanged,
         DkCode.dkq14 => OrderRefusalKind.discountTooHigh,
+        DkCode.dkq15 => OrderRefusalKind.addressMissing,
         DkCode.dkc18 => OrderRefusalKind.advanceTooHigh,
         _ => null,
       };

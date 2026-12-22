@@ -11603,6 +11603,19 @@
   "handoffTransfersQuoted": "Il rapporto riporta l'elenco dei trasferimenti dell'anno: {files, plural, one{{files} file consegnato} other{{files} file consegnati}} e {deliveries, plural, one{{deliveries} documento inviato} other{{deliveries} documenti inviati}} a una connessione, ciascuno con il suo SHA-256",
   "handoffUnsupportedCurrency": "{number}: la sua valuta non ha un numero di decimali verificato",
   "handoffVoided": "Annullate",
+  "handoverAddressCustomer": "L’indirizzo del cliente",
+  "handoverAddressField": "Indirizzo di consegna",
+  "handoverAddressLine": "Indirizzo di consegna: {address}",
+  "handoverAddressMissing": "Ancora nessun indirizzo di consegna. Un ordine si conferma solo con uno.",
+  "handoverAddressUnsaid": "Senza scelta vale l’indirizzo di consegna predefinito del cliente, altrimenti il suo.",
+  "handoverField": "Come viene consegnata la merce",
+  "handoverLine": "Merce: {mode}",
+  "handoverModeAsIs": "Così come sono, dove si trovano",
+  "handoverModeCounter": "Consegna al banco",
+  "handoverModeDelivered": "Spedizione a un indirizzo",
+  "handoverModePickup": "Ritiro da parte del cliente",
+  "handoverModeUnsaid": "Senza scelta: {mode}",
+  "handoverTaxPlaceWarning": "La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.",
   "heldClassesNone": "Nessuna lezione tenuta in questo mese.",
   "heldClassesTitle": "Lezioni tenute per questo cliente",
   "heldClassesTotal": "{hours, plural, one{{hours} ora} other{{hours} ore}} {minutes, plural, one{{minutes} minuto} other{{minutes} minuti}} in tutto",
@@ -13620,6 +13633,7 @@
   "invoicePdfIssuedByName": "Emessa da {name}",
   "invoicePdfIssuedOn": "Emessa il",
   "invoicePdfIssuedOnDate": "Emessa il {date}",
+  "invoicePdfOnDate": "in data {date}",
   "invoicePdfPage": "Pagina",
   "invoicePdfPaymentReference": "Riferimento di pagamento",
   "invoicePdfPayments": "Pagamenti",
@@ -18042,6 +18056,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "La merce viene spedita, ma l’ordine non ha un indirizzo di consegna. Sceglierne uno nell’ordine, o un altro modo di consegna.",
   "orderAdvanceHint": "Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria.",
   "orderAdvancePending": "{amount} registrati in anticipo, in attesa di conferma",
   "orderAdvanceReceived": "{amount} ricevuti in anticipo: un credito sul conto del cliente",
@@ -25432,6 +25447,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Vale per un nuovo preventivo o ordine che non lo indica. La merce di un ordine al banco è consegnata al banco.",
   "settingHintSalesDeliveryCharges": "Per ora non viene addebitato nulla.",
   "settingHintSalesMaxOrderDiscount": "Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25809,6 +25825,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Consegna della merce nei nuovi preventivi e ordini",
   "settingLabelSalesDeliveryCharges": "Addebitare la consegna",
   "settingLabelSalesMaxOrderDiscount": "Sconto massimo su un ordine (%)",
   "@settingLabelSalesMaxOrderDiscount": {
@@ -28309,6 +28326,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Controlla",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Costo di queste merci",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -28349,6 +28370,10 @@
   "stockPutAwayLot": "Codice del lotto",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "La consegna potrebbe essere stata salvata. Controllare l'ordine prima di riprovare.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line}: non è un articolo di magazzino, quindi resta non assegnato. Tenerlo a magazzino dal catalogo per collocarlo.",
   "@stockPutAwayNotStock": {
@@ -33863,6 +33888,7 @@
   "workbookStateUnknown": "non leggibile; non si afferma nulla",
   "workbookWide": "Catalogs, RolePermissions, Validations e Fields mostrano un valore dove il modello lo imposta, altrimenti il suo stato",
   "workspaceAddressLabel": "Indirizzo dello spazio",
+  "workspaceAddressMissing": "Ancora nessun indirizzo. Il proprietario lo inserisce in Identità legale.",
   "workspaceCodeCopied": "Copiato",
   "workspaceCodeCopy": "Copia ID",
   "workspaceCodeDemoNoQr": "Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che i coworker scansionano.",

@@ -28,6 +28,8 @@ AS $function$
         'buyer_reference', r.buyer_reference, 'notes', r.notes,
         'payment_term_profile_id', r.payment_term_profile_id,
         'header', r.header,
+        -- the goods go to another country than the customer's, while the VAT stays the customer's
+        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
         'currency', public.customer_order_revision_currency(r),
         'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
         -- each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)

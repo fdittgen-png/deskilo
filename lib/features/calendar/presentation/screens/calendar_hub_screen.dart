@@ -332,6 +332,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       _ => const LoadingView(),
     };
 
+    if (alertsOffered && _alertsShown) return _alertsPage(l10n);
     if (!viewsOn) {
       return Scaffold(
         body: ControlsFeedBody(feed: feed, controls: [
@@ -344,10 +345,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         ]),
       );
     }
-    final viewBar = _viewBar(alertsOffered);
-    final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
-      ?viewBar,
+      ?_viewBar(alertsOffered),
       Wrap(children: [?widget.agendaFor?.call(_selection.anchor)]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
@@ -355,15 +354,6 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         const CalendarLegend(),
       ],
     ]);
-    if (alerts && alertsOffered) {
-      // The Alerts view: the switcher stays, the alert feed fills the rest.
-      return Scaffold(
-        body: Column(children: [
-          ?viewBar,
-          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
-        ]),
-      );
-    }
     return Scaffold(
       body: CalendarHubBody(feed: feed, controls: [
         const HelpHint(HelpHintId.calendar),
@@ -374,6 +364,29 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       ]),
     );
   }
+
+  /// Whether the alerts are chosen: by the desk's header, or here.
+  bool get _alertsShown => widget.deskAlerts ?? _alerts;
+
+  /// The Alerts view: the way back to the calendar stays, the alert feed fills the rest.
+  Widget _alertsPage(AppLocalizations l10n) => Scaffold(
+        body: Column(children: [
+          ?_viewsOn ? _viewBar(true) : _backFromAlerts(l10n),
+          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
+        ]),
+      );
+
+  /// The way back from the alerts where no view bar offers one; none at the
+  /// desk, whose header does.
+  Widget? _backFromAlerts(AppLocalizations l10n) => widget.deskAlerts != null ? null : Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('calendar-alerts-back'),
+          icon: const Icon(Icons.arrow_back),
+          label: Text(l10n.tabCalendar),
+          onPressed: () => _show(alerts: false),
+        ),
+      );
 
   // ── flag OFF: the plain selector ───────────────────────────────────
   Widget _plainSelector() => CalendarPlainSelector(

@@ -73,10 +73,13 @@ begin
   if not public.sales_policies_valid(p_header -> 'policies') then
     raise exception 'the policies of an order are the known ones, each on or off' using errcode = 'DKQ06', detail = 'policies';
   end if;
+  -- how the goods change hands and where they go
+  p_header := public.document_handover_clean(p_header);
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
-                                                 - 'payment_method' - 'contact' - 'discount_percent' - 'policies') loop
+                                                 - 'payment_method' - 'contact' - 'discount_percent' - 'policies'
+                                                 - 'delivery_mode' - 'addresses') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return (p_header - 'order_type' - 'returns_order_id' - 'project_id')
