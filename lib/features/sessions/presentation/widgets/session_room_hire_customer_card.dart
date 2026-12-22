@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -75,7 +76,7 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
                     // under the words, across the card: its label is long in some languages
                     OutlinedButton(
                       key: const ValueKey('room-hire-customer-choose'),
-                      onPressed: () => _choose(context, all, linked[practitionerId]),
+                      onPressed: () => choose(context, this, all, linked[practitionerId]),
                       child: Text(l10n.sessionRoomHireCustomerChoose),
                     ),
                   ],
@@ -93,8 +94,15 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
       ? l10n.sessionRoomHireCustomerNone
       : all.where((c) => c.subjectId == memberId).firstOrNull?.displayName ?? l10n.sessionRoomHireCustomerGone;
 
-  /// The sheet the customer is chosen in, on the one [held] now.
-  Future<void> _choose(BuildContext context, List<BillingParty> all, String? held) async {
+  /// The sheet the customer of [card]'s practitioner is chosen in among [all], on the one [held] now. A customer no longer
+  /// used is offered only while it is the one held.
+  static Future<void> choose(
+    BuildContext context,
+    SessionRoomHireCustomerCard card,
+    List<BillingParty> all,
+    String? held,
+  ) async {
+    final SessionRoomHireCustomerCard(:workspaceId, :practitionerId, :name) = card;
     final offered = [for (final c in all) if (!c.archived || c.subjectId == held) c]
       ..sort((a, b) => compareNames(a.displayName, b.displayName));
     var chosen = offered.any((c) => c.subjectId == held) ? held! : _nobody;
@@ -109,7 +117,8 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
             await ref
                 .read(sessionRoomHirePortProvider)
                 .linkCustomer(workspaceId, practitionerId, chosen == _nobody ? null : chosen);
-          } on Object catch (error) {
+          } on Object catch (error, st) {
+            TraceLogger.instance.warn('sessions', 'a practitioner could not be linked to a customer', error: error, stackTrace: st);
             return knownRefusalText(l10n, error) ?? l10n.sessionRoomReserveFailed;
           } finally {
             // whatever was answered, what was read before may be old

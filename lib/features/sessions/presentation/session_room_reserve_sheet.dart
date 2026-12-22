@@ -15,6 +15,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
@@ -136,7 +137,7 @@ bool _priceUnread(WidgetRef ref, RoomHireAsk? ask) =>
     ask != null &&
     ref.read(roomsHiredOutProvider) &&
     switch (ref.read(roomHireQuoteProvider(ask))) {
-      final quote => !quote.hasValue || quote.hasError || quote.isLoading,
+      final quote => quote is! AsyncData || quote.isLoading,
     };
 
 /// What to say when the price of [ask] is no longer the one that was read; null when it is. It is asked again just before
@@ -147,7 +148,8 @@ Future<String?> _priceChanged(WidgetRef ref, AppLocalizations l10n, RoomHireAsk?
   try {
     final now = await ref.refresh(roomHireQuoteProvider(ask).future);
     return read != null && read.sameAs(now) ? null : l10n.sessionRoomHireChanged;
-  } on Object catch (error) {
+  } on Object catch (error, st) {
+    TraceLogger.instance.warn('sessions', 'the price of a room could not be read again', error: error, stackTrace: st);
     return knownRefusalText(l10n, error) ?? l10n.sessionRoomHireUnread;
   }
 }

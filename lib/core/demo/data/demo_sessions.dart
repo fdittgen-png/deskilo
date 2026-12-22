@@ -24,8 +24,6 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/money/domain/space_rental.dart' show PriceRuleLine;
-import '../../../features/money/providers/space_rental_providers.dart' show spaceRentalRepositoryProvider;
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -37,16 +35,19 @@ import '../demo_table.dart';
 import '../routing/demo_routing_features.dart'
     show WorkspacePermission, currentWorkspaceProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
-import '../seed/demo_studio_hire_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
+/// The rate cards of a Demo business, as its rentals keep them.
+typedef DemoRoomRates = RoomRates;
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
-/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen).
+/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
+/// hired out at its [roomRates].
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
-    Future<String> Function(Ref ref, String workspaceId) keptTreatment) => [
+    Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates Function(Ref ref) roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
@@ -153,7 +154,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
-  ..._demoRoomOverrides(money, zone),
+  ..._demoRoomOverrides(money, zone, roomRates),
   // #3639 -- the notices the Demo's person gets: every one, until they turn one off
   // the reference business sells session passes: the end of one is offered too
   sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
@@ -165,7 +166,11 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
 ];
 
 /// The rooms practitioners reserve in the Demo and what they cost, over one store.
-List<Override> _demoRoomOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone) => [
+List<Override> _demoRoomOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+  DemoRoomRates Function(Ref ref) rates,
+) => [
   // the rooms reserved, beside the classes of the same timetable
   sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomHire(
     caller: (ws) {
@@ -184,7 +189,7 @@ List<Override> _demoRoomOverrides(DemoMoney Function(Ref ref) money, String? Fun
       terms: (_) => ref.read(roomsHiredOutProvider)
           ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
           : null,
-      lines: (ws) => ref.read(spaceRentalRepositoryProvider).lines(ws),
+      lines: rates(ref),
       finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
       kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
     ),
@@ -201,7 +206,7 @@ List<Override> _demoRoomOverrides(DemoMoney Function(Ref ref) money, String? Fun
 // on the Monday of that week Studio A is cleaned from 8:00 to 10:00. The Treatment room is open to the practitioners' own
 // work, the other rooms are not. Last month Emil hired two rooms: the Treatment room for three hours at 18.00, and, given
 // him by the studio, Studio A for two hours at 30.00; both are on the invoice of that month's end
-// (demo_studio_hire_seed.dart). The other businesses start with nothing reserved. Kept in memory for the session, and made
+// (demoStudioHire). The other businesses start with nothing reserved. Kept in memory for the session, and made
 // only once the studio is opened.
 
 /// The rooms of the Demo's businesses, reserved by [caller] on the clock [now]; [classes] are those already
@@ -231,7 +236,7 @@ InMemorySessionRoomReservations demoRoomReservations({
 /// finances ([finance]); and [kept], the prices so far and whom each practitioner is invoiced as.
 typedef DemoHire = ({
   RoomHireRules? Function(String workspaceId) terms,
-  Future<List<PriceRuleLine>> Function(String workspaceId) lines,
+  RoomRates lines,
   bool Function(String workspaceId) finance,
   RoomHireStore kept,
 });

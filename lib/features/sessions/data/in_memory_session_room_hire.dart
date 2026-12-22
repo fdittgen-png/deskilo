@@ -35,6 +35,9 @@ class RoomHireStore {
   final Map<String, DateTime> missed = {};
 }
 
+/// Reads the rate cards of a business.
+typedef RoomRates = Future<List<PriceRuleLine>> Function(String workspaceId);
+
 /// The reservations of [reservations] with the price of each, under the server's rules as far as a fake can hold them.
 class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoomHirePort {
   InMemorySessionRoomHire({
@@ -55,7 +58,7 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
   final bool Function(String workspaceId) _finance;
 
   /// The business's rate cards.
-  final Future<List<PriceRuleLine>> Function(String workspaceId) _lines;
+  final RoomRates _lines;
 
   /// Null while the business hires out no room.
   final RoomHireRules? Function(String workspaceId) _rules;

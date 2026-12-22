@@ -19,6 +19,7 @@ import 'package:deskilo/features/sessions/data/in_memory_session_room_hire.dart'
 import 'package:deskilo/features/sessions/data/in_memory_session_room_reservations.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/presentation/widgets/session_room_hire_customer_card.dart';
+import 'package:deskilo/features/sessions/providers/session_room_hire_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -123,6 +124,8 @@ void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     testWidgets('a room opens its rate card at ${size.width.toInt()}', (tester) async {
       await _pump(tester, size, Routes.sessionRooms);
+      final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      expect(app.read(openRoomRateCardProvider), openRoomRateCard);
       await _tap(tester, _key('session-room-rates-t'));
       expect(find.byType(RateCardTask), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -155,6 +158,27 @@ void main() {
     await tester.pumpAndSettle();
     await _tap(tester, _key('room-hire-customer-save'));
     expect(links.customers, isEmpty);
+  });
+
+  testWidgets('a customer no longer used is offered only while it is the one held', (tester) async {
+    await _card(tester, RoomHireStore(), width: 600);
+    const card = SessionRoomHireCustomerCard(workspaceId: 'ws-1', practitionerId: 'emil', name: 'Emil Brandt');
+    final all = [
+      const BillingParty(subjectId: 'c-old', revision: 1, draft: BillingPartyDraft(company: 'Old Loft'), archived: true),
+      _customer('c-yoga', 'Yoga Brandt'),
+    ];
+    for (final held in ['c-old', null]) {
+      final context = tester.element(find.byType(SessionRoomHireCustomerCard));
+      unawaited(SessionRoomHireCustomerCard.choose(context, card, all, held));
+      await tester.pumpAndSettle();
+      await _tap(tester, _key('room-hire-customer-field'));
+      expect(find.text('Old Loft'), held == null ? findsNothing : findsWidgets);
+      expect(find.text('Yoga Brandt'), findsWidgets);
+      Navigator.of(tester.element(find.text('Yoga Brandt').last)).pop();
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(_key('room-hire-customer-save'))).pop();
+      await tester.pumpAndSettle();
+    }
   });
 
   for (final locale in ['de', 'fr']) {

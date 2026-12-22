@@ -17,7 +17,6 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
@@ -90,12 +89,7 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: _week(workspaceId, _day ?? noticed ?? today, today, noticed),
-                ),
-              ),
+              child: _week(workspaceId, _day ?? noticed ?? today, today, noticed),
             ),
     );
   }
@@ -149,7 +143,7 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
           Text(l10n.sessionMyRoomsGone, key: const ValueKey('my-rooms-gone')),
         // says itself that it loads or failed
         SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart, mine: true),
-        if (holds.hasValue && !holds.hasError && own.isEmpty)
+        if (holds is AsyncData && own.isEmpty)
           Text(l10n.sessionMyRoomsNone, key: const ValueKey('my-rooms-none')),
       ],
     );
