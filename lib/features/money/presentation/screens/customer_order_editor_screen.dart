@@ -216,6 +216,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..orderId = value.orderId
           ..version = value.version
           ..revision = value.revision;
+        // the server sets the currency on every save (a draft never confirmed takes the business's): the field shows
+        // the one it kept, and the next save sends it back
+        if (value.currency case final code?) _form.header = _form.header.withCurrency(code);
         final read = await commands.read(workspaceId, value.orderId);
         if (!mounted) return false;
         final saved = read?.draft?.lines;

@@ -4,7 +4,7 @@
 -- lower, a unit's own price, a variant's, a service's; none without an item, in another currency or in a unit without
 -- a conversion; and nobody prices against another business's negotiation. Rolled back.
 begin;
-select plan(31);
+select plan(37);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008930' || lpad(n::text, 4, '0'))::uuid;
@@ -46,7 +46,7 @@ $$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'lineprice8930-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 2) n;
+       'lineprice8930-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
 select pg_temp.u(100 + n), 'Line prices ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(n),
@@ -55,6 +55,9 @@ select pg_temp.u(100 + n), 'Line prices ' || n, 'FR', 'EUR', 'Europe/Paris', pg_
        '4 avenue de Castelnau, 34120 Pézenas', '{}' from generate_series(1, 2) n;
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(100 + n), pg_temp.u(n), true, true, 'active', '2026-01-01' from generate_series(1, 2) n;
+-- 3 is an ordinary member of the business, without the right to issue
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
 values (pg_temp.u(301), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01') on conflict do nothing;
 
@@ -118,6 +121,17 @@ select is(pg_temp.price('c.ten', 403), '9|10|10|negotiated_discount', '10 % off 
 select is(pg_temp.price('c.ten', 404), '42|50|-|promo', '50 on the list, 42 in promotion and 10 % agreed make 42');
 select is(pg_temp.price('c.item', 404), '45|50|-|negotiated_price', 'a price agreed for the item stands before a lower promotion');
 
+-- ── since when it is agreed ──
+create function pg_temp.since(p_key text, p_item int) returns text language sql as $$
+  select coalesce(pg_temp.as_user(1, format('select public.order_line_price_v1(%L, %L, %L, null, ''piece'', 1, null, ''EUR'')::text',
+    pg_temp.u(101), current_setting(p_key), pg_temp.u(p_item)))::jsonb ->> 'agreed_from', '-')
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.since('c.item', 401), (pg_temp.today() - 30)::text, 'an agreed price says the first day of the agreement');
+select is(pg_temp.since('c.ten', 401), (pg_temp.today() - 30)::text, 'and so does an agreed percentage');
+select is(pg_temp.since('c.ten', 402), '-', 'a promotion that is lower names no agreement');
+select is(pg_temp.since('c.none', 401), '-', 'nor does the list price');
+
 -- ── negotiations not in force ──
 select is(pg_temp.price('c.wait', 401), '10|10|-|list', 'one waiting, refused, replaced or not started yet is ignored');
 select is(pg_temp.price('c.wait', 401, 'piece', null, 5), '8|10|20|negotiated_discount', 'it counts for a document dated on its first day');
@@ -157,6 +171,12 @@ select matches(pg_temp.as_user(2, format('select public.order_line_price_v1(%L, 
   pg_temp.u(101), current_setting('c.item'), pg_temp.u(401))), '^ERR ', 'someone of another business does not price in this one');
 select is(pg_temp.as_user(2, format('select public.order_line_price_v1(%L, %L, %L, null, ''piece'', 1, null, ''EUR'')::text',
   pg_temp.u(102), current_setting('c.item'), pg_temp.u(401))), 'ERR DKQ06 member_id', 'nor names this one''s customer in their own');
+
+-- the business's own member without the right to issue is refused, for a customer's agreed price and for the list price alike
+select is(pg_temp.as_user(3, format('select public.order_line_price_v1(%L, %L, %L, null, ''piece'', 1, null, ''EUR'')::text',
+  pg_temp.u(101), current_setting('c.item'), pg_temp.u(401))), 'ERR P0001', 'a member who may not issue reads no customer''s price');
+select is(pg_temp.as_user(3, format('select public.order_line_price_v1(%L, null, %L, null, ''piece'', 1, null, ''EUR'')::text',
+  pg_temp.u(101), pg_temp.u(401))), 'ERR P0001', 'nor any price through it');
 
 select * from finish();
 rollback;

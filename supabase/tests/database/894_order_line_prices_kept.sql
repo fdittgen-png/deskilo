@@ -4,7 +4,7 @@
 -- nothing; a price that changed since the save stops the confirmation and the sending, naming the line; and an order
 -- keeps the prices its customer accepted on the quote. Rolled back.
 begin;
-select plan(38);
+select plan(53);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008940' || lpad(n::text, 4, '0'))::uuid;
@@ -327,12 +327,110 @@ end $b1$;
 select is(pg_temp.prices(current_setting('o.r')), '95|gross|negotiated_price|100|-', 'a line removed and sent again is a new one');
 select is(pg_temp.accepted(current_setting('o.r')), 0, 'and keeps nothing');
 
+-- ── the first day of the agreement, a key of the line as the others ──
+-- the first days the reader is given for the newest revision of [p_order], one per line
+create function pg_temp.since(p_order text) returns text language sql as $$
+  select string_agg(coalesce(p ->> 'agreed_from', '-'), ' ')
+    from jsonb_each(pg_temp.as_user(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_order))::jsonb
+      -> 'revisions' -> -1 -> 'line_prices') x(k, p)
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $since$ begin
+  perform set_config('o.k', pg_temp.save(null, jsonb_build_array(pg_temp.line(402, '1',
+    '{"price_source": "negotiated_price", "agreed_from": "2000-01-01"}'))), false);
+end $since$;
+select is(pg_temp.since(current_setting('o.k')), (pg_temp.today() - 30)::text, 'the server writes the first day, not the client');
+select is(pg_temp.confirm(current_setting('o.k')), 'false', 'fixture: the order is confirmed');
+do $moved$ begin
+  update public.price_negotiations set valid_from = pg_temp.today() - 10 where member_id = current_setting('c.id')::uuid;
+  perform pg_temp.amend(current_setting('o.k'));
+  perform pg_temp.resave(current_setting('o.k'), '{"1": {"quantity": "2"}}');
+end $moved$;
+select is(pg_temp.since(current_setting('o.k')), (pg_temp.today() - 30)::text, 'a kept price keeps the day of the agreement it came from');
+do $typed$ begin perform pg_temp.resave(current_setting('o.k'), '{"1": {"unit_price": "70", "price_source": "manual"}}'); end $typed$;
+select is(pg_temp.since(current_setting('o.k')), '-', 'a typed price names none');
+
 -- ── negotiations off ──
 do $p$ begin
   perform pg_temp.flag('priceNegotiations', false);
   perform set_config('o.e', pg_temp.save(null, jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "negotiated_price"}'))), false);
 end $p$;
 select is(pg_temp.prices(current_setting('o.e')), '100|gross|list|100|-', 'with negotiations off the list price is applied');
+
+-- ── twelve at 45.00 net on an accepted quote, the list then at 50.00 net, the lines reordered ──
+-- catalogue prices include the tax: 54.00 and 60.00 at 20 %
+insert into public.services (id, workspace_id, name, price_cents, active, stockable) values
+  (pg_temp.u(404), pg_temp.u(101), 'Prints', 5400, true, false);
+create function pg_temp.prints() returns jsonb language sql as $$
+  select pg_temp.line(null, '1', jsonb_build_object('service_id', pg_temp.u(404), 'quantity', '12', 'price_source', 'list'))
+$$;
+-- the order made from a new quote of [p_lines], sent and accepted before [p_then] ran
+create function pg_temp.converted(p_lines jsonb, p_then text) returns text language plpgsql as $f$
+declare v_quote text;
+begin
+  v_quote := pg_temp.save_quote(null, p_lines);
+  perform pg_temp.send(v_quote);
+  perform pg_temp.as_user(1, format($s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', pg_temp.today(), 'email', 'mail')::text$s$,
+    pg_temp.u(101), v_quote));
+  execute p_then;
+  return pg_temp.as_user(1, format($s$select public.create_order_from_quote_v1(%L, %L) ->> 'order_id'$s$, pg_temp.u(101), v_quote));
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $twelve$ begin
+  perform set_config('o.p', pg_temp.converted(jsonb_build_array(pg_temp.prints(), pg_temp.line(null, '6')),
+    format('update public.services set price_cents = 6000 where id = %L', pg_temp.u(404))), false);
+  perform pg_temp.save(current_setting('o.p'), (select jsonb_agg(e - 'line_no' order by i desc)
+    from jsonb_array_elements((pg_temp.draft(current_setting('o.p'))).lines) with ordinality t(e, i)));
+end $twelve$;
+select is(pg_temp.prices(current_setting('o.p')), '6|gross|none|-|- 54|gross|list|54|-', 'the quoted price stays, whatever the list says since');
+select is(pg_temp.confirm(current_setting('o.p')), 'false', 'the order is confirmed at it');
+select is((select frozen #>> '{lines,1,commercial,amounts,net_minor}' from public.customer_order_revisions
+            where order_id = current_setting('o.p')::uuid and status = 'confirmed'), '54000', 'twelve at 45.00 make 540.00 net');
+
+-- ── the currency the draft ends up in ──
+-- the business's currency changed by its owner as the app changes it
+create function pg_temp.business_currency(p_code text) returns text language sql as $$
+  select pg_temp.as_user(1, format('update public.workspaces set currency_code = %L where id = %L returning currency_code', p_code, pg_temp.u(101)))
+$$;
+-- saves [p_lines] on order [p_order] with the header currency [p_code]; the order's id, or the refusal
+create function pg_temp.save_in(p_order text, p_lines jsonb, p_code text) returns text language plpgsql as $f$
+begin
+  return pg_temp.as_user(1, format(
+    $s$select public.save_customer_order_draft_v1(%L, %L, %s, %L, pg_temp.today(), null, '', '', %L::jsonb, %L::jsonb) ->> 'order_id'$s$,
+    pg_temp.u(101), p_order, coalesce((pg_temp.draft(p_order)).draft_version::text, 'null'), current_setting('c.id'), p_lines::text,
+    jsonb_build_object('currency', p_code)));
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $before$ begin
+  -- a draft never confirmed, a confirmed order, and an order made from a quote accepted in euros
+  perform set_config('o.f', pg_temp.save(null, jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}'))), false);
+  perform set_config('o.g', pg_temp.save(null, jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}'))), false);
+  perform pg_temp.confirm(current_setting('o.g'));
+  perform set_config('o.h', pg_temp.converted(jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}')), 'select 1'), false);
+end $before$;
+select is(pg_temp.accepted(current_setting('o.h')), 1, 'fixture: the order made from the quote keeps its price in euros');
+select is(pg_temp.business_currency('CHF'), 'CHF', 'fixture: the business changes its currency');
+do $price$ begin update public.services set price_cents = 12000 where id = pg_temp.u(402); end $price$;
+do $draft$ begin
+  perform pg_temp.save_in(current_setting('o.f'), (pg_temp.draft(current_setting('o.f'))).lines, 'EUR');
+  perform set_config('o.n', pg_temp.save_in(null, jsonb_build_array(pg_temp.line(402, '1', '{"price_source": "list"}')), 'USD'), false);
+end $draft$;
+select is(pg_temp.prices(current_setting('o.f')), '120|gross|list|120|-',
+  'a draft that follows the business into its new currency is priced in it, whatever currency was sent');
+select is(pg_temp.prices(current_setting('o.n')), '120|gross|list|120|-', 'and so is a new order that names another one');
+do $quoted$ begin
+  perform pg_temp.save_in(current_setting('o.h'), (pg_temp.draft(current_setting('o.h'))).lines, 'EUR');
+end $quoted$;
+select is(pg_temp.prices(current_setting('o.h')), '120|gross|list|120|-', 'a price accepted in euros is no price in francs');
+select is(pg_temp.accepted(current_setting('o.h')), 0, 'and the reader is told of no accepted one');
+do $amended$ begin
+  perform pg_temp.amend(current_setting('o.g'));
+  perform pg_temp.save_in(current_setting('o.g'), (pg_temp.draft(current_setting('o.g'))).lines
+    || jsonb_build_array(pg_temp.line(402, '7', '{"price_source": "list"}')), 'EUR');
+end $amended$;
+select is(pg_temp.prices(current_setting('o.g')), '100|gross|list|100|- 7|gross|none|-|-',
+  'an amendment stays in the currency it was confirmed in: its price is kept, and a new line has none configured');
+select is(pg_temp.accepted(current_setting('o.g')), 1, 'the kept one is the only accepted price');
 
 select * from finish();
 rollback;

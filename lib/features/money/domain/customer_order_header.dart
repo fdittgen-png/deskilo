@@ -43,6 +43,9 @@ class CustomerOrderHeader {
   /// The currency the header states, by its code; none: the server states the order's when the draft is saved.
   String? get currency => switch (_values[currencyKey]) { final String code => code, _ => null };
 
+  /// This header stating [code] as the order's currency, as the server answered it after a save. The other keys stay.
+  CustomerOrderHeader withCurrency(String code) => CustomerOrderHeader({..._values, currencyKey: code});
+
   /// The header key of how the order will be paid, as the server names it (also in what it refuses).
   static const paymentMethodKey = 'payment_method';
 

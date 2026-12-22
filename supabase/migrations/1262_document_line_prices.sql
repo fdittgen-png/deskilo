@@ -18,8 +18,8 @@
 -- factor. A percentage is rounded to the currency's smallest unit, as at the till. The catalogue's prices include VAT, so
 -- a configured line's basis is gross.
 --
--- The line keys price_source (negotiated_price, negotiated_discount, promo, list, manual, none), list_unit_price and
--- discount_percent:
+-- The line keys price_source (negotiated_price, negotiated_discount, promo, list, manual, none), list_unit_price,
+-- discount_percent and agreed_from, the first day of the negotiation that gave the price:
 --   * the client sends price_source alone, and only the word manual is taken from it: any other word asks for the
 --     configured price, which the server works out and writes over what was sent. unit_price stays the price after the
 --     discount, so the issuer and the invoice read what they always read.
@@ -28,14 +28,15 @@
 --     takes back from in the same way, and a line of an amendment the price it was confirmed at: while its item, variant
 --     and unit stay, the configured price of the day reaches it only when the save asks for it by sending another price
 --     or source than the confirmed one.
+--   * a price is kept only in the currency it was accepted in: a draft that follows the business into another currency
+--     never reads the old amount as one of the new.
 --   * a kept price that was replaced once does not come back: a line keeps an accepted price only while the draft still
 --     stores it, so the draft itself says which lines were priced again.
 --   * confirming an order and sending a quote work the configured prices out again and refuse (DKQ13) when one differs,
 --     the detail naming each line with its saved and its current price: line_1_unit_price:10:12.
 --
--- The quote's and the order's JSON say per revision line_prices {line_id: {source, list_unit_price, discount_percent}}:
--- a sent or confirmed revision's lines are the issuer's, which carry none of the three. The order's
--- says per draft accepted_lines [line_id], the lines whose price is kept, so an editor asks no new price for them.
+-- The quote's and the order's JSON say per revision line_prices {line_id: {source, list_unit_price, discount_percent,
+-- agreed_from}}: a sent or confirmed revision's lines are the issuer's, which carry none of the four. The order's says per draft accepted_lines [line_id], the lines whose price is kept, so an editor asks no new price for them.
 
 -- ── the price of a unit ─────────────────────────────────────────────────────────────────────────────────────────────
 -- The price of one [p_unit] of item [p_item_id], starting from [p_price], a price of its inventory unit. With [p_own] a
@@ -93,13 +94,14 @@ revoke execute on function public.item_unit_price(uuid, uuid, text) from public,
 -- ── the configured price of a line ──────────────────────────────────────────────────────────────────────────────────
 -- What [p_workspace_id] charges customer [p_member_id] (null: nobody named yet) for one [p_unit] of catalogue item or
 -- service [p_item_id], as variant [p_variant_id], on a document dated [p_on] in [p_currency] (null: the business's):
--- {found, unit_price, basis, list_unit_price, discount_percent, source}, amounts as decimal text in the currency.
+-- {found, unit_price, basis, list_unit_price, discount_percent, agreed_from, source}, amounts as decimal text in the
+-- currency; agreed_from is the negotiation's first day when it gave the price, else null.
 create or replace function public.document_line_price(p_workspace_id uuid, p_member_id uuid, p_item_id uuid,
   p_variant_id uuid, p_unit text, p_on date, p_currency text)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_none constant jsonb := jsonb_build_object('found', false, 'unit_price', null, 'basis', null,
-    'list_unit_price', null, 'discount_percent', null, 'source', 'none');
+    'list_unit_price', null, 'discount_percent', null, 'agreed_from', null, 'source', 'none');
   v_item public.services;
   v_currency text;
   v_scale numeric;
@@ -167,6 +169,7 @@ begin
   v_scale := 10::numeric ^ public.currency_minor_digits(v_currency);
   return jsonb_build_object('found', true, 'unit_price', trim_scale(v_price / v_scale)::text, 'basis', 'gross',
     'list_unit_price', trim_scale(v_list / v_scale)::text, 'discount_percent', trim_scale(v_percent)::text,
+    'agreed_from', case when v_source in ('negotiated_price', 'negotiated_discount') then v_deal.valid_from end,
     'source', v_source);
 end
 $fn$;
@@ -208,43 +211,49 @@ revoke execute on function public.document_line_price_facts(jsonb) from public, 
 
 -- The price keys of the line order line [p_line] repeats, as the customer accepted them: the quote line its origin
 -- names, or the line of the same identity in force in the order itself ([p_order], when it is amended) or, on a return
--- order, in the order [p_returns] it takes back from. Null when there is none, or when the line's item, variant, unit,
--- price or source is no longer that line's.
+-- order, in the order [p_returns] it takes back from. Null when there is none, when the line's item, variant, unit,
+-- price or source is no longer that line's, or when it was accepted in another currency than [p_currency] (null: the
+-- business's).
 create or replace function public.document_line_agreed(p_workspace_id uuid, p_line jsonb, p_source text, p_returns text,
-  p_order uuid)
+  p_order uuid, p_currency text)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select jsonb_strip_nulls(jsonb_build_object('price_source', a.e -> 'price_source',
-           'list_unit_price', a.e -> 'list_unit_price', 'discount_percent', a.e -> 'discount_percent'))
-    from (
-      select q.e from public.customer_quote_revisions r
+           'list_unit_price', a.e -> 'list_unit_price', 'discount_percent', a.e -> 'discount_percent',
+           'agreed_from', a.e -> 'agreed_from'))
+    from public.workspaces w
+   cross join lateral (
+      select q.e, coalesce(r.frozen #>> '{totals,currency}', w.currency_code) as currency from public.customer_quote_revisions r
        cross join lateral jsonb_array_elements(r.lines) q(e)
        where r.workspace_id = p_workspace_id and p_line #>> '{origin,kind}' = 'quote'
          and r.quote_id::text = p_line #>> '{origin,id}' and r.revision::text = p_line #>> '{origin,revision}'
          and q.e ->> 'line_id' = p_line #>> '{origin,line_id}'
       union all
-      select o.e from public.customer_order_revisions r
+      select o.e, public.customer_order_revision_currency(r) from public.customer_order_revisions r
        cross join lateral jsonb_array_elements(r.lines) o(e)
        where r.workspace_id = p_workspace_id and (r.order_id = p_order or r.order_id::text = p_returns)
          and r.status = 'confirmed' and r.superseded_at is null
          and o.e ->> 'line_id' = p_line ->> 'line_id') a
-   where a.e ->> 'price_source' = p_source
+   where w.id = p_workspace_id and a.currency = coalesce(p_currency, w.currency_code)
+     and a.e ->> 'price_source' = p_source
      and public.document_line_price_facts(a.e) = public.document_line_price_facts(p_line)
    limit 1;
 $fn$;
-revoke execute on function public.document_line_agreed(uuid, jsonb, text, text, uuid) from public, anon, authenticated;
+revoke execute on function public.document_line_agreed(uuid, jsonb, text, text, uuid, text) from public, anon, authenticated;
 
 -- The identities of the lines [p_lines] of the draft of order [p_order], which returns [p_returns] (null: none), whose
--- price is one the customer accepted: a save keeps it, and the confirmation does not judge it.
-create or replace function public.document_lines_accepted(p_workspace_id uuid, p_lines jsonb, p_returns text, p_order uuid)
+-- price is one the customer accepted in the draft's currency [p_currency]: a save keeps it, and the confirmation does not
+-- judge it.
+create or replace function public.document_lines_accepted(p_workspace_id uuid, p_lines jsonb, p_returns text, p_order uuid,
+  p_currency text)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select coalesce(jsonb_agg(e -> 'line_id' order by i), '[]'::jsonb)
     from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end)
          with ordinality t(e, i)
    where e ->> 'price_source' <> 'manual'
      and coalesce(e ->> 'item_id', e ->> 'service_id') is not null
-     and public.document_line_agreed(p_workspace_id, e, e ->> 'price_source', p_returns, p_order) is not null;
+     and public.document_line_agreed(p_workspace_id, e, e ->> 'price_source', p_returns, p_order, p_currency) is not null;
 $fn$;
-revoke execute on function public.document_lines_accepted(uuid, jsonb, text, uuid) from public, anon, authenticated;
+revoke execute on function public.document_lines_accepted(uuid, jsonb, text, uuid, text) from public, anon, authenticated;
 
 -- The cleaned lines [p_lines] of a quote's or an order's save, each with its price and where it comes from. [p_sent] are
 -- the lines as sent, in the same order, and [p_stored] the draft's lines before; the rest is document_line_price's
@@ -271,7 +280,7 @@ begin
   for v_line, v_idx in select e, i from jsonb_array_elements(p_lines) with ordinality t(e, i) loop
     v_sent := p_sent -> (v_idx::integer - 1);
     v_item := coalesce(v_line ->> 'item_id', v_line ->> 'service_id')::uuid;
-    v_line := v_line - array['price_source', 'list_unit_price', 'discount_percent'];
+    v_line := v_line - array['price_source', 'list_unit_price', 'discount_percent', 'agreed_from'];
     v_had := null;
     select s into v_had
       from jsonb_array_elements(case when jsonb_typeof(p_stored) = 'array' then p_stored else '[]'::jsonb end) s
@@ -294,7 +303,7 @@ begin
       v_agreed := null;
       if v_had is null or (v_same and v_had ->> 'price_source' = v_source) then
         v_agreed := public.document_line_agreed(p_workspace_id, v_line, v_source, p_returns,
-                                                case when v_had is not null then p_order end);
+                                                case when v_had is not null then p_order end, p_currency);
       end if;
       if v_agreed is not null then
         v_line := v_line || v_agreed;
@@ -304,7 +313,7 @@ begin
         v_line := v_line || case when (v_price ->> 'found')::boolean then jsonb_strip_nulls(jsonb_build_object(
             'unit_price', v_price -> 'unit_price', 'basis', v_price -> 'basis', 'base_quantity', '1',
             'price_source', v_price -> 'source', 'list_unit_price', v_price -> 'list_unit_price',
-            'discount_percent', v_price -> 'discount_percent'))
+            'discount_percent', v_price -> 'discount_percent', 'agreed_from', v_price -> 'agreed_from'))
           else jsonb_build_object('price_source', 'none') end;
       end if;
     end if;
@@ -341,7 +350,7 @@ begin
     v_item := coalesce(v_line ->> 'item_id', v_line ->> 'service_id')::uuid;
     v_source := coalesce(v_line ->> 'price_source', 'manual');
     if v_item is null or v_source = 'manual'
-       or public.document_line_agreed(p_workspace_id, v_line, v_source, p_returns, p_order) is not null then
+       or public.document_line_agreed(p_workspace_id, v_line, v_source, p_returns, p_order, p_currency) is not null then
       continue;
     end if;
     v_price := public.document_line_price(p_workspace_id, p_member_id, v_item, (v_line ->> 'variant_id')::uuid,
@@ -364,22 +373,36 @@ revoke execute on function public.document_prices_current(uuid, uuid, jsonb, dat
   from public, anon, authenticated;
 
 -- Where the price of each line of [p_lines] comes from, by the line's identity: {source, list_unit_price,
--- discount_percent}. A line saved before the sources were kept has a typed price when it names an item, else none.
+-- discount_percent, agreed_from}. A line saved before the sources were kept has a typed price when it names an item, else none.
 create or replace function public.document_line_prices(p_lines jsonb)
 returns jsonb language sql immutable set search_path = public as $fn$
   select coalesce(jsonb_object_agg(e ->> 'line_id', jsonb_strip_nulls(jsonb_build_object(
            'source', coalesce(e ->> 'price_source',
                               case when coalesce(e ->> 'item_id', e ->> 'service_id') is null then 'none' else 'manual' end),
-           'list_unit_price', e -> 'list_unit_price', 'discount_percent', e -> 'discount_percent'))), '{}'::jsonb)
+           'list_unit_price', e -> 'list_unit_price', 'discount_percent', e -> 'discount_percent',
+           'agreed_from', e -> 'agreed_from'))), '{}'::jsonb)
     from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
    where jsonb_typeof(e) = 'object' and e ->> 'line_id' is not null;
 $fn$;
 revoke execute on function public.document_line_prices(jsonb) from public, anon, authenticated;
 
 -- ── the order's save ────────────────────────────────────────────────────────────────────────────────────────────────
--- Saves the working draft of an order, now with its lines' configured prices, worked out after the origins, which say
--- what the customer accepted. Restated whole: a third patch of its body since 1253 would be one too many to read.
--- restates 1253: 12 of 166 lines change
+-- Saves the working draft of an order of [p_workspace_id]: a new order when [p_order_id] is null (its first revision,
+-- a draft), else the open draft of that order at [p_expected_version]. The lines are cleaned as a quote's; a new
+-- order's first save fills the header keys it does not name with its customer's (its usual method), a key named as
+-- null included; a later save sending no header keeps the stored one, a header sent is merged key by key and a key
+-- sent as null is removed. Every save states the draft's currency (the business's while the order was never
+-- confirmed) and the order's kind; each line keeps its quote line and its day wanted, and every line that is not a
+-- typed price, or one the customer accepted, takes the configured price in the currency the draft ends up in.
+-- In place of a customer, a save may send [p_one_time_party], the party of a customer met once, with [p_request_id]:
+-- the first save makes that customer, marked one-time, once per request id (a retry finds it and its order); a later
+-- save of the draft of an order never confirmed edits its party. Answers the order, the revision, the version to edit
+-- next and the draft's currency. Refused: an unknown customer (DKI01), an unknown order (DKQ01), another customer, no
+-- open draft, a one-time customer named by a new order, a party the order may no longer change or a currency other
+-- than the one the order was confirmed in (DKQ03), a stale draft (DKQ02), an invalid field or header key, a line
+-- naming a currency, a party that is no object or sent beside a customer (DKQ06), one-time customers switched off
+-- (DKQ10). Restated whole, as 1261 did: a patch would leave its text in two files.
+-- restates 1261: 8 of 169 lines change
 create or replace function public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid,
   p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text,
   p_notes text, p_lines jsonb, p_header jsonb default null, p_one_time_party jsonb default null,
@@ -391,6 +414,7 @@ declare
   v_o public.customer_orders;
   v_rev public.customer_order_revisions;
   v_lines jsonb;
+  v_stored jsonb;
   v_header jsonb;
   v_on date;
   v_chk text[];
@@ -423,7 +447,7 @@ begin
         select * into v_rev from public.customer_order_revisions r
          where r.order_id = v_o.id order by r.revision desc limit 1;
         return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
-                                  'replayed', true);
+                                  'currency', public.customer_order_revision_currency(v_rev), 'replayed', true);
       end if;
     elsif p_subject is null then
       -- a later save of the draft may send the party alone: the order names its customer
@@ -458,9 +482,6 @@ begin
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, '[]'::jsonb);
     -- the order's day wanted replaces its lines' days
     v_lines := public.document_lines_dated(p_lines, v_lines, '[]'::jsonb, p_requested_on, v_on);
-    -- every line that is not a typed price takes the configured one on the order's date
-    v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, '[]'::jsonb, v_on,
-                                            v_header ->> 'currency', p_header ->> 'returns_order_id', null);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
@@ -497,16 +518,12 @@ begin
     if v_rev.draft_version is distinct from p_expected_version then
       raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
     end if;
+    v_stored := v_rev.lines;
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
     -- each line keeps the quote line it came from, by its identity, whatever its number or place
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, v_rev.lines);
     -- the order's day wanted replaces its lines' days; a line that sends none keeps the one stored for it
     v_lines := public.document_lines_dated(p_lines, v_lines, v_rev.lines, p_requested_on, v_on);
-    -- every line that is not a typed price, or one the customer accepted in a quote or in the revision in force, takes
-    -- the configured one on the order's date
-    v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, v_rev.lines, v_on,
-                                            coalesce(v_header ->> 'currency', v_rev.header ->> 'currency'),
-                                            coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
@@ -541,15 +558,24 @@ begin
   end if;
   -- every save states the draft's currency, so a draft never leaves it to be guessed
   v_rev := public.customer_order_currency_set(p_workspace_id, v_o, v_rev);
+  -- priced only now: the currency the save sent may not be the one the draft is in, and a price is configured in the
+  -- business's currency alone. A new order has no stored lines to compare with.
+  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, v_stored, v_on,
+                                          v_rev.header ->> 'currency',
+                                          coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id);
+  update public.customer_order_revisions set lines = v_lines where id = v_rev.id returning * into v_rev;
   -- the kind is the order's own: its keys are written on the order, never kept in the revision's header
   v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);
-  return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version);
+  -- the answer says the currency the draft is in: a draft never confirmed takes the business's, whatever was sent,
+  -- so the editor shows the currency the server kept
+  return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
+                            'currency', v_rev.header ->> 'currency');
 end;
 $fn$;
-revoke execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb, jsonb, uuid)
-  from public, anon;
-grant execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb, jsonb, uuid)
-  to authenticated;
+revoke execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb,
+  jsonb, jsonb, uuid) from public, anon;
+grant execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb,
+  jsonb, jsonb, uuid) to authenticated;
 
 -- ── the anchored changes ────────────────────────────────────────────────────────────────────────────────────────────
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -633,7 +659,8 @@ $o$,
         'line_prices', public.document_line_prices(r.lines),
         -- the draft's lines whose price the customer accepted, which no save works out again
         'accepted_lines', case when r.status = 'draft'
-          then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id) else '[]'::jsonb end,
+          then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,
+                                              public.customer_order_revision_currency(r)) else '[]'::jsonb end,
 $n$);
   if v_def is null then raise exception '1262: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
