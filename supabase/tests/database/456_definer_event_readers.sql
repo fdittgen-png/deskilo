@@ -130,7 +130,7 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   || 'can_discuss_workspace_application(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
-  || 'my_workspace_applications(timestamp with time zone,uuid), respond_to_event(uuid,boolean), '
+  || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
   || 'session_late_check_in_v1(uuid,uuid,uuid)',
   'the readers that apply the rule');
 

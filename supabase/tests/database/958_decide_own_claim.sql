@@ -264,8 +264,13 @@ select is(pg_temp.refused('a1', pg_temp.pay_bill(current_setting('t.o1'), 1000))
 select is(pg_temp.since(), 'bill_paid 1000 EUR applied', 'and it is recorded');
 
 -- ── 5. the amount is one of the business's own currency ─────────────────
-create function pg_temp.business_in(p_currency text) returns void language sql security definer as $$
+-- a business that has recorded money keeps its currency: the guard is passed by, so that the documents turn foreign
+create function pg_temp.business_in(p_currency text) returns void language plpgsql as $$
+begin
+  perform set_config('session_replication_role', 'replica', true);
   update public.workspaces set currency_code = p_currency where id = pg_temp.ws();
+  perform set_config('session_replication_role', 'origin', true);
+end;
 $$;
 -- what the owner is answered by [p_sql], undone again: done, or the code of the refusal
 create function pg_temp.would(p_sql text) returns text language plpgsql as $$
