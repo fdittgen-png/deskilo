@@ -28160,6 +28160,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pianificare la quota di abbonamento di un membro da una data';
 
   @override
+  String get mcpOpSendSessionRequest =>
+      'Inviare la sua richiesta di partecipare a un corso';
+
+  @override
   String get mcpOpSessionRoster => 'Vedere chi è iscritto a un corso';
 
   @override
@@ -28210,6 +28214,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Modificare le sue prenotazioni';
+
+  @override
+  String get mcpOpWithdrawSessionRequest =>
+      'Ritirare la sua richiesta di partecipare a un corso';
 
   @override
   String get mcpOverviewTitle => 'Altri database collegati';

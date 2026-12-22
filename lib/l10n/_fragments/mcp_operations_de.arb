@@ -55,5 +55,7 @@
   "mcpOpAddWalkIn": "Eine Person ohne Buchung zu einem Kurs hinzufügen",
   "mcpOpFindClients": "Einen Kunden nach Namen suchen",
   "mcpOpBookAppointmentForClient": "Einen Termin für einen Kunden buchen",
-  "mcpOpCreateClient": "Einen neuen Kunden anlegen, nach Ihrer Bestätigung"
+  "mcpOpCreateClient": "Einen neuen Kunden anlegen, nach Ihrer Bestätigung",
+  "mcpOpSendSessionRequest": "Ihre Anfrage für die Teilnahme an einem Kurs senden",
+  "mcpOpWithdrawSessionRequest": "Ihre Anfrage für die Teilnahme an einem Kurs zurückziehen"
 }

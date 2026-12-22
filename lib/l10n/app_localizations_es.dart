@@ -28102,6 +28102,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Programar la parte de suscripción de un miembro desde una fecha';
 
   @override
+  String get mcpOpSendSessionRequest =>
+      'Enviar su solicitud para participar en una clase';
+
+  @override
   String get mcpOpSessionRoster => 'Ver quién está inscrito en una clase';
 
   @override
@@ -28151,6 +28155,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Cambiar sus reservas';
+
+  @override
+  String get mcpOpWithdrawSessionRequest =>
+      'Retirar su solicitud para participar en una clase';
 
   @override
   String get mcpOverviewTitle => 'Otras bases de datos conectadas';

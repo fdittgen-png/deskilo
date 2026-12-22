@@ -27904,6 +27904,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Schedule a member\'s subscription share from a date';
 
   @override
+  String get mcpOpSendSessionRequest => 'Send your request to join a class';
+
+  @override
   String get mcpOpSessionRoster => 'See who is booked in a class';
 
   @override
@@ -27950,6 +27953,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Change your reservations';
+
+  @override
+  String get mcpOpWithdrawSessionRequest =>
+      'Withdraw your request to join a class';
 
   @override
   String get mcpOverviewTitle => 'Other connected databases';

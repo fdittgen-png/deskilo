@@ -114,7 +114,9 @@
                           "deskilo_add_walk_in",
                           "deskilo_find_clients",
                           "deskilo_book_appointment_for_client",
-                          "deskilo_create_client"
+                          "deskilo_create_client",
+                          "deskilo_send_session_request",
+                          "deskilo_withdraw_session_request"
                         ]
                       },
                       "arguments": {
@@ -1267,7 +1269,9 @@
               "add_walk_in",
               "find_clients",
               "book_appointment_for_client",
-              "create_client"
+              "create_client",
+              "send_session_request",
+              "withdraw_session_request"
             ]
           },
           "workspace_id": {
@@ -4091,6 +4095,87 @@
           "workspace_id"
         ],
         "x-operation": "create_client",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "SendSessionRequestInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class to ask for: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What the person wants to tell the business, in their own words. Omit when they gave no message. The business may allow a shorter text: message_too_long is the refusal."
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "send_session_request",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "WithdrawSessionRequestInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class whose request to withdraw: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "withdraw_session_request",
         "x-rpc": null,
         "x-handler": true
       }

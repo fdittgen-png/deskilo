@@ -228,6 +228,9 @@ void main() {
         // #3637 — the person's own appointment, booked through the same core
         // as book_session; a deposit it asks for is the person's own invoice.
         'book_appointment',
+        // The person's own request to join a class: it holds no place, and only the business answers it.
+        'send_session_request',
+        'withdraw_session_request',
       });
     });
 

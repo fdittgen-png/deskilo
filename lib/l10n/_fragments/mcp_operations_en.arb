@@ -226,5 +226,13 @@
   "mcpOpCreateClient": "Create a new client, after your confirmation",
   "@mcpOpCreateClient": {
     "description": "#2394 generated from contracts/mcp/operations.json (create_client)"
+  },
+  "mcpOpSendSessionRequest": "Send your request to join a class",
+  "@mcpOpSendSessionRequest": {
+    "description": "#2394 generated from contracts/mcp/operations.json (send_session_request)"
+  },
+  "mcpOpWithdrawSessionRequest": "Withdraw your request to join a class",
+  "@mcpOpWithdrawSessionRequest": {
+    "description": "#2394 generated from contracts/mcp/operations.json (withdraw_session_request)"
   }
 }

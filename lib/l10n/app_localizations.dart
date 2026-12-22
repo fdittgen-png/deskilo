@@ -43574,6 +43574,12 @@ abstract class AppLocalizations {
   /// **'Schedule a member\'s subscription share from a date'**
   String get mcpOpScheduleShare;
 
+  /// #2394 generated from contracts/mcp/operations.json (send_session_request)
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request to join a class'**
+  String get mcpOpSendSessionRequest;
+
   /// #2394 generated from contracts/mcp/operations.json (get_session_roster)
   ///
   /// In en, this message translates to:
@@ -43669,6 +43675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change your reservations'**
   String get mcpOpUpdateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (withdraw_session_request)
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request to join a class'**
+  String get mcpOpWithdrawSessionRequest;
 
   /// #1625 MCP status: mcpOverviewTitle
   ///

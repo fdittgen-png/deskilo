@@ -55,5 +55,7 @@
   "mcpOpAddWalkIn": "Añadir a una persona sin reserva a una clase",
   "mcpOpFindClients": "Buscar un cliente por su nombre",
   "mcpOpBookAppointmentForClient": "Pedir una cita para un cliente",
-  "mcpOpCreateClient": "Crear un cliente nuevo, tras su confirmación"
+  "mcpOpCreateClient": "Crear un cliente nuevo, tras su confirmación",
+  "mcpOpSendSessionRequest": "Enviar su solicitud para participar en una clase",
+  "mcpOpWithdrawSessionRequest": "Retirar su solicitud para participar en una clase"
 }
