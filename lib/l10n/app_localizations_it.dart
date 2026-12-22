@@ -23699,7 +23699,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceMissingSellerRegime =>
-      'La posizione dell’impresa rispetto all’IVA: aprite l’identità legale e scegliete una delle tre risposte';
+      'La posizione dell’impresa rispetto all’IVA: apra l’identità legale e scelga una delle tre risposte';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -59100,11 +59100,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String vatAnswerPrints(String text) {
-    return 'Senza IVA, le vostre fatture riportano: $text';
+    return 'Senza IVA, le Sue fatture riportano: $text';
   }
 
   @override
-  String get vatAnswerQuestion => 'Addebitate l’IVA?';
+  String get vatAnswerQuestion => 'Addebita l’IVA?';
 
   @override
   String get vatAnswerSmall => 'Siamo sotto il limite delle piccole imprese';

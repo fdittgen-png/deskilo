@@ -5185,6 +5185,7 @@ const Set<String> uiKeys = {
   'setup-legal-lock',
   'setup-legal-open-full',
   'setup-legal-preview',
+  'setup-legal-regime-field',
   'setup-legal-registration',
   'setup-legal-save',
   'setup-levels',

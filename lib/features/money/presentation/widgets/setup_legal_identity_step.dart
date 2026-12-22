@@ -227,6 +227,7 @@ class _SetupLegalIdentityStepState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   VatAnswerFields(
+                    key: const ValueKey('setup-legal-regime-field'),
                     keyPrefix: 'setup-legal',
                     value: regime,
                     onChanged: (value) => _regime.value = value,

@@ -13196,7 +13196,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
-  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: aprite l’identità legale e scegliete una delle tre risposte",
+  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: apra l’identità legale e scelga una delle tre risposte",
   "invoiceMissingSellerRegion": "La regione dell'indirizzo dell'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell'identità legale, in «Indirizzo di fatturazione elettronica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -32773,8 +32773,8 @@
   "vatAnswerCharges": "Addebitiamo l’IVA",
   "vatAnswerOtherText": "Usare un altro testo",
   "vatAnswerOutside": "La nostra attività è fuori campo IVA (associazione, ente pubblico)",
-  "vatAnswerPrints": "Senza IVA, le vostre fatture riportano: {text}",
-  "vatAnswerQuestion": "Addebitate l’IVA?",
+  "vatAnswerPrints": "Senza IVA, le Sue fatture riportano: {text}",
+  "vatAnswerQuestion": "Addebita l’IVA?",
   "vatAnswerSmall": "Siamo sotto il limite delle piccole imprese",
   "vatChangeByLaw": "Modifica per legge",
   "@vatChangeByLaw": {
