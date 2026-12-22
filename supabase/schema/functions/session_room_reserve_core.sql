@@ -14,6 +14,7 @@ declare
   v_note text := nullif(btrim(coalesce(p_note, '')), '');
   v_span tstzrange;
   v_waits boolean;
+  v_hire jsonb;
   v_r public.session_room_reservations;
 begin
   if v_me is null or not public.feature_effective(p_workspace_id, 'sessionRoomReservations')
@@ -59,6 +60,8 @@ begin
   end if;
   v_span := public.session_room_reservation_span(p_purpose, p_starts_at, p_ends_at, p_buffer_before, p_buffer_after);
   v_waits := public.session_room_reservation_check(p_workspace_id, p_room_id, p_purpose, p_starts_at, p_ends_at, v_span, v_any);
+  -- what it costs, or why it cannot be hired, before the room is taken
+  v_hire := public.session_room_hire_terms_for(p_workspace_id, p_room_id, p_purpose, v_practitioner, p_starts_at, p_ends_at, v_me);
 
   perform public.session_room_lock(p_workspace_id, array[p_room_id]);
   perform public.session_room_reservation_free(p_workspace_id, p_room_id, v_span, null);
@@ -67,6 +70,8 @@ begin
   values (p_workspace_id, p_room_id, v_practitioner, p_purpose, case when v_waits then 'requested' else 'reserved' end,
           p_starts_at, p_ends_at, p_buffer_before, p_buffer_after, v_span, v_note, v_me)
   returning * into v_r;
+  perform public.session_room_hire_freeze(p_workspace_id, v_r.id, v_hire);
+  perform public.session_room_notice(v_r.id, 'session_room_reserved', v_me);
   if v_waits then
     perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;

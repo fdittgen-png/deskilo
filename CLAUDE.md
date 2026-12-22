@@ -9,7 +9,7 @@ identity form, one-branch-at-a-time). This file indexes the skills and execution
 | Skill | Use it when |
 |---|---|
 | `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → push refs/ready (the check's evidence in the READY note); the merge queue trains it and autopilot batches it |
-| `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at the atomic READY push, sql_check, lane db-preview with files=true, copy contract, policies and functions byte-exact |
+| `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at the atomic READY push, db.py on this machine (replay, pgTAP, writes contract, policies and functions), then check.sh |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not the code |
 | `deskilo-reports` | anything printed: kinds, placeholders, layouts, the CLI, the letter standard |
 | `deskilo-forms` | any form: the scaffold (sheet, dialog, wizard, screen), the form kit, domain-first validation, the form checklist and ratchets |

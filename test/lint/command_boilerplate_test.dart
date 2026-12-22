@@ -23,7 +23,7 @@ final _idempotency = RegExp(
 /// #4454 -- the request store's helpers are the one place that reads it (and takes its lock): a restatement of one of
 /// them is the helper itself, not a copy, and its body is not read.
 final _helperBody = RegExp(
-  r'create\s+or\s+replace\s+function\s+public\.(?:request_begin|request_finish|request_stored|purchase_request_begin|purchase_request_end)\s*\(.*?\$fn\$.*?\$fn\$',
+  r'create\s+or\s+replace\s+function\s+public\.(?:request_begin|request_finish|request_stored|request_answers_erase|purchase_request_begin|purchase_request_end)\s*\(.*?\$fn\$.*?\$fn\$',
   caseSensitive: false,
   dotAll: true,
 );

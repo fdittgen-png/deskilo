@@ -660,7 +660,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 - El token se guarda en el servidor y no vuelve a mostrarse.
 - El archivo válido es una factura EN 16931. Si su país exige una plataforma, y cuál, es algo que debe confirmar con su gestor.
 - Enviar el archivo es el segundo de tres pasos: véase [Lo que emite la aplicación y lo que queda en manos de su gestor](help:user.invoicing.scope).
-- En Italia no se emite ninguna factura antes de que la plataforma nacional (el SdI) haya aceptado un documento del espacio. **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el espacio emite; unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba.
+- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica** de su página **Mis espacios**. Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
 
 **Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Identidad legal](help:user.money.legal.identity)
 
@@ -1458,25 +1458,26 @@ Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### El plan de cuentas
+### La contabilidad
 
 **Público:** Propietario · Administrador/a de facturación
 
-Lleva los libros en DesKilo y quiere ver en un solo lugar las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.
+Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos del año con todos los documentos.
 
 **Pasos**
 
-1. Abra [Plan de cuentas](app:/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta en la página **Datos maestros**. Con varias sedes, elija la sede en la barra.
-2. Una sede sin cuentas ofrece **Empezar por el plan propuesto**: lea las cuentas y el tipo de asiento propuesto para cada una, y toque **Añadir estas cuentas**.
-3. Toque **Añadir una cuenta**, o una cuenta para editarla. El código está junto al tipo; cada problema se indica bajo su campo.
-4. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale (hoy, salvo que lo cambie) y guarde.
+1. Abra [Contabilidad](app:/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta de la página **Datos maestros**. La página muestra tres pasos con su estado y se abre en el primero pendiente. Con varias sedes, elija la sede en la barra.
+2. Responda a **¿Quién lleva su contabilidad?**: **Yo, aquí** o **Mi asesor contable**. El emisor, la moneda y el inicio del año ya están rellenados; **Cambiar** los muestra. **Yo, aquí** añade también las cuentas propuestas.
+3. En **Cuentas**, añada una cuenta o toque una para editarla. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale, y guarde.
+4. En **Diarios y exportación**, toque un archivo. Un archivo que no se puede crear dice por qué, con un botón al paso que lo resuelve.
 
 **Conviene saber**
 
-- Clientes, Ingresos y Banco están marcados como **Obligatoria**: un libro local no puede empezar sin ellos.
-- En cuanto un tipo de asiento usa una cuenta, su código, su tipo y sus asientos se mantienen. Añada en su lugar una cuenta nueva y dirija a ella el tipo de asiento. Una cuenta que ningún tipo de asiento usa se puede quitar.
-- Un cambio vale desde su día y no reescribe nada registrado antes; las versiones anteriores aparecen en el cambio.
-- Si la adición del plan propuesto se detuvo a medias, la página ofrece completarla y solo añade lo que falta.
+- Las cuentas se aplican desde el inicio del año de su primer documento. Si empiezan más tarde, la página cuenta los documentos omitidos y ofrece aplicarlas desde ese día. Un periodo cerrado nunca cambia.
+- Las mercancías y los servicios pueden tener cuentas propias. Cuando **Venta de mercancías** y **Compra de mercancías para reventa** tienen una cuenta, las líneas de factura que venden mercancías y las compras marcadas **Mercancías para reventa** van a ella; sin cuenta, quedan en ingresos y existencias.
+- No se escribe ningún diario mientras las cuentas no contengan ningún documento del año: la página dice cuántos faltan.
+- Cuando un tipo de asiento usa una cuenta, su código, tipo y asientos no cambian. Una cuenta sin tipo de asiento se puede eliminar.
+- Un cambio vale desde su día y no reescribe nada anterior.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dónde se conservan los registros
@@ -1487,7 +1488,7 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 
 **Pasos**
 
-1. Abra [Identidad legal y facturación electrónica](app:/legal-identity) y vaya a la sección **Libro contable**.
+1. Abra [Contabilidad](app:/money/accounting/chart) y elija **Quién lleva las cuentas**.
 2. Lea **Dónde se conservan los registros**, junto a los plazos de conservación.
 3. Para una empresa canadiense cuyos registros se guardan fuera de Canadá, introduzca **Autorización de la CRA para conservar los registros fuera de Canadá** en los ajustes del espacio, bajo **Lugar de conservación de los registros**.
 

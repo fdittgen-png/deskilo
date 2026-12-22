@@ -16,6 +16,8 @@ declare
   v_after int;
   v_span tstzrange;
   v_waits boolean;
+  v_requote boolean;
+  v_hire jsonb;
 begin
   if v_me is null or public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'sessionRoomReservations')
      or not (v_any or public.has_permission(p_workspace_id, 'reserveRooms')) then
@@ -46,12 +48,24 @@ begin
   v_waits := public.session_room_reservation_check(p_workspace_id, v_room, v_r.purpose, p_starts_at, p_ends_at, v_span, v_any)
              -- whoever manages the services moves a request, they do not decide it
              or (v_any and v_r.state = 'requested');
+  -- only another time or room is quoted again: a change of the buffers alone keeps the price told
+  v_requote := (v_room, p_starts_at, p_ends_at) is distinct from (v_r.room_id, v_r.starts_at, v_r.ends_at);
+  if v_requote then
+    v_hire := public.session_room_hire_terms_for(p_workspace_id, v_room, v_r.purpose, v_r.practitioner_id, p_starts_at, p_ends_at,
+                                                 v_me, v_r.id);
+    v_r.hire_deadline_kept := public.session_room_hire_deadline_kept(v_r, v_me);
+    v_r.moved_by := v_me;
+  end if;
   perform public.session_room_reservation_free(p_workspace_id, v_room, v_span, v_r.id);
   update public.session_room_reservations
      set room_id = v_room, starts_at = p_starts_at, ends_at = p_ends_at, buffer_before_minutes = v_before,
          buffer_after_minutes = v_after, occupied = v_span, state = case when v_waits then 'requested' else 'reserved' end,
-         event_id = null
+         event_id = null, moved_by = v_r.moved_by, hire_deadline_kept = v_r.hire_deadline_kept
    where id = v_r.id;
+  if v_requote then
+    perform public.session_room_hire_freeze(p_workspace_id, v_r.id, v_hire);
+    perform public.session_room_notice(v_r.id, 'session_room_moved', v_me);
+  end if;
   -- nobody decides on the time it left; untied first, so that this does not cancel the reservation
   update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';
   if v_waits then

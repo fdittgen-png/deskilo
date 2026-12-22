@@ -26,12 +26,14 @@ import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import 'data/customer_kpi_repository.dart';
-import 'data/demo_orders_domain.dart' show orderDiscountMost;
+import 'data/demo_orders_domain.dart' show defaultDeliveryModeOf, orderDiscountMost, partialDeliveryOfBusiness;
+import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
+import 'data/money/demo_goods_delivery.dart' show demoDeliveriesSeeded, demoGoodsLeaveWithInvoice;
 import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
@@ -45,6 +47,7 @@ import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
+import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
@@ -96,7 +99,11 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ...demoPurchasingOverrides(buying.home, spaces: buying),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.billingCustomers)),
+      (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
+        // whether orders may be delivered in parts, as the space's settings say
+        ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
+        // and how the goods of a new quote or order change hands
+        ..handoverMode = (() => defaultDeliveryModeOf(ref.read(activeSettingsProvider))),
     ),
     // the persons known at the customers: one store, keyed by the space, empty until the visitor adds one
     customerContactRepositoryProvider.overrideWith((ref) => InMemoryCustomerContacts()),
@@ -128,6 +135,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4623 — each space reads its own sales orders.
     customerOrderRepositoryProvider.overrideWith(
       (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))
+        // with deliveries switched off, an invoice takes the goods out itself
+        ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
+        // the seed's deliveries are part of what an order says was delivered
+        ..deliveriesSeeded = demoDeliveriesSeeded(ref)
         ..linePrices = ref.watch(linePriceReaderProvider)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),

@@ -7,8 +7,10 @@
 // preview is its own answer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'document_handover.dart';
 import 'line_price.dart';
 import 'previewed_document.dart';
+import 'sales_policy.dart';
 
 export 'line_price.dart';
 
@@ -34,6 +36,8 @@ class StandaloneLine {
     this.lineNo,
     this.requestedOn,
     this.price,
+    this.policies = const SalesPolicies(),
+    this.deliveryAddress,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -80,6 +84,15 @@ class StandaloneLine {
   /// Where [unitPrice] comes from, on a quotation or an order line; null on an invoice line and from a server that does
   /// not say.
   final LinePrice? price;
+
+  /// Whether a part of the line may be delivered, on a quotation or an order line; nothing said: the order's word.
+  final SalesPolicies policies;
+
+  /// Where the line's goods go, on a quotation or an order line; null: where the document's go.
+  final HandoverAddress? deliveryAddress;
+
+  /// Whether the line supplies goods, from the stock or not: its way of changing hands is asked for.
+  bool get suppliesGoods => supply == 'goods';
 
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
@@ -153,14 +166,16 @@ class StandaloneLine {
 
   /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
   /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day),
-  /// and with where its price comes from, when that is known: the server keeps a price sent as typed and works any
-  /// other out again.
+  /// with its policies and its own delivery address, said as none in the same way, and with where its price comes from, when that is known: the server
+  /// keeps a price sent as typed and works any other out again.
   Map<String, Object?> toDatedWire() => {
     ...toWire(),
     'requested_on': switch (requestedOn) {
       final day? => isoDay(day),
       null => null,
     },
+    SalesPolicies.key: policies.toWire(),
+    DocumentHandover.addressFact: deliveryAddress?.toWire(),
     if (price case final p?) 'price_source': p.source.wire,
   };
 
@@ -182,6 +197,12 @@ class StandaloneLine {
 
   /// The same line with where its price comes from (null: not said).
   StandaloneLine withPrice(LinePrice? price) => _copy((c) => c.price = price);
+
+  /// The same line with [policies] as its own word on being delivered in parts.
+  StandaloneLine withPolicies(SalesPolicies policies) => _copy((c) => c.policies = policies);
+
+  /// The same line with its goods going to [address] (null: where the document's go).
+  StandaloneLine withDeliveryAddress(HandoverAddress? address) => _copy((c) => c.deliveryAddress = address);
 
   factory StandaloneLine.fromJson(JsonReader r) {
     final u = r.objectOrNull('unit');
@@ -205,6 +226,8 @@ class StandaloneLine {
         final day? => DateTime.tryParse(day),
         null => null,
       },
+      policies: SalesPolicies.fromJson(r.raw(SalesPolicies.key)),
+      deliveryAddress: HandoverAddress.ofLine(r.raw(DocumentHandover.addressFact)),
       pieceTags: [
         for (final u in r.objects('units', (u) => u.stringOr('tag')))
           if (u.isNotEmpty) u,
@@ -231,7 +254,9 @@ class _LineCopy {
       variantId = _from.variantId,
       lineNo = _from.lineNo,
       requestedOn = _from.requestedOn,
-      price = _from.price;
+      price = _from.price,
+      policies = _from.policies,
+      deliveryAddress = _from.deliveryAddress;
 
   final StandaloneLine _from;
   String? lineId;
@@ -249,6 +274,8 @@ class _LineCopy {
   String? lineNo;
   DateTime? requestedOn;
   LinePrice? price;
+  SalesPolicies policies;
+  HandoverAddress? deliveryAddress;
 
   /// The line as set.
   StandaloneLine get line => StandaloneLine(
@@ -270,6 +297,8 @@ class _LineCopy {
     lineNo: lineNo,
     requestedOn: requestedOn,
     price: price,
+    policies: policies,
+    deliveryAddress: deliveryAddress,
   );
 }
 
@@ -294,6 +323,7 @@ class StandaloneDraft {
     this.buyerReference = '',
     this.purchaseOrder = '',
     this.terms,
+    this.paymentMethod = '',
   });
 
   /// Null until the first save; with [revision], the saved state this edits.
@@ -310,6 +340,10 @@ class StandaloneDraft {
 
   /// The terms the invoice names; null while the business keeps no profiles (nothing is sent).
   final DocumentTerms? terms;
+
+  /// How the order behind the draft will be paid, a word of the server's list; '' for a draft without an order. Never sent:
+  /// the server takes it from the order itself.
+  final String paymentMethod;
 
   List<Map<String, Object?>> linesWire() => [for (final l in lines) l.toWire()];
 

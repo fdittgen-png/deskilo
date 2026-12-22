@@ -345,6 +345,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/bank-accounts', RouteClass.workspace, namesRole: true, place: 'drawer-cash', measure: PageMeasure.work), // #4496; #4795 a records page
   RouteRule('/money/bank', RouteClass.workspace, namesRole: true, place: 'drawer-bank-statements', measure: PageMeasure.work), // #5136 load a file, map its movements
   RouteRule('/money/expense-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4512; #4795 a records page
+  RouteRule('/money/customer-groups', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // a master-data list
   RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4529; #4795 a records page
   RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4532; #4795 a records page
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4533; #4795 a records page
@@ -355,6 +356,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3632; #4689 the classes as a table at the desk
   RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; #4691 the day's list beside a session's people at the desk
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
+  RouteRule('/sessions/my-rooms', RouteClass.workspace, place: 'drawer-session-my-rooms', measure: PageMeasure.form), // a practitioner's own rooms
   RouteRule('/sessions/customers', RouteClass.workspace, namesRole: true, place: 'drawer-session-customers', measure: PageMeasure.work), // the studio's customers table
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3633; #4836 opened from Classes; #4794 its cards side by side
   RouteRule('/sessions/appointment', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3637 opened from Classes

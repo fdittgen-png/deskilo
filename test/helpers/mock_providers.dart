@@ -236,6 +236,7 @@ import 'in_memory_default_level_store.dart';
 import 'in_memory_fakes.dart';
 import 'memory_recorder_log_backend.dart';
 import 'readiness_only_issue_drafts.dart';
+import 'room_hire_fake.dart';
 import 'test_clock.dart';
 import 'test_workspace_context.dart';
 import 'unavailable_kpi_repository.dart';
@@ -319,9 +320,13 @@ List<Override> standardTestOverrides({
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
   SessionBookingPort? sessionBooking,
+  // what the classes cost; nothing is priced unless a test says so
+  ClassPricePort? classPrices,
   SessionRosterPort? sessionRoster,
   // the requests to join a class: the Demo's over the book above, decided by nobody unless a test gives its own
   SessionJoinRequestPort? sessionJoinRequests,
+  // the rooms reserved: none unless a test gives a store
+  SessionRoomReservationPort? sessionRoomReservations,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -478,6 +483,9 @@ List<Override> standardTestOverrides({
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    classPricePortProvider.overrideWith(
+      (ref) => classPrices ?? InMemoryClassPrices(ref.watch(sessionBookingPortProvider), (_, _) async => null),
+    ),
     // no test reaches the server's requests by accident
     sessionJoinRequestPortProvider.overrideWith(
       (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
@@ -490,6 +498,16 @@ List<Override> standardTestOverrides({
         now: () => kTestNow,
       ),
     ),
+    // no test reaches the server's room reservations by accident
+    sessionRoomReservationPortProvider.overrideWith(
+      (ref) => sessionRoomReservations ?? InMemorySessionRoomReservations(
+        rooms: (ws) => ref.read(sessionRoomsProvider(ws).future),
+        caller: (_) => (manages: false, reserves: false, practitionerId: null),
+        now: () => kTestNow,
+        wall: (at) => at.toUtc(),
+      ),
+    ),
+    sessionRoomHirePortProvider.overrideWith((ref) => roomHireOver(ref.watch(sessionRoomReservationPortProvider))),
     // #3635 — no test reaches the server's roster by accident
     sessionRosterPortProvider.overrideWith(
       (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),

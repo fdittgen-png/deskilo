@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -62,8 +63,10 @@ class PieceTags {
   void dispose() => next.dispose();
 }
 
-/// What a refused put-away says: a refused piece is named by its place among the line's tags.
+/// What a failed put-away says: a refused piece is named by its place among the line's tags, and one that may be saved
+/// is never said to be lost.
 String putAwayProblem(AppLocalizations l10n, Object e) {
+  if (writeMayBeSaved(e)) return l10n.stockPutAwayMayBeSaved;
   if (e is! StockTagRefused) return stockProblemText(l10n, e);
   final text = stockProblemText(l10n, e, subject: StockSubject.tag);
   final unit = e.piece;

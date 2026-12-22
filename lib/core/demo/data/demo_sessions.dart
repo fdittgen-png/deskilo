@@ -18,30 +18,37 @@
 // taken: Ellie's, given by her accepted request (the Demo counts the others, it does not name them); the requests
 // themselves are kept by DemoSessionJoinRequests, at the end of this file.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../demo_space_ids.dart' show demoStudioSpaceId;
 import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
-    show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
+    show WorkspacePermission, currentWorkspaceProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
+/// The rate cards of a Demo business, as its rentals keep them.
+typedef DemoRoomRates = RoomRates;
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
-/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen).
+/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
+/// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
-    Future<String> Function(Ref ref, String workspaceId) keptTreatment) => [
+    Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
@@ -69,6 +76,11 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     ),
   ),
   sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
+  // what those classes cost the person who looks, and what their passes pay
+  classPricePortProvider.overrideWith((ref) => InMemoryClassPrices(
+    ref.watch(sessionBookingPortProvider),
+    (ws, s) => _demoClassPrice(ref, money(ref), ws, s),
+  )),
   // the requests to join a class, in the same book: whoever books for anyone decides them
   sessionJoinRequestPortProvider.overrideWith((ref) => DemoSessionJoinRequests(
     _demoSessionBookingOf(money(ref), money(ref).clock),
@@ -96,7 +108,9 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
     final seed = demoSessionRosters(clock());
-    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder);
+    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
+      payments: demoRosterPayments(), tellsMoney: () => ref.read(myPermissionsProvider).any(
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices));
   }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(
@@ -148,6 +162,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
+  ..._demoRoomOverrides(money, zone, roomRates),
   // #3639 -- the notices the Demo's person gets: every one, until they turn one off
   // the reference business sells session passes: the end of one is offered too
   sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
@@ -158,8 +173,184 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   }),
 ];
 
+/// The rooms practitioners reserve in the Demo and what they cost, over one store.
+List<Override> _demoRoomOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+  DemoRoomRates rates,
+) => [
+  // the rooms reserved, beside the classes of the same timetable
+  sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomHire(
+    caller: (ws) {
+      final held = ref.read(myPermissionsProvider);
+      return (
+        manages: held.contains(WorkspacePermission.manageServices),
+        reserves: held.contains(WorkspacePermission.reserveRooms),
+        practitionerId: demoPractitionerOf(ws, ref.read(myMemberProvider).value?.id),
+      );
+    },
+    now: money(ref).clock,
+    wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
+    classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
+    store: _roomsReserved[money(ref)] ??= RoomReservationStore(),
+    hiredOut: (
+      terms: (_) => ref.read(roomsHiredOutProvider)
+          ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
+          : null,
+      lines: rates,
+      finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
+      kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
+    ),
+  )),
+  // what those rooms cost, asked of the same store
+  sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
+    final SessionRoomHirePort hire => hire,
+    _ => throw StateError('the Demo keeps the price of a room with its reservation'),
+  }),
+];
+
+// The Demo's rooms reserved. In Studio Brighton, on the Saturday after next Friday's moved class: Emil holds the Treatment
+// room from 9:00 to 12:00 for his own clients, and Dalia holds Studio A from 14:00 to 17:00 for a workshop of the studio;
+// on the Monday of that week Studio A is cleaned from 8:00 to 10:00. The Treatment room is open to the practitioners' own
+// work, the other rooms are not. Last month Emil hired two rooms: the Treatment room for three hours at 18.00, and, given
+// him by the studio, Studio A for two hours at 30.00; both are on the invoice of that month's end
+// (demoStudioHire). The other businesses start with nothing reserved. Kept in memory for the session, and made
+// only once the studio is opened.
+
+/// The rooms of the Demo's businesses, reserved by [caller] on the clock [now]; [classes] are those already
+/// given there, and [store] what was reserved before, when somebody else asks.
+@visibleForTesting
+InMemorySessionRoomReservations demoRoomReservations({
+  required RoomCaller Function(String workspaceId) caller,
+  required DateTime Function() now,
+  required DateTime Function(DateTime instant) wall,
+  Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
+  RoomReservationStore? store,
+  bool Function(KeptRoomReservation held)? cancelsLate,
+}) => InMemorySessionRoomReservations(
+  rooms: (ws) async => demoSessionRooms[ws] ?? const [],
+  practitioners: (ws) async => {for (final p in _practitioners(ws)) p.id: p.displayName},
+  caller: caller,
+  now: now,
+  wall: wall,
+  rules: (roomId) => RoomReserveRules(ownWork: roomId == demoTreatmentRoomId),
+  classes: classes,
+  store: store,
+  cancelsLate: cancelsLate,
+  seed: (ws) => ws == demoStudioSpaceId ? _studioRoomsHeld(now()) : const [],
+);
+
+/// How a Demo business hires its rooms out: its [terms], none while it does not; the rate cards ([lines]); who may see the
+/// finances ([finance]); and [kept], the prices so far and whom each practitioner is invoiced as.
+typedef DemoHire = ({
+  RoomHireRules? Function(String workspaceId) terms,
+  RoomRates lines,
+  bool Function(String workspaceId) finance,
+  RoomHireStore kept,
+});
+
+/// Those rooms with what they cost, as [hiredOut] says.
+@visibleForTesting
+InMemorySessionRoomHire demoRoomHire({
+  required RoomCaller Function(String workspaceId) caller,
+  required DateTime Function() now,
+  required DateTime Function(DateTime instant) wall,
+  required DemoHire hiredOut,
+  Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
+  RoomReservationStore? store,
+}) {
+  late final InMemorySessionRoomHire hire;
+  return hire = InMemorySessionRoomHire(
+    reservations: demoRoomReservations(
+      caller: caller,
+      now: now,
+      wall: wall,
+      classes: classes,
+      store: store,
+      cancelsLate: (held) => hire.hires(held),
+    ),
+    store: hiredOut.kept,
+    caller: caller,
+    finance: hiredOut.finance,
+    lines: hiredOut.lines,
+    rules: hiredOut.terms,
+    now: now,
+  );
+}
+
+/// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
+@visibleForTesting
+String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null
+    ? null
+    : _practitioners(workspaceId).where((p) => p.memberId == memberId && !p.retired).firstOrNull?.id;
+
+List<SessionPractitioner> _practitioners(String workspaceId) => demoSessionPractitioners[workspaceId] ?? const [];
+
+/// What Studio Brighton starts with, seen on the day of [now].
+List<KeptRoomReservation> _studioRoomsHeld(DateTime now) {
+  final saturday = demoStudioMovedSaturday(demoDateOf(now));
+  // the hours of the studio's own clock, in Brighton
+  final location = workspaceLocationOf(demoStudioZone);
+  DateTime at(int days, int hour) =>
+      tz.TZDateTime(location, saturday.year, saturday.month, saturday.day + days, hour).toUtc();
+  KeptRoomReservation held(
+    String id,
+    String roomId,
+    RoomPurpose purpose,
+    ({int day, int from, int until}) time, {
+    ({String id, String name})? by,
+    String note = '',
+  }) => (
+    workspaceId: demoStudioSpaceId,
+    roomId: roomId,
+    details: RoomHoldDetails(
+      reservationId: 'demo-room-reservation-$id',
+      state: RoomReservationState.reserved,
+      purpose: purpose,
+      startsAt: at(time.day, time.from),
+      endsAt: at(time.day, time.until),
+      practitionerId: by?.id,
+      practitioner: by?.name ?? '',
+      note: note,
+    ),
+  );
+  const emil = (id: 'demo-studio-emil', name: 'Emil Brandt');
+  const mondayBefore = DateTime.monday - DateTime.saturday;
+  return [
+    held('emil', demoTreatmentRoomId, RoomPurpose.ownWork, (day: 0, from: 9, until: 12),
+        by: emil),
+    held('dalia', demoStudioARoomId, RoomPurpose.business, (day: 0, from: 14, until: 17),
+        by: (id: 'demo-studio-dalia', name: 'Dalia Okafor'), note: 'Handstand workshop'),
+    held('cleaning', demoStudioARoomId, RoomPurpose.notBookable, (day: mondayBefore, from: 8, until: 10)),
+    // last month's, over and invoiced
+    ...demoStudioHiredRooms(now),
+  ];
+}
+
+/// The rooms reserved in one Demo business, by its money: kept while a visitor changes whom they look through.
+final _roomsReserved = Expando<RoomReservationStore>('demo rooms reserved');
+
+/// What those rooms cost and who is invoiced, kept beside them.
+final _roomsHired = Expando<RoomHireStore>('demo rooms hired');
+
+/// The classes of [plan] that take a room of the business between [from] and [to]: one started up to a day before may
+/// still be going on.
+Future<List<RoomClass>> _demoRoomClasses(
+  SessionPlanReader plan,
+  String workspaceId,
+  DateTime from,
+  DateTime to,
+) async => [
+  for (final s in await plan.sessions(workspaceId, from: from.subtract(_oneDay), to: to))
+    if (s.roomId case final roomId? when s.state != PlannedSessionState.cancelled && s.endsAt.isAfter(from))
+      (roomId: roomId, startsAt: s.startsAt, endsAt: s.endsAt, appointment: false, people: s.booked),
+];
+
 class DemoSessionBooking implements SessionBookingPort {
-  DemoSessionBooking(DateTime Function() now) : _now = now {
+  /// The classes on the clock [now]; [priceOf] is what a service offered as a class costs now, in minor units (0 for any
+  /// other service, and without it).
+  DemoSessionBooking(DateTime Function() now, {int Function(String serviceId)? priceOf})
+    : _now = now, _priceOf = priceOf ?? ((_) => 0) {
     // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
     // would draw a 09:00 class at 18:00 and an 18:00 one at 03:00
     final day = demoDateOf(_now());
@@ -226,6 +417,7 @@ class DemoSessionBooking implements SessionBookingPort {
   }
 
   final DateTime Function() _now;
+  final int Function(String serviceId) _priceOf;
   final DemoTable<BookableSession> _sessions = DemoTable((s) => s.id);
   final DemoTable<({MySessionBooking booking, String memberId})> _bookings =
       DemoTable((b) => b.booking.id);
@@ -258,13 +450,27 @@ class DemoSessionBooking implements SessionBookingPort {
         practitionerId: at.practitionerId,
         serviceId: 'demo-service-${name.toLowerCase().replaceAll(' ', '-')}',
         level: level,
+        priced: _priceOf('demo-service-${name.toLowerCase().replaceAll(' ', '-')}') > 0,
       ),
     );
   }
 
-  BookableSession _of(String sessionId) =>
-      _sessions.byId(sessionId) ??
-      (throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire));
+  /// [s] as the server prices a class (session_prices_follow): still to come and with nobody booked or waiting, it costs
+  /// what its service costs now; any other keeps what it was made or booked at. A course and an appointment never follow.
+  BookableSession _following(BookableSession s) {
+    final open = s.taken == 0 && s.waiting == 0 && s.startsAt.isAfter(_now());
+    if (!open || s.appointment || s.courseSeriesId != null) return s;
+    final priced = _priceOf(s.serviceId) > 0;
+    if (priced == s.priced) return s;
+    final now = s.withPlaces(taken: s.taken, waiting: s.waiting, priced: priced);
+    put(now);
+    return now;
+  }
+
+  BookableSession _of(String sessionId) => switch (_sessions.byId(sessionId)) {
+    final s? => _following(s),
+    null => throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire),
+  };
 
   /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
   void put(BookableSession s) => _sessions.upsert(s);
@@ -376,7 +582,7 @@ class DemoSessionBooking implements SessionBookingPort {
     for (final s in [
       ..._sessions,
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
-      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) s,
+      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) _following(s),
   ];
 
   /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
@@ -450,6 +656,13 @@ class DemoSessionBooking implements SessionBookingPort {
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko09, 'unknown');
     final (:booking, :memberId) = _bookings[i];
+    // as the server: a marked place keeps its record, and a class that has begun is no longer the person's to cancel
+    if (booking.state == SessionBookingState.attended || booking.state == SessionBookingState.noShow) {
+      throw _refused(DkCode.dko09, 'attendance_marked');
+    }
+    if (booking.state == SessionBookingState.booked && !_of(booking.sessionId).startsAt.isAfter(_now())) {
+      throw _refused(DkCode.dko09, SessionBookingRefusal.closed.wire);
+    }
     final late = booking.lateAt(_now());
     if (booking.state != SessionBookingState.cancelled) {
       final s = _of(booking.sessionId);
@@ -569,9 +782,44 @@ List<MySessionItem> _demoMySessions(
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(
-  Object owner,
+  DemoMoney owner,
   DateTime Function() now,
-) => _books[owner] ??= DemoSessionBooking(now);
+) => _books[owner] ??= DemoSessionBooking(
+  now,
+  priceOf: (id) => _demoPriceOf(owner, id),
+);
+
+/// What a class of the service [serviceId] costs: its price in [owner]'s catalogue when it is offered there as a class,
+/// else the Demo's own (`demoClassPrices`), 0 for a free one.
+int _demoPriceOf(DemoMoney owner, String serviceId) =>
+    owner.services
+        .where((s) => s.id == serviceId && s.session.offeredAs?.wire == 'class')
+        .map((s) => s.priceCents)
+        .firstOrNull ??
+    demoClassPrices[serviceId] ??
+    0;
+
+/// The price of [s] for the person of the Demo, as the server answers it: null for a free class, with the business's own
+/// VAT, and covered when something they hold on the day of the class pays for it. What the passes of the Demo do not
+/// cover ([demoClassesOutsidePasses]) keeps its price.
+Future<ClassPrice?> _demoClassPrice(Ref ref, DemoMoney owner, String workspaceId, BookableSession s) async {
+  final minor = _demoPriceOf(owner, s.serviceId);
+  if (minor == 0) return null;
+  final workspace = await ref.read(currentWorkspaceProvider.future);
+  final member = await ref.read(myMemberProvider.future);
+  final charged = vatRegimeFromWire(workspace?.vatRegime ?? '') == VatRegime.vatRegistered;
+  final held = member == null || demoClassesOutsidePasses.contains(s.serviceId)
+      ? const SessionHoldings()
+      : await ref.read(sessionHoldingsPortProvider).holdingsOf(workspaceId, member.id);
+  return ClassPrice(
+    sessionId: s.id,
+    priceMinor: minor,
+    currency: workspace?.currencyCode ?? 'EUR',
+    vatCharged: charged,
+    vatPercent: charged ? owner.vatRates.where((r) => r.isDefault).firstOrNull?.percent : null,
+    covered: held.entitlements.any((e) => e.paysOn(demoDateOf(s.startsAt))),
+  );
+}
 
 // The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
 // and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one

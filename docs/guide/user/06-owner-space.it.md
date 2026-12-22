@@ -661,7 +661,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partner commerciali
 
-**Fornitori** e **Clienti fatturati**.
+**Fornitori**, **Clienti fatturati** e **Gruppi di clienti**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organizzazione
@@ -753,6 +753,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 - Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
+- Con **Corsi** nel **Calendario**, **Avvisi** si trova accanto alle viste e conta ciò che attende la Sua decisione, quando il Suo spazio offre gli avvisi. Prendono il posto delle sessioni; scelga una vista per tornare al giorno in cui era.
 - Nella **Pianificazione settimanale**, **Progetti** accanto a **Professionisti** mostra il lavoro di progetto datato al posto delle lezioni, una colonna al giorno, ogni lavoro come la riga di una lezione; un tocco apre il suo progetto. È offerto a chi emette fatture dalle Vendite.
 - Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
 - Dopo **Pubblica**, una data che qualcuno aveva prenotato mantiene l’orario, la sala e il professionista di prima, così nessuna prenotazione si sposta a sua insaputa. La pianificazione elenca allora queste date sotto **Date prenotate lasciate com’erano**, ciascuna con il suo corso, il giorno e l’ora; modificale una alla volta se devono cambiare anche loro.
@@ -798,12 +799,13 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
 **Da sapere**
 
+- Se nulla di ciò che possiede paga la lezione, la prenotazione viene rifiutata e il messaggio dice quanto costa. Finché l'attività vende un carnet per quella lezione, **Acquista questo posto** compare accanto al messaggio. Se non è stato possibile leggere i prezzi, la pagina lo dice e non ne mostra nessuno; può prenotare comunque.
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
@@ -960,7 +962,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 **Passaggi**
 
-1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e offre **Le mie** solo se tiene una sala. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
 4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.
@@ -975,9 +977,63 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Su una sessione di **Le mie** ancora da tenere, tocchi **Chiedere un sostituto** se non può tenerla. Aggiunga una nota se lo desidera e tocchi **Inviare la richiesta**: le persone che pianificano le sessioni la ricevono una sola volta e decidono (regola di validazione **Sostituto per una sessione**). Lei resta l'insegnante della sessione finché la pianificazione non lo cambia; finché una richiesta è aperta, una seconda per la stessa sessione viene rifiutata.
 - Sopra le persone di una sessione si trova la sua **Nota della sessione**: una breve nota logistica (la sala è cambiata, i tappetini da portare), di 500 caratteri al massimo. Tocchi **Scrivi una nota** o **Modifica la nota**, poi **Salva la nota**; la nota indica chi l'ha scritta per ultimo e quando, e una nota vuota la elimina. Chi tiene la sessione e chi prenota per qualsiasi professionista la leggono e la scrivono; un altro professionista non ne vede nulla. La salute di un cliente o i dettagli del suo caso non vanno mai qui: appartengono alla scheda cliente.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
-- Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
+- Una persona senza prenotazione occupa un posto della sessione, e una tessera mancante non ferma nessuno alla porta: un corso a pagamento usa ciò che la persona possiede e, se non c'è nulla da usare, il posto resta **da pagare**. Lo stesso vale quando Lei prenota un corso per qualcun altro. Chi prenota per sé o si aggiunge da sé ha bisogno di una tessera, come prima, e così ogni persona aggiunta dal Suo assistente.
+- Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
+- Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Prenotare una sala
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve una lezione, un appuntamento o una prenotazione.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** o la **Pianificazione settimanale**, vada al giorno e tocchi **Prenota una sala**.
+2. Dica a cosa serve la sala: **Sessioni dell’attività** o **Clienti propri del professionista**. Nulla è scelto al posto suo. Chi gestisce i servizi sceglie anche il professionista, oppure **Pulizia o manutenzione** per bloccare la sala senza nessuno.
+3. Imposti il giorno e gli orari. Sono elencate tutte le sale: quelle libere si possono scegliere, le altre sono in grigio con il motivo (che cosa occupa la sala e fino a quando, o una regola dell'attività).
+4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nella **Pianificazione settimanale** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
+5. Tocchi una prenotazione per aprirla. **Sposta la prenotazione** le dà un'altra sala, un altro giorno o un'altra ora; **Annulla la prenotazione** libera la sala.
+6. In una prenotazione per le sessioni dell'attività, chi pianifica tocca **Pianifica una lezione qui**: il modulo si apre con sala, giorno, ora e professionista già compilati.
+
+**Da sapere**
+
+- Il diritto **Prenotare sale** permette a un professionista di prenotare solo per sé; gli serve la propria scheda di professionista. Chi ha **Gestire servizi e pacchetti** prenota per chiunque e non è vincolato dalle regole seguenti.
+- Gli orari, l'anticipo, la durata minima e massima, i clienti propri e l'approvazione si impostano per l'attività e per ogni sala (**Sale: approvazione** e le impostazioni accanto).
+- Una prenotazione in attesa di approvazione tiene già la sua sala. Se la sposta chi gestisce i servizi, decide un'altra persona.
+- Chi può solo vedere l'elenco presenze legge che una sala è **Occupata** e quando, mai da chi né perché.
+- Una lezione pianificata in una prenotazione resta una bozza finché non tocca **Pubblica**: prima i clienti non vedono nulla. La pianificazione rifiuta una lezione in una sala tenuta da qualcun altro.
+- Una prenotazione in cui ci sono già persone iscritte non si sposta né si annulla; le viene detto quante sono. Sposti o annulli prima quelle sessioni.
+- Se la connessione cade, tocchi di nuovo **Prenota**: la sala viene prenotata una sola volta.
+
+**Vedi anche:** [Elenco presenze](help:user.sessions.roster) · [Orario](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Noleggiare una sala per i propri clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista che prenota una sala per i propri clienti ne paga il prezzo. Lo legge prima di confermare e poi lo ritrova nella prenotazione.
+
+**Passaggi**
+
+1. Nell'elenco delle sale, tocchi **Prezzi di noleggio** su una sala e fissi quanto costa un'ora, una mezza giornata o una giornata, per tutti i professionisti o per uno di loro.
+2. Apra un professionista e tocchi **Scegli il cliente**: le sue sale sono fatturate a questo cliente. Senza non può prenotare una sala per i propri clienti.
+3. Quando un professionista prenota una sala per **Clienti propri del professionista**, il modulo mostra il prezzo, come si calcola e fino a quando l'annullamento è gratuito. Nulla viene inviato prima che il prezzo sia letto.
+4. Tocchi la prenotazione per leggere il prezzo, l'importo addebitato e la fattura. **Annulla la prenotazione** dice prima quanto costa annullare.
+5. Un professionista che non vede l'elenco presenze apre **Le mie sale** dal menu o dal calendario di **Io**.
+
+**Da sapere**
+
+- Il prezzo è letto dal professionista e da chi può vedere le finanze. Chi gestisce solo i servizi legge che si applica un prezzo.
+- Il prezzo è conservato alla prenotazione: cambiare i prezzi dopo non lo cambia. Se cambia mentre il modulo è aperto, guardi prima quello nuovo.
+- Annullare troppo tardi costa la quota fissata dall'attività. Non costa nulla quando annulla l'attività, o quando è stata lei a prenotare o spostare la sala.
+- Quando l'attività prenota una sala per un professionista o sposta la sua prenotazione, lui viene avvisato. L'avviso nomina la sala e l'ora, non il prezzo, e apre la prenotazione.
+
+**Vedi anche:** [Prenotare una sala](#prenotare-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Richieste di partecipazione
@@ -1841,7 +1897,8 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 1. Attivi **Sedi** in [Funzionalità](app:/features).
 2. Apra [Sedi](app:/settings/sites) e tocchi **Aggiungi una sede**.
-3. Compili **Nome della sede**, **Via**, **CAP**, **Città** e i piani che le appartengono.
+3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Solo il nome è obbligatorio, e il paese inizia con il suo.
+4. Salvi, poi scelga i piani che le appartengono.
 
 **Da sapere**
 

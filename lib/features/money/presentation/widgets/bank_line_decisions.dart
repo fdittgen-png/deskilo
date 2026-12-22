@@ -31,6 +31,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
+import 'bank_allocations_dialog.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_line_return_dialog.dart';
@@ -70,6 +71,8 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
   final line = ask.line;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
+  // An invoice chosen beside the movement at the desk is matched at once.
+  if (_showsAllocations(line) && ask.proposed == null) return _askAllocated(context, ask);
   switch (line.status) {
     case BankLineStatus.review:
       final duplicate = await showBankReviewDialog(context);
@@ -93,6 +96,53 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.duplicate || BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched:
       return null;
   }
+}
+
+/// Whether opening [line] shows where its money went first: money in that paid an invoice, once the server says its
+/// parts. From there a payment still partly free goes on to the match.
+bool _showsAllocations(StoredBankLine line) =>
+    line.isMoneyIn &&
+    line.allocations.isNotEmpty &&
+    (line.status == BankLineStatus.matched ||
+        line.status == BankLineStatus.pending ||
+        line.status == BankLineStatus.recorded);
+
+/// Where the money of the line of [ask] went, then what the person chose: an invoice opened over the statement, an
+/// undo, which asks its reason, or the match of what is still free.
+Future<Future<void> Function()?> _askAllocated(BuildContext context, BankLineAsk ask) async {
+  final next = await showBankAllocationsDialog(
+    context,
+    ask.line,
+    canUndo: ask.line.status != BankLineStatus.pending,
+  );
+  if (next == null || !context.mounted) return null;
+  switch (next) {
+    case (step: BankAllocationsStep.openInvoice, invoiceId: final id?):
+      await context.push(Routes.invoice(id));
+      return null;
+    case (step: BankAllocationsStep.undoPart, invoiceId: final id?):
+      return _undoPart(context, ask, id);
+    case (step: BankAllocationsStep.matchRest, invoiceId: _):
+      return _match(context, ask, offerPayment: false);
+    case (step: _, invoiceId: _):
+      return _undoIn(context, ask, takeBack: false);
+  }
+}
+
+/// What the line of [ask] paid on [invoiceId] undone alone, once the person said why.
+Future<Future<void> Function()?> _undoPart(BuildContext context, BankLineAsk ask, String invoiceId) async {
+  final line = ask.line;
+  final parts = line.allocations.where((a) => a.invoiceId == invoiceId);
+  final cents = parts.fold(0, (sum, a) => sum + a.amountCents);
+  final undo = await showBankUndoDialog(
+    context,
+    ask: BankUndoAsk(
+      ofMatch: true,
+      part: (number: parts.first.number, amount: appFormatOf(context).moneyIn(line.currency).formatMinor(cents)),
+    ),
+  );
+  if (undo == null) return null;
+  return () => ask.commands.unallocate(line, invoiceId: invoiceId, reason: undo.reason);
 }
 
 /// What the proposals of a line decided: [decided] when the person confirmed one ([write]) or cancelled; not when

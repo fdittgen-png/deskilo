@@ -46,6 +46,10 @@ String bankLineStatusLabel(
 }) =>
     switch (line.status) {
       BankLineStatus.open => _openLabel(l10n, line, money),
+      // Several invoices, or something beside the one: how many, how much of the money, and what is still credit.
+      BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched
+          when money != null && line.declaredPayment == null && _isSplit(line) =>
+        _allocatedLabel(l10n, line, money),
       BankLineStatus.review => l10n.bankLineReview,
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
       // BK1 (#5213) -- attached to a payment a customer declared: who, and how many invoices it settled.
@@ -57,8 +61,8 @@ String bankLineStatusLabel(
       BankLineStatus.recorded when line.isCustomerPayment =>
         l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
       BankLineStatus.recorded => l10n.bankLineRecorded,
-      BankLineStatus.pending => l10n.bankLinePending(line.invoiceNumber ?? ''),
-      BankLineStatus.matched => l10n.bankLineMatched(line.invoiceNumber ?? ''),
+      BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
+      BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
       BankLineStatus.reconciled when line.isRefund => l10n.bankLineRefund(line.invoiceNumber ?? ''),
       BankLineStatus.reconciled => l10n.bankLineReconciled,
@@ -74,6 +78,24 @@ String bankLineStatusLabel(
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
     };
+
+/// Whether [line] says more than "settles this invoice": it paid several, or not all of it went to the one it names.
+bool _isSplit(StoredBankLine line) =>
+    line.allocations.isNotEmpty && (line.allocatedInvoices > 1 || line.allocatedCents != line.amountCents);
+
+/// How many invoices [line] paid, how much of its money they took and what is still credit; a part that awaits
+/// approval is said for the whole line.
+String _allocatedLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents) money) {
+  final said = l10n.bankLineAllocated(
+    line.allocatedInvoices,
+    money(line.allocatedCents),
+    money(line.creditLeftCents ?? 0),
+  );
+  return line.allocations.any((a) => a.pending) ? l10n.bankLineAllocatedPending(said) : said;
+}
+
+/// The number of the one invoice [line] settles. A customer's payment assigned later names it only in its parts.
+String _oneInvoice(StoredBankLine line) => line.invoiceNumber ?? line.allocations.firstOrNull?.number ?? '';
 
 /// An open movement: money in waiting, or money out; #5202 how much of it is
 /// left once partly mapped; #5201 the bill recorded from it, waiting or approved.

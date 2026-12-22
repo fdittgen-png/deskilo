@@ -9,7 +9,7 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
-import 'package:deskilo/app/space_rental/space_rental_screen.dart';
+import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
@@ -392,7 +392,7 @@ Future<void> openWalkPage(
         FakePurchaseApprovalReads(purchases),
       ),
       // #4645 — a site with its chart, so the chart of accounts has rows.
-      if (path == '/money/accounting/chart')
+      if (path.startsWith('/money/accounting/chart'))
         bookProfileRepositoryProvider.overrideWithValue(_chartBooks()),
       // #2833 — the installation offers the availability search, as the Demo does.
       if (path == '/discover-availability')
@@ -453,7 +453,7 @@ Future<void> openWalkPage(
               )
               ..memberEmails = {'member-2': 'bob@example.test'}
               ..sites.addAll([
-                if (path == '/money/accounting/chart')
+                if (path.startsWith('/money/accounting/chart'))
                   const Site(id: 'site-1', workspaceId: 'ws-1', name: 'Atelier', legalId: '111', countryCode: 'FR', isDefault: true),
               ])
               ..conversations.addAll([
@@ -600,6 +600,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<ServiceFulfilment>,
               RecordRow<BillingParty>,
               RecordsHeader<BillingParty>,
+              RecordRow<CustomerGroup>,
+              RecordsHeader<CustomerGroup>,
               RecordRow<Member>,
               RecordsHeader<Member>,
               RecordRow<CustomerQuote>, // #4795
@@ -652,6 +654,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<_PurchaseRow>,
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,
+              RecordsHeader<CustomerGroup>,
               RecordsHeader<BookAccount>, // #4645
               RecordsHeader<RentablePlace>, // #4690
               RecordsHeader<CustomerQuote>, // #4795

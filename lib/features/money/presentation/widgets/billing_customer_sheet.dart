@@ -10,32 +10,45 @@ import 'package:flutter/material.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/sales_policy.dart';
+import '../customer_group_words.dart';
+import '../orders/partial_delivery_field.dart';
 import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
 /// null creates one. [may] says what else the sheet offers: `capacity` the
-/// business/person choice, which needs the right to issue invoices, and
+/// business/person choice, which needs the right to issue invoices, `vatLookup` the search in the EU VAT register,
 /// `paymentMethod` how the customer usually pays, which only an order reads
-/// (sales orders on). Returns true when something was saved.
+/// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
+/// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
+/// country of [business], the person's own. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
-  required String workspaceId,
+  required ({String id, String country}) business,
   BillingParty? existing,
-  required ({bool capacity, bool paymentMethod}) may,
+  required ({bool capacity, bool vatLookup, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
+  final workspaceId = business.id;
   final form = _BillingCustomerForm(
     existing,
+    homeCountry: business.country,
+    asksRegister: may.vatLookup,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
+    offersPartialDelivery: may.partialDelivery,
+    workspaceId: workspaceId,
+    offered: may.groups,
+    readGroups: () => commands.groups.offered(workspaceId),
     onStale: onStale,
   );
   return showAppFormSheet(
@@ -57,12 +70,16 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, this.onStale})
-    : party = BillingPartyFields(existing?.draft),
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale})
+    : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
-      paymentMethod = existing?.paymentMethod;
+      paymentMethod = existing?.paymentMethod,
+      groupId = existing?.group?.id;
 
   final BillingParty? existing;
+
+  /// Whether the EU VAT register is offered beside the VAT number.
+  final bool asksRegister;
   final bool canSetCapacity;
 
   /// The identity's fields: the one form every billing party is entered in.
@@ -76,6 +93,32 @@ class _BillingCustomerForm {
   /// How the customer usually pays, as chosen; null: none.
   PaymentMethod? paymentMethod;
   bool _paymentMethodChanged = false;
+
+  /// Every customer group of the business, archived ones included, or why they could not be read.
+  OfferedCustomerGroups offered;
+
+  /// Reads the groups again, after a read that failed.
+  final Future<OfferedCustomerGroups> Function() readGroups;
+
+  /// The group the customer is in, as chosen; null: none.
+  String? groupId;
+  bool _groupChanged = false;
+
+  /// The groups the customer may be put in: those in use, and the one it is in even when it was archived since.
+  List<CustomerGroup> get _choices => [
+    for (final g in offered.groups)
+      if (!g.archived || g.id == existing?.group?.id) g,
+  ];
+
+  /// The business the customer is of.
+  final String workspaceId;
+
+  /// Whether the editor offers the partial delivery of the customer's orders, and what was chosen there.
+  final bool offersPartialDelivery;
+  final partialDelivery = PartialDeliveryChoice();
+
+  /// Whether the party may be in a group: a member that chose a billing identity is no customer of one.
+  bool get _hasGroup => existing?.isCustomerOnly ?? true;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => party.read();
@@ -109,6 +152,19 @@ class _BillingCustomerForm {
       if (method is! CommandDone) return l10n.billingCustomerPaymentMethodNotSaved;
       _paymentMethodChanged = false;
     }
+    // so is the group
+    if (outcome case CommandDone(value: final subjectId) when _groupChanged) {
+      final problem = await commands.groups.give(workspaceId, subjectId, groupId);
+      if (problem != null) return l10n.billingCustomerGroupNotSaved(customerGroupProblemText(l10n, problem));
+      _groupChanged = false;
+    }
+    // and so is whether it may be delivered in parts
+    if (outcome case CommandDone(value: final subjectId) when partialDelivery.touched) {
+      final kept = await commands.policies
+          .setPartialDelivery(workspaceId, SalesPolicyScope.customer, subjectId, allowed: partialDelivery.own);
+      if (!kept) return l10n.billingCustomerPartialDeliveryNotSaved;
+      partialDelivery.saved();
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
@@ -124,9 +180,60 @@ class _BillingCustomerForm {
     AppLocalizations l10n,
     VoidCallback refresh,
   ) => [
-    ...party.widgets(l10n, refresh),
+    ...party.widgets(l10n, refresh, lookupWorkspaceId: asksRegister ? workspaceId : null),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
+    if (_hasGroup)
+      if (offered.failure case final failure?)
+        ..._groupsUnread(l10n, failure, refresh)
+      else if (_choices.isNotEmpty)
+        // a business without groups has no choice
+        ..._groupChoice(l10n, refresh),
+    // nor has it a word of its own: its orders follow the business
+    if (offersPartialDelivery && _hasGroup)
+      PartyPartialDeliveryField(
+        key: const ValueKey('customer-partial-delivery-field'),
+        workspaceId: workspaceId,
+        party: (scope: SalesPolicyScope.customer, id: existing?.subjectId),
+        above: SalesPolicyScope.aboveCustomer(groupId),
+        choice: partialDelivery,
+        onChanged: refresh,
+      ),
+  ];
+
+  /// The groups could not be read: said in the place of the choice, with Try again. A save leaves the group as it is.
+  List<Widget> _groupsUnread(AppLocalizations l10n, Object failure, VoidCallback refresh) => [
+    const FormGap(),
+    Text(l10n.billingCustomerGroup),
+    ReadFailureBanner(
+      error: failure,
+      retryKey: const ValueKey('billing-customer-group-retry'),
+      onRetry: () async {
+        offered = await readGroups();
+        refresh();
+      },
+    ),
+  ];
+
+  /// The group the customer is sorted into: one of the business's, or none. An archived one is marked.
+  List<Widget> _groupChoice(AppLocalizations l10n, VoidCallback refresh) => [
+    const FormGap(),
+    AppDropdownField<String>(
+      key: const ValueKey('billing-customer-group'),
+      label: l10n.billingCustomerGroup,
+      value: groupId ?? '',
+      items: [
+        ('', l10n.billingCustomerGroupNone),
+        for (final g in _choices)
+          (g.id, g.archived ? l10n.billingCustomerGroupArchived(g.name) : g.name),
+      ],
+      itemKey: (id) => ValueKey('billing-customer-group-${id.isEmpty ? 'none' : id}'),
+      onChanged: (chosen) {
+        groupId = (chosen == null || chosen.isEmpty) ? null : chosen;
+        _groupChanged = true;
+        refresh();
+      },
+    ),
   ];
 
   /// How the customer usually pays: a method of the app's list, or none. A new order of the customer takes it.

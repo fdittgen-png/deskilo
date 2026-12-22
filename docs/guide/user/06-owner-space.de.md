@@ -661,7 +661,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 <!-- anchor: user.workspace.master-data.partners -->
 #### Geschäftspartner
 
-**Lieferanten** und **Rechnungskunden**.
+**Lieferanten**, **Rechnungskunden** und **Kundengruppen**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation
@@ -753,6 +753,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
+- Mit **Kurse** im **Kalender** steht **Hinweise** neben den Ansichten und zählt, was auf Ihre Entscheidung wartet, wenn Ihr Space Hinweise anbietet. Sie erscheinen anstelle der Kurse; wählen Sie eine Ansicht, um zu dem Tag zurückzukehren, an dem Sie waren.
 - In der **Wochenplanung** zeigt **Projekte** neben **Fachkräfte** statt der Kurse die datierte Projektarbeit, eine Spalte pro Tag, jede Arbeit als Kurszeile; ein Tippen öffnet ihr Projekt. Angeboten wird es allen, die im Verkauf Rechnungen ausstellt.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
 - Nach **Veröffentlichen** behält ein Termin, den jemand gebucht hatte, seine alte Uhrzeit, seinen Raum und seine Fachkraft, damit sich keine Buchung unbemerkt verschiebt. Die Planung listet diese Termine dann unter **Gebuchte Termine unverändert**, jeweils mit Kurs, Tag und Uhrzeit; ändern Sie sie einzeln, wenn sie sich auch ändern sollen.
@@ -798,12 +799,13 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
 **Gut zu wissen**
 
+- Bezahlt nichts, was Sie besitzen, den Kurs, wird die Buchung abgelehnt und die Meldung nennt den Preis des Kurses. Solange der Betrieb eine Karte dafür verkauft, steht **Diesen Platz kaufen** neben der Meldung. Konnten die Preise nicht gelesen werden, sagt die Seite das und zeigt keinen; buchen können Sie trotzdem.
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
@@ -960,7 +962,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet kein **Meine** an. Die Pfeile wechseln den Tag.
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet **Meine** nur an, wenn Sie einen Raum halten. Die Pfeile wechseln den Tag.
 2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status. In einem breiten Fenster stehen sie neben der Liste des Tages; ein weiterer Tipp zeigt die Personen einer anderen Sitzung.
 3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
 4. Kommt jemand ohne Buchung, tippen Sie auf **Spontanen Teilnehmer hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt in die Sitzung gebucht und eingecheckt.
@@ -975,9 +977,63 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Bei einer noch bevorstehenden Einheit unter **Meine** tippen Sie auf **Vertretung anfragen**, wenn Sie sie nicht geben können. Fügen Sie bei Bedarf einen Hinweis hinzu und tippen Sie auf **Anfrage senden**: Die Personen, die die Einheiten planen, erhalten sie einmal und entscheiden darüber (Validierungsregel **Vertretung für eine Einheit**). Sie bleiben die leitende Person, bis die Planung dies ändert; solange eine Anfrage offen ist, wird eine zweite für dieselbe Einheit abgelehnt.
 - Über den Personen einer Einheit steht ihre **Notiz zur Einheit**: ein kurzer organisatorischer Hinweis (der Raum hat sich geändert, die Matten mitbringen), höchstens 500 Zeichen. Tippen Sie auf **Notiz schreiben** oder **Notiz bearbeiten** und dann auf **Notiz speichern**; die Notiz zeigt, wer sie zuletzt geschrieben hat und wann, und eine leere Notiz entfernt sie. Die leitende Person der Einheit und wer für alle leitenden Personen bucht, lesen und schreiben sie; eine andere leitende Person sieht nichts davon. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören nie hierher, sondern in die Kundenakte.
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
-- Ein spontaner Teilnehmer belegt einen Platz der Sitzung und bezahlt wie jede Buchung: Ein bezahlter Kurs nimmt, was die Person hält, und aus der Teilnehmerliste wird nichts verkauft. Bezahlt nichts, was sie hält, den Kurs, wird Ihnen das gesagt und niemand wird hinzugefügt.
+- Ein spontaner Teilnehmer belegt einen Platz der Sitzung, und eine fehlende Karte hält an der Tür niemanden auf: Ein bezahlter Kurs nimmt, was die Person hält; gibt es nichts zu nehmen, bleibt der Platz **offen**. Dasselbe gilt, wenn Sie für jemand anderen buchen. Wer für sich selbst bucht oder sich selbst hinzufügt, braucht wie bisher eine Karte, ebenso jede Person, die Ihr Assistent hinzufügt.
+- Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
+- Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Raum reservieren
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort einen Kurs, einen Termin oder eine Buchung.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** oder die **Wochenplanung**, gehen Sie zum Tag und tippen Sie auf **Raum reservieren**.
+2. Sagen Sie, wofür der Raum ist: **Einheiten des Betriebs** oder **Eigene Kunden der Fachkraft**. Nichts ist für Sie vorgewählt. Wer die Leistungen verwaltet, wählt auch die Fachkraft, oder **Reinigung oder Wartung**, um den Raum für niemanden zu sperren.
+3. Stellen Sie Tag und Zeiten ein. Alle Räume stehen in der Liste: Freie lassen sich wählen, die anderen sind grau und nennen den Grund (was den Raum belegt und bis wann, oder eine Regel des Betriebs).
+4. Wählen Sie einen Raum und tippen Sie auf **Reservieren**. Er steht dann an diesem Tag unter **Reservierte Räume**, in der **Wochenplanung** und für die Fachkraft unter **Meine Räume diese Woche** in **Meine**.
+5. Tippen Sie auf eine Reservierung, um sie zu öffnen. **Reservierung verschieben** gibt ihr einen anderen Raum, Tag oder eine andere Zeit; **Reservierung stornieren** gibt den Raum frei.
+6. In einer Reservierung für die Einheiten des Betriebs tippt die Planung auf **Hier einen Kurs planen**: Das Formular öffnet sich mit Raum, Tag, Zeit und Fachkraft.
+
+**Gut zu wissen**
+
+- Mit dem Recht **Räume reservieren** reserviert eine Fachkraft nur für sich selbst; sie braucht dafür ihren eigenen Eintrag als Fachkraft. Wer **Services & Pakete verwalten** hat, reserviert für alle und ist an die folgenden Regeln nicht gebunden.
+- Zeiten, Vorlauf, kürzeste und längste Dauer, eigene Kunden und die Freigabe werden für den Betrieb und je Raum eingestellt (**Räume: Freigabe** und die Einstellungen daneben).
+- Eine Reservierung, die auf eine Freigabe wartet, hält ihren Raum bereits. Verschiebt eine verwaltende Person sie, entscheidet jemand anderes darüber.
+- Wer nur die Teilnehmerliste sehen darf, liest, dass ein Raum **Belegt** ist und wann, nie von wem oder wofür.
+- Ein Kurs in einer Reservierung bleibt ein Entwurf, bis Sie auf **Veröffentlichen** tippen: Kunden sehen vorher nichts. Die Planung lehnt einen Kurs in einem Raum ab, den jemand anderes hält.
+- Eine Reservierung, in der bereits Personen gebucht sind, wird weder verschoben noch storniert; Ihnen wird gesagt, wie viele es sind. Verschieben Sie diese Einheiten oder sagen Sie sie zuerst ab.
+- Bricht die Verbindung ab, tippen Sie erneut auf **Reservieren**: Der Raum wird nur einmal reserviert.
+
+**Siehe auch:** [Teilnehmerliste](help:user.sessions.roster) · [Stundenplan](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Einen Raum für eigene Kunden mieten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis. Sie liest ihn, bevor sie bestätigt, und findet ihn danach in der Reservierung.
+
+**Schritte**
+
+1. Tippen Sie unter den Räumen bei einem Raum auf **Mietpreise** und legen Sie fest, was eine Stunde, ein halber Tag oder ein Tag kostet, für alle Fachkräfte oder für eine davon.
+2. Öffnen Sie eine Fachkraft und tippen Sie auf **Kunden wählen**: Ihre Räume stehen auf den Rechnungen dieses Kunden. Ohne ihn kann sie keinen Raum für eigene Kunden reservieren.
+3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
+4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
+5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+
+**Gut zu wissen**
+
+- Den Preis lesen die Fachkraft und wer die Finanzen sehen darf. Wer nur die Leistungen verwaltet, liest, dass ein Preis gilt.
+- Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
+- Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
+- Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+
+**Siehe auch:** [Raum reservieren](#raum-reservieren)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Teilnahmeanfragen
@@ -1841,7 +1897,8 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 1. Schalten Sie **Standorte** in [Funktionen](app:/features) ein.
 2. Öffnen Sie [Standorte](app:/settings/sites) und tippen Sie auf **Standort hinzufügen**.
-3. Füllen Sie **Name des Standorts**, **Straße**, **Postleitzahl**, **Ort** und die Etagen aus, die dazugehören.
+3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Nur der Name ist Pflicht, und das Land beginnt mit Ihrem eigenen.
+4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
 
 **Gut zu wissen**
 

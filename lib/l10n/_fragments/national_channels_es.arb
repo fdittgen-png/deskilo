@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "nationalChannelsTitle": "Canales nacionales de factura electrónica",
+  "nationalChannelsIntro": "Donde la ley envía cada factura por una plataforma nacional, un negocio emite facturas reales cuando usted registra su autorización de producción. Una prueba aceptada por la plataforma no abre la emisión real.",
+  "nationalChannelsEmpty": "Ningún negocio de esta instalación está conectado a un canal nacional.",
+  "nationalChannelsAuthorised": "Autorización de producción: registrada. Se emiten facturas reales.",
+  "nationalChannelsKeptOpen": "Autorización de producción: falta. Las facturas se emiten como antes hasta que el operador de la instalación la registre.",
+  "nationalChannelsChanged": "Autorización de producción: ya no es válida. La conexión cambió desde que se registró; el operador de la instalación la registra de nuevo.",
+  "nationalChannelsWaiting": "Autorización de producción: falta. No se emite ninguna factura real hasta que el operador de la instalación la registre.",
+  "nationalChannelsTested": "Prueba: aceptada por la plataforma.",
+  "nationalChannelsNotTested": "Prueba: ninguna aceptada con los ajustes actuales.",
+  "nationalChannelsEvidence": "Referencia {reference}, {day}",
+  "nationalChannelsRecord": "Registrar la autorización",
+  "nationalChannelsFormIntro": "Para {name} ({taxNumbers}) y su conexión actual. Una conexión nueva u otros números fiscales requieren un nuevo registro.",
+  "nationalChannelsReference": "Referencia de la autorización",
+  "nationalChannelsReferenceHelper": "El número o la referencia que dio la autoridad. Nunca una contraseña ni una clave.",
+  "nationalChannelsReferenceNeeded": "Introduzca la referencia.",
+  "nationalChannelsDay": "Día de la autorización",
+  "nationalChannelsDayNeeded": "Introduzca el día, hoy o antes.",
+  "nationalChannelsNotSaved": "La autorización no se registró.",
+  "nationalChannelsRefused": "La autorización no se registró: el emisor o su conexión cambió, o la referencia o el día no es válido. Abra la lista de nuevo."
+}

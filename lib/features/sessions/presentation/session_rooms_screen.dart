@@ -20,6 +20,7 @@ import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
+import '../providers/session_room_hire_providers.dart' show openRoomRateCardProvider;
 import 'session_refused_text.dart';
 import 'widgets/room_place_clashes.dart';
 import 'widgets/session_room_place_field.dart';
@@ -185,6 +186,16 @@ class _Rooms extends ConsumerWidget {
                     onPressed: () => retire(r, retired: true),
                   ),
                 ),
+                if (ref.watch(openRoomRateCardProvider) case final open?)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      key: ValueKey('session-room-rates-${r.id}'),
+                      icon: const Icon(Icons.sell_outlined),
+                      onPressed: () => open(context, ref, workspaceId, r),
+                      label: Text(l10n.sessionRoomHireRates),
+                    ),
+                  ),
                 // #4719 the bookings of its place that meet its classes, to move or cancel
                 if (r.place != null) RoomPlaceClashes(workspaceId: workspaceId, roomId: r.id),
               ],

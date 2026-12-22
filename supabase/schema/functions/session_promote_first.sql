@@ -15,8 +15,7 @@ begin
   v_rules := public.session_booking_rules(p_workspace_id, v_s.service_id);
   if v_s.state <> 'scheduled'
      or now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'promote_until_minutes')::int)
-     or (select count(*) from public.session_bookings b where b.session_id = v_s.id and b.state in ('booked', 'held', 'offered'))
-        >= v_s.capacity then
+     or public.session_places_taken(v_s.id) >= v_s.capacity then
     return null;
   end if;
   select * into v_w from public.session_bookings b

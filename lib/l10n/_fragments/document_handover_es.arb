@@ -1,0 +1,19 @@
+{
+  "@@locale": "es",
+  "handoverField": "Cómo se entrega la mercancía",
+  "handoverModeAsIs": "Tal como están, donde se encuentran",
+  "handoverModeCounter": "Entrega en el mostrador",
+  "handoverModePickup": "Recogida por el cliente",
+  "handoverModeDelivered": "Envío a una dirección",
+  "handoverModeUnsaid": "Sin elección: {mode}",
+  "handoverAddressField": "Dirección de entrega",
+  "handoverAddressCustomer": "La dirección del propio cliente",
+  "handoverAddressUnsaid": "Sin elección se toma la dirección de entrega predeterminada del cliente o, si no hay, la suya.",
+  "handoverLine": "Mercancía: {mode}",
+  "handoverAddressLine": "Dirección de entrega: {address}",
+  "handoverAddressMissing": "Aún no hay dirección de entrega. Un pedido solo se confirma con una.",
+  "handoverTaxPlaceWarning": "La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.",
+  "orderAddressRefused": "La mercancía se envía, pero el pedido no tiene dirección de entrega. Elija una en el pedido u otra forma de entrega.",
+  "settingLabelSalesDefaultDeliveryMode": "Entrega de la mercancía en presupuestos y pedidos nuevos",
+  "settingHintSalesDefaultDeliveryMode": "Lo toma un presupuesto o pedido nuevo que no lo indica. La mercancía de un pedido de mostrador se entrega en el mostrador."
+}

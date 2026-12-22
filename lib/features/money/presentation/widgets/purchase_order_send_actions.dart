@@ -32,7 +32,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
   final PurchaseOrder order;
   final String workspaceId;
   final bool canWrite;
-  final ({String name, String address}) letterhead;
+  final ({String name, Map<String, Object?> data}) letterhead;
 
   Future<void> _send(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;

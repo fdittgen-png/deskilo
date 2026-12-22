@@ -67,6 +67,93 @@ final class AttentionProvider
 
 String _$attentionHash() => r'e3a061c363aa52fa38ed413fe36c669df8624fc1';
 
+/// What a page shows of [attentionProvider]: its answer, except while another
+/// business has just been opened.
+///
+/// The list keeps its last lines while it is read again, which is right for
+/// the same business and wrong for another one: the names and the amounts of
+/// the business before would stand under the new one's name. So from a change
+/// of business until the list answers, the pages have no line to show.
+
+@ProviderFor(ShownAttention)
+final shownAttentionProvider = ShownAttentionProvider._();
+
+/// What a page shows of [attentionProvider]: its answer, except while another
+/// business has just been opened.
+///
+/// The list keeps its last lines while it is read again, which is right for
+/// the same business and wrong for another one: the names and the amounts of
+/// the business before would stand under the new one's name. So from a change
+/// of business until the list answers, the pages have no line to show.
+final class ShownAttentionProvider
+    extends $NotifierProvider<ShownAttention, AsyncValue<List<Attention>>> {
+  /// What a page shows of [attentionProvider]: its answer, except while another
+  /// business has just been opened.
+  ///
+  /// The list keeps its last lines while it is read again, which is right for
+  /// the same business and wrong for another one: the names and the amounts of
+  /// the business before would stand under the new one's name. So from a change
+  /// of business until the list answers, the pages have no line to show.
+  ShownAttentionProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'shownAttentionProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$shownAttentionHash();
+
+  @$internal
+  @override
+  ShownAttention create() => ShownAttention();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<Attention>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<Attention>>>(value),
+    );
+  }
+}
+
+String _$shownAttentionHash() => r'f59d54243322015e61506cc5a03572654d67e2b8';
+
+/// What a page shows of [attentionProvider]: its answer, except while another
+/// business has just been opened.
+///
+/// The list keeps its last lines while it is read again, which is right for
+/// the same business and wrong for another one: the names and the amounts of
+/// the business before would stand under the new one's name. So from a change
+/// of business until the list answers, the pages have no line to show.
+
+abstract class _$ShownAttention extends $Notifier<AsyncValue<List<Attention>>> {
+  AsyncValue<List<Attention>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<AsyncValue<List<Attention>>, AsyncValue<List<Attention>>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<List<Attention>>,
+                AsyncValue<List<Attention>>
+              >,
+              AsyncValue<List<Attention>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
 ///

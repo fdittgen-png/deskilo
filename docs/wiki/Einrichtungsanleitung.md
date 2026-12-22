@@ -1316,7 +1316,7 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 
 **Gut zu wissen**
 
-- Niemand validiert die eigene Handlung. Sie wartet auf jemand anderen, es sei denn, die Ausnahme für den Inhaber ist eingeschaltet.
+- Niemand validiert die eigene Handlung. Sie wartet auf jemand anderen, es sei denn, die Ausnahme für den Inhaber ist eingeschaltet oder der Inhaber kann als Einziger entscheiden. Dann entscheidet er, und das wird festgehalten.
 - Jede Entscheidung wird festgehalten: wer, wann, wozu.
 - Eine Anfrage, die niemand beantwortet, verfällt nach sieben Tagen, beim nächsten Öffnen von Ereignisse durch irgendjemanden aufgeräumt. Eine Handlung, die ein Administrator für ein Mitglied vornahm, wird stattdessen automatisch bestätigt.
 
@@ -1379,7 +1379,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 **Gut zu wissen**
 
 - Der Editor selbst sagt **Nicht genügend berechtigte Validierer.**, wenn eine Zahl die verfügbaren Personen deutlich übersteigt. Er fängt nicht jeden Fall ab.
-- Ein einzelner Inhaber, der etwas für sich selbst beantragt, wartet auf jemand anderen: Fügen Sie entweder einen Administrator hinzu oder schalten Sie unter **Verkettete Freigaben** **Die Inhaberschaft darf das Eigene freigeben** ein.
+- Ein einzelner Inhaber entscheidet die eigene Anfrage, wo die Regel eine Person verlangt: Sie bietet **Selbst entscheiden** an. Eine Regel, die zwei verlangt, bleibt, wie sie ist, und wartet: Fügen Sie einen Administrator hinzu oder verringern Sie die Zahl.
 - Einen Administrator zu pausieren oder zu entfernen kann eine Regel unterbesetzt zurücklassen. Zählen Sie nach jeder Änderung des Teams neu.
 
 **Ergebnis** Jede Regel kann von Personen beantwortet werden, die es gibt.
@@ -1408,7 +1408,7 @@ Sie möchten, dass Ihre ersten Mitglieder zurechtkommen, ohne Sie zu fragen. Was
 
 **Gut zu wissen**
 
-- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler.
+- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Zahlung, die Sie für jemanden ohne Konto erfassen, wartet stattdessen auf Ihre Prüfer.
 - Mitglieder, die keine Push-Benachrichtigungen nutzen, finden trotzdem alles unter **Ereignisse**.
 - Beim ersten Besuch von Reservieren zeigt die Karte **Erste Schritte** den Inhabern, was noch fehlt. Mitglieder haben ihre eigenen kurzen Tipps. Siehe [Die Karte „Erste Schritte“ und die Tipps](Benutzerhandbuch#die-karte-erste-schritte-und-die-tipps).
 

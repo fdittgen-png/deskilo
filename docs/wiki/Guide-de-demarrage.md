@@ -1316,7 +1316,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 
 **Bon à savoir**
 
-- Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée.
+- Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée ou si le propriétaire est la seule personne à pouvoir décider. Il décide alors, et c’est enregistré.
 - Chaque décision est enregistrée : qui, quand, sur quoi.
 - Une demande à laquelle personne ne répond expire au bout de sept jours, constatés la prochaine fois que quelqu’un ouvre Événements. Un acte qu’un administrateur a fait pour un membre est en revanche confirmé automatiquement.
 
@@ -1379,7 +1379,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 **Bon à savoir**
 
 - L’éditeur lui-même dit **Pas assez de validateurs éligibles.** quand un nombre dépasse nettement les personnes disponibles. Il ne détecte pas tous les cas.
-- Un propriétaire seul qui demande quelque chose pour lui-même attend quelqu’un d’autre : ajoutez un administrateur, ou activez **Le propriétaire peut valider le sien** sous **Validations enchaînées**.
+- Un propriétaire seul décide de sa propre demande lorsque la règle demande une seule personne : elle propose **Décider vous-même**. Une règle qui en demande deux reste telle quelle et attend : ajoutez un administrateur, ou réduisez son nombre.
 - Mettre en pause ou retirer un administrateur peut laisser une règle à court de validateurs. Recomptez après chaque changement d’équipe.
 
 **Résultat** Chaque règle peut recevoir une réponse de personnes qui existent.
@@ -1408,7 +1408,7 @@ Vous voulez que vos premiers membres s’en sortent sans vous solliciter. Ce que
 
 **Bon à savoir**
 
-- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur.
+- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Un paiement que vous enregistrez pour quelqu’un sans compte attend vos valideurs à la place.
 - Les membres qui n’utilisent pas les notifications push retrouvent tout sous **Événements**.
 - À la première visite de Réserver, la carte **Premiers pas** montre aux propriétaires ce qui manque encore. Les membres ont leurs propres petites astuces. Voir [La carte Premiers pas et les astuces](Guide-utilisateur#la-carte-premiers-pas-et-les-astuces).
 

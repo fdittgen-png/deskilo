@@ -113,6 +113,15 @@ const demoBrightonClasses = [
   ),
 ];
 
+/// The service of the studio's catalogue a hired room is invoiced as.
+const demoBrightonRoomHire = ServiceItem(
+  id: 'demo-studio-room-hire',
+  workspaceId: demoStudioSpaceId,
+  name: 'Room hire',
+  priceCents: 0,
+  active: true,
+);
+
 /// Studio Brighton's two appointments, in pence, each an hour on the hour: a deep-tissue massage in the treatment room,
 /// which Emil gives, and a private lesson in a studio room, which Dalia and Emil give. The desk hands one from Emil to
 /// Dalia: the lesson she gives, never the massage she does not.
@@ -270,6 +279,13 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   final usedPaymentCents = <String, int>{};
   void usePayment(String id, int cents) => usedPaymentCents[id] = (usedPaymentCents[id] ?? 0) + cents;
   int remainingOf(LedgerEntry e) => e.amountCents > (usedPaymentCents[e.id] ?? 0) ? e.amountCents - (usedPaymentCents[e.id] ?? 0) : 0;
+
+  /// The account credits a match made: credit id → the payment and the invoice of that match, as
+  /// invoice_match_payments.credit_ledger_id keeps it.
+  final creditsMade = <String, ({String paymentId, String invoiceId})>{};
+
+  /// The credits moved to another member: credit id → the credit that member got.
+  final movedCredits = <String, String>{};
 
   /// #2380 (0657) — invoiceId → one row per payment of its match, oldest
   /// first, as invoice_match_payments keeps them: [InvoiceMatch.paidCents]

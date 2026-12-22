@@ -63,6 +63,10 @@ begin
        ('', 'negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none') then
     v_missing := v_missing || (v_pre || 'price_source');
   end if;
+  if not public.document_address_choice_valid(p_line -> 'delivery_address') then
+    v_missing := v_missing || (v_pre || 'delivery_address');
+  end if;
+  if not public.sales_policies_valid(p_line -> 'policies') then v_missing := v_missing || (v_pre || 'policies'); end if;
   if cardinality(v_missing) > 0 then
     return jsonb_build_object('line', null, 'missing', to_jsonb(v_missing));
   end if;
@@ -79,6 +83,10 @@ begin
     -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it
     'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''),
     'requested_on', public.document_day(p_line ->> 'requested_on'),
-    'price_source', nullif(p_line ->> 'price_source', ''))));
+    'price_source', nullif(p_line ->> 'price_source', ''),
+    'policies', public.sales_policies_clean(p_line -> 'policies'),
+    -- which address the line's goods go to, as a choice alone; document_line_addresses_set copies the address
+    'delivery_address', case when jsonb_typeof(p_line -> 'delivery_address') = 'object' then jsonb_build_object(
+      'source', p_line #> '{delivery_address,source}', 'address_id', p_line #> '{delivery_address,address_id}') end)));
 end
 $function$

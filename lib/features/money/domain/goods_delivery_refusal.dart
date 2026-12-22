@@ -17,6 +17,21 @@ enum GoodsDeliveryRefusal {
   /// A line whose pieces are named is delivered whole.
   piecesWhole(DkCode.dkj04),
 
+  /// A part of an order line that may not leave in parts.
+  lineWhole(DkCode.dkj05),
+
+  /// The order leaves in one delivery, and a line of it is missing.
+  orderWhole(DkCode.dkj06),
+
+  /// Lines to different addresses in one delivery.
+  severalAddresses(DkCode.dkj07),
+
+  /// The carrier's name or the tracking code is too long, or more than one line.
+  trackingWords(DkCode.dkj08),
+
+  /// The delivery is none of this business.
+  unknownDelivery(DkCode.dkj09),
+
   unknown('');
 
   const GoodsDeliveryRefusal(this.code);

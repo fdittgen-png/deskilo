@@ -75,37 +75,13 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identifiant fiscal",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
-  },
   "suppliersFieldGroup": "C’est un identifiant de groupe TVA",
   "@suppliersFieldGroup": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Code postal",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCity": "Ville",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Pays (2 lettres)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
-  },
-  "suppliersSectionCompany": "Entreprise",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersSectionTax": "Fiscalité",
   "@suppliersSectionTax": {
@@ -250,14 +226,14 @@
   "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
   "supplierPartyIsMember": "Aussi membre : {name}",
   "supplierPartyNoMember": "Lié à une personne qui n'est plus membre ici",
-  "supplierPartyQuestion": "Ce fournisseur est-il aussi l'un de vos membres ?",
+  "supplierPartyQuestion": "Ce fournisseur est-il aussi l'un de vos membres ou clients facturés ?",
   "supplierPartyNoNetting": "Le lien ne déplace aucun argent : ce que vous devez et ce que l'on vous doit restent séparés.",
-  "supplierPartyLink": "Lier à un membre",
+  "supplierPartyLink": "Lier à un membre ou un client",
   "supplierPartyUnlink": "Délier",
-  "supplierPartyPickTitle": "Quel membre est ce fournisseur ?",
+  "supplierPartyPickTitle": "Quel membre ou client facturé est ce fournisseur ?",
   "supplierPartySuggested": "Même nom que le fournisseur",
-  "supplierPartyNotAllowed": "Lier un fournisseur à un membre demande les droits achats et clients facturés.",
-  "supplierPartyGone": "Ce fournisseur ou ce membre n'est plus là.",
+  "supplierPartyNotAllowed": "Lier un fournisseur à un membre ou à un client facturé demande les droits achats et clients facturés.",
+  "supplierPartyGone": "Ce fournisseur, ce membre ou ce client n'est plus là.",
   "supplierPartyChanged": "Quelqu'un a modifié ce lien entre-temps ; il est affiché tel qu'il est maintenant.",
   "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez.",
   "memberRoleTeacher": "Aussi enseignant : {name}",
@@ -266,5 +242,12 @@
   "suppliersBankClear": "Supprimer les coordonnées bancaires",
   "suppliersBankClearPreview": "L'enregistrement crée une nouvelle révision sans compte bancaire : les paiements à ce fournisseur n'ont alors plus de compte jusqu'à la saisie de nouvelles coordonnées. Les révisions précédentes restent dans l'historique.",
   "suppliersBankIbanNeeded": "Saisissez l'IBAN. Pour supprimer les coordonnées bancaires, activez « Supprimer les coordonnées bancaires ».",
-  "suppliersBankRefused": "Les coordonnées bancaires n'ont pas été enregistrées. Votre saisie est conservée : vérifiez la connexion et votre droit de gérer les fournisseurs, puis enregistrez à nouveau."
+  "suppliersBankRefused": "Les coordonnées bancaires n'ont pas été enregistrées. Votre saisie est conservée : vérifiez la connexion et votre droit de gérer les fournisseurs, puis enregistrez à nouveau.",
+  "supplierPartyIsCustomer": "Aussi client facturé : {name}",
+  "supplierPartyCustomerTag": "Client facturé",
+  "customerSupplierQuestion": "Ce client est-il aussi l'un de vos fournisseurs ?",
+  "customerSupplierLink": "Lier à un fournisseur",
+  "customerSupplierPickTitle": "Quel fournisseur est ce client ?",
+  "customerSupplierSuggested": "Même nom que le client",
+  "customerSupplierOwed": "Vous devez à ce fournisseur : {amount}"
 }

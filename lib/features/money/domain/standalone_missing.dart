@@ -37,6 +37,9 @@ enum StandaloneLineFact {
   requestedOn('requested_on'),
   shipConfirmedOn('ship_confirmed_on'),
 
+  /// A quotation's or an order's line: the address its goods go to is none of the customer's.
+  deliveryAddress('delivery_address'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),
@@ -128,6 +131,13 @@ enum SalesDocumentFact {
 
   /// The order's own ship day, before the order's date.
   shipConfirmedOn('ship_confirmed_on'),
+
+  /// How the goods change hands.
+  deliveryMode('delivery_mode'),
+
+  /// The choice of the addresses, or the one the goods go to.
+  addresses('addresses'),
+  deliveryAddress('delivery_address'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

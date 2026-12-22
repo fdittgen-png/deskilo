@@ -63,6 +63,14 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   );
 
   @override
+  Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
+    final rows = await _asRefusal(
+      () => _client.rpc<Object?>('order_backlog_v1', params: {'p_workspace_id': workspaceId}),
+    );
+    return rows is List ? [for (final row in rows) OrderBacklogLine.fromJson(row)] : const [];
+  }
+
+  @override
   Future<OrderSaved> saveDraft(
     String workspaceId, {
     required OrderDraftInput input,
@@ -172,6 +180,30 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     return JsonReader.of(answer, context: 'set_order_ship_dates_v1').integer('ship_dates_version');
   }
 
+  /// Records a payment before the invoice through `record_order_payment_v1` (1284); the answer is the payment's event.
+  @override
+  Future<String> recordPayment(
+    String workspaceId,
+    String orderId, {
+    required OrderPaymentInput input,
+    required String requestId,
+  }) async =>
+      (await _asRefusal(
+            () => _client.rpc<Object?>(
+              'record_order_payment_v1',
+              params: {
+                'p_workspace_id': workspaceId,
+                'p_order_id': orderId,
+                'p_amount_cents': input.amountMinor,
+                'p_method': input.method.wireName,
+                'p_paid_on': isoDay(input.paidOn),
+                'p_note': input.note,
+                'p_request_id': requestId,
+              },
+            ),
+          ))!
+          as String;
+
   @override
   Future<void> discardDraft(String workspaceId, String orderId) async {
     await _asRefusal(
@@ -239,7 +271,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
   /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
   /// take back; DKQ13 a configured price that moved since the save, with both prices; DKQ14 a discount above the
-  /// business's maximum; DKU03 a customer met once without a name or a company, said as
+  /// business's maximum; DKQ15 goods to deliver without an address; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
   /// [oneTimePartyFact]. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -261,6 +293,8 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq12 => OrderRefusalKind.returnExceeds,
         DkCode.dkq13 => OrderRefusalKind.pricesChanged,
         DkCode.dkq14 => OrderRefusalKind.discountTooHigh,
+        DkCode.dkq15 => OrderRefusalKind.addressMissing,
+        DkCode.dkc18 => OrderRefusalKind.advanceTooHigh,
         _ => null,
       };
       if (kind == null) rethrow;

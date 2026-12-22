@@ -660,7 +660,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Der Token wird auf dem Server gespeichert und nie wieder angezeigt.
 - Die gültige Datei ist eine Rechnung nach EN 16931. Ob Ihr Land eine Plattform verlangt und welche, klären Sie mit Ihrer Buchhaltung.
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](help:user.invoicing.scope).
-- In Italien wird keine Rechnung ausgestellt, bevor die nationale Plattform (das SdI) ein Dokument des Bereichs angenommen hat. **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, stellt der Bereich aus; neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test.
+- In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
 **Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [Rechtliche Identität](help:user.money.legal.identity)
 
@@ -1458,25 +1458,26 @@ Sie liefern Belege an Pennylane oder Business Central, und das andere System mus
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Der Kontenplan
+### Die Buchhaltung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie führen die Bücher in DesKilo und möchten die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht, an einer Stelle sehen.
+Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie möchten die Dateien des Jahres mit jedem Beleg darin.
 
 **Schritte**
 
-1. Öffnen Sie [Kontenplan](app:/money/accounting/chart) unter **Kasse und Buchhaltung** oder über seine Karte auf der Seite **Stammdaten**. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
-2. Ein Standort ohne Konten bietet **Mit dem vorgeschlagenen Kontenplan beginnen**: Lesen Sie die Konten und die Buchungsart, für die jedes vorgeschlagen ist, und tippen Sie dann auf **Diese Konten anlegen**.
-3. Tippen Sie auf **Konto anlegen** oder auf ein Konto, um es zu bearbeiten. Die Nummer steht neben dem Typ; jedes Problem steht unter seinem Feld.
-4. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt (heute, wenn Sie nichts ändern), und speichern.
+1. Öffnen Sie [Buchhaltung](app:/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
+3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
+4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
 
 **Gut zu wissen**
 
-- Kunden, Erlöse und Bank sind als **Erforderlich** markiert: Ohne sie kann ein lokales Buch nicht beginnen.
-- Sobald eine Buchungsart auf ein Konto bucht, bleiben seine Nummer, sein Typ und seine Bebuchbarkeit, wie sie sind. Legen Sie stattdessen ein neues Konto an und richten Sie die Buchungsart darauf aus. Ein Konto, das keine Buchungsart verwendet, kann entfernt werden.
-- Eine Änderung gilt ab ihrem Tag und schreibt nichts um, was vorher gebucht wurde; die früheren Fassungen stehen in der Änderung.
-- Hat das Anlegen des vorgeschlagenen Kontenplans mittendrin aufgehört, bietet die Seite an, es zu vervollständigen, und legt nur an, was fehlt.
+- Die Konten gelten ab dem Beginn des Jahres mit Ihrem ersten Beleg. Beginnen Ihre später, zählt die Seite die ausgelassenen Belege und bietet an, die Konten ab diesem Tag anzuwenden. Eine abgeschlossene Periode wird nie geändert.
+- Waren und Leistungen können eigene Konten haben. Sobald **Warenverkauf** und **Wareneinkauf zum Weiterverkauf** ein Konto haben, gehen Rechnungszeilen mit Waren und Einkäufe mit dem Zweck **Handelsware zum Weiterverkauf** dorthin; ohne Konto bleiben sie bei Erlösen und Vorräten.
+- Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
+- Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
+- Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden
@@ -1487,7 +1488,7 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 
 **Schritte**
 
-1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity) und gehen Sie zum Abschnitt **Buchführung**.
+1. Öffnen Sie [Buchhaltung](app:/money/accounting/chart) und wählen Sie **Wer die Bücher führt**.
 2. Lesen Sie **Wo die Aufzeichnungen aufbewahrt werden**, neben den Aufbewahrungsfristen.
 3. Für ein kanadisches Unternehmen, dessen Aufzeichnungen außerhalb Kanadas liegen, tragen Sie **CRA-Genehmigung zur Aufbewahrung außerhalb Kanadas** in den Einstellungen des Raums unter **Aufbewahrungsort der Aufzeichnungen** ein.
 

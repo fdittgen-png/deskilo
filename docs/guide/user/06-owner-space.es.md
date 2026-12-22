@@ -661,7 +661,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 <!-- anchor: user.workspace.master-data.partners -->
 #### Socios comerciales
 
-**Proveedores** y **Clientes facturados**.
+**Proveedores**, **Clientes facturados** y **Grupos de clientes**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organización
@@ -753,6 +753,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
+- Con **Clases** en el **Calendario**, **Avisos** está junto a las vistas y cuenta lo que espera su decisión, cuando su espacio ofrece avisos. Se muestran en lugar de las sesiones; elija una vista para volver al día en que estaba.
 - En el **Planificador semanal**, **Proyectos** junto a **Profesionales** muestra el trabajo de proyecto con fecha en lugar de las clases, una columna por día, cada trabajo como la fila de una clase; un toque abre su proyecto. Se ofrece a quien emite facturas desde Ventas.
 - En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
 - Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
@@ -798,12 +799,13 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
 **Bueno saber**
 
+- Si nada de lo que tiene paga la clase, la reserva se rechaza y el mensaje dice cuánto cuesta. Mientras el negocio venda un bono para ella, **Comprar esta plaza** aparece junto al mensaje. Si no se han podido leer los precios, la página lo dice y no muestra ninguno; puede reservar igualmente.
 - Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
@@ -960,7 +962,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 **Pasos**
 
-1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y no ofrece **Las mías**. Las flechas cambian de día.
+1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y ofrece **Las mías** solo si guarda una sala. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
 4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
@@ -975,9 +977,63 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - En una sesión de **Las mías** aún por venir, toque **Pedir un sustituto** si no puede impartirla. Añada una nota si lo desea y toque **Enviar la solicitud**: las personas que planifican las sesiones la reciben una sola vez y deciden sobre ella (regla de validación **Sustituto para una sesión**). Usted sigue siendo quien imparte la sesión hasta que la planificación lo cambie; mientras una solicitud está abierta, una segunda para la misma sesión se rechaza.
 - Encima de las personas de una sesión figura su **Nota de la sesión**: una nota logística breve (la sala ha cambiado, las esterillas que hay que traer), de 500 caracteres como máximo. Toque **Escribir una nota** o **Modificar la nota** y luego **Guardar la nota**; la nota indica quién la escribió por última vez y cuándo, y una nota vacía la elimina. Quien imparte la sesión y quienes reservan para cualquier profesional la leen y la escriben; otro profesional no ve nada de ella. La salud de un cliente o los detalles de su caso nunca van aquí: pertenecen a la ficha del cliente.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
-- Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
+- Una persona sin reserva ocupa una plaza de la sesión, y la falta de un bono no detiene a nadie en la puerta: una clase de pago toma lo que la persona tiene y, si no hay nada que tomar, la plaza queda **pendiente**. Lo mismo ocurre cuando usted reserva una clase para otra persona. Quien reserva para sí o se añade a sí mismo necesita un bono, como antes, igual que toda persona que añada su asistente.
+- Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
+- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Reservar una sala
+
+**Público:** Administrador/a · Propietario
+
+Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una clase, una cita ni una reserva.
+
+**Pasos**
+
+1. Abra **Lista de asistencia** o el **Planificador semanal**, vaya al día y toque **Reservar una sala**.
+2. Diga para qué es la sala: **Sesiones de la empresa** o **Clientes propios del profesional**. No hay nada elegido de antemano. Quien gestiona los servicios elige también al profesional, o **Limpieza o mantenimiento** para bloquear la sala sin nadie.
+3. Fije el día y las horas. Se muestran todas las salas: las libres se pueden elegir, las demás están en gris con el motivo (qué ocupa la sala y hasta cuándo, o una regla de la empresa).
+4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el **Planificador semanal** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
+5. Toque una reserva para abrirla. **Mover la reserva** le da otra sala, otro día u otra hora; **Cancelar la reserva** deja libre la sala.
+6. En una reserva para las sesiones de la empresa, quien planifica toca **Planificar una clase aquí**: el formulario se abre con la sala, el día, la hora y el profesional ya rellenos.
+
+**Conviene saber**
+
+- El derecho **Reservar salas** permite a un profesional reservar solo para sí mismo; necesita su propia ficha de profesional. Quien tiene **Gestionar servicios y paquetes** reserva para cualquiera y no está sujeto a las reglas siguientes.
+- Las horas, la antelación, la duración mínima y máxima, los clientes propios y la aprobación se fijan para la empresa y para cada sala (**Salas: aprobación** y los ajustes contiguos).
+- Una reserva pendiente de aprobación ya guarda su sala. Si la mueve quien gestiona los servicios, decide otra persona.
+- Quien solo puede ver la lista de asistencia lee que una sala está **Ocupada** y cuándo, nunca por quién ni para qué.
+- Una clase planificada en una reserva es un borrador hasta que toque **Publicar**: los clientes no ven nada antes. El planificador rechaza una clase en una sala que guarda otra persona.
+- Una reserva en la que ya hay personas inscritas no se mueve ni se cancela; se le indica cuántas son. Mueva o cancele antes esas sesiones.
+- Si se corta la conexión, toque de nuevo **Reservar**: la sala se reserva una sola vez.
+
+**Véase también:** [Lista de asistencia](help:user.sessions.roster) · [Horario](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Alquilar una sala para sus propios clientes
+
+**Público:** Administrador/a · Propietario
+
+Un profesional que reserva una sala para sus propios clientes paga su precio. Lo lee antes de confirmar y lo encuentra después en la reserva.
+
+**Pasos**
+
+1. En la lista de salas, toque **Precios de alquiler** en una sala y fije lo que cuesta una hora, medio día o un día, para todos los profesionales o para uno de ellos.
+2. Abra un profesional y toque **Elegir el cliente**: sus salas se facturan a ese cliente. Sin él no puede reservar una sala para sus propios clientes.
+3. Cuando un profesional reserva una sala para **Clientes propios del profesional**, el formulario muestra el precio, cómo se calcula y hasta cuándo la cancelación es gratuita. No se envía nada antes de haber leído el precio.
+4. Toque la reserva para leer su precio, lo cobrado y la factura. **Cancelar la reserva** dice primero lo que cuesta cancelar.
+5. Un profesional que no ve la lista de asistencia abre **Mis salas** desde el menú o desde el calendario de **Yo**.
+
+**Conviene saber**
+
+- El precio lo leen el profesional y quien puede ver las finanzas. Quien solo gestiona los servicios lee que se aplica un precio.
+- El precio se guarda al reservar: cambiar los precios después no lo cambia. Si cambia mientras el formulario está abierto, mire primero el nuevo.
+- Cancelar demasiado tarde cuesta la parte que fijó la empresa. No cuesta nada cuando cancela la empresa, o cuando ella misma reservó o movió la sala.
+- Cuando la empresa reserva una sala para un profesional o mueve su reserva, se le avisa. El aviso nombra la sala y la hora, no el precio, y abre la reserva.
+
+**Véase también:** [Reservar una sala](#reservar-una-sala)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Solicitudes para unirse
@@ -1841,7 +1897,8 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 1. Active **Sedes** en [Funciones](app:/features).
 2. Abra [Sedes](app:/settings/sites) y toque **Añadir una sede**.
-3. Rellene **Nombre de la sede**, **Calle**, **Código postal**, **Ciudad** y las plantas que le pertenecen.
+3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. Solo el nombre es obligatorio, y el país empieza con el suyo.
+4. Guarde y elija después las plantas que le pertenecen.
 
 **Conviene saber**
 

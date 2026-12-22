@@ -11,12 +11,13 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
-        memberProfileOpenerProvider;
+        memberProfileOpenerProvider, settingEditOpenerProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/time/business_calendar.dart';
 import '../core/time/clock.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/mcp/presentation/national_channels_sheet.dart';
 import '../features/members/data/in_memory_client_records.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
@@ -42,6 +43,7 @@ import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
+import '../features/money/providers/standalone_invoice_providers.dart' show invoiceServiceCatalogueProvider;
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
@@ -59,9 +61,11 @@ import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
+import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
+import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'stock_expiry_print.dart';
@@ -75,6 +79,7 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.taxReferenceEditor: (context, ref) =>
         showTaxReferenceScreen(context, canEdit: true),
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
+    FeatureSheet.nationalChannels: (context, ref) => showNationalChannelsSheet(context),
     // #4766 -- money's settings sheets, opened from the workspace's settings (the workspace never imports money).
     FeatureSheet.invoiceTemplate: showInvoiceTemplateSheet,
     FeatureSheet.reminderRules: MoneySettingsRows.openReminderRules,
@@ -82,6 +87,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // the one setting a page of another feature needs changed (money never imports the workspace's settings for it).
+  settingEditOpenerProvider.overrideWithValue(SettingEditSheet.openKey),
   // #4182 -- a customer's client records, from the billing customer's record (money never imports members).
   clientRecordsOpenerProvider.overrideWithValue(
     (context, ref, {required workspaceId, required memberId}) => showClientRecordsSheet(context,
@@ -263,6 +270,10 @@ final List<Override> featureSheetsFromApp = [
         if (p.active && p.isAddressable) SettingPlace(id: p.id, code: p.code, path: p.addressPath.split(stockAddressJoint).join(' › ')),
     ];
   }),
+  // the services a setting may name (the workspace feature never imports the money feature)
+  settingServicesProvider.overrideWith((ref, workspaceId) async => [
+    for (final s in await ref.watch(invoiceServiceCatalogueProvider).services(workspaceId)) (id: s.id, name: s.name),
+  ]),
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

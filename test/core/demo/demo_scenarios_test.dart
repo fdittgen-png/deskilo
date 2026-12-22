@@ -27,7 +27,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking, DemoSessionJoinRequests;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking, DemoSessionJoinRequests, demoRoomHire, demoRoomReservations;
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -57,7 +57,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
-import 'package:deskilo/core/demo/demo_clock.dart' show demoDateOf;
+import 'package:deskilo/core/demo/demo_clock.dart' show demoAt, demoDateOf;
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_london_space.dart';
@@ -78,7 +78,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoSessionProducts;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/directory/application/availability_search.dart';
@@ -123,6 +123,7 @@ import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/sessions/domain/practitioner_engagements.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/domain/session_room_hire.dart' show RoomHirePriced;
 import 'package:deskilo/features/sessions/providers/session_notice_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
@@ -1856,6 +1857,64 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       } on PostgrestException catch (e) {
         return booked.booking.state == SessionBookingState.held && booked.booking.deposit?.amountMinor == 1500 &&
             nextFreeTimesOf(e.details).isNotEmpty;
+      }
+    },
+  ),
+  // A room reserved: Ada keeps Studio Lumière for Inès on an afternoon to come; Inès finds the reservation in her week,
+  // and a second one over it is refused naming what takes the room. Studio Brighton's own reservations have their test.
+  WorkspaceFeature.sessionRoomReservations: _action(
+    _owner,
+    'Ada reserves the class room for Inès on an afternoon to come; Inès finds it in her week, a member who only sees '
+        'the rooms reads that it is taken without for whom, and a second reservation over it is refused',
+    (w) async {
+      const room = 'demo-room-studio', ines = 'demo-practitioner-ines';
+      final store = RoomReservationStore();
+      InMemorySessionRoomReservations as(RoomCaller caller) => demoRoomReservations(
+          caller: (_) => caller, now: w.f.money.clock, wall: (at) => at.toUtc(), store: store);
+      final ada = as((manages: true, reserves: false, practitionerId: null));
+      final day = demoDateOf(w.f.money.clock()).add(const Duration(days: 3));
+      final from = demoAt(day.year, day.month, day.day, 14), to = demoAt(day.year, day.month, day.day, 16);
+      RoomReserveRequest asked() => RoomReserveRequest(
+          roomId: room, purpose: RoomPurpose.business, startsAt: from, endsAt: to, practitionerId: ines);
+      await ada.reserve(demoFirstSpaceId, requestId: 'r-1', request: asked());
+      final mine = await as((manages: false, reserves: true, practitionerId: ines))
+          .holds(demoFirstSpaceId, from: from, to: to);
+      final seen = await as((manages: false, reserves: false, practitionerId: null))
+          .holds(demoFirstSpaceId, from: from, to: to);
+      try {
+        await ada.reserve(demoFirstSpaceId, requestId: 'r-2', request: asked());
+        return false;
+      } on PostgrestException catch (e) {
+        return mine.single.mine && seen.single.details == null && '${e.details}'.contains('room_taken');
+      }
+    },
+  ),
+  // A room hired: Emil reads what three hours cost before he reserves them, and Ada, who sees the finances, reads the same
+  // price in the reservation. The studio's invoice of last month's rooms has its journey.
+  WorkspaceFeature.sessionRoomHire: _action(
+    _owner,
+    'Emil asks what three hours of the Treatment room cost, 54.00, and reserves them; Ada reads that price in his '
+        'reservation, and somebody who only sees the rooms reads none',
+    (w) async {
+      final store = RoomReservationStore(), hired = demoStudioHire(w.f.money.clock());
+      InMemorySessionRoomHire as(RoomCaller caller, {bool finance = false}) => demoRoomHire(
+          caller: (_) => caller, now: w.f.money.clock, wall: (at) => at.toUtc(), store: store,
+          hiredOut: (terms: (_) => demoHireRules('GBP', demoStudioZone), lines: (_) async => demoStudioRates,
+              finance: (_) => finance, kept: hired));
+      final emil = as((manages: false, reserves: true, practitionerId: 'demo-studio-emil'));
+      final day = demoDateOf(w.f.money.clock()).add(const Duration(days: 3));
+      final from = demoAt(day.year, day.month, day.day, 14), to = demoAt(day.year, day.month, day.day, 17);
+      final quote = await emil.quote((workspaceId: demoStudioSpaceId, roomId: demoTreatmentRoomId, from: from, to: to,
+          practitionerId: null, reservationId: null));
+      final made = await emil.reserve(demoStudioSpaceId, requestId: 'r-1',
+          request: RoomReserveRequest(roomId: demoTreatmentRoomId, purpose: RoomPurpose.ownWork, startsAt: from, endsAt: to));
+      final read = await as((manages: true, reserves: false, practitionerId: null), finance: true)
+          .record(demoStudioSpaceId, made.reservationId);
+      try {
+        await as((manages: false, reserves: false, practitionerId: null)).record(demoStudioSpaceId, made.reservationId);
+        return false;
+      } on PostgrestException {
+        return quote is RoomHirePriced && quote.terms.amountMinor == 5400 && read.terms?.amountMinor == 5400;
       }
     },
   ),

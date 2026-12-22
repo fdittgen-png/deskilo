@@ -24,7 +24,9 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
+import '../../domain/purchase.dart' show purchaseManagePermission;
 import '../../domain/statement.dart';
+import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../providers/money_providers.dart';
 import '../invoice_status.dart';
 import '../widgets/online_payment_status_card.dart';
@@ -120,6 +122,10 @@ class MoneyViewData {
     permissionNames: purchasePermissionNames(ref),
   );
 
+  /// The country a new customer or supplier starts in: the business's own, or '' while it is not read. For a button that
+  /// opens the form; nothing is watched.
+  static String homeCountry(WidgetRef ref) => ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
+
   final Workspace? workspace;
   final Member? member;
   final AsyncValue<Statement?> statementAsync;
@@ -202,9 +208,25 @@ class MoneyViewData {
       _on(WorkspaceFeature.supplyExpenses) &&
       _holdsAny(MoneyToolRights.suppliers);
 
+  /// Whether the person may open one supplier's page: a link to a supplier is drawn, and its links are read, only then.
+  bool get supplierRecordOn =>
+      _on(WorkspaceFeature.supplyExpenses) &&
+      _holdsAny(MoneyToolRights.supplierRecord);
+
+  /// Whether the person may link a supplier to a member or a billing customer (both rights, as the server asks).
+  bool get mayLinkSuppliers => permissionNames.containsAll(const [
+    purchaseManagePermission,
+    billingCustomersManagePermission,
+  ]);
+
   /// #2863 — the supplier form may ask a company registry: the same
   /// verification VIES gives a member's VAT number.
   bool get supplierLookupOn => _on(WorkspaceFeature.viesVerification);
+
+  /// Whether a customer's form may ask the same registry. The server answers for a business that has suppliers, to who
+  /// holds `manageBilling`; managing the customers alone is not enough, so the form says no before the server does.
+  bool get customerLookupOn =>
+      supplierLookupOn && _on(WorkspaceFeature.supplyExpenses) && permissionNames.contains('manageBilling');
 
   /// #4518 — the suppliers' contacts, their roles and the terms agreed with each supplier.
   bool get supplierContactsOn => _on(WorkspaceFeature.supplierContacts);

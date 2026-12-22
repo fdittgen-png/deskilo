@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, exactQuantityScale;
+
+import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
+import '../quotes/quote_text.dart' show composerUnitQuantity;
+import '../standalone/line_unit_text.dart';
 
 String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
     switch (kind) {
@@ -41,3 +46,34 @@ String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>
 /// #5002 -- the number a purchase order shows and prints: its series number once sent, "Draft" before.
 String purchaseOrderNumberText(AppLocalizations l10n, PurchaseOrder order) =>
     order.shownNumber ?? l10n.purchasesStateDraft;
+
+/// How an order is named on the screen: its number once it has one; before that the day the draft was started, its lines
+/// and what it comes to, so two drafts to one supplier are told apart.
+String purchaseOrderHeading(AppLocalizations l10n, AppFormat format, PurchaseOrder order) {
+  if (order.state != PurchaseOrderState.draft || order.shownNumber != null) return purchaseOrderNumberText(l10n, order);
+  final total = format.moneyIn(order.currency).formatMinor(order.totalCents);
+  return switch (order.createdAt) {
+    final started? => l10n.purchaseOrderDraftOf(format.monthDay(started), order.lines.length, total),
+    null => l10n.purchaseOrderDraftUndated(order.lines.length, total),
+  };
+}
+
+/// [quantity] with the word of its [unit] in its number ("2 pieces", "6 kg"); a line stored without a unit shows the
+/// number alone.
+String purchaseQuantityInUnit(AppLocalizations l10n, AppFormat format, ExactQuantity quantity, String unit) {
+  final shown = format.quantity(quantity);
+  if (unit.isEmpty) return shown;
+  return composerUnitQuantity(l10n, unit, quantity.micro / _oneInMicro) ??
+      l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
+}
+
+/// One whole unit in the millionths a quantity is kept in.
+final BigInt _oneInMicro = BigInt.from(10).pow(exactQuantityScale);
+
+/// What arrived of [line] against what was ordered, each with its unit ("Coffee beans: 20 kg of 40 kg received").
+String purchaseOrderReceivedText(AppLocalizations l10n, AppFormat format, PurchaseOrderLine line) =>
+    l10n.purchaseOrderLineReceived(
+      line.description,
+      purchaseQuantityInUnit(l10n, format, line.receivedQuantity, line.unit),
+      purchaseQuantityInUnit(l10n, format, line.ordered, line.unit),
+    );

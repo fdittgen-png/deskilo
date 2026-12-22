@@ -20,7 +20,7 @@
   "@purchasesRejectReason": {
     "description": "#2574 supplier bills"
   },
-  "purchasesDecisionRefused": "Ce n'est pas enregistré. Une autre personne que celle qui l'a soumise doit décider, et la facture doit être encore en attente.",
+  "purchasesDecisionRefused": "Rien n'a été enregistré. La facture a changé entre-temps, ou une autre personne doit en décider.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -48,7 +48,7 @@
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditRefused": "Non appliqué. Une autre personne que celle qui l'a saisi doit l'appliquer, à une facture approuvée du même fournisseur qui doit encore au moins ce montant.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },

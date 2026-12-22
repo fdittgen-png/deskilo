@@ -21,8 +21,6 @@
   "billingCustomerIdentity": "Identität",
   "billingCustomerLinkSection": "Unternehmensverknüpfung",
   "billingCustomerManage": "Verwalten",
-  "billingCustomerCountry": "Ländercode",
-  "billingCustomerCountryHint": "Zwei Buchstaben, zum Beispiel DE",
   "billingCustomerVatId": "USt-IdNr.",
   "billingCustomerLegalId": "Handelsregisternummer",
   "billingCustomerEmail": "E-Mail für Rechnungen",

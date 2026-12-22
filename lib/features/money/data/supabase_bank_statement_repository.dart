@@ -210,6 +210,34 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   });
 
   @override
+  Future<BankLineStatus?> allocateLine(
+    String lineId, {
+    required List<BankSplitPart> parts,
+    required String note,
+    required String requestId,
+  }) => _status('allocate_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_allocations': [
+      for (final p in parts) {'invoice_id': p.invoiceId, 'amount_cents': p.amountCents, 'due_cents': p.dueCents},
+    ],
+    'p_note': note,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> unallocateLine(
+    String lineId, {
+    required String invoiceId,
+    required String reason,
+    required String requestId,
+  }) => _status('unallocate_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_invoice_id': invoiceId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+  });
+
+  @override
   Future<BankLineStatus?> takeAsPayment(
     String lineId, {
     required String memberId,

@@ -14,6 +14,7 @@ import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
@@ -48,6 +49,7 @@ import 'package:deskilo/features/profile/application/privacy_admin.dart';
 import 'package:deskilo/features/reservations/domain/booking_intent.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/open_places_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
@@ -260,6 +262,28 @@ final _fixtures = <String, _Fixture>{
             ),
         ]),
     ),
+  ),
+  'openClassPlaces': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+        // the classes of the days before _now have started: their places wait
+        clock: FixedClock(_now),
+      ),
+      openPlacesProvider.overrideWith(
+        (ref, id) async => [
+          if (n > 0)
+            OpenPlaces(
+              currency: 'EUR',
+              places: n,
+              openMinor: 2000 * n,
+              oldestSessionId: 'session-1',
+              oldestStartsAt: _since(n - 1),
+            ),
+        ],
+      ),
+    ],
   ),
   'purchaseApprovals': _Fixture(
     _Shape.count,

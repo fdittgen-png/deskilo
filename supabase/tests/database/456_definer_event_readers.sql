@@ -8,9 +8,9 @@
 -- its signature. The list is closed: a new reader fails until it applies the
 -- rule or is listed; an entry that no longer exists, no longer reads events,
 -- or now applies the rule fails too. test/lint/definer_event_readers_test.dart
--- checks each listed signature against the effective contract.
+-- checks each listed signature against the effective contract, and holds the list's length.
 begin;
-select plan(7);
+select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
@@ -19,6 +19,8 @@ insert into listed (sig, reason) values
   ('badge_auth_verify(text,text,text,uuid,text)',
    'callable by the service role only'),
   ('bank_line_status(bank_statement_lines)',
+   'callable by the service role only'),
+  ('bank_line_unmatch_part(uuid,uuid,bank_statement_lines,uuid,uuid,text,uuid)',
    'callable by the service role only'),
   ('business_receivable_rows(uuid)',
    'callable by the service role only'),
@@ -76,6 +78,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (a repeat under the same request id returns the id of the caller''s own first declaration)'),
   ('record_badge_auth_failure(text,uuid,uuid,uuid)',
    'callable by the service role only'),
+  ('record_sole_decision(uuid,uuid,text,bigint,text,uuid,uuid)',
+   'callable by the service role only; the kind and id of the request just decided, written into its record'),
   ('release_invoice_payment(uuid)',
    'callable by the service role only'),
   ('request_house_membership(uuid)',
@@ -100,12 +104,14 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('sweep_pending_events(uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
-  ('unmatch_bank_line_in_v1(uuid,text,uuid)',
-   'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
+  ('unallocate_bank_line_v1(uuid,uuid,text,uuid)',
+   'writes or checks: returns the caller''s own movement and the invoices it still pays, or a refusal about it'),
   ('vat_input_amounts(uuid,date,date)',
    'callable by the service role only'),
   ('withdraw_payment_declaration(uuid)',
-   'returns only the caller''s own events, none of a restricted type');
+   'returns only the caller''s own events, none of a restricted type'),
+  ('withdraw_event_v1(uuid,uuid,uuid)',
+   'writes or checks: returns the id of the caller''s own request, or a refusal about it');
 
 create function pg_temp.readers() returns table (sig text, applies boolean) language sql stable as $$
   select p.oid::regprocedure::text,
@@ -127,10 +133,10 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
   'no listed function applies the rule: it leaves the list');
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
   'calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), '
-  || 'can_discuss_workspace_application(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
+  || 'can_discuss_workspace_application(uuid), decision_waits_v1(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
-  || 'my_workspace_applications(timestamp with time zone,uuid), respond_to_event(uuid,boolean), '
+  || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
   || 'session_late_check_in_v1(uuid,uuid,uuid)',
   'the readers that apply the rule');
 
@@ -158,7 +164,6 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 46, 'the list holds 46 reasoned exceptions');
 
 select * from finish();
 rollback;

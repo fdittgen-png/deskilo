@@ -17,6 +17,7 @@ declare
   v_accepts int;
   v_subject_ok boolean;
   v_owner_ok boolean;
+  v_sole boolean;
 begin
   select e.* into v_event from public.events e where e.id = p_event_id for update;
   -- #4216 -- a booking request the caller may not see is an unknown event.
@@ -57,7 +58,10 @@ begin
 
   -- #4881 -- the subject's say decides only what someone else did to them: never their own request
   v_subject_decides := v_event.type in ('reservation','payment','service_charge','usage_record_delete')
-    and v_event.actor_member_id <> v_event.subject_member_id;
+    and v_event.actor_member_id <> v_event.subject_member_id
+    -- nobody can say yes to a payment for a subject without a login: the business's rule then decides alone
+    and not (v_event.type = 'payment' and exists (
+      select 1 from public.members m where m.id = v_event.subject_member_id and m.user_id is null));
 
   select count(*) into v_pool_size from public.members m
     where m.workspace_id = v_event.workspace_id and m.status = 'active'
@@ -92,9 +96,11 @@ begin
     v_pool_size := 1;
   end if;
 
+  -- the owner's own request, when nobody else can decide it
+  v_sole := public.request_decided_alone(v_event, v_caller.id);
   if v_subject_decides and v_caller.id = v_event.subject_member_id then
     null;
-  elsif v_in_pool then
+  elsif v_in_pool or v_sole then
     null;
   else
     raise exception 'you are not an eligible validator for this event' using errcode = 'DKN01';
@@ -102,6 +108,11 @@ begin
 
   insert into public.event_decisions (event_id, member_id, decision)
   values (p_event_id, v_caller.id, case when p_accept then 'accept' else 'reject' end);
+  if v_sole then
+    perform public.record_sole_decision(v_event.workspace_id, v_caller.id,
+      case when p_accept then 'request_accepted' else 'request_declined' end,
+      (v_event.payload ->> 'amount_cents')::bigint, null, null, v_event.id);
+  end if;
 
   if not p_accept then
     update public.events set status = 'rejected', decided_at = now()
@@ -143,7 +154,7 @@ begin
   end if;
   -- #840 — the configured number holds.
   v_required := greatest(1, v_policy.required_count);
-  v_subject_ok := not v_subject_decides or exists (
+  v_subject_ok := not v_subject_decides or v_sole or exists (
     select 1 from public.event_decisions d
     where d.event_id = p_event_id and d.decision = 'accept'
       and d.member_id = v_event.subject_member_id);

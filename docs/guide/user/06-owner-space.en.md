@@ -661,7 +661,7 @@ Master data is the lists your business is set up with and that its pickers read:
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
-**Suppliers** and **Billing customers**.
+**Suppliers**, **Billing customers** and **Customer groups**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation
@@ -753,6 +753,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
 - In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
 - After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
@@ -798,12 +799,13 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
+- If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
@@ -960,7 +962,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
@@ -975,9 +977,63 @@ The people booked into a class, who came and who did not: check them in as they 
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
-- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
+- Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
+- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Reserve a room
+
+**Audience:** Administrator · Owner
+
+A practitioner holds a room for a time, and nobody else is given a class, an appointment or a booking there.
+
+**Steps**
+
+1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
+3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
+6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
+
+**Good to know**
+
+- The right **Reserve rooms** lets a practitioner reserve for themselves only; it needs their own practitioner record. Whoever has **Manage services & packages** reserves for anyone and is not bound by the rules below.
+- The hours, the notice, the shortest and longest time, whether own clients are allowed and whether a reservation waits for an approval are set for the business and for each room (**Rooms: approval** and the settings beside it).
+- A reservation that waits for an approval already holds its room. If a manager moves it, somebody else decides on it.
+- Whoever may only see the roster reads that a room is **Taken** and when, never by whom or what for.
+- A class planned in a reservation is a draft until you tap **Publish**: customers see nothing before that. The planner refuses a class on a room somebody else holds.
+- A reservation in which people are already booked is neither moved nor cancelled; you are told how many they are. Move or call off those sessions first.
+- If the connection drops, tap **Reserve** again: the room is reserved only once.
+
+**See also:** [Roster](help:user.sessions.roster) · [Timetable](help:user.sessions.timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Hire a room for your own clients
+
+**Audience:** Administrator · Owner
+
+A practitioner who reserves a room for their own clients pays its price. They read it before they confirm and find it in the reservation afterwards.
+
+**Steps**
+
+1. Under **Session rooms**, tap **Hire prices** on a room and set what an hour, a half day or a day costs, for every practitioner or for one of them.
+2. Open a practitioner and tap **Choose the customer**: their rooms are invoiced to this customer. Without one they cannot reserve a room for their own clients.
+3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
+4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
+5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+
+**Good to know**
+
+- The price is read by the practitioner and by whoever may see the finances. Whoever only manages the services reads that a price applies.
+- The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
+- Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
+- When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+
+**See also:** [Reserve a room](#reserve-a-room)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join
@@ -1841,7 +1897,8 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street**, **Post code**, **City** and the levels that belong to it.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+4. Save, then choose the levels that belong to it.
 
 **Good to know**
 

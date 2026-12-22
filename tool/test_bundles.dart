@@ -3,12 +3,13 @@
 // Bundled test entrypoints for one quality shard (scripts/test_shard_run.sh).
 //
 //   generate  --files <list> --shard <id> --bundles <n> --dir <build/test_bundles>
-//             --manifest <json> --args <list>
+//             --manifest <json> --args <list> [--processes <n>]
 //       Writes up to n entrypoints under dir for the files that may share an
 //       isolate, the manifest that maps each entrypoint to its files, and the
 //       arguments of the bundled `flutter test` (entrypoints and the files that
-//       run alone, the longest first). Prints every file left alone, with its
-//       reason.
+//       run alone, the longest first; bundles of neighbouring files start in
+//       different rounds of the n processes). Prints every file left alone, with
+//       its reason.
 //   unbundle  --manifest <json> --stream <jsonl> --exit-code <n> --out <jsonl>
 //             --rerun <list>
 //       Rewrites the bundled stream as one suite per file (writes --out only
@@ -106,10 +107,14 @@ int _generate(String? Function(String) option) {
   final dir = option('dir');
   final manifestPath = option('manifest');
   final argsPath = option('args');
+  final processes = int.tryParse(option('processes') ?? '1');
   if ([filesPath, shard, count, dir, manifestPath, argsPath].contains(null)) {
     return _usage(
       'generate needs --files, --shard, --bundles, --dir, --manifest, --args',
     );
+  }
+  if (processes == null || processes < 1) {
+    return _usage('--processes is the number of test processes, 1 or more');
   }
   if (dir!.startsWith('test/')) {
     return _usage(
@@ -156,7 +161,15 @@ int _generate(String? Function(String) option) {
     for (final MapEntry(:key, :value) in bundles.entries)
       key: value.fold(0, (sum, f) => sum + weight[f]!),
   };
-  _write(argsPath!, longestFirst(expected).map((a) => '$a\n').join());
+  // Bundles last about as long as each other, so which of them starts first is
+  // free: neighbours are kept apart, for the memory.
+  final paths = bundles.keys.toList();
+  final next = neighboursApart(paths.length, processes).iterator;
+  final order = [
+    for (final a in longestFirst(expected))
+      if (bundles.containsKey(a)) paths[(next..moveNext()).current] else a,
+  ];
+  _write(argsPath!, order.map((a) => '$a\n').join());
   final inBundles = bundles.values.fold(0, (n, m) => n + m.length);
   stdout.writeln(
     '$shard: $inBundles files in ${bundles.length} bundles, '

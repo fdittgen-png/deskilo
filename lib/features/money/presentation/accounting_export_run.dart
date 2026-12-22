@@ -2,6 +2,7 @@
 //
 // One accounting export, once its books are read: each format is a
 // method here, so the screen's entry point only gathers and asks.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -11,14 +12,17 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/files/file_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/generic_journal_export.dart' show localBookOf;
 import '../domain/accounting_connection.dart';
 import '../domain/accounting_journals.dart';
 import '../domain/accounting_targets_saft.dart';
@@ -26,6 +30,7 @@ import '../domain/document_numbering.dart';
 import '../domain/export_year.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../domain/vat_account.dart';
 import '../providers/accounting_connection_providers.dart';
 import '../providers/book_period_providers.dart';
@@ -40,6 +45,7 @@ import 'accounting_export_e_reporting.dart';
 import 'accounting_export_fec.dart';
 import 'accounting_export_german.dart';
 import 'accounting_export_journal.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_saft.dart';
 import 'accounting_export_saft_audit.dart';
 import 'accounting_export_sage.dart';
@@ -62,6 +68,7 @@ class AccountingExportRun {
     this.ref,
     this.invoices, {
     required this.label,
+    this.asked,
   }) : l10n = context.l10n,
        words = reportStringsOf(l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null), // #3850 no amount or date
        association = ref.read(sellerIsAssociationProvider);
@@ -70,6 +77,9 @@ class AccountingExportRun {
   final WidgetRef ref;
   final List<Invoice> invoices;
   final String label;
+
+  /// The format chosen before the run; null asks with the sheet.
+  final AccountingFormat? asked;
   final AppLocalizations l10n;
   final ReportStrings words;
   final bool association;
@@ -140,9 +150,14 @@ class AccountingExportRun {
   country = workspace.countryCode.toUpperCase();
   // Read once, before the sheet: every format and step states this reference.
   if (refusedForMissingReference()) return;
-  final chosen = await showAccountingExportSheet(
+  final formats = exportFormatsOf(ref, country, reference: taxReference);
+  final refusals = asked == null ? await _refusals(formats) : const <String, FormatRefusal>{};
+  if (!context.mounted) return;
+  final chosen = asked ?? await showAccountingExportSheet(
     context,
-    formats: exportFormatsOf(ref, country, reference: taxReference),
+    formats: formats,
+    refusals: refusals,
+    onFix: (step) => unawaited(context.push(booksStepPath(step))),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
         ...importNotices(l10n, country, reference: taxReference)],
   );
@@ -195,6 +210,23 @@ class AccountingExportRun {
   await _perform();
 }
 
+  /// Which of [formats] the books stop, and why. A read that fails refuses
+  /// nothing here: the export reads the books again and says its failure.
+  Future<Map<String, FormatRefusal>> _refusals(List<AccountingFormat> formats) async {
+    if (!featureOn(ref.read(enabledFeatureKeysProvider), accountingBookKey, byDefault: false)) return const {};
+    try {
+      final profiles = await ref.read(bookProfilesProvider.future);
+      final journal = await ref.read(accountingExportSourceProvider)
+          .check(workspaceId: workspace.id, year: year, invoices: invoices, profiles: profiles);
+      if (!context.mounted) return const {};
+      return formatRefusals(formats, journalRefusalOf(context, journal),
+          country: country, hasLocalBook: localBookOf(profiles, year) != null);
+    } on Exception catch (e, st) {
+      TraceLogger.instance.warn('money', 'export check failed', error: e, stackTrace: st);
+      return const {};
+    }
+  }
+
   Future<void> _perform() async {
     // #3334 -- the writer family the format declares, not its id.
     switch (format.kind) {
@@ -221,7 +253,7 @@ class AccountingExportRun {
         await auditTrailExport();
       case ExportKind.bookReport:
         await fecActions.bookReport(format.id, posted, letterhead: {'workspace': workspace.name,
-            'workspace_address': workspace.address, 'currency': workspace.currencyCode, ...legalMentionData(words, workspace, reference: taxReference)});
+            'workspace_address': sellerAddressOf(workspace: workspace), 'currency': workspace.currencyCode, ...legalMentionData(words, workspace, reference: taxReference)});
       case ExportKind.saftFinancial:
         await safTFinancialExport();
       case ExportKind.genericJournal:

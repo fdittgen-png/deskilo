@@ -28,8 +28,8 @@ import 'supplier_contacts_dialog.dart';
 import 'supplier_dialogs.dart';
 
 /// #2567 — opens the suppliers of [workspaceId]. The caller decides when to
-/// offer it; the server decides who may write. [lookupOn] offers Find
-/// company details in the form (the `viesVerification` flag).
+/// offer it; the server decides who may write. [lookupOn] offers Find by VAT
+/// number in the form (the `viesVerification` flag).
 Future<void> showSuppliersSheet(
   BuildContext context,
   String workspaceId, {
@@ -90,7 +90,10 @@ class SuppliersView extends ConsumerWidget {
       context,
       supplier,
       reference: reference,
-      lookupWorkspaceId: lookupOn ? workspaceId : null,
+      business: (
+        country: MoneyViewData.homeCountry(ref),
+        lookupWorkspaceId: lookupOn ? workspaceId : null,
+      ),
       existing: existing,
       onSave: (draft) => command.save(workspaceId, draft),
     );

@@ -42,6 +42,8 @@ ReportBands professionalReportBands({
         '''
 ## {{ workspace }}
 > {{ workspace_address }}
+{% if seller_registration != nil and seller_registration != "" %}> {{ seller_registration }}{% endif %}
+{% if seller_vat_id != nil and seller_vat_id != "" %}> ${l10n.legalIdentityVatId}: {{ seller_vat_id }}{% endif %}
 ---
 # $title
 {% if member != "" %}{{ member }}{% endif %}

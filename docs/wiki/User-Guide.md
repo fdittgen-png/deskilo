@@ -1303,7 +1303,9 @@ Somebody asked you to confirm something, and you want to answer.
 **Good to know**
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
-- Nobody confirms their own request: it waits for another person, or for the rule's exception ([validation rules](#validation-rules-domain-by-domain)).
+- Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](#validation-rules-domain-by-domain)).
+- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.
+- If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
@@ -1326,7 +1328,7 @@ You want one place that answers: does anything need me today?
 
 - This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
 - One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
-- You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
+- You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
 - **Yours** is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.
 - When a part of the list could not be read, a line above the headings says so ("1 part could not be read, so something may be missing"); tap the line of that part to read it again. The rest of the list still shows.
 - It also lists configuration that is not done: "Set up: …" for each required area of the setup list that is not ready (only for someone who configures the space), and "… switched-on features wait for “…”" when a switched-off feature holds others back. A tap opens the screen where it is set up, or **Features**.
@@ -1353,7 +1355,8 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 - A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
-- The banner on top applies to every rule: **Nobody validates their own**.
+- The banner on top applies to every rule: **Nobody validates their own**. An owner who is the only person able to decide does so, and it is recorded.
+- Each card says who can decide under it now: **Can decide now:** with the names, or **Only you: you decide your own**. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example "2 approvals, but only 1 person can approve".
 - You need the permission to configure validation policies; owners always have it.
 
 **See also:** [Required validations](#required-validations) · [The role matrix](#the-role-matrix)
@@ -1431,7 +1434,7 @@ For some acts an administrator's approval alone is not enough.
 
 **Audience:** Owner
 
-You run a space on your own and need to be able to settle your own requests.
+Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers **Decide it yourself**.
 
 <p><img src="images/user-validation-owner-self.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -1443,7 +1446,7 @@ You run a space on your own and need to be able to settle your own requests.
 
 **Good to know**
 
-- Off, an owner's own request waits for someone else. On, the owner settles it.
+- Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.
 - This is the owner's exception alone: an administrator never validates their own act.
 - The switch appears when your workspace has the validation chain feature on.
 
@@ -2587,6 +2590,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](#validation-rules-domain-by-domain). Only then does it settle your balance.
+- While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 
 **See also:** [Pay what you owe](#pay-what-you-owe) · [Finance alerts](#finance-alerts)
@@ -2909,18 +2913,47 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 1. In **Purchases**, tap **Add supplier bill**, or use **Add purchase / expense**.
 2. Choose the **Supplier** and enter the **Invoice number**, the lines and the **Total**. A bill saved incomplete stays a draft: "A draft: send it for approval when it is complete."
 3. Tap **Send for approval**.
-4. Another person opens [Supplier bills to approve](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason.
+4. Another person opens [Supplier bills to approve](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
 5. Once approved, the bill is owed to the supplier until it is paid.
 
 **Good to know**
 
 - A bill needs its supplier and an amount before it can be sent.
 - Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
-- The person who sent a bill cannot decide it. In the workspace settings, **Bills one person may approve below (currency units)** lets that person approve small bills, if they may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.
+- Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
+- If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](#what-the-space-owes-to-pay) · [Supplier balances](#supplier-balances)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
+- Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+
+**See also:** [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval)
 
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
@@ -2964,8 +2997,8 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note is applied by another person than the one who captured it, to an approved bill of the same supplier that still owes at least that much.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.
+- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](#the-cash-page)
@@ -3137,6 +3170,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Good to know**
 
+- A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
+- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Match to an invoice** gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3312,7 +3347,7 @@ Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance i
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
 
 A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
 
@@ -3325,9 +3360,15 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+
+**Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
+
+**Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
+
+A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
@@ -3469,7 +3510,9 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
-**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown, and the method is not carried to the invoice.
+**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
+
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
@@ -3484,6 +3527,14 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Invoiced.** A confirmed order offers **Invoice this order**. Set the service and due dates and choose **Check the invoice**: the invoice is worked out by your own tax settings and set against the total the order froze; when it differs (the date, the customer's details or the tax facts changed), you confirm that you reviewed it. **Issue the invoice** issues it once: asking again, or a second person asking, gives the same invoice, and an answer that did not come back is looked up in the order before anything else is offered. The invoice carries the customer's reference and the **Payment terms** the order names, then the order is invoiced and opens its invoice; it can no longer be amended or cancelled. An order with an open amendment is invoiced once the amendment is confirmed or discarded. When the order came from a quote, the quote is invoiced with it, by the same invoice.
 
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
+
+**How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
+
+**Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
+
+**What is left.** The list says **Partly delivered** or **Delivered** beside each order, and the chip **Partly delivered** shows only the orders that left in part. **Remaining to deliver** above the list turns it into one row per line with something left, the earliest day wanted first; tap a row to open its order. In the Demo, Atelier Lumi, a customer of a group, ordered six mugs and received four: two are left.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
 
@@ -4886,7 +4937,7 @@ Master data is the lists your business is set up with and that its pickers read:
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
-**Suppliers** and **Billing customers**.
+**Suppliers**, **Billing customers** and **Customer groups**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation
@@ -4978,6 +5029,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
 - In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
 - After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
@@ -5023,12 +5075,13 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
 **Good to know**
 
+- If nothing you hold pays for a class, the booking is refused and the message says what the class costs. While the business sells a pass for it, **Buy this place** stands beside the message. When the prices could not be read, the page says so and shows none; you can still book.
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
@@ -5185,7 +5238,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
@@ -5200,9 +5253,63 @@ The people booked into a class, who came and who did not: check them in as they 
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
-- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
+- Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
+- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Reserve a room
+
+**Audience:** Administrator · Owner
+
+A practitioner holds a room for a time, and nobody else is given a class, an appointment or a booking there.
+
+**Steps**
+
+1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
+3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
+6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
+
+**Good to know**
+
+- The right **Reserve rooms** lets a practitioner reserve for themselves only; it needs their own practitioner record. Whoever has **Manage services & packages** reserves for anyone and is not bound by the rules below.
+- The hours, the notice, the shortest and longest time, whether own clients are allowed and whether a reservation waits for an approval are set for the business and for each room (**Rooms: approval** and the settings beside it).
+- A reservation that waits for an approval already holds its room. If a manager moves it, somebody else decides on it.
+- Whoever may only see the roster reads that a room is **Taken** and when, never by whom or what for.
+- A class planned in a reservation is a draft until you tap **Publish**: customers see nothing before that. The planner refuses a class on a room somebody else holds.
+- A reservation in which people are already booked is neither moved nor cancelled; you are told how many they are. Move or call off those sessions first.
+- If the connection drops, tap **Reserve** again: the room is reserved only once.
+
+**See also:** [Roster](#roster) · [Timetable](#timetable)
+
+<!-- anchor: user.sessions.room-hire -->
+### Hire a room for your own clients
+
+**Audience:** Administrator · Owner
+
+A practitioner who reserves a room for their own clients pays its price. They read it before they confirm and find it in the reservation afterwards.
+
+**Steps**
+
+1. Under **Session rooms**, tap **Hire prices** on a room and set what an hour, a half day or a day costs, for every practitioner or for one of them.
+2. Open a practitioner and tap **Choose the customer**: their rooms are invoiced to this customer. Without one they cannot reserve a room for their own clients.
+3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
+4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
+5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+
+**Good to know**
+
+- The price is read by the practitioner and by whoever may see the finances. Whoever only manages the services reads that a price applies.
+- The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
+- Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
+- When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+
+**See also:** [Reserve a room](#reserve-a-room)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join
@@ -6066,7 +6173,8 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](https://fdittgen-png.github.io/deskilo/#/features).
 2. Open [Sites](https://fdittgen-png.github.io/deskilo/#/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street**, **Post code**, **City** and the levels that belong to it.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+4. Save, then choose the levels that belong to it.
 
 **Good to know**
 
@@ -6365,6 +6473,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A field left empty keeps the tariff.
 - The deal waits for validation before it applies, as described in [Validation rules](#validation-rules-domain-by-domain).
+- While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 
 **See also:** [Fee bands](#fee-bands)
@@ -6598,6 +6707,8 @@ When editing a service, the **Active** switch decides whether it can still be so
 #### Offered as a session
 
 With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+
+A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
 With the **Classes on request** feature on, a class or a course also has a **Way to join**: **As the business sets it** (the setting Classes: way to join, **Book a place** unless you change it), **Book a place**, or **On request**. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.
 
@@ -7417,7 +7528,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - The token is stored on the server and never shown again.
 - The valid file is an EN 16931 invoice. Whether your country requires a platform, and which, is something to confirm with your accountant.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](#what-the-app-issues-and-what-stays-with-your-accountant).
-- In Italy no invoice is issued before the national platform (the SdI) has accepted one of the workspace's documents. **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the workspace issues; new credentials or another seller identity ask for a new test.
+- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
 **See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Legal identity](#your-legal-identity)
 
@@ -8215,25 +8326,26 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 **See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### The chart of accounts
+### The books
 
 **Audience:** Owner · Billing administrator
 
-You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+You keep the books in DesKilo, or your accountant does, and you want the files of the year with every document in them.
 
 **Steps**
 
-1. Open [Chart of accounts](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
-2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
-3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
-4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
+3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
+4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
 
 **Good to know**
 
-- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
-- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
-- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
-- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+- The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- Goods and services can have their own accounts. Once **Sale of goods** and **Purchase of goods for resale** have an account, invoice lines that sell goods and purchases marked **Goods for resale** go there; without one they stay with revenue and stock.
+- No journal is written while the books hold none of the year's documents: the page says how many are missing.
+- Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept
@@ -8244,7 +8356,7 @@ Some countries say where a business keeps its books, and you want to know what t
 
 **Steps**
 
-1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity) and go to the **Accounting book** section.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) and choose **Who keeps the books**.
 2. Read **Where the records are kept**, next to the retention periods.
 3. For a Canadian business whose records are kept outside Canada, enter **CRA authorisation to keep records outside Canada** in the workspace settings, under **Records location**.
 

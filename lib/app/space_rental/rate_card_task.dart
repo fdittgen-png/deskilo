@@ -2,7 +2,8 @@
 //
 // #4720 -- one place's rate card, set as a task: its lines (a unit, a band of counts from..to, per unit or in all, a
 // price), added and removed one by one, and for a table, an office or a seat whether it takes its parent's prices while
-// it has none of its own. What the server refuses (bands that overlap, DKK42) is said before it is asked.
+// it has none of its own. A room of the studio has one card for everyone and one for each practitioner given a price of
+// their own; every card opened is saved. What the server refuses (bands that overlap, DKK42) is said before it is asked.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +22,7 @@ import '../../features/money/domain/space_rental.dart';
 import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/providers/space_rental_providers.dart';
 import '../../l10n/app_localizations.dart';
-import 'space_rental_screen.dart' show RentablePlace;
+import 'rentable_places.dart';
 
 /// The units a place's line may be in: every unit but the catalogue's session.
 final _lineUnits = [for (final u in PriceUnit.values) if (u != PriceUnit.session) u];
@@ -46,6 +47,28 @@ class _LineDraft {
   }
 }
 
+/// The task that edits the card of [p], from [all] the business's lines and the places in [fallbacks] that take their
+/// parent's prices; [people] are who may have a price of their own for a studio room.
+RateCardTask rateCardOf(
+  RentablePlace p,
+  List<PriceRuleLine> all,
+  Set<String> fallbacks,
+  List<({String id, String name})> people, {
+  required String workspaceId,
+  required String currency,
+}) => RateCardTask(
+  workspaceId: workspaceId,
+  currency: currency,
+  place: p,
+  lines: [
+    for (final l in all)
+      if (l.place.id == p.place.id) l,
+  ],
+  fallback: fallbacks.contains(p.place.id),
+  practitioners: p.place.kind == RentalPlaceKind.sessionRoom ? people : const [],
+);
+
+/// The rate card of one place, or of a studio room for everyone and for each of [practitioners].
 class RateCardTask extends ConsumerStatefulWidget {
   const RateCardTask({
     super.key,
@@ -54,6 +77,7 @@ class RateCardTask extends ConsumerStatefulWidget {
     required this.place,
     required this.lines,
     required this.fallback,
+    this.practitioners = const [],
   });
 
   final String workspaceId;
@@ -66,6 +90,9 @@ class RateCardTask extends ConsumerStatefulWidget {
   /// Whether the place takes its parent's prices while it has none.
   final bool fallback;
 
+  /// Who may have a price of their own; none for a place, which costs everyone the same.
+  final List<({String id, String name})> practitioners;
+
   Future<bool> open(BuildContext context) async =>
       await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
 
@@ -74,29 +101,39 @@ class RateCardTask extends ConsumerStatefulWidget {
 }
 
 class _RateCardTaskState extends ConsumerState<RateCardTask> {
-  late final _drafts = [
+  /// The cards opened so far, by the practitioner each is for (null: everyone), as they are typed.
+  late final _cards = <String?, List<_LineDraft>>{null: _saved(null)};
+
+  /// Whose card is shown.
+  String? _shown;
+
+  List<_LineDraft> get _drafts => _cards[_shown]!;
+
+  /// The lines kept for [practitionerId], ready to edit.
+  List<_LineDraft> _saved(String? practitionerId) => [
     for (final l in widget.lines)
-      _LineDraft(
-        unit: l.unit,
-        mode: l.mode,
-        from: '${l.fromUnits}',
-        to: l.toUnits == null ? '' : '${l.toUnits}',
-        price: centsToMajor(l.priceMinor),
-      ),
+      if (l.practitionerId == practitionerId)
+        _LineDraft(
+          unit: l.unit,
+          mode: l.mode,
+          from: '${l.fromUnits}',
+          to: l.toUnits == null ? '' : '${l.toUnits}',
+          price: centsToMajor(l.priceMinor),
+        ),
   ];
   late bool _fallback = widget.fallback;
 
   void _dispose() {
-    for (final d in _drafts) {
+    for (final d in _cards.values.expand((drafts) => drafts)) {
       d.dispose();
     }
   }
 
-  /// The lines as typed, or null when a count or a price cannot be read.
-  List<PriceRuleLine>? _lines() {
+  /// The lines of [drafts] as typed, or null when a count or a price cannot be read.
+  List<PriceRuleLine>? _lines(List<_LineDraft> drafts) {
     final format = appFormatOf(context);
     final out = <PriceRuleLine>[];
-    for (final d in _drafts) {
+    for (final d in drafts) {
       final from = int.tryParse(d.from.text.trim());
       final toText = d.to.text.trim();
       final to = toText.isEmpty ? null : int.tryParse(toText);
@@ -125,25 +162,30 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
     null => null,
   };
 
+  /// Saves every card opened; the first that is wrong or refused is shown and its reason said. Saving again repeats the
+  /// ones that went through, which changes nothing.
   Future<String?> _save() async {
     final l10n = context.l10n;
-    final lines = _lines();
-    if (_problem(l10n, lines) case final problem?) return problem;
-    final outcome = await ref
-        .read(spaceRentalsProvider)
-        .setRateCard(widget.workspaceId, widget.place.place, lines!, fallback: _fallback);
-    switch (outcome) {
-      case CommandDone():
-        ref
-          ..invalidate(spaceRentalLinesProvider(widget.workspaceId))
-          ..invalidate(spaceRentalFallbacksProvider(widget.workspaceId));
-        if (mounted) AppSnack.success(context, l10n.spaceRentalFeesSaved);
-        return null;
-      case CommandRefused(:final refusal):
-        return rentalRefusalText(l10n, refusal);
-      case CommandHeld() || CommandUnreached():
-        return l10n.bookChartRefused;
+    final cards = {for (final MapEntry(key: who, value: drafts) in _cards.entries) who: _lines(drafts)};
+    for (final MapEntry(key: who, value: lines) in cards.entries) {
+      if (_problem(l10n, lines) case final problem?) {
+        _shown = who;
+        return problem;
+      }
     }
+    for (final MapEntry(key: who, value: lines) in cards.entries) {
+      final outcome = await ref
+          .read(spaceRentalsProvider)
+          .setRateCard(widget.workspaceId, widget.place.place, lines!, fallback: _fallback, practitionerId: who);
+      if (outcome is CommandDone) continue;
+      _shown = who;
+      return outcome is CommandRefused<void> ? rentalRefusalText(l10n, outcome.refusal) : l10n.bookChartRefused;
+    }
+    ref
+      ..invalidate(spaceRentalLinesProvider(widget.workspaceId))
+      ..invalidate(spaceRentalFallbacksProvider(widget.workspaceId));
+    if (mounted) AppSnack.success(context, l10n.spaceRentalFeesSaved);
+    return null;
   }
 
   @override
@@ -157,7 +199,24 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
       onSubmit: _save,
       builder: (context, refresh) => [
         Text(l10n.spaceRentalRateCardHint),
-        if (widget.place.parent case final parent?) ...[
+        if (widget.practitioners.isNotEmpty) ...[
+          const FormGap(),
+          AppDropdownField<String?>(
+            key: const ValueKey('space-rental-for'),
+            label: l10n.rateCardFor,
+            value: _shown,
+            items: [
+              (null, l10n.rateCardForEveryone),
+              for (final p in widget.practitioners) (p.id, p.name),
+            ],
+            onChanged: (who) {
+              _cards.putIfAbsent(who, () => _saved(who));
+              _shown = who;
+              refresh();
+            },
+          ),
+        ],
+        if (widget.place.parent case final parent? when widget.place.place.kind.hasParent) ...[
           const FormGap(),
           AppSwitchRow(
             key: const ValueKey('space-rental-fallback'),
@@ -172,6 +231,8 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
         for (final (i, d) in _drafts.indexed) ...[
           const FormGap(),
           _LineFields(
+            // another practitioner's card is another set of fields
+            key: ValueKey((_shown, d)),
             index: i,
             draft: d,
             currency: widget.currency,
@@ -203,6 +264,7 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
 /// The fields of one line: its unit and how it charges, then its band and its price.
 class _LineFields extends StatelessWidget {
   const _LineFields({
+    super.key,
     required this.index,
     required this.draft,
     required this.currency,

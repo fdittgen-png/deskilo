@@ -144,7 +144,7 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
-The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
+The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races, and with them the check of Posted documents), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |
@@ -159,6 +159,7 @@ The work runs as five parallel jobs, each on a replayed stack of its own: the di
 | MCP token containment | A delegated token is constrained to the MCP facade through real PostgREST; native sessions retain their own behavior |
 | Restore drill | Seed, dump, restore into a fresh database, compare counts, and reconcile |
 | MCP races | Concurrent booking, void, subscription, and member decisions preserve their idempotency and authorization rules |
+| Posted documents | Every write tried on the posted rows the pgTAP suite makes: the owner and a delegated token change nothing; what the server's role can still change is listed with its reason (`scripts/posted_documents_check.sh`) |
 | Instance lifecycle | Empty installation, interruption/resume, upgrade, foreign-table refusal, migration markers, and doctor isolation |
 | Archive preservation | Upgrade a populated historical instance while preserving signed fields, hashes, postings, and the unverifiable state of legacy material; catch a destructive control. A second run stages the archive at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight, and upgrades 0690..tip over them (#3338 row 8) |
 | Physical topology | Real P, W-A, and W-B instances exercise account/profile and workspace paths over signed HTTP, including outages and late answers |
@@ -198,14 +199,14 @@ Path filters are literal YAML rules, not transitive dependency analysis. An appa
 
 ## Previews of a branch
 
-Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one with more than 500 picked test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before. Only when the development machine is busy does that check hand its tests to a lint preview.
+Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one with more than 500 picked test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before. Only when the development machine is busy does that check hand its tests to a lint preview. Such a branch needs no database preview either: the check runs the migrations and pgTAP itself. The database preview is for a race script, or for a check that could not answer.
 
 | Workflow | What it runs |
 | --- | --- |
 | [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | One job runs `test/lint`, `test/i18n` and the test files or folders given with `-f picks="..."`, bundled into a few test processes as the merge run bundles them. Beside it a second job runs every static gate, each to its end. One run answers for all of it, and a red one ends with a summary that names each failing test and its reason. `-f crosscut=true` adds the cross-cutting folders, for a change of presentation, the app shell or a route that merges without a merge run; `-f parts=1` to `6` says on how many runners the tests run: two by default, about 170 files each. With `-f paths="..."` it runs those paths and nothing else |
 | [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
 
-pgTAP runs four files at a time and the race scripts run six at a time, each on a copy of the replayed database that nothing else uses meanwhile (`scripts/lib/db_copies.sh`): in one database they would wait for each other's locks and sequences. The nightly run takes the pgTAP files one after another in the database itself, so a file that leaves something behind still shows. A new race script is named in `scripts/races_run.sh`; a test fails when it is missing there.
+pgTAP runs four files at a time and the race scripts run six at a time, each on a copy of the replayed database that nothing else uses meanwhile (`scripts/lib/db_copies.sh`): in one database they would wait for each other's locks and sequences. The nightly run takes the pgTAP files one after another in the database itself, so a file that leaves something behind still shows. A new race script is named in `scripts/races_run.sh`; a test fails when it is missing there. The check of posted documents is in that list too: it has one session and works while the others wait. `-f race=posted_documents_check.sh` runs it alone in a database preview.
 
 ## Efficiency of the checks
 
@@ -244,7 +245,12 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 22 December 2026 | The database tests shared one database, so those that lock or count ran alone after the others, and the two-session scripts ran one after another: 6 to 7 minutes each in every merge run | Every test file and every script has a copy of the replayed database to itself: 3.6 and 1.7 minutes. More copies are no faster, because the runner's processor is the limit |
 | 22 December 2026 | Two jobs in a row decided what a merge run has to do, and each waited for a free runner, 3.7 minutes in one run, before a database job could start | One job decides both |
 | 22 December 2026 | The slowest test job of a merge run ended two minutes after the others: its tests measured the whole code again in every file, compiled the same small tool for every start, and the longest files began last | Measured once in a process, compiled once from the second start on, the longest files first |
+| 22 December 2026 | Starting the longest first put three bundles of demo journeys side by side: the free memory of the `workspace` tests fell from 1.2 GB or more to 0.4 GB, and in one batch the runner ran out of it twice and was shut down | Bundles of neighbouring files start in different rounds, so one bundle of demo journeys runs at a time |
 | 22 December 2026 | The tests chosen for a branch followed imports and scripts only, so a test that reads a workflow or a document by its path ran first in the merge run, and was red there twice | The choice follows every file a test names |
+| 22 December 2026 | The check that tries every forbidden write on posted documents takes two minutes and ran only by hand | It runs beside the two-session scripts, which mostly wait, and has a row in the quality report |
+| 22 December 2026 | 42 of 117 lint previews of a day were red, 29 of them only by a source rule or the analyzer, told after 10 to 20 minutes | The source rules run on the development machine on plain Dart, in 2 to 5 minutes, and stop the preview when one is red |
+| 22 December 2026 | 37 of 110 database previews of a day were red: SQL ran for the first time in CI, 5 minutes a try, and its snapshots were copied back by hand | A database on the development machine replays the migrations, writes the snapshots and runs pgTAP. It gives the answer of CI for 884 of 886 files, and found 38 of that day's 39 red commits |
+| 22 December 2026 | 9 of the 13 red lint previews that no rule explained missed an entry in a list: a new route in the route golden, a migration in the upgrade fixtures | The tests that hold these lists run on the development machine before a preview is dispatched |
 
 ## Scheduled health and maintenance
 
@@ -377,13 +383,15 @@ Use the repository's pinned Flutter version and an isolated branch. On the share
 | When | Command | What it does | Takes |
 | --- | --- | --- | --- |
 | While working | `guarded-flutter-test.sh` with up to five touched test files, `tests.sh` with more files or a folder | Runs only those tests; `tests.sh` bundles them into a few processes, and a file that fails in a bundle is judged by a run of its own | seconds to minutes |
-| A migration, before each database preview | `sql_check.sh` | Parses every changed statement and compares the snapshots, digests and migrations with each other, without a database | seconds |
-| Done, with a migration or more than 500 picked test files | `check.sh` | Rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the secret scan and the suites of touched packages, all to their end. When the machine's long test slot is taken, or the list is longer than 450 files, the analyzer and the tests run as a lint preview instead, and the command names that run | about 6 minutes, or 2 here and then the run |
-| Done, any other branch | `preview.sh` | Rebuilds stale generated files, then starts one lint preview with the tests of the touched areas | about 2 minutes here, then the run |
+| While writing a migration or a pgTAP file | `db.py 961 341` | Replays the migrations on a database of the machine's own, writes the contract, the policy list and the function snapshots into the worktree, and runs the pgTAP files with these numbers. Without numbers it runs the whole suite | 10 to 40 seconds; the suite 2 to 5 minutes |
+| Done, with a migration or more than 500 picked test files | `check.sh` | Writes the snapshots and rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the whole pgTAP suite, the secret scan and the suites of touched packages, all to their end. When the machine's long test slot is taken, or the list is longer than 450 files, the analyzer and the tests run as a lint preview instead, and the command names that run | about 6 minutes, or 2 here and then the run |
+| Done, any other branch | `preview.sh` | Rebuilds stale generated files and runs the source rules and the tests that hold a list the change belongs in (routes, migrations, policies, provider hashes), then starts one lint preview with the tests of the touched areas; a red rule stops it | about 2 minutes here, then the run |
 
 A red answer names everything it found: fix all of it, then ask once more. Without these commands, start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. The complete suite belongs in CI.
 
 The test guard lets one long and one short run work at a time, ends a run that grows past its memory limits, and refuses more than 40 separately started files. A run of up to five files takes the short slot, and goes to the head of the line when that slot has no room. `tests.sh` puts about forty files into a bundle; a run the guard has stopped starts once more in smaller bundles and never file by file.
+
+`db.py` needs no container and no network. It runs [PGlite](https://pglite.dev), Postgres 17 compiled to WebAssembly, with stand-ins for what the hosted platform provides before the first migration (`tool/factory/lane/pg`). All migrations replay in about 20 seconds; the result is kept per state of `supabase/migrations`, so the next question costs a copy. It has one connection: an assertion about locks and every two-session script stay with CI, as does the check of the writes tried on posted documents.
 
 For database changes, prove the actual RLS/RPC/trigger behavior with pgTAP or the relevant real-database harness. A mocked adapter does not prove a database authorization rule. Live-project health inspection and deployments are separate from ephemeral CI verification.
 

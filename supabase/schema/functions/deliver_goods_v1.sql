@@ -36,6 +36,7 @@ declare
   v_delivery uuid := gen_random_uuid();
   v_dl uuid;
   v_out jsonb := '[]'::jsonb;
+  v_went jsonb;
 begin
   v_actor := public.issuing_member(p_workspace_id);
   if public.feature_effective(p_workspace_id, 'goodsDelivery') is not true then
@@ -110,8 +111,16 @@ begin
    where s.workspace_id = p_workspace_id
      and s.id in (select (x #>> '{stock,item_id}')::uuid from jsonb_array_elements(v_src) x where x ->> 'supply' = 'goods')
    order by s.id for update;
-  insert into public.goods_deliveries (id, workspace_id, source_kind, source_id, request_id, delivered_by_member_id)
-  values (v_delivery, p_workspace_id, p_source_kind, p_source_id, p_request_id, v_actor.id);
+  -- a stopped line leaves whole, and a stopped order in one delivery
+  if p_source_kind = 'order' then
+    perform public.order_delivery_policy_check(p_source_id, p_lines);
+  end if;
+  -- one delivery goes to one address, which it keeps as the document confirmed it
+  v_went := public.goods_delivery_destination(p_workspace_id, p_source_kind, p_source_id, p_lines);
+  insert into public.goods_deliveries (id, workspace_id, source_kind, source_id, request_id, delivered_by_member_id,
+                                       delivery_mode, ship_to)
+  values (v_delivery, p_workspace_id, p_source_kind, p_source_id, p_request_id, v_actor.id,
+          v_went ->> 'delivery_mode', v_went -> 'ship_to');
   for r in select e from jsonb_array_elements(p_lines) e order by e ->> 'line_id' loop
     v_line_id := nullif(r ->> 'line_id', '')::uuid;
     v_qty := nullif(r ->> 'quantity', '')::numeric;

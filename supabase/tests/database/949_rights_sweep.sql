@@ -14,18 +14,23 @@
 -- the three outcomes counts:
 --
 --   answered  it returned something, or wrote a row, whatever it returned
+--   broken    the database stopped it at a function, table or schema that
+--             signed-in people may not use, so its own check was never reached:
+--             nobody gets an answer, the members of the workspace included
 --   refused   it said that this person may not
 --   empty     it ran and returned nothing: null, false, zero or an empty list
 --   other     every call stopped on an argument, before the right was asked
 --
 -- `answered` fails unless the function is a public reader, listed with its
--- reason; `other` is a list that only shrinks.
+-- reason; `broken` always fails; `other` is a list that only shrinks.
 --
 -- THE FAILURE NAMES NO FUNCTION, on purpose: this log is public, and a function
 -- that answers a stranger is reported privately first. It says how many; the
--- author of a change knows which functions the change touched.
+-- author of a change knows which functions the change touched. For `broken` it
+-- says what was closed, not who asked for it; the helper chains of
+-- 957_helper_rights.sql say the rest.
 begin;
-select plan(14);
+select plan(16);
 
 -- A function under test may raise a notice of its own, whose context would name it.
 set local client_min_messages = error;
@@ -98,7 +103,8 @@ insert into given values
   ('mcp_execute_v1', 'p_operation', 'get_capabilities');
 
 -- The controls, made here and gone with the rollback: a reader and a writer
--- that forgot to ask, and one that asks.
+-- that forgot to ask, one that asks, and one that calls a helper closed to the
+-- people who may call it.
 create function public.zz_rights_open_reader(p_workspace_id uuid) returns text
   language sql stable security definer set search_path = public as
   'select w.name from public.workspaces w where w.id = p_workspace_id';
@@ -113,8 +119,17 @@ begin
   return 'open';
 end;
 $fn$;
+create function public.zz_rights_helper(p_workspace_id uuid) returns boolean
+  language sql stable set search_path = public as 'select p_workspace_id is not null';
+create function public.zz_rights_broken(p_workspace_id uuid) returns boolean
+  language plpgsql stable set search_path = public as $fn$
+begin
+  return public.zz_rights_helper(p_workspace_id) and public.is_member_of(p_workspace_id);
+end;
+$fn$;
+revoke execute on function public.zz_rights_helper(uuid) from public, anon, authenticated;
 grant execute on function public.zz_rights_open_reader(uuid), public.zz_rights_open_writer(uuid, uuid),
-  public.zz_rights_closed(uuid, text) to authenticated;
+  public.zz_rights_closed(uuid, text), public.zz_rights_broken(uuid) to authenticated;
 
 -- The generic seeder of 11_tenancy_matrix.sql: a row in every table it can fill,
 -- so that a reader without a check has something to show.
@@ -286,6 +301,14 @@ begin
 end;
 $$;
 
+-- Whether the database itself stopped the call at something signed-in people
+-- have no right to. It answers with the code of a refusal, but no check of the
+-- function spoke, and a member of the workspace is stopped in the same place.
+create function pg_temp.is_broken(p_code text, p_message text) returns boolean
+language sql immutable as $$
+  select p_code = '42501' and p_message ~ '^permission denied for (function|table|schema) '
+$$;
+
 -- Whether an error says "not you" rather than "not like this". Many refusals
 -- carry no code of their own, so their words are read too; the words are about
 -- who is calling, never about a value.
@@ -296,7 +319,7 @@ language sql immutable as $$
       or p_message ~* ('not[ _]allowed|not permitted|(you|admins|members) may not|you belong to|hosts only'
            || '|not an? (active |current )?(member|admin|administrator|owner|kiosk)|not the owner'
            || '|(owner|administrator) required|membership unavailable|no membership|needs the right'
-           || '|^only (the |an? |its )?(active )?(workspace )?(owners?|co-owners?|admins?|administrators?|members?|issuer|role managers|validators?|space''s controller|someone who|somebody who|the person who|person who|whoever|people who|those who)')
+           || '|^only (the |an? |its )?(active )?(workspace )?(owners?|co-owners?|admins?|administrators?|members?|issuer|instance operator|role managers|validators?|space''s controller|someone who|somebody who|the person who|person who|whoever|people who|those who)')
 $$;
 
 -- A plausible value for one argument, as SQL text.
@@ -372,7 +395,8 @@ begin
     -- the first two are not in `others`; uncaught, they would print the function's name
     when query_canceled or assert_failure or others then
       get stacked diagnostics code = returned_sqlstate, message = message_text, v_detail = pg_exception_detail;
-      result := case when pg_temp.is_refusal(code, message, v_detail) then 'refused' else 'other' end;
+      result := case when pg_temp.is_broken(code, message) then 'broken'
+                     when pg_temp.is_refusal(code, message, v_detail) then 'refused' else 'other' end;
   end;
 end;
 $$;
@@ -381,7 +405,8 @@ do $sweep$
 declare
   f record; a record; v_who record; v_pass int; v_args text; v_null boolean; r record;
   v_best text; v_code text; v_message text;
-  c_rank constant text[] := array['other', 'empty', 'refused', 'answered'];
+  -- broken above refused: that one of the three calls was refused does not open what another was stopped at
+  c_rank constant text[] := array['other', 'empty', 'refused', 'broken', 'answered'];
 begin
   for f in
     select p.oid, p.proname, p.proisstrict, p.prorettype = 'void'::regtype as is_void,
@@ -446,6 +471,9 @@ select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from
 select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
             where o.fn like 'zz\_rights\_closed(%'),
   'left refused, stranger refused', 'a function that asks for the right after a reason is seen to refuse');
+select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
+            where o.fn like 'zz\_rights\_broken(%'),
+  'left broken, stranger broken', 'a function stopped at a helper its callers may not call is not taken for one that refuses');
 delete from outcome where fn like 'zz\_rights\_%';
 
 select cmp_ok((select count(distinct fn)::int from outcome), '>=', 600, 'the sweep asked at least 600 functions');
@@ -458,6 +486,8 @@ select is((select count(distinct o.fn)::int from outcome o
             where o.who = 'left' and o.result = 'answered'
               and not exists (select 1 from public_reader p where p.fn = o.fn)),
   0, 'functions that answered a person who left and are no public reader (report them privately; do not write a name anywhere public)');
+select is((select string_agg(distinct o.message, '; ' order by o.message) from outcome o where o.result = 'broken'),
+  null, 'no function stops at something signed-in people have no right to (what was closed is named; open it, or go through a door that checks)');
 select is((select count(distinct o.fn)::int from outcome o
             where o.result = 'other' and not exists (select 1 from stops_on_argument s where s.fn = o.fn)),
   0, 'functions that joined the list of those that stop on an argument (ask for the right first, or give the argument in `given`)');

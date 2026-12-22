@@ -149,6 +149,7 @@ const _moneyEvents = <EventType>{
   EventType.billingPartyLinkRequested,
   // #3855, #4690 — a supplier linked to a member; roles left without their person
   EventType.supplierPartyLink,
+  EventType.soleDecision,
   EventType.memberRolesLeft,
   EventType.partyLinkRequested, // #4690 a teacher's or supplier's link asked of this business
 };

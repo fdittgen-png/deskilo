@@ -9,6 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'document_handover.dart' show HandoverAddress;
 import 'standalone_invoice.dart';
 
 /// Reads one frozen line of a sent revision, or refuses it: a line whose
@@ -33,16 +34,29 @@ InvoiceLine requireFrozenLine(InvoiceLine line, int index) {
 }
 
 /// The lines of a quote's or an order's revision [r]: read from their [frozen] snapshots, or, with none (null), the
-/// working draft's as entered. What the snapshots do not hold (the number of each line and where its price comes from)
+/// working draft's as entered. What the snapshots do not hold (the number of each line, where its price comes from and
+/// where its goods go)
 /// the server gives beside the lines, by each line's identity.
 List<StandaloneLine> revisionLinesOf(JsonReader r, List<InvoiceLine>? frozen) {
   final numbers = _lineNumbersOf(r);
   final prices = linePricesOf(r);
+  final addresses = _lineAddressesOf(r);
   final lines = frozen == null
       ? r.objects('lines', StandaloneLine.fromJson)
       : [for (final l in frozen) frozenQuoteLine(l, numbers: numbers)];
-  return [for (final l in lines) l.withPrice(prices[l.lineId])];
+  return [
+    for (final l in lines)
+      l.withPrice(prices[l.lineId]).withDeliveryAddress(addresses[l.lineId] ?? l.deliveryAddress),
+  ];
 }
+
+/// The address of each line that says its own, by the line's identity (`line_addresses`).
+Map<String, HandoverAddress> _lineAddressesOf(JsonReader r) => switch (r.raw('line_addresses')) {
+  final Map<String, Object?> m => {
+    for (final MapEntry(:key, :value) in m.entries) key: ?HandoverAddress.ofLine(value),
+  },
+  _ => const {},
+};
 
 /// #4996 -- each line's number by its identity, as the reader answers it beside the frozen lines (`line_numbers`).
 Map<String, String> _lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers')) {

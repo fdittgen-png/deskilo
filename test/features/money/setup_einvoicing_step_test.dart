@@ -13,6 +13,7 @@
 // country the server refuses to issue for says it is refused. One column
 // on a phone.
 import 'package:deskilo/app/routes/setup_grow_pages.dart';
+import 'package:deskilo/core/instance/national_channels.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/einvoice_mandates.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -60,6 +61,18 @@ String _text(WidgetTester tester, String key) =>
     tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
 void main() {
+  testWidgets('an Italian business reads which of the two steps is missing', (tester) async {
+    final money = DemoMoney();
+    money.eInvoices.nationalChannels = const [
+      NationalChannelIssuer(
+        country: 'IT', channel: 'it_sdi', name: 'Roma', tested: true, state: NationalChannelState.waiting,
+      ),
+    ];
+    await _pump(tester, _overrides(country: 'IT', money: money));
+    expect(_text(tester, 'national-channel-test-0'), 'Test: accepted by the platform.');
+    expect(_text(tester, 'national-channel-state-0'), startsWith('Production authorisation: missing. No live invoice'));
+  });
+
   testWidgets('nothing set up: it says so, names the test send, and lists '
       'France\'s dated duties from the reference data, unconfirmed', (
     tester,

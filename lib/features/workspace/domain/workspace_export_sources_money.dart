@@ -44,6 +44,8 @@ const List<ExportSource> workspaceMoneyExportSources = [
       'issuer_name',
       // #4558 — the invoice a credit note credits, by its number.
       'credit_of_invoice_id',
+      // How the order behind the invoice will be paid; empty when none is known.
+      'payment_method',
     },
   ),
   ExportSource(
@@ -61,6 +63,10 @@ const List<ExportSource> workspaceMoneyExportSources = [
   ),
 ];
 
-/// The sales orders' sources written after the others: the days the seller promised to ship each order and line.
+/// The sales orders' sources written after the others: the days the seller promised to ship each order and line, and the
+/// payments recorded from an order before its invoice.
 /// [workspaceExportSources] spreads them at its end, so no earlier sheet moves.
-const List<ExportSource> workspaceOrderExportSources = [ExportSource.everyColumn('customer_order_ship_dates')];
+const List<ExportSource> workspaceOrderExportSources = [
+  ExportSource.everyColumn('customer_order_ship_dates'),
+  ExportSource.everyColumn('customer_order_payments'),
+];

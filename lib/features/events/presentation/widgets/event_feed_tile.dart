@@ -20,6 +20,7 @@ import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
 import 'validation_trail.dart';
+import 'waiting_request.dart';
 
 /// One event of the feed; [count] above one folds its repeats into one line.
 class EventFeedTile extends ConsumerWidget {
@@ -72,6 +73,7 @@ class EventFeedTile extends ConsumerWidget {
             sequential: policyFor(event.type.dbName, facts.policies).sequential,
           ),
           if (progress != null) Text(progress),
+          if (event.isPending) WaitingRequest(event: event, line: line),
         ],
       ),
       // #196 -- semantic outcome trailing: pending waits, applied/confirmed succeeded (green), rejected failed (red).
@@ -123,7 +125,7 @@ IconData _eventIcon(WorkspaceEvent event) {
     EventType.stockCountOverdue: Icons.fact_check_outlined,
     EventType.stockLow: Icons.inventory_2_outlined,
     EventType.einvoiceOutcomeUnknown: Icons.mark_email_unread_outlined,
-    EventType.billingPartyLinkRequested: Icons.link_outlined, EventType.supplierPartyLink: Icons.link_outlined, EventType.sessionBooked: Icons.event_available_outlined, EventType.sessionReminder: Icons.alarm_outlined, EventType.sessionPlaceOffered: Icons.event_seat_outlined, EventType.sessionCalledOff: Icons.event_busy_outlined, EventType.sessionMoved: Icons.edit_calendar_outlined, EventType.sessionBookedLate: Icons.person_add_alt_outlined, EventType.sessionCancelledLate: Icons.person_remove_outlined, EventType.sessionBelowMinimum: Icons.group_off_outlined, EventType.sessionPassEnding: Icons.card_membership_outlined, EventType.sessionRequestAccepted: Icons.event_available_outlined, EventType.sessionRequestDeclined: Icons.event_busy_outlined, EventType.sessionJoinRequest: Icons.how_to_reg_outlined, EventType.sessionRoomReservation: Icons.meeting_room_outlined, EventType.sessionLateCheckIn: Icons.how_to_reg_outlined, EventType.sessionSubstitute: Icons.person_search_outlined,
+    EventType.billingPartyLinkRequested: Icons.link_outlined, EventType.supplierPartyLink: Icons.link_outlined, EventType.soleDecision: Icons.person_outlined, EventType.sessionBooked: Icons.event_available_outlined, EventType.sessionReminder: Icons.alarm_outlined, EventType.sessionPlaceOffered: Icons.event_seat_outlined, EventType.sessionRoomReserved: Icons.meeting_room_outlined, EventType.sessionRoomMoved: Icons.edit_calendar_outlined, EventType.sessionCalledOff: Icons.event_busy_outlined, EventType.sessionMoved: Icons.edit_calendar_outlined, EventType.sessionBookedLate: Icons.person_add_alt_outlined, EventType.sessionCancelledLate: Icons.person_remove_outlined, EventType.sessionBelowMinimum: Icons.group_off_outlined, EventType.sessionPassEnding: Icons.card_membership_outlined, EventType.sessionRequestAccepted: Icons.event_available_outlined, EventType.sessionRequestDeclined: Icons.event_busy_outlined, EventType.sessionJoinRequest: Icons.how_to_reg_outlined, EventType.sessionRoomReservation: Icons.meeting_room_outlined, EventType.sessionLateCheckIn: Icons.how_to_reg_outlined, EventType.sessionSubstitute: Icons.person_search_outlined,
   };
   return icons[event.type] ?? Icons.info_outline;
 }

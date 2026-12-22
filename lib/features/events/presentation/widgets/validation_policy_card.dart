@@ -16,12 +16,16 @@ class ValidationPolicyCard extends StatelessWidget {
     required this.effective,
     required this.customized,
     required this.onEdit,
+    this.whoNow,
   });
 
   final String label;
   final ValidationPolicy effective;
   final bool customized;
   final VoidCallback onEdit;
+
+  /// Who can decide under the rule now; null until the members are read.
+  final String? whoNow;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +83,10 @@ class ValidationPolicyCard extends StatelessWidget {
               // three true facts in a row, none of which says what
               // happens, in what order, or what is waiting meanwhile.
               _ProcessStrip(steps: steps),
+              if (whoNow case final who?) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(who, key: const ValueKey('validation-policy-who-now'), style: theme.textTheme.bodySmall),
+              ],
               if (effective.minAmountCents > 0) ...[
                 const SizedBox(height: AppSpacing.xs),
                 Text(

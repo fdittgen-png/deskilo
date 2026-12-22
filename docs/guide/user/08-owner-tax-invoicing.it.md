@@ -660,7 +660,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Il token è conservato sul server e non viene mai più mostrato.
 - Il file valido è una fattura EN 16931. Se il Suo Paese richieda una piattaforma, e quale, lo confermi con il Suo commercialista.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
-- In Italia nessuna fattura viene emessa prima che la piattaforma nazionale (lo SdI) abbia accettato un documento dello spazio. **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, lo spazio emette; nuove credenziali o un'altra identità del venditore richiedono una nuova prova.
+- In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
 **Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
 
@@ -1458,25 +1458,26 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Il piano dei conti
+### La contabilità
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
+Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell’anno con ogni documento.
 
 **Passaggi**
 
-1. Apra [Piano dei conti](app:/money/accounting/chart) in **Cassa e contabilità**, oppure dalla sua scheda nella pagina **Dati di base**. Con più sedi, scelga la sede nella barra.
-2. Una sede senza conti propone **Parti dal piano proposto**: legga i conti e il tipo di scrittura proposto per ciascuno, poi tocchi **Aggiungi questi conti**.
-3. Tocchi **Aggiungi un conto**, oppure un conto per modificarlo. Il codice è accanto al tipo; ogni problema è indicato sotto il suo campo.
-4. In **Tipi di scrittura**, tocchi **Modifica** accanto a un tipo, scelga il conto e il giorno da cui vale (oggi, se non lo cambia) e salvi.
+1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
+3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
+4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
 
 **Da sapere**
 
-- Clienti, Ricavi e Banca sono contrassegnati come **Obbligatorio**: un libro locale non può partire senza di essi.
-- Appena un tipo di scrittura registra su un conto, codice, tipo e registrazioni restano come sono. Aggiunga invece un nuovo conto e vi indirizzi il tipo di scrittura. Un conto che nessun tipo di scrittura usa può essere rimosso.
-- Una modifica vale dal suo giorno e non riscrive nulla di quanto registrato prima; le versioni precedenti sono elencate nella modifica.
-- Se l’aggiunta del piano proposto si è fermata a metà, la pagina propone di completarla e aggiunge solo ciò che manca.
+- I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.
+- Merci e servizi possono avere conti propri. Quando **Vendita di merci** e **Acquisto di merci per la rivendita** hanno un conto, le righe di fattura che vendono merci e gli acquisti indicati come **Merci per la rivendita** vanno lì; senza un conto restano nei ricavi e nelle rimanenze.
+- Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
+- Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
+- Una modifica vale dal suo giorno e non riscrive nulla di precedente.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dove sono conservate le scritture
@@ -1487,7 +1488,7 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 
 **Passaggi**
 
-1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity) e vada alla sezione **Libro contabile**.
+1. Apra [Contabilità](app:/money/accounting/chart) e scelga **Chi tiene i conti**.
 2. Legga **Dove sono conservate le scritture**, accanto ai periodi di conservazione.
 3. Per un'impresa canadese le cui scritture sono conservate fuori dal Canada, inserisca **Autorizzazione della CRA a conservare le scritture fuori dal Canada** nelle impostazioni dello spazio, sotto **Luogo di conservazione delle scritture**.
 

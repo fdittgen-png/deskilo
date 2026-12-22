@@ -102,7 +102,8 @@ void main() {
       // the order reaches its goods
       container.read(routerProvider).go('/money/purchase-orders/order/$orderId');
       await _settle(tester);
-      final goods = find.byKey(ValueKey('stock-goods-$movement'));
+      final reference = orders.orders.firstWhere((o) => o.id == orderId).reference;
+      final goods = find.byKey(ValueKey('purchase-order-goods-$reference-1'));
       await tester.scrollUntilVisible(goods, 300, scrollable: find.byType(Scrollable).first);
       await tester.ensureVisible(goods);
       await tester.pump();

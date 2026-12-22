@@ -15,6 +15,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../route_access.dart';
+import '../space_rental/rate_card_access.dart';
 
 /// The groups of the page, in the order it shows them.
 enum MasterDataGroup {
@@ -131,7 +132,7 @@ enum MasterDataKind {
     MasterDataGroup.placesAndStock,
     Routes.spaceRental,
     Icons.key_outlined,
-    [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+    placeRentalFeatures,
   ),
   suppliers(
     MasterDataGroup.partners,
@@ -149,6 +150,12 @@ enum MasterDataKind {
     MasterDataGroup.partners,
     Routes.moneyCustomers,
     Icons.people_outline,
+    [WorkspaceFeature.billingCustomers],
+  ),
+  customerGroups(
+    MasterDataGroup.partners,
+    Routes.moneyCustomerGroups,
+    Icons.groups_outlined,
     [WorkspaceFeature.billingCustomers],
   ),
   expenseCategories(
@@ -260,6 +267,7 @@ enum MasterDataKind {
     suppliers => l10n.bookRoleSuppliers,
     supplierContactRoles => l10n.supplierContactRolesTitle,
     customers => l10n.billingCustomersTitle,
+    customerGroups => l10n.customerGroupsTitle,
     bankAccounts => l10n.bankAccountsTitle,
     chartOfAccounts => l10n.bookChartPageTitle,
     spaceRentalFees => l10n.spaceRentalFeesTitle,
@@ -297,6 +305,7 @@ enum MasterDataKind {
     suppliers => l10n.masterDataSuppliersDesc,
     supplierContactRoles => l10n.masterDataSupplierContactRolesDesc,
     customers => l10n.masterDataCustomersDesc,
+    customerGroups => l10n.customerGroupsSubtitle,
     bankAccounts => l10n.bankAccountsSubtitle,
     chartOfAccounts => l10n.masterDataBookChartDesc,
     spaceRentalFees => l10n.masterDataSpaceRentalDesc,
@@ -324,7 +333,9 @@ enum MasterDataKind {
   bool opensFor(
     bool Function(WorkspaceFeature) featureOn,
     Set<WorkspacePermission> held,
-  ) => features.every(featureOn) && mayOpen(route, held);
+  ) => this == spaceRentalFees
+      ? pricesPlaces(featureOn, held) || pricesHiredRooms(featureOn, held)
+      : features.every(featureOn) && mayOpen(route, held);
 }
 
 /// The kinds whose screens open for this person in this business, in order.

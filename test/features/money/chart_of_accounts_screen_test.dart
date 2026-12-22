@@ -8,9 +8,11 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -76,14 +78,18 @@ Future<({_Books books, String ws})> _pump(
   WidgetTester tester, {
   Size size = const Size(1440, 1000),
   void Function(_Books books, String ws)? seed,
+  String path = '${Routes.bookChart}?step=accounts',
+  bool site = true,
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(
     featureFlags: const {'moneyTab': true, 'invoicing': true, 'accountingBook': true},
   );
   final ws = workspace.workspaces.first.id;
-  workspace.sites.add(
+  workspace.sites.removeWhere((_) => !site);
+  workspace.sites.addAll([
+    if (site)
     Site(id: 's1', workspaceId: ws, name: 'Atelier', legalId: '111', countryCode: 'FR', isDefault: true),
-  );
+  ]);
   final books = _Books();
   seed?.call(books, ws);
   tester.view.physicalSize = size;
@@ -94,12 +100,13 @@ Future<({_Books books, String ws})> _pump(
       overrides: [
         ...standardTestOverrides(workspace: workspace),
         bookProfileRepositoryProvider.overrideWithValue(books),
+        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2026, 12, 22))),
       ],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
-  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.bookChart));
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(path));
   await tester.pumpAndSettle();
   return (books: books, ws: ws);
 }
@@ -124,7 +131,7 @@ void main() {
     await _tap(tester, _key('book-chart-suggest'));
     // read first: nothing is saved until the person asks
     expect(books.accounts, isEmpty);
-    expect(find.textContaining(_en.bookChartSuggestedIntro), findsOneWidget);
+    expect(find.textContaining('These accounts will be added'), findsOneWidget);
     await _tap(tester, _key('book-chart-suggest-add'));
     expect(books.accounts, isNotEmpty);
     expect(find.text(_en.bookChartSuggestedDone), findsOneWidget);
@@ -319,5 +326,30 @@ void main() {
     await _tap(tester, _key('book-account-512'));
     expect(find.text(_en.bookAccountEditTitle('512')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('the page opens at the question and answers it in one tap at ${width.toInt()} px', (tester) async {
+      final t = await _pump(tester, size: Size(width, 900), path: Routes.bookChart);
+      expect(_key('books-step-keeper-open'), findsOneWidget);
+      expect(_key('books-keeper-me').hitTestable(), findsOneWidget);
+      // one column on a phone, two from a tablet on
+      final step = tester.getRect(_key('books-step-keeper'));
+      final question = tester.getRect(find.text(_en.booksQuestion));
+      expect(question.left >= step.right, width >= 768, reason: 'steps $step, question $question');
+      expect(step.overlaps(question), isFalse);
+      await _tap(tester, _key('books-keeper-me'));
+      expect(_key('books-step-keeper-done'), findsOneWidget);
+      expect(_key('books-step-accounts-done'), findsOneWidget);
+      expect(t.books.mappings, isNotEmpty);
+      final starts = {for (final m in t.books.mappings) (m.effectiveFrom.month, m.effectiveFrom.day)};
+      expect(starts, {(1, 1)});
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('without any address the page says so instead of staying blank', (tester) async {
+    await _pump(tester, path: Routes.bookChart, site: false);
+    expect(_key('books-no-site'), findsOneWidget);
   });
 }

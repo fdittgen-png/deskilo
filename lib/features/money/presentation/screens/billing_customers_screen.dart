@@ -25,6 +25,7 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/sales_policy_providers.dart';
 import '../widgets/billing_customer_record.dart';
 import '../widgets/billing_customer_sheet.dart';
 import '../widgets/billing_customers_table.dart';
@@ -47,17 +48,31 @@ class _BillingCustomersScreenState
 
   /// Opens the editor of [existing], or of a new customer.
   Future<void> _edit(String workspaceId, BillingParty? existing, {required bool canSetCapacity}) async {
+    final commands = ref.read(billingCustomerCommandProvider);
+    final groups = await commands.groups.offered(workspaceId);
+    if (!mounted) return;
+    final gates = MoneyViewData.gates(ref);
     final saved = await showBillingCustomerSheet(
       context,
-      commands: ref.read(billingCustomerCommandProvider),
-      workspaceId: workspaceId,
+      commands: commands,
+      business: (id: workspaceId, country: gates.workspace?.countryCode ?? ''),
       existing: existing,
       // how the customer usually pays: only an order reads it
-      may: (capacity: canSetCapacity, paymentMethod: MoneyViewData.gates(ref).salesOrdersOn),
+      may: (
+        capacity: canSetCapacity,
+        vatLookup: gates.customerLookupOn,
+        paymentMethod: gates.salesOrdersOn,
+        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
+        groups: groups,
+      ),
       // #4639 -- a record refused as changed or gone is read again
       onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
     );
-    if (saved && mounted) ref.invalidate(billingCustomersProvider(workspaceId));
+    if (saved && mounted) {
+      ref
+        ..invalidate(billingCustomersProvider(workspaceId))
+        ..invalidate(partialDeliveryProvider);
+    }
   }
 
   @override

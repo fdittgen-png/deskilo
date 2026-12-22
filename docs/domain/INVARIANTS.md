@@ -28,7 +28,9 @@ written out and each proposed rule naming its issue.
 | a financial row never points into another workspace (ledger, invoices, matches, payments, credits, reminders, transmissions, quota extensions, usage) | 22 composite foreign keys `(workspace_id, ref) → parent (workspace_id, id)` (0242, #1453), and 18 more on reservations, events, notes, badges, invitations, conversations, access log, negotiations, expenses, managed identities and booking requests (0243); `reconcile_workspace()` (0213) stays as defence in depth | `42_tenant_reference_integrity.sql`, `44_tenant_reference_people.sql`, `22_reconciliation.sql` |
 | an unconfirmed delegated action cannot take effect: nothing moves until the configured quorum, a rejection moves nothing, a replayed decision applies nothing twice | `respond_to_event` quorum and status guard (0149), the `0181` apply trigger, no write policy on `events`/`event_decisions` | `43_event_validation_rules.sql` |
 | a payment awaiting or refused validation posts no ledger credit | `respond_to_event` posts the credit only on confirmation | `43_event_validation_rules.sql` |
-| nobody validates their own event; the owner alone may, and only where a rule says so | `respond_to_event` eligibility check (0086), `owner_may_self_validate` (0149), the reservation-deletion owner switch (0119, narrowed by 0121) | `43_event_validation_rules.sql` |
+| nobody validates their own event; the owner alone may, where a rule says so, or where the rule asks for one person and no other active member with a login can decide: that decision is recorded once as taken alone, a rule for two people is never fulfilled by one, and an assistant never decides its person's own request | `respond_to_event` eligibility check (0086), `owner_may_self_validate` (0149), the reservation-deletion owner switch (0119, narrowed by 0121), `request_decided_alone` and `record_sole_decision` (1301) | `43_event_validation_rules.sql`, `957_decide_own_bill.sql`, `961_own_requests.sql` |
+| a request is taken back only by whoever asked and only while it is undecided; a yes given after it is refused | `withdraw_event_v1` (1301), under the row lock `respond_to_event` takes | `961_own_requests.sql` |
+| a payment somebody else recorded is confirmed by its member's own yes and the quorum, to which that yes counts; a subject without a login, as every billing customer is, gives none, and the business's rule decides alone; a service charge for them still waits | `respond_to_event`, the subject's say | `955_payment_subject_without_login.sql`, `865_order_advance.sql` |
 | a posted ledger amount never changes | trigger `ledger_entries_no_rewrite` (0212) | `21_ledger_append_only.sql` |
 | a ledger row leaves only as a provisional payment credit | same trigger | `21_ledger_append_only.sql` |
 | a posted row holds against the server's own role as against a client: its site, a recorded original of an invoice, a line of a finalized receipt, the pieces and handling units a stock movement carried; a table of posted documents is not emptied in one statement while it holds a row | triggers `posted_site_kept`, `invoice_originals_no_delete`, `counter_receipt_lines_frozen`, `stock_movement_units_append_only`, `stock_movement_handling_units_append_only`, `posted_rows_no_truncate` (0977, #4492) | `21_ledger_append_only.sql`, `357_verifactu_records.sql`, `431_invoice_originals.sql`, `520_counter_receipt_producer.sql`, `543_stock_movement_units.sql`, `549_stock_handling_units.sql`; `scripts/posted_documents_check.sh` tries every write on the rows the suite posts, and what still gets through is listed with its reason |
@@ -152,10 +154,6 @@ Executed there:
 
 Still not executed in SQL, so not claimed:
 
-- a payment recorded by an admin for a member is confirmed by that
-  member **and** the quorum. The member's own accept counts towards it.
-  That is the product rule, not an exception to self-validation, since
-  the member did not record the payment;
 - the expiry sweep (`sweep_pending_events`), `sequential` staging, and the
   `listed` and `members` validator scopes;
 - the other apply paths: the remaining `0181` types, the expense,

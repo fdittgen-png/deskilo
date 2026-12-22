@@ -72,6 +72,7 @@ String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
   OrderEventKind.amended => l10n.orderEventAmended('${e.revision ?? ''}'),
   OrderEventKind.confirmed => l10n.orderEventConfirmed('${e.revision ?? ''}'),
   OrderEventKind.delivered => l10n.orderEventDelivered,
+  OrderEventKind.tracked => l10n.orderEventTracked,
   OrderEventKind.invoiced => switch (e.invoiceNumber) {
     final number? => l10n.orderEventInvoiced(number),
     null => l10n.orderStatusInvoiced,
@@ -155,6 +156,11 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     // a server that does not name the maximum still refused the discount
     null => l10n.orderIncomplete(l10n.orderDiscountFact),
   },
+  OrderRefusalKind.advanceTooHigh => l10n.orderAdvanceTooHigh(
+    // the server names what can still be recorded
+    format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
+  ),
+  OrderRefusalKind.addressMissing => l10n.orderAddressRefused,
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

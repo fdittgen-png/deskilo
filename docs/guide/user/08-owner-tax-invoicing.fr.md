@@ -660,7 +660,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 - Le jeton est stocké sur le serveur et n'est plus jamais affiché.
 - Le fichier valide est une facture EN 16931. Savoir si votre pays impose une plateforme, et laquelle, est à confirmer avec votre comptable.
 - Déposer le fichier est la deuxième de trois étapes : voir [Ce que l'application émet, et ce qui reste chez votre comptable](help:user.invoicing.scope).
-- En Italie, aucune facture n'est émise avant que la plateforme nationale (le SdI) ait accepté un document de l'espace. **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'espace émet ; de nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test.
+- En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique** sur sa page **Mes espaces**. Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
 
 **Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Identité légale](help:user.money.legal.identity)
 
@@ -1458,25 +1458,26 @@ Vous remettez des documents à Pennylane ou à Business Central, et l'autre syst
 **Voir aussi:** [Transferts : le lien numérique vers votre système comptable](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### Le plan comptable
+### La comptabilité
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture.
+Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voulez les fichiers de l’année avec chaque document.
 
 **Étapes**
 
-1. Ouvrez [Plan comptable](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou depuis sa carte de la page **Données de base**. Avec plusieurs sites, choisissez le site dans la barre.
-2. Un site sans comptes propose **Partir du plan proposé** : lisez les comptes et le type d’écriture proposé pour chacun, puis touchez **Ajouter ces comptes**.
-3. Touchez **Ajouter un compte**, ou un compte pour le modifier. Le numéro est à côté du type ; chaque problème est indiqué sous son champ.
-4. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour à partir duquel il vaut (aujourd’hui sauf si vous le changez), puis enregistrez.
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre trois étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
+2. Répondez à **Qui tient votre comptabilité ?** : **Moi, ici** ou **Mon comptable**. L’émetteur, la devise et le début de l’année sont remplis ; **Modifier** les montre. **Moi, ici** ajoute aussi les comptes proposés.
+3. Sous **Comptes**, ajoutez un compte ou touchez-en un pour le modifier. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour où il commence, puis enregistrez.
+4. Sous **Journaux et export**, touchez un fichier. Un fichier impossible à créer dit pourquoi, avec un bouton vers l’étape qui règle le problème.
 
 **Bon à savoir**
 
-- Clients, Produits et Banque sont marqués **Obligatoire** : un livre local ne peut pas démarrer sans eux.
-- Dès qu’un type d’écriture passe par un compte, son numéro, son type et ses écritures restent tels quels. Ajoutez plutôt un nouveau compte et redirigez-y le type d’écriture. Un compte qu’aucun type d’écriture n’utilise peut être supprimé.
-- Une modification vaut à partir de son jour et ne réécrit rien de ce qui a été comptabilisé avant ; les versions précédentes sont listées dans la modification.
-- Si l’ajout du plan proposé s’est arrêté en route, la page propose de le terminer et n’ajoute que ce qui manque.
+- Les comptes s’appliquent dès le début de l’année de votre premier document. S’ils commencent plus tard, la page compte les documents oubliés et propose de les appliquer dès ce jour. Une période clôturée n’est jamais modifiée.
+- Les marchandises et les services peuvent avoir leurs propres comptes. Dès que **Ventes de marchandises** et **Achats de marchandises à revendre** ont un compte, les lignes de facture qui vendent des marchandises et les achats marqués **Marchandises à revendre** y vont ; sans compte, ils restent dans les produits et les stocks.
+- Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
+- Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
+- Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Où les registres sont conservés
@@ -1487,7 +1488,7 @@ Certains pays disent où une entreprise conserve ses livres, et vous voulez savo
 
 **Étapes**
 
-1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity) et allez à la section **Livre comptable**.
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) et choisissez **Qui tient les comptes**.
 2. Lisez **Où les registres sont conservés**, à côté des durées de conservation.
 3. Pour une entreprise canadienne dont les registres sont conservés hors du Canada, saisissez **Autorisation de l'ARC de conserver les registres hors du Canada** dans les paramètres de l'espace, sous **Lieu de conservation des registres**.
 

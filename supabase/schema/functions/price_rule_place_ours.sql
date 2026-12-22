@@ -11,5 +11,6 @@ AS $function$
     when 'office' then exists (select 1 from public.offices x where x.id = p_id and x.workspace_id = p_workspace_id)
     when 'desk' then exists (select 1 from public.desks x where x.id = p_id and x.workspace_id = p_workspace_id)
     when 'seat' then exists (select 1 from public.seats x where x.id = p_id and x.workspace_id = p_workspace_id)
+    when 'session_room' then exists (select 1 from public.session_rooms x where x.id = p_id and x.workspace_id = p_workspace_id)
   end, false)
 $function$

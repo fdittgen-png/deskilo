@@ -209,6 +209,14 @@
   "@bookRoleFees": {
     "description": "Shown as a text in book chart sheet (money)."
   },
+  "bookRoleRevenueGoods": "Sale of goods",
+  "@bookRoleRevenueGoods": {
+    "description": "Kind of entry of the books: an invoice line that sells goods, apart from services"
+  },
+  "bookRolePurchasesGoods": "Purchase of goods for resale",
+  "@bookRolePurchasesGoods": {
+    "description": "Kind of entry of the books: a purchase line bought for resale, apart from running costs"
+  },
   "bookRoleFixedAssets": "Fixed assets (equipment)",
   "@bookRoleFixedAssets": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"
@@ -225,7 +233,7 @@
   "@bookRoleDeposits": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"
   },
-  "bookChartPageTitle": "Chart of accounts",
+  "bookChartPageTitle": "Books",
   "@bookChartPageTitle": {
     "description": "#4645 chart of accounts page"
   },
@@ -241,9 +249,14 @@
   "@bookChartEmpty": {
     "description": "#4645 chart of accounts page"
   },
-  "bookChartSuggestedIntro": "These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.",
+  "bookChartSuggestedIntro": "These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.",
   "@bookChartSuggestedIntro": {
-    "description": "#4645 chart of accounts page"
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookChartSuggestedAdd": "{count, plural, one{Add this account} other{Add these {count} accounts}}",
   "@bookChartSuggestedAdd": {
@@ -437,5 +450,132 @@
   "bookOpenChart": "Map them in the chart of accounts",
   "@bookOpenChart": {
     "description": "#4645 the accounting book as a task"
+  },
+  "booksStepKeeper": "Who keeps the books",
+  "@booksStepKeeper": {
+    "description": "Page of the books"
+  },
+  "booksStepExport": "Journals and export",
+  "@booksStepExport": {
+    "description": "Page of the books"
+  },
+  "booksStepOpen": "To do",
+  "@booksStepOpen": {
+    "description": "Page of the books"
+  },
+  "booksStepDone": "Ready",
+  "@booksStepDone": {
+    "description": "Page of the books"
+  },
+  "booksStepNotNeeded": "Not needed",
+  "@booksStepNotNeeded": {
+    "description": "Page of the books"
+  },
+  "booksQuestion": "Who keeps your books?",
+  "@booksQuestion": {
+    "description": "Page of the books"
+  },
+  "booksKeeperMe": "I do, here",
+  "@booksKeeperMe": {
+    "description": "Page of the books"
+  },
+  "booksKeeperAccountant": "My accountant does",
+  "@booksKeeperAccountant": {
+    "description": "Page of the books"
+  },
+  "booksFacts": "{issuer} · {currency} · the year starts on {day}",
+  "@booksFacts": {
+    "description": "Page of the books",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksNeedAccounts": "Add the accounts first: this country has no complete suggested list.",
+  "@booksNeedAccounts": {
+    "description": "Page of the books"
+  },
+  "booksNoSite": "The books need the address of your business, and none could be read.",
+  "@booksNoSite": {
+    "description": "Page of the books"
+  },
+  "booksLinkText": "Who keeps the books, the accounts and the files",
+  "@booksLinkText": {
+    "description": "Page of the books"
+  },
+  "booksLeftOut": "{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}",
+  "@booksLeftOut": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksApplyFrom": "Apply the accounts from {day}",
+  "@booksApplyFrom": {
+    "description": "Page of the books",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksExportYear": "Files for {year}",
+  "@booksExportYear": {
+    "description": "Page of the books",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "booksFixKeeper": "Say who keeps the books",
+  "@booksFixKeeper": {
+    "description": "Page of the books"
+  },
+  "booksFixAccounts": "Complete the accounts",
+  "@booksFixAccounts": {
+    "description": "Page of the books"
+  },
+  "journalBlockedDocuments": "These documents could not be booked: {documents}",
+  "@journalBlockedDocuments": {
+    "description": "Page of the books",
+    "placeholders": {
+      "documents": {
+        "type": "String"
+      }
+    }
+  },
+  "journalWithoutIssuer": "{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}",
+  "@journalWithoutIssuer": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "journalNothingPosted": "{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}",
+  "@journalNothingPosted": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

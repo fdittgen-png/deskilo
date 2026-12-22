@@ -8,6 +8,9 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/payment_method.dart';
+import 'payment_method_labels.dart';
+import 'quotes/quote_text.dart' show composerUnitQuantity;
 
 /// #1061 — the ONE place a document's words are read out of the ARB.
 /// Every value here is exactly the `l10n?.x ?? 'default'` the builders
@@ -53,7 +56,13 @@ ReportStrings reportStringsOf(
     cancelledLine: l10n.invoiceLineCancelled,
     creditedLine: l10n.invoiceCreditNoteCitesLine,
     daysOpen: l10n.reminderPdfDaysOpenLine,
+    unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
+    onDate: l10n.invoicePdfOnDate,
     countryName: (code) => localizedCountryName(l10n, code),
+    paymentMethodLine: (method) => switch (PaymentMethod.fromWire(method)) {
+      final known? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, known)),
+      null => '',
+    },
     termsDue: (days, endOfMonth) => endOfMonth
         ? l10n.paymentTermsClauseDueEndOfMonth(days)
         : l10n.paymentTermsClauseDue(days),

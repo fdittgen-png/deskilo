@@ -19,9 +19,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
+import '../../domain/document_handover.dart' show HandoverAddress;
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
+import '../../domain/sales_policy.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../widgets/line_unit_picker.dart';
@@ -89,6 +91,8 @@ class StandaloneLineForm {
       tags = TextEditingController(text: from?.pieceTags.join(', ')),
       lineNo = TextEditingController(text: from?.lineNo),
       requestedOn = from?.requestedOn,
+      policies = from?.policies ?? const SalesPolicies(),
+      deliveryAddress = from?.deliveryAddress,
       priced = from?.price,
       pricedFor = from == null ? null : (from.itemId ?? from.serviceId, from.variantId, from.unitCode);
 
@@ -167,6 +171,12 @@ class StandaloneLineForm {
   /// The day a quotation's or an order's line is wanted by, as read or set; null: none of its own.
   DateTime? requestedOn;
 
+  /// What a quotation's or an order's line says of being delivered in parts, as read or set.
+  SalesPolicies policies;
+
+  /// Where the line's goods go; null: where the document's go.
+  HandoverAddress? deliveryAddress;
+
   /// Where the price in the field comes from, on a quotation's or an order's line; null when the server did not say.
   LinePrice? priced;
 
@@ -242,7 +252,7 @@ class StandaloneLineForm {
       unitPrice: priceText(locale),
       grossPrice: gross,
       vatRateId: () => rateId,
-    ).withPrice(priced).withRequestedOn(requestedOn).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
+    ).withPrice(priced).withRequestedOn(requestedOn).withPolicies(policies).withDeliveryAddress(deliveryAddress).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
   }
 }
 

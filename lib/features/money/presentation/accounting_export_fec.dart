@@ -23,6 +23,7 @@ import '../domain/archive_bundle.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/book_period_providers.dart';
 import 'accounting_export_journal.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'book_report_actions.dart';
 import 'vat_tax_point_labels.dart';
@@ -155,16 +156,8 @@ class FecExportActions {
   /// could not post: the person is told which roles or rates are missing,
   /// and no archive is made.
   bool archiveYearBlocked(List<GenericJournal> years) {
-    final l10n = context.l10n;
     for (final journal in years) {
-      final said = switch (journal) {
-        JournalBlocked(:final roles) => l10n.journalBlocked(roles.join(', ')),
-        JournalUnreadable(:final count) => l10n.journalUnreadableEntries(count),
-        JournalNeedsRates(:final documents) => l10n.journalNeedsRates(
-          documents.join(', '),
-        ),
-        _ => null,
-      };
+      final said = journal is JournalNeedsLocalBook ? null : journalRefusalOf(context, journal)?.why;
       if (said != null) {
         AppSnack.error(context, said);
         return true;

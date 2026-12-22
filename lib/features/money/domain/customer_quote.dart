@@ -16,6 +16,7 @@ import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
 export 'customer_quote_header.dart';
+export 'document_handover.dart';
 export 'quote_conversion.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
@@ -78,6 +79,7 @@ class QuoteRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const QuoteHeader(),
+    this.taxPlaceWarning = false,
   });
 
   factory QuoteRevision.fromJson(JsonReader r) {
@@ -110,6 +112,7 @@ class QuoteRevision {
     superseded: r.isTrue('superseded'),
     paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
     header: QuoteHeader.fromJson(r.raw('header')),
+    taxPlaceWarning: r.isTrue('tax_place_warning'),
   );
   }
 
@@ -143,8 +146,12 @@ class QuoteRevision {
   /// #4712 -- the payment-term profile the revision names; null: the customer's.
   final String? paymentTermProfileId;
 
-  /// The revision's header store: the day the customer wants the goods by. Frozen with a sent revision.
+  /// The revision's header store: the day the customer wants the goods by, how they change hands and where they go.
+  /// Frozen with a sent revision.
   final QuoteHeader header;
+
+  /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
+  final bool taxPlaceWarning;
 }
 
 /// What the issuer recorded: never a customer's signature.

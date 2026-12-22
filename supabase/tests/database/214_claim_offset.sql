@@ -5,10 +5,10 @@
 -- 35.00; offsets of 45.00, 10.00 and 25.00).
 --   A offset in full   B offset in part, then the rest   C refusals
 --   D the claim applied to an invoice   E a validation policy that would hold
---   the match   F history
+--   the match   F an invoice with a credit note
 -- Two sessions racing the last of a claim: scripts/reimbursement_offset_race.sh (#4203).
 begin;
-select plan(29);
+select plan(31);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -200,7 +200,10 @@ select ok((pg_temp.off(pg_temp.u(1), 1, current_setting('t.iaug'), 100, 4, 15)::
 select ok((pg_temp.off(pg_temp.u(4), 1, current_setting('t.ijun'), 100, 4, 16)::text) like '%may not record outgoing payments%', 'C: an admin without the permission cannot offset');
 select ok((pg_temp.off(pg_temp.u(2), 1, current_setting('t.ijun'), 100, 4, 17)::text) like '%may not record outgoing payments%', 'C: nor the claimant');
 select ok((pg_temp.off(pg_temp.u(5), 1, current_setting('t.ijun'), 100, 4, 18)::text) like '%not an active member%', 'C: nor a foreign owner');
-select ok((pg_temp.off(pg_temp.u(1), 4, current_setting('t.ijun'), 100, 1, 19)::text) like '%another person must offset%', 'C: the owner cannot offset their own claim');
+-- while the admin may do it too: whoever is the only one who can offsets their own (958)
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"admin": ["recordOutgoingPayments", "issueInvoices"]}' where id = current_setting('t.a')::uuid;
+select ok((pg_temp.off(pg_temp.u(1), 4, current_setting('t.ijun'), 100, 1, 19)::text) like '%another person must offset%', 'C: the owner cannot offset their own claim while somebody else can');
+update public.workspaces set role_permissions = role_permissions - 'admin' where id = current_setting('t.a')::uuid;
 select is((select (ledger = (select count(*) from public.ledger_entries) and allocs = (select count(*) from public.purchase_settlement_allocations)
                    and matches = (select count(*) from public.invoice_matches) and pays = (select count(*) from public.invoice_match_payments))::text from c_counts), 'true',
   'C: readback: no refusal wrote a ledger row, an allocation or a match');
@@ -216,6 +219,18 @@ select is((select (ledger = (select count(*) from public.ledger_entries) and all
                    and matches = (select count(*) from public.invoice_matches))::text from c_counts), 'true',
   'E: readback: the claim did not fall and no payment stands without its invoice');
 delete from public.validation_policies where workspace_id = current_setting('t.a')::uuid;
+
+-- ── F: an invoice with a credit note ───────────────────────────────────
+-- June 35.00, credited 20.00: a claim is offset against the 15.00 left. The command that issues a credit note takes a
+-- standalone invoice only, and June is a monthly one: the row is written as that command writes it.
+insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, kind, source, period, service_date, due_on, credit_of_invoice_id)
+select i.workspace_id, i.member_id, i.issuer_member_id, 'CN-214', 'Credit', '[]'::jsonb, -2000, i.currency, i.member_name,
+       i.workspace_name, i.issuer_name, 'sig', 'full', 'standalone', null, public.workspace_today(i.workspace_id),
+       public.workspace_today(i.workspace_id), i.id
+  from public.invoices i where i.id = current_setting('t.ijun')::uuid;
+select ok((pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1501, 1, 50)::text) like '%exceeds what the invoice still owes%', 'F: more than what the credit note leaves due is refused');
+select is(pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1500, 1, 51) ->> 'resolution', 'exact', 'F: what it leaves due settles the invoice');
 
 -- ── D: the claim applied to an invoice ─────────────────────────────────
 select pg_temp.act_as(pg_temp.u(1));

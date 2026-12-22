@@ -21,6 +21,9 @@ enum FeatureSheet {
   /// The installation's own features, switched by the platform owner (#4735), owned by the workspace.
   installationFeatures,
 
+  /// The national e-invoicing channels of the installation's businesses, owned by the operator's pages.
+  nationalChannels,
+
   /// #4766 -- the business's invoice layout, owned by money, opened from the workspace's reports settings.
   invoiceTemplate,
 
@@ -71,6 +74,24 @@ Future<void> openMemberProfile(
 }) async {
   final open = ref.read(memberProfileOpenerProvider);
   if (open != null) await open(context, ref, memberId: memberId);
+}
+
+/// The workspace's opener of the sheet of one setting, from a page that needs just this value: true once it was saved;
+/// none until the composition root wires it.
+final settingEditOpenerProvider =
+    Provider<
+      Future<bool> Function(BuildContext context, WidgetRef ref, {required String workspaceId, required String key})?
+    >((ref) => null);
+
+/// Opens the setting [key] of [workspaceId] when its owner is wired; false when nothing was changed.
+Future<bool> openSettingEdit(
+  BuildContext context,
+  WidgetRef ref, {
+  required String workspaceId,
+  required String key,
+}) async {
+  final open = ref.read(settingEditOpenerProvider);
+  return open != null && await open(context, ref, workspaceId: workspaceId, key: key);
 }
 
 /// #4182 -- the members feature's opener of a customer's client records, from a record of another feature (the billing

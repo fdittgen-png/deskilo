@@ -264,7 +264,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 
 **Conviene saber**
 
-- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario.
+- Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
 
@@ -327,7 +327,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 **Conviene saber**
 
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
-- Un propietario solo que pide algo para sí mismo está esperando a otra persona: añada un administrador, o active **La propiedad puede validar lo propio** en **Validaciones encadenadas**.
+- Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.
 
 **Resultado** Toda regla puede recibir respuesta de personas que existen.
@@ -356,7 +356,7 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Conviene saber**
 
-- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error.
+- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Un pago que registre para alguien sin cuenta espera en su lugar a sus validadores.
 - Los miembros que no usan notificaciones push encuentran todo igualmente en **Eventos**.
 - En la primera visita a Reservar, la tarjeta **Primeros pasos** muestra a los propietarios lo que aún falta. Los miembros tienen sus propios consejos breves. Véase [La tarjeta Primeros pasos y los consejos](help:user.start.get-started).
 

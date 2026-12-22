@@ -43,6 +43,10 @@ enum InvoiceMove {
   /// in Events.
   memberConfirmsPayment,
 
+  /// An admin recorded a payment for a customer without a login, who can
+  /// confirm nothing: the validators decide alone.
+  validatorsConfirmPayment,
+
   /// A confirmed payment sits on the member's ledger, not yet matched to
   /// this invoice: the issuer marks it paid.
   issuerMatchesPayment,
@@ -77,6 +81,7 @@ extension InvoiceMoveWho on InvoiceMove {
         InvoiceMove.issuerRefunds ||
         InvoiceMove.issuerReplaces =>
           InvoiceMover.issuer,
+        InvoiceMove.validatorsConfirmPayment ||
         InvoiceMove.validatorsDecideMatch ||
         InvoiceMove.validatorsDecideWriteoff =>
           InvoiceMover.validators,
@@ -93,8 +98,12 @@ typedef InvoiceJourneyFacts = ({
   int declaredCents,
 
   /// Sum of the member's PENDING payment events an admin recorded for
-  /// them (awaiting the member).
+  /// them (awaiting the member, or the validators when the member has no
+  /// login).
   int recordedForMemberCents,
+
+  /// Whether the member has a login, without which they confirm nothing.
+  bool memberHasLogin,
 
   /// Sum of the member's CONFIRMED payments booked since the invoice was
   /// issued (or since its standing partial match) — money on the ledger
@@ -113,6 +122,7 @@ typedef InvoiceJourneyFacts = ({
 const InvoiceJourneyFacts noJourneyFacts = (
   declaredCents: 0,
   recordedForMemberCents: 0,
+  memberHasLogin: true,
   registeredCents: 0,
   writeoffPending: false,
   credits: <Invoice>[],
@@ -125,6 +135,7 @@ InvoiceJourneyFacts withCredits(
 ) => (
   declaredCents: facts.declaredCents,
   recordedForMemberCents: facts.recordedForMemberCents,
+  memberHasLogin: facts.memberHasLogin,
   registeredCents: facts.registeredCents,
   writeoffPending: facts.writeoffPending,
   credits: all,
@@ -134,12 +145,14 @@ InvoiceJourneyFacts withCredits(
 /// event feed. A payment counts as registered when it was booked AFTER
 /// the invoice (a payment recorded before issue was netted into the
 /// document itself, 0063) — or after the standing partial match, which
-/// consumed what came before it.
+/// consumed what came before it. [memberHasLogin] says whether the invoice's
+/// member can confirm a payment recorded for them.
 InvoiceJourneyFacts journeyFactsOf(
   Invoice invoice,
   InvoiceMatch? match,
-  Iterable<WorkspaceEvent> events,
-) {
+  Iterable<WorkspaceEvent> events, {
+  bool memberHasLogin = true,
+}) {
   var declared = 0;
   var recordedForMember = 0;
   var registered = 0;
@@ -180,6 +193,7 @@ InvoiceJourneyFacts journeyFactsOf(
   return (
     declaredCents: declared,
     recordedForMemberCents: recordedForMember,
+    memberHasLogin: memberHasLogin,
     registeredCents: registered,
     writeoffPending: writeoffPending,
     credits: const <Invoice>[],
@@ -372,7 +386,9 @@ class InvoiceJourney {
     if (facts.registeredCents > 0) return InvoiceMove.issuerMatchesPayment;
     if (facts.declaredCents > 0) return InvoiceMove.adminConfirmsPayment;
     if (facts.recordedForMemberCents > 0) {
-      return InvoiceMove.memberConfirmsPayment;
+      return facts.memberHasLogin
+          ? InvoiceMove.memberConfirmsPayment
+          : InvoiceMove.validatorsConfirmPayment;
     }
     return lifecycle == InvoiceLifecycle.partiallyPaid
         ? InvoiceMove.memberPaysRemainder

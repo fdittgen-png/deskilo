@@ -444,36 +444,21 @@ void main() {
     ('a phone', const Size(390, 844), 'task-sheet'),
     ('the desk', const Size(1440, 900), 'task-side-panel'),
   ]) {
-    testWidgets('on $name the form opens as $container with its fields in '
-        'three named groups', (tester) async {
+    testWidgets('on $name the form opens as $container, the business first and '
+        'what only a supplier has below it', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await _openForm(tester, _World());
       expect(find.byKey(ValueKey(container)), findsOneWidget);
       expect(find.byType(AlertDialog), findsNothing);
-      for (final title in [
-        l10n.suppliersSectionCompany,
-        l10n.suppliersSectionTax,
-        l10n.addressTitle,
-      ]) {
-        expect(find.text(title), findsOneWidget, reason: title);
-      }
       double top(String key) =>
           tester.getTopLeft(find.byKey(ValueKey('supplier-$key'))).dy;
-      // name, number, contact; the identifier; then the address
-      expect(top('name'), lessThan(top('number')));
-      expect(top('number'), lessThan(top('contact')));
-      expect(top('contact'), lessThan(top('tax-id')));
-      expect(top('tax-id'), lessThan(top('street')));
-      final paired = top('postal') == top('city');
-      expect(
-        paired,
-        size.width > 600,
-        reason: 'the postal code and the city share a line where the form '
-            'holds both, and follow each other on a phone',
-      );
+      // the identifier, the name, the address and the contact; then the supplier's own number
+      expect(top('tax-id'), lessThan(top('name')));
+      expect(top('name'), lessThan(top('street')));
+      expect(top('country'), lessThan(top('contact')));
+      expect(top('contact'), lessThan(top('number')));
       expect(tester.takeException(), isNull);
     });
   }

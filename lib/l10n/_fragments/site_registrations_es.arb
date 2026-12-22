@@ -1,9 +1,5 @@
 {
   "@@locale": "es",
-  "siteVatId": "Número de IVA (esta entidad)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
-  },
   "siteExemptionReason": "Mención de exención (esta entidad)",
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"

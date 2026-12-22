@@ -131,7 +131,7 @@ class DemoNewYorkData with DemoOwnStores {
     ));
     city.accessories.seedSmallCatalog(workspaceId: demoNewYorkSpaceId);
     seedCityCharger(city.chargingStations, 'ny');
-    events.viewerPermissions = demoViewerPermissions(space, city.roles, demoNewYorkSpaceId, actor);
+    wireEventPeople(events, space, city.roles, demoNewYorkSpaceId, actor);
     // #3305 — each member reads their own statement, as member_statement.
     city.money.accountQueries.statementSource =
         demoStatementSource(city.workspaces, city.reservations, demoNewYorkSpaceId, actor: actor, credits: city.credits);

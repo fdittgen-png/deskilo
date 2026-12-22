@@ -87,7 +87,6 @@ class WorkspaceParameterTiles {
                       builder: (context, error, _) => CountryField(
                         controller: form.country,
                         textKey: const Key('workspaceSettingsCountry'),
-                        label: l10n.workspaceCountryLabel,
                         error: error,
                         enabled: !busy,
                         onPicked: onCountryPicked,
@@ -143,20 +142,28 @@ class WorkspaceParameterTiles {
                     anchor: HelpAnchor.workspacePaper,
                   ),
                   const FormGap(),
-                  // 0060 — the postal address printed as the invoice
-                  // letterhead. Lives with the other identity basics.
-                  AppTextField(
-                    key: const Key('workspaceSettingsAddress'),
-                    controller: form.workspaceAddress,
-                    enabled: !busy,
-                    maxLines: 2,
-                    label: l10n.workspaceAddressLabel,
-                    help: HelpDot(helpTopic,
-                      anchor: HelpAnchor.workspaceAddress,
-                    ),
-                  ),
+                  // The address documents print is shown, never typed here: it
+                  // is changed in one place, the owner's legal identity.
+                  _addressRow(l10n, helpTopic),
                   const SizedBox(height: AppSpacing.xl),
                   ]);
+
+  /// The address as documents print it; who may change it is led to the legal identity.
+  Widget _addressRow(AppLocalizations l10n, String helpTopic) {
+    final address = ref.watch(currentWorkspaceProvider).value?.addressOnPaper ?? '';
+    final mayChange = ref.watch(myMemberProvider).value?.actsAsOwner ?? false;
+    return HelpRow(
+      key: const Key('workspaceSettingsAddress'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.location_on_outlined),
+      title: l10n.workspaceAddressLabel,
+      subtitle: Text(address.isEmpty ? l10n.workspaceAddressMissing : address),
+      topic: helpTopic,
+      anchor: HelpAnchor.workspaceAddress,
+      trailing: mayChange ? const Icon(Icons.chevron_right) : null,
+      onTap: mayChange ? () => context.push(Routes.legalIdentity) : null,
+    );
+  }
 
   /// Payments and billing: methods, legal identity, reports and the billing tools.
   Widget _payments(AppLocalizations l10n) =>

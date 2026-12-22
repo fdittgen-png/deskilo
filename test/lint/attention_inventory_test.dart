@@ -62,6 +62,7 @@ final Map<String, _Row> _inventory = {
     'the till offline review is read per till session on this device: no '
     'read for the whole business and no route',
   ),
+  'M11': _in('openClassPlaces'),
   // Stock.
   'S1': _in('stockLow'),
   'S2': _in('stockCounts'),
@@ -169,6 +170,7 @@ const Map<EventType, _Event> _eventTypes = {
   ),
   EventType.billingPartyLinkRequested: _Condition('linkRequests'),
   EventType.supplierPartyLink: _notice,
+  EventType.soleDecision: _notice,
   EventType.partyLinkRequested: _Condition('linkRequests'),
   EventType.memberRolesLeft: _notice,
   EventType.sessionBooked: _notice,
@@ -182,6 +184,8 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.sessionPassEnding: _notice,
   EventType.sessionRequestAccepted: _notice,
   EventType.sessionRequestDeclined: _notice,
+  EventType.sessionRoomReserved: _notice,
+  EventType.sessionRoomMoved: _notice,
   EventType.sessionJoinRequest: _notice,
   EventType.sessionLateCheckIn: _decision,
   EventType.sessionSubstitute: _decision,

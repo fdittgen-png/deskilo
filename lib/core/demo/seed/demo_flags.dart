@@ -37,9 +37,6 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.clientRecords:
       '#4182: the Demo keeps client records in memory; its scenario arrives after the appointments items, '
       'which turns the feature on and adds it',
-  WorkspaceFeature.sessionRoomReservations:
-      'the room reservations: the server side is delivered first; its Demo scenario arrives with the reservation '
-      'screens, which turn the feature on and add it',
   WorkspaceFeature.mtdSubmission:
       'UK only: off in the head, on in the London house (ws-3), where its '
       'scenario is performed (#4009); left off in the other houses',
@@ -80,6 +77,10 @@ bool demoTseOffered(String? country) {
 /// #4833 -- whether a business with [featureFlags] issues invoices, the feature resolved as the app resolves it.
 bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>
     resolveEnabledFeatures(featureFlags).contains(WorkspaceFeature.invoicing);
+
+/// Whether a business with [featureFlags] keeps purchases, the features that need another one switched off with it.
+bool demoKeepsPurchases(Map<String, Object?> featureFlags) =>
+    effectiveFeatures(resolveEnabledFeatures(featureFlags)).contains(WorkspaceFeature.purchases);
 
 /// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
 /// organisation's one house in Germany, where the TSE's scenario is performed.

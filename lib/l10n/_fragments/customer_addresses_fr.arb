@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "customerAddressesTitle": "Autres adresses",
+  "customerAddressesNone": "Pas encore d’autre adresse.",
+  "customerAddressAdd": "Nouvelle adresse",
+  "customerAddressNewTitle": "Nouvelle adresse du client",
+  "customerAddressEditTitle": "Modifier l’adresse",
+  "customerAddressLabel": "Nom de l’adresse",
+  "customerAddressLabelHint": "Votre propre mot, par exemple Entrepôt",
+  "customerAddressRecipient": "Destinataire",
+  "customerAddressDefault": "Par défaut pour la livraison",
+  "customerAddressDefaultHint": "Elle remplace l’adresse par défaut actuelle de ce client.",
+  "customerAddressLabelInvalid": "{max, plural, one{Donnez à l’adresse un nom de {max} caractère au plus.} other{Donnez à l’adresse un nom de {max} caractères au plus.}}",
+  "customerAddressPlaceMissing": "Indiquez une rue, un code postal ou une ville.",
+  "customerAddressTooLong": "Ce texte est trop long.",
+  "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
+  "customerAddressUnknown": "Cette adresse n’est plus celle du client. Rien n’a été enregistré.",
+  "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
+  "customerAddressStale": "Quelqu’un a modifié cette adresse entre-temps. Fermez-la et rouvrez-la.",
+  "customerAddressSaveFailed": "L’adresse n’a pas été enregistrée. Réessayez."
+}

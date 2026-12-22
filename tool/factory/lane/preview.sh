@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # preview.sh [<int-ref>] — lane tool: proves an item WITHOUT a migration and not WIDE in CI, in one lint-preview run. Green
 # merges directly. An item with a migration, or WIDE, uses check.sh instead: its merge run repeats all of this.
@@ -9,7 +9,11 @@
 #   a screen, the app shell or a route -> the cross-cutting folders (test/ux, test/a11y, ...; listed in the workflow)
 #   a changed test file -> that file        tool/** or scripts/** -> the tests that import or name the file (tool_picks.py)
 #   what lane_map.txt adds, e.g. the five flag-ritual tests for a new feature flag
-# Usage, in the lane's worktree, work committed:   ~/.claude/lane-tools/preview.sh        (one to three minutes; timeout 5)
+# The source rules (270 files of test/lint and test/i18n that need no Flutter) also run here, on plain Dart beside the steps
+# below, in two to three minutes and without the test slot (rules.py): red, nothing is dispatched or the run is stopped.
+# Usage, in the lane's worktree, work committed:   ~/.claude/lane-tools/preview.sh       (three to four minutes; timeout 8)
+# The inventory tests the change has to be entered in (first_tests.txt: a new route in the route golden, a migration in the
+# upgrade fixtures) run here too, about a minute, in the small test lane.
 #   PREVIEW_DRY=1 prints the picks only.   PREVIEW_NOREGEN=1 skips the generators.   PREVIEW_FORCE=1 previews any item
 #   (check.sh does both when this Mac's test slot is taken).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
@@ -63,6 +67,21 @@ parts=$(( (total + 169) / 170 )); [ "$parts" -gt 6 ] && parts=6; [ "$parts" -lt 
 echo "preview: test/lint, test/i18n and $picked test file(s) from: $(echo $areas)$([ $cross = true ] && echo '; the cross-cutting folders')"
 echo "preview: about $total test files on $parts runner(s), and the static gates"
 [ "${PREVIEW_DRY:-0}" = 1 ] && exit 0
+# 22 Dec: 41 of the last 45 red previews were red by such a rule or the analyzer, told after 10 to 20 minutes in CI.
+RULES_CHANGED=$work/changed python3 "$T/rules.py" > "$work/rules" 2>&1 & rules=$!
+first=""
+trap 'kill $rules $first 2>/dev/null; wait $rules $first 2>/dev/null; rm -rf "$work"' EXIT
+rules_red() { # waits for the source rules and the inventory tests and says what they found
+  local x n; wait $rules; x=$?
+  if [ $x = 1 ]; then cat "$work/rules"; else grep '^rules:' "$work/rules" | tail -2; fi
+  if [ -n "$first" ]; then
+    # Red is exit 1 only: a run the memory guard stopped, or one that is still waiting for the lane, is left to CI.
+    for n in $(seq 1 60); do kill -0 "$first" 2>/dev/null || break; sleep 5; done
+    if kill -0 "$first" 2>/dev/null; then echo "preview: the inventory tests found no room on this Mac; CI runs them"
+    else wait "$first"; if [ $? = 1 ]; then x=1; grep -v '^tests: exit' "$work/first"; else echo "preview: inventory tests: $(tail -1 "$work/first" | cut -c1-60)"; fi; first=""; fi
+  fi
+  [ $x = 1 ]
+}
 # 27 of the 44 red previews of 19 to 21 December were a generated file nobody had rebuilt, or the code-health baseline.
 if [ "${PREVIEW_NOREGEN:-0}" != 1 ]; then
   bash "$T/regen.sh" "$mb" || { echo "preview: nothing dispatched; commit what regen.sh rebuilt (or fix what it names), then run this again" >&2; exit 4; }
@@ -75,12 +94,25 @@ if gl=$(command -v gitleaks); then
   GITLEAKS_BIN=$gl bash scripts/secret_scan.sh "$mb" "$sha" > "$work/secrets" 2>&1 \
     || { echo "preview: the secret scan found something; nothing dispatched:" >&2; grep -vE '^[[:space:]]*$' "$work/secrets" | tail -15 >&2; exit 3; }
 fi
+# After regen.sh: the test tool leaves a folder in the worktree while it runs, which regen.sh would count as a change.
+# A provider changed without a build_runner run has a stale hash, which neither regen.sh nor the source rules see (#5430).
+lists=$( { while read -r f; do case "$f" in (lib/*.dart) grep -q '^@[rR]iverpod' "$f" 2>/dev/null && { echo test/lint/riverpod_hash_test.dart; break; } ;; esac; done < "$work/changed"
+  python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"; } | while read -r p; do [ -e "$p" ] && echo "$p"; done | head -5)
+# shellcheck disable=SC2086 # one word per path
+if [ -n "$lists" ]; then bash "$T/tests.sh" $lists > "$work/first" 2>&1 & first=$!; fi
+if [ -z "$first" ] && ! kill -0 $rules 2>/dev/null && rules_red; then
+  echo "preview: red by a source rule; nothing dispatched. Fix them all, commit, run this again" >&2; exit 1
+fi
 br="lane/pv-$(git branch --show-current 2>/dev/null | tr '/' '-' | cut -c1-40)-${sha:0:7}"
 git push -q -f origin "HEAD:refs/heads/$br" || { echo "preview: push to $br failed" >&2; exit 2; }
 gh workflow run lint-preview.yml --ref "$br" -f picks="$(echo $areas)" -f parts="$parts" -f crosscut="$cross" >/dev/null \
   || { echo "preview: the dispatch failed" >&2; exit 2; }
 sleep 10   # one call for the id, after GitHub has registered the run; no polling
 id=$(gh run list --workflow lint-preview.yml --branch "$br" --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)
+if rules_red; then
+  [ -n "$id" ] && gh run cancel "$id" >/dev/null 2>&1; git push -q origin --delete "$br" 2>/dev/null
+  echo "preview: red here; run ${id:-?} was stopped. Fix them all, commit, run this again" >&2; exit 1
+fi
 echo "LINT-PREVIEW ${id:-?}  (sha ${sha:0:10})  https://github.com/fdittgen-png/deskilo/actions/runs/${id:-}"
-echo "READY evidence once it is green (about 5 minutes; look at most once per 5 minutes). A red run names every test and gate"
-echo "  to fix in the summary at the end of its jobs. Afterwards: git push origin --delete $br"
+echo "READY evidence once it is green (about 5 minutes; look at most once per 5 minutes). Red: python3 $T/red.py ${id:-<id>}"
+echo "  lists every failing test and gate; fix them all before the next run. Afterwards: git push origin --delete $br"

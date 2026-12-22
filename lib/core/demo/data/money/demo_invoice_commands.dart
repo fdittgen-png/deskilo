@@ -210,6 +210,13 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (_m.invoiceMatchesStore.containsKey(invoiceId)) {
       throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
     }
+    final cents = demoRefundDue(_m, invoice);
+    if (cents <= 0) {
+      throw const PostgrestException(
+        message: 'nothing is to be paid back on this credit note',
+        code: DkCode.dki11,
+      );
+    }
     final trimmed = note.trim();
     _m.ledger.add(
       LedgerEntry(
@@ -217,7 +224,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         memberId: invoice.memberId,
         kind: LedgerKind.charge,
         category: LedgerCategory.refund,
-        amountCents: -invoice.totalCents,
+        amountCents: cents,
         description:
             'Refund ${invoice.number}'
             '${trimmed.isEmpty ? '' : ' — $trimmed'}',
@@ -227,7 +234,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     );
     _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
       invoiceId: invoiceId,
-      paidCents: -invoice.totalCents,
+      paidCents: cents,
       resolution: MatchResolution.refunded.wire,
       note: trimmed,
       status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
@@ -324,6 +331,37 @@ class DemoInvoiceCommands implements InvoiceCommands {
     return amountCents ?? left;
   }
 
+  /// The resolution a payment of [paidCents] is recorded under on [invoice], which still owes [dueCents]: the one
+  /// [sent], or a refusal in the server's words when the amount does not bear it out or it needs a note.
+  MatchResolution _recordedAs(
+    Invoice invoice,
+    MatchResolution sent, {
+    required int paidCents,
+    required int dueCents,
+    required bool noted,
+  }) {
+    if (dueCents <= 0) throw StateError('nothing is due on this invoice');
+    // A page that leaves the credit notes out calls the payment that settles a credited invoice a part of it.
+    if (sent == MatchResolution.underAccepted &&
+        paidCents == dueCents &&
+        _m.invoices.any((c) => c.creditOfInvoiceId == invoice.id && !c.isVoided)) {
+      return MatchResolution.exact;
+    }
+    if (sent == MatchResolution.exact && paidCents != dueCents) {
+      throw StateError('amount does not match the invoice');
+    }
+    if (sent.isOverpaid && paidCents <= dueCents) {
+      throw StateError('amount does not exceed the invoice');
+    }
+    if (sent == MatchResolution.underAccepted && paidCents >= dueCents) {
+      throw StateError('amount is not below the invoice');
+    }
+    if ((sent == MatchResolution.overForced || sent == MatchResolution.underAccepted) && !noted) {
+      throw StateError('a note is required');
+    }
+    return sent;
+  }
+
   @override
   Future<void> matchInvoice({
     required String invoiceId,
@@ -336,13 +374,14 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (invoice == null) throw StateError('unknown invoice');
     if (invoice.isVoided) throw const PostgrestException(message: 'invoice is voided', code: DkCode.dki03);
     // #506 — a STANDING partial accepts ADDITIONAL payments against the
-    // remaining amount; anything else refuses like before.
+    // remaining amount, and so does a settled invoice once a cancelled credit
+    // note leaves something due; anything else refuses like before.
     final existing = _m.invoiceMatchesStore[invoiceId];
     final additional =
         existing != null &&
         !existing.pending &&
-        existing.settles == MatchResolution.underAccepted &&
-        existing.writeoffAt == null;
+        existing.writeoffAt == null &&
+        (existing.settles == MatchResolution.underAccepted || demoStillDue(_m, invoice) > 0);
     if (existing != null && !additional) {
       throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
     }
@@ -376,36 +415,11 @@ class DemoInvoiceCommands implements InvoiceCommands {
       amountCents: amountCents,
     );
     // #506 — every amount rule compares against what is STILL DUE.
-    final dueCents = invoice.totalCents - (additional ? existing.paidCents : 0);
+    final dueCents = demoStillDue(_m, invoice);
     final trimmed = note.trim();
-    if (resolution == MatchResolution.exact && paidCents != dueCents) {
-      throw StateError('amount does not match the invoice');
-    }
-    if (resolution.isOverpaid && paidCents <= dueCents) {
-      throw StateError('amount does not exceed the invoice');
-    }
-    if (resolution == MatchResolution.underAccepted && paidCents >= dueCents) {
-      throw StateError('amount is not below the invoice');
-    }
-    if ((resolution == MatchResolution.overForced || resolution == MatchResolution.underAccepted) &&
-        trimmed.isEmpty) {
-      throw StateError('a note is required');
-    }
+    resolution = _recordedAs(invoice, resolution, paidCents: paidCents, dueCents: dueCents, noted: trimmed.isNotEmpty);
     if (resolution == MatchResolution.overCreditNote) {
-      _m.ledger.add(
-        LedgerEntry(
-          id: 'ledger-credit-${_m.ledger.length + 1}',
-          memberId: invoice.memberId,
-          kind: LedgerKind.credit,
-          category: LedgerCategory.adjustment,
-          amountCents: paidCents - dueCents,
-          description:
-              'Credit note ${invoice.number}'
-              '${trimmed.isEmpty ? '' : ' — $trimmed'}',
-          period: yearMonth(_m.clock().year, _m.clock().month),
-          createdAt: _m.clock(),
-        ),
-      );
+      _creditTheRest(invoice, paymentLedgerId, paidCents - dueCents, trimmed);
     }
     _m.usePayment(paymentLedgerId, paidCents);
     if (additional) {
@@ -432,6 +446,25 @@ class DemoInvoiceCommands implements InvoiceCommands {
       matchedAt: _m.clock(),
       byName: demoActorOf(_m),
       eventId: eventId,
+    );
+  }
+
+  /// The credit note of [cents], what [paymentId] paid above what [invoice] owed; it remembers both, as the server's
+  /// match row does.
+  void _creditTheRest(Invoice invoice, String paymentId, int cents, String note) {
+    final id = 'ledger-credit-${_m.ledger.length + 1}';
+    _m.creditsMade[id] = (paymentId: paymentId, invoiceId: invoice.id);
+    _m.ledger.add(
+      LedgerEntry(
+        id: id,
+        memberId: invoice.memberId,
+        kind: LedgerKind.credit,
+        category: LedgerCategory.adjustment,
+        amountCents: cents,
+        description: 'Credit note ${invoice.number}${note.isEmpty ? '' : ' — $note'}',
+        period: yearMonth(_m.clock().year, _m.clock().month),
+        createdAt: _m.clock(),
+      ),
     );
   }
 

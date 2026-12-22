@@ -14,6 +14,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/generic_journal_export.dart';
 import '../providers/accounting_connection_providers.dart';
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'saft_gap_text.dart';
 
@@ -62,14 +63,14 @@ Future<void> exportGenericJournal(
       await save(content);
     case JournalBytes(:final bytes):
       await saveBytes!(bytes);
-    case JournalNeedsLocalBook():
-      AppSnack.error(context, l10n.journalNeedsLocalBook);
-    case JournalBlocked(:final roles):
-      AppSnack.error(context, l10n.journalBlocked(roles.join(', ')));
-    case JournalUnreadable(:final count):
-      AppSnack.error(context, l10n.journalUnreadableEntries(count));
-    case JournalNeedsRates(:final documents):
-      AppSnack.error(context, l10n.journalNeedsRates(documents.join(', ')));
+    case JournalNeedsLocalBook() ||
+        JournalBlocked() ||
+        JournalWithoutIssuer() ||
+        JournalNothingPosted() ||
+        JournalUnreadable() ||
+        JournalNeedsRates() ||
+        JournalOpeningRefused():
+      AppSnack.error(context, journalRefusalOf(context, journal)!.why);
     case JournalRefused(:final blockers):
       String named(FecBlock block) => [
         for (final b in blockers)
@@ -82,16 +83,6 @@ Future<void> exportGenericJournal(
             : blockers.any((b) => b.block == FecBlock.partyCode)
             ? l10n.journalFecPartyCode(named(FecBlock.partyCode))
             : l10n.journalFecMissingRate(named(FecBlock.missingRate)),
-      );
-    case JournalOpeningRefused(:final period, :final subjects):
-      final day = MaterialLocalizations.of(context).formatMediumDate;
-      AppSnack.error(
-        context,
-        l10n.journalOpeningRefused(
-          day(period.from),
-          day(period.to),
-          subjects.join(', '),
-        ),
       );
     case JournalSafTRefused(:final gaps):
       AppSnack.error(

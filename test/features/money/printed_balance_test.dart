@@ -120,12 +120,12 @@ Map<String, Object?> _invoiceData(Invoice invoice, InvoiceBalance? balance) => {
 
 /// What the remainder rows of [balance] read, in order.
 List<String> _remainderRows(Invoice invoice, InvoiceBalance balance) => [
-  '${_en.billInvoiceTotal} | ${_money(invoice.totalCents)} EUR',
+  '${_en.billInvoiceTotal} | ${_money(invoice.totalCents)}',
   if (balance.creditedCents != 0)
     '${_en.billInvoiceCredited} | ${_money(-balance.creditedCents)}',
   if (balance.paidCents != 0)
     '${_en.billInvoicePaid} | ${_money(balance.paidCents)}',
-  '= ${_en.billInvoiceRemaining} | ${_money(balance.remainingCents)} EUR',
+  '= ${_en.billInvoiceRemaining} | ${_money(balance.remainingCents)}',
 ];
 
 void main() {
@@ -156,7 +156,7 @@ void main() {
         bands: defaultBandsForDoc('invoice', _en),
         data: _invoiceData(_invoice120, invoiceBalanceOf(_invoice120, null)),
       )!);
-      expect(rows, contains('= ${_en.invoiceBalance} | ${_money(12000)} EUR'));
+      expect(rows, contains('= ${_en.invoiceBalance} | ${_money(12000)}'));
       expect(rows.where((r) => r.contains(_en.billInvoiceRemaining)), isEmpty);
     });
   });

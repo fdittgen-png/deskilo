@@ -67,12 +67,12 @@ class AccountingMapChoices {
   final List<AccountingMapChoice> suppliers;
 
   /// The records a map of [kind] can be picked from. An item map stands for
-  /// a revenue role.
+  /// a revenue role, of services or of goods.
   List<AccountingMapChoice> forKind(AccountingMapKind kind) => switch (kind) {
     AccountingMapKind.account => chart,
     AccountingMapKind.item => [
       for (final c in chart)
-        if (c.role == BookRole.revenue) c,
+        if (c.role == BookRole.revenue || c.role == BookRole.revenueGoods) c,
     ],
     AccountingMapKind.tax => rates,
     AccountingMapKind.party => [...members, ...sites, ...suppliers],
