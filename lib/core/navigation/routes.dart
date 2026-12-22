@@ -115,6 +115,15 @@ abstract final class Routes {
   /// #3635 -- the roster of the day, and one session's people with their check-in.
   static const sessionRoster = '/sessions/roster';
   static const sessionRosterOne = '/sessions/roster/:sessionId';
+  /// The rooms its reader reserved or was given: a practitioner's own.
+  static const sessionMyRooms = '/sessions/my-rooms';
+
+  /// [sessionMyRooms] on the reservation [reservationId], in the week of [at] when it is known.
+  static String sessionMyRoomsOn(String reservationId, DateTime? at) => Uri(
+    path: sessionMyRooms,
+    queryParameters: {'reservation': reservationId, 'at': ?at?.toUtc().toIso8601String()},
+  ).toString();
+
   /// The studio's customers at the desk: what each holds, their visits, their late cancellations and no-shows.
   static const sessionCustomers = '/sessions/customers';
   // #1247 — one place that answers "does anything need me?"

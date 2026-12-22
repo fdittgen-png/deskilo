@@ -64,6 +64,7 @@ begin
    where id = v_r.id;
   if v_requote then
     perform public.session_room_hire_freeze(p_workspace_id, v_r.id, v_hire);
+    perform public.session_room_notice(v_r.id, 'session_room_moved', v_me);
   end if;
   -- nobody decides on the time it left; untied first, so that this does not cancel the reservation
   update public.events set status = 'expired', decided_at = now() where id = v_r.event_id and status = 'pending';

@@ -32,6 +32,7 @@ export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // 
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
 export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
+export '../data/in_memory_session_room_hire.dart' show InMemorySessionRoomHire, RoomHireRules, RoomHireStore, RoomRates;
 export '../data/in_memory_session_room_reservations.dart'
     show InMemorySessionRoomReservations, KeptRoomReservation, RoomCaller, RoomClass, RoomReservationStore, RoomReserveRules;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
@@ -56,8 +57,9 @@ export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
+export '../domain/session_room_hire.dart' show RoomHireCharge, RoomHireTerms, SessionRoomHirePort;
 export '../domain/session_room_reservations.dart'
-    show RoomHoldDetails, RoomPurpose, RoomReservationState, RoomReserveRequest, SessionRoomReservationPort;
+    show RoomActor, RoomHoldDetails, RoomPurpose, RoomReservationState, RoomReserveRequest, SessionRoomReservationPort;
 export '../domain/session_roster.dart';
 export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #3635: the self check-in's refusals
 export '../domain/session_timetable.dart' show TimetableEntry;
@@ -74,6 +76,7 @@ export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessio
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 // the rooms reserved: the Demo's reservations answer the same port
+export 'session_room_hire_providers.dart' show roomsHiredOutProvider, sessionRoomHirePortProvider;
 export 'session_room_reservation_providers.dart' show sessionRoomReservationPortProvider;
 export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
 

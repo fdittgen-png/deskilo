@@ -33,17 +33,21 @@ import '../demo_space_ids.dart' show demoStudioSpaceId;
 import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
-    show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
+    show WorkspacePermission, currentWorkspaceProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
+/// The rate cards of a Demo business, as its rentals keep them.
+typedef DemoRoomRates = RoomRates;
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
-/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen).
+/// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
+/// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
-    Future<String> Function(Ref ref, String workspaceId) keptTreatment) => [
+    Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
@@ -152,8 +156,25 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
+  ..._demoRoomOverrides(money, zone, roomRates),
+  // #3639 -- the notices the Demo's person gets: every one, until they turn one off
+  // the reference business sells session passes: the end of one is offered too
+  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
+  // #3633 -- what each person holds in the reference business
+  sessionHoldingsPortProvider.overrideWith((ref) {
+    final now = money(ref).clock();
+    return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
+  }),
+];
+
+/// The rooms practitioners reserve in the Demo and what they cost, over one store.
+List<Override> _demoRoomOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+  DemoRoomRates rates,
+) => [
   // the rooms reserved, beside the classes of the same timetable
-  sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomReservations(
+  sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomHire(
     caller: (ws) {
       final held = ref.read(myPermissionsProvider);
       return (
@@ -166,22 +187,29 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
     classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
     store: _roomsReserved[money(ref)] ??= RoomReservationStore(),
+    hiredOut: (
+      terms: (_) => ref.read(roomsHiredOutProvider)
+          ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
+          : null,
+      lines: rates,
+      finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
+      kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
+    ),
   )),
-  // #3639 -- the notices the Demo's person gets: every one, until they turn one off
-  // the reference business sells session passes: the end of one is offered too
-  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices(passes: true)),
-  // #3633 -- what each person holds in the reference business
-  sessionHoldingsPortProvider.overrideWith((ref) {
-    final now = money(ref).clock();
-    return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
+  // what those rooms cost, asked of the same store
+  sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
+    final SessionRoomHirePort hire => hire,
+    _ => throw StateError('the Demo keeps the price of a room with its reservation'),
   }),
 ];
 
 // The Demo's rooms reserved. In Studio Brighton, on the Saturday after next Friday's moved class: Emil holds the Treatment
 // room from 9:00 to 12:00 for his own clients, and Dalia holds Studio A from 14:00 to 17:00 for a workshop of the studio;
 // on the Monday of that week Studio A is cleaned from 8:00 to 10:00. The Treatment room is open to the practitioners' own
-// work, the other rooms are not. The other businesses start with nothing reserved. Kept in memory for the session, and
-// made only once the studio is opened.
+// work, the other rooms are not. Last month Emil hired two rooms: the Treatment room for three hours at 18.00, and, given
+// him by the studio, Studio A for two hours at 30.00; both are on the invoice of that month's end
+// (demoStudioHire). The other businesses start with nothing reserved. Kept in memory for the session, and made
+// only once the studio is opened.
 
 /// The rooms of the Demo's businesses, reserved by [caller] on the clock [now]; [classes] are those already
 /// given there, and [store] what was reserved before, when somebody else asks.
@@ -192,6 +220,7 @@ InMemorySessionRoomReservations demoRoomReservations({
   required DateTime Function(DateTime instant) wall,
   Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
   RoomReservationStore? store,
+  bool Function(KeptRoomReservation held)? cancelsLate,
 }) => InMemorySessionRoomReservations(
   rooms: (ws) async => demoSessionRooms[ws] ?? const [],
   practitioners: (ws) async => {for (final p in _practitioners(ws)) p.id: p.displayName},
@@ -201,8 +230,47 @@ InMemorySessionRoomReservations demoRoomReservations({
   rules: (roomId) => RoomReserveRules(ownWork: roomId == demoTreatmentRoomId),
   classes: classes,
   store: store,
+  cancelsLate: cancelsLate,
   seed: (ws) => ws == demoStudioSpaceId ? _studioRoomsHeld(now()) : const [],
 );
+
+/// How a Demo business hires its rooms out: its [terms], none while it does not; the rate cards ([lines]); who may see the
+/// finances ([finance]); and [kept], the prices so far and whom each practitioner is invoiced as.
+typedef DemoHire = ({
+  RoomHireRules? Function(String workspaceId) terms,
+  RoomRates lines,
+  bool Function(String workspaceId) finance,
+  RoomHireStore kept,
+});
+
+/// Those rooms with what they cost, as [hiredOut] says.
+@visibleForTesting
+InMemorySessionRoomHire demoRoomHire({
+  required RoomCaller Function(String workspaceId) caller,
+  required DateTime Function() now,
+  required DateTime Function(DateTime instant) wall,
+  required DemoHire hiredOut,
+  Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
+  RoomReservationStore? store,
+}) {
+  late final InMemorySessionRoomHire hire;
+  return hire = InMemorySessionRoomHire(
+    reservations: demoRoomReservations(
+      caller: caller,
+      now: now,
+      wall: wall,
+      classes: classes,
+      store: store,
+      cancelsLate: (held) => hire.hires(held),
+    ),
+    store: hiredOut.kept,
+    caller: caller,
+    finance: hiredOut.finance,
+    lines: hiredOut.lines,
+    rules: hiredOut.terms,
+    now: now,
+  );
+}
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
 @visibleForTesting
@@ -240,18 +308,24 @@ List<KeptRoomReservation> _studioRoomsHeld(DateTime now) {
       note: note,
     ),
   );
+  const emil = (id: 'demo-studio-emil', name: 'Emil Brandt');
   const mondayBefore = DateTime.monday - DateTime.saturday;
   return [
     held('emil', demoTreatmentRoomId, RoomPurpose.ownWork, (day: 0, from: 9, until: 12),
-        by: (id: 'demo-studio-emil', name: 'Emil Brandt')),
+        by: emil),
     held('dalia', demoStudioARoomId, RoomPurpose.business, (day: 0, from: 14, until: 17),
         by: (id: 'demo-studio-dalia', name: 'Dalia Okafor'), note: 'Handstand workshop'),
     held('cleaning', demoStudioARoomId, RoomPurpose.notBookable, (day: mondayBefore, from: 8, until: 10)),
+    // last month's, over and invoiced
+    ...demoStudioHiredRooms(now),
   ];
 }
 
 /// The rooms reserved in one Demo business, by its money: kept while a visitor changes whom they look through.
 final _roomsReserved = Expando<RoomReservationStore>('demo rooms reserved');
+
+/// What those rooms cost and who is invoiced, kept beside them.
+final _roomsHired = Expando<RoomHireStore>('demo rooms hired');
 
 /// The classes of [plan] that take a room of the business between [from] and [to]: one started up to a day before may
 /// still be going on.

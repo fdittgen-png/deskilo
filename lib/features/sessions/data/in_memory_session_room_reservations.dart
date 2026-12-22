@@ -71,6 +71,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     this._rules,
     this._classes,
     this._seed,
+    this._cancelsLate,
     RoomReservationStore? store,
   }) : store = store ?? RoomReservationStore();
 
@@ -92,6 +93,10 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
 
   /// What a business starts with, asked for the first time that business is opened; nothing when not given.
   final Iterable<KeptRoomReservation> Function(String workspaceId)? _seed;
+
+  /// Whether a practitioner gives a reservation up after its deadline, because it is hired and costs a share then; nobody
+  /// does when not given.
+  final bool Function(KeptRoomReservation held)? _cancelsLate;
 
   /// What is kept. Given to another one asked by somebody else, what one person makes the other sees as far as they may.
   final RoomReservationStore store;
@@ -194,6 +199,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
       practitionerId: practitioner,
       practitioner: names[practitioner] ?? '',
       note: request.note.trim(),
+      madeBy: _actor(caller, practitioner),
     ));
   }
 
@@ -220,8 +226,13 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
       waits ? RoomReservationState.requested : RoomReservationState.reserved,
       startsAt: startsAt,
       endsAt: endsAt,
+      movedBy: _actor(caller, held.details.practitionerId),
     ));
   }
+
+  /// Who acts: the practitioner [practitionerId] themselves, or somebody for the business.
+  static RoomActor _actor(RoomCaller caller, String? practitionerId) =>
+      RoomActor(name: '', business: practitionerId == null || caller.practitionerId != practitionerId);
 
   @override
   Future<RoomReservationAnswer> cancel(
@@ -232,7 +243,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     final caller = _caller(workspaceId);
     if (_answered(requestId, 'cancel|$reservationId') case final answer?) return answer;
     final held = _of(workspaceId, reservationId, caller);
-    await _release(workspaceId, held, caller);
+    await _release(workspaceId, held, caller, late: _cancelsLate?.call(held) ?? false);
     return _keep(workspaceId, requestId, 'cancel|$reservationId', held.roomId,
         _with(held.details, RoomReservationState.cancelled));
   }
@@ -264,7 +275,13 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     return answer;
   }
 
-  static RoomHoldDetails _with(RoomHoldDetails d, RoomReservationState state, {DateTime? startsAt, DateTime? endsAt}) =>
+  static RoomHoldDetails _with(
+    RoomHoldDetails d,
+    RoomReservationState state, {
+    DateTime? startsAt,
+    DateTime? endsAt,
+    RoomActor? movedBy,
+  }) =>
       RoomHoldDetails(
         reservationId: d.reservationId,
         state: state,
@@ -274,6 +291,8 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
         practitionerId: d.practitionerId,
         practitioner: d.practitioner,
         note: d.note,
+        madeBy: d.madeBy,
+        movedBy: movedBy ?? d.movedBy,
       );
 
   /// The reservation [id], when it is the caller's or they manage the services; else it is unknown to them.
@@ -365,7 +384,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
   }
 
   /// Refused when [held] can no longer be given up: over, too late for its practitioner, or with people booked inside.
-  Future<void> _release(String workspaceId, KeptRoomReservation held, RoomCaller caller) async {
+  Future<void> _release(String workspaceId, KeptRoomReservation held, RoomCaller caller, {bool late = false}) async {
     final d = held.details;
     if (d.state == RoomReservationState.cancelled) throw _refused('not_live');
     final now = _now();
@@ -373,6 +392,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     final hours = (_rules?.call(held.roomId) ?? const RoomReserveRules()).cancelHours;
     // one that still waits for its approval is moved or withdrawn at any time
     if (!caller.manages &&
+        !(late && d.startsAt.isAfter(now)) &&
         d.state == RoomReservationState.reserved &&
         now.isAfter(d.startsAt.subtract(Duration(hours: hours)))) {
       throw _refused('cancel_closed', {'hours': hours});

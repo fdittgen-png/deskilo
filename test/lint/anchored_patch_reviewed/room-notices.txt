@@ -1,0 +1,4 @@
+# restates session_notice_drop_reason (last whole in 1254) from its function snapshot of supabase/schema/functions, which
+# carries the patches of 1255 (the end of a pass has its own judge) and 1257 (an accepted request supersedes the plain
+# booking notice). The change: a notice about a room goes to its own judge, once its recipient is known.
+session_notice_drop_reason@1294

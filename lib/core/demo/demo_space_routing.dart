@@ -39,6 +39,7 @@ import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_rentals.dart';
 import 'routing/demo_routing_features.dart';
 import 'routing/demo_space_money_ports.dart';
 import 'routing/demo_space_routing_rules.dart';
@@ -193,7 +194,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     invoiceIssueDraftsProvider.overrideWith(
       (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider)),
     ),
-    ...demoMoneyPortOverrides(money, stocks),
+    ...demoMoneyPortOverrides(money, stocks, (ws) => demoSpaceRentals(fixture, DemoSpaceKey.of(ws)).lines(ws)),
     ...demoStockPortOverrides(stocks),
     // #2585
     invoiceActionCommandsProvider.overrideWith(
