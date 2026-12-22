@@ -158,8 +158,10 @@ export default {
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
-    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle', 'featureInputVatTitle',
-      'featureAccountingBookTitle', 'featureBankImportTitle', 'featurePurchasesTitle', 'featureSupplyExpensesTitle']);
+    // Without "Standalone invoices" an accepted quote cannot be invoiced, and only the sheet of that invoice says so.
+    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
+      'featureStandaloneInvoicingTitle', 'featureInputVatTitle', 'featureAccountingBookTitle', 'featureBankImportTitle',
+      'featurePurchasesTitle', 'featureSupplyExpensesTitle']);
     await registerForVat(owner, t);
     await addCustomer(owner, t, {
       name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',

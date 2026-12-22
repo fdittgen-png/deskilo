@@ -124,9 +124,9 @@ async function sell(seller, t) {
     await app.see(t('orderStatusConfirmed'));
   });
   await seller.step('delivers everything', async (app) => {
-    await app.tap(t('goodsDeliverAction'));
+    await app.tap(t('goodsDeliverAction'), { exact: true }); // below the lines; the list has a filter "To deliver"
     await app.see(t('goodsDeliverSheetTitle')); // every line stands at what is left to deliver
-    await app.tap(t('goodsDeliverAction'));
+    await app.tap(t('goodsDeliverAction'), { exact: true });
     await app.see(t('goodsLineDone'));
   });
   await seller.step('checks the invoice of the order', async (app) => {
