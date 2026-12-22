@@ -7,12 +7,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
-import '../../../core/backend/connection_outcome.dart';
-import '../../../core/data/app_failure_from.dart';
-import '../../../core/failure/app_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/put_away_saved.dart';
 import '../domain/stock_config.dart';
 import 'stock_config_text.dart';
 import 'stock_nfc_button.dart';
@@ -64,15 +62,6 @@ class PieceTags {
 
   void dispose() => next.dispose();
 }
-
-/// Whether a put-away that failed with [error] may be saved all the same: the server's answer was lost, or it came and
-/// could not be read. A refusal the server worded is never one of them.
-bool putAwayMayBeSaved(Object error) =>
-    leftOutcomeUnknown(error) ||
-    switch (appFailureFrom(error)) {
-      TransportFailure() || Unreadable() => true,
-      Refusal() || Defect() => false,
-    };
 
 /// What a failed put-away says: a refused piece is named by its place among the line's tags, and one that may be saved
 /// is never said to be lost.

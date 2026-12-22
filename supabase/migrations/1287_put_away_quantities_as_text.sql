@@ -10,8 +10,10 @@
 --     read of the goods ledger does. put_away_receipt_v1 and record_receipt_and_put_away_v1 pass its answer on.
 --   * Nothing is booked differently. An answer kept for a repeated request id before this file still holds numbers; the
 --     app reads both.
+--   * The four catch-alls of the function name what they answer: a unit without a factor (DKG02, DKG04, DKG05), a text
+--     that is no date, and the four refusals of pieces (DKG22, DKG23, DKG25, DKG26). Any other error passes through as it came.
 
--- restates 0840: 1 of 323 lines change
+-- restates 0840: 8 of 320 lines change
 create or replace function public.stock_put_away_apply(p_workspace_id uuid, p_actor uuid, p_command uuid, p_receipt_id uuid, p_allocations jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -130,7 +132,7 @@ begin
       perform public.stock_to_inventory(v_item.id, v_unit, 1);
       select * into v_fac from public.stock_unit_factor(v_item.id, v_unit);
       if v_fac.num is null then raise exception 'no factor' using errcode = 'DKG05'; end if;
-    exception when others then
+    exception when sqlstate 'DKG02' or sqlstate 'DKG04' or sqlstate 'DKG05' then
       perform public.stock_config_refuse(format('allocations[%s].line', i - 1), 'unit_unmapped');
     end;
     v_lnum := v_fac.num;
@@ -141,7 +143,7 @@ begin
         perform public.stock_to_inventory(v_item.id, v_eunit, 1);
         select * into v_fac from public.stock_unit_factor(v_item.id, v_eunit);
         if v_fac.num is null then raise exception 'no factor' using errcode = 'DKG05'; end if;
-      exception when others then
+      exception when sqlstate 'DKG02' or sqlstate 'DKG04' or sqlstate 'DKG05' then
         perform public.stock_config_refuse(format('allocations[%s].unit', i - 1), 'unit_unmapped');
       end;
     end if;
@@ -210,7 +212,7 @@ begin
       if nullif(v_lot_meta ->> 'expires_on', '') is not null then
         begin
           v_expires := (v_lot_meta ->> 'expires_on')::date;
-        exception when others then
+        exception when invalid_datetime_format or datetime_field_overflow or invalid_parameter_value then
           perform public.stock_config_refuse(format('allocations[%s].lot.expires_on', i - 1), 'expiry_malformed');
         end;
       end if;
@@ -303,14 +305,11 @@ begin
     v_detail text;
   begin
     v_moved := public.stock_apply_lines(p_workspace_id, p_actor, p_command, v_lines, 'receipt', now(), '{}'::jsonb, 'put_away');
-  exception when others then
+  exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
     get stacked diagnostics v_sqlstate = returned_sqlstate, v_msg = message_text, v_detail = pg_exception_detail;
-    if v_sqlstate in ('DKG22', 'DKG23', 'DKG25', 'DKG26') then
-      raise exception '%', v_msg using errcode = v_sqlstate,
-        detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb)
-                  || jsonb_build_object('allocation', coalesce((nullif(v_detail, '')::jsonb ->> 'line')::int, 1) - 1))::text;
-    end if;
-    raise;
+    raise exception '%', v_msg using errcode = v_sqlstate,
+      detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb)
+                || jsonb_build_object('allocation', coalesce((nullif(v_detail, '')::jsonb ->> 'line')::int, 1) - 1))::text;
   end;
 
   for p in select value from jsonb_array_elements(v_plan) loop
@@ -335,5 +334,6 @@ begin
   return v_out;
 end;
 $function$;
+revoke execute on function public.stock_put_away_apply(uuid, uuid, uuid, uuid, jsonb) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1287);

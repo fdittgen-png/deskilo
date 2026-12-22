@@ -266,6 +266,7 @@ void main() {
         expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
       });
 
+      // the sheet of showPutAwaySheet, which has its own form
       testWidgets('a put-away of what remains whose answer cannot be read offers the same check', (tester) async {
         final w = await _world();
         final receiving = _Unreadable(w);
