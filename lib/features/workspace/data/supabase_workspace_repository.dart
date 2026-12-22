@@ -9,6 +9,7 @@ import 'supabase_managed_identity.dart';
 import 'supabase_membership.dart';
 import 'supabase_role_permissions.dart';
 import 'supabase_sites.dart';
+import 'supabase_unchosen_plans.dart';
 import 'supabase_workspace_identity.dart';
 import 'supabase_workspace_lifecycle.dart';
 import 'supabase_workspace_provenance.dart';
@@ -25,6 +26,7 @@ class SupabaseWorkspaceRepository
         SupabaseWorkspaceProvenance,
         SupabaseWorkspaceLifecycle,
         SupabaseManagedIdentity,
+        SupabaseUnchosenPlans,
         SupabaseMembership,
         SupabaseBadges,
         SupabaseRolePermissions,

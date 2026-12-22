@@ -6699,6 +6699,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billMonthRemaining => 'Reste à payer pour le mois';
 
   @override
+  String get billNoPlan => 'Vous n\'avez pas de formule';
+
+  @override
   String get billOpenPositions => 'Postes en attente';
 
   @override
@@ -19867,6 +19870,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financesYourCredit => 'Votre avoir';
 
   @override
+  String get firstPlanHelper =>
+      'La personne commence avec cette formule. Vous pourrez la changer plus tard.';
+
+  @override
   String get formErrorSummaryGoTo => 'Aller au premier problème';
 
   @override
@@ -32273,6 +32280,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien de choisi — les nouveaux membres commencent à 100 % et les réservations sont bloquées une fois le forfait épuisé.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Rien de choisi : les nouveaux membres commencent sans formule.';
+
+  @override
   String get newMemberOverageBlocked => 'Bloqué une fois épuisé';
 
   @override
@@ -32294,6 +32305,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'Ils commencent sans formule.';
 
   @override
   String get nfcConfigChecking => 'Vérification…';
@@ -35116,6 +35130,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get planLevelLabel => 'Étage';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount par mois';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount TTC par mois';
+  }
+
+  @override
   String get planLevelTooltip => 'Étage';
 
   @override
@@ -35141,6 +35165,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planNoSeats => 'Cet étage n\'a pas encore de places.';
+
+  @override
+  String get planNone => 'Aucune formule';
 
   @override
   String get planNowButton => 'Maintenant';
@@ -59011,6 +59038,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get unblockAction => 'Débloquer';
+
+  @override
+  String get unchosenPlansClear => 'Retirer ces formules';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes n\'ont plus de formule.',
+      one: '1 personne n\'a plus de formule.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'Ces personnes ont reçu une formule quand elles ont été ajoutées. Si vous retirez les formules, les mois déjà facturés restent inchangés.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count personnes ont une formule que personne n\'a choisie : $amount par mois',
+      one:
+          '1 personne a une formule que personne n\'a choisie : $amount par mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared =>
+      'Les formules sont toujours là. Réessayez.';
+
+  @override
+  String get unchosenPlansSee => 'Les voir';
+
+  @override
+  String get unchosenPlansTitle => 'Formules que personne n\'a choisies';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changements attendent une décision.',
+      one: '1 changement attend une décision.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Saisie par vous';

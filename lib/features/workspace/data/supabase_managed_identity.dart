@@ -24,6 +24,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
+    int share = 0,
   }) async {
     final result = await client.rpc<dynamic>(
       'create_managed_member',
@@ -31,6 +32,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
         'p_workspace_id': workspaceId,
         'p_identity': identity.normalized().toDb(),
         'p_access': access.toJson(),
+        'p_share': share,
       },
     );
     return result as String;

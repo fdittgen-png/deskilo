@@ -1,0 +1,96 @@
+{
+  "planNone": "Aucune formule",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
+  "firstPlanHelper": "La personne commence avec cette formule. Vous pourrez la changer plus tard.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
+  "planLevelMonth": "{share} · {amount} par mois",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} TTC par mois",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billNoPlan": "Vous n'avez pas de formule",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
+  "newMemberDefaultsUnsetNoPlan": "Rien de choisi : les nouveaux membres commencent sans formule.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
+  "newMembersStartWithoutPlan": "Ils commencent sans formule.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
+  },
+  "unchosenPlansLine": "{count, plural, =1{1 personne a une formule que personne n'a choisie : {amount} par mois} other{{count} personnes ont une formule que personne n'a choisie : {amount} par mois}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansSee": "Les voir",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansClear": "Retirer ces formules",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansTitle": "Formules que personne n'a choisies",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansExplain": "Ces personnes ont reçu une formule quand elles ont été ajoutées. Si vous retirez les formules, les mois déjà facturés restent inchangés.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, =1{1 personne n'a plus de formule.} other{{count} personnes n'ont plus de formule.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansWaiting": "{count, plural, =1{1 changement attend une décision.} other{{count} changements attendent une décision.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Les formules sont toujours là. Réessayez.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  }
+}

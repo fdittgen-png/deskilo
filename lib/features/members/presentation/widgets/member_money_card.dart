@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../money/domain/member_account.dart';
+import '../../../money/domain/statement.dart';
 import '../../../money/presentation/widgets/account_card.dart';
 import '../../../money/presentation/widgets/move_credit_dialog.dart';
 import '../../../money/providers/money_providers.dart';
@@ -197,9 +198,7 @@ class MemberMoneyCard extends ConsumerWidget {
         if (statement != null) ...[
           label(l10n.memberMonthInProgress),
           Text(
-            '${statement.usedHalfDays}/'
-            '${statement.includedHalfDays + statement.grantedHalfDays}'
-            ' · ${currency.formatMinor(statement.balanceCents)}',
+            _monthLine(statement, currency.formatMinor(statement.balanceCents)),
             key: const ValueKey('member-money-statement'),
             style: theme.textTheme.bodyMedium,
           ),
@@ -208,6 +207,12 @@ class MemberMoneyCard extends ConsumerWidget {
     );
   }
 }
+
+/// The running month in one line: the half-days used and [balance], or the
+/// balance alone for a person with no plan and no granted half-days.
+String _monthLine(Statement statement, String balance) => statement.hasAllowance
+    ? '${statement.usedHalfDays}/${statement.capHalfDays} · $balance'
+    : balance;
 
 /// One invoice line: number and date, then what it costs and what is
 /// left on it. A voided document says so instead of pretending to be

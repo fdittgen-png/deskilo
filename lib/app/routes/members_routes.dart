@@ -20,6 +20,7 @@ import '../desk_members/member_record.dart';
 import '../desk_members/members_desk.dart';
 import '../desk_members/plans_desk.dart';
 import '../desk_members/privacy_desk.dart';
+import '../desk_members/unchosen_plans_notice.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -103,6 +104,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       redirect: env.guard(_membersAccess),
       builder: (context, state) => MembersScreen(
         desk: const MembersDesk(),
+        notice: const UnchosenPlansNotice(),
         deskActions: [
           Consumer(
             builder: (context, ref, _) =>

@@ -1,0 +1,96 @@
+{
+  "planNone": "Kein Tarif",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
+  "firstPlanHelper": "Die Person startet mit diesem Tarif. Sie können ihn später ändern.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
+  "planLevelMonth": "{share} · {amount} im Monat",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} im Monat inkl. MwSt.",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billNoPlan": "Sie haben keinen Tarif",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
+  "newMemberDefaultsUnsetNoPlan": "Nichts gewählt: Neue Mitglieder starten ohne Tarif.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
+  "newMembersStartWithoutPlan": "Sie starten ohne Tarif.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
+  },
+  "unchosenPlansLine": "{count, plural, =1{1 Person hat einen Tarif, den niemand gewählt hat: {amount} im Monat} other{{count} Personen haben einen Tarif, den niemand gewählt hat: {amount} im Monat}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansSee": "Ansehen",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansClear": "Diese Tarife entfernen",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansTitle": "Tarife, die niemand gewählt hat",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansExplain": "Diese Personen haben beim Hinzufügen einen Tarif erhalten. Wenn Sie die Tarife entfernen, bleiben bereits fakturierte Monate unverändert.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, =1{1 Person hat jetzt keinen Tarif mehr.} other{{count} Personen haben jetzt keinen Tarif mehr.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansWaiting": "{count, plural, =1{1 Änderung wartet auf eine Entscheidung.} other{{count} Änderungen warten auf eine Entscheidung.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Die Tarife bestehen noch. Versuchen Sie es erneut.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  }
+}

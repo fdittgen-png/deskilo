@@ -10,11 +10,14 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
 
@@ -39,14 +42,14 @@ class _GatedIdentity extends FakeWorkspaceRepository {
 }
 
 Future<FakeWorkspaceRepository> _pumpMembers(WidgetTester tester,
-    {FakeWorkspaceRepository? repository}) async {
+    {FakeWorkspaceRepository? repository, DemoMoney? money}) async {
   final workspace = repository ?? FakeWorkspaceRepository.withWorkspace();
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: standardTestOverrides(workspace: workspace, money: money),
       child: const DeskiloApp(),
     ),
   );
@@ -69,7 +72,98 @@ Future<void> _type(WidgetTester tester, String field, String text) async {
   await tester.pump();
 }
 
+/// Opens the form that adds a managed profile, from the members' More menu.
+Future<void> _openAdd(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('members-more')));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.tap(find.byKey(const ValueKey('members-add-managed')));
+  await tester.pumpAndSettle();
+}
+
+/// Names the person and saves the form.
+Future<void> _saveAs(WidgetTester tester, String first, String last) async {
+  await _type(tester, 'first-name', first);
+  await _type(tester, 'last-name', last);
+  final save = find.byKey(const ValueKey('personal-info-save'));
+  await tester.ensureVisible(save);
+  await tester.tap(save);
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  group('the plan of a person the desk adds', () {
+    final plan = find.byKey(const ValueKey('managed-plan'));
+
+    testWidgets('is none, and stays none when nobody chooses one',
+        (tester) async {
+      final workspace = await _pumpMembers(tester);
+      await _openAdd(tester);
+      expect(find.descendant(of: plan, matching: find.text('No plan')),
+          findsOneWidget);
+      await _saveAs(tester, 'Lena', 'Vogt');
+      expect(workspace.otherMembers.last.subscriptionPct, 0);
+    });
+
+    testWidgets('is chosen from the levels with their price a month',
+        (tester) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace();
+      workspace.workspaces[0] =
+          workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
+      await _pumpMembers(tester,
+          repository: workspace,
+          money: DemoMoney()
+            ..vatRates = const [
+              VatRate(id: 'r', label: 'Standard', percent: 19, isDefault: true),
+            ]);
+      await _openAdd(tester);
+      await tester.ensureVisible(plan);
+      await tester.tap(plan);
+      await tester.pumpAndSettle();
+      final half = find.text('50% · €150.00 a month incl. VAT');
+      expect(half, findsWidgets);
+      expect(tester.getTopLeft(find.text('No plan').last).dy,
+          lessThan(tester.getTopLeft(half.last).dy),
+          reason: 'no plan comes first');
+      await tester.tap(half.last);
+      await tester.pumpAndSettle();
+      await _saveAs(tester, 'Lena', 'Vogt');
+      expect(workspace.otherMembers.last.subscriptionPct, 50);
+    });
+
+    testWidgets('names no VAT where none is charged', (tester) async {
+      await _pumpMembers(tester);
+      await _openAdd(tester);
+      await tester.ensureVisible(plan);
+      await tester.tap(plan);
+      await tester.pumpAndSettle();
+      expect(find.text('50% · €150.00 a month'), findsWidgets);
+    });
+
+    testWidgets('is not asked in a business without places', (tester) async {
+      final workspace = await _pumpMembers(tester,
+          repository: FakeWorkspaceRepository.withWorkspace(
+              featureFlags: {WorkspaceFeature.placeBooking.dbKey: false}));
+      await _openAdd(tester);
+      expect(plan, findsNothing);
+      await _saveAs(tester, 'Lena', 'Vogt');
+      expect(workspace.otherMembers.last.subscriptionPct, 0);
+    });
+
+    for (final width in [390.0, 768.0, 1440.0]) {
+      testWidgets('fits a ${width.toInt()} wide page', (tester) async {
+        await _pumpMembers(tester);
+        await _openAdd(tester);
+        tester.view.physicalSize = Size(width, 900);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(plan);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(plan.hitTestable(), findsOneWidget);
+      });
+    }
+  });
+
   testWidgets(
       'the admin creates a managed profile, lands on its page, hands it over',
       (tester) async {

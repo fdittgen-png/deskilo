@@ -125,11 +125,16 @@ Future<void> _pumpPage(
   String memberId, {
   bool viewerOwner = true,
   Map<String, dynamic> flags = const {},
+  int share = 100,
 }) async {
   tester.view.physicalSize = const Size(800, 2000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final s = _seed(viewerOwner: viewerOwner, flags: flags);
+  final others = s.workspace.otherMembers;
+  for (final (i, m) in others.indexed) {
+    others[i] = m.copyWith(subscriptionPct: share);
+  }
   await pumpApp(tester, MemberPage(memberId: memberId), overrides: standardTestOverrides(timeZoneMode: TimeZoneMode.device, 
         workspace: s.workspace,
         reservations: s.reservations,
@@ -144,6 +149,17 @@ String _subtitle(WidgetTester tester, String key) =>
         .data!;
 
 void main() {
+  testWidgets('a person without a plan has no row for its share',
+      (tester) async {
+    await _pumpPage(tester, 'member-3');
+    expect(find.text('Plan 100%'), findsOneWidget);
+
+    await _pumpPage(tester, 'member-3', share: 0);
+    expect(find.textContaining('Plan 0'), findsNothing);
+    expect(find.text('No subscription'), findsOneWidget,
+        reason: 'where a plan is given, the page still says there is none');
+  });
+
   testWidgets('profile sections reach the bottom payment terms and return to the profile', (tester) async {
     await _pumpPage(tester, 'member-3', flags: const {'roleAssignment': true, 'memberPaymentTerms': true});
     tester.view.physicalSize = const Size(390, 844);

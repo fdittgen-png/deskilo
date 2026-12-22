@@ -6621,6 +6621,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billMonthRemaining => 'Still to pay for the month';
 
   @override
+  String get billNoPlan => 'You have no plan';
+
+  @override
   String get billOpenPositions => 'Open positions';
 
   @override
@@ -19628,6 +19631,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financesYourCredit => 'Your credit';
 
   @override
+  String get firstPlanHelper =>
+      'The person starts with this plan. You can change it later.';
+
+  @override
   String get formErrorSummaryGoTo => 'Go to the first problem';
 
   @override
@@ -31897,6 +31904,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing chosen — new members start at 100% with bookings blocked once the entitlement is used.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Nothing chosen: new members start without a plan.';
+
+  @override
   String get newMemberOverageBlocked => 'Blocked once used up';
 
   @override
@@ -31918,6 +31929,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'They start without a plan.';
 
   @override
   String get nfcConfigChecking => 'Checking…';
@@ -34709,6 +34723,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planLevelLabel => 'Level';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount a month';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount a month incl. VAT';
+  }
+
+  @override
   String get planLevelTooltip => 'Level';
 
   @override
@@ -34734,6 +34758,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planNoSeats => 'This level has no seats yet.';
+
+  @override
+  String get planNone => 'No plan';
 
   @override
   String get planNowButton => 'Now';
@@ -58294,6 +58321,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unblockAction => 'Unblock';
+
+  @override
+  String get unchosenPlansClear => 'Take these plans away';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have no plan now.',
+      one: '1 person has no plan now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have a plan nobody chose: $amount a month',
+      one: '1 person has a plan nobody chose: $amount a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared => 'The plans are still there. Try again.';
+
+  @override
+  String get unchosenPlansSee => 'See them';
+
+  @override
+  String get unchosenPlansTitle => 'Plans nobody chose';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes wait for a decision.',
+      one: '1 change waits for a decision.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Written by you';

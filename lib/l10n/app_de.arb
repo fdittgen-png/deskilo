@@ -3654,6 +3654,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "Sie haben keinen Tarif",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
@@ -11268,6 +11272,10 @@
   "financesWithdrawTitle": "Diese Zahlung zurückziehen?",
   "financesWithdrawn": "Zahlung zurückgezogen. Ihre Rechnungen können wieder bezahlt werden.",
   "financesYourCredit": "Ihr Guthaben",
+  "firstPlanHelper": "Die Person startet mit diesem Tarif. Sie können ihn später ändern.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
   "formErrorSummaryGoTo": "Zum ersten Problem",
   "formErrorSummaryTitle": "{count, plural, one{1 Feld braucht Ihre Aufmerksamkeit} other{{count} Felder brauchen Ihre Aufmerksamkeit}}",
   "frEReportingBlocked": "Das Frankreich-E-Reporting wurde nicht geschrieben: Diese Belege lassen sich nach dem, was sie bei der Ausstellung festgehalten haben, nicht einordnen: {documents}. Erfassen Sie die Eigenschaft des Kunden und korrigieren Sie sie dann mit einer Gutschrift und einer neuen Rechnung; die Originale werden nie geändert.",
@@ -17856,6 +17864,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Nichts gewählt: Neue Mitglieder starten ohne Tarif.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Gesperrt, sobald aufgebraucht",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -17888,6 +17900,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "Sie starten ohne Tarif.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Wird geprüft…",
   "nfcConfigDeviceOff": "NFC ist in den Android-Einstellungen dieses Geräts ausgeschaltet — zum Lesen von RFID-Karten einschalten.",
@@ -19391,6 +19407,30 @@
   "planIncludedHelper": "Leer lassen für unbegrenzt",
   "planIncludedLabel": "Enthaltene Halbtage",
   "planLevelLabel": "Etage",
+  "planLevelMonth": "{share} · {amount} im Monat",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} im Monat inkl. MwSt.",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Etage",
   "planListViewTooltip": "Listenansicht",
   "planMakeNotReservable": "Nicht reservierbar machen",
@@ -19400,6 +19440,10 @@
   "planNameLabel": "Name",
   "planNoLevels": "Der Workspace hat noch keinen Plan.",
   "planNoSeats": "Diese Etage hat noch keine Plätze.",
+  "planNone": "Kein Tarif",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
   "planNowButton": "Jetzt",
   "planOccupiedBy": "Besetzt von {name}",
   "planOverageLabel": "Preis pro zusätzlichem Halbtag",
@@ -32440,6 +32484,56 @@
     "description": "#2359: ukOptionToTaxReference"
   },
   "unblockAction": "Blockierung aufheben",
+  "unchosenPlansClear": "Diese Tarife entfernen",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, =1{1 Person hat jetzt keinen Tarif mehr.} other{{count} Personen haben jetzt keinen Tarif mehr.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "Diese Personen haben beim Hinzufügen einen Tarif erhalten. Wenn Sie die Tarife entfernen, bleiben bereits fakturierte Monate unverändert.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, =1{1 Person hat einen Tarif, den niemand gewählt hat: {amount} im Monat} other{{count} Personen haben einen Tarif, den niemand gewählt hat: {amount} im Monat}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Die Tarife bestehen noch. Versuchen Sie es erneut.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "Ansehen",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Tarife, die niemand gewählt hat",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, =1{1 Änderung wartet auf eine Entscheidung.} other{{count} Änderungen warten auf eine Entscheidung.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "unitConversionAuthored": "Von Ihnen festgelegt",
   "@unitConversionAuthored": {
     "description": "#4479 a conversion written by a person"

@@ -17,6 +17,7 @@ import 'fake_managed_identity.dart';
 import 'fake_member_terms.dart';
 import 'fake_role_permissions.dart';
 import 'fake_sites.dart';
+import 'fake_unchosen_plans.dart';
 import 'fake_workspace_identity.dart';
 import 'fake_workspace_lifecycle.dart';
 import 'fake_workspace_members.dart';
@@ -32,6 +33,7 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
         FakeWorkspaceMembers,
         FakeMemberTerms,
         FakeManagedIdentity,
+        FakeUnchosenPlans,
         FakeBadges,
         FakeRolePermissions,
         FakeSites,

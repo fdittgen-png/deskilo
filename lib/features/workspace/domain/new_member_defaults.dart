@@ -11,7 +11,8 @@
 // columns, so it travels with the `tariffs` entity that already carries
 // `billing_rules` (#1276 S1 gave that entity its merge semantics).
 //
-// Applied by `join_workspace` and `create_managed_member` on INSERT only.
+// Applied by `join_workspace` on INSERT only; whoever the desk adds gets the
+// plan chosen in that form, or none (`create_managed_member`).
 // Someone re-joining keeps what they had — the server names these
 // columns in the insert and never in the `on conflict` branch — and
 // changing the rule never rewrites anybody already here.
@@ -38,9 +39,7 @@ class NewMemberDefaults {
     this.configured = false,
   });
 
-  /// 1–100. The server refuses anything outside that, because
-  /// `members_subscription_pct_check` is 1..100 and a stored zero could
-  /// never be applied to anybody (#1279 S1 is what makes zero legal).
+  /// 0–100, where 0 is no plan. The server refuses anything outside that.
   final int subscriptionPct;
 
   /// What happens once the entitlement is used up.
@@ -59,9 +58,9 @@ class NewMemberDefaults {
     final raw = rules?[newMemberDefaultsKey];
     if (raw is! Map) return const NewMemberDefaults();
     final pct = switch (raw['subscription_pct']) {
-      final int n when n >= 1 && n <= 100 => n,
+      final int n when n >= 0 && n <= 100 => n,
       final String s when int.tryParse(s) != null &&
-              int.parse(s) >= 1 &&
+              int.parse(s) >= 0 &&
               int.parse(s) <= 100 =>
         int.parse(s),
       _ => _defaultNewMemberSubscriptionPct,
@@ -86,12 +85,26 @@ class NewMemberDefaults {
   NewMemberDefaults copyWith({
     int? subscriptionPct,
     OveragePolicy? overagePolicy,
-  }) =>
-      NewMemberDefaults(
-        subscriptionPct: subscriptionPct ?? this.subscriptionPct,
-        overagePolicy: overagePolicy ?? this.overagePolicy,
-        configured: true,
-      );
+  }) {
+    final pct = subscriptionPct ?? this.subscriptionPct;
+    final policy = overagePolicy ?? this.overagePolicy;
+    return NewMemberDefaults(
+      subscriptionPct: pct,
+      // Pay as you go comes on top of a plan: without one it would book for
+      // free, so the server blocks instead, and so does this value.
+      overagePolicy: pct == 0 && policy == OveragePolicy.payg
+          ? OveragePolicy.blocked
+          : policy,
+      configured: true,
+    );
+  }
+
+  /// These defaults in a business where places are booked or not
+  /// ([placesOn]): while nothing is configured, a business without places
+  /// starts nobody on a plan.
+  NewMemberDefaults forPlaces({required bool placesOn}) => configured || placesOn
+      ? this
+      : const NewMemberDefaults(subscriptionPct: 0);
 
   @override
   bool operator ==(Object other) =>

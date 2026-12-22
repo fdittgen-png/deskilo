@@ -613,6 +613,9 @@ void main() {
       final stamped = FakeWorkspaceRepository.withWorkspace();
       stamped.workspaces[0] = stamped.workspaces[0]
           .copyWith(system: SystemColumns(modifiedAt: kTestNow));
+      // chosen, so it is a field to send
+      stamped.newMemberDefaults['ws-1'] =
+          const NewMemberDefaults(subscriptionPct: 50, configured: true);
       final workspace =
           await pumpWorkspaceSettings(tester, repository: stamped);
       final opened = workspace.workspaces.first.system.modifiedAt;
@@ -741,6 +744,36 @@ void main() {
       expect(workspace.newMemberDefaults['ws-1']?.subscriptionPct, 45);
       expect(workspace.newMemberDefaults['ws-1']?.overagePolicy,
           OveragePolicy.payg);
+    });
+
+    testWidgets('a default nobody chose is not written by another change',
+        (tester) async {
+      final workspace = _GatedDefaults()..gate.complete(const NewMemberDefaults());
+      await pumpWorkspaceSettings(tester, repository: workspace);
+      await saveAnUnrelatedField(tester);
+      expect(workspace.settingsSaves.single.newMemberDefaults, isNull);
+    });
+
+    testWidgets('the start can go down to no plan, and pay as you go with it '
+        'is not offered', (tester) async {
+      final workspace = _GatedDefaults()
+        ..gate.complete(const NewMemberDefaults(
+          subscriptionPct: 5,
+          overagePolicy: OveragePolicy.payg,
+          configured: true,
+        ));
+      await pumpWorkspaceSettings(tester, repository: workspace);
+      final down = find.byKey(const ValueKey('new-member-pct-down'));
+      await tester.ensureVisible(down);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      expect(find.text('No plan'), findsOneWidget);
+      expect(tester.widget<IconButton>(down).onPressed, isNull);
+      await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
+      await tester.pumpAndSettle();
+      final sent = workspace.settingsSaves.single.newMemberDefaults;
+      expect(sent?.subscriptionPct, 0);
+      expect(sent?.overagePolicy, OveragePolicy.blocked);
     });
   });
 }

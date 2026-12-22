@@ -3654,6 +3654,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "No tiene ningún plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Partidas pendientes",
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
@@ -11268,6 +11272,10 @@
   "financesWithdrawTitle": "¿Retirar este pago?",
   "financesWithdrawn": "Pago retirado. Sus facturas se pueden pagar de nuevo.",
   "financesYourCredit": "Su saldo a favor",
+  "firstPlanHelper": "La persona empieza con este plan. Puede cambiarlo más tarde.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
   "formErrorSummaryGoTo": "Ir al primer problema",
   "formErrorSummaryTitle": "{count, plural, one{1 campo requiere su atención} other{{count} campos requieren su atención}}",
   "frEReportingBlocked": "El e-reporting de Francia no se escribió: estos documentos no se pueden clasificar con lo que congelaron al emitirse: {documents}. Registre la condición del cliente y corríjalos con una factura rectificativa y una factura nueva; los originales nunca se modifican.",
@@ -17856,6 +17864,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Nada elegido: los nuevos miembros empiezan sin plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Bloqueado al agotarse",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -17888,6 +17900,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "Empiezan sin plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Comprobando…",
   "nfcConfigDeviceOff": "El NFC está desactivado en los ajustes de Android de este dispositivo — actívelo para leer tarjetas RFID.",
@@ -19391,6 +19407,30 @@
   "planIncludedHelper": "Dejar vacío para ilimitado",
   "planIncludedLabel": "Medias jornadas incluidas",
   "planLevelLabel": "Planta",
+  "planLevelMonth": "{share} · {amount} al mes",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} al mes, IVA incluido",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Planta",
   "planListViewTooltip": "Vista de lista",
   "planMakeNotReservable": "Hacer no reservable",
@@ -19400,6 +19440,10 @@
   "planNameLabel": "Nombre",
   "planNoLevels": "El espacio aún no tiene plano.",
   "planNoSeats": "Esta planta aún no tiene asientos.",
+  "planNone": "Sin plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
   "planNowButton": "Ahora",
   "planOccupiedBy": "Ocupado por {name}",
   "planOverageLabel": "Precio por media jornada extra",
@@ -32440,6 +32484,56 @@
     "description": "#2359: ukOptionToTaxReference"
   },
   "unblockAction": "Desbloquear",
+  "unchosenPlansClear": "Quitar estos planes",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, =1{1 persona ya no tiene plan.} other{{count} personas ya no tienen plan.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "Estas personas recibieron un plan al ser añadidas. Si quita los planes, los meses ya facturados no cambian.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, =1{1 persona tiene un plan que nadie eligió: {amount} al mes} other{{count} personas tienen un plan que nadie eligió: {amount} al mes}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Los planes siguen ahí. Inténtelo de nuevo.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "Verlos",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Planes que nadie eligió",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, =1{1 cambio espera una decisión.} other{{count} cambios esperan una decisión.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "unitConversionAuthored": "Escrita por usted",
   "@unitConversionAuthored": {
     "description": "#4479 a conversion written by a person"

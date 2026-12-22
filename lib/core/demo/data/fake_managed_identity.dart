@@ -18,6 +18,7 @@ mixin FakeManagedIdentity on FakeWorkspaceState
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
+    int share = 0,
   }) async {
     final id = 'managed-${nextManagedId++}';
     otherMembers.add(
@@ -37,6 +38,7 @@ mixin FakeManagedIdentity on FakeWorkspaceState
           countryCode: identity.countryCode.trim().toUpperCase(),
         ),
         managedName: identity.normalized().fullName,
+        subscriptionPct: share,
         managedAccess: access.toJson(),
       ),
     );

@@ -10,11 +10,13 @@ abstract class ManagedIdentityRepository {
   /// #887 — a member the admin runs until the person claims it (RPC
   /// `create_managed_member`, 0153): active at once, named from
   /// [identity]. Returns the member id. #914 — [access] states who may
-  /// administer it; the default is every owner and admin.
+  /// administer it; the default is every owner and admin. [share] is the
+  /// plan chosen for them, in percent; 0 is no plan.
   Future<String> createManagedMember(
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access,
+    int share,
   });
 
   /// #915 — the identity behind the rule (RPC `managed_identity_of`):

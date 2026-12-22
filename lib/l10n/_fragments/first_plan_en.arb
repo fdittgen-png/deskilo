@@ -1,0 +1,97 @@
+{
+  "@@locale": "en",
+  "planNone": "No plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
+  "firstPlanHelper": "The person starts with this plan. You can change it later.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
+  "planLevelMonth": "{share} · {amount} a month",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} a month incl. VAT",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billNoPlan": "You have no plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
+  "newMemberDefaultsUnsetNoPlan": "Nothing chosen: new members start without a plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
+  "newMembersStartWithoutPlan": "They start without a plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
+  },
+  "unchosenPlansLine": "{count, plural, =1{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansSee": "See them",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansClear": "Take these plans away",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansTitle": "Plans nobody chose",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansExplain": "These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, =1{1 person has no plan now.} other{{count} people have no plan now.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansWaiting": "{count, plural, =1{1 change waits for a decision.} other{{count} changes wait for a decision.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "The plans are still there. Try again.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  }
+}

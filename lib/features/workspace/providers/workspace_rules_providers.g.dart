@@ -155,15 +155,15 @@ final class BookingPoliciesProvider
 String _$bookingPoliciesHash() => r'fbcb72f764ca9790de2ffcdc3be5e3ef1499084f';
 
 /// #1294 — how a newly joining member starts, as the active workspace
-/// says. The product defaults (100 %, blocked) while nothing is
-/// configured, which is what the server applies too.
+/// says. While nothing is configured, what the server applies: the full
+/// plan where places are booked, no plan where they are not.
 
 @ProviderFor(newMemberDefaults)
 final newMemberDefaultsProvider = NewMemberDefaultsProvider._();
 
 /// #1294 — how a newly joining member starts, as the active workspace
-/// says. The product defaults (100 %, blocked) while nothing is
-/// configured, which is what the server applies too.
+/// says. While nothing is configured, what the server applies: the full
+/// plan where places are booked, no plan where they are not.
 
 final class NewMemberDefaultsProvider
     extends
@@ -176,8 +176,8 @@ final class NewMemberDefaultsProvider
         $FutureModifier<NewMemberDefaults>,
         $FutureProvider<NewMemberDefaults> {
   /// #1294 — how a newly joining member starts, as the active workspace
-  /// says. The product defaults (100 %, blocked) while nothing is
-  /// configured, which is what the server applies too.
+  /// says. While nothing is configured, what the server applies: the full
+  /// plan where places are booked, no plan where they are not.
   NewMemberDefaultsProvider._()
     : super(
         from: null,
@@ -204,7 +204,7 @@ final class NewMemberDefaultsProvider
   }
 }
 
-String _$newMemberDefaultsHash() => r'ca69daf6ac603005a39a35abc07cee26d32c0f91';
+String _$newMemberDefaultsHash() => r'32e7d2e1f91db98c03563e1cc9d4e0a19c9bf308';
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]
 /// while no workspace is selected or the keys are absent.
