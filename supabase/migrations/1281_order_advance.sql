@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (a new table, two new functions, and two keys more in the payment of an order, advance_minor and advances, which an app
---  of the last release does not read.)
+-- (a new table, two new functions, and three keys more in the payment of an order, advance_minor, advance_pending_minor and
+--  advances, which an app of the last release does not read. The confirmation of a payment asks for less than before.)
 --
 -- Money received before an order is invoiced is recorded from the order.
 --
@@ -13,7 +13,12 @@
 --   * The payments of one order never pass its total together (DKC18, the detail says what is left). One that awaits its
 --     confirmation counts; one refused, withdrawn, taken back or moved to another customer does not.
 --   * customer_order_payment says what is left of the confirmed ones: advance_minor in all, and advances, each payment with
---     what is left of it. The words of its state do not change, and nothing is applied to the invoice by itself.
+--     what is left of it. advance_pending_minor is what still awaits its confirmation. The words of its state do not
+--     change, and nothing is applied to the invoice by itself.
+--   * respond_to_event no longer waits for the subject's own yes on a payment when the subject has no login, as no customer
+--     has: nobody could ever give it. The business's validation rule decides alone, as it does for a payment matched to an
+--     invoice. A reservation, a service charge and the deletion of a usage record can go against the person and stay as
+--     they are.
 
 -- ── the link ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- audience: who issues and who reads the finances, as the orders; written only by record_order_payment_v1
@@ -85,9 +90,12 @@ returns jsonb language sql stable set search_path = public as $fn$
     jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0))
   || (select jsonb_build_object(
                'advance_minor', coalesce(sum(a.left_minor), 0),
+               -- one that counts and has no credit yet awaits its confirmation
+               'advance_pending_minor', coalesce(sum(a.counted_minor) filter (where a.payment_id is null), 0),
                'advances', coalesce(jsonb_agg(jsonb_build_object('payment_id', a.payment_id, 'left_minor', a.left_minor)
-                                              order by a.recorded_at, a.payment_id), '[]'::jsonb))
-        from public.customer_order_advances(o) a where a.left_minor > 0);
+                                              order by a.recorded_at, a.payment_id)
+                                    filter (where a.left_minor > 0), '[]'::jsonb))
+        from public.customer_order_advances(o) a);
 $fn$;
 revoke execute on function public.customer_order_payment(public.customer_orders) from public, anon, authenticated;
 
@@ -161,6 +169,33 @@ end;
 $fn$;
 revoke execute on function public.record_order_payment_v1(uuid, uuid, integer, text, date, text, uuid) from public, anon;
 grant execute on function public.record_order_payment_v1(uuid, uuid, integer, text, date, text, uuid) to authenticated;
+
+-- ── who confirms a payment ──────────────────────────────────────────────────────────────────────────────────────────
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.respond_to_event(uuid, boolean)'::regprocedure),
+    $o$    and v_event.actor_member_id <> v_event.subject_member_id;
+$o$,
+    $n$    and v_event.actor_member_id <> v_event.subject_member_id
+    -- nobody can say yes to a payment for a subject without a login: the business's rule then decides alone
+    and not (v_event.type = 'payment' and exists (
+      select 1 from public.members m where m.id = v_event.subject_member_id and m.user_id is null));
+$n$);
+  if v_def is null then raise exception '1281: the respond_to_event anchor is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end;
+$patch$;
 
 -- ── the workspace export carries the links (as the orders, under exportData) ────────────────────────────────────────
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)

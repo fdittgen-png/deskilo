@@ -54,11 +54,11 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 values (pg_temp.u(101), 'Payment subject', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
         '{"admin": ["viewFinances"], "member": ["makeReservations"]}'::jsonb);
 -- 1 the owner; 2 an admin; 3 a member with a login; 204 a member an admin runs, without one
-insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, origin, joined_at)
-values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', 'unknown', '2026-01-01'),
-       (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active', 'unknown', '2026-01-01'),
-       (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', 'unknown', '2026-01-01'),
-       (pg_temp.u(204), pg_temp.u(101), null, false, false, 'active', 'delegated', '2026-01-01');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
+       (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active', '2026-01-01'),
+       (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01'),
+       (pg_temp.u(204), pg_temp.u(101), null, false, false, 'active', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents) values (pg_temp.u(401), pg_temp.u(101), 'Coffee', 150);
 -- no rule of its own: one validation by any admin
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
