@@ -1,0 +1,96 @@
+{
+ "@@locale": "en",
+ "featureSessionRoomHireTitle": "Room hire",
+ "@featureSessionRoomHireTitle": {
+  "description": "name of the feature: a practitioner pays for a room"
+ },
+ "featureSessionRoomHireDesc": "A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.",
+ "@featureSessionRoomHireDesc": {
+  "description": "description of the feature: a practitioner pays for a room reserved for their own work"
+ },
+ "settingLabelSessionsRoomHireInvoicing": "Room hire: invoicing",
+ "@settingLabelSessionsRoomHireInvoicing": {
+  "description": "label of the setting sessions.room_hire_invoicing"
+ },
+ "settingHintSessionsRoomHireInvoicing": "When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.",
+ "@settingHintSessionsRoomHireInvoicing": {
+  "description": "hint of the setting sessions.room_hire_invoicing"
+ },
+ "settingLabelSessionsRoomHireLateShare": "Room hire: late cancellation",
+ "@settingLabelSessionsRoomHireLateShare": {
+  "description": "label of the setting sessions.room_hire_late_share"
+ },
+ "settingHintSessionsRoomHireLateShare": "The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. When you cancel, nothing is charged.",
+ "@settingHintSessionsRoomHireLateShare": {
+  "description": "hint of the setting sessions.room_hire_late_share"
+ },
+ "settingLabelSessionsRoomHireService": "Room hire: service on the invoice",
+ "@settingLabelSessionsRoomHireService": {
+  "description": "label of the setting sessions.room_hire_service"
+ },
+ "settingHintSessionsRoomHireService": "The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.",
+ "@settingHintSessionsRoomHireService": {
+  "description": "hint of the setting sessions.room_hire_service"
+ },
+ "settingChoiceSessionsRoomHireInvoicingReservation": "One invoice per reservation",
+ "@settingChoiceSessionsRoomHireInvoicingReservation": {
+  "description": "choice of sessions.room_hire_invoicing"
+ },
+ "settingChoiceSessionsRoomHireInvoicingMonth": "One invoice per month",
+ "@settingChoiceSessionsRoomHireInvoicingMonth": {
+  "description": "choice of sessions.room_hire_invoicing"
+ },
+ "settingServicePick": "Choose a service",
+ "@settingServicePick": {
+  "description": "a setting that names a service: the field to pick it"
+ },
+ "settingServiceNone": "No service chosen",
+ "@settingServiceNone": {
+  "description": "a setting that names a service: none is chosen"
+ },
+ "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
+ "@settingServiceGone": {
+  "description": "a setting that names a service: the one chosen is gone"
+ },
+ "refusalSessionRoomNoHirePrice": "No hire price is set for this room, ask the business",
+ "@refusalSessionRoomNoHirePrice": {
+  "description": "a room reservation refused: the room has no price"
+ },
+ "refusalSessionRoomNoBillingCustomer": "Link a billing customer first",
+ "@refusalSessionRoomNoBillingCustomer": {
+  "description": "a room reservation refused: nobody to invoice it to"
+ },
+ "refusalSessionRoomNoHireService": "The business has not chosen the service room hire is invoiced as",
+ "@refusalSessionRoomNoHireService": {
+  "description": "a room reservation refused: no service to invoice it as"
+ },
+ "refusalSessionRoomHireNotDue": "Nothing is owed for this reservation, or not yet",
+ "@refusalSessionRoomHireNotDue": {
+  "description": "invoicing a room reservation refused: nothing is owed"
+ },
+ "refusalSessionRoomCustomerUnknown": "This customer cannot be invoiced here",
+ "@refusalSessionRoomCustomerUnknown": {
+  "description": "linking a customer to a practitioner refused"
+ },
+ "rateCardFor": "Price for",
+ "@rateCardFor": {
+  "description": "rate card of a studio room: the field that says whose price it is"
+ },
+ "rateCardForEveryone": "Every practitioner",
+ "@rateCardForEveryone": {
+  "description": "rate card of a studio room: the price of everyone without one of their own"
+ },
+ "mcpConfirmRoomPrice": "Costs {price}",
+ "@mcpConfirmRoomPrice": {
+  "description": "a room an assistant asks to reserve: what it costs the person who confirms",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "refusalSessionRoomServiceUnknown": "This service is not on offer here",
+ "@refusalSessionRoomServiceUnknown": {
+  "description": "choosing the service room hire is invoiced as refused"
+ }
+}

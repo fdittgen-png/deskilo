@@ -1452,7 +1452,7 @@ admin on  /money/repartition-wizard -> /calendar
 admin on  /money/sales -> /invoices
 admin on  /money/service-categories -> /calendar
 admin on  /money/settlement -> (open)
-admin on  /money/space-rental -> /calendar
+admin on  /money/space-rental -> /money
 admin on  /money/status -> /money
 admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)

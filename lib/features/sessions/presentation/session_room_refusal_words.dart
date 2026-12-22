@@ -26,6 +26,12 @@ String sessionRoomRefusalWords(AppLocalizations l10n, String? details) {
     SessionRoomRefusalReason.cancelClosed => l10n.refusalSessionRoomReserveCancelClosed(r.number('hours')),
     SessionRoomRefusalReason.notLive => l10n.refusalSessionRoomReserveNotLive,
     SessionRoomRefusalReason.over => l10n.refusalSessionRoomReserveOver,
+    SessionRoomRefusalReason.noHirePrice => l10n.refusalSessionRoomNoHirePrice,
+    SessionRoomRefusalReason.noBillingCustomer => l10n.refusalSessionRoomNoBillingCustomer,
+    SessionRoomRefusalReason.noHireService => l10n.refusalSessionRoomNoHireService,
+    SessionRoomRefusalReason.serviceUnknown => l10n.refusalSessionRoomServiceUnknown,
+    SessionRoomRefusalReason.hireNotDue => l10n.refusalSessionRoomHireNotDue,
+    SessionRoomRefusalReason.customerUnknown => l10n.refusalSessionRoomCustomerUnknown,
     SessionRoomRefusalReason.shape ||
     SessionRoomRefusalReason.purpose ||
     SessionRoomRefusalReason.other => l10n.refusalSessionRoomReserveRefused,

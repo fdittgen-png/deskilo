@@ -80,6 +80,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.oneTimeCustomers => l10n.featureOneTimeCustomersDesc,
       WorkspaceFeature.sessionRequests => l10n.featureSessionRequestsDesc,
       WorkspaceFeature.sessionRoomReservations => l10n.featureSessionRoomReservationsDesc,
+      WorkspaceFeature.sessionRoomHire => l10n.featureSessionRoomHireDesc,
       WorkspaceFeature.mainActivitiesOrder => l10n.featureMainActivitiesOrderDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,

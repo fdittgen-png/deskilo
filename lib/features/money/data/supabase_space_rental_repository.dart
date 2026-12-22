@@ -36,7 +36,7 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRental
       table: 'price_rule_lines',
       build: () => _client
           .from('price_rule_lines')
-          .select('id, level_id, office_id, desk_id, seat_id, unit, from_units, to_units, mode, price_minor')
+          .select()
           .eq('workspace_id', workspaceId)
           .eq('active', true)
           .isFilter('product_id', null),
@@ -48,6 +48,7 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRental
             PriceRuleLine(
               id: r.string('id'),
               place: place,
+              practitionerId: r.stringOrNull('practitioner_id'),
               unit: unit,
               fromUnits: r.integer('from_units'),
               toUnits: r.intOrNull('to_units'),
@@ -72,7 +73,12 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRental
   }
 
   @override
-  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines) => _client.rpc<void>(
+  Future<void> setLines(
+    String workspaceId,
+    RentalPlace place,
+    List<PriceRuleLine> lines, {
+    String? practitionerId,
+  }) => _client.rpc<void>(
     'set_price_rule_lines_v1',
     params: {
       'p_workspace_id': workspaceId,
@@ -88,6 +94,8 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRental
             'price_minor': l.priceMinor,
           },
       ],
+      // left out for everyone, so a server without it still prices a place
+      'p_practitioner_id': ?practitionerId,
     },
   );
 
