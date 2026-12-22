@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/instance/national_channels.dart';
 import '../domain/einvoice_gateway.dart';
 import '../domain/einvoice_transmissions.dart';
 import '../domain/payment_provider.dart';
@@ -264,6 +265,11 @@ class SupabaseEInvoiceTransmissions implements EInvoiceTransmissions {
       params: {'p_workspace_id': workspaceId},
     );
   }
+
+  @override
+  Future<List<NationalChannelIssuer>> fetchNationalChannels(String workspaceId) async => NationalChannelIssuer.listFromJson(
+    await _client.rpc<Object?>('national_channel_state_v1', params: {'p_workspace_id': workspaceId}),
+  );
 
   @override
   Future<EInvoiceTestState> fetchEInvoiceTest(String workspaceId) async {

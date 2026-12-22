@@ -3000,6 +3000,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 
 **Conviene saber**
 
+- Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
@@ -3184,6 +3185,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
+**Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
+
 Un cliente también puede ser uno de sus proveedores. Si usted puede gestionar compras y clientes facturados, su ficha pregunta **¿Este cliente es también uno de sus proveedores?**: elija **Vincular a un proveedor** y después el proveedor; un proveedor con el nombre del cliente aparece primero. La ficha indica entonces **También proveedor** y lo que usted debe a ese proveedor, una línea por moneda; nunca se descuenta de lo que el cliente le debe. Elija la línea para abrir el proveedor y vuelva atrás para regresar al cliente. Solo quien puede abrir los proveedores ve algo de esto.
 
 ### Acceso por cuenta de un cliente facturado
@@ -3334,6 +3337,10 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Facturado.** Un pedido confirmado ofrece **Facturar este pedido**. Indique las fechas del servicio y de vencimiento y elija **Comprobar la factura**: la factura se calcula con sus propios ajustes fiscales y se compara con el total que el pedido fijó; si difiere (la fecha, los datos del cliente o los datos fiscales cambiaron), usted confirma que la ha revisado. **Emitir la factura** la emite una sola vez: volver a pedirlo, o que lo pida una segunda persona, da la misma factura, y una respuesta que no llegó se busca en el pedido antes de ofrecer cualquier otra cosa. La factura lleva la referencia del cliente y las **Condiciones de pago** que nombra el pedido; después el pedido queda facturado y abre su factura; ya no puede modificarse ni anularse. Un pedido con una modificación abierta se factura una vez confirmada o descartada la modificación. Cuando el pedido viene de un presupuesto, el presupuesto se factura con él, por la misma factura.
 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
+
+**Entregado por partes o entero.** La entrega parcial está permitida mientras no diga otra cosa. Impídala para toda la empresa en los ajustes, en **Entregar los pedidos por partes**, o elija **Entrega parcial** en un grupo de clientes, un cliente, un pedido o una de sus líneas: **Permitida**, **No permitida: entrega completa** o heredado. Vale lo más cercano: la línea antes que el pedido, el pedido antes que el cliente, el cliente antes que su grupo, el grupo antes que la empresa; una elección heredada dice de dónde viene, por ejemplo «Heredado: no permitida (grupo de clientes)». Cuando una línea no la permite, **Entregar** pone todo lo que queda de ella, bloquea la cantidad y dice por qué. Si solo es esa línea, puede dejarla para una entrega posterior; si es el propio pedido, todo lo pendiente sale junto, salvo las líneas que permiten partes. Lo que dicen el pedido y sus líneas queda fijado con la confirmación; lo que dicen el cliente, su grupo y la empresa se lee el día de la entrega. Los clientes y los grupos los ajusta quien gestiona los clientes de facturación.
+
+**Lo que queda.** La lista dice **Entregado en parte** o **Entregado** junto a cada pedido, y el filtro **Entregado en parte** muestra solo los pedidos que salieron en parte. **Pendiente de entrega**, encima de la lista, la convierte en una fila por línea de la que queda algo, primero el día deseado más próximo; toque una fila para abrir su pedido. En la Demo, Atelier Lumi, un cliente de un grupo, pidió seis tazas y recibió cuatro: quedan dos.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
 
@@ -4651,7 +4658,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 #### Socios comerciales
 
-**Proveedores** y **Clientes facturados**.
+**Proveedores**, **Clientes facturados** y **Grupos de clientes**.
 
 #### Organización
 
@@ -4934,7 +4941,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 **Pasos**
 
-1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y no ofrece **Las mías**. Las flechas cambian de día.
+1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y ofrece **Las mías** solo si guarda una sala. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
 4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
@@ -4952,6 +4959,33 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
+
+### Reservar una sala
+
+**Público:** Administrador/a · Propietario
+
+Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una clase, una cita ni una reserva.
+
+**Pasos**
+
+1. Abra **Lista de asistencia** o el **Planificador semanal**, vaya al día y toque **Reservar una sala**.
+2. Diga para qué es la sala: **Sesiones de la empresa** o **Clientes propios del profesional**. No hay nada elegido de antemano. Quien gestiona los servicios elige también al profesional, o **Limpieza o mantenimiento** para bloquear la sala sin nadie.
+3. Fije el día y las horas. Se muestran todas las salas: las libres se pueden elegir, las demás están en gris con el motivo (qué ocupa la sala y hasta cuándo, o una regla de la empresa).
+4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el **Planificador semanal** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
+5. Toque una reserva para abrirla. **Mover la reserva** le da otra sala, otro día u otra hora; **Cancelar la reserva** deja libre la sala.
+6. En una reserva para las sesiones de la empresa, quien planifica toca **Planificar una clase aquí**: el formulario se abre con la sala, el día, la hora y el profesional ya rellenos.
+
+**Conviene saber**
+
+- El derecho **Reservar salas** permite a un profesional reservar solo para sí mismo; necesita su propia ficha de profesional. Quien tiene **Gestionar servicios y paquetes** reserva para cualquiera y no está sujeto a las reglas siguientes.
+- Las horas, la antelación, la duración mínima y máxima, los clientes propios y la aprobación se fijan para la empresa y para cada sala (**Salas: aprobación** y los ajustes contiguos).
+- Una reserva pendiente de aprobación ya guarda su sala. Si la mueve quien gestiona los servicios, decide otra persona.
+- Quien solo puede ver la lista de asistencia lee que una sala está **Ocupada** y cuándo, nunca por quién ni para qué.
+- Una clase planificada en una reserva es un borrador hasta que toque **Publicar**: los clientes no ven nada antes. El planificador rechaza una clase en una sala que guarda otra persona.
+- Una reserva en la que ya hay personas inscritas no se mueve ni se cancela; se le indica cuántas son. Mueva o cancele antes esas sesiones.
+- Si se corta la conexión, toque de nuevo **Reservar**: la sala se reserva una sola vez.
+
+**Véase también:** [Lista de asistencia](help:user.sessions.roster) · [Horario](help:user.sessions.timetable)
 
 ### Solicitudes para unirse
 
@@ -7051,7 +7085,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 - El token se guarda en el servidor y no vuelve a mostrarse.
 - El archivo válido es una factura EN 16931. Si su país exige una plataforma, y cuál, es algo que debe confirmar con su gestor.
 - Enviar el archivo es el segundo de tres pasos: véase [Lo que emite la aplicación y lo que queda en manos de su gestor](help:user.invoicing.scope).
-- En Italia no se emite ninguna factura antes de que la plataforma nacional (el SdI) haya aceptado un documento del espacio. **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el espacio emite; unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba.
+- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica** de su página **Mis espacios**. Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
 
 **Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Identidad legal](help:user.money.legal.identity)
 

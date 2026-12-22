@@ -3000,6 +3000,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 **Da sapere**
 
+- Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
@@ -3184,6 +3185,8 @@ Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
+**Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
+
 Un cliente può essere anche uno dei suoi fornitori. Se lei può gestire acquisti e clienti fatturati, la sua scheda chiede **Questo cliente è anche uno dei suoi fornitori?**: scelga **Collega a un fornitore** e poi il fornitore; un fornitore con il nome del cliente compare per primo. La scheda indica allora **Anche fornitore** e ciò che lei deve a quel fornitore, una riga per valuta; non viene mai tolto da ciò che il cliente le deve. Scelga la riga per aprire il fornitore e torni indietro per ritrovare il cliente. Solo chi può aprire i fornitori vede tutto questo.
 
 ### Accesso con account per un cliente fatturato
@@ -3334,6 +3337,10 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Fatturato.** Un ordine confermato offre **Fatturare questo ordine**. Indichi le date della prestazione e di scadenza e scelga **Controllare la fattura**: la fattura è calcolata secondo le Sue impostazioni fiscali e confrontata con il totale che l'ordine ha fissato; se differisce (la data, i dati del cliente o i dati fiscali sono cambiati), Lei conferma di averla esaminata. **Emettere la fattura** la emette una sola volta: richiederlo, anche da parte di una seconda persona, dà la stessa fattura, e una risposta che non è tornata viene cercata nell'ordine prima di offrire qualsiasi altra cosa. La fattura riporta il riferimento del cliente e le **Condizioni di pagamento** indicate dall'ordine; poi l'ordine è fatturato e apre la sua fattura; non può più essere modificato né annullato. Un ordine con una modifica aperta viene fatturato quando la modifica è confermata o scartata. Quando l'ordine viene da un preventivo, il preventivo è fatturato con esso, con la stessa fattura.
 
 **Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
+
+**Consegnato in parte o per intero.** La consegna parziale è consentita finché non dite altro. Impeditela per tutta l'azienda nelle impostazioni, in **Consegnare gli ordini in più volte**, oppure scegliete **Consegna parziale** su un gruppo di clienti, un cliente, un ordine o una sua riga: **Consentita**, **Non consentita: consegna completa** o ereditato. Vale il livello più vicino: la riga prima dell'ordine, l'ordine prima del cliente, il cliente prima del suo gruppo, il gruppo prima dell'azienda; una scelta ereditata dice da dove viene, per esempio «Ereditato: non consentita (gruppo di clienti)». Quando una riga non la consente, **Consegnare** inserisce tutto ciò che ne resta, blocca la quantità e dice perché. Se è solo quella riga, potete lasciarla per una consegna successiva; se è l'ordine stesso, tutto ciò che resta parte insieme, tranne le righe che consentono parti. Ciò che dicono l'ordine e le sue righe è fissato con la conferma; ciò che dicono il cliente, il suo gruppo e l'azienda è letto il giorno della consegna. Clienti e gruppi li imposta chi gestisce i clienti di fatturazione.
+
+**Ciò che resta.** L'elenco dice **Consegnato in parte** o **Consegnato** accanto a ogni ordine, e il filtro **Consegnato in parte** mostra solo gli ordini partiti in parte. **Ancora da consegnare**, sopra l'elenco, lo trasforma in una voce per ogni riga di cui resta qualcosa, prima il giorno desiderato più vicino; toccate una voce per aprire il suo ordine. Nella Demo, Atelier Lumi, un cliente di un gruppo, ha ordinato sei tazze e ne ha ricevute quattro: ne restano due.
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
 
@@ -4651,7 +4658,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 #### Partner commerciali
 
-**Fornitori** e **Clienti fatturati**.
+**Fornitori**, **Clienti fatturati** e **Gruppi di clienti**.
 
 #### Organizzazione
 
@@ -4934,7 +4941,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 **Passaggi**
 
-1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e offre **Le mie** solo se tiene una sala. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
 4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.
@@ -4952,6 +4959,33 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
+
+### Prenotare una sala
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve una lezione, un appuntamento o una prenotazione.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** o la **Pianificazione settimanale**, vada al giorno e tocchi **Prenota una sala**.
+2. Dica a cosa serve la sala: **Sessioni dell’attività** o **Clienti propri del professionista**. Nulla è scelto al posto suo. Chi gestisce i servizi sceglie anche il professionista, oppure **Pulizia o manutenzione** per bloccare la sala senza nessuno.
+3. Imposti il giorno e gli orari. Sono elencate tutte le sale: quelle libere si possono scegliere, le altre sono in grigio con il motivo (che cosa occupa la sala e fino a quando, o una regola dell'attività).
+4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nella **Pianificazione settimanale** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
+5. Tocchi una prenotazione per aprirla. **Sposta la prenotazione** le dà un'altra sala, un altro giorno o un'altra ora; **Annulla la prenotazione** libera la sala.
+6. In una prenotazione per le sessioni dell'attività, chi pianifica tocca **Pianifica una lezione qui**: il modulo si apre con sala, giorno, ora e professionista già compilati.
+
+**Da sapere**
+
+- Il diritto **Prenotare sale** permette a un professionista di prenotare solo per sé; gli serve la propria scheda di professionista. Chi ha **Gestire servizi e pacchetti** prenota per chiunque e non è vincolato dalle regole seguenti.
+- Gli orari, l'anticipo, la durata minima e massima, i clienti propri e l'approvazione si impostano per l'attività e per ogni sala (**Sale: approvazione** e le impostazioni accanto).
+- Una prenotazione in attesa di approvazione tiene già la sua sala. Se la sposta chi gestisce i servizi, decide un'altra persona.
+- Chi può solo vedere l'elenco presenze legge che una sala è **Occupata** e quando, mai da chi né perché.
+- Una lezione pianificata in una prenotazione resta una bozza finché non tocca **Pubblica**: prima i clienti non vedono nulla. La pianificazione rifiuta una lezione in una sala tenuta da qualcun altro.
+- Una prenotazione in cui ci sono già persone iscritte non si sposta né si annulla; le viene detto quante sono. Sposti o annulli prima quelle sessioni.
+- Se la connessione cade, tocchi di nuovo **Prenota**: la sala viene prenotata una sola volta.
+
+**Vedi anche:** [Elenco presenze](help:user.sessions.roster) · [Orario](help:user.sessions.timetable)
 
 ### Richieste di partecipazione
 
@@ -7051,7 +7085,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Il token è conservato sul server e non viene mai più mostrato.
 - Il file valido è una fattura EN 16931. Se il Suo Paese richieda una piattaforma, e quale, lo confermi con il Suo commercialista.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
-- In Italia nessuna fattura viene emessa prima che la piattaforma nazionale (lo SdI) abbia accettato un documento dello spazio. **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, lo spazio emette; nuove credenziali o un'altra identità del venditore richiedono una nuova prova.
+- In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
 **Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
 

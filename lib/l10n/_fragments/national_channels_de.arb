@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "nationalChannelsTitle": "Nationale E-Rechnungskanäle",
+  "nationalChannelsIntro": "Wo das Gesetz jede Rechnung über eine nationale Plattform leitet, stellt ein Betrieb echte Rechnungen aus, sobald Sie seine Produktivzulassung erfassen. Ein von der Plattform angenommener Test öffnet die echte Ausstellung nicht.",
+  "nationalChannelsEmpty": "Kein Betrieb dieser Installation ist mit einem nationalen Kanal verbunden.",
+  "nationalChannelsAuthorised": "Produktivzulassung: erfasst. Echte Rechnungen werden ausgestellt.",
+  "nationalChannelsKeptOpen": "Produktivzulassung: fehlt. Rechnungen werden wie bisher ausgestellt, bis der Betreiber der Installation sie erfasst.",
+  "nationalChannelsChanged": "Produktivzulassung: nicht mehr gültig. Die Verbindung hat sich seit der Erfassung geändert; der Betreiber der Installation erfasst sie neu.",
+  "nationalChannelsWaiting": "Produktivzulassung: fehlt. Es wird keine echte Rechnung ausgestellt, bis der Betreiber der Installation sie erfasst.",
+  "nationalChannelsTested": "Test: von der Plattform angenommen.",
+  "nationalChannelsNotTested": "Test: mit den aktuellen Einstellungen noch keiner angenommen.",
+  "nationalChannelsEvidence": "Referenz {reference}, {day}",
+  "nationalChannelsRecord": "Zulassung erfassen",
+  "nationalChannelsFormIntro": "Für {name} ({taxNumbers}) und die aktuelle Verbindung. Eine neue Verbindung oder andere Steuernummern brauchen eine neue Erfassung.",
+  "nationalChannelsReference": "Referenz der Zulassung",
+  "nationalChannelsReferenceHelper": "Die Nummer oder das Aktenzeichen der Behörde. Nie ein Passwort oder ein Schlüssel.",
+  "nationalChannelsReferenceNeeded": "Geben Sie die Referenz ein.",
+  "nationalChannelsDay": "Tag der Zulassung",
+  "nationalChannelsDayNeeded": "Geben Sie den Tag ein, heute oder früher.",
+  "nationalChannelsNotSaved": "Die Zulassung wurde nicht erfasst.",
+  "nationalChannelsRefused": "Die Zulassung wurde nicht erfasst: Der Aussteller oder seine Verbindung hat sich geändert, oder die Referenz oder der Tag ist ungültig. Öffnen Sie die Liste erneut."
+}

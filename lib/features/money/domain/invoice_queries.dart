@@ -5,6 +5,10 @@ import 'billing_rules.dart';
 import 'command_receipt.dart';
 import 'reminder_evidence.dart';
 
+/// When a payment was received: the calendar day it states ([occurredOn], no
+/// instant, so no zone moves it), else the instant it was booked.
+typedef ReceiptDay = ({DateTime? occurredOn, DateTime createdAt});
+
 /// #2591 C1 — the read side of the invoice archive and the invoice
 /// lifecycle: the register, the preview, the readiness check, the matches,
 /// the instalments, the reminders. Nothing here writes, so a consumer that
@@ -26,6 +30,14 @@ abstract interface class InvoiceQueries {
   /// per junction row (#506, #3671): the candidates list offers only what is
   /// left of a payment.
   Future<List<(String, int)>> fetchConsumedPaymentIds(String workspaceId);
+
+  /// The day the money of account credit [creditLedgerId] was received: of
+  /// the payment whose match made it, followed back through any credit in
+  /// between. Null when no match made the credit.
+  Future<ReceiptDay?> creditReceiptDay({
+    required String workspaceId,
+    required String creditLedgerId,
+  });
 
   /// What [createInvoice] would issue for [period], without issuing
   /// (RPC `preview_invoice`, 0062).

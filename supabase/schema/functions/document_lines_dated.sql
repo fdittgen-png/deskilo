@@ -33,6 +33,14 @@ begin
     if v_day < p_from then
       v_bad := v_bad || ('line_' || v_idx || '_requested_on');
     end if;
+    -- the same for its policies: an app that does not know the key takes no stop away
+    if (jsonb_typeof(v_sent) = 'object' and v_sent ? 'policies') is not true then
+      v_line := v_line || coalesce((
+        select jsonb_build_object('policies', s -> 'policies')
+          from jsonb_array_elements(case when jsonb_typeof(p_stored) = 'array' then p_stored else '[]'::jsonb end) s
+         where jsonb_typeof(s) = 'object' and s ->> 'line_id' = v_line ->> 'line_id' and s ? 'policies'
+         limit 1), '{}'::jsonb);
+    end if;
     v_out := v_out || jsonb_build_array(case when v_day is null then v_line - 'requested_on'
                                              else v_line || jsonb_build_object('requested_on', v_day) end);
   end loop;

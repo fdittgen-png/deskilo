@@ -392,20 +392,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw StateError('a note is required');
     }
     if (resolution == MatchResolution.overCreditNote) {
-      _m.ledger.add(
-        LedgerEntry(
-          id: 'ledger-credit-${_m.ledger.length + 1}',
-          memberId: invoice.memberId,
-          kind: LedgerKind.credit,
-          category: LedgerCategory.adjustment,
-          amountCents: paidCents - dueCents,
-          description:
-              'Credit note ${invoice.number}'
-              '${trimmed.isEmpty ? '' : ' — $trimmed'}',
-          period: yearMonth(_m.clock().year, _m.clock().month),
-          createdAt: _m.clock(),
-        ),
-      );
+      _creditTheRest(invoice, paymentLedgerId, paidCents - dueCents, trimmed);
     }
     _m.usePayment(paymentLedgerId, paidCents);
     if (additional) {
@@ -432,6 +419,25 @@ class DemoInvoiceCommands implements InvoiceCommands {
       matchedAt: _m.clock(),
       byName: demoActorOf(_m),
       eventId: eventId,
+    );
+  }
+
+  /// The credit note of [cents], what [paymentId] paid above what [invoice] owed; it remembers both, as the server's
+  /// match row does.
+  void _creditTheRest(Invoice invoice, String paymentId, int cents, String note) {
+    final id = 'ledger-credit-${_m.ledger.length + 1}';
+    _m.creditsMade[id] = (paymentId: paymentId, invoiceId: invoice.id);
+    _m.ledger.add(
+      LedgerEntry(
+        id: id,
+        memberId: invoice.memberId,
+        kind: LedgerKind.credit,
+        category: LedgerCategory.adjustment,
+        amountCents: cents,
+        description: 'Credit note ${invoice.number}${note.isEmpty ? '' : ' — $note'}',
+        period: yearMonth(_m.clock().year, _m.clock().month),
+        createdAt: _m.clock(),
+      ),
     );
   }
 

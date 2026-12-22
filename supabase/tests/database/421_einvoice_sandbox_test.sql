@@ -79,7 +79,9 @@ select set_config('t.r2', pg_temp.test('h2')::text, false);
 select is(current_setting('t.r2')::jsonb ->> 'outcome', 'prepared', 'a refused test is sent again');
 select pg_temp.uploaded((current_setting('t.r2')::jsonb ->> 'id')::uuid);
 select is(pg_temp.verdict((current_setting('t.r2')::jsonb ->> 'id')::uuid, 'accepted'), 'true', 'the SdI accepts the test');
-select ok(not pg_temp.refused(), 'the accepted test opens the gate: the workspace issues');
+select ok(pg_temp.refused()
+          and (public.national_channel_states('00000000-0000-4000-8000-0000003883b1') #>> '{0,tested}')::boolean,
+          'the accepted test says ready to go live, and live issuing waits for the operator''s evidence');
 select is((select environment || '|' || (receipt ->> 'transmission_id') from public.national_channel_acceptances
             where workspace_id = '00000000-0000-4000-8000-0000003883b1'),
           'sandbox|' || (current_setting('t.r2')::jsonb ->> 'id'), 'as a sandbox acceptance of that test');

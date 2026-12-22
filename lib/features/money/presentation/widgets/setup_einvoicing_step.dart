@@ -7,8 +7,9 @@
 // e-invoicing platform screen, one tap away: they are secrets the server
 // never returns, and that screen is their one editor. Where the country
 // routes every invoice through its national channel, the guide sends the
-// sandbox test document that opens issuing (#3883, `EInvoiceTestCard`): no
-// invoice can be issued before the channel accepts one. Beside it, what the
+// sandbox test document (#3883, `EInvoiceTestCard`) and says what is still
+// missing (`NationalChannelStatus`): live issuing opens with the production
+// authorisation the installation's operator records. Beside it, what the
 // law asks in the space's country: the dated duties of the tax reference
 // data (`mandatesFor`), an unconfirmed date said to be unconfirmed, and a
 // country the server refuses to issue for said to be refused.
@@ -35,6 +36,7 @@ import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import 'e_invoice_sheet.dart';
 import 'einvoice_provider_section.dart';
 import 'einvoice_test_card.dart';
+import 'national_channel_status.dart';
 
 class SetupEInvoicingStep extends ConsumerWidget {
   const SetupEInvoicingStep({super.key, required this.countryCode});
@@ -235,6 +237,7 @@ class _Obligations extends ConsumerWidget {
             text: l10n.setupGrowEinvoicingChannel,
           ),
           const FormGap(),
+          const NationalChannelStatus(),
           const EInvoiceTestCard(),
         ],
       ],

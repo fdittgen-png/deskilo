@@ -30,6 +30,7 @@ void main() {
       );
       final entry = find.byKey(const ValueKey('my-spaces-diagnostics'));
       expect(entry, findsOneWidget);
+      expect(find.byKey(const ValueKey('my-spaces-national-channels')), findsOneWidget);
       await tester.ensureVisible(entry);
       await tester.tap(entry);
       await tester.pumpAndSettle();
@@ -43,5 +44,6 @@ void main() {
   testWidgets('anyone else does not', (tester) async {
     await _open(tester, const InstanceResponsibles());
     expect(find.byKey(const ValueKey('my-spaces-diagnostics')), findsNothing);
+    expect(find.byKey(const ValueKey('my-spaces-national-channels')), findsNothing);
   });
 }
