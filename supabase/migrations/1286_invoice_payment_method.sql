@@ -64,7 +64,7 @@ $o$,
        set service_date = p_service_date, due_on = p_due_on, revision = revision + 1,
            payment_term_profile_id = v_rev.payment_term_profile_id, payment_method = v_rev.header ->> 'payment_method'
 $n$);
-  if v_def is null then raise exception '1285: prepare_order_invoice_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1286: prepare_order_invoice_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the invoice copies it beside its due date: the signature is worked out before, over the facts it always covered
@@ -92,11 +92,11 @@ $o$,
      null, '', null, v_parties, v_vat_totals,
      'full', 7, 'standalone', p_draft.service_date, p_draft.due_on, p_draft.payment_method);
 $n$);
-  if v_def is null then raise exception '1285: standalone_invoice_issue_core anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1286: standalone_invoice_issue_core anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1285);
+select public.set_deskilo_schema_version(1286);
