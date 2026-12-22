@@ -173,14 +173,21 @@ periods to close, memberships about to end.
 
 ## The menu entry and the Overview
 
-- The menu entry **What needs you** carries no count. A count on the entry
-  would keep the list live on every page, and the list follows the open
-  business: every change to it (a setting saved, a member's role) would
-  read every source again wherever the person is, where today only the
-  Overview and the page read them. Measured on the desk walk, the
+- The menu entry **What needs you** carries the number of lines of work,
+  the number the page's summary says (a part that could not be read is not
+  counted). The count is its own source and does not keep the list live:
+  the list follows the open business, so a list kept on every page would
+  read every source again at each change of the business (a setting saved,
+  a member's role) wherever the person is. Measured on the desk walk, the
   availability page's keyboard walk, whose keys each save the business,
-  slowed with every key until the test guard stopped it. A count comes
-  back only with a read that does not follow every change of the business.
+  slowed with every key until the test guard stopped it. Instead the count
+  reads the list once for each business and lets it go, takes each new
+  answer of the list while the Overview or the page keeps it live, and
+  reads once more when a realtime change invalidates the list (a decision,
+  a posting, an invoice, a payment) or when the features or permissions
+  change. Between those it keeps its last value, so a save on another page
+  reads no source. A cold start reads no more than one that opens the
+  Overview.
 - The Overview's **Needs attention** shows the first five lines and
   **All (n)**, which opens the page. Without the decision surface there is
   no page, so there is no **All (n)**; the five lines still show.
