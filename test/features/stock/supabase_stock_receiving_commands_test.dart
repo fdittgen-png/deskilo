@@ -9,7 +9,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/features/stock/application/put_away_saved.dart';
+import 'package:deskilo/core/data/write_may_be_saved.dart';
 import 'package:deskilo/features/stock/data/supabase_stock_receiving_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
@@ -103,7 +103,7 @@ void main() {
     final h = _with(502, {'message': 'bad gateway'});
     await expectLater(
       h.commands.putAway(_ws, _receipt, const [PutAwayAllocation(lineNo: 1, quantity: '6', locationId: 'p-1')], 'req-1'),
-      throwsA(predicate<Object>(putAwayMayBeSaved)),
+      throwsA(predicate<Object>(writeMayBeSaved)),
     );
   });
   test('a put-away carries every part with its place, lot and cost; an unknown cost is sent as unknown, never as zero', () async {

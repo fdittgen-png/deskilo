@@ -7,6 +7,7 @@
 import '../../../core/trace/guarded.dart';
 import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
+import '../domain/put_away_homes.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_page.dart';
@@ -29,10 +30,11 @@ typedef StockMappingsRead = ({
 /// Where an item stands in its group: the groups to choose from, what it takes from its group, and its revision.
 typedef StockGroupRead = ({List<ItemGroup> groups, ItemEffective effective, int revision});
 
-/// The stock side of a put-away: the places, and per delivered line the item, its active variants and whether
+/// The stock side of a put-away: the places goods can be put at, where each line belongs, and per delivered line the item, its active variants and whether
 /// its pieces carry a tag each.
 typedef StockPutAwayRead = ({
   List<StockPlace> places,
+  PutAwayHomes homes,
   Map<int, StockItemConfig> items,
   Map<int, List<StockVariant>> variants,
   Set<int> perUnit,
@@ -135,7 +137,9 @@ class StockReads {
 
   /// [lines]: the delivered lines by number, with the service each names (null: a line of no item).
   Future<StockPutAwayRead> putAway(String workspaceId, Map<int, String?> lines) async {
-    final places = await _readQueries.places(workspaceId);
+    // the server's own places and the road between two sites are no place to put goods at: it refuses them
+    final places = [for (final p in await _config.places(workspaceId)) if (p.active && p.isAddressable) p]
+      ..sort((a, b) => a.code.compareTo(b.code));
     final items = <int, StockItemConfig>{};
     final variants = <int, List<StockVariant>>{};
     final perUnit = <int>{};
@@ -157,6 +161,31 @@ class StockReads {
       final unit = await _receiveUnit(workspaceId, id);
       if (unit != null) receive[lineNo] = unit;
     }
-    return (places: places, items: items, variants: variants, perUnit: perUnit, receive: receive);
+    return (
+      places: [for (final p in places) StockPlace(id: p.id, code: p.code, name: p.name)],
+      homes: await _homesOf(workspaceId, places, items),
+      items: items,
+      variants: variants,
+      perUnit: perUnit,
+      receive: receive,
+    );
+  }
+
+  /// Where the [items] belong, by line number: only one of [places], so a home that is no longer in use proposes nothing.
+  Future<PutAwayHomes> _homesOf(String workspaceId, List<StockPlaceConfig> places, Map<int, StockItemConfig> items) async {
+    final offered = {for (final p in places) p.id};
+    final homes = await _config.homes(workspaceId, {for (final i in items.values) i.itemId}.toList());
+    final receiving = [for (final p in places) if (p.receivesFromSuppliers) p.id];
+    return PutAwayHomes(
+      lines: {
+        for (final MapEntry(key: lineNo, value: item) in items.entries)
+          if (homes.items[item.itemId] case final home? when offered.contains(home)) lineNo: home,
+      },
+      variants: {
+        for (final MapEntry(key: id, value: home) in homes.variants.entries)
+          if (offered.contains(home)) id: home,
+      },
+      receiving: receiving.length == 1 ? receiving.single : null,
+    );
   }
 }

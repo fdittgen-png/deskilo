@@ -1,0 +1,297 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// "Record a delivery" of an order. The usual delivery is one press: everything arrived as ordered, today, and the goods
+// go into stock. "Something is different" opens the lines: how much of each arrived and how much was rejected, and why.
+// What is recorded is accepted, which is arrived less rejected, and rejected; the server moves the order.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/data/write_may_be_saved.dart';
+import '../../../../core/format/decimal_input.dart';
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../application/purchase_order_commands.dart';
+import '../../domain/purchase_match.dart';
+import '../../domain/purchase_order.dart';
+import '../../domain/purchase_order_receipt.dart';
+import '../../providers/purchase_order_providers.dart';
+import '../purchase_order_stock_seam.dart';
+import 'delivery_outcome_check.dart';
+import 'purchase_labels.dart';
+import 'purchase_order_receipt_line.dart';
+
+/// What a field that is not a quantity reads as: below zero, so its line is refused.
+final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
+
+/// Opens the form that records a delivery of [order]. The stock side is read first, so the form opens with the places,
+/// the variants and what each item asks for.
+Future<void> showPurchaseOrderReceiptForm(
+  BuildContext context,
+  WidgetRef ref, {
+  required String workspaceId,
+  required PurchaseOrder order,
+}) async {
+  final scope = ProviderScope.containerOf(context, listen: false);
+  final put = await ref
+      .read(purchaseOrderStockSeamProvider)
+      ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
+  if (!context.mounted) return;
+  final form = _ReceiptForm(
+    scope: scope,
+    l10n: context.l10n,
+    format: appFormatOf(context),
+    workspaceId: workspaceId,
+    order: order,
+    put: put,
+  );
+  await showAppFormSheet(
+    context,
+    AppFormSheet(
+      title: context.l10n.purchaseOrderReceiveTitle(purchaseOrderNumberText(context.l10n, order)),
+      submitLabel: context.l10n.purchaseOrderReceiveSubmit,
+      submitKey: const ValueKey('purchase-order-receive-confirm'),
+      onDispose: form.dispose,
+      validate: form.validate,
+      onSubmit: form.submit,
+      builder: form.build,
+    ),
+  );
+}
+
+/// The delivery being entered: its fields, what they come to, and how it is recorded.
+class _ReceiptForm {
+  _ReceiptForm({
+    required this.scope,
+    required this.l10n,
+    required this.format,
+    required this.workspaceId,
+    required this.order,
+    required this.put,
+  }) : lines = [
+         for (final l in order.lines)
+           if (l.remaining > ExactQuantity.zero) l,
+       ] {
+    final now = scope.read(clockProvider).now();
+    today = DateTime(now.year, now.month, now.day);
+    day = (date: today, problem: null);
+    fields = FormControllers({
+      // what is left, exactly, in the member's format; read back by the same exact seam
+      for (final l in lines) 'line-${l.lineNo}': format.quantity(l.remaining, grouped: false),
+    });
+    linesOpen = put?.opensLines ?? false;
+  }
+
+  /// The app's providers, not the page under the sheet, which may be built again while the sheet is open.
+  final ProviderContainer scope;
+  final AppLocalizations l10n;
+  final AppFormat format;
+  final String workspaceId;
+  final PurchaseOrder order;
+
+  /// The stock's part of the form; null where nothing is put into stock.
+  final ReceiptPutAway? put;
+
+  /// The lines something is still to come of.
+  final List<PurchaseOrderLine> lines;
+  late final DateTime today;
+  late final FormControllers fields;
+  late DateRead day;
+
+  /// Whether the lines are shown: from the start where one needs an entry, else once something is different.
+  late bool linesOpen;
+
+  /// One per form: a retry of the same delivery answers once.
+  final String requestId = newRequestId();
+
+  /// The answer of a delivery without put-away was lost: it may be saved, and the form offers to check.
+  bool _mayBeSaved = false;
+
+  /// Whether the delivery was last sent together with its put-away: a repeat of one that may be saved goes the same
+  /// way, under the same request id.
+  bool _together = false;
+
+  /// Lets go of the fields.
+  void dispose() {
+    fields.dispose();
+    put?.dispose();
+  }
+
+  /// The quantity typed at [key]: nothing for an empty field, below zero for one that is no exact quantity. A comma or
+  /// a point is the decimal mark, whatever the locale.
+  ExactQuantity _read(String key) => fields.text(key).trim().isEmpty
+      ? ExactQuantity.zero
+      : exactQuantityFromInput(fields.text(key), grouping: false).value ?? _notAQuantity;
+
+  /// What arrived of [l].
+  ExactQuantity _arrived(PurchaseOrderLine l) => _read('line-${l.lineNo}');
+
+  /// What of [l] was refused at the door.
+  ExactQuantity _rejected(PurchaseOrderLine l) => _read('rejected-${l.lineNo}');
+
+  /// What of [l] is accepted: arrived less rejected; below zero while one of the two cannot be read.
+  ExactQuantity _accepted(PurchaseOrderLine l) =>
+      _arrived(l).isNegative || _rejected(l).isNegative ? _notAQuantity : _arrived(l) - _rejected(l);
+
+  /// What [l] rejects with its reason; null when nothing is rejected.
+  ReceiptRejection? _rejectionOf(PurchaseOrderLine l) =>
+      _rejected(l).isZero ? null : ReceiptRejection(quantity: _rejected(l), reason: fields.text('reason-${l.lineNo}'));
+
+  /// The delivery as entered.
+  PurchaseOrderReceiptDraft _draft() => PurchaseOrderReceiptDraft(
+    order: order,
+    receivedOn: day.date ?? today,
+    note: fields.text('note'),
+    quantities: {for (final l in lines) l.lineNo: _accepted(l)},
+    rejected: {for (final l in lines) l.lineNo: ?_rejectionOf(l)},
+  );
+
+  /// What keeps the delivery from being recorded, field by field; a problem in a line opens the lines.
+  FieldErrors validate() {
+    final draft = _draft();
+    final dayProblem = day.problem;
+    final inLines = {
+      if (lines.isNotEmpty &&
+          draft.problemsOn(scope.read(clockProvider).now()).contains(PurchaseOrderReceiptProblem.nothing))
+        'line-${lines.first.lineNo}': l10n.purchaseOrderReceiveNothing,
+      for (final l in lines) ..._lineErrors(l),
+      ...?put?.validate(l10n, draft.quantities),
+    };
+    if (inLines.isNotEmpty) linesOpen = true;
+    return {
+      if (dayProblem != null)
+        'day': dateInputProblemText(l10n, dayProblem)
+      else if (day.date == null)
+        'day': l10n.dateFieldRequired,
+      ...inLines,
+    };
+  }
+
+  /// The first problem of [l]: more than what is left, more rejected than arrived, or no reason for what is rejected.
+  FieldErrors _lineErrors(PurchaseOrderLine l) {
+    final n = l.lineNo;
+    if (_arrived(l).isNegative || _arrived(l) > l.remaining) return {'line-$n': l10n.purchaseOrderReceiveTooMany};
+    if (_accepted(l).isNegative) return {'rejected-$n': l10n.purchaseOrderReceiveRejectedTooMany};
+    return {
+      if (l.problemOf(_accepted(l), _rejectionOf(l)) == ReceiptLineProblem.reason)
+        'reason-$n': l10n.purchaseOrderReceiveRejectionReasonNeeded,
+    };
+  }
+
+  /// Records the delivery: with its put-away when goods of it go into stock (both, or neither), else alone. Null when
+  /// done, else what to say.
+  Future<String?> submit() async {
+    final draft = _draft();
+    final put = this.put;
+    if (!_mayBeSaved && !(put?.mayBeSaved ?? false)) _together = put?.takes(draft.quantities) ?? false;
+    if (put != null && _together) return _recordWithPutAway(put, draft);
+    final problem = await guardSave(
+      domain: 'money',
+      message: 'purchase order receipt failed',
+      action: () async {
+        await scope.read(purchaseOrderCommandsProvider).recordReceipt(workspaceId, requestId, draft);
+      },
+      problem: (e) {
+        _mayBeSaved = writeMayBeSaved(e);
+        return _mayBeSaved ? l10n.stockPutAwayMayBeSaved : l10n.purchaseOrderRefused;
+      },
+    );
+    if (problem == null) put?.readAgain();
+    return problem;
+  }
+
+  /// Records [draft] and its put-away in one command; the lists are read again once it is done.
+  Future<String?> _recordWithPutAway(ReceiptPutAway put, PurchaseOrderReceiptDraft draft) async {
+    final problem = await put.record(
+      l10n,
+      workspaceId,
+      order,
+      ReceiptDelivery(
+        receivedOn: draft.receivedOn,
+        delivered: draft.quantities,
+        rejected: draft.rejected,
+        note: draft.note,
+        requestId: requestId,
+      ),
+    );
+    if (problem == null) {
+      scope
+        ..invalidate(purchaseOrdersProvider(workspaceId))
+        ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
+      put.readAgain();
+    }
+    return problem;
+  }
+
+  /// The form: what usually happens, the day, the stock's switch, and the lines once they are open.
+  List<Widget> build(BuildContext context, VoidCallback refresh) => [
+    if (!linesOpen)
+      Text(
+        put?.usual(l10n) ?? l10n.purchaseOrderReceiveUsual,
+        key: const ValueKey('purchase-order-receive-usual'),
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+    AppDateField(
+      key: const ValueKey('purchase-order-receive-day'),
+      fieldKey: 'day',
+      label: l10n.purchaseOrderReceivedOn,
+      value: day.date,
+      first: DateTime(2000),
+      last: today,
+      pickerHelpText: l10n.purchaseOrderReceivedOn,
+      isRequired: true,
+      onChanged: (read) => day = read,
+    ),
+    ...?put?.buildSwitch(context, refresh, linesOpen: linesOpen, locked: _mayBeSaved),
+    if (linesOpen)
+      ..._openLines(context, refresh)
+    else
+      Row(
+        children: [
+          Flexible(
+            child: TextButton(
+              key: const ValueKey('purchase-order-receive-different'),
+              onPressed: () {
+                linesOpen = true;
+                refresh();
+              },
+              child: Text(l10n.purchaseOrderReceiveDifferent),
+            ),
+          ),
+          HelpDot(l10n.purchaseOrderReceive, anchor: MoneyHelpAnchor.moneyPurchasesDelivery),
+        ],
+      ),
+    if (_mayBeSaved)
+      DeliveryOutcomeCheck(keyName: 'purchase-order-receive-check', workspaceId: workspaceId, order: order),
+  ];
+
+  /// Each line with what arrived, what was rejected and what the stock adds, then the note.
+  List<Widget> _openLines(BuildContext context, VoidCallback refresh) => [
+    for (final l in lines) ...[
+      PurchaseOrderReceiptLine(
+        line: l,
+        fields: fields,
+        accepted: () => _accepted(l),
+        rejects: () => _rejected(l) > ExactQuantity.zero,
+      ),
+      ...?put?.buildLine(context, l.lineNo, refresh),
+      const FormGap(),
+    ],
+    AppTextField(
+      key: const ValueKey('purchase-order-receive-note'),
+      controller: fields['note'],
+      fieldKey: 'note',
+      label: l10n.purchaseOrderReceiveNote,
+      maxLength: TextLimits.goodsReceiptNote,
+    ),
+  ];
+}

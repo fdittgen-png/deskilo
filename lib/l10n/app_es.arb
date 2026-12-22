@@ -20136,15 +20136,20 @@
   "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registrar una entrega",
-  "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
+  "purchaseOrderReceiveAccepted": "{accepted} aceptado",
+  "purchaseOrderReceiveArrived": "Llegado",
+  "purchaseOrderReceiveDifferent": "Algo es diferente",
   "purchaseOrderReceiveNote": "Nota (opcional)",
   "purchaseOrderReceiveNothing": "Indique lo que llegó de al menos una línea",
-  "purchaseOrderReceiveRejected": "{description}: rechazados",
-  "purchaseOrderReceiveRejectedIn": "{description}: rechazado, en {unit}",
+  "purchaseOrderReceiveOrdered": "{ordered} pedido, {left} por llegar",
+  "purchaseOrderReceiveRejected": "Rechazado",
+  "purchaseOrderReceiveRejectedTooMany": "Más rechazado que llegado",
   "purchaseOrderReceiveRejectionReason": "Motivo del rechazo",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indique por qué se rechazan estas mercancías",
+  "purchaseOrderReceiveSubmit": "Registrar la entrega",
   "purchaseOrderReceiveTitle": "Entrega de {reference}",
   "purchaseOrderReceiveTooMany": "Más de lo que queda de esta línea",
+  "purchaseOrderReceiveUsual": "Todo llegó como se pidió",
   "purchaseOrderReceivedOn": "Llegó el",
   "purchaseOrderRecipientFromContact": "Contacto de compras preferido: {name}",
   "@purchaseOrderRecipientFromContact": {
@@ -28066,21 +28071,33 @@
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayAlso": "Colocar también en existencias",
+  "stockPutAwayAlso": "Poner la mercancía en existencias",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayCheck": "Comprobar",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   },
-  "stockPutAwayCost": "Coste de estas mercancías",
+  "stockPutAwayCost": "Lo que cuesta la mercancía, sin IVA",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostEntered": "Un total que introduzco",
   "@stockPutAwayCostEntered": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayCostForeign": "El pedido está en {orderCurrency}: introduzca el total en {currency}.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayCostOrder": "El precio del pedido",
   "@stockPutAwayCostOrder": {
@@ -28102,6 +28119,10 @@
   "stockPutAwayCostUnknown": "Desconocido",
   "@stockPutAwayCostUnknown": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayDifferent": "Otro lugar, lote o coste",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
   },
   "stockPutAwayDone": "Colocado.",
   "@stockPutAwayDone": {
@@ -28131,6 +28152,10 @@
   "stockPutAwayNothing": "No queda nada por colocar.",
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayOwnPlaces": "Cada artículo a su lugar",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
   },
   "stockPutAwayPieceProblem": "Pieza {piece}: {problem}",
   "stockPutAwayPlace": "Ubicación",
@@ -28180,9 +28205,28 @@
       }
     }
   },
+  "stockPutAwayUsual": "Todo llegó como se pidió · {where, select, one{a {place}} own{cada artículo a su lugar} other{elija un lugar}} · {cost, select, order{al precio del pedido} other{coste desconocido}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "stockPutAwayVariant": "Variante",
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayWholePlace": "Lugar para toda la entrega",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
   },
   "stockQuantityPieces": "{count, plural, one{{quantity} pieza} other{{quantity} piezas}}",
   "stockQuantityWithUnit": "{quantity} {unit}",

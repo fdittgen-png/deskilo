@@ -177,6 +177,30 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
   }
 
   @override
+  Future<StockHomes> homes(String workspaceId, List<String> itemIds) async {
+    if (itemIds.isEmpty) return (items: const <String, String>{}, variants: const <String, String>{});
+    final items = await StockRpc(_client).rows('services', () => _client
+        .from(ServerTable.services)
+        .select('id, home_location_id')
+        .eq('workspace_id', workspaceId)
+        .inFilter('id', itemIds)
+        .order('id', ascending: true));
+    final variants = await StockRpc(_client).rows('item_variants', () => _client
+        .from('item_variants')
+        .select('id, home_location_id')
+        .eq('workspace_id', workspaceId)
+        .inFilter('item_id', itemIds)
+        .order('id', ascending: true));
+    return (items: _homesOf(items, 'services'), variants: _homesOf(variants, 'item_variants'));
+  }
+
+  /// The home place of each of [rows] that has one, by its id.
+  static Map<String, String> _homesOf(List<Object?> rows, String table) => {
+    for (final r in [for (final row in rows) JsonReader.of(row, context: table)])
+      if (r.stringOrNull('home_location_id') case final home?) r.string('id'): home,
+  };
+
+  @override
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async {
     final rows = await StockRpc(_client).rows('item_variants', () => _client
         .from('item_variants')

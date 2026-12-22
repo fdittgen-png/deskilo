@@ -441,6 +441,30 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay) · [Lieferantensalden](help:user.money.suppliers.balance)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Eine Lieferung erfassen
+
+**Zielgruppe:** Wer Einkäufe verwalten darf
+
+Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekommen ist, und sie im Lager haben.
+
+**Schritte**
+
+1. Öffnen Sie die gesendete Bestellung und tippen Sie auf **Wareneingang erfassen**.
+2. Kam alles wie bestellt, prüfen Sie den Tag unter **Angekommen am** und tippen Sie auf **Lieferung erfassen**. Das ist alles.
+3. Wenn nicht, tippen Sie auf **Etwas ist anders**. Jede Zeile zeigt, was bestellt wurde; geben Sie unter **Angekommen** ein, was kam, und unter **Abgelehnt**, was Sie davon abgelehnt haben, mit dem Grund.
+4. Für einen anderen Platz, eine Charge oder andere Kosten einer Zeile tippen Sie auf **Anderer Platz, andere Charge oder Kosten**.
+
+**Gut zu wissen**
+
+- Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
+- **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
+- **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
+- Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
+- Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
+
+**Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
 

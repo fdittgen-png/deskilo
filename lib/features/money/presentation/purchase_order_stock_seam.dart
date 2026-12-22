@@ -69,11 +69,24 @@ class ReceiptDelivery {
 
 /// The put-away that travels with a delivery being recorded.
 abstract interface class ReceiptPutAway {
-  /// The switch and, when it is on, the parts to put away.
-  List<Widget> buildAlso(BuildContext context, VoidCallback refresh);
+  /// The switch "goods into stock" and what belongs to the whole delivery; [linesOpen]: the lines stand open under it,
+  /// [locked]: the delivery may be saved already, so the choice can no longer be changed.
+  List<Widget> buildSwitch(BuildContext context, VoidCallback refresh, {required bool linesOpen, required bool locked});
 
-  /// Whether the delivery is recorded together with its put-away.
-  bool get also;
+  /// What the stock adds under the delivered line [lineNo].
+  List<Widget> buildLine(BuildContext context, int lineNo, VoidCallback refresh);
+
+  /// Whether a line needs an entry before it can be put away (a lot, an expiry), so the lines are open from the start.
+  bool get opensLines;
+
+  /// What the usual delivery does with the goods, for the sentence the form opens with; null: nothing goes into stock.
+  String? usual(AppLocalizations l10n);
+
+  /// Whether the last answer was lost, so the delivery and its put-away may be saved.
+  bool get mayBeSaved;
+
+  /// Whether a delivery that brings [delivered] is recorded together with its put-away.
+  bool takes(Map<int, ExactQuantity> delivered);
 
   /// What is wrong with the put-away against what the delivery brings.
   FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered);
