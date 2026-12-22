@@ -29,6 +29,9 @@ begin
    values ('FU 2440 ' || tag, cc, 'EUR', 'Europe/Paris', uo, '1 Synthetic Street', 'Capital', '1000',
            'vat_registered', cc || '123456789', 'REG-' || cc, '{"invoicing":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01');
   insert into public.members(workspace_id,user_id,subscription_pct,joined_at,customer_capacity)
    values (ws,um,1,'2026-01-01','consumer') returning id into mm;

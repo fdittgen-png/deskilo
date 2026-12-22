@@ -24,6 +24,9 @@ begin
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,street,city,postal_code,vat_regime,feature_flags)
    values ('Region 3649','FR','EUR','Europe/Paris',uo,'1 rue de la Région','Pézenas','34120','not_subject','{"invoicing":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01');
   update public.profiles set street = 'Via Roma 2', postal_code = '20121', city = 'Milano', country_code = 'IT', subdivision = 'MI'
    where id = up;
@@ -55,6 +58,9 @@ begin
   -- a second business, in another country, the configuration is applied to
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by)
    values ('Region 3649 Lugano','CH','CHF','Europe/Zurich',uo) returning id into other;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = other;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (other,uo,true,true,'2026-01-01');
   perform set_config('deskilo.r.other', other::text, false);
   perform set_config('deskilo.r.ws', ws::text, false);

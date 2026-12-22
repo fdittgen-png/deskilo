@@ -42,6 +42,9 @@ select pg_temp.seed();
 
 update public.workspaces set vat_regime='vat_registered',vat_id='FR12345678901'
  where id=current_setting('deskilo.pilot.ws')::uuid;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id=current_setting('deskilo.pilot.ws')::uuid;
 insert into public.vat_rates(workspace_id,label,percent,is_default)
  values (current_setting('deskilo.pilot.ws')::uuid,'Synthetic standard',20,true);
 update public.profiles set first_name='Synthetic',last_name='Buyer',country_code='FR',vat_id='FR12345678901',

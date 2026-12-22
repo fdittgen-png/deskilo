@@ -74,11 +74,17 @@ values (pg_temp.u(101), 'Refusals 4162', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(
         '{"admin": ["manageStock"]}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = pg_temp.u(101);
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                street, city, postal_code, address)
 values (pg_temp.u(102), 'Sales tax 4162', 'US', 'USD', 'America/New_York', pg_temp.u(5),
         '{"invoicing": true, "standaloneInvoicing": true, "salesTax": true}',
         '1 Main St', 'Albany', '12207', '1 Main St, Albany, NY 12207');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = pg_temp.u(102);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
        (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01'),

@@ -52,6 +52,9 @@ begin
    values ('Supply 2354','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120',
            'vat_registered','FR12345678901','{"invoicing":true,"vatManagement":true,"supplyClassification":true,"viesVerification":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01')
    returning id into om;
   insert into public.members(workspace_id,user_id,subscription_pct,joined_at,customer_capacity)

@@ -133,3 +133,42 @@ String siteAddressOf(Invoice invoice) {
     ),
   ].where((l) => l.isNotEmpty).join(', ');
 }
+
+/// What a business has stored about itself as a seller: the facts of its legal
+/// identity, for a form that asks some of them and writes the others back.
+typedef StoredSeller = ({
+  String workspaceId,
+  String country,
+
+  /// Whether somebody answered the question about VAT.
+  bool regimeAnswered,
+  String vatRegime,
+  String vatId,
+  String legalId,
+  String taxExemptionReason,
+  String street,
+  String postalCode,
+  String city,
+  String vatAccount,
+  Map<String, Object?> invoiceLegal,
+});
+
+/// The seller as [workspace] stores it. A business that never gave its address
+/// in parts has its old free text as the street, so a person completes it
+/// rather than types it again.
+StoredSeller storedSellerOf(Workspace workspace) => (
+  workspaceId: workspace.id,
+  country: workspace.countryCode,
+  regimeAnswered: workspace.vatRegimeConfirmedAt != null,
+  vatRegime: workspace.vatRegime,
+  vatId: workspace.vatId.trim(),
+  legalId: workspace.legalId.trim(),
+  taxExemptionReason: workspace.taxExemptionReason,
+  street: workspace.street.isEmpty && workspace.postalCode.isEmpty && workspace.city.isEmpty
+      ? workspace.addressOnPaper
+      : workspace.street,
+  postalCode: workspace.postalCode,
+  city: workspace.city,
+  vatAccount: workspace.vatAccount,
+  invoiceLegal: workspace.invoiceLegal,
+);

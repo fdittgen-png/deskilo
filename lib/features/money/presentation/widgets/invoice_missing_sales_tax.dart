@@ -27,6 +27,7 @@ String invoiceMissingLabel(AppLocalizations l10n, String key) =>
       InvoiceMissing.sellerSiteNeedsHouse ||
       InvoiceMissing.sellerSiteChanged ||
       InvoiceMissing.sellerAddress ||
+      InvoiceMissing.sellerRegimeUnconfirmed ||
       InvoiceMissing.sellerVatId ||
       InvoiceMissing.sellerCountryUnsupported ||
       InvoiceMissing.sellerTaxNumber ||
@@ -53,6 +54,7 @@ String _sellerMissingLabel(AppLocalizations l10n, InvoiceMissing missing) =>
       InvoiceMissing.sellerSiteChanged => l10n.invoiceMissingSellerSiteChanged,
       InvoiceMissing.sellerAddress => l10n.invoiceMissingSellerAddress,
       InvoiceMissing.sellerVatId => l10n.invoiceMissingSellerVatId,
+      InvoiceMissing.sellerRegimeUnconfirmed => l10n.invoiceMissingSellerRegime,
       InvoiceMissing.sellerCountryUnsupported => l10n.invoiceMissingSellerCountry,
       InvoiceMissing.sellerTaxNumber => l10n.invoiceMissingSellerTaxNumber,
       InvoiceMissing.sellerVatIdFormat => l10n.invoiceMissingSellerVatIdFormat,

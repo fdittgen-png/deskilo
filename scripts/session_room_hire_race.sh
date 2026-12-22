@@ -37,6 +37,8 @@ for ((i = 0; i < people; i++)); do users+=("$(uid)"); members+=("$(uid)"); teach
             '{\"invoicing\": true, \"standaloneInvoicing\": true, \"billingCustomers\": true, \"services\": true, \"sessions\": true,
               \"sessionRoomReservations\": true, \"sessionRoomHire\": true}', '{\"member\": [\"makeReservations\", \"reserveRooms\"]}',
             'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas');
+    -- its first invoice waits for no answer about VAT
+    update public.workspaces set vat_regime_confirmed_at = now() where id = '$ws';
     insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
     select '$ws', 'Normal 20 %', 20, 'S', true, true, '2000-01-01'
      where not exists (select 1 from public.vat_rates where workspace_id = '$ws' and is_default);

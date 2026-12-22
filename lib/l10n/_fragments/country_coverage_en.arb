@@ -36,32 +36,17 @@
       }
     }
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. It follows {module}, and its acceptance is recorded.",
+  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
   "coverageVatFilingCatalogueOnly": "VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.",
   "@coverageVatFilingCatalogueOnly": {

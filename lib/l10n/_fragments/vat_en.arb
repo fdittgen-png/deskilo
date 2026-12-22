@@ -8,6 +8,15 @@
   "@vatIntro": {
     "description": "Explains that prices are VAT-inclusive and the tax is extracted"
   },
+  "vatRateRowName": "VAT rate {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRegimeHint": "This workspace is not declared VAT-registered, so invoices show no VAT. Change that under Legal identity.",
   "@vatRegimeHint": {
     "description": "Shown when the workspace regime is not VAT-registered"

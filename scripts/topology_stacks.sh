@@ -219,6 +219,8 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
                                street, city, postal_code, vat_regime, vat_id, feature_flags)
 values ('$PWS', 'Preview 2585', 'FR', 'EUR', 'Europe/Paris', '$2', '1 rue du Pilote', 'Pezenas',
         '34120', 'vat_registered', 'FR12345678901', '{"invoicing":true,"numberSequences":true}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = '$PWS';
 insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at)
 values ('$PWS', '$2', true, true, '2026-01-01');
 insert into public.members (id, workspace_id, user_id, subscription_pct, joined_at, customer_capacity)

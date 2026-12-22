@@ -3281,6 +3281,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
 - Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
+- Quand il manque l'adresse, la réponse sur la TVA ou un numéro de votre entreprise, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Rien d'autre n'est demandé ; touchez **Enregistrer** et vous revenez à la facture.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
 
@@ -6812,15 +6813,15 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 **Étapes**
 
 1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity).
-2. Dans **Régime de TVA**, choisissez **Hors du champ de la TVA**, **Exonéré de TVA (franchise en base)** ou **Assujetti à la TVA (facture la TVA)**.
+2. Sous **Facturez-vous la TVA ?**, choisissez **Notre activité est hors du champ de la TVA (association, organisme public)**, **Nous sommes sous le seuil des petites entreprises (franchise en base)** ou **Nous facturons la TVA**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Hors du champ de la TVA : aucun numéro de TVA n'est imprimé ; c'est le numéro d'immatriculation qui vous identifie.
-- Exonéré ou assujetti : votre numéro de TVA est demandé.
+- Sous le seuil des petites entreprises : votre numéro de TVA si vous en avez un, sinon votre numéro d'immatriculation. Si vous facturez la TVA, votre numéro de TVA est demandé.
 - Choisir le régime est une décision fiscale, pas un réglage logiciel. Confirmez-le avec votre comptable avant d'émettre des factures.
-- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, sous le régime d'assujetti à la TVA ou hors champ. Les factures sous le régime d'exonération sont émises hors de l'app avec votre comptable.
+- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, quelle que soit votre réponse parmi les trois.
 
 **Voir aussi:** [Numéro de TVA](help:user.money.vat.number) · [Numéro d'immatriculation](help:user.money.legal.legal-id)
 
@@ -10114,7 +10115,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 |---|---|---|
 | 1. Pas d'argent | L'espace est gratuit, ou les membres sont des amis qui se partagent le loyer en dehors de l'app | Vous laissez désactivées les fonctions financières. Les membres réservent ; personne n'est facturé. |
 | 2. Relevés et paiements, factures à l'extérieur | Vous avez déjà un expert-comptable ou un outil de facturation, ou vous travaillez dans un pays pour lequel DesKilo ne peut pas émettre de factures | Les membres ont un relevé mensuel, vous enregistrez les paiements reçus, et vous exportez les chiffres pour votre expert-comptable. Les factures légales sont produites ailleurs. |
-| 3. Factures émises par DesKilo | Vous êtes en France ou en Allemagne, et vous êtes soit assujetti à la TVA, soit hors champ de la TVA (une association, par exemple) | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
+| 3. Factures émises par DesKilo | Vous êtes en France ou en Allemagne, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
 
 **Étapes**
 
@@ -10125,8 +10126,8 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 **Bon à savoir**
 
 - L'émission de factures dans l'app existe aujourd'hui pour un espace situé en **France** ou en **Allemagne**. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles.
-- Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation, exportations et factures exonérées de TVA doivent être examinées et émises hors de l'app, avec votre expert-comptable.
-- Un vendeur en franchise en base de TVA (Kleinunternehmer en Allemagne) ne peut pas émettre de factures dans l'app : le serveur refuse la catégorie de TVA exonérée. Restez sur la voie 2 et émettez ces factures ailleurs.
+- Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.
+- Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.
 - Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.
 - Vous pouvez rester sur la voie 2 pour toujours. Beaucoup d'associations le font.
 
@@ -10264,7 +10265,7 @@ Vous dites à DesKilo qui vend, pour que chaque facture vous désigne correcteme
 L'écran est [Identité légale et facturation électronique](app:/legal-identity). Préparez :
 
 - votre type d'organisation : une entreprise, ou une association à but non lucratif ;
-- votre régime de TVA : hors champ de la TVA, exonéré de TVA (franchise en base), ou assujetti à la TVA. L'app ne peut émettre des factures que pour le premier et le dernier ; avec la franchise en base, l'écran enregistre votre statut mais les factures doivent être émises ailleurs (voie 2) ;
+- votre réponse à **Facturez-vous la TVA ?** : **Notre activité est hors du champ de la TVA (association, organisme public)**, **Nous sommes sous le seuil des petites entreprises (franchise en base)** ou **Nous facturons la TVA**. DesKilo émet des factures dans les trois cas ;
 - votre numéro d'immatriculation (SIREN ou SIRET en France), et votre numéro de TVA si vous en avez un ;
 - votre adresse postale, telle qu'elle figure sur votre immatriculation ;
 - la raison pour laquelle aucune TVA n'est facturée, si vous n'en facturez pas.
@@ -10273,7 +10274,7 @@ L'écran est [Identité légale et facturation électronique](app:/legal-identit
 
 **Étapes**
 
-1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity) et avancez depuis le haut : d'abord le **Régime de TVA**, puis les identifiants, l'adresse et les **Mentions de facturation**.
+1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity) et avancez depuis le haut : d'abord la réponse à **Facturez-vous la TVA ?**, puis les identifiants, l'adresse et les **Mentions de facturation**.
 2. Renseignez les conditions de paiement, les mentions de retard de paiement et les autres mentions que votre pays exige (voir [Votre identité légale](help:user.money.legal.identity)).
 3. Touchez **Enregistrer**, puis relisez une fois le modèle de facture avec votre expert-comptable (voir [Le modèle PDF de facture](help:user.money.reports.invoice-template)).
 
@@ -10293,6 +10294,10 @@ L'écran est [Identité légale et facturation électronique](app:/legal-identit
 - Les factures déjà émises gardent l'identité avec laquelle elles ont été signées ; une modification s'applique aux suivantes.
 - Seul un propriétaire ou un copropriétaire actif peut ouvrir cet écran, et la fonction **Factures** doit être activée.
 - Un espace créé à partir d'un modèle ne reprend pas votre identité : saisissez-la de nouveau. Un déploiement entre les deux côtés d'une paire, lui, la reprend.
+- Vous pouvez changer de réponse plus tard : votre numéro de TVA et votre numéro d'immatriculation sont tous deux conservés.
+- Si l'entreprise n'a encore aucun taux de TVA, enregistrer la réponse ajoute les taux habituels de votre pays, même si vous ne facturez pas la TVA : vous achetez quand même avec TVA.
+- La première facture attend que la question ait sa réponse. Quand il manque une de vos informations à une facture, à un mois ou à un devis, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Seul ce qui manque est demandé : l'adresse, la réponse sur la TVA ou un numéro. Touchez **Enregistrer** et vous revenez à votre document.
+- La personne qui ne peut pas modifier les réglages de l'entreprise lit ce qui manque et qui peut le saisir.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [La plateforme de facturation électronique](help:user.money.einvoice.overview) · [Type d'organisation](help:user.money.legal.seller-kind)
 

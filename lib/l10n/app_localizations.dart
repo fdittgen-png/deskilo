@@ -17047,23 +17047,23 @@ abstract class AppLocalizations {
   /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
   String coverageVatFilingNotApplicable(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: qualified. It follows {module}, and its acceptance is recorded.'**
-  String coverageVatFilingQualified(String module);
+  /// **'VAT return file: qualified. Its acceptance by the authority is recorded.'**
+  String get coverageVatFilingQualified;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.'**
-  String coverageVatFilingStale(String module);
+  /// **'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.'**
+  String get coverageVatFilingStale;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
-  String coverageVatFilingTestOnly(String module);
+  /// **'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  String get coverageVatFilingTestOnly;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
   ///
@@ -36323,10 +36323,10 @@ abstract class AppLocalizations {
   /// **'the post code of the workspace address'**
   String get invoiceGapMissingSellerPostalCode;
 
-  /// Gap: BR-E-02 — exempt seller without a VAT identifier
+  /// Gap: BR-S-02 — a seller that charges VAT without its VAT number
   ///
   /// In en, this message translates to:
-  /// **'The VAT number is missing — an exempt seller must state one.'**
+  /// **'The VAT number is missing — a business that charges VAT must state it.'**
   String get invoiceGapMissingVatId;
 
   /// Gap: BR-16 — an invoice needs at least one line
@@ -36964,6 +36964,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The business\'s QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)'**
   String get invoiceMissingSellerQstNumber;
+
+  /// The question about VAT on the legal identity form: invoiceMissingSellerRegime
+  ///
+  /// In en, this message translates to:
+  /// **'How the business stands towards VAT: one of three answers to choose'**
+  String get invoiceMissingSellerRegime;
 
   /// #4105 a missing essential: the seller's region, which the country's invoices require
   ///
@@ -41855,7 +41861,7 @@ abstract class AppLocalizations {
   /// #919 association regime: legalIdentityAssociationRegime
   ///
   /// In en, this message translates to:
-  /// **'A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.'**
+  /// **'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.'**
   String get legalIdentityAssociationRegime;
 
   /// City field label
@@ -41882,41 +41888,23 @@ abstract class AppLocalizations {
   /// **'Company registration number'**
   String get legalIdentityLegalId;
 
+  /// The question about VAT on the legal identity form: legalIdentityLegalIdNamed
+  ///
+  /// In en, this message translates to:
+  /// **'Company registration number ({name})'**
+  String legalIdentityLegalIdNamed(String name);
+
   /// Post code field label
   ///
   /// In en, this message translates to:
   /// **'Post code'**
   String get legalIdentityPostalCode;
 
-  /// VAT regime dropdown label
-  ///
-  /// In en, this message translates to:
-  /// **'VAT regime'**
-  String get legalIdentityRegime;
-
-  /// VAT regime option: category E
-  ///
-  /// In en, this message translates to:
-  /// **'VAT-exempt (small-business scheme)'**
-  String get legalIdentityRegimeExempt;
-
-  /// Explains that the regime drives which id is required
-  ///
-  /// In en, this message translates to:
-  /// **'The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.'**
-  String get legalIdentityRegimeHint;
-
   /// VAT regime option: category O
   ///
   /// In en, this message translates to:
   /// **'Outside the scope of VAT'**
   String get legalIdentityRegimeNotSubject;
-
-  /// VAT regime option: charges VAT
-  ///
-  /// In en, this message translates to:
-  /// **'VAT-registered (charges VAT)'**
-  String get legalIdentityRegimeVatRegistered;
 
   /// Snackbar after saving the legal identity
   ///
@@ -67108,6 +67096,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the three answers.'**
+  String get sellerFactsAnswerRequired;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsEnter
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it now'**
+  String get sellerFactsEnter;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Only what is still missing is asked. Save it, and you are back in your document.'**
+  String get sellerFactsIntro;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsOwner
+  ///
+  /// In en, this message translates to:
+  /// **'An owner, or another person who may change the settings of the business, can enter this.'**
+  String get sellerFactsOwner;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty if your organisation has no number.'**
+  String get sellerFactsRegistrationIfAny;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Your invoices must state this.'**
+  String get sellerFactsRequired;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What your invoices must state'**
+  String get sellerFactsTitle;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a VAT number: check its letters and digits.'**
+  String get sellerFactsVatIdFormat;
 
   /// Title of the series result dialog
   ///
@@ -93077,6 +93113,42 @@ abstract class AppLocalizations {
   /// **'Tax'**
   String get vatAnnualSummaryTax;
 
+  /// The question about VAT on the legal identity form: vatAnswerCharges
+  ///
+  /// In en, this message translates to:
+  /// **'We charge VAT'**
+  String get vatAnswerCharges;
+
+  /// The question about VAT on the legal identity form: vatAnswerOtherText
+  ///
+  /// In en, this message translates to:
+  /// **'Use another text'**
+  String get vatAnswerOtherText;
+
+  /// The question about VAT on the legal identity form: vatAnswerOutside
+  ///
+  /// In en, this message translates to:
+  /// **'Our activity is outside VAT (association, public body)'**
+  String get vatAnswerOutside;
+
+  /// The question about VAT on the legal identity form: vatAnswerPrints
+  ///
+  /// In en, this message translates to:
+  /// **'Without VAT, your invoices print: {text}'**
+  String vatAnswerPrints(String text);
+
+  /// The question about VAT on the legal identity form: vatAnswerQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Do you charge VAT?'**
+  String get vatAnswerQuestion;
+
+  /// The question about VAT on the legal identity form: vatAnswerSmall
+  ///
+  /// In en, this message translates to:
+  /// **'We are below the limit for small businesses'**
+  String get vatAnswerSmall;
+
   /// #985 VAT versions and counterparty: vatChangeByLaw
   ///
   /// In en, this message translates to:
@@ -93796,6 +93868,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get vatRateRemoveTooltip;
+
+  /// VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate {name}'**
+  String vatRateRowName(String name);
 
   /// Tile leading to the VAT rate editor
   ///

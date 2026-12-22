@@ -14850,32 +14850,17 @@
       }
     }
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. It follows {module}, and its acceptance is recorded.",
+  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
   "@coverageVatFilingQualified": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
   "@coverageVatFilingStale": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
   "@coverageVatFilingTestOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
   "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
   "@coverageVatFilingUnavailable": {
@@ -30729,9 +30714,9 @@
   "@invoiceGapMissingSellerPostalCode": {
     "description": "Gap: seller post code (national CIUS / Peppol)"
   },
-  "invoiceGapMissingVatId": "The VAT number is missing — an exempt seller must state one.",
+  "invoiceGapMissingVatId": "The VAT number is missing — a business that charges VAT must state it.",
   "@invoiceGapMissingVatId": {
-    "description": "Gap: BR-E-02 — exempt seller without a VAT identifier"
+    "description": "Gap: BR-S-02 — a seller that charges VAT without its VAT number"
   },
   "invoiceGapNoChargeLines": "This invoice has no charge line — its month was fully covered by payments, so there is no invoice to send.",
   "@invoiceGapNoChargeLines": {
@@ -31242,6 +31227,10 @@
   "invoiceMissingSellerQstNumber": "The business's QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)",
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
+  },
+  "invoiceMissingSellerRegime": "How the business stands towards VAT: one of three answers to choose",
+  "@invoiceMissingSellerRegime": {
+    "description": "The question about VAT on the legal identity form: invoiceMissingSellerRegime"
   },
   "invoiceMissingSellerRegion": "The region of the business's address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”",
   "@invoiceMissingSellerRegion": {
@@ -35703,7 +35692,7 @@
   "@ledgerCategorySubscription": {
     "description": "Ledger entry category"
   },
-  "legalIdentityAssociationRegime": "A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.",
+  "legalIdentityAssociationRegime": "A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -35723,29 +35712,22 @@
   "@legalIdentityLegalId": {
     "description": "Company registration number field label"
   },
+  "legalIdentityLegalIdNamed": "Company registration number ({name})",
+  "@legalIdentityLegalIdNamed": {
+    "description": "The question about VAT on the legal identity form: legalIdentityLegalIdNamed",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "legalIdentityPostalCode": "Post code",
   "@legalIdentityPostalCode": {
     "description": "Post code field label"
   },
-  "legalIdentityRegime": "VAT regime",
-  "@legalIdentityRegime": {
-    "description": "VAT regime dropdown label"
-  },
-  "legalIdentityRegimeExempt": "VAT-exempt (small-business scheme)",
-  "@legalIdentityRegimeExempt": {
-    "description": "VAT regime option: category E"
-  },
-  "legalIdentityRegimeHint": "The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.",
-  "@legalIdentityRegimeHint": {
-    "description": "Explains that the regime drives which id is required"
-  },
   "legalIdentityRegimeNotSubject": "Outside the scope of VAT",
   "@legalIdentityRegimeNotSubject": {
     "description": "VAT regime option: category O"
-  },
-  "legalIdentityRegimeVatRegistered": "VAT-registered (charges VAT)",
-  "@legalIdentityRegimeVatRegistered": {
-    "description": "VAT regime option: charges VAT"
   },
   "legalIdentitySaved": "Legal identity saved.",
   "@legalIdentitySaved": {
@@ -56223,6 +56205,38 @@
         "type": "String"
       }
     }
+  },
+  "sellerFactsAnswerRequired": "Choose one of the three answers.",
+  "@sellerFactsAnswerRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired"
+  },
+  "sellerFactsEnter": "Enter it now",
+  "@sellerFactsEnter": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsEnter"
+  },
+  "sellerFactsIntro": "Only what is still missing is asked. Save it, and you are back in your document.",
+  "@sellerFactsIntro": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsIntro"
+  },
+  "sellerFactsOwner": "An owner, or another person who may change the settings of the business, can enter this.",
+  "@sellerFactsOwner": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsOwner"
+  },
+  "sellerFactsRegistrationIfAny": "Leave it empty if your organisation has no number.",
+  "@sellerFactsRegistrationIfAny": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny"
+  },
+  "sellerFactsRequired": "Your invoices must state this.",
+  "@sellerFactsRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRequired"
+  },
+  "sellerFactsTitle": "What your invoices must state",
+  "@sellerFactsTitle": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsTitle"
+  },
+  "sellerFactsVatIdFormat": "This does not look like a VAT number: check its letters and digits.",
+  "@sellerFactsVatIdFormat": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat"
   },
   "seriesBookedCount": "{count, plural, one{1 booking created} other{{count} bookings created}}",
   "@seriesBookedCount": {
@@ -77368,6 +77382,35 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerCharges": "We charge VAT",
+  "@vatAnswerCharges": {
+    "description": "The question about VAT on the legal identity form: vatAnswerCharges"
+  },
+  "vatAnswerOtherText": "Use another text",
+  "@vatAnswerOtherText": {
+    "description": "The question about VAT on the legal identity form: vatAnswerOtherText"
+  },
+  "vatAnswerOutside": "Our activity is outside VAT (association, public body)",
+  "@vatAnswerOutside": {
+    "description": "The question about VAT on the legal identity form: vatAnswerOutside"
+  },
+  "vatAnswerPrints": "Without VAT, your invoices print: {text}",
+  "@vatAnswerPrints": {
+    "description": "The question about VAT on the legal identity form: vatAnswerPrints",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "vatAnswerQuestion": "Do you charge VAT?",
+  "@vatAnswerQuestion": {
+    "description": "The question about VAT on the legal identity form: vatAnswerQuestion"
+  },
+  "vatAnswerSmall": "We are below the limit for small businesses",
+  "@vatAnswerSmall": {
+    "description": "The question about VAT on the legal identity form: vatAnswerSmall"
+  },
   "vatChangeByLaw": "Change by law",
   "@vatChangeByLaw": {
     "description": "#985 VAT versions and counterparty: vatChangeByLaw"
@@ -77901,6 +77944,15 @@
   "vatRateRemoveTooltip": "Remove",
   "@vatRateRemoveTooltip": {
     "description": "Tooltip of the remove-rate button"
+  },
+  "vatRateRowName": "VAT rate {name}",
+  "@vatRateRowName": {
+    "description": "VAT rates page: the name of one rate's row for a screen reader; the placeholder is the rate's own name, or its number in the list while it has none",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "vatRatesTile": "VAT rates",
   "@vatRatesTile": {

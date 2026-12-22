@@ -6,6 +6,8 @@
 // original. The draft is kept across a resize, a refusal and an unknown
 // answer; an issue is sent once under its request id and a lost answer is
 // looked up, never resent blindly. Nothing here computes an amount.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,6 +40,7 @@ import '../../providers/payment_term_profile_providers.dart'
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
+import '../widgets/seller_facts_way.dart';
 import 'document_composer.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
@@ -264,7 +267,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
             const LoadingView()
           else
             _composer(context, workspaceId, locked),
-          ..._status(context),
+          ..._status(context, workspaceId),
           const FormGap(),
           _actions(context, workspaceId, locked),
         ],
@@ -327,9 +330,13 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   }
 
   /// The banner (unknown answer, or what is missing) and the checked invoice.
-  List<Widget> _status(BuildContext context) {
+  List<Widget> _status(BuildContext context, String workspaceId) {
     final l = context.l10n;
     final preview = _attempt.document;
+    // Once the business's facts are entered, the same draft is checked again.
+    final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
+      if (mounted) unawaited(_check(workspaceId));
+    });
     return [
       const FormGap(),
       if (_attempt.isUnknown)
@@ -344,9 +351,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         InlineBanner(
           key: const ValueKey('standalone-missing'),
           icon: Icons.error_outline,
-          text: _attempt.missing.isEmpty
-              ? l.standaloneInvoiceRefused
-              : standaloneMissingSentence(l, _attempt.missing),
+          text: [
+            if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
+            ?way.note,
+          ].join('\n'),
+          actionLabel: way.label,
+          onAction: way.open,
         ),
       if (preview != null && preview.ready) PreviewedDocumentCard(key: const ValueKey('standalone-preview'), preview: preview),
     ];

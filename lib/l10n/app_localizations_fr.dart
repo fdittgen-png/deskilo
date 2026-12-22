@@ -11373,19 +11373,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'Fichier de déclaration de TVA : qualifié. Il suit $module, et son acceptation est enregistrée.';
-  }
+  String get coverageVatFilingQualified =>
+      'Fichier de déclaration de TVA : qualifié. Son acceptation par l\'administration est enregistrée.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus à $module. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingStale =>
+      'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus au fichier écrit ici. Vérifiez le fichier avant de le déposer.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'Fichier de déclaration de TVA : en test seulement. Il suit $module ; il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'Fichier de déclaration de TVA : en test seulement. Il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -23583,7 +23580,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Le numéro de TVA manque — un vendeur exonéré doit l\'indiquer.';
+      'Le numéro de TVA manque — une entreprise qui facture la TVA doit l\'indiquer.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23997,6 +23994,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'Le numéro d\'inscription à la TVQ de l\'entreprise délivré par Revenu Québec, sous la forme 1234567890 TQ0001, dans l\'identité légale (la facture perçoit la TVQ)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'La situation de l’entreprise au regard de la TVA : une réponse à choisir parmi trois';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -27276,7 +27277,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Hors du champ de la TVA », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
+      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Notre activité est hors du champ de la TVA (association, organisme public) », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
 
   @override
   String get legalIdentityCity => 'Ville';
@@ -27293,24 +27294,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get legalIdentityLegalId => 'Numéro d\'immatriculation';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Numéro d’immatriculation ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Code postal';
 
   @override
-  String get legalIdentityRegime => 'Régime de TVA';
-
-  @override
-  String get legalIdentityRegimeExempt => 'Exonéré de TVA (franchise en base)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Le régime détermine le numéro exigé par la norme : un numéro d’immatriculation hors champ de la TVA, un numéro de TVA en franchise.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Hors du champ de la TVA';
-
-  @override
-  String get legalIdentityRegimeVatRegistered =>
-      'Assujetti à la TVA (facture la TVA)';
 
   @override
   String get legalIdentitySaved => 'Identité légale enregistrée.';
@@ -43332,6 +43324,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Place $seat aujourd\'hui';
   }
+
+  @override
+  String get sellerFactsAnswerRequired =>
+      'Choisissez l’une des trois réponses.';
+
+  @override
+  String get sellerFactsEnter => 'Le saisir maintenant';
+
+  @override
+  String get sellerFactsIntro =>
+      'Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Un propriétaire, ou une autre personne qui peut modifier les réglages de l’entreprise, peut le saisir.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Laissez vide si votre organisation n’a pas de numéro.';
+
+  @override
+  String get sellerFactsRequired => 'Vos factures doivent l’indiquer.';
+
+  @override
+  String get sellerFactsTitle => 'Ce que vos factures doivent indiquer';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Cela ne ressemble pas à un numéro de TVA : vérifiez les lettres et les chiffres.';
 
   @override
   String seriesBookedCount(int count) {
@@ -60018,6 +60039,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatAnnualSummaryTax => 'Taxe';
 
   @override
+  String get vatAnswerCharges => 'Nous facturons la TVA';
+
+  @override
+  String get vatAnswerOtherText => 'Utiliser un autre texte';
+
+  @override
+  String get vatAnswerOutside =>
+      'Notre activité est hors du champ de la TVA (association, organisme public)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Sans TVA, vos factures indiquent : $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Facturez-vous la TVA ?';
+
+  @override
+  String get vatAnswerSmall =>
+      'Nous sommes sous le seuil des petites entreprises (franchise en base)';
+
+  @override
   String get vatChangeByLaw => 'Changement par la loi';
 
   @override
@@ -60447,6 +60490,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Supprimer';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Taux de TVA $name';
+  }
 
   @override
   String get vatRatesTile => 'Taux de TVA';

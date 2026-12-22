@@ -40,6 +40,7 @@ export 'src/report_strings.dart';
 export 'src/subdivision.dart';
 export 'src/supply_class.dart';
 export 'src/swiss_qr_bill.dart';
+export 'src/tax_representative.dart';
 export 'src/vat_compliance.dart';
 export 'src/vat_declaration_period.dart';
 export 'src/vat_rate.dart';

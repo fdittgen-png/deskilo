@@ -31,6 +31,9 @@ begin
                                  street, city, postal_code, vat_regime, feature_flags)
   values ('BOOKS-TWO-SITES', 'FR', 'EUR', 'Europe/Paris', owner, '1 rue A', 'Pézenas', '34120',
           'not_subject', '{"invoicing": true}') returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at)
   values (ws, owner, true, true, '2026-01-01');
   select id into site_a from public.sites where workspace_id = ws and is_default;
@@ -54,6 +57,9 @@ begin
                                  street, city, postal_code, vat_regime, feature_flags)
   values ('BOOKS-ONE-SITE', 'FR', 'EUR', 'Europe/Paris', owner, '3 rue C', 'Sète', '34200',
           'not_subject', '{"invoicing": true}') returning id into one;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = one;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at)
   values (one, owner, true, true, '2026-01-01');
   if not exists (select 1 from public.sites where workspace_id = one and is_default) then

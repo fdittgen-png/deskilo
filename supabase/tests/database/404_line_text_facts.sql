@@ -144,10 +144,11 @@ select is((select x -> 'text' from t_lines where x ->> 'label' = 'Rented room ·
 select ok((select not (x ? 'text') from t_lines where x ->> 'label' = 'Coffee beans'),
   'a line without facts is exactly what it was: no text key');
 
--- What an invoice needs to be issued: the seller's and the buyer's address.
+-- What an invoice needs to be issued: the seller's and the buyer's address, the seller's answer about VAT and, as it is
+-- exempt, its registration number.
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"invoicing": true, "numberSequences": true}',
-       street = '1 rue du Pilote', city = 'Pézenas', postal_code = '34120'
+       street = '1 rue du Pilote', city = 'Pézenas', postal_code = '34120', legal_id = '123456789', vat_regime_confirmed_at = now()
  where id = current_setting('t.a')::uuid;
 update public.profiles set first_name = 'Synthetic', last_name = 'Client', country_code = 'FR',
        street = '2 rue du Test', city = 'Pézenas', postal_code = '34120'
