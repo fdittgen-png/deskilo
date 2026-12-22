@@ -2,7 +2,7 @@
 -- Where each line of a quote and of an order goes, and where a delivery went (1293): the line's address wins over the
 -- order's, one delivery goes to one address and keeps it, and its carrier and tracking code are said later. Rolled back.
 begin;
-select plan(38);
+select plan(41);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009610' || lpad(n::text, 4, '0'))::uuid;
@@ -261,6 +261,25 @@ select is(pg_temp.told(pg_temp.deliver('quote', current_setting('q.sent'), '{"80
   'ok|delivered|Hafenweg 3', 'a delivery from the quote goes there');
 select is(pg_temp.streets(pg_temp.newest('order', pg_temp.must(1, format('select public.create_order_from_quote_v1(%L, %L)::text',
   pg_temp.u(101), current_setting('q.sent')))::jsonb ->> 'order_id')), 'Hafenweg 3|-', 'and its order carries it');
+
+-- ── an order that is invoiced before it leaves ──
+-- invoices the confirmed order [p_order]; the invoice's id
+create function pg_temp.invoiced(p_order text) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  v := pg_temp.must(1, format('select public.prepare_order_invoice_v1(%L, %L, pg_temp.today(), pg_temp.today() + 30)::text',
+    pg_temp.u(101), p_order))::jsonb;
+  return pg_temp.must(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L)::text', pg_temp.u(101), p_order,
+    v ->> 'draft_revision', pg_temp.u(710)))::jsonb ->> 'invoice_id';
+end $f$;
+grant execute on function pg_temp.today() to authenticated;
+select set_config('i.sent', pg_temp.invoiced(pg_temp.confirmed('c.depot', pg_temp.goods(pg_temp.saved('a.berlin')))), false);
+select is((select lines::text like '%Hafenweg%' from public.invoices where id = current_setting('i.sent')::uuid), false,
+  'the invoice of an order does not say where a line goes');
+select is(pg_temp.told(pg_temp.deliver('invoice', current_setting('i.sent'), '{"801": "3", "802": "2"}', 513)),
+  'ERR DKJ07 ' || pg_temp.u(801) || ',' || pg_temp.u(802), 'delivered from the invoice, one delivery still goes to one address');
+select is(pg_temp.told(pg_temp.deliver('invoice', current_setting('i.sent'), '{"801": "3"}', 514)) || '|' || pg_temp.went(514),
+  'ok|delivered|Hafenweg 3', 'and to the address of the order''s line');
 
 -- ── the carrier and the code ──
 select is(pg_temp.told(pg_temp.track(2, 502, 'Colis Sud', 'CS-0001')), 'ERR P0001', 'a person without the order''s right says no carrier');
