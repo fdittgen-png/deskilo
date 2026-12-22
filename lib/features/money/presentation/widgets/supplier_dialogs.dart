@@ -11,6 +11,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -117,9 +118,8 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   });
   late bool _group = _start.taxIdKind == SupplierIdKind.vatGroup;
 
-  /// #3649 -- the region of the address, and why it cannot be saved.
-  late String _region = _start.subdivision;
-  String? _regionError;
+  /// #3649 -- the country as settled, the region chosen for it, and why it cannot be saved.
+  late AddressRegionDraft _region = AddressRegionDraft(country: _start.countryCode, region: _start.subdivision);
 
   /// The registry's answer under review, when the form was filled by one.
   SupplierPrefill? _prefill;
@@ -182,7 +182,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     postalCode: _fields.text('postalCode'),
     city: _fields.text('city'),
     countryCode: _fields.text('countryCode'),
-    subdivision: regionCode(_region),
+    subdivision: _region.regionOf(_fields.text('countryCode')),
     contact: _fields.text('contact'),
   );
 
@@ -223,7 +223,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       _prefill = prefill;
       _provenance = {...prefill.provenance};
       _filled = values;
-      _region = d.subdivision;
+      _region = AddressRegionDraft(country: d.countryCode, region: d.subdivision);
     });
     // After the state holds the answer, so the listeners compare against it.
     values.forEach((key, value) => _fields[key].text = value);
@@ -295,12 +295,6 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     return refusal == null ? null : regionRefusalText(context.l10n, refusal);
   }
 
-  /// The one place the region and its refusal change.
-  void _setRegion(String region, {String? error}) => setState(() {
-    _region = region;
-    _regionError = error;
-  });
-
   /// Closes the task with [result]; what was typed is not asked about, the person chose this way out.
   void _done(SupplierDialogResult result) {
     TaskSession.maybeOf(context)?.completed();
@@ -310,14 +304,19 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   Future<void> _submit() async {
     // Save answers under the fields: the keyboard and a field's open list of choices give way to it
     FocusManager.instance.primaryFocus?.unfocus();
-    final region = _regionProblem(_draft());
+    final draft = _draft();
+    final region = _regionProblem(draft);
     if (region != null) {
-      _setRegion(_region, error: region);
+      setState(
+        () => _region
+          ..settle(draft.countryCode)
+          ..problem = region,
+      );
       _announce(region);
       return;
     }
     final id = await _step.submit(
-      _draft(),
+      draft,
       context.l10n,
       announce: _announce,
     );
@@ -404,27 +403,24 @@ class _SupplierDialogState extends State<_SupplierDialog> {
             CountryField(
               textKey: ValueKey(_widgetKeys['countryCode']!),
               controller: _fields['countryCode'],
-              label: l10n.suppliersFieldCountry,
               helper: _helper(l10n, 'countryCode'),
               error: _step.value.countryError,
               enabled: !_step.value.busy,
               list: CountryList.postal, // #4536: a supplier anywhere
+              onSettled: (code) => setState(() => _region.settle(code)),
             ),
-            ValueListenableBuilder(
-              valueListenable: _fields['countryCode'],
-              builder: (context, country, _) => AddressRegionField(
-                key: ValueKey('supplier-region-${country.text.trim().toUpperCase()}'),
-                fieldKey: 'supplier-region',
-                country: country.text.trim().toUpperCase(),
-                value: _region,
-                error: _regionError,
-                enabled: !_step.value.busy,
-                onChanged: (v) {
-                  TaskSession.maybeOf(context)?.markChanged();
-                  _setRegion(v);
-                  _onEdited();
-                },
-              ),
+            AddressRegionField(
+              key: ValueKey('supplier-region-${_region.country}'),
+              fieldKey: 'supplier-region',
+              country: _region.country,
+              value: _region.region,
+              error: _region.problem,
+              enabled: !_step.value.busy,
+              onChanged: (v) {
+                TaskSession.maybeOf(context)?.markChanged();
+                setState(() => _region.choose(v));
+                _onEdited();
+              },
             ),
           ],
         ),

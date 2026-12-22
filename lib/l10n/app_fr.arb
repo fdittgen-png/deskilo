@@ -3764,8 +3764,6 @@
   "billingCustomerCity": "Ville",
   "billingCustomerCompany": "Société",
   "billingCustomerConsumer": "Particulier",
-  "billingCustomerCountry": "Code pays",
-  "billingCustomerCountryHint": "Deux lettres, par exemple FR",
   "billingCustomerCountryInvalid": "Utilisez deux lettres, par exemple FR.",
   "billingCustomerCourtesy": "Civilité",
   "billingCustomerEditTitle": "Modifier le client facturé",
@@ -16245,7 +16243,7 @@
   "masterDataSuppliersDesc": "Ceux à qui vous achetez",
   "masterDataTills": "Caisses",
   "masterDataTillsDesc": "Les caisses du comptoir et la disposition de leurs touches",
-  "masterDataUnknownCode": "Ce n'est pas une entrée valide. Choisissez-en une dans la liste.",
+  "masterDataUnknownCode": "Entrée non valide. Choisissez-en une dans la liste.",
   "masterDataUnlisted": "Ce n'est pas dans la liste : choisissez-en un",
   "@masterDataUnlisted": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
@@ -26910,10 +26908,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Pays (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Supprimer ce site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -29624,10 +29618,6 @@
   },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Pays (2 lettres)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "C’est un identifiant de groupe TVA",

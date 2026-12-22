@@ -3764,8 +3764,6 @@
   "billingCustomerCity": "Città",
   "billingCustomerCompany": "Azienda",
   "billingCustomerConsumer": "Privato",
-  "billingCustomerCountry": "Codice paese",
-  "billingCustomerCountryHint": "Due lettere, per esempio IT",
   "billingCustomerCountryInvalid": "Usare due lettere, per esempio IT.",
   "billingCustomerCourtesy": "Titolo",
   "billingCustomerEditTitle": "Modificare il cliente fatturato",
@@ -26910,10 +26908,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Paese (codice)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Elimina questa sede",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -29624,10 +29618,6 @@
   },
   "suppliersFieldContact": "Contatto",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Paese (2 lettere)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "È un identificativo di gruppo IVA",

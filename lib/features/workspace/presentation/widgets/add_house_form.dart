@@ -134,7 +134,6 @@ abstract final class AddHouseForm {
           // A house is a business of its own: its country is one a business may be based in.
           CountryField(
             controller: fields['country'],
-            label: l10n.workspaceCountryLabel,
             fieldKey: 'country',
             textKey: const ValueKey('house-add-country'),
             onPicked: (code) {

@@ -87,7 +87,6 @@ class WorkspaceParameterTiles {
                       builder: (context, error, _) => CountryField(
                         controller: form.country,
                         textKey: const Key('workspaceSettingsCountry'),
-                        label: l10n.workspaceCountryLabel,
                         error: error,
                         enabled: !busy,
                         onPicked: onCountryPicked,

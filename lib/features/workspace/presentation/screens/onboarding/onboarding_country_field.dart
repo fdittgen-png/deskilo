@@ -50,7 +50,6 @@ class _OnboardingCountryFieldState extends State<OnboardingCountryField> {
   Widget build(BuildContext context) => CountryField(
         controller: _country,
         textKey: const ValueKey('onboarding-workspace-country-label'),
-        label: context.l10n.workspaceCountryLabel,
         onPicked: widget.onChanged,
       );
 }

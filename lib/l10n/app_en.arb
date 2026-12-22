@@ -9110,14 +9110,6 @@
   "@billingCustomerConsumer": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerCountry": "Country code",
-  "@billingCustomerCountry": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
-  "billingCustomerCountryHint": "Two letters, for example FR",
-  "@billingCustomerCountryHint": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
   "billingCustomerCountryInvalid": "Use two letters, for example FR.",
   "@billingCustomerCountryInvalid": {
     "description": "the billing customers screen and editor (#4164)"
@@ -63116,10 +63108,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Country (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Delete this site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -68611,10 +68599,6 @@
   },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Country (2 letters)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "This is a VAT-group identifier",

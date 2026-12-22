@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
+import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/phone/phone_entry.dart';
@@ -86,20 +87,18 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   late final TextEditingController _email;
   late final TextEditingController _vat;
   late final TextEditingController _legal;
-  /// The country the address names, as last settled in the lookup; it
-  /// decides the region field and the postal preview.
-  String? _country;
+  /// The country the address names, as last settled in the lookup, and the
+  /// region chosen for it (#3649); it decides the region field and the postal
+  /// preview.
+  late final AddressRegionDraft _region;
 
-  /// What the country lookup holds: the code of [_country], or what the
-  /// person is typing.
+  /// What the country lookup holds: the code of the settled country, or what
+  /// the person is typing.
   late final TextEditingController _countryText;
 
   /// Why the country cannot be saved as the lookup holds it; a notifier,
   /// so the field shows it without rebuilding the form.
   final _countryError = ValueNotifier<String?>(null);
-  // #3649 -- the region's code, and why it cannot be saved.
-  late String _region;
-  String? _regionError;
   // #912 — how this person asks to be addressed.
   late Courtesy _courtesy;
 
@@ -114,7 +113,6 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     _street = TextEditingController(text: i.street);
     _postal = TextEditingController(text: i.postalCode);
     _city = TextEditingController(text: i.city);
-    _region = i.subdivision;
     _phone = TextEditingController(text: i.phone);
     _phoneCountry = TextEditingController(text: i.countryCode);
     _email = TextEditingController(text: i.email);
@@ -123,10 +121,11 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     // A country the person already has is kept whatever the catalogue
     // offers; the workspace's is only proposed, and only when it is offered.
     final proposed = widget.workspaceCountry.toUpperCase();
-    _country = i.countryCode.isNotEmpty
+    final country = i.countryCode.isNotEmpty
         ? i.countryCode
-        : (CountryCatalog.isKnown(proposed) ? proposed : null);
-    _countryText = TextEditingController(text: _country ?? '');
+        : (CountryCatalog.isKnown(proposed) ? proposed : '');
+    _region = AddressRegionDraft(country: country, region: i.subdivision);
+    _countryText = TextEditingController(text: country);
     for (final c in _controllers) {
       c.addListener(_refreshPreview);
     }
@@ -175,7 +174,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     }
     final region = _regionProblem();
     if (region != null) {
-      _setRegion(_region, error: region);
+      setState(() => _region.problem = region);
       return;
     }
     await widget.onSave(_value);
@@ -187,10 +186,9 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   /// is settled here, so the region and the save see it.
   String? _countryProblem() {
     final typed = _countryText.text.trim();
-    if (typed == (_country ?? '')) return null;
     if (typed == widget.initial.countryCode.trim() ||
         isKnownOrEmptyCountry(typed, list: CountryList.postal)) {
-      _setCountry(typed.isEmpty ? null : typed);
+      _settleCountry(typed);
       return null;
     }
     return context.l10n.masterDataUnlisted;
@@ -212,23 +210,12 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     return refusal == null ? null : regionRefusalText(context.l10n, refusal);
   }
 
-  /// A new country keeps the region only when it has one by that code; the
+  /// The country came to rest on [country]: its region is asked for, and the
   /// country's error, if any, goes with the old value.
-  void _setCountry(String? country) {
+  void _settleCountry(String country) {
     _countryError.value = null;
-    final names = postalLayoutOf(country ?? '').region?.names ?? const {};
-    final keep = names.isEmpty || names.containsKey(_region);
-    _setRegion(keep ? _region : '', country: country);
+    setState(() => _region.settle(country));
   }
-
-  /// The one place the address's country and region change, with why the
-  /// region cannot be saved when it cannot.
-  void _setRegion(String region, {String? country, String? error}) =>
-      setState(() {
-        if (country != null) _country = country;
-        _region = region;
-        _regionError = error;
-      });
 
   PersonalInfo get _value => PersonalInfo(
     courtesy: _courtesy,
@@ -238,8 +225,8 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     street: _street.text,
     postalCode: _postal.text,
     city: _city.text,
-    subdivision: _region,
-    countryCode: _country ?? '',
+    subdivision: _region.region,
+    countryCode: _region.country,
     phone: _phone.text,
     email: _email.text,
     vatId: _vat.text,
@@ -303,22 +290,22 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
         builder: (context, error, _) => CountryField(
           controller: _countryText,
           textKey: const ValueKey('personal-info-country'),
-          label: l10n.workspaceCountryLabel,
           list: CountryList.postal,
           error: error,
           enabled: !widget.saving,
-          onPicked: _setCountry,
+          onPicked: _settleCountry,
+          onSettled: _settleCountry,
         ),
       ),
     ),
     AddressRegionField(
-      key: ValueKey('personal-info-region-$_country'),
+      key: ValueKey('personal-info-region-${_region.country}'),
       fieldKey: 'personal-info-region',
-      country: _country ?? '',
-      value: _region,
-      error: _regionError,
+      country: _region.country,
+      value: _region.region,
+      error: _region.problem,
       enabled: !widget.saving,
-      onChanged: _setRegion,
+      onChanged: (v) => setState(() => _region.choose(v)),
     ),
   ];
 

@@ -10,6 +10,7 @@ import 'package:deskilo/core/ui/currency_field.dart';
 import 'package:deskilo/core/ui/master_data_field.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _host(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
@@ -20,6 +21,39 @@ Widget _host(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
 );
 
 const _key = ValueKey('country-test');
+const _before = ValueKey('before-test');
+const _next = ValueKey('next-test');
+
+/// Types [text] into the lookup.
+Future<void> _type(WidgetTester tester, String text) async {
+  await tester.enterText(find.byKey(_key), text);
+  await tester.pumpAndSettle();
+}
+
+/// Presses [key] on a keyboard.
+Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
+  await tester.sendKeyEvent(key);
+  await tester.pumpAndSettle();
+}
+
+/// The first entry of the open list.
+String _firstOffer(WidgetTester tester) =>
+    tester.widget<Text>(find.descendant(of: find.byType(ListTile).first, matching: find.byType(Text))).data!;
+
+EditableText _editable(WidgetTester tester, Key key) =>
+    tester.widget<EditableText>(find.descendant(of: find.byKey(key), matching: find.byType(EditableText)));
+
+/// What the lookup shows.
+String _shown(WidgetTester tester) => _editable(tester, _key).controller.text;
+
+/// The entry drawn as marked, or null.
+String? _marked(WidgetTester tester) {
+  final entry = find.byWidgetPredicate((w) => w is ListTile && w.selected);
+  if (entry.evaluate().isEmpty) return null;
+  return tester.widget<Text>(find.descendant(of: entry, matching: find.byType(Text))).data;
+}
+
+bool _hasFocus(WidgetTester tester, Key key) => _editable(tester, key).focusNode.hasFocus;
 
 void main() {
   test('search folds case and accents and matches name or code', () {
@@ -37,10 +71,25 @@ void main() {
     expect(optionNamed(options, 'ZZ'), isNull);
   });
 
+  test('the likeliest offer comes first: the code, the name, a word of it, the rest', () {
+    const options = [
+      MasterDataOption(code: 'CF', name: 'Central African Republic'),
+      MasterDataOption(code: 'RE', name: 'Réunion'),
+      MasterDataOption(code: 'XA', name: 'Upper Reland'),
+      MasterDataOption(code: 'XB', name: 'Greece'),
+      MasterDataOption(code: 'XC', name: 'Reland'),
+      MasterDataOption(code: 'XD', name: 'Isle (reland)'),
+    ];
+    expect(optionsMatching(options, 're').map((o) => o.code), ['RE', 'XC', 'CF', 'XD', 'XA', 'XB']);
+    expect(optionsMatching(options, 'rÉ').map((o) => o.code).first, 'RE');
+    expect(optionsMatching(options, 'reu').single.code, 'RE');
+    expect(optionsMatching(options, ' ').map((o) => o.code).first, 'CF', reason: 'all of them, as given');
+  });
+
   testWidgets('opening lists the catalogue; picking stores the ISO code', (tester) async {
     final controller = TextEditingController();
     await tester.pumpWidget(
-      _host(CountryField(textKey: _key, controller: controller, label: 'Country')),
+      _host(CountryField(textKey: _key, controller: controller)),
     );
     await tester.tap(find.byKey(_key));
     await tester.pumpAndSettle();
@@ -61,7 +110,7 @@ void main() {
       final controller = TextEditingController();
       await tester.pumpWidget(
         _host(
-          CountryField(textKey: _key, controller: controller, label: 'Country'),
+          CountryField(textKey: _key, controller: controller),
           locale: locale,
         ),
       );
@@ -74,7 +123,7 @@ void main() {
   testWidgets('a pasted valid code is accepted; an invalid one shows the error', (tester) async {
     final controller = TextEditingController();
     await tester.pumpWidget(
-      _host(CountryField(textKey: _key, controller: controller, label: 'Country')),
+      _host(CountryField(textKey: _key, controller: controller)),
     );
     await tester.enterText(find.byKey(_key), 'fr');
     await tester.pumpAndSettle();
@@ -91,7 +140,7 @@ void main() {
   testWidgets('a stored code outside the catalogue is shown with its error', (tester) async {
     final controller = TextEditingController(text: 'XX');
     await tester.pumpWidget(
-      _host(CountryField(textKey: _key, controller: controller, label: 'Country')),
+      _host(CountryField(textKey: _key, controller: controller)),
     );
     expect(find.text('XX'), findsOneWidget);
     expect(find.text('This is not a valid entry. Pick one from the list.'), findsOneWidget);
@@ -122,7 +171,6 @@ void main() {
             child: CountryField(
               textKey: _key,
               controller: TextEditingController(),
-              label: 'Country',
               onPicked: picked.add,
             ),
           ),
@@ -164,13 +212,206 @@ void main() {
     });
   });
 
+  group('the keyboard', () {
+    /// The country field between two others, over the postal list.
+    Future<TextEditingController> pumpBetween(WidgetTester tester, {Locale locale = const Locale('en')}) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        _host(
+          Column(
+            children: [
+              const TextField(key: _before),
+              CountryField(textKey: _key, controller: controller, list: CountryList.postal),
+              const TextField(key: _next),
+            ],
+          ),
+          locale: locale,
+        ),
+      );
+      return controller;
+    }
+
+    testWidgets('FR marks France, Tab takes it and moves on', (tester) async {
+      final controller = await pumpBetween(tester);
+      await _type(tester, 'FR');
+      expect(_firstOffer(tester), 'France · FR');
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(controller.text, 'FR');
+      expect(_shown(tester), 'France · FR');
+      expect(find.byType(ListTile), findsNothing);
+      expect(_hasFocus(tester, _next), isTrue);
+    });
+
+    testWidgets('Enter takes the marked entry too, and the form behind never sees it', (tester) async {
+      final seen = <LogicalKeyboardKey>[];
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        _host(
+          Focus(
+            onKeyEvent: (_, event) {
+              if (event is KeyDownEvent) seen.add(event.logicalKey);
+              return KeyEventResult.ignored;
+            },
+            child: Column(
+              children: [
+                CountryField(textKey: _key, controller: controller),
+                const TextField(key: _next),
+              ],
+            ),
+          ),
+        ),
+      );
+      await _type(tester, 'swi');
+      await _press(tester, LogicalKeyboardKey.enter);
+      expect(controller.text, 'CH');
+      expect(find.byType(ListTile), findsNothing);
+      expect(_hasFocus(tester, _next), isTrue);
+      expect(seen, isEmpty);
+    });
+
+    testWidgets('the arrows move the mark, and typing starts it again', (tester) async {
+      final controller = await pumpBetween(tester);
+      await _type(tester, 'united');
+      expect(_marked(tester), isNull, reason: 'without a keyboard no entry is marked on the screen');
+      await _press(tester, LogicalKeyboardKey.arrowDown);
+      expect(_marked(tester), 'United Kingdom · GB');
+      await _type(tester, 'united s');
+      expect(_marked(tester), 'United States · US');
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(controller.text, 'US');
+    });
+
+    testWidgets('an entry marked far down the list is scrolled into view', (tester) async {
+      final controller = await pumpBetween(tester);
+      await tester.tap(find.byKey(_key));
+      await tester.pumpAndSettle();
+      await _press(tester, LogicalKeyboardKey.arrowDown);
+      final first = _marked(tester);
+      for (var i = 0; i < 3; i++) {
+        await _press(tester, LogicalKeyboardKey.pageDown);
+      }
+      final marked = find.byWidgetPredicate((w) => w is ListTile && w.selected);
+      expect(_marked(tester), isNot(first));
+      expect(marked.hitTestable(), findsOneWidget);
+      await _press(tester, LogicalKeyboardKey.enter);
+      expect(controller.text, isNotEmpty);
+    });
+
+    testWidgets('Tab through an empty field or a settled one changes nothing', (tester) async {
+      final controller = await pumpBetween(tester);
+      await tester.tap(find.byKey(_key));
+      await tester.pumpAndSettle();
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(controller.text, '');
+      expect(_hasFocus(tester, _next), isTrue);
+
+      controller.text = 'FR';
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(_key));
+      await tester.pumpAndSettle();
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(controller.text, 'FR');
+      expect(_shown(tester), 'France · FR');
+      expect(_hasFocus(tester, _next), isTrue);
+    });
+
+    testWidgets('Shift+Tab goes back and takes nothing', (tester) async {
+      final controller = await pumpBetween(tester);
+      await _type(tester, 'Franc');
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await _press(tester, LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      expect(controller.text, 'Franc');
+      expect(_shown(tester), 'Franc');
+      expect(_hasFocus(tester, _before), isTrue);
+    });
+
+    testWidgets('Escape closes the list and keeps the text; the next one closes the dialog', (tester) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) => TextButton(
+              key: _before,
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => AlertDialog(content: CountryField(textKey: _key, controller: controller)),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(_before));
+      await tester.pumpAndSettle();
+      await _type(tester, 'Franc');
+      await _press(tester, LogicalKeyboardKey.escape);
+      expect(find.byType(ListTile), findsNothing);
+      expect(_shown(tester), 'Franc');
+      expect(_hasFocus(tester, _key), isTrue);
+      await _press(tester, LogicalKeyboardKey.escape);
+      expect(find.byKey(_key), findsNothing);
+    });
+
+    testWidgets('what the field holds is reported once it rests, never while it is typed', (tester) async {
+      final settled = <String>[];
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        _host(
+          Column(
+            children: [
+              CountryField(textKey: _key, controller: controller, onSettled: settled.add),
+              const TextField(key: _next),
+            ],
+          ),
+        ),
+      );
+      // the open list covers the next field: the focus is moved without a touch
+      Future<void> leave() async {
+        FocusManager.instance.primaryFocus!.unfocus();
+        await tester.pumpAndSettle();
+      }
+
+      for (final text in ['I', 'It', 'Ita', 'Ital']) {
+        await _type(tester, text);
+      }
+      expect(settled, isEmpty);
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(settled, ['IT']);
+      await _type(tester, 'Fr');
+      await _type(tester, 'Fra');
+      await leave();
+      expect(settled, ['IT', 'Fra'], reason: 'left with a text that names no country');
+      await _type(tester, '');
+      await leave();
+      expect(settled, ['IT', 'Fra', '']);
+      controller.text = 'DE';
+      expect(settled.last, 'DE', reason: 'the form wrote it');
+    });
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('two letters mark the right country first in ${locale.languageCode}', (tester) async {
+        final controller = await pumpBetween(tester, locale: locale);
+        for (final code in ['FR', 'DE', 'IT', 'ES', 'GB']) {
+          await _type(tester, code);
+          expect(_firstOffer(tester), endsWith(' · $code'));
+          expect(controller.text, code);
+        }
+      });
+    }
+  });
+
   testWidgets('no overflow at 320 px', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final controller = TextEditingController(text: 'CH');
     await tester.pumpWidget(
-      _host(CountryField(textKey: _key, controller: controller, label: 'Country of the supplier')),
+      _host(CountryField(textKey: _key, controller: controller)),
     );
     await tester.tap(find.byKey(_key));
     await tester.pump();
