@@ -48,7 +48,7 @@ const LOCALE = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT'
 const VIEW = { phone: opt('phone', '390x844').split('x').map(Number), tablet: [820, 1100], desktop: [1280, 860] };
 const PERSONA = { owner: 'demoPersonaOwner', admin: 'demoPersonaAdmin', member: 'demoPersonaMember', kiosk: 'demoPersonaKiosk' };
 
-const server = serve(root);
+const server = await serve(root);
 const port = server.port;
 
 const exe = opt('chrome', process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell');

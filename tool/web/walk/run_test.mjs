@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, centsAfter, centsIn, esc } from '../app_driver.mjs';
+import { amountText, centsAfter, centsIn, esc, fileOf, serve } from '../app_driver.mjs';
 import { assertLocal, faultsOf, stackOf } from './guard.mjs';
 import { Person } from './person.mjs';
 
@@ -33,6 +33,20 @@ await test('the runner stops at a server that is not local, before a browser sta
   const r = spawnSync(process.execPath, [run, '--api', 'https://abc.supabase.co', '--anon', 'a', '--service', 's'], { encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(r.stderr, /refused: abc\.supabase\.co is not this machine/);
+});
+
+await test('the build is served from its folder and nothing outside it', async () => {
+  const root = path.dirname(run);
+  assert.equal(fileOf(root, '/run.mjs?v=1'), run);
+  assert.equal(fileOf(root, '/money/suppliers'), path.join(root, 'index.html'));
+  for (const asked of ['/../app_driver.mjs', '/%2e%2e/app_driver.mjs', '/..%2fapp_driver.mjs', '/a%00b', '/%']) {
+    assert.equal(fileOf(root, asked), null, asked);
+  }
+  const host = await serve(root);
+  try {
+    assert.equal((await fetch('http://127.0.0.1:' + host.port + '/run.mjs')).status, 200);
+    assert.equal((await fetch('http://127.0.0.1:' + host.port + '/..%2fapp_driver.mjs')).status, 404);
+  } finally { host.close(); }
 });
 
 await test('the values of the local stack are read, a missing one is named', () => {

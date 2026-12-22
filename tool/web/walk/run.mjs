@@ -111,7 +111,7 @@ async function main() {
     ...(executablePath ? { executablePath } : {}),
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
-  const host = serve(web);
+  const host = await serve(web);
   let failed = 0;
   for (const journey of journeys) {
     const from = Date.now();

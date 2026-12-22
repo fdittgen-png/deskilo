@@ -18,15 +18,26 @@ const MIME = {
 /** Text that a regular expression matches literally. */
 export const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Serves the web build in [root] on a free port; an address without a file gets index.html, as on the real host. */
-export function serve(root) {
+/** The file of [root] that the address path [asked] names; index.html for one without a file; null outside [root]. */
+export function fileOf(root, asked) {
+  let p;
+  try { p = decodeURIComponent(asked.split('?')[0]); } catch { return null; }
+  if (p.includes('\0')) return null;
+  const base = path.resolve(root);
+  const f = path.resolve(base, '.' + path.sep + p);
+  if (f !== base && !f.startsWith(base + path.sep)) return null;
+  return fs.existsSync(f) && fs.statSync(f).isFile() ? f : path.join(base, 'index.html');
+}
+
+/** Serves the web build in [root] to this machine only, on a free port; an app address without a file gets index.html. */
+export async function serve(root) {
   const server = http.createServer((q, r) => {
-    const p = decodeURIComponent(q.url.split('?')[0]);
-    let f = path.join(root, p);
-    if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'index.html');
+    const f = fileOf(root, q.url);
+    if (!f) { r.writeHead(404).end(); return; }
     r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' });
     fs.createReadStream(f).pipe(r);
-  }).listen(0);
+  });
+  await new Promise((ready, failed) => { server.once('error', failed); server.listen(0, '127.0.0.1', ready); });
   return { port: server.address().port, close: () => server.close() };
 }
 
