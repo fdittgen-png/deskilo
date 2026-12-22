@@ -79,6 +79,7 @@ class DocumentHandoverField extends ConsumerWidget {
                   },
           ),
           if ((mode, subjectId) case (DeliveryMode.delivered, final subject?))
+            // recorder-key-exempt: hands the callback on; the menu inside carries its key
             _AddressChoice(workspaceId: workspaceId, subjectId: subject, handover: handover, onChanged: change),
         ],
       ),
