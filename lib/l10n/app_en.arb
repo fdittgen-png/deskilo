@@ -31553,6 +31553,15 @@
       }
     }
   },
+  "invoicePdfOnDate": "on {date}",
+  "@invoicePdfOnDate": {
+    "description": "A sale's day on a printed invoice, in place of the month: on 22 Dec 2026",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfPage": "Page",
   "@invoicePdfPage": {
     "description": "PDF footer page label"
@@ -78311,6 +78320,10 @@
   "workspaceAddressLabel": "Workspace address",
   "@workspaceAddressLabel": {
     "description": "Workspace-settings field: postal address printed on invoices"
+  },
+  "workspaceAddressMissing": "No address yet. The owner enters it under Legal identity.",
+  "@workspaceAddressMissing": {
+    "description": "Workspace settings: in place of the address printed on documents, when the business gave none"
   },
   "workspaceCodeCopied": "Copied",
   "@workspaceCodeCopied": {

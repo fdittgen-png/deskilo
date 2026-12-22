@@ -11,9 +11,10 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../domain/workspace_status.dart';
+import '../providers/money_workspace_seam.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'report_strings_l10n.dart';
 
@@ -41,7 +42,7 @@ Map<String, Object?> workspaceStatusReportData(
   ];
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': '',
     'number': '',
     'period': '${status.from} → ${status.to}',

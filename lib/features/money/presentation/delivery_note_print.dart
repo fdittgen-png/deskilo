@@ -53,10 +53,7 @@ class DeliveryNotePrint {
         customer: customer,
         issuedBy: letterhead.name,
         purchaseOrder: '',
-        letterhead: {
-          'workspace': letterhead.name,
-          'workspace_address': letterhead.address,
-        },
+        letterhead: letterhead.letterhead,
       ),
       format: (date: formats.date, quantity: formats.quantity),
     );

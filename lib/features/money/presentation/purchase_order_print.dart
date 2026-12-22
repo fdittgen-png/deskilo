@@ -55,7 +55,7 @@ class PurchaseOrderPrint {
   _document(
     String workspaceId,
     PurchaseOrder order,
-    ({String name, String address}) letterhead,
+    ({String name, Map<String, Object?> data}) letterhead,
   ) async {
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
     final suppliers = await ref.read(suppliersProvider(workspaceId).future);
@@ -80,10 +80,7 @@ class PurchaseOrderPrint {
       ),
       issued: (on: ref.read(clockProvider).now(), by: letterhead.name),
       contactName: contact?.name ?? '',
-      letterhead: {
-        'workspace': letterhead.name,
-        'workspace_address': letterhead.address,
-      },
+      letterhead: letterhead.data,
     );
     return (
       data: data,
@@ -127,7 +124,7 @@ class PurchaseOrderPrint {
   Future<void> show({
     required String workspaceId,
     required PurchaseOrder order,
-    required ({String name, String address}) letterhead,
+    required ({String name, Map<String, Object?> data}) letterhead,
   }) => printOrRetry(context, 'purchase order', () async {
     final doc = await _document(workspaceId, order, letterhead);
     if (doc == null || !context.mounted) return;
@@ -146,7 +143,7 @@ class PurchaseOrderPrint {
   Future<PurchaseOrderMail?> mail({
     required String workspaceId,
     required PurchaseOrder order,
-    required ({String name, String address}) letterhead,
+    required ({String name, Map<String, Object?> data}) letterhead,
   }) async {
     final l10n = context.l10n;
     final doc = await _document(workspaceId, order, letterhead);

@@ -22597,6 +22597,7 @@ const Set<String> uiLabelKeys = {
   'workbookStateUnknown',
   'workbookWide',
   'workspaceAddressLabel',
+  'workspaceAddressMissing',
   'workspaceCodeCopied',
   'workspaceCodeCopy',
   'workspaceCodeDemoNoQr',

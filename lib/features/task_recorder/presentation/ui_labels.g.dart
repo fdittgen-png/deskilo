@@ -10642,6 +10642,7 @@ Map<String, _Getter> _part18() => {
   'wizardReviewOverdue': (l) => l.wizardReviewOverdue,
   'wizardSendNone': (l) => l.wizardSendNone,
   'wizardStepUnavailable': (l) => l.wizardStepUnavailable,
+  'workspaceAddressMissing': (l) => l.workspaceAddressMissing,
   'workspaceCodeHint': (l) => l.workspaceCodeHint,
   'workspaceConfigClosures': (l) => l.workspaceConfigClosures,
   'workspaceConfigNone': (l) => l.workspaceConfigNone,

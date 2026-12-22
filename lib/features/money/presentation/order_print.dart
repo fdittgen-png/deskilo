@@ -86,10 +86,7 @@ class OrderPrint {
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
         head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
-        letterhead: {
-          'workspace': letterhead.name,
-          'workspace_address': letterhead.address,
-        },
+        letterhead: letterhead.letterhead,
       ),
       // the clauses of its terms, how the order will be paid said beside them
       ...orderClausesWithMethod(mentions, switch (revision.header.paymentMethod) {

@@ -32,6 +32,6 @@ ReportBands stockExpiryBands(AppLocalizations l10n) {
           '{% if row.state == "expiring" %}${l10n.stockExpiryDaysAhead('{{ row.days }}')}{% endif %}\n'
           '{% endfor %}',
     ].join('\n'),
-    footer: '> {{ workspace }} · {{ issued_by }} · {{ issued }}',
+    footer: '> {{ workspace }}{% if issued_by != "" %} · {{ issued_by }}{% endif %} · {{ issued }}',
   );
 }

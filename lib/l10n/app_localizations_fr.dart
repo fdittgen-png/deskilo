@@ -24318,6 +24318,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoicePdfOnDate(String date) {
+    return 'le $date';
+  }
+
+  @override
   String get invoicePdfPage => 'Page';
 
   @override
@@ -60831,6 +60836,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workspaceAddressLabel => 'Adresse de l\'espace';
+
+  @override
+  String get workspaceAddressMissing =>
+      'Pas encore d’adresse. Le propriétaire la saisit dans Identité légale.';
 
   @override
   String get workspaceCodeCopied => 'Copié';

@@ -44,12 +44,12 @@ Map<String, Object?>? _liveReportData(
   switch (ReportDocument.fromId(doc)) {
     case ReportDocument.invoice:
       if (invoices.isEmpty) return null;
-      return invoiceReportData(reportStringsFor(context), invoices.first,
-          proforma: false, copy: false, workspace: liveWorkspace, reference: reference);
+      return {...invoiceReportData(reportStringsFor(context), invoices.first,
+          proforma: false, copy: false, workspace: liveWorkspace, reference: reference), ...invoicePrintPeopleOf(ref, invoices.first).data};
     case ReportDocument.proforma:
       if (invoices.isEmpty) return null;
-      return invoiceReportData(reportStringsFor(context), invoices.first,
-          proforma: true, copy: false, workspace: liveWorkspace, reference: reference);
+      return {...invoiceReportData(reportStringsFor(context), invoices.first,
+          proforma: true, copy: false, workspace: liveWorkspace, reference: reference), ...invoicePrintPeopleOf(ref, invoices.first).data};
     case ReportDocument.statement:
       final now = ref.read(clockProvider).now();
       final period =
