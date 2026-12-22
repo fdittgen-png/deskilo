@@ -1530,6 +1530,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String assignPaymentCreditOn(String day) {
+    return 'Credit of $day';
+  }
+
+  @override
+  String assignPaymentCreditReceipt(String day) {
+    return 'From the payment received on $day';
+  }
+
+  @override
   String assignPaymentFull(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1581,6 +1591,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String assignPaymentReceivedOn(String day) {
+    return 'Received on $day';
+  }
+
+  @override
   String assignPaymentRowCaption(String date, String amount) {
     return 'Due $date · $amount still due';
   }
@@ -1610,6 +1625,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String assignPaymentTickLabel(String number) {
     return 'Pay invoice $number';
   }
+
+  @override
+  String get assignPaymentTitle => 'Allocate existing payment';
 
   @override
   String assignPaymentUsedHead(String received, String assigned, String left) {
@@ -3192,6 +3210,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankAccountsTitle => 'Bank accounts';
 
   @override
+  String bankAllocationsElsewhere(String amount) {
+    return '$amount is no longer credit: a later invoice deducted it, or it was moved to another customer.';
+  }
+
+  @override
+  String bankAllocationsReceived(String amount, String day) {
+    return '$amount received on $day';
+  }
+
+  @override
+  String get bankAllocationsTitle => 'Where the money went';
+
+  @override
   String get bankBasisAmount => 'same amount and payer';
 
   @override
@@ -3468,6 +3499,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String bankImportedOriginalLost(String imported) {
     return '$imported The file itself could not be kept. Import the same file again to keep it.';
+  }
+
+  @override
+  String bankLineAllocated(int count, String allocated, String credit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+    );
+    return '$_temp0 · $allocated allocated · $credit credit';
+  }
+
+  @override
+  String bankLineAllocatedPending(String allocation) {
+    return '$allocation: awaiting approval';
   }
 
   @override

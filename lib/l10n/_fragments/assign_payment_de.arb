@@ -31,5 +31,9 @@
   "assignPaymentRowWaiting": "{number}: Eine Zahlung dazu wartet auf Freigabe; sie nimmt jetzt keinen Teil.",
   "assignRefuseNotAllowed": "Sie dürfen in diesem Unternehmen keine Zahlungen zuordnen. Nichts wurde erfasst.",
   "assignRefuseInvoiceChanged": "Eine Rechnung wurde inzwischen bezahlt oder geändert. Sie wird neu gelesen: Prüfen Sie die Beträge.",
-  "assignRefuseCreditDeducted": "Diese Zahlung wurde bereits auf einer seitdem ausgestellten Rechnung abgezogen: Sie kann keine andere Rechnung begleichen. Nichts wurde erfasst."
+  "assignRefuseCreditDeducted": "Diese Zahlung wurde bereits auf einer seitdem ausgestellten Rechnung abgezogen: Sie kann keine andere Rechnung begleichen. Nichts wurde erfasst.",
+  "assignPaymentTitle": "Vorhandene Zahlung zuordnen",
+  "assignPaymentReceivedOn": "Erhalten am {day}",
+  "assignPaymentCreditOn": "Guthaben vom {day}",
+  "assignPaymentCreditReceipt": "Aus der Zahlung, erhalten am {day}"
 }

@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
+  "@bankLineAllocated": {
+    "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocatedPending": "{allocation}: awaiting approval",
+  "@bankLineAllocatedPending": {
+    "description": "Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.",
+    "placeholders": {
+      "allocation": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsTitle": "Where the money went",
+  "@bankAllocationsTitle": {
+    "description": "Title of the dialog that lists the invoices money in paid."
+  },
+  "bankAllocationsReceived": "{amount} received on {day}",
+  "@bankAllocationsReceived": {
+    "description": "First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsElsewhere": "{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.",
+  "@bankAllocationsElsewhere": {
+    "description": "Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

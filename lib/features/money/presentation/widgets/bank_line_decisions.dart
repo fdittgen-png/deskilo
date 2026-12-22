@@ -31,6 +31,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
+import 'bank_allocations_dialog.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_line_return_dialog.dart';
@@ -70,6 +71,7 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
   final line = ask.line;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
+  if (_showsAllocations(line)) return _askAllocated(context, ask);
   switch (line.status) {
     case BankLineStatus.review:
       final duplicate = await showBankReviewDialog(context);
@@ -93,6 +95,31 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.duplicate || BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched:
       return null;
   }
+}
+
+/// Whether opening [line] shows where its money went first: money in matched, attached to a declared payment or
+/// awaiting approval, once the server says its parts. A payment still partly free opens the match as before.
+bool _showsAllocations(StoredBankLine line) =>
+    line.isMoneyIn &&
+    line.allocations.isNotEmpty &&
+    (line.status == BankLineStatus.matched ||
+        line.status == BankLineStatus.pending ||
+        (line.status == BankLineStatus.recorded && line.declaredPayment != null));
+
+/// Where the money of the line of [ask] went, then what the person chose: an invoice opened over the statement, or the
+/// undo, which asks its reason as before.
+Future<Future<void> Function()?> _askAllocated(BuildContext context, BankLineAsk ask) async {
+  final next = await showBankAllocationsDialog(
+    context,
+    ask.line,
+    canUndo: ask.line.status != BankLineStatus.pending,
+  );
+  if (next == null || !context.mounted) return null;
+  if (next.invoiceId case final id?) {
+    await context.push(Routes.invoice(id));
+    return null;
+  }
+  return _undoIn(context, ask, takeBack: false);
 }
 
 /// What the proposals of a line decided: [decided] when the person confirmed one ([write]) or cancelled; not when

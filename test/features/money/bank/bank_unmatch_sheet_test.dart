@@ -136,6 +136,9 @@ void main() {
     expect(tester.widget<ListTile>(tile).onTap, isNotNull);
     await tester.tap(tile);
     await _settle(tester);
+    // The undo is a button of the breakdown, not what a tap on the line does.
+    await tester.tap(find.byKey(const ValueKey('bank-allocations-undo')));
+    await _settle(tester);
     expect(find.text('Undo this match?'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('bank-undo-confirm')));
@@ -164,6 +167,8 @@ void main() {
     await pump(tester, statement, canMatch: true);
 
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${line.id}')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('bank-allocations-undo')));
     await _settle(tester);
     await tester.enterText(
       find.byKey(const ValueKey('bank-undo-reason')),
