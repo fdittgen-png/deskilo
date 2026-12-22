@@ -25,15 +25,22 @@ void main() {
   test('a read nobody watches answers, though its provider is disposed before '
       'the business is read', () async {
     final row = Completer<Workspace?>();
-    final id = FutureProvider.autoDispose<String?>(currentWorkspaceId);
+    var letGo = false;
+    final id = FutureProvider.autoDispose<String?>((ref) {
+      ref.onDispose(() => letGo = true);
+      return currentWorkspaceId(ref);
+    });
     final container = ProviderContainer(
       overrides: [currentWorkspaceProvider.overrideWith((ref) => row.future)],
     );
     addTearDown(container.dispose);
 
     final answer = container.read(id.future);
-    // Long enough for a provider without a listener to be let go.
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // A provider without a listener is let go in the next turns.
+    for (var turn = 0; turn < 100 && !letGo; turn++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(letGo, isTrue, reason: 'still held, the read below would prove nothing');
     row.complete(_business('Studio'));
 
     expect(await answer.timeout(const Duration(seconds: 5)), 'ws-1');
