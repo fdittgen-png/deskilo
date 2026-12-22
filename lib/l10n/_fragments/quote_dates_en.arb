@@ -1,0 +1,6 @@
+{
+  "quoteLineDateSetByQuote": "Set by the day the quote is wanted by: clear that day to give each line its own",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  }
+}

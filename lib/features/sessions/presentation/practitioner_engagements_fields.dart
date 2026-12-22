@@ -15,9 +15,12 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/text/collation.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../money/domain/service_item.dart';
 import '../../money/providers/business_day_provider.dart';
+import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../domain/practitioner_engagements.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_engagement_dialog.dart';
@@ -48,9 +51,14 @@ class PractitionerEngagementsFields extends ConsumerWidget {
     required this.practitionerId,
     required this.draft,
     required this.refresh,
+    this.given = const {},
   });
 
   final String workspaceId;
+
+  /// The services the sheet gives the practitioner, as the sheet holds them while it is open: an engagement added may
+  /// name some of them.
+  final Set<String> given;
 
   /// Null for a practitioner not saved yet: it has no engagement to read.
   final String? practitionerId;
@@ -116,6 +124,8 @@ class PractitionerEngagementsFields extends ConsumerWidget {
   ) {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
+    final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: a service not read yet is not offered to an engagement, which then covers them all
+    final names = {for (final s in services) s.id: s.name};
     final stated = [
       for (final e in held)
         if (e.kind.stated) e,
@@ -132,6 +142,7 @@ class PractitionerEngagementsFields extends ConsumerWidget {
           _HeldEngagement(
             key: ValueKey('practitioner-engagement-${e.id}'),
             engagement: e,
+            serviceNames: names,
             draft: draft,
             today: today,
             refresh: refresh,
@@ -140,7 +151,11 @@ class PractitionerEngagementsFields extends ConsumerWidget {
           _EngagementLine(
             key: ValueKey('practitioner-engagement-added-$i'),
             title: engagementKindWord(l10n, a.kind),
-            subtitle: _dates(context, a.validFrom, a.validUntil),
+            subtitle: _withServices(
+              _dates(context, a.validFrom, a.validUntil),
+              a.serviceIds,
+              names,
+            ),
             chips: const [],
             action: IconButton(
               key: ValueKey('practitioner-engagement-added-$i-remove'),
@@ -163,6 +178,10 @@ class PractitionerEngagementsFields extends ConsumerWidget {
                 context,
                 workspaceId: workspaceId,
                 today: today,
+                services: [
+                  for (final id in given)
+                    if (names[id] case final name?) (id, name),
+                ]..sort((a, b) => compareNames(a.$2, b.$2)),
                 check: (d) => engagementProblem(
                   d,
                   held: held,
@@ -195,17 +214,30 @@ String _dates(BuildContext context, DateTime? from, DateTime? until) {
   };
 }
 
+/// [dates] followed by the names of the services an engagement covers, when it names some.
+String _withServices(String dates, Set<String> ids, Map<String, String> names) {
+  final named = [
+    for (final id in ids) ?names[id],
+  ]..sort(compareNames);
+  return [
+    if (dates.isNotEmpty) dates,
+    if (named.isNotEmpty) named.join(', '),
+  ].join(' · ');
+}
+
 /// An engagement the practitioner keeps: its word and dates, the record it names (to whoever may read it), and its end.
 class _HeldEngagement extends StatelessWidget {
   const _HeldEngagement({
     super.key,
     required this.engagement,
+    required this.serviceNames,
     required this.draft,
     required this.today,
     required this.refresh,
   });
 
   final PractitionerEngagement engagement;
+  final Map<String, String> serviceNames;
   final PractitionerEngagementsDraft draft;
   final DateTime today;
   final VoidCallback refresh;
@@ -222,7 +254,11 @@ class _HeldEngagement extends StatelessWidget {
       title: engagementKindWord(l10n, e.kind),
       subtitle: ending != null
           ? l10n.sessionEngagementEnds(appFormatOf(context).calendarDay(ending))
-          : _dates(context, e.validFrom, e.validUntil),
+          : _withServices(
+              _dates(context, e.validFrom, e.validUntil),
+              e.serviceIds,
+              serviceNames,
+            ),
       chips: [
         if (member != null)
           ActionChip(

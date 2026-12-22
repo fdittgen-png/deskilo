@@ -1,0 +1,14 @@
+{
+  "sessionEngagementServices": "Leistungen in diesem Tätigkeitsverhältnis",
+  "sessionEngagementServicesHint": "Keine gewählt: alle Leistungen, die die Fachkraft anbietet.",
+  "sessionEngagementWaitingTitle": "Termine ohne Tätigkeitsverhältnis",
+  "sessionEngagementWaitingHint": "Ein Termin wird in dem Tätigkeitsverhältnis seiner Fachkraft gegeben, das an seinem Tag gilt und seine Leistung umfasst. Wählen Sie hier eines, wo mehrere in Frage kommen oder wo es geendet hat.",
+  "sessionEngagementWaitingNone": "Kein Termin wartet auf ein Tätigkeitsverhältnis.",
+  "sessionEngagementWaitingEnded": "Sein Tätigkeitsverhältnis ({kind}) ist bis dahin beendet",
+  "sessionEngagementWaitingChoose": "Mehrere Tätigkeitsverhältnisse kommen in Frage",
+  "sessionEngagementWaitingNoneCovers": "Kein Tätigkeitsverhältnis umfasst diese Leistung an diesem Tag: ändern Sie die Tätigkeitsverhältnisse der Fachkraft",
+  "sessionEngagementChoice": "Gegeben als",
+  "sessionEngagementChosen": "Tätigkeitsverhältnis gespeichert",
+  "refusalSessionEngagementNotInForce": "Dieses Tätigkeitsverhältnis ist beendet oder gehört nicht zu dieser Fachkraft",
+  "refusalSessionEngagementFrozen": "Ein abgeschlossener Termin behält das Tätigkeitsverhältnis, in dem er gegeben wurde"
+}

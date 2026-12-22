@@ -40,6 +40,7 @@ import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_facts.dart';
+import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
@@ -119,11 +120,7 @@ class _OrderForm extends ChangeNotifier {
     if (oneTime.on && party == null) return null;
     if (subject == null && party == null) return null;
     // the order's day replaces its lines' days, as the server stores them: cleared later, the lines keep it
-    if (doc.endDate case final day?) {
-      for (final line in doc.lines) {
-        line.requestedOn = day;
-      }
-    }
+    doc.giveLinesDay(doc.endDate);
     return OrderDraftInput(
       subjectId: subject,
       oneTimeParty: party,
@@ -192,6 +189,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..orderId = value.orderId
           ..version = value.version
           ..revision = value.revision;
+        // the server sets the currency on every save (a draft never confirmed takes the business's): the field shows
+        // the one it kept, and the next save sends it back
+        if (value.currency case final code?) _form.header = _form.header.withCurrency(code);
         final read = await commands.read(workspaceId, value.orderId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
         // a removed line took its link with it; the others keep theirs
@@ -403,11 +403,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           onChanged: _form.changed,
           lineFacts: (line) => _lineFacts(l10n, line),
           // the day each line is wanted by, locked while the order's own day is set
-          lineFields: (i, line) => OrderLineWantedField(
+          lineFields: (i, line) => LineWantedField(
             key: ValueKey('order-line-$i-wanted-by'),
             line: line,
             fieldKey: 'order-line-$i-wanted-by-field',
-            orderDay: doc.endDate,
+            documentDay: doc.endDate,
+            lockedReason: l10n.orderLineDateSetByOrder,
             locked: _form.busy,
             onChanged: _form.changed,
           ),

@@ -27890,6 +27890,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpRefund => 'Refund an invoice';
 
   @override
+  String get mcpOpRequestToJoinSession => 'Send your request to join a class';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Ask to delete a booking that has started';
 
@@ -27950,6 +27953,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Change your reservations';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Withdraw your request to join a class';
 
   @override
   String get mcpOverviewTitle => 'Other connected databases';
@@ -37056,6 +37063,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Set by the day the quote is wanted by: clear that day to give each line its own';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }
@@ -38030,8 +38041,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'An engagement ends after it starts';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'A completed session keeps the engagement it was given under';
+
+  @override
   String get refusalSessionEngagementLink =>
       'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'This engagement has ended or is not this practitioner\'s';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -42062,6 +42081,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Also a supplier';
 
   @override
+  String get sessionEngagementChoice => 'Given as';
+
+  @override
+  String get sessionEngagementChosen => 'Engagement saved';
+
+  @override
   String get sessionEngagementEnd => 'End';
 
   @override
@@ -42113,9 +42138,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'It meets another engagement of the same kind';
 
   @override
+  String get sessionEngagementServices => 'Services under this engagement';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'None chosen: every service the practitioner gives.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'since $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose =>
+      'Several engagements could be chosen';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Its engagement ($kind) has ended by then';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'No session waits for an engagement.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'No engagement covers this service on that day: change the practitioner\'s engagements';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sessions waiting for an engagement';
 
   @override
   String get sessionEngagementsHint =>

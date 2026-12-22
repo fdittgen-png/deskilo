@@ -5,11 +5,20 @@
 --   * The installation's operator and the service role may ask; a person of a business may not, an anonymous caller
 --     cannot.
 --   * Every column the rule holds is counted, read from the catalogue.
---   * The checks of the columns whose earlier rule was already the code are validated; those of the sites, the billing
---     customers and the feature registry stay not valid, and every validated column counts nothing.
+--   * The checks of the columns whose earlier rule was already the code are validated, and so is the feature
+--     registry's (1259); those of the sites and the billing customers stay not valid, and every validated column
+--     counts nothing.
+--   * The feature registry's rows are written only by migrations: on a database built from them the audit counts none
+--     outside the rule, so every row the repository writes meets it. The one list the chain writes outside the
+--     earlier check, the EU group of the recapitulative statement, is kept as it is.
+--   * normalized_country_codes() repairs any registry list by one rule: a code in any case, an alias or a country's
+--     name becomes its code, `@eu` stays, anything else is dropped, and a list left empty is every country (null).
+--   * The repair, end to end: with the check set aside, rows holding such lists are written, repaired by the
+--     migration's own repair, and the check is put back and validated. A stored list that names no known country is
+--     never widened to every country: the repair refuses and names the feature.
 -- Rolled back.
 begin;
-select plan(9);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005099' || lpad(n::text, 4, '0'))::uuid;
@@ -86,12 +95,72 @@ select is(
      join pg_namespace n on n.oid = r.relnamespace and n.nspname = 'public'
     where k.contype = 'c' and not k.convalidated
       and pg_get_constraintdef(k.oid) ~ '\mcountry_codes?_ok\('),
-  array['billing_parties', 'feature_registry_entries', 'sites'],
-  'the rule is validated wherever the earlier rule was already the code; only three columns stay not valid');
+  array['billing_parties', 'sites'],
+  'validated where the earlier rule was the code, and on the feature registry; two columns stay not valid');
 select is(
   (select count(*) from audit_after
-    where table_name not in ('billing_parties', 'feature_registry_entries', 'sites') and non_conforming > 0),
+    where table_name not in ('billing_parties', 'sites') and non_conforming > 0),
   0::bigint, 'and no validated column holds a value outside it');
+select is(
+  (select non_conforming from audit_before where table_name = 'feature_registry_entries' and column_name = 'countries'),
+  0::bigint, 'every feature registry row the migrations write names its countries as codes or the EU group');
+select is((select countries from public.feature_registry_entries where feature_key = 'recapitulativeStatement'),
+  array['@eu'], 'the recapitulative statement is still offered in every EU member state');
+
+-- ── the repair rule ──
+select is(public.normalized_country_codes(array['fr']), array['FR'], 'a lower-case code becomes the code');
+select is(public.normalized_country_codes(array['el']), array['GR'],
+  'an alias the tax reference names becomes the country it stands for');
+select is(public.normalized_country_codes(array['Allemagne']), array['DE'], 'a country''s name becomes its code');
+select is(public.normalized_country_codes(array['ZZ']), null::text[], 'an unknown code is dropped');
+select is(public.normalized_country_codes(array[' de ', 'ZZ', 'fr', 'DE', '@EU', '']), array['DE', 'FR', '@eu'],
+  'a mixed list keeps each country once, where it first stood, and drops what stands for none');
+select is(public.normalized_country_codes(array['ZZ', 'Atlantis', '@xx']), null::text[],
+  'the rule alone reads a list left with no country as every country');
+select is(public.normalized_country_codes(array['DE', '@eu']), array['DE', '@eu'], 'a list within the rule is kept');
+select is(public.normalized_country_codes(null), null::text[], 'every country stays every country');
+
+-- ── the check ──
+select throws_ok($$insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries)
+                   values ('audit5366c', null, false, false, array['fr'])$$, '23514', null,
+  'the check refuses a lower-case code');
+select throws_ok($$insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries)
+                   values ('audit5366d', null, false, false, array['@xx'])$$, '23514', null,
+  'the check refuses a group it does not know');
+
+-- ── the repair, end to end ──
+-- the check set aside as an installation may have held lists before it; a row naming no known country refuses the
+-- migration's repair, and once it is fixed by hand the repair runs over the rest
+do $repair$
+declare v_def text;
+begin
+  select pg_get_constraintdef(k.oid) into v_def from pg_constraint k
+   where k.conrelid = 'public.feature_registry_entries'::regclass and k.conname = 'feature_registry_entries_countries_check';
+  perform set_config('t.countries_check', v_def, true);
+  alter table public.feature_registry_entries drop constraint feature_registry_entries_countries_check;
+  insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values
+    ('audit5366a', null, false, false, array['fr', 'ZZ', 'el', 'FR']),
+    ('audit5366b', null, false, false, array['Atlantis', '']);
+end;
+$repair$;
+select throws_like('select public.feature_registry_countries_repair()',
+  '%no known country: audit5366b %',
+  'a stored list naming no known country is never widened to every country: the repair refuses and names the feature');
+select is((select countries from public.feature_registry_entries where feature_key = 'audit5366a'),
+  array['fr', 'ZZ', 'el', 'FR'], 'and writes nothing');
+do $fixed$
+begin
+  -- the operator's own fix of the refused row
+  update public.feature_registry_entries set countries = array['DE'] where feature_key = 'audit5366b';
+  perform public.feature_registry_countries_repair();
+  execute format('alter table public.feature_registry_entries add constraint feature_registry_entries_countries_check %s not valid',
+    current_setting('t.countries_check'));
+end;
+$fixed$;
+select is((select countries from public.feature_registry_entries where feature_key = 'audit5366a'), array['FR', 'GR'],
+  'a stored list is repaired to the countries it named');
+select lives_ok('alter table public.feature_registry_entries validate constraint feature_registry_entries_countries_check',
+  'after the repair the check is validated over every row');
 
 select * from finish();
 rollback;

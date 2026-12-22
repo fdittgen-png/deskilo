@@ -28187,6 +28187,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpRefund => 'Rechnung erstatten';
 
   @override
+  String get mcpOpRequestToJoinSession =>
+      'Ihre Anfrage für die Teilnahme an einem Kurs senden';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Löschung einer bereits begonnenen Buchung beantragen';
 
@@ -28250,6 +28254,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Ihre Reservierungen ändern';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Ihre Anfrage für die Teilnahme an einem Kurs zurückziehen';
 
   @override
   String get mcpOverviewTitle => 'Weitere verbundene Datenbanken';
@@ -37444,6 +37452,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Vom gewünschten Tag des Angebots vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }
@@ -38428,8 +38440,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Tätigkeitsverhältnis endet nach seinem Beginn';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'Ein abgeschlossener Termin behält das Tätigkeitsverhältnis, in dem er gegeben wurde';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'Dieses Tätigkeitsverhältnis ist beendet oder gehört nicht zu dieser Fachkraft';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -42508,6 +42528,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Auch Lieferant';
 
   @override
+  String get sessionEngagementChoice => 'Gegeben als';
+
+  @override
+  String get sessionEngagementChosen => 'Tätigkeitsverhältnis gespeichert';
+
+  @override
   String get sessionEngagementEnd => 'Beenden';
 
   @override
@@ -42561,9 +42587,42 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es überschneidet sich mit einem anderen derselben Art';
 
   @override
+  String get sessionEngagementServices =>
+      'Leistungen in diesem Tätigkeitsverhältnis';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'Keine gewählt: alle Leistungen, die die Fachkraft anbietet.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'seit $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose =>
+      'Mehrere Tätigkeitsverhältnisse kommen in Frage';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Sein Tätigkeitsverhältnis ($kind) ist bis dahin beendet';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'Ein Termin wird in dem Tätigkeitsverhältnis seiner Fachkraft gegeben, das an seinem Tag gilt und seine Leistung umfasst. Wählen Sie hier eines, wo mehrere in Frage kommen oder wo es geendet hat.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'Kein Termin wartet auf ein Tätigkeitsverhältnis.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'Kein Tätigkeitsverhältnis umfasst diese Leistung an diesem Tag: ändern Sie die Tätigkeitsverhältnisse der Fachkraft';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Termine ohne Tätigkeitsverhältnis';
 
   @override
   String get sessionEngagementsHint =>

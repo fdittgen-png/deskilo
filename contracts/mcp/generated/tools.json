@@ -5023,7 +5023,7 @@
     {
       "name": "deskilo_book_session",
       "title": "Book a session",
-      "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason.",
+      "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_request_to_join_session asks for the place instead.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -6366,6 +6366,215 @@
       },
       "annotations": {
         "title": "Create a client",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_request_to_join_session",
+      "title": "Send a request to join a class",
+      "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), requests already closed (requests_closed, with the hours before the start they close), a request already waiting, a place already held or a message too long is refused, with the reason.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class to ask for: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What the person wants to tell the business, in their own words. Omit when they gave no message. The business may allow a shorter text: message_too_long is the refusal."
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "request_to_join_session"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Send a request to join a class",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_withdraw_join_request",
+      "title": "Withdraw a request to join a class",
+      "description": "Withdraws the person's own request to join one class while it still waits, by the session_id of the class, whether the request was sent from the app or by an assistant. A request the business already answered, or one already withdrawn or lapsed, is refused with the reason request_decided; a class the person sent no request for is refused with the reason unknown. A request for a whole course is withdrawn in the app.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class whose request to withdraw: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "withdraw_join_request"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Withdraw a request to join a class",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
