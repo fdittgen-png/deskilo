@@ -70,6 +70,8 @@ const _cardTypes = [
   EventType.sessionLateCheckIn,
   // #5255 -- a practitioner's request for a substitute, decided by those who plan sessions
   EventType.sessionSubstitute,
+  // a practitioner's room reservation, where the business approves them
+  EventType.sessionRoomReservation,
 ];
 
 /// A pickable validator: an active non-owner admin (owners always may

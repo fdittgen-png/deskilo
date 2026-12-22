@@ -228,6 +228,7 @@
         "sessionNotices": false,
         "sessionPasses": false,
         "sessionRequests": false,
+        "sessionRoomReservations": false,
         "sessions": false,
         "settlementFold": false,
         "setupGuide": true,

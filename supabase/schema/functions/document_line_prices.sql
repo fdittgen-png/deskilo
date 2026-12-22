@@ -10,7 +10,7 @@ AS $function$
            'source', coalesce(e ->> 'price_source',
                               case when coalesce(e ->> 'item_id', e ->> 'service_id') is null then 'none' else 'manual' end),
            'list_unit_price', e -> 'list_unit_price', 'discount_percent', e -> 'discount_percent',
-           'agreed_from', e -> 'agreed_from'))), '{}'::jsonb)
+           'agreed_from', e -> 'agreed_from', 'negotiated_unit_price', e -> 'negotiated_unit_price'))), '{}'::jsonb)
     from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
    where jsonb_typeof(e) = 'object' and e ->> 'line_id' is not null;
 $function$

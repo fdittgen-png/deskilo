@@ -2021,6 +2021,7 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
+  "biChangeAtPace": "{change} a questo ritmo",
   "biChangePoints": "{value} p.p.",
   "biChangeVsPrevious": "{change} vs periodo precedente",
   "biChangeVsYearAgo": "{change} vs anno scorso",
@@ -3043,6 +3044,8 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Apri la fonte",
+  "biPaceVsPrevious": "A questo ritmo {change} vs periodo precedente",
+  "biPaceVsYearAgo": "A questo ritmo {change} vs anno scorso",
   "biPastBasis": "Ricalcolato dai dati disponibili oggi, non da quelli conosciuti allora.",
   "biPdfEstimateNote": "Le linee tratteggiate e le fasce ombreggiate sono stime basate su periodi passati, non misurazioni.",
   "@biPdfEstimateNote": {
@@ -4295,9 +4298,9 @@
   "bookingOutsideWalkUpError": "Fuori dagli orari di apertura è possibile solo un check-in spontaneo, non una prenotazione in anticipo.",
   "bookingOverlapsAnother": "Il posto è già prenotato per parte di questo orario.",
   "bookingPastError": "Questa prenotazione è interamente nel passato.",
-  "bookingPlaceHoldsClass": "Questo spazio ospita una lezione in quel momento.",
+  "bookingPlaceHoldsClass": "Una lezione o una prenotazione della sala occupa questo spazio in quel momento.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingPriceCarnet": "Carnet",
   "bookingPriceCharge": "Addebito {amount}",
@@ -8950,6 +8953,7 @@
   "eventSessionRequestAcceptedWaiting": "La sua richiesta è stata accettata: è in lista d’attesa",
   "eventSessionRequestDeclined": "La sua richiesta non è stata accettata",
   "eventSessionRequestDeclinedReason": "La sua richiesta non è stata accettata: {reason}",
+  "eventSessionRoomReservationLine": "{actor} chiede di prenotare {room}",
   "eventSessionSubstituteLine": "{actor} chiede un sostituto per {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
@@ -9040,6 +9044,7 @@
   "eventTypeSessionReminder": "Promemoria di sessione",
   "eventTypeSessionRequestAccepted": "Richiesta accettata",
   "eventTypeSessionRequestDeclined": "Richiesta rifiutata",
+  "eventTypeSessionRoomReservation": "Prenotazione di una sala",
   "eventTypeSessionSubstitute": "Sostituto per una sessione",
   "eventTypeSettlementReview": "Liquidazione da verificare",
   "eventTypeSpaceReservation": "Prenotazioni di spazi interi",
@@ -10299,6 +10304,8 @@
   "featureSessionPassesTitle": "Carnet di sessioni",
   "featureSessionRequestsDesc": "Un corso o un percorso a cui si partecipa su richiesta: la persona invia una richiesta con un messaggio facoltativo e lei la accetta o la rifiuta. Una richiesta accettata prenota il posto, verificando di nuovo le sue regole e ciò che lo paga. Una richiesta in attesa non trattiene alcun posto. Disattivato: ogni corso si prenota direttamente.",
   "featureSessionRequestsTitle": "Corsi su richiesta",
+  "featureSessionRoomReservationsDesc": "Un professionista prenota una sala per un certo tempo: per le sessioni dell’attività, o per il proprio lavoro dove lei apre la sala a questo uso. La sala è allora occupata per tutti gli altri. Lei stabilisce gli orari, l’anticipo, la durata minima e massima e se approvarla, per l’attività e per sala. Disattivato: solo lei decide che cosa occupa una sala, nell’orario.",
+  "featureSessionRoomReservationsTitle": "Prenotazioni delle sale",
   "featureSessionsDesc": "Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell'azienda nelle sue sale.",
   "featureSessionsTitle": "Lezioni e appuntamenti",
   "featureSettlementFoldDesc": "Le fatture raggruppate in una scompaiono dalle liste come pari e si annidano sotto la fattura di raggruppamento, che porta tutte le loro righe. Su una fattura raggruppata ogni operazione è disattivata; resta solo il suo PDF, timbrato con il numero in cui è stata raggruppata. Disattivato: le fatture raggruppate restano elencate accanto a quella di raggruppamento.",
@@ -15833,6 +15840,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Il prezzo negoziato sarebbe {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "Nessun prezzo configurato",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -15840,6 +15856,10 @@
   "linePriceNothingToTake": "Nessun prezzo è configurato per questo articolo in questa unità e valuta.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Sconto sull'ordine",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Prezzo promozionale",
   "@linePricePromo": {
@@ -16138,6 +16158,8 @@
   "mcpConfirmPauseUntil": "Pausa dal {from} al {to}",
   "mcpConfirmPeriod": "Periodo: {period}",
   "mcpConfirmRefuse": "La sua risposta: rifiuta",
+  "mcpConfirmRoomForBusiness": "Per le sessioni dell’attività",
+  "mcpConfirmRoomOwnWork": "Per il suo lavoro",
   "mcpConfirmShareFrom": "Nuova quota di abbonamento: {pct} dal {date}",
   "mcpConfirmStale": "Questa richiesta non corrisponde più ai dati attuali o al suo accesso. Non è stato fatto nulla.",
   "mcpConfirmStepDone": "Verrà segnato come fatto.",
@@ -16326,6 +16348,7 @@
   "mcpOpRefund": "Rimborsare una fattura",
   "mcpOpRequestToJoinSession": "Inviare la sua richiesta di partecipare a un corso",
   "mcpOpReservationDeletion": "Chiedere l'eliminazione di una prenotazione già iniziata",
+  "mcpOpReserveRoom": "Prenotare una sala per lei, dopo la sua conferma",
   "mcpOpRespond": "Rispondere a una richiesta di validazione",
   "mcpOpSchedulePause": "Pianificare la pausa di un membro",
   "mcpOpScheduleShare": "Pianificare la quota di abbonamento di un membro da una data",
@@ -17896,6 +17919,49 @@
   "orderCurrencyField": "Valuta",
   "orderCurrencyHelper": "Tutti i prezzi dell'ordine sono in questa valuta. È fissata una volta confermato l'ordine.",
   "orderCurrencyLine": "Valuta: {currency}",
+  "orderDiscountAboveMost": "Su un ordine è consentito al massimo {percent}.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "lo sconto sull'ordine, una percentuale da 0 a 100 con al massimo due decimali",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Sconto sull'ordine",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "Al posto dei prezzi concordati con il cliente. Viene tolto da ogni prezzo di listino; i prezzi inseriti a mano restano.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Sconto sull'ordine: {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Inserisci una percentuale da 0 a 100 con al massimo due decimali.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "Lo sconto su questo ordine è troppo alto: è consentito al massimo {percent}.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Ordine cliente",
   "orderEditTitle": "Modifica l'ordine",
   "orderEventAmended": "Modifica {revision} aperta",
@@ -18197,7 +18263,7 @@
   "overviewOverdueTitle": "Crediti scaduti",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",
-  "overviewPendingInSpace": "{count, plural, =0{Nulla attende una decisione nello spazio.} one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
+  "overviewPendingInSpace": "{count, plural, one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
   "overviewPinned": "I Suoi riquadri fissati",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -18693,6 +18759,7 @@
   "permAllowsReadClientRecords": "Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.",
   "permAllowsRecordClientConsent": "Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.",
   "permAllowsRecordOutgoingPayments": "Registrare e annullare il pagamento a un membro per una richiesta approvata.",
+  "permAllowsReserveRooms": "Prenotare una sala per sé stessi come professionista, e annullare la propria prenotazione, secondo le regole dell’attività. La prenotazione di un’altra persona non può essere fatta né annullata.",
   "permAllowsUseMessages": "Usare conversazioni, il flusso degli avvisi e le notifiche.",
   "permAllowsViewAnalytics": "Consultare i dati operativi dello spazio, come l'occupazione; né persone né denaro.",
   "permAllowsViewCalendar": "Vedere il calendario.",
@@ -18815,6 +18882,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permReserveRooms": "Prenotare sale",
   "permUseMessages": "Usare la messaggistica",
   "@permUseMessages": {
     "description": "everyday permission"
@@ -21318,6 +21386,28 @@
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
+  "refusalSessionRoomReserveCancelClosed": "{hours, plural, one{Una prenotazione si annulla almeno {hours} ora prima dell’inizio} other{Una prenotazione si annulla almeno {hours} ore prima dell’inizio}}",
+  "refusalSessionRoomReserveHours": "Questa sala si prenota per il proprio lavoro dalle {from} alle {until}",
+  "refusalSessionRoomReserveNotLive": "Questa prenotazione non occupa più la sala",
+  "refusalSessionRoomReserveNotOwn": "Lei prenota una sala solo per sé, come professionista di questa attività",
+  "refusalSessionRoomReserveNoteLong": "{max, plural, one{La nota contiene al massimo {max} carattere} other{La nota contiene al massimo {max} caratteri}}",
+  "refusalSessionRoomReserveOver": "Questa prenotazione è terminata",
+  "refusalSessionRoomReserveOwnWorkClosed": "Questa sala non è aperta al lavoro proprio dei professionisti",
+  "refusalSessionRoomReservePast": "Questo momento è passato",
+  "refusalSessionRoomReservePeopleBooked": "{people, plural, one{{people} persona è iscritta: sposti o annulli prima le sessioni} other{{people} persone sono iscritte: sposti o annulli prima le sessioni}}",
+  "refusalSessionRoomReserveRefused": "Questa sala non si può prenotare così",
+  "refusalSessionRoomReserveTakenAppointment": "Sala occupata dalle {from} alle {until} da un appuntamento",
+  "refusalSessionRoomReserveTakenBooking": "Sala occupata dalle {from} alle {until} da una prenotazione della sua postazione",
+  "refusalSessionRoomReserveTakenClass": "Sala occupata dalle {from} alle {until} da un corso",
+  "refusalSessionRoomReserveTakenReservation": "Sala occupata dalle {from} alle {until} da una prenotazione",
+  "refusalSessionRoomReserveTimes": "Una prenotazione finisce dopo l’inizio, entro 24 ore",
+  "refusalSessionRoomReserveTooEarly": "{days, plural, one{Prenoti con al massimo {days} giorno di anticipo} other{Prenoti con al massimo {days} giorni di anticipo}}",
+  "refusalSessionRoomReserveTooLateHours": "{hours, plural, one{Prenoti con almeno {hours} ora di anticipo} other{Prenoti con almeno {hours} ore di anticipo}}",
+  "refusalSessionRoomReserveTooLateMinutes": "{minutes, plural, one{Prenoti con almeno {minutes} minuto di anticipo} other{Prenoti con almeno {minutes} minuti di anticipo}}",
+  "refusalSessionRoomReserveTooLong": "{minutes, plural, one{Prenoti questa sala per al massimo {minutes} minuto} other{Prenoti questa sala per al massimo {minutes} minuti}}",
+  "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Prenoti questa sala per almeno {minutes} minuto} other{Prenoti questa sala per almeno {minutes} minuti}}",
+  "refusalSessionRoomReserveUnknown": "Questa sala o questa prenotazione non esiste più",
+  "refusalSessionRoomReserved": "La sala è prenotata in quel momento",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRoomTooSmall": "La sala ospita meno persone dei posti della lezione.",
   "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
@@ -24720,6 +24810,9 @@
   "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "Lo staff, e il professionista per le proprie sessioni",
   "settingChoiceSessionsRequestWhenFullRefuse": "Rifiutare l’accettazione",
   "settingChoiceSessionsRequestWhenFullWaiting": "Mettere la persona in lista d’attesa",
+  "settingChoiceSessionsRoomReserveApprovalAlways": "Tutte",
+  "settingChoiceSessionsRoomReserveApprovalNone": "Nessuna",
+  "settingChoiceSessionsRoomReserveApprovalOwnWork": "Quelle per il proprio lavoro",
   "settingChoiceStockRepeatedScanAddOne": "Aggiungere uno",
   "settingChoiceStockRepeatedScanAskQuantity": "Chiedere la quantità",
   "settingCouldNotSave": "Impossibile salvare l'impostazione",
@@ -25050,6 +25143,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Quante volte un badge può essere letto nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.",
   "settingHintSecurityBadgeLockoutFailures": "Quanti tentativi di PIN errati sono consentiti su un badge durante il tempo di blocco. Può solo essere ridotto.",
@@ -25122,6 +25219,15 @@
   "settingHintSessionsRequestDeciders": "Chi accetta o rifiuta una richiesta: chi prenota per chiunque e, se lo desidera, anche il professionista della sessione, solo per le proprie sessioni. Nessuno decide la propria richiesta.",
   "settingHintSessionsRequestMessageMax": "Quanti caratteri può contenere il messaggio inviato con una richiesta. 0 non invia alcun messaggio.",
   "settingHintSessionsRequestWhenFull": "Cosa fa accettare una richiesta quando il corso è pieno: l’accettazione viene rifiutata e la richiesta resta in attesa, oppure la persona va in lista d’attesa.",
+  "settingHintSessionsRoomReserveAheadDays": "Con quanti giorni di anticipo un professionista può prenotare una sala. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveApproval": "Quali prenotazioni fatte dai professionisti attendono la sua approvazione. La sala resta riservata nell’attesa. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveCancelHours": "Fino a quante ore prima dell’inizio un professionista può annullare la propria prenotazione. Lei può sempre annullarla. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveFromMinute": "Da quando un professionista può prenotare una sala per il proprio lavoro, in minuti dopo la mezzanotte: 480 sono le 08:00. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveMaxMinutes": "Il tempo più lungo per cui un professionista può prenotare una sala. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveMinMinutes": "Il tempo più breve per cui un professionista può prenotare una sala. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveNoticeMinutes": "Quanto tempo prima dell’inizio, al più tardi, un professionista prenota una sala. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveOwnWork": "Se i professionisti possono prenotare sale per il proprio lavoro. Una sala può avere una regola propria.",
+  "settingHintSessionsRoomReserveUntilMinute": "Fino a quando un professionista può prenotare una sala per il proprio lavoro, in minuti dopo la mezzanotte: 1200 sono le 20:00. Una sala può avere una regola propria.",
   "settingHintSessionsSelfCheckInMinutes": "Quanti minuti prima di una sessione una persona può registrarsi dall'app. 0: registrano solo il personale e l'ingresso.",
   "settingHintSessionsWaitingList": "Un posto liberato va alla prima persona in attesa.",
   "@settingHintSessionsWaitingList": {
@@ -25409,6 +25515,10 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesMaxOrderDiscount": "Sconto massimo su un ordine (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
+  },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Letture da un luogo",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Letture di un badge",
   "settingLabelSecurityBadgeLockoutFailures": "Tentativi di PIN del badge prima del blocco",
@@ -25481,6 +25591,15 @@
   "settingLabelSessionsRequestDeciders": "Corsi: chi decide una richiesta",
   "settingLabelSessionsRequestMessageMax": "Corsi: lunghezza del messaggio di una richiesta",
   "settingLabelSessionsRequestWhenFull": "Corsi: accettare una richiesta quando è pieno",
+  "settingLabelSessionsRoomReserveAheadDays": "Sale: con quanto anticipo",
+  "settingLabelSessionsRoomReserveApproval": "Sale: approvazione",
+  "settingLabelSessionsRoomReserveCancelHours": "Sale: annullamento",
+  "settingLabelSessionsRoomReserveFromMinute": "Sale: lavoro proprio dalle",
+  "settingLabelSessionsRoomReserveMaxMinutes": "Sale: prenotazione più lunga",
+  "settingLabelSessionsRoomReserveMinMinutes": "Sale: prenotazione più breve",
+  "settingLabelSessionsRoomReserveNoticeMinutes": "Sale: preavviso",
+  "settingLabelSessionsRoomReserveOwnWork": "Sale: aperte al lavoro proprio di un professionista",
+  "settingLabelSessionsRoomReserveUntilMinute": "Sale: lavoro proprio fino alle",
   "settingLabelSessionsSelfCheckInMinutes": "Lezioni: registrazione autonoma (minuti prima)",
   "settingLabelSessionsWaitingList": "Lezioni: lista d'attesa per una lezione al completo",
   "@settingLabelSessionsWaitingList": {

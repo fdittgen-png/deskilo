@@ -29,6 +29,9 @@ name: Status · Instance doctor
 # scheduled run uses `--public`: levels, titles and counts, never the name
 # of a table, a policy or a function. The names are for an operator running
 # `dart run tool/instance.dart doctor` themselves.
+#
+# A second job compares the rules GitHub enforces on master with the committed
+# ones (docs/ci/master-ruleset.json). It needs no secret and no Flutter.
 
 on:
   schedule:
@@ -41,6 +44,11 @@ on:
         required: false
         type: string
         default: ''
+      only_rules:
+        description: Compare the rules for master only, leave the project alone
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: instance-doctor
@@ -53,7 +61,48 @@ permissions:
   contents: read
 
 jobs:
+  master-rules:
+    name: rules for master
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare the committed rules with the ones in force
+        id: rules
+        run: |
+          code=0
+          bash scripts/branch_protection.sh verify > rules.txt 2>&1 || code=$?
+          cat rules.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      # A run on another branch proves the check, it does not file an issue.
+      - name: Say so where the owner will see it
+        if: steps.rules.outputs.code == '1' && github.ref == 'refs/heads/master'
+        run: |
+          {
+            echo "GitHub does not enforce the committed rules for master (\`docs/ci/master-ruleset.json\`)."
+            echo
+            echo '```'
+            cat rules.txt
+            echo '```'
+            echo
+            echo "_[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})_"
+          } > body.md
+          bash scripts/ci/one_open_issue.sh "Instance doctor: the rules for master are not in force" body.md
+
+      # Red for drift (1) and for "could not look" (2): neither is proof.
+      - name: The rules must be in force
+        if: steps.rules.outputs.code != '0'
+        run: exit 1
+
   doctor:
+    if: ${{ !inputs.only_rules }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -130,10 +179,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TITLE="Instance doctor: sign-in health needs a look"
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" \
-            --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
           {
             echo "The daily check found something that stops people signing in."
             echo
@@ -146,12 +191,7 @@ jobs:
             echo
             echo "_[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})_"
           } > body.md
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file body.md
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" \
-              --title "$TITLE" --body-file body.md
-          fi
+          bash scripts/ci/one_open_issue.sh "Instance doctor: sign-in health needs a look" body.md
 
       # The check itself failing is different from the project being
       # unhealthy, and must not be swallowed by continue-on-error.

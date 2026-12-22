@@ -83,7 +83,7 @@ void main() {
     test('every source is read by its word, and a word of a newer server is no source', () {
       expect(
         [for (final s in LinePriceSource.values) s.wire],
-        ['negotiated_price', 'negotiated_discount', 'promo', 'list', 'manual', 'none'],
+        ['negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none'],
       );
       for (final s in LinePriceSource.values) {
         expect(LinePrice.fromJson({'source': s.wire})?.source, s);

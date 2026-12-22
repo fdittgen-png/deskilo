@@ -214,3 +214,4 @@ sessionAppointments | everywhere | y y y y y y y y y y
 clientRecords | everywhere | y y y y y y y y y y
 oneTimeCustomers | everywhere | y y y y y y y y y y
 sessionRequests | everywhere | y y y y y y y y y y
+sessionRoomReservations | everywhere | y y y y y y y y y y

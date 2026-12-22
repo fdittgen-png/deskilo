@@ -137,7 +137,9 @@ begin
             end if;
           exception when sqlstate 'DKO15' then
             -- #4690 a booking holds the room's place then: the occurrence is skipped and reported, never double-booked
-            v_skipped := v_skipped || jsonb_build_object('date', v_on, 'reason', 'room_place_booked');
+            get stacked diagnostics v_detail = pg_exception_detail;
+            v_skipped := v_skipped || jsonb_build_object('date', v_on, 'reason',
+              case when v_detail = 'room_reserved' then 'room_reserved' else 'room_place_booked' end);
           when sqlstate 'DKO02' then
             get stacked diagnostics v_detail = pg_exception_detail;
             raise exception '% is already taken on %', case v_detail when 'room_taken' then 'the room' else 'the practitioner' end,

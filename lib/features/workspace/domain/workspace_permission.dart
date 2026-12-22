@@ -198,7 +198,11 @@ enum WorkspacePermission {
 
   /// #4356 — a practitioner books an appointment for a client with themselves as the practitioner, and finds their
   /// clients by name. Not an admin default: whoever books for any practitioner already holds manageReservations.
-  bookOwnAppointments;
+  bookOwnAppointments,
+
+  /// A practitioner reserves a room for themselves, for the business's sessions or their own work, and cancels their own
+  /// reservation. Not an admin default: whoever manages the services reserves for anyone and cancels any.
+  reserveRooms;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;

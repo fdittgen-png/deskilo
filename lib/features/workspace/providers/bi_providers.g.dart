@@ -90,29 +90,29 @@ final class BiModuleResultFamily extends $Family
 }
 
 /// The module's own figure for each of the [count] periods ending at
-/// [end], oldest first. Each is the same read the page makes for one
-/// period; a period the data does not know (before the history, or a read
-/// that failed) is a gap in the series, never a zero, and never fails the
-/// others.
+/// [end], oldest first, in one read however many periods there are. A period
+/// the data does not know (before the history, one the server could not
+/// answer or did not reach in time) is a gap in the series, never a zero, and
+/// never fails the others.
 
 @ProviderFor(biModuleSeries)
 final biModuleSeriesProvider = BiModuleSeriesFamily._();
 
 /// The module's own figure for each of the [count] periods ending at
-/// [end], oldest first. Each is the same read the page makes for one
-/// period; a period the data does not know (before the history, or a read
-/// that failed) is a gap in the series, never a zero, and never fails the
-/// others.
+/// [end], oldest first, in one read however many periods there are. A period
+/// the data does not know (before the history, one the server could not
+/// answer or did not reach in time) is a gap in the series, never a zero, and
+/// never fails the others.
 
 final class BiModuleSeriesProvider
     extends
         $FunctionalProvider<AsyncValue<BiSeries>, BiSeries, FutureOr<BiSeries>>
     with $FutureModifier<BiSeries>, $FutureProvider<BiSeries> {
   /// The module's own figure for each of the [count] periods ending at
-  /// [end], oldest first. Each is the same read the page makes for one
-  /// period; a period the data does not know (before the history, or a read
-  /// that failed) is a gap in the series, never a zero, and never fails the
-  /// others.
+  /// [end], oldest first, in one read however many periods there are. A period
+  /// the data does not know (before the history, one the server could not
+  /// answer or did not reach in time) is a gap in the series, never a zero, and
+  /// never fails the others.
   BiModuleSeriesProvider._({
     required BiModuleSeriesFamily super.from,
     required (String, String, BiGrain, BiPeriod, int) super.argument,
@@ -163,13 +163,13 @@ final class BiModuleSeriesProvider
   }
 }
 
-String _$biModuleSeriesHash() => r'eef7404ffdf6523e00079ca2142404f93701853e';
+String _$biModuleSeriesHash() => r'9ba117fa8d48021ebe520b875468969bcdc15df0';
 
 /// The module's own figure for each of the [count] periods ending at
-/// [end], oldest first. Each is the same read the page makes for one
-/// period; a period the data does not know (before the history, or a read
-/// that failed) is a gap in the series, never a zero, and never fails the
-/// others.
+/// [end], oldest first, in one read however many periods there are. A period
+/// the data does not know (before the history, one the server could not
+/// answer or did not reach in time) is a gap in the series, never a zero, and
+/// never fails the others.
 
 final class BiModuleSeriesFamily extends $Family
     with
@@ -187,10 +187,10 @@ final class BiModuleSeriesFamily extends $Family
       );
 
   /// The module's own figure for each of the [count] periods ending at
-  /// [end], oldest first. Each is the same read the page makes for one
-  /// period; a period the data does not know (before the history, or a read
-  /// that failed) is a gap in the series, never a zero, and never fails the
-  /// others.
+  /// [end], oldest first, in one read however many periods there are. A period
+  /// the data does not know (before the history, one the server could not
+  /// answer or did not reach in time) is a gap in the series, never a zero, and
+  /// never fails the others.
 
   BiModuleSeriesProvider call(
     String workspaceId,
@@ -205,6 +205,114 @@ final class BiModuleSeriesFamily extends $Family
 
   @override
   String toString() => r'biModuleSeriesProvider';
+}
+
+/// The whole answers of [figure]'s function for the [count] periods ending at
+/// [end], oldest first: one read, shared by every module drawn from them.
+
+@ProviderFor(biWindowedSeries)
+final biWindowedSeriesProvider = BiWindowedSeriesFamily._();
+
+/// The whole answers of [figure]'s function for the [count] periods ending at
+/// [end], oldest first: one read, shared by every module drawn from them.
+
+final class BiWindowedSeriesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<BiBatchEntry>>,
+          List<BiBatchEntry>,
+          FutureOr<List<BiBatchEntry>>
+        >
+    with
+        $FutureModifier<List<BiBatchEntry>>,
+        $FutureProvider<List<BiBatchEntry>> {
+  /// The whole answers of [figure]'s function for the [count] periods ending at
+  /// [end], oldest first: one read, shared by every module drawn from them.
+  BiWindowedSeriesProvider._({
+    required BiWindowedSeriesFamily super.from,
+    required (String, BiWindowedFigure, BiPeriod, int) super.argument,
+  }) : super(
+         retry: biRetry,
+         name: r'biWindowedSeriesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$biWindowedSeriesHash();
+
+  @override
+  String toString() {
+    return r'biWindowedSeriesProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<BiBatchEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<BiBatchEntry>> create(Ref ref) {
+    final argument = this.argument as (String, BiWindowedFigure, BiPeriod, int);
+    return biWindowedSeries(
+      ref,
+      argument.$1,
+      argument.$2,
+      argument.$3,
+      argument.$4,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BiWindowedSeriesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$biWindowedSeriesHash() => r'31bad750627c1629e891b3107f78fec4afaefed5';
+
+/// The whole answers of [figure]'s function for the [count] periods ending at
+/// [end], oldest first: one read, shared by every module drawn from them.
+
+final class BiWindowedSeriesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<BiBatchEntry>>,
+          (String, BiWindowedFigure, BiPeriod, int)
+        > {
+  BiWindowedSeriesFamily._()
+    : super(
+        retry: biRetry,
+        name: r'biWindowedSeriesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The whole answers of [figure]'s function for the [count] periods ending at
+  /// [end], oldest first: one read, shared by every module drawn from them.
+
+  BiWindowedSeriesProvider call(
+    String workspaceId,
+    BiWindowedFigure figure,
+    BiPeriod end,
+    int count,
+  ) => BiWindowedSeriesProvider._(
+    argument: (workspaceId, figure, end, count),
+    from: this,
+  );
+
+  @override
+  String toString() => r'biWindowedSeriesProvider';
 }
 
 /// #1923 C — the saved views, through their definer RPCs.

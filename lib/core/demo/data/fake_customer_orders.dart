@@ -89,6 +89,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The configured prices of the space; unset (the widget tests), nothing is configured and a price stays as sent.
   LinePriceReader? linePrices;
 
+  /// The largest discount, in percent, the space allows on an order; the registry's default unless the Demo sets it.
+  int Function() discountMost = () => orderDiscountMost(null);
+
   /// #4880 -- when set (the Demo always sets it), an order is invoiced through the space's own money, as every other
   /// invoice; unset, the money-less widget tests read a placeholder invoice.
   StandaloneInvoiceCommands? invoicing;
@@ -242,7 +245,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it
-    acceptedLines: (r) => demoAcceptedLines(r.lines, _priced(_spaceOf(o), o, r)),
+    acceptedLines: (r) => demoAcceptedLines(
+      r.lines,
+      _priced(_spaceOf(o), o, r, discount: CustomerOrderHeader(r.header).discountPercent),
+    ),
   );
 
   @override
@@ -312,6 +318,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     if (orderId == null) {
       rev.takeUsualMethod(usualMethodOf(workspaceId, o.subjectId), named: input.header?.statesPaymentMethod ?? false);
     }
+    // as the server: a header sent is merged key by key, and the discount it leaves is judged before anything
+    // is written
+    final header = {...rev.header, ...?input.header?.toWire()};
+    final discount = demoOrderDiscount(o, header, most: discountMost());
     // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
     o.kind = o.kind.after(input.header, fixed: o.revisions.any((r) => r.confirmed), returnable: (id) => switch (
         _of(workspaceId).byId(id)) {
@@ -324,7 +334,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       linePrices,
       sent: demoLinesDated(_withIds(input.lines), wanted, on),
       stored: rev.lines,
-      document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency),
+      document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );
     rev
       ..orderedOn = on
@@ -336,8 +346,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
-    if (input.header case final header?) {
-      rev.header = {...rev.header, ...header.toWire()}
+    if (input.header != null) {
+      rev.header = header
         ..removeWhere((k, v) => v == null || k == OrderTypeKeys.type || k == OrderTypeKeys.returnsOrder ||
             k == OrderTypeKeys.project);
     }
@@ -352,13 +362,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
   /// customer accepted a line made from a quote at the quote's price, a return takes a line back at its order's, and an
-  /// amendment keeps the prices of the revision in force.
+  /// amendment keeps the prices of the revision in force. [discount] is the one the save leaves on the order.
   DemoPricedDocument _priced(
     String workspaceId,
     DemoOrderRow o,
     DemoOrderRevision rev, {
     DateTime? on,
     String? currency,
+    required String? discount,
   }) => (
     workspaceId: workspaceId,
     memberId: o.subjectId,
@@ -371,6 +382,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       _ => null,
     },
     inForce: o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull?.lines ?? const [],
+    discount: discount,
+    discountWas: CustomerOrderHeader(rev.header).discountPercent,
   );
 
   /// The space that holds the order [o].
@@ -416,7 +429,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1']);
     }
     // as the server: a configured price that moved since the draft was saved is seen before it is binding
-    final moved = await demoPricesMoved(linePrices, rev.lines, document: _priced(workspaceId, o, rev));
+    final discount = demoOrderDiscount(o, rev.header, most: discountMost());
+    final moved = await demoPricesMoved(
+      linePrices,
+      rev.lines,
+      document: _priced(workspaceId, o, rev, discount: discount),
+    );
     if (moved.isNotEmpty) throw OrderRefusal(OrderRefusalKind.pricesChanged, missing: moved);
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;

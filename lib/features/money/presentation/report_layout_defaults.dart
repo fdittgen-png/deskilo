@@ -53,6 +53,7 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       wantedBy: l10n.orderFieldRequestedOn,
       shipsOn: l10n.orderFieldShipsOn,
       listPrice: l10n.linePriceList,
+      orderDiscount: l10n.orderDiscountField,
       fromQuote: l10n.reportDocQuote,
       deliveryNote: l10n.reportDocDeliveryNote,
       deliveredOn: l10n.deliveryNoteDeliveredOnLabel,

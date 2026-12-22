@@ -8,6 +8,6 @@ CREATE OR REPLACE FUNCTION public.session_request_outcome(p_workspace_id uuid, p
 AS $function$
   select r.outcome || '{"replayed": true}'::jsonb from public.session_requests r
    where r.workspace_id = p_workspace_id and r.request_id = p_request_id
-     and r.operation in ('join_request', 'join_decide', 'join_withdraw')
+     and r.operation in ('join_request', 'join_decide', 'join_withdraw', 'room_reserve', 'room_move', 'room_cancel')
      and r.created_by_user = auth.uid() and r.outcome is not null
 $function$

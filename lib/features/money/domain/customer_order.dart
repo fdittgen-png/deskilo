@@ -34,6 +34,7 @@ export 'customer_order_status.dart';
 export 'customer_order_type.dart';
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
+export 'order_discount.dart';
 export 'order_line_origin.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';
@@ -340,6 +341,10 @@ enum OrderRefusalKind {
 
   /// DKQ13: a configured price moved since the draft was saved; [OrderRefusal.missing] says which ([LinePriceChange]).
   pricesChanged,
+
+  /// DKQ14: the discount on the order is above the most the business allows, which [OrderRefusal.missing] names
+  /// ([orderDiscountMostRefused]).
+  discountTooHigh,
 
   /// DKQ10: orders are switched off in this business.
   featureOff,

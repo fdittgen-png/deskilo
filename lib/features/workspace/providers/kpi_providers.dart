@@ -13,6 +13,7 @@ import '../data/supabase_kpi_repository.dart';
 import '../domain/bi_batch.dart';
 import '../domain/kpi_bank.dart';
 import '../domain/kpi_purchases.dart';
+import 'bi_windowed_reader.dart';
 import 'workspace_providers.dart';
 
 part 'kpi_providers.g.dart';
@@ -35,10 +36,14 @@ KpiRepository kpiRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 KpiBatchReader biBatchReader(Ref ref) {
   final kpis = ref.watch(kpiRepositoryProvider);
-  return BiQueryCoordinator(
+  final coordinator = BiQueryCoordinator(
     kpis is SupabaseKpiRepository
         ? SupabaseBiBatchReader(kpis.client)
-        : FanOutBatchReader(kpis, ref.watch(financeKpiRepositoryProvider)),
+        : FanOutBatchReader(
+            kpis,
+            ref.watch(financeKpiRepositoryProvider),
+            windowedFigureReader(ref),
+          ),
     // #2578 — the workspace's bound, read per batch (never watched: a
     // settings change must not drop the batches in flight).
     batchMax: () {
@@ -49,6 +54,8 @@ KpiBatchReader biBatchReader(Ref ref) {
           : SettingDefaults.biBatchMaxRequests;
     },
   );
+  ref.onDispose(coordinator.dispose);
+  return coordinator;
 }
 
 /// #1924 — the finance KPIs.
