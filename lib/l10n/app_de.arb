@@ -10405,6 +10405,8 @@
   "featureSessionPassesTitle": "Sitzungskarten",
   "featureSessionRequestsDesc": "Ein Kurs oder eine Kursreihe, an der man auf Anfrage teilnimmt: Die Person sendet eine Anfrage mit einer optionalen Nachricht, und Sie nehmen sie an oder lehnen sie ab. Eine angenommene Anfrage bucht den Platz; seine Regeln und was ihn bezahlt werden erneut geprüft. Eine wartende Anfrage hält keinen Platz. Aus: Jeder Kurs wird direkt gebucht.",
   "featureSessionRequestsTitle": "Kurse auf Anfrage",
+  "featureSessionRoomHireDesc": "Ein Behandler bezahlt einen Raum, den er für die eigene Arbeit reserviert. Sie legen einen Preis je Raum fest oder einen für einen einzelnen Behandler; er sieht ihn vor der Reservierung und erhält eine Rechnung je Reservierung oder je Monat. Sie legen fest, was eine späte Stornierung kostet. Nötig sind Rechnungen ohne Buchung. Aus: Einen Raum zu reservieren kostet nichts.",
+  "featureSessionRoomHireTitle": "Raummiete",
   "featureSessionRoomReservationsDesc": "Ein Behandler reserviert einen Raum für eine Zeit: für die Einheiten des Betriebs oder für die eigene Arbeit, wo Sie den Raum dafür öffnen. Der Raum ist dann für alle anderen belegt. Sie legen die Zeiten, den Vorlauf, die kürzeste und längste Dauer und die Freigabe fest, für den Betrieb und je Raum. Aus: Nur Sie entscheiden im Stundenplan, was einen Raum belegt.",
   "featureSessionRoomReservationsTitle": "Raumreservierungen",
   "featureSessionsDesc": "Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.",
@@ -16282,6 +16284,7 @@
   "mcpConfirmRefuse": "Ihre Antwort: ablehnen",
   "mcpConfirmRoomForBusiness": "Für die Sitzungen des Unternehmens",
   "mcpConfirmRoomOwnWork": "Für Ihre eigene Arbeit",
+  "mcpConfirmRoomPrice": "Kostet {price}",
   "mcpConfirmShareFrom": "Neuer Abonnementanteil: {pct} ab {date}",
   "mcpConfirmStale": "Diese Anfrage passt nicht mehr zu den aktuellen Daten oder Ihrem Zugriff. Es wurde nichts ausgeführt.",
   "mcpConfirmStepDone": "Er wird als erledigt markiert.",
@@ -21164,6 +21167,8 @@
   "quotesNew": "Neues Angebot",
   "quotesNotAllowed": "Sie dürfen die Angebote dieses Unternehmens nicht lesen.",
   "quotesTitle": "Angebote",
+  "rateCardFor": "Preis für",
+  "rateCardForEveryone": "Alle Behandler",
   "readStateDenied": "Dafür haben Sie keinen Zugriff. Fragen Sie bei Bedarf eine Administratorin oder einen Administrator des Arbeitsbereichs.",
   "@readStateDenied": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
@@ -21594,6 +21599,11 @@
   },
   "refusalSessionRequestWaiting": "Ihre Anfrage wartet bereits",
   "refusalSessionRequestsClosed": "{hours, plural, one{Anfragen enden {hours} Stunde vor dem Beginn} other{Anfragen enden {hours} Stunden vor dem Beginn}}",
+  "refusalSessionRoomCustomerUnknown": "Dieser Kunde kann hier keine Rechnung erhalten",
+  "refusalSessionRoomHireNotDue": "Für diese Reservierung ist nichts oder noch nichts fällig",
+  "refusalSessionRoomNoBillingCustomer": "Verknüpfen Sie zuerst einen Rechnungskunden",
+  "refusalSessionRoomNoHirePrice": "Für diesen Raum ist kein Mietpreis festgelegt, fragen Sie den Betrieb",
+  "refusalSessionRoomNoHireService": "Der Betrieb hat die Leistung für die Raummiete auf der Rechnung noch nicht gewählt",
   "refusalSessionRoomPlaceBooked": "Der Platz des Raums ist zu dieser Zeit gebucht.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -21621,6 +21631,7 @@
   "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Reservieren Sie diesen Raum für mindestens {minutes} Minute} other{Reservieren Sie diesen Raum für mindestens {minutes} Minuten}}",
   "refusalSessionRoomReserveUnknown": "Diesen Raum oder diese Reservierung gibt es nicht mehr",
   "refusalSessionRoomReserved": "Der Raum ist dann reserviert",
+  "refusalSessionRoomServiceUnknown": "Diese Leistung wird hier nicht angeboten",
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
   "refusalSessionRoomTooSmall": "Der Raum fasst weniger Personen, als der Kurs Plätze hat.",
   "refusalSessionRosterBadgeUnknown": "Dieser Ausweis ist nicht bekannt.",
@@ -25082,6 +25093,8 @@
   "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "Wer für alle bucht, und die Lehrperson für ihre Einheiten",
   "settingChoiceSessionsRequestWhenFullRefuse": "Annahme ablehnen",
   "settingChoiceSessionsRequestWhenFullWaiting": "Person auf die Warteliste setzen",
+  "settingChoiceSessionsRoomHireInvoicingMonth": "Eine Rechnung je Monat",
+  "settingChoiceSessionsRoomHireInvoicingReservation": "Eine Rechnung je Reservierung",
   "settingChoiceSessionsRoomReserveApprovalAlways": "Alle",
   "settingChoiceSessionsRoomReserveApprovalNone": "Keine",
   "settingChoiceSessionsRoomReserveApprovalOwnWork": "Die für eigene Arbeit",
@@ -25493,6 +25506,9 @@
   "settingHintSessionsRequestDeciders": "Wer eine Anfrage annimmt oder ablehnt: wer für alle bucht, und auf Wunsch auch die Lehrperson der Einheit, nur für ihre eigenen Einheiten. Niemand entscheidet über die eigene Anfrage.",
   "settingHintSessionsRequestMessageMax": "Wie viele Zeichen die mit einer Anfrage gesendete Nachricht enthalten darf. 0 sendet keine Nachricht.",
   "settingHintSessionsRequestWhenFull": "Was das Annehmen einer Anfrage bewirkt, wenn der Kurs ausgebucht ist: Die Annahme wird abgelehnt und die Anfrage wartet weiter, oder die Person kommt auf die Warteliste.",
+  "settingHintSessionsRoomHireInvoicing": "Wann ein gemieteter Raum abgerechnet wird: jede Reservierung nach ihrem Ende, oder ein ganzer Monat auf einer Rechnung nach seinem Ende.",
+  "settingHintSessionsRoomHireLateShare": "Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Nichts wird berechnet, wenn Sie stornieren oder wenn Sie den Raum für ihn reserviert oder zuletzt verschoben haben.",
+  "settingHintSessionsRoomHireService": "Die Leistung Ihres Katalogs, unter der ein gemieteter Raum abgerechnet wird; ihr Steuersatz gilt. Ohne sie kann kein Raum gemietet werden.",
   "settingHintSessionsRoomReserveAheadDays": "Wie viele Tage im Voraus ein Behandler einen Raum reservieren darf. Ein Raum kann eine eigene Regel haben.",
   "settingHintSessionsRoomReserveApproval": "Welche Reservierungen von Behandlern auf Ihre Freigabe warten. Der Raum bleibt währenddessen belegt. Ein Raum kann eine eigene Regel haben.",
   "settingHintSessionsRoomReserveCancelHours": "Bis wie viele Stunden vor dem Beginn ein Behandler seine Reservierung stornieren darf. Sie können sie immer stornieren. Ein Raum kann eine eigene Regel haben.",
@@ -25867,6 +25883,9 @@
   "settingLabelSessionsRequestDeciders": "Kurse: wer über eine Anfrage entscheidet",
   "settingLabelSessionsRequestMessageMax": "Kurse: Länge der Nachricht einer Anfrage",
   "settingLabelSessionsRequestWhenFull": "Kurse: Anfrage annehmen, wenn ausgebucht",
+  "settingLabelSessionsRoomHireInvoicing": "Raummiete: Abrechnung",
+  "settingLabelSessionsRoomHireLateShare": "Raummiete: späte Stornierung",
+  "settingLabelSessionsRoomHireService": "Raummiete: Leistung auf der Rechnung",
   "settingLabelSessionsRoomReserveAheadDays": "Räume: wie weit im Voraus",
   "settingLabelSessionsRoomReserveApproval": "Räume: Freigabe",
   "settingLabelSessionsRoomReserveCancelHours": "Räume: Stornierung",
@@ -26039,6 +26058,9 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
+  "settingServiceGone": "Die gewählte Leistung wird nicht mehr angeboten. Wählen Sie eine andere.",
+  "settingServiceNone": "Keine Leistung gewählt",
+  "settingServicePick": "Leistung wählen",
   "settingUnitAttempts": "Versuche",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."

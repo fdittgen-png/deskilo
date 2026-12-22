@@ -54,4 +54,17 @@ void main() {
     expect(FeatureRefusals.wordsFor(l10n, DkCode.dko15, 'room_reserved'), 'The room is reserved then');
     expect(FeatureRefusals.wordsFor(l10n, DkCode.dko15, 'room_place_booked'), isNot('The room is reserved then'));
   });
+
+  test('a room that cannot be hired says what is missing', () {
+    for (final (reason, said) in [
+      ('no_hire_price', 'No hire price is set for this room, ask the business'),
+      ('no_billing_customer', 'Link a billing customer first'),
+      ('no_hire_service', 'The business has not chosen the service room hire is invoiced as'),
+      ('service_unknown', 'This service is not on offer here'),
+      ('hire_not_due', 'Nothing is owed for this reservation, or not yet'),
+      ('customer_unknown', 'This customer cannot be invoiced here'),
+    ]) {
+      expect(words('{"reason": "$reason"}'), said);
+    }
+  });
 }

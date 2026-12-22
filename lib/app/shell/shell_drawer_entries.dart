@@ -18,6 +18,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
+import '../space_rental/rate_card_access.dart';
 import 'shell_attention_entries.dart';
 import 'shell_destinations.dart';
 import 'shell_main_entries.dart';
@@ -397,8 +398,8 @@ class DrawerEntries {
           () => go('/billing'),
           route: '/billing',
         ),
-      // #4690 — the places' rental prices: who prices a rental.
-      if (may(WorkspacePermission.manageBilling) && features.containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers]))
+      // #4690 — the places' rental prices: who prices a rental, or the rooms practitioners hire.
+      if (pricesPlaces(features.contains, permissions) || pricesHiredRooms(features.contains, permissions))
         DrawerEntry('drawer-space-rental', Icons.key_outlined, l10n.spaceRentalFeesTitle, () => go(Routes.spaceRental), route: Routes.spaceRental),
     ];
   }

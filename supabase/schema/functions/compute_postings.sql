@@ -42,17 +42,35 @@ declare
   v_converted jsonb;
   v_entry record;
   v_fx public.document_exchange_rates;
+  -- the days of the periods closed while the books counted in UTC
+  v_utc_days datemultirange;
+  -- the days on which documents without a site have no issuer
+  v_unissued datemultirange := '{}';
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'viewFinances') then
-    raise exception 'you may not read the books' using errcode = '42501';
+    raise exception 'you may not read the books' using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null or p_to < p_from then
-    raise exception 'a period runs from a day to a later one' using errcode = '22023';
+    raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
   end if;
   select s.country_code, s.is_default into v_country, v_default from public.sites s
    where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id;
-  if not found then raise exception 'unknown issuer' using errcode = '22023'; end if;
+  if not found then raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown'; end if;
+
+  -- A document that names no site is the default site's. It has no issuer
+  -- where the business has no default site, and in a period that was closed
+  -- and exported while it had none. Such documents are computed as if this
+  -- issuer answered for them, then taken out again and named (below), so
+  -- the rules that find them are written once.
+  if v_default then
+    select coalesce(range_agg(daterange(bp.period_from, bp.period_to, '[]')), '{}') into v_unissued
+      from public.book_periods bp
+     where bp.workspace_id = p_workspace_id and bp.issuer_missing and bp.reopened_at is null;
+  elsif (public.default_site(p_workspace_id)).id is null then
+    v_default := true;
+    v_unissued := '{(,)}';
+  end if;
 
   -- ── the tax points (0521) ─────────────────────────────────────────────
   -- The declaration's own engine (`vat_return_amounts`, 0402) dates the
@@ -61,6 +79,10 @@ begin
   -- tax point, as the FEC does it (`fec_writer.dart`).
   select coalesce(nullif(w.timezone, ''), 'UTC'), w.currency_code into v_tz, v_space
     from public.workspaces w where w.id = p_workspace_id;
+  -- Reopened periods count too: their documents may not slip into a period
+  -- closed since then.
+  select coalesce(range_agg(daterange(bp.period_from, bp.period_to, '[]')), '{}') into v_utc_days
+    from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.days_in_utc;
   select coalesce(jsonb_agg(jsonb_build_object('id', a.invoice_id, 'on', a.tax_point, 'percent', a.percent,
                                                'category', a.category, 'vat', a.gross_cents - a.net_cents)), '[]'::jsonb)
     into v_points
@@ -90,10 +112,10 @@ begin
        and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))
        and inv.voided_at is null
        and coalesce(inv.kind, '') <> 'settlement'
-       and inv.issued_at::date between p_from and p_to
+       and public.posting_day(inv.issued_at, v_tz, v_utc_days) between p_from and p_to
      order by inv.issued_at, inv.number
   loop
-    v_day := i.issued_at::date;
+    v_day := public.posting_day(i.issued_at, v_tz, v_utc_days);
     v_gross := coalesce((select sum((e ->> 'net_cents')::bigint + (e ->> 'vat_cents')::bigint)
                            from jsonb_array_elements(coalesce(i.vat_totals, '[]'::jsonb)) e), i.total_cents);
     if jsonb_array_length(coalesce(i.vat_totals, '[]'::jsonb)) = 0 then v_gross := i.total_cents; end if;
@@ -171,16 +193,16 @@ begin
     )
     select * from own union all select * from alloc where paid > 0
   loop
-    if m.matched_at::date between p_from and p_to and m.paid <> 0 then
-      v_day := m.matched_at::date;
+    v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);
+    if v_day between p_from and p_to and m.paid <> 0 then
       v_postings := v_postings || public.posting_bank_entry(p_workspace_id, m.id, public.posting_entry('bank',
         case when m.paid < 0 then 'refund' else 'receipt' end, v_day, m.id, m.number, m.currency,
         public.provider_clearing_lines(p_issuer_site_id, v_day, m.paid, m.clearing)
         || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.paid, false)));
     end if;
     v_rest := m.total_cents - m.paid;
-    if m.writeoff_at is not null and m.writeoff_at::date between p_from and p_to and v_rest > 0 then
-      v_day := m.writeoff_at::date;
+    v_day := public.posting_day(m.writeoff_at, v_tz, v_utc_days);
+    if v_day between p_from and p_to and v_rest > 0 then
       v_lines := '[]'::jsonb;
       v_n := greatest(jsonb_array_length(coalesce(m.vat_totals, '[]'::jsonb)), 1);
       v_gross := coalesce((select sum((e ->> 'net_cents')::bigint + (e ->> 'vat_cents')::bigint)
@@ -302,7 +324,7 @@ begin
 
     for pay in
       select a.amount_cents::bigint as amount, pd.id, pd.original_reference, pd.currency,
-             coalesce(p.reported_paid_on, (a.created_datetime at time zone 'UTC')::date) as paid_on,
+             coalesce(p.reported_paid_on, public.posting_day(a.created_datetime, v_tz, v_utc_days)) as paid_on,
              o.creditor_kind, a.payment_id
         from public.purchase_settlement_allocations a
         join public.purchase_obligations o on o.id = a.obligation_id
@@ -347,6 +369,25 @@ begin
         || public.posting_line(p_issuer_site_id, 'expenses', null, t.tax_point, t.owed - t.deductible, true)
         || public.posting_line(p_issuer_site_id, 'vat_output', v_grp, t.tax_point, t.owed, false));
     end loop;
+  end if;
+
+  -- ── what no issuer answers for: taken out, counted and named ──────────
+  if not isempty(v_unissued) then
+    select coalesce(jsonb_agg(e.p order by e.n) filter (where not e.left_out), '[]'::jsonb),
+           count(distinct e.p ->> 'document_id') filter (where e.left_out),
+           (array_agg(coalesce(nullif(e.p ->> 'document_number', ''), e.p ->> 'document_id')
+                      order by e.p ->> 'date', e.n) filter (where e.left_out))[1]
+      into v_postings, v_n, v_grp
+      from (select x.p, x.n,
+                   (x.p ->> 'date')::date <@ v_unissued
+                   and not exists (select 1 from public.invoices inv
+                                    where inv.id = (x.p ->> 'document_id')::uuid
+                                      and inv.site_id = p_issuer_site_id) as left_out
+              from jsonb_array_elements(v_postings) with ordinality x(p, n)) e;
+    if v_n > 0 then
+      v_blockers := v_blockers || jsonb_build_object('documents_without_issuer',
+        jsonb_build_object('block', 'documents_without_issuer', 'subject', v_grp, 'count', v_n));
+    end if;
   end if;
 
   -- ── a purchase in another currency, at its recorded rate ──────────────

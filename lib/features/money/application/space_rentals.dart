@@ -12,14 +12,16 @@ class SpaceRentals {
 
   final SpaceRentalRepository _repository;
 
-  /// Replaces one place's rate card: its lines, and whether it takes its parent's prices while it has none.
+  /// Replaces one place's rate card: its lines, and whether it takes its parent's prices while it has none; of a studio
+  /// room the one for everyone, or for [practitionerId].
   Future<CommandOutcome<void>> setRateCard(
     String workspaceId,
     RentalPlace place,
     List<PriceRuleLine> lines, {
     required bool fallback,
+    String? practitionerId,
   }) => runCommand(() async {
-    await _repository.setLines(workspaceId, place, lines);
+    await _repository.setLines(workspaceId, place, lines, practitionerId: practitionerId);
     if (place.kind.hasParent) await _repository.setFallback(workspaceId, place, on: fallback);
   }, what: 'the rental prices were not answered');
 
