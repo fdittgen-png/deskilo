@@ -29,6 +29,7 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/presentation/screens/inbox_screen.dart' show InboxFace;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDeskAnchor;
 import '../resource_agenda/resource_agenda.dart';
@@ -44,7 +45,7 @@ const _viewParam = 'view';
 class PlannerDayPage extends ConsumerWidget {
   const PlannerDayPage({required this.query, super.key});
 
-  /// The address' query (`day`, `cols`).
+  /// The address' query (`day`, `cols`, the alerts).
   final Map<String, String> query;
 
   @override
@@ -60,17 +61,32 @@ class PlannerDayPage extends ConsumerWidget {
     final format = businessClockFormatOf(context);
     final day = address.day;
     final l10n = context.l10n;
+    final alerts = plannerAlertsShown(ref, address);
+    final choice = EdgeFadeScroll(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      child: PlannerViewControl(
+        view: view,
+        onSelect: (next) => context.go(address.copyWith(view: next).location),
+        alerts: alerts,
+        onAlerts: (shown) => context.go(address.copyWith(view: view, alerts: shown).location),
+      ),
+    );
+    if (alerts) {
+      return Scaffold(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            choice,
+            const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          EdgeFadeScroll(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-            child: PlannerViewControl(
-              view: view,
-              onSelect: (next) => context.go(address.copyWith(view: next).location),
-            ),
-          ),
+          choice,
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
             child: Row(
