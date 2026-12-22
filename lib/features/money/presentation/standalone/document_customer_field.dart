@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/billing_customer.dart';
@@ -67,11 +67,9 @@ class DocumentCustomerField extends ConsumerWidget {
     List<BillingParty> parties, {
     required bool mayAdd,
   }) async {
-    final picked = await showAppSheet<_Pick>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
+    final picked = await showTask<_Pick>(
+      context,
+      size: TaskSize.short,
       builder: (_) => _CustomerList(
         customers: people.customers,
         members: people.members,
@@ -239,46 +237,52 @@ class _CustomerListState extends State<_CustomerList> {
     final l10n = context.l10n;
     final customers = _found(widget.customers);
     final members = _found(widget.members);
-    return Padding(
-      // the list stays above the keyboard while a name is typed
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.customers.length + widget.members.length >= _searchFrom)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: AppTextField(
-                key: const ValueKey('customer-pick-search'),
-                controller: _search,
-                label: l10n.billingCustomersSearch,
-                onChanged: (_) => setState(() {}),
+    return SafeArea(
+      child: Padding(
+        // the list stays above the keyboard while a name is typed
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.customers.length + widget.members.length >= _searchFrom)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+                child: AppTextField(
+                  key: const ValueKey('customer-pick-search'),
+                  controller: _search,
+                  label: l10n.billingCustomersSearch,
+                  onChanged: (_) {
+                    // a search is no work to lose: leaving the list never asks about it
+                    TaskSession.maybeOf(context)?.completed();
+                    setState(() {});
+                  },
+                ),
+              ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  if (customers.isNotEmpty) _heading(context, l10n.documentCustomersHeading),
+                  for (final c in customers) _row(context, c),
+                  if (members.isNotEmpty) _heading(context, l10n.documentMembersHeading),
+                  for (final c in members) _row(context, c),
+                  if (customers.isEmpty && members.isEmpty)
+                    Padding(padding: AppSpacing.mdAll, child: Text(l10n.documentCustomersNoneFound)),
+                ],
               ),
             ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                if (customers.isNotEmpty) _heading(context, l10n.documentCustomersHeading),
-                for (final c in customers) _row(context, c),
-                if (members.isNotEmpty) _heading(context, l10n.documentMembersHeading),
-                for (final c in members) _row(context, c),
-                if (customers.isEmpty && members.isEmpty)
-                  Padding(padding: AppSpacing.mdAll, child: Text(l10n.documentCustomersNoneFound)),
-              ],
-            ),
-          ),
-          if (widget.mayAdd) ...[
-            const Divider(height: 1),
-            ListTile(
-              key: const ValueKey('customer-pick-new'),
-              leading: const Icon(Icons.add),
-              title: Text(l10n.documentCustomerNew),
-              onTap: () => Navigator.of(context).pop(const _Pick(null)),
-            ),
+            if (widget.mayAdd) ...[
+              const Divider(height: 1),
+              ListTile(
+                key: const ValueKey('customer-pick-new'),
+                leading: const Icon(Icons.add),
+                title: Text(l10n.documentCustomerNew),
+                onTap: () => Navigator.of(context).pop(const _Pick(null)),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

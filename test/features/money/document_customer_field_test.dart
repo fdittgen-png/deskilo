@@ -214,6 +214,20 @@ void main() {
     expect(key('quote-no-customers'), findsNothing);
   });
 
+  testWidgets('a customer without a name is listed as one, and choosing it opens its record', (tester) async {
+    await open(tester, (_) => pages['quote']!, extra: [
+      billingCustomersWithOneTimeProvider.overrideWith(
+        (ref, _) async => const [BillingParty(subjectId: 'nameless', revision: 1, draft: BillingPartyDraft())],
+      ),
+    ]);
+    await tester.tap(key('quote-customer'));
+    await settle(tester);
+    expect(inside('customer-pick-nameless', 'Customer without a name'), findsOneWidget);
+    await tester.tap(key('customer-pick-nameless'));
+    await settle(tester);
+    expect(key('billing-customer-payment-method'), findsOneWidget, reason: 'the record, where the name is entered');
+  });
+
   testWidgets('without the right: no error, no customer name, no "New customer"', (tester) async {
     await open(tester, (_) => pages['standalone']!, extra: [billingCustomersReadableProvider.overrideWithValue(false)]);
     expect(key('read-failure'), findsNothing);
@@ -251,6 +265,17 @@ void main() {
     nothingReal('the field and the buyer');
     await check(tester);
     nothingReal('the check');
+  });
+
+  testWidgets('leaving the list after a search asks nothing', (tester) async {
+    await open(tester, (_) => pages['quote']!);
+    await tester.tap(key('quote-customer'));
+    await settle(tester);
+    await search(tester, 'plume');
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+    expect(key('customer-pick-search'), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   testWidgets('the town stands in the list and finds the customer', (tester) async {
