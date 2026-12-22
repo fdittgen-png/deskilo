@@ -18,7 +18,7 @@ import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
-import 'package:deskilo/features/money/providers/money_queries_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -159,7 +159,7 @@ void main() {
     expect((after.status, after.invoiceId), (QuoteStatus.converted, first.invoiceId));
   });
 
-  test('#4623 SO5 the telephone order\'s six mugs left the store on the Thursday of its week, delivered from the order',
+  test('#4623 SO5 four of the telephone order\'s six mugs left the store on the Thursday of its week, delivered from the order',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
     final telephone = (await container.read(customerOrdersProvider(id).future)).orders.singleWhere(
@@ -173,7 +173,16 @@ void main() {
       if (made.isEmpty) await Future<void>.delayed(Duration.zero);
     }
     expect(made, hasLength(1));
-    expect(made.single.lines.values.single.text, '6');
+    expect(made.single.lines.values.single.text, '4');
+    // the space's features are read before its orders say what is left
+    container.listen(goodsOnDeliveryProvider, (_, _) {});
+    for (var i = 0; i < 200 && !container.read(goodsOnDeliveryProvider); i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    // the customer is in a group; the order says it was delivered in part and what is left
+    final after = await container.read(customerOrderRepositoryProvider).orderById(id, telephone.id);
+    expect((after.delivery!.state, after.delivery!.lines.single.left.text), (OrderDeliveryState.partial, '2'));
+    expect((await container.read(customerOrderRepositoryProvider).backlog(id)).map((l) => l.orderId), contains(telephone.id));
     final at = made.single.deliveredAt;
     final monday = telephone.current!.orderedOn;
     expect(at.weekday == DateTime.thursday || at.difference(monday).inDays < 3, isTrue,

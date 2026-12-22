@@ -3184,6 +3184,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
+**Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
+
 ### Acceso por cuenta de un cliente facturado
 
 **Público:** Administrador/a · Propietario
@@ -3334,6 +3336,10 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Facturado.** Un pedido confirmado ofrece **Facturar este pedido**. Indique las fechas del servicio y de vencimiento y elija **Comprobar la factura**: la factura se calcula con sus propios ajustes fiscales y se compara con el total que el pedido fijó; si difiere (la fecha, los datos del cliente o los datos fiscales cambiaron), usted confirma que la ha revisado. **Emitir la factura** la emite una sola vez: volver a pedirlo, o que lo pida una segunda persona, da la misma factura, y una respuesta que no llegó se busca en el pedido antes de ofrecer cualquier otra cosa. La factura lleva la referencia del cliente y las **Condiciones de pago** que nombra el pedido; después el pedido queda facturado y abre su factura; ya no puede modificarse ni anularse. Un pedido con una modificación abierta se factura una vez confirmada o descartada la modificación. Cuando el pedido viene de un presupuesto, el presupuesto se factura con él, por la misma factura.
 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
+
+**Entregado por partes o entero.** La entrega parcial está permitida mientras no diga otra cosa. Impídala para toda la empresa en los ajustes, en **Entregar los pedidos por partes**, o elija **Entrega parcial** en un grupo de clientes, un cliente, un pedido o una de sus líneas: **Permitida**, **No permitida: entrega completa** o heredado. Vale lo más cercano: la línea antes que el pedido, el pedido antes que el cliente, el cliente antes que su grupo, el grupo antes que la empresa; una elección heredada dice de dónde viene, por ejemplo «Heredado: no permitida (grupo de clientes)». Cuando una línea no la permite, **Entregar** pone todo lo que queda de ella, bloquea la cantidad y dice por qué. Si solo es esa línea, puede dejarla para una entrega posterior; si es el propio pedido, todo lo pendiente sale junto, salvo las líneas que permiten partes. Lo que dicen el pedido y sus líneas queda fijado con la confirmación; lo que dicen el cliente, su grupo y la empresa se lee el día de la entrega. Los clientes y los grupos los ajusta quien gestiona los clientes de facturación.
+
+**Lo que queda.** La lista dice **Entregado en parte** o **Entregado** junto a cada pedido, y el filtro **Entregado en parte** muestra solo los pedidos que salieron en parte. **Pendiente de entrega**, encima de la lista, la convierte en una fila por línea de la que queda algo, primero el día deseado más próximo; toque una fila para abrir su pedido. En la Demo, Atelier Lumi, un cliente de un grupo, pidió seis tazas y recibió cuatro: quedan dos.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
 
@@ -4651,7 +4657,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 #### Socios comerciales
 
-**Proveedores** y **Clientes facturados**.
+**Proveedores**, **Clientes facturados** y **Grupos de clientes**.
 
 #### Organización
 

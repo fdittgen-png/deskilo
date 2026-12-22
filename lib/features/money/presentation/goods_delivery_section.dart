@@ -1,27 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 -- "To deliver" on an issued invoice or an accepted quote, with goods deliveries on: each goods line with what is
-// left of it, the deliveries made so far, and Deliver, which opens a sheet with a quantity per line still to deliver.
-// The rules (what is left, what a typed delivery may send) are the domain's (goods_delivery.dart); the server decides
-// again and its refusal is worded by the goods delivery's table (goods_delivery_refusal_words.dart).
+// left of it, the deliveries made so far, and Deliver, which opens the sheet (goods_delivery_sheet.dart).
+// What is left is the domain's rule (goods_delivery.dart); whether a line of an order may leave in parts is the server's
+// word (order_delivery.dart).
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
-import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'delivery_note_print.dart';
+import 'goods_delivery_sheet.dart';
+import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 
 /// The goods of one document and its deliveries. Shown only when the document has goods lines; [canDeliver] offers
 /// Deliver while something is left.
@@ -35,6 +34,8 @@ class GoodsDeliverySection extends ConsumerWidget {
     required this.canDeliver,
     this.sourceNumber = '',
     this.customer = (name: '', address: ''),
+    this.delivery,
+    this.onClosed,
   });
 
   final String workspaceId;
@@ -48,6 +49,13 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// The document's number or reference, and whom its goods go to: what a delivery note prints.
   final String sourceNumber;
   final ({String name, String address}) customer;
+
+  /// What the server says of an order's delivery: which lines may leave in parts. Null for an invoice and a quote, whose
+  /// lines always may.
+  final OrderDelivery? delivery;
+
+  /// Told when the delivery sheet closed, delivered or not: whoever shows the document reads it again.
+  final VoidCallback? onClosed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,20 +102,22 @@ class GoodsDeliverySection extends ConsumerWidget {
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   title: Text(line.label),
-                  subtitle: Text(
-                    line.done
-                        ? l10n.goodsLineDone
-                        : l10n.goodsLineLeft(line.left.text, line.ordered.text),
-                  ),
+                  subtitle: Text(_standing(l10n, line)),
                 ),
-              if (canDeliver && rows.any((l) => !l.done))
+              // a state this app does not know may forbid a delivery: it is said, and Deliver is not offered
+              if (_stateUnknown)
+                Text(
+                  l10n.orderDeliveryUnknown(delivery?.stateWord ?? ''),
+                  key: const ValueKey('goods-delivery-state-unknown'),
+                ),
+              if (canDeliver && !_stateUnknown && rows.any((l) => !l.done))
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: FilledButton.tonalIcon(
                     key: const ValueKey('goods-deliver'),
                     icon: const Icon(Icons.local_shipping_outlined),
                     label: Text(l10n.goodsDeliverAction),
-                    onPressed: () => _openSheet(context, ref, rows),
+                    onPressed: () => _deliver(context, rows),
                   ),
                 ),
               if (made.isNotEmpty) ...[
@@ -151,112 +161,31 @@ class GoodsDeliverySection extends ConsumerWidget {
     );
   }
 
-  Future<void> _openSheet(
-    BuildContext context,
-    WidgetRef ref,
-    List<DeliverableLine> rows,
-  ) async {
-    final open = [
-      for (final r in rows)
-        if (!r.done) r,
-    ];
-    final fields = FormControllers();
-    // each field starts with what is left, selected so that typing replaces it; a line that stays is cleared
-    for (final r in open) {
-      fields[r.lineId].text = r.left.text;
-      _selectAll(fields[r.lineId]);
-    }
-    final reached = <String>{};
-    final intent = SameIntent();
-    final key = (workspaceId: workspaceId, source: source, sourceId: sourceId);
-    final l10n = context.l10n;
-    Map<String, String> typed() => {
-      for (final r in open) r.lineId: fields[r.lineId].text,
+  /// Whether the server says a state of the delivery that this app does not know.
+  bool get _stateUnknown => delivery?.state == OrderDeliveryState.unknown;
+
+  /// What is left of [line], and, while something is, that no part of it leaves and which level says so.
+  String _standing(AppLocalizations l10n, DeliverableLine line) {
+    if (line.done) return l10n.goodsLineDone;
+    final left = l10n.goodsLineLeft(line.left.text, line.ordered.text);
+    return switch (delivery?.line(line.lineId)?.partial) {
+      final partial? when !partial.allowed =>
+        '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, partial))}',
+      _ => left,
     };
-    final done = await showScopedFormSheet(
+  }
+
+  /// Opens the delivery sheet over the lines still to deliver.
+  Future<void> _deliver(BuildContext context, List<DeliverableLine> rows) async {
+    await showGoodsDeliverySheet(
       context,
-      (ref) => AppFormSheet(
-        title: l10n.goodsDeliverSheetTitle,
-        submitLabel: l10n.goodsDeliverAction,
-        submitKey: const ValueKey('goods-deliver-submit'),
-        onDispose: fields.dispose,
-        validate: () =>
-            _deliveryFieldErrors(l10n, open, checkDelivery(open, typed())),
-        onSubmit: () async {
-          final outcome = checkDelivery(open, typed());
-          if (outcome.empty) return l10n.goodsDeliverNothing;
-          if (!outcome.ok) return null; // the fields say it
-          try {
-            await ref
-                .read(goodsDeliveryPortProvider)
-                .deliver(
-                  workspaceId,
-                  source,
-                  sourceId,
-                  lines: outcome.lines,
-                  requestId: intent.idFor(
-                    deliveryLinesJson(outcome.lines).toString(),
-                  ),
-                );
-            ref.invalidate(goodsDeliveriesProvider(key));
-            return null;
-          } on Object catch (e, st) {
-            TraceLogger.instance.warn(
-              'money',
-              'a delivery was not made',
-              error: e,
-              stackTrace: st,
-            );
-            return knownRefusalText(l10n, e) ??
-                l10n.goodsDeliveryRefusalNotDeliverable;
-          }
-        },
-        builder: (context, refresh) => [
-          for (final r in open) ...[
-            AppTextField(
-              key: ValueKey('goods-deliver-${r.lineId}'),
-              controller: fields[r.lineId],
-              fieldKey: r.lineId,
-              label: '${r.label} · ${l10n.goodsDeliverQuantity}',
-              helper: l10n.goodsLineLeft(r.left.text, r.ordered.text),
-              // a tap places the cursor and so drops the selection: the first one into a field selects it again
-              onTap: () {
-                if (reached.add(r.lineId)) _selectAll(fields[r.lineId]);
-              },
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-              ],
-            ),
-            const FormGap(),
-          ],
-        ],
-      ),
+      document: (workspaceId: workspaceId, source: source, sourceId: sourceId),
+      open: [
+        for (final r in rows)
+          if (!r.done) r,
+      ],
+      delivery: delivery,
     );
-    if (done && context.mounted) {
-      AppSnack.success(context, l10n.goodsDeliverDone);
-    }
+    if (context.mounted) onClosed?.call();
   }
 }
-
-/// Selects the whole text of [field].
-void _selectAll(TextEditingController field) =>
-    field.selection = TextSelection(baseOffset: 0, extentOffset: field.text.length);
-
-/// Each line's problem as words under its own field.
-Map<String, String> _deliveryFieldErrors(
-  AppLocalizations l10n,
-  List<DeliverableLine> lines,
-  DeliveryDraftOutcome outcome,
-) => {
-  for (final MapEntry(:key, :value) in outcome.problems.entries)
-    key: switch (value) {
-      DeliveryLineProblem.malformed => l10n.goodsDeliverMalformed,
-      DeliveryLineProblem.negative => l10n.goodsDeliverNegative,
-      DeliveryLineProblem.moreThanLeft => l10n.goodsDeliverMoreThanLeft(
-        lines.firstWhere((l) => l.lineId == key).left.text,
-      ),
-    },
-};

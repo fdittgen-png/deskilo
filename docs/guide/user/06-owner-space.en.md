@@ -661,7 +661,7 @@ Master data is the lists your business is set up with and that its pickers read:
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
-**Suppliers** and **Billing customers**.
+**Suppliers**, **Billing customers** and **Customer groups**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation

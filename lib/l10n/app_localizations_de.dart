@@ -6973,6 +6973,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerGroup => 'Kundengruppe';
+
+  @override
+  String billingCustomerGroupArchived(String name) {
+    return '$name (archiviert)';
+  }
+
+  @override
+  String get billingCustomerGroupNone => 'Keine Gruppe';
+
+  @override
+  String billingCustomerGroupNotSaved(String reason) {
+    return 'Der Kunde wurde gespeichert, seine Gruppe aber nicht. $reason';
+  }
+
+  @override
   String get billingCustomerIdentity => 'Identität';
 
   @override
@@ -7039,6 +7055,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.';
+
+  @override
+  String get billingCustomerPartialDeliveryNotSaved =>
+      'Der Kunde wurde gespeichert, seine Teillieferung nicht. Speichern Sie noch einmal.';
 
   @override
   String get billingCustomerPaymentMethod => 'Übliche Zahlungsart';
@@ -11339,6 +11359,81 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Noch kein Kontakt.';
+
+  @override
+  String get customerGroupAdd => 'Neue Gruppe';
+
+  @override
+  String get customerGroupArchivedRefused =>
+      'Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.';
+
+  @override
+  String get customerGroupCode => 'Gruppencode';
+
+  @override
+  String get customerGroupCodeHint =>
+      'Ein eigener kurzer Code, zum Beispiel HANDEL';
+
+  @override
+  String customerGroupCodeInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupCodeTaken =>
+      'Eine andere Kundengruppe hat diesen Code bereits.';
+
+  @override
+  String get customerGroupEditTitle => 'Kundengruppe bearbeiten';
+
+  @override
+  String get customerGroupName => 'Gruppenname';
+
+  @override
+  String customerGroupNameInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupNewTitle => 'Neue Kundengruppe';
+
+  @override
+  String get customerGroupPartialDeliveryNotSaved =>
+      'Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.';
+
+  @override
+  String get customerGroupSaveFailed =>
+      'Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get customerGroupStale =>
+      'Diese Kundengruppe hat sich geändert, seit Sie sie geöffnet haben. Schließen und öffnen Sie sie erneut; nichts wurde gespeichert.';
+
+  @override
+  String get customerGroupUnknown =>
+      'Diese Kundengruppe gehört nicht mehr zu Ihren.';
+
+  @override
+  String get customerGroupsEmpty => 'Noch keine Kundengruppen.';
+
+  @override
+  String get customerGroupsSubtitle =>
+      'Die Gruppen, in die Sie Ihre Rechnungskunden einteilen';
+
+  @override
+  String get customerGroupsTitle => 'Kundengruppen';
 
   @override
   String get customerLinksColumnAsked => 'Angefragt am';
@@ -19658,6 +19753,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverDone => 'Geliefert.';
 
   @override
+  String goodsDeliverLineNow(String line) {
+    return 'Jetzt liefern: $line';
+  }
+
+  @override
   String get goodsDeliverMalformed =>
       'Geben Sie eine Menge ein, etwa 2 oder 1,5.';
 
@@ -19683,6 +19783,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
+  String get goodsDeliveryRefusalLineWhole =>
+      'Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.';
+
+  @override
   String get goodsDeliveryRefusalMoreThanLeft =>
       'Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.';
 
@@ -19693,6 +19797,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalOff =>
       'Warenlieferungen sind in diesem Unternehmen ausgeschaltet: die Rechnung hat ihre Waren bei der Ausstellung ausgebucht.';
+
+  @override
+  String get goodsDeliveryRefusalOrderWhole =>
+      'Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.';
 
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
@@ -19715,6 +19823,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String goodsLineLeft(String left, String ordered) {
     return '$left von $ordered noch zu liefern';
+  }
+
+  @override
+  String goodsLineWhole(String source) {
+    return 'nur vollständig ($source)';
   }
 
   @override
@@ -32116,6 +32229,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderDeliveryColumn => 'Lieferung';
+
+  @override
+  String get orderDeliveryComplete => 'Geliefert';
+
+  @override
+  String get orderDeliveryPartial => 'Teilweise geliefert';
+
+  @override
+  String orderDeliveryUnknown(String word) {
+    return 'Unbekannter Lieferstatus: $word';
+  }
+
+  @override
   String orderDiscountAboveMost(String percent) {
     return 'Auf einen Auftrag sind höchstens $percent erlaubt.';
   }
@@ -32446,6 +32573,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ordersNew => 'Neuer Auftrag';
+
+  @override
+  String get ordersRemainingEmpty => 'Es ist nichts mehr zu liefern.';
+
+  @override
+  String get ordersRemainingLeft => 'Offen';
+
+  @override
+  String get ordersRemainingLine => 'Zeile';
+
+  @override
+  String ordersRemainingOf(String left, String ordered) {
+    return '$left von $ordered';
+  }
+
+  @override
+  String get ordersRemainingToDeliver => 'Noch zu liefern';
 
   @override
   String get ordersTitle => 'Kundenaufträge';
@@ -32864,6 +33008,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return '$title lösen';
   }
+
+  @override
+  String get partialDeliveryAllow => 'Erlaubt';
+
+  @override
+  String get partialDeliveryField => 'Teillieferung';
+
+  @override
+  String get partialDeliveryInherit => 'Übernommen';
+
+  @override
+  String partialDeliveryInheritedAllowed(String source) {
+    return 'Übernommen: erlaubt ($source)';
+  }
+
+  @override
+  String partialDeliveryInheritedStopped(String source) {
+    return 'Übernommen: gesperrt ($source)';
+  }
+
+  @override
+  String get partialDeliverySourceCustomer => 'Kunde';
+
+  @override
+  String get partialDeliverySourceDefault => 'Standard';
+
+  @override
+  String get partialDeliverySourceGroup => 'Kundengruppe';
+
+  @override
+  String get partialDeliverySourceLine => 'diese Zeile';
+
+  @override
+  String get partialDeliverySourceOrder => 'Auftrag';
+
+  @override
+  String partialDeliverySourceUnknown(String word) {
+    return 'unbekannte Ebene: $word';
+  }
+
+  @override
+  String get partialDeliverySourceWorkspace => 'Unternehmen';
+
+  @override
+  String get partialDeliveryStop => 'Gesperrt: nur vollständig';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -44849,8 +45038,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.';
 
   @override
+  String get settingHintSalesDeliveryCharges =>
+      'Es wird dadurch noch nichts berechnet.';
+
+  @override
   String get settingHintSalesMaxOrderDiscount =>
       'Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.';
+
+  @override
+  String get settingHintSalesPartialDelivery =>
+      'Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.';
 
   @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
@@ -45553,8 +45750,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufbewahrung in den USA, Bundesstaat (Jahre)';
 
   @override
+  String get settingLabelSalesDeliveryCharges => 'Lieferung berechnen';
+
+  @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Höchster Rabatt auf einen Auftrag (%)';
+
+  @override
+  String get settingLabelSalesPartialDelivery => 'Aufträge in Teilen liefern';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
