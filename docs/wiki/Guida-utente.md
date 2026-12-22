@@ -5180,6 +5180,34 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
+<!-- anchor: user.sessions.reserve-room -->
+### Prenotare una sala
+
+**Destinatari:** Amministratore · Proprietario
+
+Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve una lezione, un appuntamento o una prenotazione.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** o la **Pianificazione settimanale**, vada al giorno e tocchi **Prenota una sala**.
+2. Dica a cosa serve la sala: **Sessioni dell’attività** o **Clienti propri del professionista**. Nulla è scelto al posto suo. Chi gestisce i servizi sceglie anche il professionista, oppure **Pulizia o manutenzione** per bloccare la sala senza nessuno.
+3. Imposti il giorno e gli orari. Sono elencate tutte le sale: quelle libere si possono scegliere, le altre sono in grigio con il motivo (che cosa occupa la sala e fino a quando, o una regola dell'attività).
+4. Scelga una sala e tocchi **Prenota**. Compare quel giorno sotto **Sale prenotate**, nella **Pianificazione settimanale** e, per il professionista, sotto **Le mie sale questa settimana** in **Le mie**.
+5. Tocchi una prenotazione per aprirla. **Sposta la prenotazione** le dà un'altra sala, un altro giorno o un'altra ora; **Annulla la prenotazione** libera la sala.
+6. In una prenotazione per le sessioni dell'attività, chi pianifica tocca **Pianifica una lezione qui**: il modulo si apre con sala, giorno, ora e professionista già compilati.
+
+**Da sapere**
+
+- Il diritto **Prenotare sale** permette a un professionista di prenotare solo per sé; gli serve la propria scheda di professionista. Chi ha **Gestire servizi e pacchetti** prenota per chiunque e non è vincolato dalle regole seguenti.
+- Gli orari, l'anticipo, la durata minima e massima, i clienti propri e l'approvazione si impostano per l'attività e per ogni sala (**Sale: approvazione** e le impostazioni accanto).
+- Una prenotazione in attesa di approvazione tiene già la sua sala. Se la sposta chi gestisce i servizi, decide un'altra persona.
+- Chi può solo vedere l'elenco presenze legge che una sala è **Occupata** e quando, mai da chi né perché.
+- Una lezione pianificata in una prenotazione resta una bozza finché non tocca **Pubblica**: prima i clienti non vedono nulla. La pianificazione rifiuta una lezione in una sala tenuta da qualcun altro.
+- Una prenotazione in cui ci sono già persone iscritte non si sposta né si annulla; le viene detto quante sono. Sposti o annulli prima quelle sessioni.
+- Se la connessione cade, tocchi di nuovo **Prenota**: la sala viene prenotata una sola volta.
+
+**Vedi anche:** [Elenco presenze](#elenco-presenze) · [Orario](#orario)
+
 <!-- anchor: user.sessions.requests.decide -->
 ### Richieste di partecipazione
 

@@ -43883,7 +43883,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRoomPurposeNotBookable => 'Ménage ou entretien';
 
   @override
-  String get sessionRoomPurposeOwnWork => 'Les clients du praticien lui-même';
+  String get sessionRoomPurposeOwnWork =>
+      'Les clients de l’intervenant lui-même';
 
   @override
   String get sessionRoomPurposeTitle => 'À quoi sert la salle ?';
@@ -43930,7 +43931,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomReserveNoteHelper =>
-      'Lue par le praticien concerné et par qui gère les services.';
+      'Lue par l’intervenant concerné et par qui gère les services.';
 
   @override
   String get sessionRoomReserveRooms => 'Salle';

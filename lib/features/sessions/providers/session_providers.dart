@@ -55,7 +55,7 @@ export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_room_reservations.dart'
-    show RoomHoldDetails, RoomPurpose, RoomReservationState, SessionRoomReservationPort;
+    show RoomHoldDetails, RoomPurpose, RoomReservationState, RoomReserveRequest, SessionRoomReservationPort;
 export '../domain/session_roster.dart';
 export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #3635: the self check-in's refusals
 export '../domain/session_timetable.dart' show TimetableEntry;

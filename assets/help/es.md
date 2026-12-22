@@ -4928,6 +4928,33 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
+### Reservar una sala
+
+**Público:** Administrador/a · Propietario
+
+Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una clase, una cita ni una reserva.
+
+**Pasos**
+
+1. Abra **Lista de asistencia** o el **Planificador semanal**, vaya al día y toque **Reservar una sala**.
+2. Diga para qué es la sala: **Sesiones de la empresa** o **Clientes propios del profesional**. No hay nada elegido de antemano. Quien gestiona los servicios elige también al profesional, o **Limpieza o mantenimiento** para bloquear la sala sin nadie.
+3. Fije el día y las horas. Se muestran todas las salas: las libres se pueden elegir, las demás están en gris con el motivo (qué ocupa la sala y hasta cuándo, o una regla de la empresa).
+4. Elija una sala y toque **Reservar**. Aparece ese día en **Salas reservadas**, en el **Planificador semanal** y, para el profesional, en **Mis salas de esta semana** dentro de **Las mías**.
+5. Toque una reserva para abrirla. **Mover la reserva** le da otra sala, otro día u otra hora; **Cancelar la reserva** deja libre la sala.
+6. En una reserva para las sesiones de la empresa, quien planifica toca **Planificar una clase aquí**: el formulario se abre con la sala, el día, la hora y el profesional ya rellenos.
+
+**Conviene saber**
+
+- El derecho **Reservar salas** permite a un profesional reservar solo para sí mismo; necesita su propia ficha de profesional. Quien tiene **Gestionar servicios y paquetes** reserva para cualquiera y no está sujeto a las reglas siguientes.
+- Las horas, la antelación, la duración mínima y máxima, los clientes propios y la aprobación se fijan para la empresa y para cada sala (**Salas: aprobación** y los ajustes contiguos).
+- Una reserva pendiente de aprobación ya guarda su sala. Si la mueve quien gestiona los servicios, decide otra persona.
+- Quien solo puede ver la lista de asistencia lee que una sala está **Ocupada** y cuándo, nunca por quién ni para qué.
+- Una clase planificada en una reserva es un borrador hasta que toque **Publicar**: los clientes no ven nada antes. El planificador rechaza una clase en una sala que guarda otra persona.
+- Una reserva en la que ya hay personas inscritas no se mueve ni se cancela; se le indica cuántas son. Mueva o cancele antes esas sesiones.
+- Si se corta la conexión, toque de nuevo **Reservar**: la sala se reserva una sola vez.
+
+**Véase también:** [Lista de asistencia](help:user.sessions.roster) · [Horario](help:user.sessions.timetable)
+
 ### Solicitudes para unirse
 
 **Público:** Administrador/a · Propietario

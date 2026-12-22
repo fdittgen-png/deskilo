@@ -244,6 +244,7 @@
   "user.sessions.appointments": "Prenota un appuntamento",
   "user.members.client-records": "Tenere la scheda di un cliente",
   "user.sessions.roster": "Elenco presenze",
+  "user.sessions.reserve-room": "Prenotare una sala",
   "user.sessions.requests.decide": "Richieste di partecipazione",
   "user.sessions.book-for-client": "Prenotare per un cliente",
   "user.sessions.customers": "Clienti",
