@@ -3,12 +3,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -25,7 +23,6 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
-import '../books/chart_of_accounts_screen.dart' show ChartOfAccountsScreen;
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import 'book_profile_parts.dart';
 import 'book_software_field.dart';
@@ -53,22 +50,26 @@ String _bookProblemLabel(AppLocalizations l10n, BookProfileProblem p) =>
 
 /// #1869 — set who keeps the official books of one issuer: preview the
 /// fiscal year the choice gives, then save it as a version from a date.
-/// True when something was saved.
-Future<bool> _showBookProfileSheet(
+/// True when something was saved. [initial] fills in a new version.
+Future<bool> showBookProfileSheet(
   BuildContext context, {
   BookProfile? editing,
+  BookProfile? initial,
 }) async {
   // #4645 — a task: a side panel beside the page at the desk, a sheet on a phone
   final saved = await showTask<bool>(
     context,
     size: TaskSize.standard,
-    builder: (_) => _BookProfileSheet(editing: editing),
+    builder: (_) => _BookProfileSheet(editing: editing, initial: initial),
   );
   return saved ?? false;
 }
 
 class _BookProfileSheet extends ConsumerStatefulWidget {
-  const _BookProfileSheet({this.editing});
+  const _BookProfileSheet({this.editing, this.initial});
+
+  /// What a new version starts from; never saved over.
+  final BookProfile? initial;
 
   final BookProfile? editing;
 
@@ -140,7 +141,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
   @override
   void initState() {
     super.initState();
-    final e = widget.editing;
+    final e = widget.editing ?? widget.initial;
     if (e != null) {
       _issuer = e.issuerSiteId;
       _authority = e.authority;
@@ -178,6 +179,21 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
       revision: widget.editing?.revision ?? 0,
     );
   }
+
+  /// When income and charges count: on the document's day or when paid.
+  Widget _basisField(AppLocalizations l10n) => AppChoiceChips<AccountingBasis>(
+      key: const ValueKey('book-basis'),
+      choices: [
+        AppChoice(
+          value: AccountingBasis.accrual,
+          label: l10n.bookBasisAccrual,
+          key: const ValueKey('book-basis-accrual'),
+        ),
+        AppChoice(value: AccountingBasis.cash, label: l10n.bookBasisCash, key: const ValueKey('book-basis-cash')),
+      ],
+      selected: _basis,
+      onSelected: (v) => setState(() => _basis = v),
+    );
 
   Future<void> _save(BookProfile draft) async {
     final l10n = context.l10n;
@@ -295,6 +311,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
             ),
             if (_authority == BookAuthority.externalBook)
               ..._softwareFields(l10n, workspace.countryCode),
+            const FormGap(),
             CurrencyField(
               textKey: const ValueKey('book-currency'),
               controller: _currency,
@@ -302,8 +319,9 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
               label: l10n.bookCurrency,
               helper: workspace.currencyCode,
             ),
-            const FormGap.small(),
+            const FormGap(),
             Text(l10n.bookFiscalStart),
+            const FormGap(),
             FiscalStartField(
               key: const ValueKey('book-fiscal-start'),
               month: _month,
@@ -313,19 +331,9 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 _day = start.$2;
               }),
             ),
-            AppChoiceChips<AccountingBasis>(
-              key: const ValueKey('book-basis'),
-              choices: [
-                AppChoice(
-                  value: AccountingBasis.accrual,
-                  label: l10n.bookBasisAccrual,
-                  key: const ValueKey('book-basis-accrual'),
-                ),
-                AppChoice(value: AccountingBasis.cash, label: l10n.bookBasisCash, key: const ValueKey('book-basis-cash')),
-              ],
-              selected: _basis,
-              onSelected: (v) => setState(() => _basis = v),
-            ),
+            const FormGap(),
+            _basisField(l10n),
+            const FormGap(),
             AppDateField(
               key: const ValueKey('book-from'),
               label: l10n.bookEffectiveFromLabel,
@@ -370,12 +378,15 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
   }
 }
 
-/// #1869 — the books on the legal-identity screen: each saved version
+/// #1869 — the versions of who keeps the books: each saved version
 /// (issuer, authority, fiscal year, from when), one tap to correct it,
 /// and a new version. With no profile, the sentence says what DesKilo
 /// then is: pre-accounting.
 class BookProfileSection extends ConsumerWidget {
-  const BookProfileSection({super.key});
+  const BookProfileSection({super.key, this.initial});
+
+  /// What a new version starts from; null starts it empty.
+  final BookProfile? initial;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -404,26 +415,13 @@ class BookProfileSection extends ConsumerWidget {
                 )
               : null,
           trailing: const Icon(Icons.add),
-          onTap: () => _showBookProfileSheet(context),
+          onTap: () => showBookProfileSheet(context, initial: initial),
         ),
         RetentionClocksTile(
           country: ref.watch(currentWorkspaceProvider).value?.countryCode,
           workspaceId: ref.watch(currentWorkspaceProvider).value?.id,
         ),
         RecordsLocationTile(country: ref.watch(currentWorkspaceProvider).value?.countryCode),
-        for (final site in sites.values)
-          ListTile(
-            key: ValueKey('book-chart-${site.id}'),
-            dense: true,
-            contentPadding: const EdgeInsets.only(left: AppSpacing.lg),
-            leading: const Icon(Icons.account_tree_outlined),
-            title: Text(
-              l10n.bookChartTitle(site.name),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            // #4645 — the chart is a page of its own
-            onTap: () => context.push('${Routes.bookChart}?${ChartOfAccountsScreen.siteQuery}=${site.id}'),
-          ),
         for (final p in profiles)
           ListTile(
             key: ValueKey(
@@ -442,7 +440,7 @@ class BookProfileSection extends ConsumerWidget {
               '${fiscalYearOf(p, p.effectiveFrom).label}',
             ),
             trailing: const Icon(Icons.edit_outlined),
-            onTap: () => _showBookProfileSheet(context, editing: p),
+            onTap: () => showBookProfileSheet(context, editing: p),
           ),
       ],
     );

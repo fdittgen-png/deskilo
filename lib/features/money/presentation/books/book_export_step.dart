@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The last step of the books: the files of the year, each with why it cannot
+// be made and the step that puts it right.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../application/generic_journal_export.dart';
+import '../../providers/book_profile_providers.dart';
+import '../../providers/books_page_providers.dart';
+import '../../providers/money_providers.dart';
+import '../accounting_export.dart';
+import '../accounting_export_fec.dart' show exportFormatsOf;
+import '../accounting_export_refusals.dart';
+import '../invoice_actions.dart' show watchWorkspaceTaxReference;
+import '../widgets/accounting_export_sheet.dart';
+
+/// The formats of the business's country for the year of its latest document.
+class BookExportStep extends ConsumerWidget {
+  const BookExportStep({super.key, required this.workspaceId, required this.country, required this.onFix});
+
+  final String workspaceId;
+
+  /// The business's country, whose formats are listed.
+  final String country;
+
+  /// Opens the step that fixes a refused format.
+  final ValueChanged<BookStep> onFix;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final standIn = readsStandIn(ref, [invoicesProvider, bookProfilesProvider, bookYearCheckProvider(workspaceId)]);
+    if (standIn != null) return standIn;
+    final reference = watchWorkspaceTaxReference(ref);
+    final invoices = ref.watch(invoicesProvider).requireValue;
+    if (invoices.isEmpty) {
+      return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
+    }
+    if (reference == null) return Text(l10n.accountingExportContextNotReady);
+    final year = invoices.map((i) => i.issuedAt.year).reduce((a, b) => a > b ? a : b);
+    final formats = exportFormatsOf(ref, country, reference: reference);
+    final refusals = formatRefusals(
+      formats,
+      journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).requireValue),
+      country: country,
+      hasLocalBook: localBookOf(ref.watch(bookProfilesProvider).requireValue, year) != null,
+    );
+    return ListView(
+      children: [
+        Text(l10n.booksExportYear('$year'), style: Theme.of(context).textTheme.titleMedium),
+        for (final f in formats)
+          AccountingFormatTile(
+            format: f,
+            refusal: refusals[f.id],
+            onFix: onFix,
+            onChosen: () => unawaited(exportAccountingFile(context, ref, invoices, label: '$year', format: f)),
+          ),
+      ],
+    );
+  }
+}

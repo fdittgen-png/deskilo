@@ -8260,25 +8260,25 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 **See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### The chart of accounts
+### The books
 
 **Audience:** Owner · Billing administrator
 
-You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+You keep the books in DesKilo, or your accountant does, and you want the files of the year with every document in them.
 
 **Steps**
 
-1. Open [Chart of accounts](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
-2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
-3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
-4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
+3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
+4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
 
 **Good to know**
 
-- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
-- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
-- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
-- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+- The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- No journal is written while the books hold none of the year's documents: the page says how many are missing.
+- Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept
@@ -8289,7 +8289,7 @@ Some countries say where a business keeps its books, and you want to know what t
 
 **Steps**
 
-1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity) and go to the **Accounting book** section.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) and choose **Who keeps the books**.
 2. Read **Where the records are kept**, next to the retention periods.
 3. For a Canadian business whose records are kept outside Canada, enter **CRA authorisation to keep records outside Canada** in the workspace settings, under **Records location**.
 

@@ -7921,7 +7921,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Standort hat noch keine Konten. Beginnen Sie mit dem vorgeschlagenen Kontenplan oder legen Sie eigene an.';
 
   @override
-  String get bookChartPageTitle => 'Kontenplan';
+  String get bookChartPageTitle => 'Buchhaltung';
 
   @override
   String get bookChartRefused =>
@@ -7958,8 +7958,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'Diese Konten werden angelegt, jedes mit der Buchungsart, die es ab heute bucht. Sie können jedes danach ändern.';
+  String bookChartSuggestedIntro(String day) {
+    return 'Diese Konten werden angelegt, jedes mit seiner Buchungsart, gültig ab $day. Sie können jedes danach ändern.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8558,6 +8559,74 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bookingWalkUpTodayError =>
       'Ein spontaner Check-in muss heute beginnen.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Konten ab $day anwenden';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'Dateien für $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · das Jahr beginnt am $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Konten vervollständigen';
+
+  @override
+  String get booksFixKeeper => 'Angeben, wer die Bücher führt';
+
+  @override
+  String get booksKeeperAccountant => 'Mein Steuerberater';
+
+  @override
+  String get booksKeeperMe => 'Ich selbst, hier';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Belege vor dem $day haben keine Konten',
+      one: '1 Beleg vor dem $day hat keine Konten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText =>
+      'Wer die Bücher führt, die Konten und die Dateien';
+
+  @override
+  String get booksNeedAccounts =>
+      'Legen Sie zuerst die Konten an: für dieses Land gibt es keine vollständige Vorschlagsliste.';
+
+  @override
+  String get booksNoSite =>
+      'Die Buchhaltung braucht die Adresse Ihres Betriebs, und keine konnte gelesen werden.';
+
+  @override
+  String get booksQuestion => 'Wer führt Ihre Bücher?';
+
+  @override
+  String get booksStepDone => 'Bereit';
+
+  @override
+  String get booksStepExport => 'Journale und Export';
+
+  @override
+  String get booksStepKeeper => 'Wer die Bücher führt';
+
+  @override
+  String get booksStepNotNeeded => 'Nicht nötig';
+
+  @override
+  String get booksStepOpen => 'Offen';
 
   @override
   String get bootFailedBody =>
@@ -25521,7 +25590,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Ordnen Sie zuerst diese Rollen im Kontenplan zu: $roles';
+    return 'Diese Buchungsarten haben noch kein Konto: $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'Diese Belege konnten nicht gebucht werden: $documents';
   }
 
   @override
@@ -25541,11 +25615,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'Das Journal stammt aus einer hier geführten Buchhaltung: richten Sie zuerst den Kontenplan des Ausstellers ein.';
+      'Das Journal braucht hier geführte Bücher: Geben Sie zuerst an, wer sie führt.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'Diese Einkäufe sind in einer anderen Währung als der des Space und haben keinen erfassten Wechselkurs; es wurde nichts geschrieben. Erfassen Sie zuerst den Kurs jedes einzelnen: $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege des Jahres sind nicht in den Büchern, darum gibt es keine Datei.',
+      one: '1 Beleg des Jahres ist nicht in den Büchern, darum gibt es keine Datei.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25576,6 +25662,19 @@ class AppLocalizationsDe extends AppLocalizations {
       other:
           'Die Bücher enthalten $count Einträge, die diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.',
       one: 'Die Bücher enthalten 1 Eintrag, den diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist $first. Es wurde nichts geschrieben.',
+      one:
+          '1 Beleg gehört zu keiner Adresse Ihres Betriebs: $first. Es wurde nichts geschrieben.',
     );
     return '$_temp0';
   }
