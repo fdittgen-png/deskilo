@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Ville",
   "billingCustomerCompany": "Société",
   "billingCustomerConsumer": "Particulier",
-  "billingCustomerCountry": "Code pays",
-  "billingCustomerCountryHint": "Deux lettres, par exemple FR",
   "billingCustomerCountryInvalid": "Utilisez deux lettres, par exemple FR.",
   "billingCustomerCourtesy": "Civilité",
   "billingCustomerEditTitle": "Modifier le client facturé",
@@ -4223,7 +4221,9 @@
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleMappedUnreadable": "Associé à un compte que cette version de l'application ne peut pas lire.",
   "bookRolePrepayments": "Charges constatées d'avance",
+  "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleRevenue": "Produits",
+  "bookRoleRevenueGoods": "Ventes de marchandises",
   "bookRoleStock": "Stocks (marchandises)",
   "bookRoleSuppliers": "Fournisseurs",
   "bookRoleVatInput": "TVA déductible",
@@ -16331,7 +16331,7 @@
   "masterDataSuppliersDesc": "Ceux à qui vous achetez",
   "masterDataTills": "Caisses",
   "masterDataTillsDesc": "Les caisses du comptoir et la disposition de leurs touches",
-  "masterDataUnknownCode": "Ce n'est pas une entrée valide. Choisissez-en une dans la liste.",
+  "masterDataUnknownCode": "Entrée non valide. Choisissez-en une dans la liste.",
   "masterDataUnlisted": "Ce n'est pas dans la liste : choisissez-en un",
   "@masterDataUnlisted": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
@@ -21556,6 +21556,10 @@
   "refusalMoneyLocaleLocked": "La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré.",
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
+  },
+  "refusalNothingToRefund": "Rien n'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
   },
   "refusalOpenStock": "Ouvrir le stock",
   "@refusalOpenStock": {
@@ -27288,10 +27292,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Pays (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Supprimer ce site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -30049,10 +30049,6 @@
   },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Pays (2 lettres)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "C’est un identifiant de groupe TVA",

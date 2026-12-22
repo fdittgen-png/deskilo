@@ -7018,12 +7018,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerConsumer => 'Particulier';
 
   @override
-  String get billingCustomerCountry => 'Code pays';
-
-  @override
-  String get billingCustomerCountryHint => 'Deux lettres, par exemple FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Utilisez deux lettres, par exemple FR.';
 
@@ -8227,7 +8221,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookRolePrepayments => 'Charges constatées d\'avance';
 
   @override
+  String get bookRolePurchasesGoods => 'Achats de marchandises à revendre';
+
+  @override
   String get bookRoleRevenue => 'Produits';
+
+  @override
+  String get bookRoleRevenueGoods => 'Ventes de marchandises';
 
   @override
   String get bookRoleStock => 'Stocks (marchandises)';
@@ -28177,7 +28177,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get masterDataUnknownCode =>
-      'Ce n\'est pas une entrée valide. Choisissez-en une dans la liste.';
+      'Entrée non valide. Choisissez-en une dans la liste.';
 
   @override
   String get masterDataUnlisted =>
@@ -39371,6 +39371,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Rien n\'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.';
+
+  @override
   String get refusalOpenStock => 'Ouvrir le stock';
 
   @override
@@ -49839,9 +49843,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteCity => 'Ville';
 
   @override
-  String get siteCountry => 'Pays (code)';
-
-  @override
   String get siteDelete => 'Supprimer ce site';
 
   @override
@@ -54076,9 +54077,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Pays (2 lettres)';
 
   @override
   String get suppliersFieldGroup => 'C’est un identifiant de groupe TVA';

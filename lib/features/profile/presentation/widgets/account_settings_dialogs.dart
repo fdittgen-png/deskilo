@@ -186,7 +186,6 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
               builder: (context, error, _) => CountryField(
                 controller: _country,
                 textKey: const ValueKey('address-country'),
-                label: l10n.workspaceCountryLabel,
                 list: CountryList.postal,
                 error: error,
                 onChanged: (_) => _countryError.value = null,

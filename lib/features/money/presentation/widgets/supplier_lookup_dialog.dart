@@ -325,7 +325,6 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
             CountryField(
               controller: _countryText,
               textKey: const ValueKey('supplier-lookup-country'),
-              label: l10n.workspaceCountryLabel,
               list: CountryList.postal,
               error: _countryError,
               enabled: !_busy,

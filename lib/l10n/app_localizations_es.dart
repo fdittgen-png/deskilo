@@ -6988,12 +6988,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerConsumer => 'Particular';
 
   @override
-  String get billingCustomerCountry => 'Código de país';
-
-  @override
-  String get billingCustomerCountryHint => 'Dos letras, por ejemplo ES';
-
-  @override
   String get billingCustomerCountryInvalid => 'Use dos letras, por ejemplo ES.';
 
   @override
@@ -8192,7 +8186,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookRolePrepayments => 'Gastos anticipados';
 
   @override
+  String get bookRolePurchasesGoods => 'Compra de mercancías para reventa';
+
+  @override
   String get bookRoleRevenue => 'Ingresos';
+
+  @override
+  String get bookRoleRevenueGoods => 'Venta de mercancías';
 
   @override
   String get bookRoleStock => 'Existencias (mercaderías)';
@@ -39191,6 +39191,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.';
 
   @override
+  String get refusalNothingToRefund =>
+      'No hay nada que devolver por esta nota de crédito: reduce lo que aún se debe de su factura.';
+
+  @override
   String get refusalOpenStock => 'Abrir las existencias';
 
   @override
@@ -49603,9 +49607,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteCity => 'Ciudad';
 
   @override
-  String get siteCountry => 'País (código)';
-
-  @override
   String get siteDelete => 'Eliminar esta sede';
 
   @override
@@ -53833,9 +53834,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contacto';
-
-  @override
-  String get suppliersFieldCountry => 'País (2 letras)';
 
   @override
   String get suppliersFieldGroup => 'Es un identificador de grupo de IVA';

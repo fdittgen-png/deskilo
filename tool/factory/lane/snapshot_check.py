@@ -77,8 +77,10 @@ def migration_findings(paths):
             # Something later patches, drops or defines it again: its snapshot is not this body.
             if any(name in groups for groups in PATCH.findall(rest)) or any(d.group(1) == name for d in DEFINITION.finditer(rest)):
                 continue
-            # Patches in other forms name the function next to an anchor; those stay the database's to judge.
-            if "anchor_replace" in rest and re.search(r"\b" + name + r"\b", rest):
+            # Patches in other forms name the function as a text next to an anchor; those stay the database's to judge. A
+            # grant, a call or a comment names it without quotes and changes nothing (22 Dec: every function a migration
+            # granted after its definition went unchecked as soon as the file also held an anchored patch).
+            if "anchor_replace" in rest and re.search(r"'(?:public\.)?" + name + r"\b", rest):
                 continue
             parts = snapshot_parts(name)
             if not parts:

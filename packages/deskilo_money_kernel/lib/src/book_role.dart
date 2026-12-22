@@ -34,7 +34,13 @@ enum BookRole {
   fixedAssets('fixed_assets', AccountType.asset),
   stock('stock', AccountType.asset),
   prepayments('prepayments', AccountType.asset),
-  deposits('deposits', AccountType.asset);
+  deposits('deposits', AccountType.asset),
+
+  /// Goods sold and goods bought for resale, apart from services and running
+  /// costs. Never required: unmapped, a sale books to [revenue] and a
+  /// purchase to [stock].
+  revenueGoods('revenue_goods', AccountType.income),
+  purchasesGoods('purchases_goods', AccountType.expense);
 
   const BookRole(this.wire, this.type);
   final String wire;

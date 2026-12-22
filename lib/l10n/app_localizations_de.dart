@@ -7007,12 +7007,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerConsumer => 'Privatperson';
 
   @override
-  String get billingCustomerCountry => 'Ländercode';
-
-  @override
-  String get billingCustomerCountryHint => 'Zwei Buchstaben, zum Beispiel DE';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Verwenden Sie zwei Buchstaben, zum Beispiel DE.';
 
@@ -8222,7 +8216,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
 
   @override
+  String get bookRolePurchasesGoods => 'Wareneinkauf zum Weiterverkauf';
+
+  @override
   String get bookRoleRevenue => 'Erlöse';
+
+  @override
+  String get bookRoleRevenueGoods => 'Warenverkauf';
 
   @override
   String get bookRoleStock => 'Vorräte (Handelswaren)';
@@ -39318,6 +39318,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
+
+  @override
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
@@ -49744,9 +49748,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteCity => 'Ort';
 
   @override
-  String get siteCountry => 'Land (Code)';
-
-  @override
   String get siteDelete => 'Diesen Standort löschen';
 
   @override
@@ -54001,9 +54002,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Kontakt';
-
-  @override
-  String get suppliersFieldCountry => 'Land (2 Buchstaben)';
 
   @override
   String get suppliersFieldGroup => 'Das ist eine Umsatzsteuer-Gruppennummer';

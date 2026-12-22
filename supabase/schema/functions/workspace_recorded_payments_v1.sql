@@ -80,6 +80,7 @@ begin
         left join public.invoices i on i.id = mp.invoice_id
         left join public.ledger_entries le on le.id = mp.payment_ledger_id
        where mp.workspace_id = p_workspace_id
+         and le.category is distinct from 'adjustment'
          and mp.matched_at >= v_start and mp.matched_at < v_end
          and (v_after_at is null or (mp.matched_at, mp.id) < (v_after_at, v_after_id))
        order by mp.matched_at desc, mp.id desc

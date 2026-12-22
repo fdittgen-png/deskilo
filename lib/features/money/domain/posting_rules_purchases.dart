@@ -5,7 +5,7 @@
 //
 //   * supplier bill (approved, a supplier's): per line, Dr `expenses` (or,
 //     for a line bought as equipment, stock, a prepayment or a deposit, its
-//     own asset role, #2573) the net plus the tax that cannot be recovered, Dr `vat_input:<group>` the
+//     own role, #2573) the net plus the tax that cannot be recovered, Dr `vat_input:<group>` the
 //     recoverable tax / Cr `suppliers` the gross. A supplier's credit note
 //     mirrors it.
 //   * supplier payment (a paid allocation on the supplier's payable, not
@@ -81,10 +81,11 @@ List<Posting>? _inBookCurrency(
 
 /// #2573 — what a line is for decides its debit: equipment, stock, a
 /// prepayment or a deposit is not an operating cost, and an unmapped role
-/// blocks; a line nobody classified stays an expense.
-BookRole _debitRole(PurchasePurpose purpose) => switch (purpose) {
+/// blocks; a line nobody classified stays an expense. Goods for resale are a
+/// purchase of goods where [book] has an account for that on [day].
+BookRole _debitRole(PurchasePurpose purpose, PostingBook book, DateTime day) => switch (purpose) {
   PurchasePurpose.asset => BookRole.fixedAssets,
-  PurchasePurpose.stock => BookRole.stock,
+  PurchasePurpose.stock => book.goodsRole(BookRole.purchasesGoods, BookRole.stock, day),
   PurchasePurpose.prepayment => BookRole.prepayments,
   PurchasePurpose.deposit => BookRole.deposits,
   PurchasePurpose.operating || PurchasePurpose.unresolved => BookRole.expenses,
@@ -118,7 +119,7 @@ Posting? _bill(
     final net = l.netCents ?? l.grossCents - tax;
     gross += l.grossCents;
     final group = l.taxRatePercent == null ? null : groupOf(l.taxRatePercent!);
-    final debit = _debitRole(l.purpose);
+    final debit = _debitRole(l.purpose, book, day);
     lines.addAll([
       ?postingLine(
         debit,

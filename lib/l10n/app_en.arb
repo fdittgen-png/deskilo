@@ -9135,14 +9135,6 @@
   "@billingCustomerConsumer": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerCountry": "Country code",
-  "@billingCustomerCountry": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
-  "billingCustomerCountryHint": "Two letters, for example FR",
-  "@billingCustomerCountryHint": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
   "billingCustomerCountryInvalid": "Use two letters, for example FR.",
   "@billingCustomerCountryInvalid": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10707,9 +10699,17 @@
   "@bookRolePrepayments": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"
   },
+  "bookRolePurchasesGoods": "Purchase of goods for resale",
+  "@bookRolePurchasesGoods": {
+    "description": "Kind of entry of the books: a purchase line bought for resale, apart from running costs"
+  },
   "bookRoleRevenue": "Revenue",
   "@bookRoleRevenue": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookRoleRevenueGoods": "Sale of goods",
+  "@bookRoleRevenueGoods": {
+    "description": "Kind of entry of the books: an invoice line that sells goods, apart from services"
   },
   "bookRoleStock": "Stock (goods for resale)",
   "@bookRoleStock": {
@@ -51412,6 +51412,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Nothing is to be paid back on this credit note: it lowers what its invoice still owes.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Open the stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -64150,10 +64154,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Country (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Delete this site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -69722,10 +69722,6 @@
   },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Country (2 letters)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "This is a VAT-group identifier",

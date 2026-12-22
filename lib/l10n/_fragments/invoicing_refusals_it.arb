@@ -7,5 +7,9 @@
   "refusalCurrencyWithdrawn": "Questa valuta è stata ritirata e non ha più corso legale. Scelga la valuta in uso oggi.",
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
+  },
+  "refusalNothingToRefund": "Non c'è nulla da rimborsare su questa nota di credito: riduce quanto resta dovuto sulla sua fattura.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
   }
 }

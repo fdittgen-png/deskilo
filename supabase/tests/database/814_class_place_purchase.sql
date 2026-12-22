@@ -23,7 +23,7 @@
 -- they look for the guest record, so the second waits, then finds the record the first made. The test below reads that
 -- lock as held, and the second call as the one that waited.
 begin;
-select plan(87);
+select plan(90);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00052510' || lpad(n::text, 4, '0'))::uuid;
@@ -517,6 +517,24 @@ select is(public.session_place_purchase_holds_tick()::text || ' ' || (pg_temp.pp
 select is((select format('%s|%s', (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 3)).credit_note_id),
                          (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 7)).credit_note_id))),
           'Person 3|', 'a member''s credit note names its issuer as before, also one whose display name is empty');
+
+-- ── a place whose invoice a credit note lowered ─────────────────────────────────────────────────────────────────────
+do $$ begin
+  update public.session_place_purchases set lapsed_at = now() - interval '1 hour' where state = 'lapsed';
+end $$;
+select is(pg_temp.f(pg_temp.buy(3, 2040, 704, 901), 'state'), 'held', 'the wait over, Clara holds a place of 704');
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
+                             member_name, workspace_name, issuer_name, signature, period, kind, source, service_date, due_on,
+                             credit_of_invoice_id)
+values (pg_temp.u(2041), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'AV-5251', 'Credit', '[]'::jsonb, -2000, 'EUR', 'Clara',
+        'Studio Place', 'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(pg_temp.u(101)),
+        public.workspace_today(pg_temp.u(101)), (pg_temp.pp(704, 3)).invoice_id);
+select is((pg_temp.pp(704, 3)).state, 'held', 'credited 20.00 of 60.00: that alone books nothing');
+do $$ begin perform pg_temp.settle((pg_temp.pp(704, 3)).invoice_id, 4000, 'confirmed'); end $$;
+select is((select format('%s %s %s %s', d.state, b.state, e.state, e.sessions_left)
+             from public.session_place_purchases d join public.session_bookings b on b.id = d.booking_id
+             join public.session_entitlements e on e.id = d.entitlement_id where d.id = (pg_temp.pp(704, 3)).id),
+          'paid booked active 4', 'the 40.00 left, paid in time: her place is booked and the pass used once');
 
 -- ── the signatures, the setting off again, and a guest who joins ────────────────────────────────────────────────────
 select is(format('%s %s %s', to_regprocedure('public.class_buy_v1(uuid, uuid, uuid, uuid)') is null,

@@ -6938,12 +6938,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerConsumer => 'Person';
 
   @override
-  String get billingCustomerCountry => 'Country code';
-
-  @override
-  String get billingCustomerCountryHint => 'Two letters, for example FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Use two letters, for example FR.';
 
@@ -8139,7 +8133,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookRolePrepayments => 'Prepaid expenses';
 
   @override
+  String get bookRolePurchasesGoods => 'Purchase of goods for resale';
+
+  @override
   String get bookRoleRevenue => 'Revenue';
+
+  @override
+  String get bookRoleRevenueGoods => 'Sale of goods';
 
   @override
   String get bookRoleStock => 'Stock (goods for resale)';
@@ -38917,6 +38917,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
+
+  @override
   String get refusalOpenStock => 'Open the stock';
 
   @override
@@ -49228,9 +49232,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteCity => 'City';
 
   @override
-  String get siteCountry => 'Country (code)';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -53420,9 +53421,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Country (2 letters)';
 
   @override
   String get suppliersFieldGroup => 'This is a VAT-group identifier';

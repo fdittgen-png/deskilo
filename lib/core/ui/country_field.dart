@@ -61,14 +61,14 @@ bool isKnownOrEmptyCountry(
 
 /// The one input a person gives a country with: a lookup over [list], each
 /// option "France · FR" in the reader's language, the ISO code kept in
-/// [controller]. Every form that asks for a country uses it (the telephone
+/// [controller]. Its label is always "Country"; a form that has to say whose
+/// country it is says so in [helper]. Every form that asks for a country uses it (the telephone
 /// prefix has its own field); a value already stored and absent from the
 /// list stays shown as stored, with its error, until another is picked.
 class CountryField extends StatelessWidget {
   const CountryField({
     super.key,
     required this.controller,
-    required this.label,
     this.fieldKey,
     this.textKey,
     this.focusNode,
@@ -77,11 +77,11 @@ class CountryField extends StatelessWidget {
     this.enabled = true,
     this.onChanged,
     this.onPicked,
+    this.onSettled,
     this.list = CountryList.operating,
   });
 
   final TextEditingController controller;
-  final String label;
   final String? fieldKey;
   final Key? textKey;
   final FocusNode? focusNode;
@@ -94,12 +94,17 @@ class CountryField extends StatelessWidget {
   /// see [MasterDataField.onPicked]. A form that re-defaults other fields
   /// from the country, or asks before a change, listens here.
   final ValueChanged<String>? onPicked;
+
+  /// Called with what the field holds each time it comes to rest: see
+  /// [MasterDataField.onSettled]. A form that asks for the region of the
+  /// country listens here.
+  final ValueChanged<String>? onSettled;
   final CountryList list;
 
   @override
   Widget build(BuildContext context) => MasterDataField(
     controller: controller,
-    label: label,
+    label: context.l10n.workspaceCountryLabel,
     options: _countryOptions(context, list),
     fieldKey: fieldKey,
     textKey: textKey,
@@ -109,5 +114,6 @@ class CountryField extends StatelessWidget {
     enabled: enabled,
     onChanged: onChanged,
     onPicked: onPicked,
+    onSettled: onSettled,
   );
 }

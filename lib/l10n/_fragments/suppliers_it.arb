@@ -95,10 +95,6 @@
   "@suppliersFieldCity": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCountry": "Paese (2 lettere)",
-  "@suppliersFieldCountry": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contatto",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"

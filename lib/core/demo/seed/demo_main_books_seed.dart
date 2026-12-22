@@ -31,6 +31,8 @@ const _pcg = <BookRole, (String, String)>{
   BookRole.stock: ('370000', 'Stocks de marchandises'),
   BookRole.prepayments: ('409000', 'Fournisseurs débiteurs'),
   BookRole.deposits: ('275000', 'Dépôts et cautionnements versés'),
+  BookRole.revenueGoods: ('707000', 'Ventes de marchandises'),
+  BookRole.purchasesGoods: ('607000', 'Achats de marchandises'),
 };
 
 /// Adds the chart and the mappings of the main space's book to [books].

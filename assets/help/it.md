@@ -7887,6 +7887,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 **Da sapere**
 
 - I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.
+- Merci e servizi possono avere conti propri. Quando **Vendita di merci** e **Acquisto di merci per la rivendita** hanno un conto, le righe di fattura che vendono merci e gli acquisti indicati come **Merci per la rivendita** vanno lì; senza un conto restano nei ricavi e nelle rimanenze.
 - Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.

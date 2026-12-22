@@ -11,11 +11,12 @@ AS $function$
            when i.voided_at is not null then 'voided'
            when i.settled_by_invoice_id is not null then 'settled'
            when m.invoice_id is not null
-                and (m.status <> 'confirmed' or m.resolution <> 'under_accepted'
-                     or m.writeoff_at is not null) then 'matched'
-           when public.invoice_still_due_cents(i.id) <= 0 then 'nothing_due'
+                and (m.status <> 'confirmed' or m.writeoff_at is not null
+                     or (m.resolution <> 'under_accepted' and d.due <= 0)) then 'matched'
+           when d.due <= 0 then 'nothing_due'
          end
     from (select p_invoice as id) x
     left join public.invoices i on i.id = x.id
-    left join public.invoice_matches m on m.invoice_id = x.id;
+    left join public.invoice_matches m on m.invoice_id = x.id
+    left join lateral (select public.invoice_still_due_cents(i.id) as due) d on true;
 $function$

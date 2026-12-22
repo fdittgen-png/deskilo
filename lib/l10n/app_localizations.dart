@@ -10417,18 +10417,6 @@ abstract class AppLocalizations {
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Country code'**
-  String get billingCustomerCountry;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
-  /// **'Two letters, for example FR'**
-  String get billingCustomerCountryHint;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
   /// **'Use two letters, for example FR.'**
   String get billingCustomerCountryInvalid;
 
@@ -12304,11 +12292,23 @@ abstract class AppLocalizations {
   /// **'Prepaid expenses'**
   String get bookRolePrepayments;
 
+  /// Kind of entry of the books: a purchase line bought for resale, apart from running costs
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase of goods for resale'**
+  String get bookRolePurchasesGoods;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Revenue'**
   String get bookRoleRevenue;
+
+  /// Kind of entry of the books: an invoice line that sells goods, apart from services
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of goods'**
+  String get bookRoleRevenueGoods;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -61115,6 +61115,12 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
+  String get refusalNothingToRefund;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -76927,12 +76933,6 @@ abstract class AppLocalizations {
   /// **'City'**
   String get siteCity;
 
-  /// #945 sites: siteCountry
-  ///
-  /// In en, this message translates to:
-  /// **'Country (code)'**
-  String get siteCountry;
-
   /// #945 sites: siteDelete
   ///
   /// In en, this message translates to:
@@ -83679,12 +83679,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact'**
   String get suppliersFieldContact;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Country (2 letters)'**
-  String get suppliersFieldCountry;
 
   /// #2567 suppliers
   ///
