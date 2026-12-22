@@ -1025,4 +1025,4 @@ grant execute on function public.session_place_purchase_holds_tick() to service_
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1263);
+select public.set_deskilo_schema_version(1265);
