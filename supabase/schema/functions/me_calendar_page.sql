@@ -31,7 +31,7 @@ begin
     select 'class', b.id, s.workspace_id, mine.id is not null, s.starts_at, s.ends_at, coalesce(sv.name, ''), b.state, null, null, null
       from public.session_bookings b left join mine on mine.id = b.member_id
       left join public.class_guest_keys g on g.member_id=b.member_id and g.account_id=p_me
-        and exists(select from public.members gm where gm.id=g.member_id and gm.user_id is null and gm.status='exited')
+        and g.member_id=public.class_guest_of(g.workspace_id,p_me)
       join public.sessions s on s.id = b.session_id
       left join public.services sv on sv.id = s.service_id
      where (mine.id is not null or g.account_id is not null) and b.state <> 'cancelled' and s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from

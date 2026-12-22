@@ -3254,6 +3254,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'class_guest_purchase',
+    row: (
+      key: 'sessions.guest_purchases',
+      type: 'bool',
+      defaultValue: false,
+      min: null,
+      max: null,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'class guest purchase',
+      note: 'Whether a signed-in person who is no member may buy a pass for a class open to all accounts; they become a billing customer, never a member.',
+    ),
+  ),
+  (
     since: 'session_join_requests',
     row: (
       key: 'sessions.join_mode',

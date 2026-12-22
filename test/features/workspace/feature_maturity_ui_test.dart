@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/screens/features.dart' show everyFeatureSurface;
 
 // Independent fixtures: the shipped ledger classifies nothing yet, so
 // the combinations the screen must render are stated here.
@@ -43,7 +44,7 @@ Future<void> _pumpScreen(
   await pumpApp(
     tester,
     FeaturesScreen(assessments: assessments ?? featureAssessments),
-    size: const Size(800, 35600), // the list grows with the features (#4369, #4561, #3633, #4371, #4621, #4731, #4735): the tail must be built
+    size: everyFeatureSurface,
     overrides: standardTestOverrides(
       workspace: FakeWorkspaceRepository.withWorkspace(
         featureFlags: featureFlags,

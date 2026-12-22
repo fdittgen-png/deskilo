@@ -41,5 +41,12 @@
   "refusalSessionTooManyUnpaid": "Vous réservez déjà {n, plural, one{{n} place de cours} other{{n} places de cours}} dont l’abonnement n’est pas payé. Payez-en une, ou attendez l’expiration de sa réservation, pour en acheter une autre.",
   "refusalSessionPurchasePending": "Ce cours vous est déjà réservé pendant le paiement de son abonnement. Reprenez cet achat.",
   "refusalSessionPurchaseCooldown": "Vous avez libéré une place réservée il y a peu. Veuillez attendre {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} avant de réserver à nouveau un cours.",
-  "refusalSessionGuestPurchaseOff": "Cet établissement ne vend ses abonnements qu’à ses clients."
+  "refusalSessionGuestPurchaseOff": "Cet établissement ne vend ses abonnements qu’à ses clients.",
+  "classBuyDetailsTitle": "Vos coordonnées pour la facture",
+  "classBuyDetailsIntro": "L’établissement vous facture avec ces coordonnées. Vous devenez son client, pas un membre.",
+  "classBuyBuyerMissing": "Il manque encore à la facture : {fields}.",
+  "classBuyBuyerName": "nom ou société",
+  "classBuyNotInvoiceable": "Cet établissement ne peut pas vous facturer avec ces coordonnées. Vérifiez votre adresse et votre numéro de TVA, ou demandez à l’établissement.",
+  "settingLabelSessionsGuestPurchases": "Cours : vendre des abonnements aux personnes qui ne sont pas membres",
+  "settingHintSessionsGuestPurchases": "Permet à toute personne connectée d’acheter un abonnement pour un cours ouvert à tous les comptes. Elle confirme ses coordonnées pour la facture et devient cliente de l’établissement, jamais membre. Désactivé : membres uniquement."
 }
