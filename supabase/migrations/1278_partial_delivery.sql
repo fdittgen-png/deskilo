@@ -325,7 +325,7 @@ begin
   end if;
   insert into public.goods_deliveries (id, workspace_id, source_kind,$n$);
   if v_def is null then
-    raise exception '1276: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1278: deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -343,7 +343,7 @@ begin
     'delivery', public.customer_order_delivery(o),
     'goods_to_deliver', o.order_type$n$);
   if v_def is null then
-    raise exception '1276: customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1278: customer_order_json anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -372,7 +372,7 @@ begin
                  then jsonb_build_object('policies', public.sales_policies_clean(p_header -> 'policies'))
                  else '{}'::jsonb end;$n$);
   if v_def is null then
-    raise exception '1276: a customer_order_header_clean anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1278: a customer_order_header_clean anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -393,7 +393,7 @@ begin
     $n$    'price_source', nullif(p_line ->> 'price_source', ''),
     'policies', public.sales_policies_clean(p_line -> 'policies'))));$n$);
   if v_def is null then
-    raise exception '1276: a customer_quote_line_clean anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1278: a customer_quote_line_clean anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -417,11 +417,11 @@ begin
     end if;
     v_out := v_out || jsonb_build_array(case when v_day is null$n$);
   if v_def is null then
-    raise exception '1276: document_lines_dated anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1278: document_lines_dated anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1276);
+select public.set_deskilo_schema_version(1278);
