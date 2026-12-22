@@ -1183,4 +1183,4 @@ begin
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1300);
+select public.set_deskilo_schema_version(1299);
