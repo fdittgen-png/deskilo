@@ -181,4 +181,4 @@ begin
 end; $function$;
 revoke execute on function public.apply_role_permission_delta(uuid, text, text, boolean) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1306);
+select public.set_deskilo_schema_version(1305);
