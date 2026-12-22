@@ -56,6 +56,6 @@
   "mcpOpFindClients": "Trouver un client par son nom",
   "mcpOpBookAppointmentForClient": "Prendre un rendez-vous pour un client",
   "mcpOpCreateClient": "Créer un nouveau client, après votre confirmation",
-  "mcpOpSendSessionRequest": "Envoyer votre demande pour participer à un cours",
-  "mcpOpWithdrawSessionRequest": "Retirer votre demande de participation à un cours"
+  "mcpOpRequestToJoinSession": "Envoyer votre demande pour participer à un cours",
+  "mcpOpWithdrawJoinRequest": "Retirer votre demande de participation à un cours"
 }

@@ -36750,6 +36750,10 @@
   "@mcpOpRefund": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_refund)"
   },
+  "mcpOpRequestToJoinSession": "Send your request to join a class",
+  "@mcpOpRequestToJoinSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (request_to_join_session)"
+  },
   "mcpOpReservationDeletion": "Ask to delete a booking that has started",
   "@mcpOpReservationDeletion": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_reservation_deletion)"
@@ -36765,10 +36769,6 @@
   "mcpOpScheduleShare": "Schedule a member's subscription share from a date",
   "@mcpOpScheduleShare": {
     "description": "#2394 generated from contracts/mcp/operations.json (schedule_member_share_change)"
-  },
-  "mcpOpSendSessionRequest": "Send your request to join a class",
-  "@mcpOpSendSessionRequest": {
-    "description": "#2394 generated from contracts/mcp/operations.json (send_session_request)"
   },
   "mcpOpSessionRoster": "See who is booked in a class",
   "@mcpOpSessionRoster": {
@@ -36834,9 +36834,9 @@
   "@mcpOpUpdateReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (update_reservation)"
   },
-  "mcpOpWithdrawSessionRequest": "Withdraw your request to join a class",
-  "@mcpOpWithdrawSessionRequest": {
-    "description": "#2394 generated from contracts/mcp/operations.json (withdraw_session_request)"
+  "mcpOpWithdrawJoinRequest": "Withdraw your request to join a class",
+  "@mcpOpWithdrawJoinRequest": {
+    "description": "#2394 generated from contracts/mcp/operations.json (withdraw_join_request)"
   },
   "mcpOverviewTitle": "Other connected databases",
   "@mcpOverviewTitle": {

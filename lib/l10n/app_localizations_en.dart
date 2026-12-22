@@ -27890,6 +27890,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpRefund => 'Refund an invoice';
 
   @override
+  String get mcpOpRequestToJoinSession => 'Send your request to join a class';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Ask to delete a booking that has started';
 
@@ -27902,9 +27905,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Schedule a member\'s subscription share from a date';
-
-  @override
-  String get mcpOpSendSessionRequest => 'Send your request to join a class';
 
   @override
   String get mcpOpSessionRoster => 'See who is booked in a class';
@@ -27955,7 +27955,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpUpdateReservation => 'Change your reservations';
 
   @override
-  String get mcpOpWithdrawSessionRequest =>
+  String get mcpOpWithdrawJoinRequest =>
       'Withdraw your request to join a class';
 
   @override

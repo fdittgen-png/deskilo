@@ -123,9 +123,9 @@ String mcpOperationLabel(AppLocalizations l10n, String op) =>
         l10n.mcpOpBookAppointmentForClient,
       McpOperationId.createClient =>
         l10n.mcpOpCreateClient,
-      McpOperationId.sendSessionRequest =>
-        l10n.mcpOpSendSessionRequest,
-      McpOperationId.withdrawSessionRequest =>
-        l10n.mcpOpWithdrawSessionRequest,
+      McpOperationId.requestToJoinSession =>
+        l10n.mcpOpRequestToJoinSession,
+      McpOperationId.withdrawJoinRequest =>
+        l10n.mcpOpWithdrawJoinRequest,
       null => op,
     };

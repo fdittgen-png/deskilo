@@ -796,6 +796,18 @@
   "last_with_me": {
    "class": "operational",
    "purpose": "when the person last had a client in a session (#5256)"
+  },
+  "join_request_id": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
+  },
+  "lapses_at": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
+  },
+  "hours": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
   }
  },
  "operations": [
@@ -4310,7 +4322,7 @@
    "dispatch": true,
    "handler": true,
    "title": "Book a session",
-   "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_send_session_request asks for the place instead.",
+   "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_request_to_join_session asks for the place instead.",
    "rpc": null,
    "authority": {
     "kind": "self"
@@ -5178,11 +5190,11 @@
    "destructive": false
   },
   {
-   "id": "send_session_request",
+   "id": "request_to_join_session",
    "dispatch": true,
    "handler": true,
    "title": "Send a request to join a class",
-   "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), closed requests, a request already waiting, a place already held or a message too long is refused, with the reason.",
+   "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), requests already closed (requests_closed, with the hours before the start they close), a request already waiting, a place already held or a message too long is refused, with the reason.",
    "rpc": null,
    "authority": {
     "kind": "self"
@@ -5231,10 +5243,11 @@
     "join_request_id",
     "state",
     "lapses_at",
-    "replayed"
+    "replayed",
+    "hours"
    ],
    "label": {
-    "key": "mcpOpSendSessionRequest",
+    "key": "mcpOpRequestToJoinSession",
     "en": "Send your request to join a class",
     "fr": "Envoyer votre demande pour participer \u00e0 un cours",
     "de": "Ihre Anfrage f\u00fcr die Teilnahme an einem Kurs senden",
@@ -5244,7 +5257,7 @@
    "destructive": false
   },
   {
-   "id": "withdraw_session_request",
+   "id": "withdraw_join_request",
    "dispatch": true,
    "handler": true,
    "title": "Withdraw a request to join a class",
@@ -5255,7 +5268,7 @@
    },
    "features": [
     "mcpAccess",
-    "sessions"
+    "sessionRequests"
    ],
    "scope": "own",
    "mutation": "write",
@@ -5294,7 +5307,7 @@
     "replayed"
    ],
    "label": {
-    "key": "mcpOpWithdrawSessionRequest",
+    "key": "mcpOpWithdrawJoinRequest",
     "en": "Withdraw your request to join a class",
     "fr": "Retirer votre demande de participation \u00e0 un cours",
     "de": "Ihre Anfrage f\u00fcr die Teilnahme an einem Kurs zur\u00fcckziehen",

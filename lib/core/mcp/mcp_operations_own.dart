@@ -297,8 +297,8 @@ const McpOperationSpec mcpOpBookAppointment = McpOperationSpec(
   output: ['booking_id', 'state', 'held_until', 'starts_at', 'ends_at', 'cancel_deadline', 'replayed', 'next', 'services', 'practitioner_id', 'service_id', 'service', 'duration_minutes'], group: 'own',
 );
 
-const McpOperationSpec mcpOpSendSessionRequest = McpOperationSpec(
-  id: 'send_session_request', rpc: null, handler: true, dispatch: true,
+const McpOperationSpec mcpOpRequestToJoinSession = McpOperationSpec(
+  id: 'request_to_join_session', rpc: null, handler: true, dispatch: true,
   authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessionRequests'],
   scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: false,
   fields: {
@@ -307,12 +307,12 @@ const McpOperationSpec mcpOpSendSessionRequest = McpOperationSpec(
     'session_id': McpField(McpFieldType.uuid, required: true),
     'message': McpField(McpFieldType.text, maxLength: 2000),
   },
-  output: ['join_request_id', 'state', 'lapses_at', 'replayed'], group: 'own',
+  output: ['join_request_id', 'state', 'lapses_at', 'replayed', 'hours'], group: 'own',
 );
 
-const McpOperationSpec mcpOpWithdrawSessionRequest = McpOperationSpec(
-  id: 'withdraw_session_request', rpc: null, handler: true, dispatch: true,
-  authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessions'],
+const McpOperationSpec mcpOpWithdrawJoinRequest = McpOperationSpec(
+  id: 'withdraw_join_request', rpc: null, handler: true, dispatch: true,
+  authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessionRequests'],
   scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: false,
   fields: {
     'request_id': McpField(McpFieldType.uuid, required: true, param: 'p_client_request_id'),

@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "ac2b97576e3550b515d28a8a161a83bfedec0579f87d386e8c2d1ef47672033d",
+ "contract_sha256": "995b14bb510293cdab252c1ef8592c06ad4e1efb94bfd0ac76e2531efa859c8c",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",
@@ -622,26 +622,26 @@
     "supabase/tests/database/811_mcp_session_roster.sql"
    ]
   },
-  "send_session_request": {
+  "request_to_join_session": {
    "positive": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ],
    "denial": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ],
    "state": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ]
   },
-  "withdraw_session_request": {
+  "withdraw_join_request": {
    "positive": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ],
    "denial": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ],
    "state": [
-    "supabase/tests/database/950_assistant_join_requests.sql"
+    "supabase/tests/database/950_mcp_session_join_request.sql"
    ]
   }
  }

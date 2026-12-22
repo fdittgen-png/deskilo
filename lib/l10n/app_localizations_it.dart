@@ -28146,6 +28146,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mcpOpRefund => 'Rimborsare una fattura';
 
   @override
+  String get mcpOpRequestToJoinSession =>
+      'Inviare la sua richiesta di partecipare a un corso';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Chiedere l\'eliminazione di una prenotazione già iniziata';
 
@@ -28158,10 +28162,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Pianificare la quota di abbonamento di un membro da una data';
-
-  @override
-  String get mcpOpSendSessionRequest =>
-      'Inviare la sua richiesta di partecipare a un corso';
 
   @override
   String get mcpOpSessionRoster => 'Vedere chi è iscritto a un corso';
@@ -28216,7 +28216,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mcpOpUpdateReservation => 'Modificare le sue prenotazioni';
 
   @override
-  String get mcpOpWithdrawSessionRequest =>
+  String get mcpOpWithdrawJoinRequest =>
       'Ritirare la sua richiesta di partecipare a un corso';
 
   @override

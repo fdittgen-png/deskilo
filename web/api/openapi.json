@@ -115,8 +115,8 @@
                           "deskilo_find_clients",
                           "deskilo_book_appointment_for_client",
                           "deskilo_create_client",
-                          "deskilo_send_session_request",
-                          "deskilo_withdraw_session_request"
+                          "deskilo_request_to_join_session",
+                          "deskilo_withdraw_join_request"
                         ]
                       },
                       "arguments": {
@@ -1270,8 +1270,8 @@
               "find_clients",
               "book_appointment_for_client",
               "create_client",
-              "send_session_request",
-              "withdraw_session_request"
+              "request_to_join_session",
+              "withdraw_join_request"
             ]
           },
           "workspace_id": {
@@ -4098,7 +4098,7 @@
         "x-rpc": null,
         "x-handler": true
       },
-      "SendSessionRequestInput": {
+      "RequestToJoinSessionInput": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
@@ -4137,11 +4137,11 @@
           "workspace_id",
           "session_id"
         ],
-        "x-operation": "send_session_request",
+        "x-operation": "request_to_join_session",
         "x-rpc": null,
         "x-handler": true
       },
-      "WithdrawSessionRequestInput": {
+      "WithdrawJoinRequestInput": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
@@ -4175,7 +4175,7 @@
           "workspace_id",
           "session_id"
         ],
-        "x-operation": "withdraw_session_request",
+        "x-operation": "withdraw_join_request",
         "x-rpc": null,
         "x-handler": true
       }

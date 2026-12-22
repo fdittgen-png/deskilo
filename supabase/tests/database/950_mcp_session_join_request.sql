@@ -4,7 +4,7 @@
 -- and each side meets the request the other sent. An assistant never accepts or declines, never acts for a person it is
 -- not bound to, and neither reaches the app's commands with its token nor the cores beneath them. Rolled back.
 begin;
-select plan(38);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-000095013' || lpad(n::text, 3, '0'))::uuid;
@@ -63,14 +63,14 @@ select public.installation_id(), id, local_user_id, gen_random_uuid(), 'approved
   from public.identity_bindings where local_user_id in (select pg_temp.u(n) from generate_series(1, 4) n) and status = 'active';
 insert into public.workspace_mcp_policies (workspace_id, installation_id, revision, enabled, operations, target_ceiling)
 values (pg_temp.u(101), public.installation_id(), 1, true,
-        array['book_session', 'send_session_request', 'withdraw_session_request', 'list_my_reservations'], 'own');
+        array['book_session', 'request_to_join_session', 'withdraw_join_request', 'list_my_reservations'], 'own');
 insert into public.mcp_connections (installation_id, local_user_id, binding_id, client_id)
 select public.installation_id(), local_user_id, id, 'claude-test' from public.identity_bindings
  where local_user_id in (select pg_temp.u(n) from generate_series(1, 4) n) and status = 'active';
 insert into public.mcp_connection_scopes (connection_id, workspace_id, operations, target_ceiling)
 select id, pg_temp.u(101),
        case when local_user_id = pg_temp.u(4) then array['list_my_reservations']
-            else array['book_session', 'send_session_request', 'withdraw_session_request'] end,
+            else array['book_session', 'request_to_join_session', 'withdraw_join_request'] end,
        'own'
   from public.mcp_connections where local_user_id in (select pg_temp.u(n) from generate_series(1, 4) n);
 
@@ -94,10 +94,10 @@ select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(svc), pg_temp.u(501), pg_te
 create temp table r (k text primary key, v jsonb);
 -- the assistant of person [p_who] sends or withdraws the request for a class
 create function pg_temp.send(p_who int, p_req int, p_session int, p_more jsonb default '{}') returns jsonb language sql as $$
-  select pg_temp.call(p_who, 'send_session_request', jsonb_build_object('session_id', pg_temp.u(p_session)) || p_more, pg_temp.u(p_req));
+  select pg_temp.call(p_who, 'request_to_join_session', jsonb_build_object('session_id', pg_temp.u(p_session)) || p_more, pg_temp.u(p_req));
 $$;
 create function pg_temp.withdraw(p_who int, p_req int, p_session int, p_more jsonb default '{}') returns jsonb language sql as $$
-  select pg_temp.call(p_who, 'withdraw_session_request', jsonb_build_object('session_id', pg_temp.u(p_session)) || p_more, pg_temp.u(p_req));
+  select pg_temp.call(p_who, 'withdraw_join_request', jsonb_build_object('session_id', pg_temp.u(p_session)) || p_more, pg_temp.u(p_req));
 $$;
 -- an app command as person [p_who], through [p_client] (null: the app itself); its answer, or the refusal's code and reason
 create function pg_temp.app(p_who int, p_sql text, p_client text default null) returns jsonb language plpgsql as $$
@@ -149,9 +149,11 @@ select is(pg_temp.send(2, 602, 701, '{"message": "First time, a bad knee"}') #>>
           (select v #>> '{data,join_request_id}' from r where k = 'send'), 'the same request id answers the same request');
 select is(pg_temp.states(202, 701), 'requested', 'and nothing is sent twice');
 select is(pg_temp.send(2, 602, 702) #>> '{error,code}', 'request_id_reused', 'the same request id for another class is refused');
+select is(pg_temp.send(2, 602, 701, '{"message": "Another text"}') #>> '{error,code}', 'request_id_reused', 'and with another message');
 select is(pg_temp.send(2, 603, 701) #>> '{data,reason}', 'request_waiting', 'a second request is refused while the first waits');
 select is(pg_temp.send(2, 604, 704) #>> '{data,reason}', 'request_direct', 'a class booked directly takes no request');
-select is(pg_temp.send(2, 605, 705) #>> '{data,reason}', 'requests_closed', 'requests closed before the start are closed for it too');
+select is((select (a #>> '{data,reason}') || ':' || (a #>> '{data,hours}') from pg_temp.send(2, 605, 705) a), 'requests_closed:24',
+          'requests are closed 24 hours before the start for it too, and it says so');
 select is(pg_temp.send(2, 606, 702, jsonb_build_object('message', repeat('x', 281))) #>> '{data,reason}', 'message_too_long',
           'a message longer than the business allows is refused');
 
@@ -174,6 +176,7 @@ select is(pg_temp.call(1, 'session_join_request_decide', jsonb_build_object('joi
 select is(pg_temp.app_decide(1, 614, pg_temp.jr(202, 701), true, 'claude-test') ->> 'reason', 'not_allowed',
           'the app''s command refuses an assistant accepting, even for the owner');
 select is(pg_temp.app_decide(1, 615, pg_temp.jr(202, 701), false, 'claude-test') ->> 'reason', 'not_allowed', 'and declining');
+select is(pg_temp.states(202, 701), 'requested', 'and the request keeps waiting, undecided');
 
 -- ── the app's commands and the cores stay closed to an assistant's token ──
 select is(pg_temp.app_send(2, 616, 702, 202, 'claude-test') ->> 'reason', 'not_allowed',
@@ -181,7 +184,7 @@ select is(pg_temp.app_send(2, 616, 702, 202, 'claude-test') ->> 'reason', 'not_a
 select is(pg_temp.app(2, format('select public.session_join_request_withdraw_v1(%L, %L, %L)', pg_temp.u(101), pg_temp.u(617),
                                 pg_temp.jr(202, 701)), 'claude-test') ->> 'reason', 'unknown', 'and so does the one to withdraw');
 select ok(not has_function_privilege('authenticated', 'public.session_join_request_send_core(uuid,uuid,uuid,uuid,uuid,text)', 'execute')
-      and not has_function_privilege('authenticated', 'public.session_join_request_withdraw_core(uuid,uuid,uuid)', 'execute'),
+      and not has_function_privilege('authenticated', 'public.session_join_request_withdraw_core(uuid,uuid,uuid,uuid)', 'execute'),
           'nobody signed in calls the cores, which check no caller');
 
 -- ── withdrawing ──
@@ -203,11 +206,20 @@ select is(pg_temp.send(2, 635, 703) #>> '{data,state}', 'requested', 'a request 
 select is(pg_temp.app_decide(1, 636, pg_temp.jr(202, 703), true) ->> 'outcome', 'booked', 'is accepted by the business in the app');
 select is(pg_temp.withdraw(2, 637, 703) #>> '{data,reason}', 'request_decided', 'and can no longer be withdrawn');
 
--- ── the class requests switched off ──
+-- ── a person who may not book, a feature switched off, a connection revoked ──
 select is(pg_temp.send(3, 640, 701) #>> '{data,state}', 'requested', 'one more request waits');
-update public.workspaces set feature_flags = feature_flags || '{"sessionRequests": false}' where id = pg_temp.u(101);
-select is(pg_temp.send(2, 641, 702) ->> 'status', 'denied', 'with the class requests off the assistant sends none');
-select is(pg_temp.withdraw(3, 642, 701) #>> '{data,state}', 'withdrawn', 'but withdraws the one that waits, as the app does');
+update public.workspaces set role_permissions = '{"member": []}' where id = pg_temp.u(101);
+select is((pg_temp.send(2, 641, 702) #>> '{error,code}') || ':' || (pg_temp.withdraw(3, 642, 701) #>> '{error,code}'),
+          'forbidden:forbidden', 'the assistant of a member who may not book is refused both');
+update public.workspaces set role_permissions = '{"member": ["makeReservations"]}',
+       feature_flags = feature_flags || '{"sessionRequests": false}' where id = pg_temp.u(101);
+select is((pg_temp.send(2, 643, 702) #>> '{error,code}') || ':' || (pg_temp.withdraw(3, 644, 701) #>> '{error,code}'),
+          'not_exposed:not_exposed', 'with the class requests off neither operation is offered');
+update public.workspaces set feature_flags = feature_flags || '{"sessionRequests": true}' where id = pg_temp.u(101);
+update public.mcp_connections set status = 'revoked', revoked_at = now() where local_user_id = pg_temp.u(3);
+select is((pg_temp.send(3, 645, 702) #>> '{error,code}') || ':' || (pg_temp.withdraw(3, 646, 701) #>> '{error,code}'),
+          'no_connection:no_connection', 'a revoked connection is refused both');
+select is(pg_temp.states(203, 701), 'requested', 'and the request keeps waiting through every refusal');
 
 select * from finish();
 rollback;

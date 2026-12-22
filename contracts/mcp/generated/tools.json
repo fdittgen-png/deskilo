@@ -5023,7 +5023,7 @@
     {
       "name": "deskilo_book_session",
       "title": "Book a session",
-      "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_send_session_request asks for the place instead.",
+      "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_request_to_join_session asks for the place instead.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -6373,9 +6373,9 @@
       }
     },
     {
-      "name": "deskilo_send_session_request",
+      "name": "deskilo_request_to_join_session",
       "title": "Send a request to join a class",
-      "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), closed requests, a request already waiting, a place already held or a message too long is refused, with the reason.",
+      "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), requests already closed (requests_closed, with the hours before the start they close), a request already waiting, a place already held or a message too long is refused, with the reason.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -6430,7 +6430,7 @@
             "format": "uuid"
           },
           "operation": {
-            "const": "send_session_request"
+            "const": "request_to_join_session"
           },
           "workspace_id": {
             "type": "string",
@@ -6480,7 +6480,7 @@
       }
     },
     {
-      "name": "deskilo_withdraw_session_request",
+      "name": "deskilo_withdraw_join_request",
       "title": "Withdraw a request to join a class",
       "description": "Withdraws the person's own request to join one class while it still waits, by the session_id of the class, whether the request was sent from the app or by an assistant. A request the business already answered, or one already withdrawn or lapsed, is refused with the reason request_decided; a class the person sent no request for is refused with the reason unknown. A request for a whole course is withdrawn in the app.",
       "inputSchema": {
@@ -6532,7 +6532,7 @@
             "format": "uuid"
           },
           "operation": {
-            "const": "withdraw_session_request"
+            "const": "withdraw_join_request"
           },
           "workspace_id": {
             "type": "string",
