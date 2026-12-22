@@ -41,7 +41,7 @@ begin
 
   select w.timezone into v_tz from public.workspaces w where w.id = new.workspace_id;
   v_first := (new.starts_at at time zone v_tz)::date;
-  v_last := ((new.ends_at - interval '1 second') at time zone v_tz)::date;
+  v_last := ((new.ends_at - make_interval(secs => 1)) at time zone v_tz)::date;
   if v_first < v_rental.available_from then
     raise exception 'that room is available from %', to_char(v_rental.available_from, 'YYYY-MM-DD')
       using errcode = 'DKK48',
