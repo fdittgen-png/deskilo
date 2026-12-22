@@ -423,24 +423,128 @@ void main() {
     });
   });
 
-  // The merge run repeats every cross-cutting folder; a preview runs them only
-  // for an item that merges without one, and never in place of the lint jobs.
-  test('the lint preview runs the cross-cutting folders on request only', () {
+  group('the lint preview', () {
     final preview = loadYaml(
       File('.github/workflows/lint-preview.yml').readAsStringSync(),
     ) as YamlMap;
     final inputs = ((preview['on'] as YamlMap)['workflow_dispatch']
         as YamlMap)['inputs'] as YamlMap;
-    expect((inputs['crosscut'] as YamlMap)['type'], 'boolean');
-    expect((inputs['crosscut'] as YamlMap)['default'], isFalse);
     final jobs = preview['jobs'] as YamlMap;
-    for (final MapEntry(key: id, value: job) in jobs.entries) {
-      expect(
-        '${(job as YamlMap)['if'] ?? ''}'.contains('inputs.crosscut'),
-        id == 'crosscut',
-        reason: '$id',
-      );
+    YamlMap step(String job, String name) =>
+        ((jobs[job] as YamlMap)['steps'] as YamlList)
+            .cast<YamlMap>()
+            .singleWhere((s) => '${s['name']}'.startsWith(name));
+
+    /// The files the selection step hands to part [part] of [parts], in a
+    /// folder that holds nothing but the folders the step names itself.
+    List<String> selected({
+      String paths = '',
+      String picks = '',
+      bool crosscut = false,
+      int part = 1,
+      int parts = 1,
+    }) {
+      final root = Directory.systemTemp.createTempSync('lint_preview_');
+      try {
+        final run = '${step('tests', 'The test files')['run']}';
+        for (final m in RegExp(r'test/[a-z0-9_/]+').allMatches(run)) {
+          File('${root.path}/${m[0]}/one_test.dart').createSync(recursive: true);
+        }
+        File('${root.path}/test/features/money/a_test.dart')
+            .createSync(recursive: true);
+        final result = Process.runSync(
+          'bash',
+          ['-eo', 'pipefail', '-c', run],
+          workingDirectory: root.path,
+          environment: {
+            'PATHS': paths,
+            'PICKS': picks,
+            'CROSSCUT': '$crosscut',
+            'PART': '$part',
+            'PARTS': '$parts',
+          },
+        );
+        if (result.exitCode != 0) return ['${result.stdout}'.trim()];
+        return File('${root.path}/shard/files.txt').readAsLinesSync();
+      } finally {
+        root.deleteSync(recursive: true);
+      }
     }
+
+    // The merge run repeats every cross-cutting folder; a preview runs them
+    // only for an item that merges without one, and never in place of the lint.
+    test('runs the cross-cutting folders on request only', () {
+      expect((inputs['crosscut'] as YamlMap)['type'], 'boolean');
+      expect((inputs['crosscut'] as YamlMap)['default'], isFalse);
+      expect(selected(), [
+        'test/i18n/one_test.dart',
+        'test/lint/one_test.dart',
+      ]);
+      expect(
+        selected(crosscut: true),
+        containsAll([
+          'test/lint/one_test.dart',
+          'test/a11y/one_test.dart',
+          'test/ux/one_test.dart',
+          'test/core/navigation/one_test.dart',
+        ]),
+      );
+    });
+
+    test('runs the picks beside the lint, and given paths alone', () {
+      expect(selected(picks: 'test/features/money'), [
+        'test/features/money/a_test.dart',
+        'test/i18n/one_test.dart',
+        'test/lint/one_test.dart',
+      ]);
+      expect(
+        selected(
+          paths: 'test/features/money/a_test.dart',
+          picks: 'test/ux',
+          crosscut: true,
+        ),
+        ['test/features/money/a_test.dart'],
+      );
+      expect((jobs['gates'] as YamlMap)['if'], r"${{ inputs.paths == '' }}");
+    });
+
+    test('its parts together run every file once', () {
+      final whole = selected(crosscut: true);
+      final parts = [
+        for (var i = 1; i <= 4; i++)
+          ...selected(crosscut: true, part: i, parts: 4),
+      ];
+      expect(parts..sort(), whole);
+    });
+
+    test('refuses a path outside test/, one that climbs and one that is not '
+        'there', () {
+      expect(selected(picks: 'lib/main.dart').single, contains('::error::only'));
+      expect(selected(picks: 'test/../lib').single, contains('::error::a path'));
+      expect(selected(picks: 'test/none').single, contains('::error::no such'));
+    });
+
+    // One process per file made a preview hold ten more runners, while the
+    // merge runs waited for one.
+    test('runs its tests bundled, and names what failed and why', () {
+      final tests = step('tests', 'The tests');
+      expect(tests['run'], contains('scripts/test_shard_run.sh'));
+      expect((tests['env'] as YamlMap)['TEST_COVERAGE'], 'off');
+      final verdict = step('tests', 'The verdict');
+      expect(verdict['if'], 'always()');
+      expect(verdict['run'], contains('scripts/branch_check_summary.py'));
+      expect(verdict['run'], contains('--reasons'));
+    });
+
+    test('a red gate does not hide the next one', () {
+      final steps = ((jobs['gates'] as YamlMap)['steps'] as YamlList)
+          .cast<YamlMap>();
+      final first = steps.indexWhere((s) => '${s['name']}'.startsWith('l10n'));
+      expect(first, isPositive);
+      for (final s in steps.skip(first)) {
+        expect('${s['if']}', contains('!cancelled()'), reason: '${s['name']}');
+      }
+    });
   });
 
   // A dispatcher must never be able to narrow a queue run: the scope is
