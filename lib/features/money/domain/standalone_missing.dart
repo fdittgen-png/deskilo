@@ -29,6 +29,11 @@ enum StandaloneLineFact {
   /// An order line naming another quote line than the one it came from, or a quote line it never came from.
   origin('origin'),
 
+  /// A quotation's or an order's line: the day it is wanted by is no day, or before the document's date; the day it
+  /// ships is before the order's date.
+  requestedOn('requested_on'),
+  shipConfirmedOn('ship_confirmed_on'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),
@@ -117,6 +122,9 @@ enum SalesDocumentFact {
   validUntil('valid_until'),
   requestedOn('requested_on'),
   decidedOn('decided_on'),
+
+  /// The order's own ship day, before the order's date.
+  shipConfirmedOn('ship_confirmed_on'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

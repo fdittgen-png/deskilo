@@ -198,5 +198,183 @@
         "example": "Advanced inversions"
       }
     }
+  },
+  "sessionRequestAsk": "Ask to join",
+  "@sessionRequestAsk": {
+    "description": "the act of a class joined on request: send a request"
+  },
+  "sessionRequestSheetTitle": "Ask to join {service}",
+  "@sessionRequestSheetTitle": {
+    "description": "title of the sheet that sends a request to join a class",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "sessionRequestSheetBody": "The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.",
+  "@sessionRequestSheetBody": {
+    "description": "what sending a request to join a class does"
+  },
+  "sessionRequestMessage": "Message (optional)",
+  "@sessionRequestMessage": {
+    "description": "label of the message sent with a request to join a class"
+  },
+  "sessionRequestMessageHelp": "{max, plural, one{At most {max} character, read by whoever decides.} other{At most {max} characters, read by whoever decides.}}",
+  "@sessionRequestMessageHelp": {
+    "description": "helper of the message of a request: its longest length",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "280"
+      }
+    }
+  },
+  "sessionRequestSend": "Send the request",
+  "@sessionRequestSend": {
+    "description": "submit of the sheet that sends a request to join a class"
+  },
+  "sessionRequestSent": "Your request was sent: the studio will answer it",
+  "@sessionRequestSent": {
+    "description": "a request to join a class was sent"
+  },
+  "sessionRequestWaiting": "Waiting for the studio",
+  "@sessionRequestWaiting": {
+    "description": "where a class stands for the person: their request waits for an answer"
+  },
+  "sessionRequestOnRequest": "Joined on request",
+  "@sessionRequestOnRequest": {
+    "description": "a line of a class: one joins it by sending a request"
+  },
+  "sessionRequestWithdraw": "Withdraw",
+  "@sessionRequestWithdraw": {
+    "description": "the act of a class whose request waits: withdraw the request"
+  },
+  "sessionRequestWithdrawTitle": "Withdraw your request?",
+  "@sessionRequestWithdrawTitle": {
+    "description": "title of the question before a request is withdrawn"
+  },
+  "sessionRequestWithdrawBody": "{target}: the studio will no longer see your request.",
+  "@sessionRequestWithdrawBody": {
+    "description": "body of the question before a request is withdrawn",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "Advanced inversions, Saturday 9 January"
+      }
+    }
+  },
+  "sessionRequestKeep": "Keep it",
+  "@sessionRequestKeep": {
+    "description": "keep a request instead of withdrawing it"
+  },
+  "sessionRequestWithdrawn": "Your request was withdrawn",
+  "@sessionRequestWithdrawn": {
+    "description": "a request to join a class was withdrawn"
+  },
+  "sessionRequestsTitle": "Requests to join",
+  "@sessionRequestsTitle": {
+    "description": "title of the list of requests to join a class waiting for a decision"
+  },
+  "sessionRequestLapses": "Lapses {when} unless answered",
+  "@sessionRequestLapses": {
+    "description": "when a waiting request lapses",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Fri 8 Jan, 11:30"
+      }
+    }
+  },
+  "sessionRequestAccept": "Accept",
+  "@sessionRequestAccept": {
+    "description": "accept a request to join a class"
+  },
+  "sessionRequestDecline": "Decline",
+  "@sessionRequestDecline": {
+    "description": "decline a request to join a class"
+  },
+  "sessionRequestDeclineTitle": "Decline {person}’s request",
+  "@sessionRequestDeclineTitle": {
+    "description": "title of the sheet that declines a request",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestDeclineReasonHelp": "The person reads it with the answer.",
+  "@sessionRequestDeclineReasonHelp": {
+    "description": "helper of the reason of a decline"
+  },
+  "sessionRequestDeclineSubmit": "Decline the request",
+  "@sessionRequestDeclineSubmit": {
+    "description": "submit of the sheet that declines a request"
+  },
+  "sessionRequestAcceptedBooked": "{person} is booked",
+  "@sessionRequestAcceptedBooked": {
+    "description": "a request was accepted and the place booked",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestAcceptedWaiting": "{person} is on the waiting list",
+  "@sessionRequestAcceptedWaiting": {
+    "description": "a request was accepted onto the waiting list",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestDeclinedDone": "{person}’s request was declined",
+  "@sessionRequestDeclinedDone": {
+    "description": "a request was declined",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "refusalSessionRequestReasonLong": "{max, plural, one{The reason may hold at most {max} character.} other{The reason may hold at most {max} characters.}}",
+  "@refusalSessionRequestReasonLong": {
+    "description": "a decline refused: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "500"
+      }
+    }
+  },
+  "sessionJoinModeSession": "Way to join this class",
+  "@sessionJoinModeSession": {
+    "description": "label of a session's own way to join"
+  },
+  "sessionJoinModeFollows": "As its service sets it ({mode})",
+  "@sessionJoinModeFollows": {
+    "description": "choice of a session's way to join: follow its service (and the business)",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Book a place"
+      }
+    }
+  },
+  "sessionJoinModeSaved": "Way to join: {mode}",
+  "@sessionJoinModeSaved": {
+    "description": "a session's way to join was saved",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "On request"
+      }
+    }
   }
 }

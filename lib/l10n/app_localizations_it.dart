@@ -31883,6 +31883,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderFieldRequestedOn => 'Desiderato entro il';
 
   @override
+  String get orderFieldShipsOn => 'Spedizione il';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Dal preventivo $reference';
   }
@@ -31914,6 +31917,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'La fattura ora differisce da ciò che l\'ordine ha fissato. La controlli di nuovo e confermi di averla esaminata.';
+
+  @override
+  String get orderLateLine =>
+      'In ritardo: restano merci da consegnare oltre la loro data';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
   String get orderNoCustomers =>
@@ -32012,6 +32023,33 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo cliente non ha alcun ordine confermato da cui riprendere merce.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: spedizione il';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Spedizione il (tutto l\'ordine)';
+
+  @override
+  String get orderShipDaysNone => 'Nessuna data di spedizione ancora promessa';
+
+  @override
+  String get orderShipDaysSet => 'Fissa le date di spedizione';
+
+  @override
+  String get orderShipDaysTitle => 'Date di spedizione';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Spedizione il $date, dopo la data richiesta';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Spedizione il $date';
+  }
+
+  @override
   String get orderStale =>
       'Questa bozza è cambiata da quando l\'ha aperta. La apra di nuovo per vedere quella attuale.';
 
@@ -32086,6 +32124,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Ciò che i Suoi clienti fatturati hanno ordinato, tra l\'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un\'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fattura.';
+
+  @override
+  String get ordersLate => 'In ritardo';
 
   @override
   String get ordersNew => 'Nuovo ordine';
@@ -38471,6 +38512,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuno decide la propria richiesta: la decide un’altra persona dello staff.';
 
   @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Il motivo può contenere al massimo $max caratteri.',
+      one: 'Il motivo può contenere al massimo $max carattere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionRequestReused =>
       'Questa richiesta è già stata inviata per altro. Ricominci.';
 
@@ -42581,6 +42633,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionHoursWeekly => 'Orari settimanali';
 
   @override
+  String sessionJoinModeFollows(String mode) {
+    return 'Come lo imposta il suo servizio ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Modo di partecipare: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Modo di partecipare a questa sessione';
+
+  @override
   String get sessionNameRequired => 'Dagli un nome.';
 
   @override
@@ -43034,6 +43099,103 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Carnet e abbonamenti';
+
+  @override
+  String get sessionRequestAccept => 'Accetta';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person è prenotato/a';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person è in lista d’attesa';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Chiedi di partecipare';
+
+  @override
+  String get sessionRequestDecline => 'Rifiuta';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'La persona lo legge con la risposta.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Rifiuta la richiesta';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Rifiuta la richiesta di $person';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return 'La richiesta di $person è stata rifiutata';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Tenerla';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Scade il $when senza risposta';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Messaggio (facoltativo)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Al massimo $max caratteri, letti da chi decide.',
+      one: 'Al massimo $max carattere, letto da chi decide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Su richiesta';
+
+  @override
+  String get sessionRequestSend => 'Invia la richiesta';
+
+  @override
+  String get sessionRequestSent =>
+      'La sua richiesta è stata inviata: lo studio le risponderà';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'Lo studio accetta o rifiuta la sua richiesta. Finché attende non tiene alcun posto: il suo posto è prenotato solo quando viene accettata.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Chiedi di partecipare a $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'In attesa dello studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Ritira';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: lo studio non vedrà più la sua richiesta.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Ritirare la richiesta?';
+
+  @override
+  String get sessionRequestWithdrawn => 'La sua richiesta è stata ritirata';
+
+  @override
+  String get sessionRequestsTitle => 'Richieste di partecipazione';
 
   @override
   String get sessionResourceChanged =>
