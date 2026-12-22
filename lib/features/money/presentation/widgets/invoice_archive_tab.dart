@@ -165,10 +165,13 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     // (validated) or erroneous; open ones live on the Open tab. Members
     // (no tabs) see all of their invoices here.
     bool closed(Invoice invoice) => switch (
-        invoiceLifecycleOf(invoice, matches[invoice.id])) {
+        invoiceLifecycleOf(invoice, matches[invoice.id], all: invoices, matches: matches)) {
       // #504 — a PARTIAL payment is not closed: the remainder is owed
       // until its validated write-off (remainderCancelled).
       InvoiceLifecycle.paid ||
+      InvoiceLifecycle.settledWithCredit ||
+      InvoiceLifecycle.credited ||
+      InvoiceLifecycle.takenOffInvoice ||
       InvoiceLifecycle.remainderCancelled ||
       InvoiceLifecycle.refunded ||
       InvoiceLifecycle.erroneous =>
@@ -231,6 +234,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                     l10n,
                     invoice,
                     match: matches[invoice.id],
+                    status: invoiceLifecycleOf(invoice, matches[invoice.id], all: invoices, matches: matches),
                     reminder: reminders[invoice.id],
                     replacedByNumber: replacedBy[invoice.id] ?? '',
                     dateFormat: dateFormat,
@@ -370,12 +374,12 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     AppLocalizations l10n,
     Invoice invoice, {
     required InvoiceMatch? match,
+    required InvoiceLifecycle status,
     required ({int count, DateTime last})? reminder,
     required String replacedByNumber,
     required DateFormat dateFormat,
   }) {
     final currency = appFormatOf(context).moneyIn(invoice.currency);
-    final status = invoiceLifecycleOf(invoice, match);
     return Card(
       child: ListTile(
         key: ValueKey('invoice-${invoice.id}'),

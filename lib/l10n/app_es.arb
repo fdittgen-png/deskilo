@@ -6101,6 +6101,12 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Nota de crédito {number}: {amount}",
+  "creditStoryInvoice": "Para la factura {number}",
+  "creditStoryPaidBack": "{amount} devueltos",
+  "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
+  "creditStoryReason": "Motivo: {reason}",
+  "creditStoryToPayBack": "{amount} por devolver",
   "customerAddressAdd": "Nueva dirección",
   "customerAddressArchivedRefused": "Una dirección archivada no puede ser la predeterminada. Recupérela primero.",
   "customerAddressCountryUnknown": "Elija un país de la lista.",
@@ -6183,6 +6189,7 @@
   "customerPageNothingOwed": "Nada pendiente",
   "customerPageOwes": "Debe",
   "customerPageStory": "Historial",
+  "customerPageYouOwe": "Usted debe",
   "customerStatementAsOf": "Partidas abiertas a {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -13877,6 +13884,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Saldada con pago y nota de crédito",
   "invoiceStatusUnverified": "Pendiente de verificación",
   "invoiceSummaryOpen": "{count, plural, one{1 abierta} other{{count} abiertas}} · {amount} pendiente",
   "@invoiceSummaryOpen": {
@@ -14034,6 +14042,7 @@
     }
   },
   "invoicingCreditAmount": "saldo a favor {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 nota de crédito} other{{count} notas de crédito}}",
   "invoicingCustomerCount": "{count, plural, one{1 cliente} other{{count} clientes}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14086,6 +14095,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Notas de crédito",
   "invoicingFilterOpen": "Abiertas",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14357,6 +14367,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Saldada: {paid} pagados, {credited} acreditados",
+  "invoicingStatusTakenOff": "Descontada de la factura",
   "invoicingStatusToMatch": "Pago recibido · por conciliar",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14422,6 +14434,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Usted debe {amount}",
   "itemGroupAssignNone": "Sin grupo",
   "itemGroupAssignTitle": "Grupo de {item}",
   "itemGroupClose": "Cerrar",
@@ -14605,6 +14618,7 @@
   "journalSwissTaxCodes": "Estos grupos de tipos no tienen código de IVA en la referencia fiscal; no se ha escrito nada. Añada primero sus códigos: {keys}",
   "journalUnreadableEntries": "{count, plural, one{Los libros contienen 1 asiento que esta versión de la aplicación no conoce, así que no se exporta nada. Actualiza primero la aplicación.} other{Los libros contienen {count} asientos que esta versión de la aplicación no conoce, así que no se exporta nada. Actualiza primero la aplicación.}}",
   "journalWithoutIssuer": "{count, plural, one{1 documento no pertenece a ninguna dirección de su empresa: {first}. No se escribió nada.} other{{count} documentos no pertenecen a ninguna dirección de su empresa, el primero es {first}. No se escribió nada.}}",
+  "journeyClosedCredited": "Acreditada por completo — nada que pagar",
   "journeyClosedPaid": "Pagada el {date} — cerrada",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14638,6 +14652,8 @@
     }
   },
   "journeyClosedSettled": "Reagrupada en otra factura — esa es la que se debe y se reclama",
+  "journeyClosedTakenOff": "Descontada de la factura — nada que devolver",
+  "journeyClosedWithCredit": "Saldada con pago y nota de crédito — cerrada",
   "journeyHowButton": "Cómo funciona",
   "journeyHowClosedMember": "El mes se lee saldado y la factura sigue legible para siempre: vista rápida, PDF, compartir.",
   "journeyHowClosedWorkspace": "Pagada, resto cancelado o reembolsada: la factura pasa al archivo. Una factura errónea se marca como tal y se reemplaza — antes del pago, nunca después.",

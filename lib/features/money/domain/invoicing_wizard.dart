@@ -223,19 +223,24 @@ List<Invoice> openInvoicesOf(
             i.totalCents > 0 &&
             i.settledByInvoiceId == null &&
             i.kind != InvoiceKind.settlement &&
-            !_closedBy(i, matches[i.id]))
+            !_closed(i, invoices, matches))
           i,
     ];
 
-/// #4860 — closed by a CONFIRMED match (a status this app does not know
-/// never closes an invoice) as [invoiceLifecycleOf] says it: paid, or partly
-/// paid with its remainder cancelled (nothing is owed on it any more).
-bool _closedBy(Invoice invoice, InvoiceMatch? match) =>
-    match?.standing == MatchStatus.confirmed &&
-    switch (invoiceLifecycleOf(invoice, match)) {
-      InvoiceLifecycle.paid || InvoiceLifecycle.remainderCancelled => true,
-      _ => false,
-    };
+/// #4860 — closed as [invoiceLifecycleOf] says it: taken back by its credit
+/// notes, or by a CONFIRMED match (a status this app does not know never
+/// closes an invoice) paid, alone or with a credit note, or partly paid with
+/// its remainder cancelled (nothing is owed on it any more).
+bool _closed(Invoice invoice, List<Invoice> all, Map<String, InvoiceMatch> matches) {
+  final match = matches[invoice.id];
+  return switch (invoiceLifecycleOf(invoice, match, all: all, matches: matches)) {
+    InvoiceLifecycle.credited => true,
+    InvoiceLifecycle.paid ||
+    InvoiceLifecycle.settledWithCredit ||
+    InvoiceLifecycle.remainderCancelled => match?.standing == MatchStatus.confirmed,
+    _ => false,
+  };
+}
 
 /// A reminder the rules say is due: #4860 — exactly a line of the reminder
 /// queue the invoicing home counts under "Share reminders by hand"
@@ -291,7 +296,7 @@ class WizardCloseGroup {
           open: [],
           partial: [],
         );
-    if (match != null && match.settles == MatchResolution.underAccepted) {
+    if (match != null) {
       group.partial.add(invoice);
     } else {
       group.open.add(invoice);
@@ -300,7 +305,7 @@ class WizardCloseGroup {
   }
   final refunds = [
     for (final i in invoices)
-      if (!i.isVoided && i.totalCents < 0 && matches[i.id] == null) i,
+      if (matches[i.id] == null && creditNoteRefundDueCents(i, all: invoices, matches: matches) > 0) i,
   ];
   final groups = byMember.values
       .where((g) => g.canSettle || g.partial.isNotEmpty)

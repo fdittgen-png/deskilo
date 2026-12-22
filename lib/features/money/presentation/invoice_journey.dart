@@ -319,16 +319,20 @@ class InvoiceJourney {
     required DunningRules rules,
     required BusinessMoment at,
     InvoiceJourneyFacts facts = noJourneyFacts,
+    Map<String, InvoiceMatch> matches = const {},
     String replacedByNumber = '',
   }) {
-    final lifecycle = invoiceLifecycleOf(invoice, match);
-    final remaining = invoiceRemainingCents(invoice, match, all: facts.credits);
+    final lifecycle = invoiceLifecycleOf(invoice, match, all: facts.credits, matches: matches);
+    final remaining = invoiceRemainingCents(invoice, match, all: facts.credits, matches: matches);
     final settled = invoice.settledByInvoiceId != null &&
         (lifecycle == InvoiceLifecycle.open ||
             lifecycle == InvoiceLifecycle.partiallyPaid);
     final move = switch (lifecycle) {
       _ when settled => InvoiceMove.none,
       InvoiceLifecycle.paid ||
+      InvoiceLifecycle.settledWithCredit ||
+      InvoiceLifecycle.credited ||
+      InvoiceLifecycle.takenOffInvoice ||
       InvoiceLifecycle.remainderCancelled ||
       InvoiceLifecycle.refunded =>
         InvoiceMove.none,
@@ -399,9 +403,11 @@ class InvoiceJourney {
 /// #1913 — what is still owed on [invoice], as [invoiceBalanceOf] says it
 /// (#4854): the journey, the reminder message and the server's
 /// `invoice_dunning_state` agree. #4892 — [all] holds its credit notes: a
-/// credited part is not owed, and a fully credited invoice is not reminded.
+/// credited part is not owed, and a fully credited invoice is not reminded;
+/// [matches] says what was paid back on them.
 int invoiceRemainingCents(
   Invoice invoice,
   InvoiceMatch? match, {
   Iterable<Invoice> all = const [],
-}) => invoiceBalanceOf(invoice, match, all: all).remainingCents;
+  Map<String, InvoiceMatch> matches = const {},
+}) => invoiceBalanceOf(invoice, match, all: all, matches: matches).remainingCents;

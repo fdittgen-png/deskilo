@@ -81,6 +81,9 @@ InvoiceJourney? _journey(
   final invoices = watch
       ? ref.watch(invoicesProvider).value
       : ref.read(invoicesProvider).value;
+  final matches = watch
+      ? ref.watch(invoiceMatchesProvider).value
+      : ref.read(invoiceMatchesProvider).value;
   final withoutLogin = watch
       ? ref.watch(_membersWithoutLoginProvider)
       : ref.read(_membersWithoutLoginProvider);
@@ -103,6 +106,8 @@ InvoiceJourney? _journey(
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
     ),
+    // empty-ok: until they are read, nothing was paid back on a credit note
+    matches: matches ?? const {},
     replacedByNumber: replacedByNumber,
   );
 }
@@ -329,6 +334,9 @@ String _closedText(
         ),
     InvoiceLifecycle.refunded =>
       l10n.journeyClosedRefunded(on),
+    InvoiceLifecycle.settledWithCredit => l10n.journeyClosedWithCredit,
+    InvoiceLifecycle.credited => l10n.journeyClosedCredited,
+    InvoiceLifecycle.takenOffInvoice => l10n.journeyClosedTakenOff,
     _ => l10n.journeyClosedReplaced(journey.replacedByNumber),
   };
 }

@@ -240,7 +240,12 @@ class _InvoiceDetailBody extends ConsumerWidget {
         canIssue: canIssue,
         showMemberName: showMemberName,
         heldReason: heldReason);
-    final status = invoiceLifecycleOf(invoice, match);
+    final status = invoiceLifecycleOf(
+      invoice,
+      match,
+      all: ref.watch(invoicesProvider).value ?? const [], // empty-ok: as the balance below
+      matches: ref.watch(invoiceMatchesProvider).value ?? const {}, // empty-ok: as the balance below
+    );
     final isEu = _liveIsEu(ref);
 
     final sections = InvoiceDetailSections(
@@ -252,7 +257,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
       transmission: transmission,
       journey: journey,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).value ?? const []), // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(invoicesProvider).value ?? const [], // empty-ok: no credit note read yet credits nothing
+          matches: ref.watch(invoiceMatchesProvider).value ?? const {}), // empty-ok: nor anything paid back
     );
     return SafeArea(
       child: ConstrainedBox(

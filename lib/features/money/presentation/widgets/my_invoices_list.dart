@@ -88,6 +88,9 @@ class MyInvoicesList extends ConsumerWidget {
       children: [
         for (final invoice in invoices)
           _row(context, ref, l10n, theme, invoice, matches[invoice.id],
+              // The credit notes are read from the whole archive, not from the member's visible list.
+              invoiceLifecycleOf(invoice, matches[invoice.id],
+                  all: invoicesAsync.requireValue, matches: matches),
               reminders[invoice.id], dateFormat, now),
       ],
     );
@@ -100,11 +103,11 @@ class MyInvoicesList extends ConsumerWidget {
     ThemeData theme,
     Invoice invoice,
     InvoiceMatch? match,
+    InvoiceLifecycle status,
     ({int count, DateTime last})? reminder,
     DateFormat dateFormat,
     DateTime now,
   ) {
-    final status = invoiceLifecycleOf(invoice, match);
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
     final days = exposure.daysToTerm(invoice, now);
     final overdue = open && days <= 0;
@@ -284,7 +287,8 @@ class MyInvoicesTable extends ConsumerWidget {
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);
     String status(Invoice i) =>
-        invoiceLifecycleLabel(l, invoiceLifecycleOf(i, matches[i.id]));
+        invoiceLifecycleLabel(l, invoiceLifecycleOf(i, matches[i.id],
+            all: invoicesAsync.requireValue, matches: matches));
     return RecordsTable<Invoice>(
       tableId: 'my-invoices',
       rows: invoices,

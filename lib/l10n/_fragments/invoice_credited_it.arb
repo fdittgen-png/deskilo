@@ -1,0 +1,18 @@
+{
+  "invoiceStatusSettledWithCredit": "Saldata con pagamento e nota di credito",
+  "invoicingStatusSettled": "Saldata: {paid} pagati, {credited} accreditati",
+  "invoicingStatusTakenOff": "Detratta dalla fattura",
+  "journeyClosedWithCredit": "Saldata con pagamento e nota di credito — chiusa",
+  "journeyClosedCredited": "Accreditata per intero — nulla da pagare",
+  "journeyClosedTakenOff": "Detratta dalla fattura — nulla da rimborsare",
+  "invoicingFilterCreditNotes": "Note di credito",
+  "invoicingYouOwe": "Lei deve {amount}",
+  "customerPageYouOwe": "Lei deve",
+  "creditStoryCredited": "Nota di credito {number}: {amount}",
+  "creditStoryInvoice": "Per la fattura {number}",
+  "creditStoryReason": "Motivo: {reason}",
+  "creditStoryToPayBack": "{amount} da rimborsare",
+  "creditStoryPaidBack": "{amount} rimborsati",
+  "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
+  "invoicingCreditNoteCount": "{count, plural, one{1 nota di credito} other{{count} note di credito}}"
+}

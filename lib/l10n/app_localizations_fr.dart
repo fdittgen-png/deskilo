@@ -11447,6 +11447,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditMoveTitle => 'Déplacer ce paiement';
 
   @override
+  String creditStoryCredited(String number, String amount) {
+    return 'Avoir $number : $amount';
+  }
+
+  @override
+  String creditStoryInvoice(String number) {
+    return 'Pour la facture $number';
+  }
+
+  @override
+  String creditStoryPaidBack(String amount) {
+    return '$amount remboursés';
+  }
+
+  @override
+  String creditStoryPayBackWaits(String amount) {
+    return '$amount à rembourser, en attente de la seconde validation';
+  }
+
+  @override
+  String creditStoryReason(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String creditStoryToPayBack(String amount) {
+    return '$amount à rembourser';
+  }
+
+  @override
   String get customerAddressAdd => 'Nouvelle adresse';
 
   @override
@@ -11690,6 +11720,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get customerPageStory => 'Historique';
+
+  @override
+  String get customerPageYouOwe => 'Vous devez';
 
   @override
   String customerStatementAsOf(String date) {
@@ -24846,6 +24879,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Partiellement payée · solde annulé';
 
   @override
+  String get invoiceStatusSettledWithCredit => 'Soldée par paiement et avoir';
+
+  @override
   String get invoiceStatusUnverified => 'En attente de vérification';
 
   @override
@@ -25061,6 +25097,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoicingCreditNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avoirs',
+      one: '$count avoir',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String invoicingCustomerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25110,6 +25157,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicingEveryReminderSent => 'toutes les relances envoyées';
+
+  @override
+  String get invoicingFilterCreditNotes => 'Avoirs';
 
   @override
   String get invoicingFilterOpen => 'Ouvertes';
@@ -25345,6 +25395,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingStatusSecondApproval => 'Attend une seconde validation';
 
   @override
+  String invoicingStatusSettled(String paid, String credited) {
+    return 'Soldée : $paid payés, $credited crédités';
+  }
+
+  @override
+  String get invoicingStatusTakenOff => 'Déduit de la facture';
+
+  @override
   String get invoicingStatusToMatch => 'Paiement reçu · à rapprocher';
 
   @override
@@ -25430,6 +25488,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicingViewCustomers => 'Clients';
+
+  @override
+  String invoicingYouOwe(String amount) {
+    return 'Vous devez $amount';
+  }
 
   @override
   String get itemGroupAssignNone => 'Aucun groupe';
@@ -25830,6 +25893,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get journeyClosedCredited => 'Entièrement créditée — rien à payer';
+
+  @override
   String journeyClosedPaid(String date) {
     return 'Payée le $date — close';
   }
@@ -25852,6 +25918,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get journeyClosedSettled =>
       'Regroupée dans une autre facture — c\'est celle-là qui est due et relancée';
+
+  @override
+  String get journeyClosedTakenOff =>
+      'Déduit de la facture — rien à rembourser';
+
+  @override
+  String get journeyClosedWithCredit => 'Soldée par paiement et avoir — close';
 
   @override
   String get journeyHowButton => 'Comment ça marche';

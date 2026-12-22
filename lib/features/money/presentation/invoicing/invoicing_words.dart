@@ -26,13 +26,16 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.dueToday ||
   InvoiceStatusKind.onHold ||
   InvoiceStatusKind.refundOwed => StatusTone.warn,
-  InvoiceStatusKind.paid || InvoiceStatusKind.refunded => StatusTone.ok,
+  InvoiceStatusKind.paid ||
+  InvoiceStatusKind.settledWithCredit ||
+  InvoiceStatusKind.refunded => StatusTone.ok,
   InvoiceStatusKind.draft ||
   InvoiceStatusKind.dueIn ||
   InvoiceStatusKind.noDueDate ||
   InvoiceStatusKind.partlyPaid ||
   InvoiceStatusKind.cancelled ||
   InvoiceStatusKind.credited ||
+  InvoiceStatusKind.takenOff ||
   InvoiceStatusKind.regrouped => StatusTone.neutral,
 };
 
@@ -95,6 +98,11 @@ String statusWordsOf(
       r.paidOn == null
           ? l.invoicingStatusPaidUndated
           : l.invoicingStatusPaid(day(r.paidOn)),
+    InvoiceStatusKind.settledWithCredit => l.invoicingStatusSettled(
+      format.moneyIn(r.currency).formatMinor(s.number),
+      format.moneyIn(r.currency).formatMinor(s.level),
+    ),
+    InvoiceStatusKind.takenOff => l.invoicingStatusTakenOff,
     InvoiceStatusKind.cancelled => l.invoicingStatusCancelled,
     InvoiceStatusKind.credited => l.invoicingStatusCredited,
     InvoiceStatusKind.regrouped => l.invoicingStatusRegrouped(r.regroupedInto),

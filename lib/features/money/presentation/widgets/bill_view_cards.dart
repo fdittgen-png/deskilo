@@ -74,9 +74,11 @@ class BillInvoiceCard extends StatelessWidget {
             if (isCreditNote) ...[
               const SizedBox(height: AppSpacing.xs),
               Text(
-                settlement.lifecycle == InvoiceLifecycle.refunded
-                    ? (l10n.billCreditNoteRefunded)
-                    : (l10n.billCreditNoteDue),
+                switch (settlement.lifecycle) {
+                  InvoiceLifecycle.refunded => l10n.billCreditNoteRefunded,
+                  InvoiceLifecycle.takenOffInvoice => l10n.journeyClosedTakenOff,
+                  _ => l10n.billCreditNoteDue,
+                },
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
