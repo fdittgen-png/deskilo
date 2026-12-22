@@ -166,13 +166,13 @@ async function invoicePantry(seller, t) {
   await seller.expectAmount(fixedWords(t('invoicePageOpenOf')), PANTRY_INVOICE);
 }
 
-/** The customer types the invoice as a supplier's bill and sends it to whoever approves. */
+/** The customer types the invoice as a supplier's bill, sends it for approval and, being alone, approves it. */
 async function recordBill(buyer, t) {
   await switchOn(buyer, t, ['featurePurchasesTitle', 'featureSupplyExpensesTitle']);
   await buyer.step('adds the supplier', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
     await app.tap(t('suppliersAdd'));
-    await app.fill(t('suppliersFieldName'), 'Atelier Boismont');
+    await app.fill(t('billingCustomerCompany'), 'Atelier Boismont');
     await app.tap(SAVE);
     await app.see(t('suppliersSaved'));
   });
@@ -191,10 +191,14 @@ async function recordBill(buyer, t) {
     await app.see(t('purchasesSubmitAction'));
   });
   await buyer.expectAmount(t('purchasesTotal') + ':', INVOICE);
-  // Whoever typed a bill does not approve it, so it ends here for a business of one person.
   await buyer.step('sends the bill for approval', async (app) => {
     await app.tap(t('purchasesSubmitAction'));
     await app.see(t('purchasesStatePending'));
+  });
+  // Nobody else can decide here, so the person who typed the bill may, and the button says so.
+  await buyer.step('approves the bill alone', async (app) => {
+    await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
+    await app.see(t('purchasesStateApproved'));
   });
 }
 
