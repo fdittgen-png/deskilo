@@ -189,6 +189,7 @@ Future<InvoiceDocument> _open(
         }),
       ],
       child: MaterialApp(
+        builder: sessionListened,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -212,10 +213,12 @@ Future<InvoiceDocument> _open(
     ),
   );
   await tester.pump();
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(const ValueKey('go')));
-    await untilReal(() => document != null, what: 'the invoice document');
-  });
+  await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('go'))));
+  await untilRealAndPumped(
+    tester,
+    () => document != null,
+    what: 'the invoice document',
+  );
   return document!;
 }
 
@@ -356,6 +359,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
+          builder: sessionListened,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -372,15 +376,16 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('keep')));
-      await untilReal(
-        () => store
-            .originalOf(invoice.workspaceId, invoice.id)
-            .then((o) => o != null),
-        what: 'the original kept by the issuer\'s flow',
-      );
-    });
+    await tester.runAsync(
+      () => tester.tap(find.byKey(const ValueKey('keep'))),
+    );
+    await untilRealAndPumped(
+      tester,
+      () => store
+          .originalOf(invoice.workspaceId, invoice.id)
+          .then((o) => o != null),
+      what: 'the original kept by the issuer\'s flow',
+    );
     final after = await _open(
       tester,
       invoice: invoice,
@@ -426,6 +431,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
+          builder: sessionListened,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -508,6 +514,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
+          builder: sessionListened,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -530,10 +537,14 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('leave')));
-      await untilReal(() => leaving != null, what: 'the Factur-X that leaves');
-    });
+    await tester.runAsync(
+      () => tester.tap(find.byKey(const ValueKey('leave'))),
+    );
+    await untilRealAndPumped(
+      tester,
+      () => leaving != null,
+      what: 'the Factur-X that leaves',
+    );
     expect(leaving!.bytes, stored.bytes);
   });
 

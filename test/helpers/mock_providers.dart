@@ -215,6 +215,7 @@ import 'package:deskilo/features/workspace/providers/workspace_roles_providers.d
 import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/widgets.dart' show Center, Color, ColoredBox, Text, Widget;
 import 'package:flutter_riverpod/misc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'demo_money.dart';
@@ -285,6 +286,10 @@ List<Override> formatPinOverrides({String locale = 'en_GB'}) {
 }
 
 List<Override> standardTestOverrides({
+  /// The process-wide client of the test, which the selected workspace's
+  /// context registers as its own; a client that refuses every call unless
+  /// a test brings one (one that counts its uses, say).
+  SupabaseClient? client,
   /// #3556 — the person's own groups of invoices; none unless a test brings
   /// some, and the personal home's installation they name.
   FakeInvoiceGroupRepository? invoiceGroups,
@@ -719,7 +724,9 @@ List<Override> standardTestOverrides({
         personalEpoch: 1,
       );
     }),
-    // #2561 L4 -- the selected workspace's context, over the fake.
+    // #2561 L4 -- the selected workspace's context, over the fake, and the
+    // clients it registers its installation's client on.
+    testContextClients(client: client),
     testWorkspaceContext(workspaceRepo, installationId: kTestInstallationId),
     // #586: the default booking period persists on-device.
     defaultPeriodStoreProvider
