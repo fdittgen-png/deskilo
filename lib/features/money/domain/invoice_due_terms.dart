@@ -24,16 +24,23 @@ String coherentPaymentTerms(
   return days <= 0 ? terms : strings.termsDue(days, false);
 }
 
-/// [legal] (an invoice's legal mention data) with its `payment_terms` stated coherently with [dueAt].
+/// The payment terms [terms] followed by the sentence [method] that says how the document will be paid, in one paragraph;
+/// either may be empty. An order and its invoice print the same.
+String termsWithMethod(String? terms, String? method) =>
+    [?terms?.trim(), ?method?.trim()].where((part) => part.isNotEmpty).join(' ');
+
+/// [legal] (the legal mention data of [invoice]) with its `payment_terms` stated coherently with [dueAt], followed by
+/// how the invoice will be paid where it names a method. Without one the terms are printed as they stand.
 Map<String, Object?> withDueTerms(
   ReportStrings strings,
   Map<String, Object?> legal,
-  DateTime issuedAt,
+  Invoice invoice,
   DateTime? dueAt,
 ) {
   final key = ReportPlaceholder.paymentTerms.key;
+  final terms = coherentPaymentTerms(strings, '${legal[key] ?? ''}', issuedAt: invoice.issuedAt, dueAt: dueAt);
   return {
     ...legal,
-    key: coherentPaymentTerms(strings, '${legal[key] ?? ''}', issuedAt: issuedAt, dueAt: dueAt),
+    key: invoice.paymentMethod.isEmpty ? terms : termsWithMethod(terms, strings.paymentMethodLine(invoice.paymentMethod)),
   };
 }

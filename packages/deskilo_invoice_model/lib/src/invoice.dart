@@ -359,6 +359,8 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     /// #3850 (0753), #3852 (0768) -- the language, its `fr_CH` pair and the paper (`A4` | `Letter`) frozen at issue; null before them or on a draft (A4). #3853 (0772) -- whether a stored original is kept: false before it.
     String? documentLanguage,
     String? formatLocale, String? paper, @Default(false) bool keepsOriginal,
+    /// How it will be paid, a word of the server's payment methods written at issue, outside the signed content; '' when none is known.
+    @Default('') String paymentMethod,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Invoice;
@@ -453,6 +455,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
       _ => null,
     },
     documentLanguage: row['document_language'] as String?, formatLocale: row['format_locale'] as String?, paper: row['paper'] as String?, keepsOriginal: row['keeps_original'] == true,
+    paymentMethod: JsonReader.of(row).stringOr('payment_method'),
     totalCents: (row['total_cents'] as num).toInt(),
     currency: row['currency'] as String,
     memberName: row['member_name'] as String? ?? '',

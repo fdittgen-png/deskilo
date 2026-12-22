@@ -34,6 +34,7 @@ class DemoStandaloneDrafts {
         purchaseOrder: draft.purchaseOrder,
         lines: lines,
         terms: draft.terms,
+        paymentMethod: draft.paymentMethod,
       ),
       revision: revision,
       invoiceId: null,

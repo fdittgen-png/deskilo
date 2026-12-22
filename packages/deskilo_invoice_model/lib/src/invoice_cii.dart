@@ -8,6 +8,7 @@ import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
 import 'line_track.dart';
+import 'payment_means.dart';
 import 'subdivision.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_rate.dart';
@@ -332,7 +333,7 @@ class _CiiWriter {
     builder.element('ram:ApplicableHeaderTradeSettlement', nest: () {
       // BT-83 — the reference the payer quotes with the transfer; it comes
       // before the currency in the schema's order.
-      if (input.iban.isNotEmpty) {
+      if (paymentMeansOf(input) == PaymentMeans.creditTransfer) {
         final reference = paymentReferenceFor(
           account: input.iban,
           invoiceNumber: invoice.number,
@@ -381,14 +382,15 @@ class _CiiWriter {
     }
   }
 
+  /// BT-81 and BT-84 — how to pay, and for a transfer the account it goes to.
   void paymentMeans() {
-    final iban = input.iban;
-    if (iban.isEmpty) return;
+    final means = paymentMeansOf(input);
+    if (means == null) return;
     builder.element('ram:SpecifiedTradeSettlementPaymentMeans', nest: () {
-      // 30 = credit transfer.
-      ram('TypeCode', '30');
+      ram('TypeCode', means.code);
+      if (means != PaymentMeans.creditTransfer) return;
       builder.element('ram:PayeePartyCreditorFinancialAccount', nest: () {
-        ram('IBANID', iban.replaceAll(' ', ''));
+        ram('IBANID', input.iban.replaceAll(' ', ''));
       });
     });
   }
