@@ -15,6 +15,8 @@
 //             much it changes: `-- restates NNNN: K of N lines change`, K the lines of the function's snapshot
 //             (supabase/schema/functions/<name>.sql) the branch adds over the merge base with origin/master, N the
 //             lines of the new body. A whole restatement that changes three lines of four hundred says so in review.
+//             K is stated once and not compared again: what it counts against moves when another migration lands or a
+//             batch reaches master, and three green migrations went red that way without a change of their own.
 //  (c) AUDIENCE a column added to a table adds its audience in the same file:
 //             a column grant or revoke naming it, or the comment
 //             `-- audience: all row readers`.
@@ -179,13 +181,15 @@ void main() {
       final lines = one.split('\n').length;
       expect(changedLines(old, one), 1);
       expect(shareFault('-- restates 1040: 1 of $lines lines change\n$one;', 'f', old), isNull);
-      expect(shareFault('-- restates 1040: 2 of $lines lines change\n$one;', 'f', old), contains('says 2 of $lines'));
+      expect(shareFault('-- restates 1040: 1 of ${lines + 1} lines change\n$one;', 'f', old), contains('its body has $lines lines'));
+      expect(shareFault('-- restates 1040: 2 of $lines lines change\n$one;', 'f', old), isNull,
+          reason: 'another migration may have patched the function since: the count is the author\'s, not a gate');
       expect(shareFault('-- restates 1040\n$one;', 'f', old), contains('say `-- restates NNNN: 1 of $lines lines change`'));
       // a second restatement in the branch counts against the first one, not against the base
       final two = fn(body.replaceFirst('select 3;', 'select 33;').replaceFirst('select 4;', 'select 44;'));
-      expect(shareFault('-- restates 1048: 1 of $lines lines change\n$two;', 'f', one), isNull);
-      expect(shareFault('-- restates 1048: 2 of $lines lines change\n$two;', 'f', one), isNotNull,
+      expect(shareWanted('$two;', 'f', one), '1 of $lines lines change',
           reason: 'two lines differ from the base, one from the newest earlier definition');
+      expect(shareWanted('$two;', 'f', old), '2 of $lines lines change');
       final short = fn([for (var i = 0; i < 70; i++) '  select $i;'].join('\n'));
       expect(shareFault('$short;', 'f', old), isNull, reason: '80 lines or fewer: exempt');
     });
