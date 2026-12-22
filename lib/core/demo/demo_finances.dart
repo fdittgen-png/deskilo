@@ -13,6 +13,7 @@ import '../../features/money/domain/billing_rules.dart';
 import '../../features/money/domain/finance_overview.dart';
 import 'data/account_activity_repository.dart';
 import 'data/demo_money.dart';
+import 'data/money/demo_payment_apply.dart' show demoStillDue;
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -130,7 +131,9 @@ FinanceOverview _overviewOf(
     final reminders = money.invoiceReminders[i.id] ?? const <DateTime>[];
     final claim = _claimOf(money, i);
     final declared = claim != null && claim.startsWith('evt-payment-');
-    final open = i.settledByInvoiceId == null && paid < i.totalCents;
+    // What a payment of it would be measured against: a credit note lowers it too.
+    final due = i.settledByInvoiceId == null ? demoStillDue(money, i) : 0;
+    final open = due > 0;
     return FinanceInvoice(
       period: i.period,
       // #4165 — the v2 reader names whose debt each row is: the member
@@ -141,7 +144,7 @@ FinanceOverview _overviewOf(
       claimPaymentState: _paymentStateOf(money, i),
       claimEventId: declared ? claim : null,
       payable: open && claim == null,
-      stillDueCents: open ? i.totalCents - paid : 0,
+      stillDueCents: due,
       id: i.id,
       workspaceId: i.workspaceId,
       workspaceName: names[i.workspaceId] ?? i.workspaceName,

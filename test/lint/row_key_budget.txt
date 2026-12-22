@@ -240,6 +240,5 @@
 1 lib/features/workspace/presentation/widgets/bi_print_preview.dart
 2 lib/features/workspace/presentation/widgets/question_editor_sheet.dart
 1 lib/features/workspace/presentation/widgets/roles_desk.dart
-1 lib/features/workspace/presentation/widgets/settings_editor.dart
 1 lib/features/workspace/presentation/widgets/setup_look_step.dart
 6 lib/features/workspace/presentation/widgets/workspace_fields_section.dart

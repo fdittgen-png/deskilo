@@ -17,7 +17,8 @@ begin
   end if;
   select * into v_m from public.invoice_matches m where m.invoice_id = p_invoice_id;
   select i.total_cents into v_total from public.invoices i where i.id = p_invoice_id;
-  if v_d.state = 'held' and v_m.status = 'confirmed' and v_m.paid_cents >= v_total then
+  if v_d.state = 'held' and v_m.status = 'confirmed'
+     and (v_m.paid_cents >= v_total or public.invoice_settled_by_payment(p_invoice_id)) then
     perform 1 from public.sessions s where s.id = v_d.session_id and s.state = 'held_for_payment' for update;
     if found and exists (select 1 from public.session_bookings b where b.id = v_d.booking_id and b.state = 'held') then
       update public.sessions set state = 'scheduled', hold_until = null where id = v_d.session_id;

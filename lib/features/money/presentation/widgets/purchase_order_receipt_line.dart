@@ -112,15 +112,15 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
         Text(line.description, style: theme.titleSmall),
         Text(
           l10n.purchaseOrderReceiveOrdered(
-            purchaseQuantityInUnit(l10n, format.quantity(line.ordered), line.unit),
-            purchaseQuantityInUnit(l10n, format.quantity(line.remaining), line.unit),
+            purchaseQuantityInUnit(l10n, format, line.ordered, line.unit),
+            purchaseQuantityInUnit(l10n, format, line.remaining, line.unit),
           ),
           key: ValueKey('purchase-order-receive-ordered-${line.lineNo}'),
           style: theme.bodySmall,
         ),
         if (!taken.isNegative)
           Text(
-            l10n.purchaseOrderReceiveAccepted(purchaseQuantityInUnit(l10n, format.quantity(taken), line.unit)),
+            l10n.purchaseOrderReceiveAccepted(purchaseQuantityInUnit(l10n, format, taken, line.unit)),
             key: ValueKey('purchase-order-receive-accepted-${line.lineNo}'),
             style: theme.bodySmall,
           ),

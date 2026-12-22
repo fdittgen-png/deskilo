@@ -175,7 +175,7 @@ Invoice _invoice(
   signature: 's',
   // Without [vat], a frozen breakdown proving it zero-rated (net = gross).
   vatTotals: vat ?? [_vat(total, total, percent: 0, category: 'Z')],
-  replacesInvoiceId: replaces,
+  creditOfInvoiceId: replaces,
   dueOn: due,
   kind: kind,
   settledByInvoiceId: settledBy,

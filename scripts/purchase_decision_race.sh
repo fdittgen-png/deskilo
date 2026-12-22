@@ -324,7 +324,7 @@ if wait "$waiter"; then fail 'decision succeeded after interleaved role removal'
 if grep -q '40P01' "$DIR/interleaved-decision.log"; then
   fail 'interleaved decision deadlocked (SQLSTATE 40P01; original verbose log follows)'
 fi
-grep -q '42501.*purchase decision is not available' "$DIR/interleaved-decision.log" || fail 'interleaved decision did not refuse with SQLSTATE 42501'
+grep -q 'DKN01.*purchase decision is not available' "$DIR/interleaved-decision.log" || fail 'interleaved decision did not refuse with SQLSTATE DKN01'
 result=$(psql "$DB_URL" -qtAX -v ON_ERROR_STOP=1 -c "select state || ':' || (select count(*) from public.purchase_requests where workspace_id='$WS')::text || ':' || (select count(*) from public.purchase_obligations where workspace_id='$WS')::text from public.purchase_documents where id='00000000-0000-4000-8000-0000000035a7'")
 [ "$result" = 'pending:0:0' ] || fail "interleaved refusal changed state: $result"
 result=$(psql "$DB_URL" -qtAX -v ON_ERROR_STOP=1 -c "select count(*) from public.workspace_role_members where workspace_id='$WS' and member_id='$MEMBER' and role_id='$ROLE'")

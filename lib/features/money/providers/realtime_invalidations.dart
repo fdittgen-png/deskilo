@@ -13,6 +13,8 @@ final moneyInvalidations = [
   InvalidationContribution(const ['members', 'workspaces'], [
     purchaseApprovalPageProvider,
     purchaseApprovalDetailProvider,
+    // somebody who joins, leaves or gets a right changes who decides
+    purchaseDecisionProvider,
   ]),
   InvalidationContribution(
     const ['ledger_entries', 'payment_intents', 'quota_extensions'],

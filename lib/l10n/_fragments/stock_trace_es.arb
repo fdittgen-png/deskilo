@@ -30,7 +30,10 @@
   "stockValueNeedsRight": "Ver lo que cuestan las mercancías requiere el derecho de gestionar las compras o de leer las finanzas.",
   "stockGoodsTitle": "Mercancías almacenadas",
   "stockGoodsUnavailable": "No se le muestran las mercancías.",
-  "stockGoodsNone": "No hay mercancías vinculadas (nada registrado no es lo mismo que ninguna).",
+  "stockGoodsNone": "No hay mercancías almacenadas registradas para él.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
-  "stockGoodsMore": "Mostrar más"
+  "stockGoodsMore": "Mostrar más",
+  "stockOrderNothingInStock": "Nada de este pedido está en existencias.",
+  "stockInStockAs": "{entered} ({stored} en existencias)",
+  "stockPutAwayRemainingOf": "Colocar lo que falta del {day}"
 }

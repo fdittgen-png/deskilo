@@ -1,0 +1,15 @@
+{
+  "decideAloneAction": "{action} (Lei è l'unica persona che può farlo)",
+  "decideWaitingFor": "In attesa di: {who}",
+  "decidePeopleAnd": "{names} e {count, plural, one{1 altra persona} other{altre {count} persone}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 altra persona} other{altre {count} persone}}",
+  "decideNobody": "Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli.",
+  "decideAllowLimit": "Consentirselo fino a un importo",
+  "decideHistoryTitle": "Deciso dall'unica persona che poteva",
+  "decideHistoryLine": "{what} · {amount}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} other{Deciso}}",
+  "eventTypeSoleDecision": "Deciso da soli",
+  "eventSoleDecision": "{actor} ha deciso essendo l'unica persona che poteva: {what} · {amount}",
+  "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
+  "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}."
+}

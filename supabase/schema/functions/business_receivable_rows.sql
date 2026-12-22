@@ -13,7 +13,9 @@ AS $function$
            (select max(mat.due_on) from public.invoice_maturities mat
              where mat.invoice_id = i.id) as due_on,
            i.member_id, i.member_name, i.currency, i.total_cents::bigint as total_cents,
-           (m.id is null) as unmatched,
+           -- a credit note is listed while something is to be paid back on it and no payout stands
+           case when i.total_cents < 0 and m.id is null
+                then public.credit_note_refund_due_cents(i.id) else 0 end as refund_due,
            public.invoice_still_due_cents(i.id) as still_due,
            (coalesce((select sum(p.amount_cents) from public.invoice_match_payments p
                         join public.events e on e.id = p.event_id
@@ -34,8 +36,7 @@ AS $function$
   )
   select b.id, b.number, b.issued_at, b.due_on, b.member_id, b.member_name,
          b.currency, b.total_cents,
-         case when b.total_cents < 0 then -b.total_cents
-              else greatest(b.still_due, 0) end::bigint,
+         case when b.total_cents < 0 then b.refund_due else b.still_due end::bigint,
          case when b.total_cents < 0 then 0 else b.awaiting end::bigint,
          case when b.total_cents < 0 then 'refund_due'
               when b.received then 'received_unmatched'
@@ -43,6 +44,6 @@ AS $function$
               when b.still_due > 0 then 'to_collect'
               else 'awaiting' end
     from base b
-   where (b.total_cents < 0 and b.unmatched)
+   where (b.total_cents < 0 and b.refund_due > 0)
       or (b.total_cents >= 0 and (b.still_due > 0 or b.awaiting > 0));
 $function$

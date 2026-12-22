@@ -84,11 +84,11 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Factures qu'une seule personne peut approuver en dessous de (unités monétaires)",
+  "settingLabelPurchaseSingleApproval": "Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Une facture fournisseur inférieure à ce montant peut être approuvée par la personne qui l'a saisie ou envoyée, si elle peut approuver les dépenses. 0 conserve la règle selon laquelle une autre personne approuve chaque facture. Refuser demande toujours une autre personne.",
+  "settingHintPurchaseSingleApproval": "En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Hors approbation d'une facture, seuls les montants dans la devise de l'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },

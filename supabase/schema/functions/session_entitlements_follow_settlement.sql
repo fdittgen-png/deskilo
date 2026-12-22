@@ -16,7 +16,8 @@ begin
   end if;
   if exists (select 1 from public.invoice_matches m join public.invoices i on i.id = m.invoice_id
               where m.invoice_id = p_invoice_id and m.status = 'confirmed'
-                and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then
+                and (m.paid_cents >= i.total_cents or m.writeoff_at is not null
+                     or public.invoice_settled_by_payment(i.id))) then
     v_today := public.workspace_today(p_workspace_id);
     -- #3633 S4.B3: a billed month keeps its month; a pass is valid from its activation for its days
     update public.session_entitlements e

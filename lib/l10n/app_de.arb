@@ -3768,8 +3768,6 @@
   "billingCustomerCity": "Ort",
   "billingCustomerCompany": "Firma",
   "billingCustomerConsumer": "Privatperson",
-  "billingCustomerCountry": "Ländercode",
-  "billingCustomerCountryHint": "Zwei Buchstaben, zum Beispiel DE",
   "billingCustomerCountryInvalid": "Verwenden Sie zwei Buchstaben, zum Beispiel DE.",
   "billingCustomerCourtesy": "Anrede",
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
@@ -4224,7 +4222,9 @@
   "bookRoleFixedAssets": "Anlagevermögen (Ausstattung)",
   "bookRoleMappedUnreadable": "Einem Konto zugeordnet, das diese Version der App nicht lesen kann.",
   "bookRolePrepayments": "Aktive Rechnungsabgrenzung",
+  "bookRolePurchasesGoods": "Wareneinkauf zum Weiterverkauf",
   "bookRoleRevenue": "Erlöse",
+  "bookRoleRevenueGoods": "Warenverkauf",
   "bookRoleStock": "Vorräte (Handelswaren)",
   "bookRoleSuppliers": "Lieferanten",
   "bookRoleVatInput": "Vorsteuer",
@@ -6457,6 +6457,14 @@
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Rechnungs-PDFs beilegen und aus jeder Buchung verlinken (Beleglink)",
+  "decideAllowLimit": "Sich selbst bis zu einem Betrag erlauben",
+  "decideAloneAction": "{action} (nur Sie können das)",
+  "decideHistoryLine": "{what} · {amount}",
+  "decideHistoryTitle": "Entschieden von der einzigen Person, die es konnte",
+  "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.",
+  "decidePeopleAnd": "{names} und {count, plural, one{1 weitere Person} other{{count} weitere Personen}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 andere Person} other{{count} andere Personen}}",
+  "decideWaitingFor": "Wartet auf: {who}",
   "decisionSurfaceEmpty": "Nichts wartet auf Sie",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -9109,6 +9117,7 @@
   },
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
+  "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
   "eventStockCountOverdue": "Die Inventur „{plan}“ ist nach ihrem Fälligkeitstag noch offen.",
@@ -9200,6 +9209,7 @@
   "eventTypeSessionRoomReservation": "Raumreservierung",
   "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
+  "eventTypeSoleDecision": "Allein entschieden",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",
   "eventTypeStockCountOverdue": "Permanente Inventur überfällig",
   "eventTypeStockLow": "Lagerbestand knapp",
@@ -20330,7 +20340,14 @@
   "purchaseOrderBadVatRate": "Ein USt-Satz von 0 bis 99",
   "purchaseOrderCancel": "Bestellung stornieren",
   "purchaseOrderCancelReason": "Warum wird storniert?",
+  "purchaseOrderColumnInStock": "Im Lager",
+  "purchaseOrderColumnOrdered": "Bestellt",
+  "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnReceived": "Erhalten",
+  "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
+  "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
+  "purchaseOrderDraftUndated": "Entwurf · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
   "purchaseOrderEdit": "Bestellung bearbeiten",
   "purchaseOrderEmail": "E-Mail-Adresse für den Versand",
   "purchaseOrderExpected": "Erwartete Lieferung",
@@ -20338,7 +20355,6 @@
   "purchaseOrderItem": "Katalogartikel",
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
-  "purchaseOrderLineRejected": "{rejected} abgelehnt",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",
@@ -20367,6 +20383,7 @@
   "purchaseOrderNeedsQuantity": "Eine Menge über null",
   "purchaseOrderNeedsSupplier": "Wählen Sie den Lieferanten",
   "purchaseOrderNew": "Neue Bestellung",
+  "purchaseOrderNoDay": "kein Tag angegeben",
   "purchaseOrderNote": "Hinweis an den Lieferanten",
   "purchaseOrderPickDate": "Erwartetes Lieferdatum wählen",
   "purchaseOrderPriceElsewhere": "Der Preis des Lieferanten ist {price}. Diese Bestellung lautet auf {currency}: Der Preis wird nicht umgerechnet.",
@@ -20532,11 +20549,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.",
+  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "Es wurde nicht erfasst. Eine andere Person als die einreichende muss entscheiden, und die Rechnung muss noch auf Genehmigung warten.",
+  "purchasesDecisionRefused": "Es wurde nichts gespeichert. Die Rechnung hat sich inzwischen geändert, oder eine andere Person muss entscheiden.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -21504,6 +21521,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
+  "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
   "refusalExpenseCategory": "Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -21542,13 +21561,16 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Lager öffnen",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
   "refusalPayableHeld": "Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.",
   "refusalPayableRelease": "Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.",
-  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.",
   "refusalPaymentTermProfile": "Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -25740,7 +25762,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Lieferantenrechnungen unter diesem Betrag darf die Person freigeben, die sie erfasst oder gesendet hat, wenn sie Ausgaben freigeben darf. 0 behält die Regel bei, dass jede Rechnung eine andere Person freigibt. Ablehnen erfordert immer eine andere Person.",
+  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26118,7 +26140,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Rechnungen, die eine Person freigeben darf, unter (Währungseinheiten)",
+  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -27258,10 +27280,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Land (Code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Diesen Standort löschen",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27372,6 +27390,7 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -28366,10 +28385,11 @@
   "stockFirstRunPlace": "Ersten Ort hinzufügen",
   "stockFirstRunTitle": "Ihr Lager ist leer",
   "stockGoodsMore": "Mehr anzeigen",
-  "stockGoodsNone": "Es ist keine Ware damit verknüpft (nichts erfasst heißt nicht „keine“).",
+  "stockGoodsNone": "Dazu ist keine eingelagerte Ware erfasst.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Eingelagerte Ware",
   "stockGoodsUnavailable": "Die Ware wird Ihnen nicht angezeigt.",
+  "stockInStockAs": "{entered} ({stored} im Lager)",
   "stockItemAddButton": "Artikel hinzufügen",
   "stockItemAddIntro": "Oder führen Sie eine vorhandene Leistung im Lager: Wählen Sie eine, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung.",
   "stockItemAddNone": "Jede Leistung wird bereits im Lager geführt, oder es gibt noch keine. Legen Sie zuerst eine Leistung an und kommen Sie dann zurück.",
@@ -28561,6 +28581,7 @@
   "stockMovementTitle": "Bewegung",
   "stockMovementsEmpty": "Noch keine Bewegungen.",
   "stockNoLot": "Ohne Charge",
+  "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28761,10 +28782,7 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Rest einlagern",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
+  "stockPutAwayRemainingOf": "Rest vom {day} einlagern",
   "stockPutAwayTagAllRead": "{needed, plural, one{Das {needed} Stück dieser Zeile hat schon einen Tag.} other{Alle {needed} Stücke dieser Zeile haben schon einen Tag.}}",
   "stockPutAwayTagField": "Tag des nächsten Stücks",
   "stockPutAwayTagRemove": "Tag {code} entfernen",
@@ -30019,10 +30037,6 @@
   },
   "suppliersFieldContact": "Kontakt",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Land (2 Buchstaben)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "Das ist eine Umsatzsteuer-Gruppennummer",

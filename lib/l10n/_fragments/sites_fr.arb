@@ -44,10 +44,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Pays (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteLegalId": "SIRET de l'établissement",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"

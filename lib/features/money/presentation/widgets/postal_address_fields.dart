@@ -5,6 +5,7 @@
 // identity and each of its other addresses draw it, so an address is asked one way.
 import 'package:flutter/material.dart';
 
+import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
@@ -18,7 +19,8 @@ typedef PostalRegion = ({String country, String subdivision});
 /// The postal fields of one address being entered, over the controllers of [fields] that [texts] names. [prefix] starts the
 /// keys of its controls.
 class PostalAddressFields {
-  PostalAddressFields(this.fields, {required this.prefix, this.saved}) : subdivision = saved?.subdivision ?? '';
+  PostalAddressFields(this.fields, {required this.prefix, this.saved})
+    : _region = AddressRegionDraft(country: saved?.country ?? '', region: saved?.subdivision ?? '');
 
   static const _street = 'street';
   static const _postalCode = 'postalCode';
@@ -39,11 +41,11 @@ class PostalAddressFields {
   /// What an edit of the region is judged against; null for a new address.
   final PostalRegion? saved;
 
-  /// The region's code as chosen, or '' for none.
-  String subdivision;
+  /// The country as settled, and the region chosen for it.
+  final AddressRegionDraft _region;
 
-  /// The region's problem as last checked, shown under the region.
-  String? _regionError;
+  /// The code of the region the entered country has, or '' for none.
+  String get subdivision => _region.regionOf(country);
 
   String get street => fields.text(_street);
   String get postalCode => fields.text(_postalCode);
@@ -51,8 +53,6 @@ class PostalAddressFields {
 
   /// The country as entered: a code of the postal list, or empty.
   String get country => fields.text(_countryField);
-
-  String get _country => country.trim().toUpperCase();
 
   /// The field key under which the region's problem is shown.
   String get _regionKey => '$prefix-region';
@@ -62,9 +62,9 @@ class PostalAddressFields {
   FieldErrors problems(AppLocalizations l10n) {
     final before = saved;
     final edited = before == null || country != before.country || subdivision != before.subdivision;
-    final refusal = edited ? postalLayoutOf(_country).regionRefusal(subdivision) : null;
-    _regionError = refusal == null ? null : regionRefusalText(l10n, refusal);
-    return {_regionKey: ?_regionError};
+    final refusal = edited ? postalLayoutOf(country.trim().toUpperCase()).regionRefusal(subdivision) : null;
+    _region.problem = refusal == null ? null : regionRefusalText(l10n, refusal);
+    return {_regionKey: ?_region.problem};
   }
 
   /// The fields, in the order an address is asked; [refresh] redraws the form after a choice.
@@ -104,27 +104,22 @@ class PostalAddressFields {
       controller: fields[_countryField],
       fieldKey: _countryField,
       textKey: ValueKey('$prefix-country'),
-      label: l10n.billingCustomerCountry,
       list: CountryList.postal, // a customer anywhere
-      // the region is asked again for the country now chosen: one that country has no place for is dropped
-      onChanged: (code) {
-        if (postalLayoutOf(code.trim().toUpperCase()).regionRefusal(subdivision) != null) subdivision = '';
-        _regionError = null;
+      onSettled: (code) {
+        _region.settle(code);
         refresh();
       },
     ),
-    if (_country.isNotEmpty)
-      AddressRegionField(
-        key: ValueKey('$prefix-region-$_country'),
-        fieldKey: _regionKey,
-        country: _country,
-        value: subdivision,
-        error: _regionError,
-        onChanged: (v) {
-          subdivision = v;
-          _regionError = null;
-          refresh();
-        },
-      ),
+    AddressRegionField(
+      key: ValueKey('$prefix-region-${_region.country}'),
+      fieldKey: _regionKey,
+      country: _region.country,
+      value: _region.region,
+      error: _region.problem,
+      onChanged: (v) {
+        _region.choose(v);
+        refresh();
+      },
+    ),
   ];
 }

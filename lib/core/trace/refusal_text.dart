@@ -48,6 +48,9 @@ enum KnownRefusal {
   /// workspace.
   personalHomeHostsNoWorkspace,
 
+  /// DKI11: nothing is to be paid back on this credit note; it only lowers what its invoice still owes, or was paid back.
+  creditNoteNothingToRefund,
+
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
 
@@ -141,6 +144,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki04: KnownRefusal.changedMeanwhile,
   DkCode.dki05: KnownRefusal.changedMeanwhile,
   DkCode.dki06: KnownRefusal.changedMeanwhile,
+  DkCode.dki11: KnownRefusal.creditNoteNothingToRefund,
   // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
@@ -251,6 +255,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
       KnownRefusal.personalHomeHostsNoWorkspace =>
         l10n.refusalPersonalHomeHostsNoWorkspace,
       KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
+      KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       final KnownRefusal other => _counterRefusalText(l10n, other),
       null => null,
     };

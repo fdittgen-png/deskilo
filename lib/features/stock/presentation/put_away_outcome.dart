@@ -12,6 +12,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
 import '../../money/presentation/widgets/delivery_outcome_check.dart';
+import '../../money/presentation/widgets/purchase_labels.dart' show purchaseQuantityInUnit;
 import '../../money/providers/purchase_order_providers.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_receiving.dart';
@@ -24,19 +25,16 @@ void readPutAwayAgain(ProviderContainer providers, {required String workspaceId,
   ..invalidate(orderPutAwayProvider((workspaceId: workspaceId, orderId: orderId)))
   ..invalidate(stockDocumentGoodsWalkProvider((workspaceId: workspaceId, kind: 'order', id: orderId)));
 
-/// Each delivery of [order]: its lines with what is put away and what is still to put away, and, with [onPutAway], the
-/// button for what remains. Nothing is said or offered on a read that failed: the failure stands there with "Try again".
-class DeliveryPutAwayProgress extends ConsumerWidget {
-  const DeliveryPutAwayProgress({required this.workspaceId, required this.order, required this.keyName, this.onPutAway, super.key});
+/// Each delivery of [order]: its lines with what is put away and what is still to put away. Nothing is said on a read that
+/// failed: the failure stands there with "Try again".
+class _DeliveryPutAwayProgress extends ConsumerWidget {
+  const _DeliveryPutAwayProgress({required this.workspaceId, required this.order, required this.keyName});
 
   final String workspaceId;
   final PurchaseOrder order;
 
-  /// What the keys of the lines, the button and the failure start with.
+  /// What the keys of the lines and the failure start with.
   final String keyName;
-
-  /// Opens the put-away of what remains of a delivery; null: nothing is offered.
-  final void Function(PurchaseOrderReceipt delivery, List<DeliveredLineProgress> lines)? onPutAway;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,40 +53,24 @@ class DeliveryPutAwayProgress extends ConsumerWidget {
     final deliveries = receipts.value;
     final allocations = putAway.value;
     if (deliveries == null || allocations == null) return const LinearProgressIndicator();
-    // while either is read again, what stands here may be from before the last delivery: no button until it is not
-    final settled = !receipts.isLoading && !putAway.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final delivery in deliveries)
-          if (delivery.orderId == order.id) ..._delivery(context, delivery, allocations, settled: settled),
+          if (delivery.orderId == order.id) ..._delivery(context, delivery, allocations),
       ],
     );
   }
 
-  /// The lines of one [delivery] and, once the reads are [settled], the button for what remains of it.
-  List<Widget> _delivery(
-    BuildContext context,
-    PurchaseOrderReceipt delivery,
-    List<ReceiptAllocation> allocations, {
-    required bool settled,
-  }) {
+  /// The lines of one [delivery].
+  List<Widget> _delivery(BuildContext context, PurchaseOrderReceipt delivery, List<ReceiptAllocation> allocations) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final lines = progressOfDelivery(order, delivery, allocations);
-    final open = onPutAway;
+    String shown(ExactQuantity quantity, String unit) => purchaseQuantityInUnit(l10n, appFormatOf(context), quantity, unit);
     return [
-      for (final p in lines)
+      for (final p in progressOfDelivery(order, delivery, allocations))
         Text(
-          l10n.stockPutAwayProgress(p.description, format.shownQuantity(p.putAway), format.shownQuantity(p.remaining)),
+          l10n.stockPutAwayProgress(p.description, shown(p.putAway, p.unit), shown(p.remaining, p.unit)),
           key: ValueKey('$keyName-${order.reference}-${delivery.id}-${p.lineNo}'),
-        ),
-      if (open != null && settled && lines.any((p) => p.remaining > ExactQuantity.zero))
-        TextButton.icon(
-          key: ValueKey('$keyName-${order.reference}-${delivery.id}'),
-          onPressed: () => open(delivery, lines),
-          icon: const Icon(Icons.move_to_inbox_outlined),
-          label: Text(l10n.stockPutAwayRemaining),
         ),
     ];
   }
@@ -110,6 +92,6 @@ class PutAwayOutcomeCheck extends StatelessWidget {
     order: order,
     readAgain: () =>
         readPutAwayAgain(ProviderScope.containerOf(context, listen: false), workspaceId: workspaceId, orderId: order.id),
-    more: (order) => DeliveryPutAwayProgress(workspaceId: workspaceId, order: order, keyName: 'putaway-check'),
+    more: (order) => _DeliveryPutAwayProgress(workspaceId: workspaceId, order: order, keyName: 'putaway-check'),
   );
 }

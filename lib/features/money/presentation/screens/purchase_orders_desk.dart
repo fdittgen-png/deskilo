@@ -135,11 +135,14 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'number',
           label: l.invoiceRegisterNumber,
-          flex: 2,
+          // a draft names its day, its lines and its total here
+          flex: 4,
           hideable: false,
           sortKey: (o) => o.reference,
           cell: (context, o) => Text(
-            purchaseOrderNumberText(context.l10n, o),
+            purchaseOrderHeading(l, format, o),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             key: ValueKey('purchase-order-number-${o.reference}'),
           ),
         ),
@@ -183,7 +186,7 @@ class _OrdersTable extends StatelessWidget {
       // expected, the total and, under it, the state in its chip.
       cardBuilder: (context, o) => ListTile(
         key: ValueKey('purchase-order-${o.reference}'),
-        title: Text(purchaseOrderNumberText(context.l10n, o)),
+        title: Text(purchaseOrderHeading(l, format, o)),
         subtitle: Text(
           [
             o.supplierName,

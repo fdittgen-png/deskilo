@@ -5,6 +5,7 @@
 // its own legal entity, its VAT number and exemption.
 import 'package:flutter/material.dart';
 
+import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -47,8 +48,9 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
   late final _exemption = TextEditingController(
     text: _site?.taxExemptionReason ?? '',
   );
-  late String _region = _site?.subdivision ?? '';
-  String? _regionError;
+
+  /// The country as settled, and the region chosen for it.
+  late final _region = AddressRegionDraft(country: _country.text, region: _site?.subdivision ?? '');
   String? _countryError;
 
   @override
@@ -76,7 +78,7 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
     postalCode: _postal.text.trim(),
     city: _city.text.trim(),
     countryCode: _country.text.trim().toUpperCase(),
-    subdivision: regionCode(_region),
+    subdivision: _region.regionOf(_country.text),
     legalId: _legal.text.trim(),
     vatId: _vat.text.trim(),
     taxExemptionReason: _exemption.text.trim(),
@@ -105,7 +107,12 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
         ? postalLayoutOf(draft.countryCode).regionRefusal(draft.subdivision)
         : null;
     if (refusal != null) {
-      setState(() => _regionError = regionRefusalText(context.l10n, refusal));
+      // Save may be pressed while the country has the focus: its region field shows with the reason
+      setState(
+        () => _region
+          ..settle(draft.countryCode)
+          ..problem = regionRefusalText(context.l10n, refusal),
+      );
       return;
     }
     Navigator.of(context).pop<SiteEditResult>((delete: false, draft: draft));
@@ -133,26 +140,18 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
               controller: _country,
               textKey: const ValueKey('site-country'),
               fieldKey: 'site-country',
-              label: l10n.siteCountry,
               error: _countryError,
               onChanged: (_) => setState(() => _countryError = null),
+              onSettled: (code) => setState(() => _region.settle(code)),
             ),
             const SizedBox(height: AppSpacing.md),
-            ValueListenableBuilder(
-              valueListenable: _country,
-              builder: (context, country, _) => AddressRegionField(
-                key: ValueKey(
-                  'site-region-${country.text.trim().toUpperCase()}',
-                ),
-                fieldKey: 'site-region',
-                country: country.text.trim().toUpperCase(),
-                value: _region,
-                error: _regionError,
-                onChanged: (v) => setState(() {
-                  _region = v;
-                  _regionError = null;
-                }),
-              ),
+            AddressRegionField(
+              key: ValueKey('site-region-${_region.country}'),
+              fieldKey: 'site-region',
+              country: _region.country,
+              value: _region.region,
+              error: _region.problem,
+              onChanged: (v) => setState(() => _region.choose(v)),
             ),
             _field('site-legal', _legal, l10n.siteLegalId),
             if (ownEntity) ...[

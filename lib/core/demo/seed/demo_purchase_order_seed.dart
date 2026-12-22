@@ -47,6 +47,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     DateTime? sent,
     Map<int, int> received = const {},
     int rejected = 0,
+    String note = '',
   }) {
     final s = suppliers[supplier % suppliers.length];
     return PurchaseOrder(
@@ -66,6 +67,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           ? 'Ordered twice'
           : '',
       recipientEmail: 'orders@supplier.example',
+      note: note,
       lines: [
         PurchaseOrderLine(
           lineNo: 1,
@@ -74,7 +76,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           serviceId: _shopItem[n] ?? item(n),
           description: _shopName[n] ?? (name(n).isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name(n)),
           quantity: 40,
-          unit: _shopUnit[n] ?? 'unit',
+          unit: _shopUnit[n] ?? 'piece',
           unitPriceCents: 90,
           vatRatePercent: 20,
           receivedQuantity: _exact(received[1] ?? 0),
@@ -132,6 +134,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       addCalendarDays(lastMonth, 15),
       supplier: 0,
       expected: addCalendarDays(lastMonth, 20),
+      note: 'Please deliver before noon',
       sent: addCalendarDays(lastMonth, 15),
       received: {1: 20},
       rejected: 4,

@@ -2126,14 +2126,16 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>In <strong>Acquisti</strong>, tocchi <strong>Aggiungi fattura fornitore</strong>, oppure usi <strong>Aggiungi acquisto / spesa</strong>.</li>
 <li>Scelga il <strong>Fornitore</strong> e inserisca il <strong>Numero di fattura</strong>, le righe e il <strong>Totale</strong>. Una fattura salvata incompleta resta una bozza: «Una bozza: la invii all'approvazione quando è completa.»</li>
 <li>Tocchi <strong>Invia all'approvazione</strong>.</li>
-<li>Un'altra persona apre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Fatture fornitori da approvare</a> e tocca <strong>Approva</strong>, oppure <strong>Rifiuta</strong> indicando il motivo.</li>
+<li>Un'altra persona apre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Fatture fornitori da approvare</a> e tocca <strong>Approva</strong>, oppure <strong>Rifiuta</strong> indicando il motivo. Lavora da solo? La apra Lei.</li>
 <li>Una volta approvata, la fattura è dovuta al fornitore finché non viene pagata.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Una fattura ha bisogno del suo fornitore e di un importo prima di poter essere inviata.</li>
 <li>Scelga l'<strong>Ordine di acquisto</strong> della fattura e i suoi importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. In <strong>Confronto con l'ordine</strong>, una riga che fattura più dell'accettato offre <strong>Usa la quantità accettata</strong> mentre registra la fattura.</li>
-<li>Chi ha inviato una fattura non può deciderla. Nelle impostazioni dello spazio, <strong>Fatture che una sola persona può approvare sotto (unità monetarie)</strong> permette a quella persona di approvare le fatture piccole, se può approvare le spese. 0 mantiene la regola che un'altra persona approva ogni fattura. Il rifiuto richiede sempre un'altra persona.</li>
+<li>Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra <strong>In attesa di:</strong> e i nomi di chi può.</li>
+<li>Se nessun altro può decidere, decide Lei: il pulsante dice <strong>Approva (Lei è l'unica persona che può farlo)</strong>. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto <strong>Deciso dall'unica persona che poteva</strong>, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.</li>
+<li><strong>Consentirselo fino a un importo</strong>, su una fattura in attesa, apre l'impostazione <strong>Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)</strong>. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.</li>
 <li>Ogni documento mostra separatamente la sua approvazione, il suo saldo (<strong>Non pagato</strong>, <strong>Saldato in parte</strong>, <strong>Saldato</strong>, <strong>Nulla di dovuto</strong>) e il suo stato contabile.</li>
 <li>Registrare una fattura richiede <strong>Registrare le fatture dei fornitori</strong>. Deciderla richiede <strong>Approvare le spese</strong>.</li>
 </ul>
@@ -2153,6 +2155,9 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li><strong>Posto per tutta la consegna</strong> manda ogni riga in un solo posto. Con un solo posto il campo non compare.</li>
 <li>Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.</li>
 <li>Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca <strong>Controlla</strong>: l’ordine viene riletto.</li>
+<li>La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.</li>
+<li>Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.</li>
+<li>Quando della merce è stata accettata e nessuna fattura nomina l’ordine, <strong>Registrare la fattura del fornitore</strong> apre la fattura con il fornitore e l’ordine scelti.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.purchases.bills">Una fattura fornitore, dalla registrazione all'approvazione</a></p>
 </div></article><article class="section no-media" id="user.money.purchases.category" data-roles="admin owner"><header><h3>La categoria di una fattura fornitore <a class="permalink" href="#user.money.purchases.category" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Vuole classificare ogni fattura fornitore secondo ciò per cui si è speso, così da ritrovare insieme gli acquisti dello stesso tipo.</p>
@@ -2184,8 +2189,8 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.</li>
 <li>Un pagamento errato non viene mai cancellato. Tocchi <strong>Storna</strong> e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.</li>
 <li>Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.</li>
-<li>Una nota di credito viene applicata da una persona diversa da chi l'ha registrata, a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo.</li>
-<li>Nelle impostazioni dello spazio, <strong>Pagamenti registrati da una seconda persona a partire da (unità monetarie)</strong> significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola.</li>
+<li>Una nota di credito si applica a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo. La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto <strong>Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)</strong>. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.</li>
+<li>Nelle impostazioni dello spazio, <strong>Pagamenti registrati da una seconda persona a partire da (unità monetarie)</strong> significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.</li>
 <li>Registrare un pagamento richiede <strong>Registrare i pagamenti ai soci</strong>; una compensazione richiede <strong>Emettere fatture e riconciliare pagamenti</strong>.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.cash">La pagina Cassa</a></p>
@@ -5687,6 +5692,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>I conti valgono dall’inizio dell’anno del suo primo documento. Se iniziano più tardi, la pagina conta i documenti esclusi e propone di applicarli da quel giorno. Un periodo chiuso non cambia mai.</li>
+<li>Merci e servizi possono avere conti propri. Quando <strong>Vendita di merci</strong> e <strong>Acquisto di merci per la rivendita</strong> hanno un conto, le righe di fattura che vendono merci e gli acquisti indicati come <strong>Merci per la rivendita</strong> vanno lì; senza un conto restano nei ricavi e nelle rimanenze.</li>
 <li>Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.</li>
 <li>Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.</li>
 <li>Una modifica vale dal suo giorno e non riscrive nulla di precedente.</li>

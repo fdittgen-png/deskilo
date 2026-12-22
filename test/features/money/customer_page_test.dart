@@ -85,6 +85,7 @@ Future<void> _pump(
   ReminderMode mode = ReminderMode.byHand,
   Map<String, int> credit = const {},
   bool read = true,
+  CustomerStatement? statement,
   Size size = const Size(390, 844),
   void Function(String)? onInvoice,
   void Function(InvoiceAction)? onAction,
@@ -98,7 +99,7 @@ Future<void> _pump(
       receivables: all,
       today: _today,
       mode: mode,
-      statement: read ? _statementOf(all, credit) : null,
+      statement: statement ?? (read ? _statementOf(all, credit) : null),
       payments: payments,
       onAssign: onAssign,
       onOpenInvoice: onInvoice ?? (_) {},
@@ -156,6 +157,35 @@ void main() {
     expect(find.text('Credit: €50.00'), findsOneWidget);
     expect(find.text('Balance: €70.00'), findsOneWidget);
     expect(_key('customer-page-balance-CHF'), findsNothing);
+  });
+
+  testWidgets('what credit notes cover of a settled invoice is not shown as late', (tester) async {
+    StatementCurrency owed({required bool credited}) => statementCurrencies(
+      lines: {
+        'EUR': [
+          StatementLine(
+            invoiceId: '0058',
+            number: '2026-0058',
+            totalCents: 373680,
+            stillDueCents: 17760,
+            state: StatementLineState.partlyPaid,
+            credited: credited,
+            dueOn: DateTime(2026, 8, 19),
+          ),
+        ],
+      },
+      credits: const {},
+    ).single;
+    Future<void> show({required bool credited}) => _pump(
+      tester,
+      invoices,
+      statement: CustomerStatement(memberId: 'kalo', asOf: _today, currencies: [owed(credited: credited)]),
+    );
+    final late = find.descendant(of: _key('customer-page-owed'), matching: find.textContaining('1 invoice'));
+    await show(credited: false);
+    expect(late, findsWidgets);
+    await show(credited: true);
+    expect(late, findsNothing);
   });
 
   testWidgets('only this customer\'s invoices are listed, in the words of the '

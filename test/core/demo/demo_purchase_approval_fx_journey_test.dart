@@ -48,6 +48,7 @@ void main() {
       overrides: [
         purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
         purchaseRepositoryProvider.overrideWithValue(demo.purchases),
+        purchaseDecisionReadsProvider.overrideWithValue(demo.purchases),
         purchaseApprovalReadsProvider.overrideWithValue(_RetryApprovalReads(FakePurchaseApprovalReads(demo.purchases, allowedWorkspaceId: demoZurichSpaceId, spaceCurrency: 'CHF'))),
       ],
       child: const MaterialApp(

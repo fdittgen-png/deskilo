@@ -23,6 +23,7 @@ declare
   v_alloc uuid;
   v_applied jsonb;
   v_result jsonb;
+  v_rule text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select m.id into v_me from public.members m
@@ -42,7 +43,13 @@ begin
   if o.id is null then raise exception 'unknown obligation'; end if;
   if o.creditor_kind <> 'member' then raise exception 'only a member''s claim is offset'; end if;
   if o.creditor_member_id = v_me then
-    raise exception 'another person must offset your own claim';
+    -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
+    -- invoice, so only a person who holds both rights could do it instead
+    v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency, 'issueInvoices');
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
+        'another person must offset your own claim', p_also => 'issueInvoices');
+    end if;
   end if;
   if o.state <> 'open' then raise exception 'this claim is not open'; end if;
   if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
@@ -66,7 +73,7 @@ begin
   end if;
   if i.settled_by_invoice_id is not null then raise exception 'an open invoice to settle'; end if;
   select * into v_match from public.invoice_matches where invoice_id = i.id;
-  v_due := i.total_cents - coalesce(v_match.paid_cents, 0);
+  v_due := public.invoice_still_due_cents(i.id);
   if v_match.invoice_id is not null and
      (v_match.status <> 'confirmed' or v_match.resolution <> 'under_accepted'
       or v_match.writeoff_at is not null) then
@@ -110,6 +117,9 @@ begin
   values (o.workspace_id, o.id, 'offset', p_amount_cents, i.id, v_ledger, p_request_id, v_me)
   returning id into v_alloc;
   update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'claim_offset', p_amount_cents, o.currency, o.purchase_id);
+  end if;
 
   select public.purchase_obligation_json(po) into v_result
     from public.purchase_obligations po where po.id = o.id;

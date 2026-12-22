@@ -15,23 +15,22 @@
 // A typed value is taken when the field is left, and also when the form
 // saves or validates while the field still has the focus: tapping Save does
 // not move the focus on a phone, so the form's own save path settles it.
+//
+// From the keyboard, the arrows move the mark in the open list, Tab and Enter
+// take the marked entry and go on to the next field, Escape closes the list
+// and keeps the text. Nothing is marked until the person types or presses an
+// arrow, so walking through a form with Tab never fills an empty field.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/context_l10n.dart';
 import '../text/collation.dart';
 import 'adaptive/task_surface.dart';
+import 'composer_send_keys.dart';
 import 'form_kit.dart';
+import 'master_data_offer_list.dart';
 
-/// One valid value: its code and its name in the reader's language.
-class MasterDataOption {
-  const MasterDataOption({required this.code, required this.name});
-
-  final String code;
-  final String name;
-
-  /// "France · FR".
-  String get label => name == code ? code : '$name · $code';
-}
+export 'master_data_offer_list.dart' show MasterDataOption;
 
 /// The option [text] names: its code, its name or its label, ignoring case and
 /// accents; null when it names none.
@@ -49,19 +48,35 @@ MasterDataOption? optionNamed(Iterable<MasterDataOption> options, String text) {
   return null;
 }
 
-/// The options whose name or code contains [query] (all of them when empty).
+/// The options whose name or code contains [query], the likeliest first: the
+/// one with that exact code, those whose name begins with it, those with a
+/// word that begins with it, the rest; by name inside each group. All of
+/// them, as given, when [query] is empty.
 @visibleForTesting
 List<MasterDataOption> optionsMatching(
   Iterable<MasterDataOption> options,
   String query,
 ) {
   final q = foldForSearch(query.trim());
+  if (q.isEmpty) return [...options];
+  final wordStart = RegExp('[^\\p{L}\\p{N}]${RegExp.escape(q)}', unicode: true);
+  final groups = [for (var i = 0; i < 4; i++) <MasterDataOption>[]];
+  for (final o in options) {
+    final name = foldForSearch(o.name);
+    final code = foldForSearch(o.code);
+    if (code == q) {
+      groups[0].add(o);
+    } else if (name.startsWith(q)) {
+      groups[1].add(o);
+    } else if (wordStart.hasMatch(name)) {
+      groups[2].add(o);
+    } else if (name.contains(q) || code.contains(q)) {
+      groups[3].add(o);
+    }
+  }
   return [
-    for (final o in options)
-      if (q.isEmpty ||
-          foldForSearch(o.name).contains(q) ||
-          foldForSearch(o.code).contains(q))
-        o,
+    for (final group in groups)
+      ...group..sort((a, b) => compareNames(a.name, b.name)),
   ];
 }
 
@@ -80,6 +95,7 @@ class MasterDataField extends StatefulWidget {
     this.enabled = true,
     this.onChanged,
     this.onPicked,
+    this.onSettled,
   });
 
   /// The key of the text field inside (the one tests and the recorder drive).
@@ -111,6 +127,14 @@ class MasterDataField extends StatefulWidget {
   /// the field then shows it again.
   final ValueChanged<String>? onPicked;
 
+  /// Called with what the field holds each time it comes to rest on another
+  /// value: an entry taken, the field left, the form saved, or a code the form
+  /// itself wrote. Unlike [onPicked] it also reports a text that names no
+  /// option, and '' once the field is emptied; never what is still being
+  /// typed. What a form draws below the field follows this one, so it does not
+  /// move under the person's hands.
+  final ValueChanged<String>? onSettled;
+
   @override
   State<MasterDataField> createState() => _MasterDataFieldState();
 }
@@ -126,6 +150,20 @@ class _MasterDataFieldState extends State<MasterDataField> {
   // Assigned in initState, not lazily: a lazy first read inside [_settle]
   // would see the code just written and report nothing.
   late String _settled;
+
+  /// The value last reported to [MasterDataField.onSettled], or the one the
+  /// field opened with.
+  late String _rested;
+
+  /// True once the person typed or pressed an arrow since the field got the
+  /// focus: an entry of the list is marked, and Tab and Enter take it.
+  bool _marking = false;
+
+  /// True while a key, not a touch, takes the marked entry.
+  bool _byKey = false;
+
+  /// On the list of offers: it has a context while the list is open.
+  final _listKey = GlobalKey();
 
   /// True while this field writes the controller itself, so [_codeChanged]
   /// can tell the person's edit from the form's.
@@ -143,6 +181,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
   void initState() {
     super.initState();
     _settled = widget.controller.text;
+    _rested = _settled.trim();
     widget.controller.addListener(_codeChanged);
     _focus.addListener(_focusChanged);
   }
@@ -150,7 +189,16 @@ class _MasterDataFieldState extends State<MasterDataField> {
   /// Leaving the field settles a typed code or name that names an option.
   void _focusChanged() {
     final option = optionNamed(widget.options, widget.controller.text);
-    if (!_focus.hasFocus && option != null) _settle(option.code);
+    _marking = false;
+    if (!_focus.hasFocus) {
+      if (option != null) _settle(option.code);
+      _rest();
+    }
+    _redraw();
+  }
+
+  /// Draws the field again, unless it is gone.
+  void _redraw() {
     if (mounted) setState(() {});
   }
 
@@ -162,7 +210,11 @@ class _MasterDataFieldState extends State<MasterDataField> {
   String? _settleTyped() {
     final option = optionNamed(widget.options, widget.controller.text);
     if (option != null) _settle(option.code);
-    if (mounted && !_checked) setState(() => _checked = true);
+    _rest();
+    if (!_checked) {
+      _checked = true;
+      _redraw();
+    }
     return null;
   }
 
@@ -172,6 +224,15 @@ class _MasterDataFieldState extends State<MasterDataField> {
     if (code == _settled) return;
     _settled = code;
     widget.onPicked?.call(code);
+  }
+
+  /// Reports what the field holds to [MasterDataField.onSettled] unless it is
+  /// what was reported last.
+  void _rest() {
+    final value = widget.controller.text.trim();
+    if (value == _rested) return;
+    _rested = value;
+    widget.onSettled?.call(value);
   }
 
   /// Writes [code] into the form's controller as this field's own edit.
@@ -209,8 +270,9 @@ class _MasterDataFieldState extends State<MasterDataField> {
         typedOption != null && typedOption.code != widget.controller.text;
     if ((!_focus.hasFocus || overruled) && _text.text != shown) {
       _text.text = shown;
-      if (mounted) setState(() {});
+      _redraw();
     }
+    _rest();
   }
 
   /// The person typed or pasted: the code when it names an option.
@@ -219,7 +281,112 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final code = option?.code ?? text.trim();
     _write(code);
     widget.onChanged?.call(code);
-    setState(() => _checked = false);
+    // The mark starts again from the likeliest entry of the new list.
+    _marking = code.isNotEmpty;
+    _markFirst();
+    _checked = false;
+    _redraw();
+  }
+
+  /// Marks the first entry, opening the list; false when nothing is offered.
+  bool _markFirst() {
+    final field = _focus.context;
+    if (field == null) return false;
+    const intent = AutocompleteFirstOptionIntent();
+    final action = Actions.maybeFind<AutocompleteFirstOptionIntent>(field);
+    if (action == null || !action.isEnabled(intent)) return false;
+    Actions.invoke(field, intent);
+    return true;
+  }
+
+  /// The keys of the open list; [take] picks its marked entry. Every other
+  /// key, and each of these when it has nothing to do here, goes on to the
+  /// field and the form: Shift+Tab moves back, Enter submits a short form.
+  KeyEventResult _onKey(KeyEvent event, VoidCallback take) {
+    final keys = HardwareKeyboard.instance;
+    if (event is! KeyDownEvent || keys.isShiftPressed || keys.isAltPressed || isComposingText(_text.value)) {
+      return KeyEventResult.ignored;
+    }
+    final done = switch (event.logicalKey) {
+      LogicalKeyboardKey.arrowDown ||
+      LogicalKeyboardKey.arrowUp ||
+      LogicalKeyboardKey.pageDown ||
+      LogicalKeyboardKey.pageUp => _startMarking(),
+      LogicalKeyboardKey.escape => _closeList(),
+      LogicalKeyboardKey.tab ||
+      LogicalKeyboardKey.enter ||
+      LogicalKeyboardKey.numpadEnter => !keys.isControlPressed && !keys.isMetaPressed && _takeMarked(take),
+      _ => false,
+    };
+    return done ? KeyEventResult.handled : KeyEventResult.ignored;
+  }
+
+  /// The first arrow marks the first entry; the next ones move the mark.
+  bool _startMarking() {
+    if (_marking || !_markFirst()) return false;
+    _marking = true;
+    _redraw();
+    return true;
+  }
+
+  /// Closes the open list and keeps the text; a second Escape is the form's.
+  bool _closeList() {
+    final field = _focus.context;
+    if (field == null || _listKey.currentContext == null) return false;
+    Actions.invoke(field, const DismissIntent());
+    _marking = false;
+    _redraw();
+    return true;
+  }
+
+  /// Takes the marked entry with [take]; false when none is marked.
+  bool _takeMarked(VoidCallback take) {
+    if (!_marking) return false;
+    _byKey = true;
+    take();
+    // [_take] puts it back: still set, the list held nothing to take.
+    final taken = !_byKey;
+    _byKey = false;
+    return taken;
+  }
+
+  /// The person took [option], with a key or by touch.
+  void _take(MasterDataOption option) {
+    final byKey = _byKey;
+    _byKey = false;
+    _marking = false;
+    TaskSession.maybeOf(context)?.markChanged();
+    _write(option.code);
+    widget.onChanged?.call(option.code);
+    // A form that listens for a settled pick may answer it with a
+    // dialog; focus coming back from it would open the list of the
+    // option just picked again, over the fields below. The pick is
+    // done, so the field lets the focus go first.
+    if (byKey) {
+      _moveOn();
+    } else if (widget.onPicked != null) {
+      _focus.unfocus();
+    }
+    _settle(option.code);
+    _rest();
+    _redraw();
+  }
+
+  /// Gives the focus to the next field: at once, so a dialog the form answers
+  /// with returns there, and again after the frame, because the choice may
+  /// have brought a field of its own (the region of a country) in between.
+  void _moveOn() {
+    final scope = _focus.enclosingScope;
+    _focus.nextFocus();
+    final next = scope?.focusedChild;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || next == null || FocusManager.instance.primaryFocus != next) return;
+      // a dialog just opened takes the focus after this frame: it keeps it
+      if (ModalRoute.isCurrentOf(context) == false) return;
+      _focus
+        ..requestFocus()
+        ..nextFocus();
+    });
   }
 
   @override
@@ -241,55 +408,42 @@ class _MasterDataFieldState extends State<MasterDataField> {
       focusNode: _focus,
       displayStringForOption: (o) => o.label,
       optionsBuilder: (value) => optionsMatching(widget.options, value.text),
-      onSelected: (o) {
-        TaskSession.maybeOf(context)?.markChanged();
-        _write(o.code);
-        widget.onChanged?.call(o.code);
-        // A form that listens for a settled pick may answer it with a
-        // dialog; focus coming back from it would open the list of the
-        // option just picked again, over the fields below. The pick is
-        // done, so the field lets the focus go first.
-        if (widget.onPicked != null) _focus.unfocus();
-        _settle(o.code);
-        setState(() {});
-      },
-      fieldViewBuilder: (context, textController, focusNode, onSubmit) =>
-          AppTextField(
-            key: widget.textKey,
-            controller: textController,
-            focusNode: focusNode,
-            label: widget.label,
-            fieldKey: widget.fieldKey,
-            helper: widget.helper ?? l10n.masterDataSearchHint,
-            error: widget.error ?? (unknown ? l10n.masterDataUnknownCode : null),
-            enabled: widget.enabled,
-            onChanged: _typed,
-            // The enclosing form's validation (a screen's Form) and its save
-            // (a form sheet) both settle the text, whichever the form runs.
-            validator: (_) => _settleTyped(),
-            onSaved: (_) => _settleTyped(),
-          ),
-      optionsViewBuilder: (context, onSelected, options) => Align(
-        alignment: AlignmentDirectional.topStart,
-        child: Material(
-          elevation: 4,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 280, maxWidth: 480),
-            child: ListView(
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              children: [
-                for (final o in options)
-                  ListTile(
-                    key: ValueKey<String>('master-data-option-${o.code}'),
-                    title: Text(o.label),
-                    onTap: () => onSelected(o),
-                  ),
-              ],
-            ),
-          ),
+      onSelected: _take,
+      // Above the field where that is the larger side: a country at the end
+      // of a form leaves the form's Save free, with the keyboard up as well.
+      optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
+      fieldViewBuilder: (context, textController, focusNode, onSubmit) => Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onKeyEvent: (_, event) => _onKey(event, onSubmit),
+        child: AppTextField(
+          key: widget.textKey,
+          controller: textController,
+          focusNode: focusNode,
+          label: widget.label,
+          fieldKey: widget.fieldKey,
+          helper: widget.helper ?? l10n.masterDataSearchHint,
+          error: widget.error ?? (unknown ? l10n.masterDataUnknownCode : null),
+          enabled: widget.enabled,
+          onChanged: _typed,
+          // The enclosing form's validation (a screen's Form) and its save
+          // (a form sheet) both settle the text, whichever the form runs.
+          validator: (_) => _settleTyped(),
+          onSaved: (_) => _settleTyped(),
         ),
       ),
+      optionsViewBuilder: (context, onSelected, options) {
+        final field = _focus.context;
+        // A list whose field is scrolled away would hang over what the person
+        // scrolled to, the form's Save among it; it is back with the field.
+        if (field != null && !isInSight(field)) return const SizedBox.shrink();
+        return MasterDataOfferList(
+          key: _listKey,
+          options: options,
+          marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
+          onSelected: onSelected,
+        );
+      },
     );
   }
 }

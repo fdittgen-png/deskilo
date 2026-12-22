@@ -203,7 +203,10 @@ select ok((pg_temp.pay(pg_temp.u(2), 1, 1000, 2, 10)::text) like '%may not recor
 select ok((pg_temp.pay(pg_temp.u(5), 1, 1000, 2, 11)::text) like '%not an active member%', 'B: nor the owner of another workspace');
 select ok((pg_temp.as_json(pg_temp.u(5), format('select public.record_member_reimbursement_v1(%L, %L, 1000, 2, %L, %L, ''cash'', '''')',
     current_setting('t.b'), pg_temp.ob(1), pg_temp.rq(12), pg_temp.today() - 1))::text) like '%unknown obligation%', 'B: a foreign owner naming A''s claim under their own workspace finds nothing');
-select ok((pg_temp.pay(pg_temp.u(1), 4, 500, 1, 13)::text) like '%another person must record%', 'B: the owner cannot pay their own claim');
+-- while the admin may record payments too: whoever is the only one who can settles their own (958)
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"admin": ["recordOutgoingPayments"]}' where id = current_setting('t.a')::uuid;
+select ok((pg_temp.pay(pg_temp.u(1), 4, 500, 1, 13)::text) like '%another person must record%', 'B: the owner cannot pay their own claim while somebody else can');
+update public.workspaces set role_permissions = role_permissions - 'admin' where id = current_setting('t.a')::uuid;
 select is((select (ledger = (select count(*) from public.ledger_entries) and pays = (select count(*) from public.outgoing_payments)
                    and allocs = (select count(*) from public.purchase_settlement_allocations)
                    and total = (select sum(amount_cents) from public.purchase_settlement_allocations))::text from b_counts), 'true',

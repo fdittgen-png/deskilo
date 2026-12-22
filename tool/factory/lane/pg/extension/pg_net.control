@@ -1,0 +1,3 @@
+comment = 'stand-in for pg_net: requests are queued, nothing is sent'
+default_version = '0.14.0'
+relocatable = false

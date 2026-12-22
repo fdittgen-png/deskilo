@@ -15,12 +15,14 @@ import '../../../../features/money/presentation/invoicing/receivables_adapter.da
 import '../../../../features/money/providers/customer_statement_providers.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
+import 'demo_payment_apply.dart' show demoAccountLeft, demoKeptCredit;
 
 class _DemoCustomerStatementReader implements CustomerStatementReader {
   const _DemoCustomerStatementReader({
     required this.invoices,
     required this.ledgerOf,
     required this.currencyOf,
+    required this.keptOf,
   });
 
   final InvoiceQueries invoices;
@@ -30,6 +32,10 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
 
   /// The currency the workspace keeps its ledger in.
   final String Function(String workspaceId) currencyOf;
+
+  /// What the payments of an invoice left as a credit on the account, of the
+  /// credits made before an instant.
+  final int Function(String invoiceId, bool Function(DateTime at) before) keptOf;
 
   @override
   Future<CustomerStatement> read(
@@ -80,7 +86,29 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       receivables: receivables,
       unassigned: unassigned[memberId] ?? const [],
       ledgerCurrency: currencyOf(workspaceId),
+      left: _left(all.where((i) => i.memberId == memberId), matches, before),
     );
+  }
+
+  /// What the statement keeps of each of [documents], as the server does: an
+  /// invoice what its payments did not cover, covered or not by its own credit
+  /// notes, and a credit note what was not paid back.
+  Map<String, StatementLeft> _left(
+    Iterable<Invoice> documents,
+    Map<String, InvoiceMatch> matches,
+    bool Function(DateTime at) before,
+  ) {
+    final cents = {
+      for (final i in documents)
+        if (!i.isVoided && !i.isFolded) i.id: demoAccountLeft(i, matches[i.id], kept: keptOf(i.id, before)),
+    };
+    int creditOf(Invoice invoice) => documents
+        .where((c) => c.creditOfInvoiceId == invoice.id && c.currency == invoice.currency && c.totalCents < 0)
+        .fold(0, (sum, c) => sum - (cents[c.id] ?? 0));
+    return {
+      for (final i in documents)
+        if (cents[i.id] case final left?) i.id: (cents: left, credited: left > 0 && left <= creditOf(i)),
+    };
   }
 
   /// #3839 — the period as the server builds it: the open items at its
@@ -126,6 +154,7 @@ CustomerStatementReader demoCustomerStatementReader(DemoSpaceParts space) =>
     _DemoCustomerStatementReader(
       invoices: space.money.invoiceQueries,
       ledgerOf: space.money.accountQueries.fetchWorkspaceLedger,
+      keptOf: (id, before) => demoKeptCredit(space.money, id, before: before),
       currencyOf: (id) =>
           space.workspaces.workspaces
               .where((w) => w.id == id)

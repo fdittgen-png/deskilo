@@ -2,12 +2,15 @@
 //
 // #3649 -- the region of an address, as its country asks for it: nothing where
 // the country's addresses have none, a list where it has codes, free text
-// otherwise. The stored value is always the code.
+// otherwise. The stored value is always the code. A text that names no country
+// asks for nothing, so a form hands on what it has without a condition of its
+// own.
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/text/collation.dart';
 import '../../l10n/app_localizations.dart';
+import '../country/postal_geography.dart';
 import '../jurisdiction/installed_postal_layouts.dart';
 import '../l10n/context_l10n.dart';
 import '../text/text_limits.dart';
@@ -28,7 +31,8 @@ class AddressRegionField extends StatefulWidget {
 
   final String fieldKey;
 
-  /// The address's country (ISO 3166-1 alpha-2).
+  /// The address's settled country (ISO 3166-1 alpha-2); never what is still
+  /// being typed: the field comes and goes with it.
   final String country;
 
   /// The region's code, or '' for none.
@@ -53,7 +57,8 @@ class _AddressRegionFieldState extends State<AddressRegionField> {
 
   @override
   Widget build(BuildContext context) {
-    final field = postalLayoutOf(widget.country).region;
+    final known = PostalGeography.countryOf(widget.country) != null;
+    final field = known ? postalLayoutOf(widget.country).region : null;
     if (field == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final label = _regionLabel(l10n, field.kind);
