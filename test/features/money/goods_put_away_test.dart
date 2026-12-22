@@ -6,6 +6,7 @@
 // (said under the field), a line that is not stock named and not dropped, and
 // nothing offered to a buyer who does not manage the stock. The Demo's receiving
 // answers by the server's rules (pgTAP 490).
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
@@ -14,6 +15,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -31,6 +33,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonShapeException;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/purchase_orders_app.dart';
 
@@ -48,10 +51,11 @@ const _workspace = Workspace(
 
 /// A sent order to Alpha: 40 kg of the shop's coffee beans (a stock item) and a
 /// line of paper towels (free text, not stock).
-Future<(FakePurchaseOrderRepository, FakeSupplierRepository)> _orders([List<PurchaseOrderLineDraft>? lines]) async {
+Future<(FakePurchaseOrderRepository, FakeSupplierRepository)> _orders([List<PurchaseOrderLineDraft>? lines, FakePurchaseOrderRepository Function(FakeSupplierRepository suppliers)? make]) async {
   final suppliers = FakeSupplierRepository();
   final alpha = await suppliers.save('ws-1', const SupplierDraft(name: 'Alpha'));
-  final repo = FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => _today);
+  final repo = make?.call(suppliers) ??
+      FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => _today);
   final o = await repo.save(
     'ws-1',
     'seed',
@@ -77,9 +81,10 @@ class _World {
   final DemoStockLedger ledger;
 }
 
-Future<_World> _world([List<PurchaseOrderLineDraft>? lines]) async {
-  final (repo, suppliers) = await _orders(lines);
+Future<_World> _world([List<PurchaseOrderLineDraft>? lines, FakePurchaseOrderRepository Function(FakeSupplierRepository suppliers)? make]) async {
+  final (repo, suppliers) = await _orders(lines, make);
   final config = DemoStockConfigCommands('ws-1');
+  config.homePlaces['demo-item-beans'] = 'demo-place-main';
   final ledger = DemoStockLedger('ws-1', config);
   return _World(repo, suppliers, config, DemoStockReceivingCommands('ws-1', repo, config, ledger), ledger);
 }
@@ -166,6 +171,26 @@ class _Unreadable extends DemoStockReceivingCommands {
       _lostOnce(requestId, super.putAway(workspaceId, receiptId, allocations, requestId));
 }
 
+/// Orders whose server records a delivery and whose first answer is lost, or, when it [refuses], records none.
+class _LostAnswer extends FakePurchaseOrderRepository {
+  _LostAnswer(FakeSupplierRepository suppliers, {this.refuses = false})
+    : super(suppliers: () => suppliers.suppliers, services: () => const [], now: () => _today);
+
+  final bool refuses;
+
+  /// The request ids a delivery was sent under.
+  final requests = <String>[];
+
+  @override
+  Future<PurchaseOrder> recordReceipt(String workspaceId, String requestId, PurchaseOrderReceiptDraft draft) async {
+    if (refuses) throw const PostgrestException(message: 'stale revision', code: PgCode.serializationFailure);
+    requests.add(requestId);
+    final order = await super.recordReceipt(workspaceId, requestId, draft);
+    if (requests.length == 1) throw const JsonShapeException('answer', 'received_quantity', 'String', 'int');
+    return order;
+  }
+}
+
 /// Receiving whose list of what is put away cannot be read while [broken].
 class _BrokenRead extends DemoStockReceivingCommands {
   _BrokenRead(_World w) : super('ws-1', w.repo, w.config, w.ledger);
@@ -196,9 +221,9 @@ void main() {
         final w = await _world();
         await _open(tester, w, size, _buyer);
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
-        await _tap(tester, 'purchase-order-receive-also');
         expect(find.byKey(const ValueKey('putaway-2-not-stock')), findsOneWidget, reason: 'paper towels are not stock: named');
         await _tap(tester, 'purchase-order-receive-confirm');
         final receipt = w.repo.receipts.single;
@@ -217,7 +242,6 @@ void main() {
         ]);
         await _open(tester, w, size, _buyer);
         await _tap(tester, 'purchase-order-receive-2026-0001');
-        await _tap(tester, 'purchase-order-receive-also');
         await _tap(tester, 'purchase-order-receive-confirm');
         for (final (line, quantity) in [('Espresso', '6'), ('Decaf', '2'), ('Filter', '12')]) {
           expect(find.text(_en.stockPutAwayProgress(line, quantity, '0')), findsOneWidget);
@@ -230,6 +254,8 @@ void main() {
         final receiving = _BrokenRead(w);
         await _openWith(tester, w, size, receiving);
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
+        await _tap(tester, 'purchase-order-receive-also');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
@@ -248,9 +274,9 @@ void main() {
         final receiving = _Unreadable(w);
         await _openWith(tester, w, size, receiving);
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
-        await _tap(tester, 'purchase-order-receive-also');
         expect(find.byKey(const ValueKey('putaway-check')), findsNothing);
         await _tap(tester, 'purchase-order-receive-confirm');
         expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
@@ -272,6 +298,8 @@ void main() {
         final receiving = _Unreadable(w);
         await _openWith(tester, w, size, receiving);
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
+        await _tap(tester, 'purchase-order-receive-also');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
@@ -288,6 +316,8 @@ void main() {
         await _open(tester, w, size, _buyer);
         // the delivery alone: 20 kg, nothing put away
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
+        await _tap(tester, 'purchase-order-receive-also');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '20');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
@@ -318,11 +348,14 @@ void main() {
         final w = await _world();
         await _open(tester, w, size, _buyer);
         await _tap(tester, 'purchase-order-receive-2026-0001');
-        expect(find.text(_en.purchaseOrderReceiveLine('Coffee beans', '40 kg')), findsOneWidget);
-        expect(find.text(_en.purchaseOrderReceiveLine('Paper towels', '12 roll')), findsOneWidget);
-        expect(find.text(_en.purchaseOrderReceiveRejectedIn('Coffee beans', 'kg')), findsOneWidget);
-        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '36');
+        await _tap(tester, 'purchase-order-receive-different');
+        await _tap(tester, 'purchase-order-receive-also');
+        expect(find.text(_en.purchaseOrderReceiveOrdered('40 kg', '40 kg')), findsOneWidget);
+        expect(find.text(_en.purchaseOrderReceiveOrdered('12 roll', '12 roll')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '40');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-rejected-1')), '4');
+        await _settle(tester);
+        expect(find.text(_en.purchaseOrderReceiveAccepted('36 kg')), findsOneWidget, reason: 'arrived less rejected');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
@@ -336,8 +369,9 @@ void main() {
         final spy = _Spy(w);
         await _openWith(tester, w, size, spy);
         await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-different');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
-        await _tap(tester, 'purchase-order-receive-also');
+        await _tap(tester, 'putaway-1-different');
         await tester.tap(find.text(_en.stockPutAwayCostEntered));
         await _settle(tester);
         expect(find.text(_en.stockPutAwayCostTotal), findsOneWidget);
@@ -351,6 +385,31 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('putaway-1-total')), '104.45');
         await _tap(tester, 'purchase-order-receive-confirm');
         expect(spy.sent.single.cost, isA<KnownCost>().having((c) => c.totalMinor, 'totalMinor', 10445));
+      });
+
+      testWidgets('a delivery without put-away whose answer is lost may be saved: it is checked, and sent again it is recorded once', (tester) async {
+        final w = await _world(null, _LostAnswer.new);
+        final orders = w.repo as _LostAnswer;
+        await _open(tester, w, size, {WorkspacePermission.managePurchases});
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
+        expect(find.text(_en.purchaseOrderRefused), findsNothing);
+        await _tap(tester, 'purchase-order-receive-check');
+        expect(find.byKey(const ValueKey('purchase-order-receive-check-received-1')), findsOneWidget, reason: 'what the server holds stands in the form');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.byKey(const ValueKey('purchase-order-receive-confirm')), findsNothing, reason: 'the repeated request is answered');
+        expect(orders.receipts, hasLength(1));
+        expect(orders.requests.toSet(), hasLength(1), reason: 'the request id stays');
+      });
+
+      testWidgets('a delivery the server refuses keeps the words of a refusal and offers no check', (tester) async {
+        final w = await _world(null, (suppliers) => _LostAnswer(suppliers, refuses: true));
+        await _open(tester, w, size, {WorkspacePermission.managePurchases});
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.text(_en.purchaseOrderRefused), findsOneWidget);
+        expect(find.byKey(const ValueKey('purchase-order-receive-check')), findsNothing);
       });
 
       testWidgets('a buyer who does not manage the stock is offered no put-away', (tester) async {

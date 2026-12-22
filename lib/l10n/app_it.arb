@@ -6471,6 +6471,8 @@
   "decorWindow": "Finestra",
   "defaultPeriodNone": "Nessuna preferenza (giornata intera)",
   "defaultPeriodTitle": "Periodo di prenotazione predefinito",
+  "deliveryCarrierField": "Corriere",
+  "deliveryCarrierLine": "Corriere: {carrier}",
   "deliveryNoteDeliveredOn": "Consegnato il {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -6510,6 +6512,11 @@
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
   },
+  "deliveryTrackingField": "Codice di tracciamento",
+  "deliveryTrackingLine": "Codice di tracciamento: {code}",
+  "deliveryTrackingNotSaved": "Il corriere e il codice non sono stati salvati. Riprova.",
+  "deliveryTrackingSaved": "La consegna è aggiornata.",
+  "deliveryTrackingTitle": "Corriere e codice di tracciamento",
   "demoEntryAction": "Esplora lo spazio dimostrativo",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -11336,6 +11343,7 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Senza indirizzo di consegna",
   "goodsDeliverNothing": "Inserisca una quantità su almeno una riga.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11344,6 +11352,7 @@
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverSeveralAddresses": "Le righe vanno a indirizzi diversi. Ogni indirizzo riceve una consegna propria.",
   "goodsDeliverSheetTitle": "Consegnare merci",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11370,6 +11379,9 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalSeveralAddresses": "Queste righe vanno a indirizzi diversi, e una consegna va a un solo indirizzo. Consegna separatamente le righe di ogni indirizzo.",
+  "goodsDeliveryRefusalTracking": "Il nome del corriere o il codice di tracciamento è troppo lungo o contiene un’interruzione di riga.",
+  "goodsDeliveryRefusalUnknownDelivery": "Questa consegna non esiste più. Apri di nuovo la pagina.",
   "goodsDeliveryRow": "{date}: {count, plural, one{1 riga} other{{count} righe}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
@@ -15854,6 +15866,9 @@
   "libraryVisibilityPublic": "Tutti (la biblioteca)",
   "libraryVisibilityShared": "Le persone che invito",
   "libraryYours": "I suoi modelli",
+  "lineAddressAsDocument": "Come tutto il documento",
+  "lineAddressField": "Indirizzo di consegna di questa riga",
+  "lineAddressLine": "{line} va all’indirizzo {address}",
   "lineFromQuote": "Dal preventivo {quote}, riga {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -18169,6 +18184,7 @@
   "orderEventDelivered": "Merce consegnata",
   "orderEventInvoiced": "Fatturato con il n. {number}",
   "orderEventOther": "Modificato",
+  "orderEventTracked": "Corriere o codice di tracciamento di una consegna aggiornato",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
   "orderFieldOrderedOn": "Ordinato il",
@@ -20343,15 +20359,20 @@
   "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registra una consegna",
-  "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
+  "purchaseOrderReceiveAccepted": "{accepted} accettato",
+  "purchaseOrderReceiveArrived": "Arrivato",
+  "purchaseOrderReceiveDifferent": "Qualcosa è diverso",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
   "purchaseOrderReceiveNothing": "Indica cosa è arrivato di almeno una riga",
-  "purchaseOrderReceiveRejected": "{description}: respinti",
-  "purchaseOrderReceiveRejectedIn": "{description}: rifiutato, in {unit}",
+  "purchaseOrderReceiveOrdered": "{ordered} ordinato, {left} in arrivo",
+  "purchaseOrderReceiveRejected": "Rifiutato",
+  "purchaseOrderReceiveRejectedTooMany": "Più rifiutato che arrivato",
   "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
+  "purchaseOrderReceiveSubmit": "Registra la consegna",
   "purchaseOrderReceiveTitle": "Consegna di {reference}",
   "purchaseOrderReceiveTooMany": "Più di quanto resta di questa riga",
+  "purchaseOrderReceiveUsual": "Tutto è arrivato come ordinato",
   "purchaseOrderReceivedOn": "Arrivato il",
   "purchaseOrderRecipientFromContact": "Contatto di acquisto preferito: {name}",
   "@purchaseOrderRecipientFromContact": {
@@ -28340,21 +28361,33 @@
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayAlso": "Collocare anche a magazzino",
+  "stockPutAwayAlso": "Metti la merce a magazzino",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayCheck": "Controlla",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   },
-  "stockPutAwayCost": "Costo di queste merci",
+  "stockPutAwayCost": "Quanto costa la merce, IVA esclusa",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostEntered": "Un totale che inserisco",
   "@stockPutAwayCostEntered": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayCostForeign": "L’ordine è in {orderCurrency}: inserisci il totale in {currency}.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayCostOrder": "Il prezzo dell’ordine",
   "@stockPutAwayCostOrder": {
@@ -28376,6 +28409,10 @@
   "stockPutAwayCostUnknown": "Non noto",
   "@stockPutAwayCostUnknown": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayDifferent": "Altro posto, lotto o costo",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
   },
   "stockPutAwayDone": "Collocato.",
   "@stockPutAwayDone": {
@@ -28405,6 +28442,10 @@
   "stockPutAwayNothing": "Non resta nulla da collocare.",
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayOwnPlaces": "Ogni articolo al suo posto",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
   },
   "stockPutAwayPieceProblem": "Pezzo {piece}: {problem}",
   "stockPutAwayPlace": "Ubicazione",
@@ -28454,9 +28495,28 @@
       }
     }
   },
+  "stockPutAwayUsual": "Tutto è arrivato come ordinato · {where, select, one{in {place}} own{ogni articolo al suo posto} other{scegli un posto}} · {cost, select, order{al prezzo dell’ordine} other{costo non noto}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "stockPutAwayVariant": "Variante",
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayWholePlace": "Posto per tutta la consegna",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
   },
   "stockQuantityPieces": "{count, plural, one{{quantity} pezzo} other{{quantity} pezzi}}",
   "stockQuantityWithUnit": "{quantity} {unit}",

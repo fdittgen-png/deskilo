@@ -2794,6 +2794,29 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
 
+### Registrare una consegna
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo a magazzino.
+
+**Passaggi**
+
+1. Apri l’ordine inviato e tocca **Registra una consegna**.
+2. Se tutto è arrivato come ordinato, controlla il giorno in **Arrivato il** e tocca **Registra la consegna**. È tutto.
+3. Altrimenti tocca **Qualcosa è diverso**. Ogni riga mostra ciò che è stato ordinato; inserisci in **Arrivato** ciò che è arrivato e in **Rifiutato** ciò che ne hai rifiutato, con il motivo.
+4. Per un altro posto, un lotto o un altro costo di una riga, tocca **Altro posto, lotto o costo**.
+
+**Da sapere**
+
+- È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
+- **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
+- Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
+- Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
+
+**Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
 ### La categoria di una fattura fornitore
 
 **Destinatari:** Amministratore · Proprietario
@@ -3344,6 +3367,8 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
 
 **Come viene consegnata la merce, e dove va.** Con le consegne di merce attive, un preventivo e un ordine dicono come la merce viene consegnata: così com’è, al banco, ritirata dal cliente o spedita a un indirizzo. Un documento nuovo prende ciò che dice **Consegna della merce nei nuovi preventivi e ordini** nelle impostazioni; un ordine al banco si consegna al banco. Per una spedizione si sceglie un indirizzo del cliente: il suo o uno salvato nella sua scheda. Il documento conserva quell’indirizzo com’era al momento della scelta, anche se la scheda cambia dopo. Un ordine di merce da spedire si conferma solo con un indirizzo; la conferma stampa entrambi, e un ordine nato da un preventivo li riprende entrambi. Se la merce va in un paese diverso da quello del cliente, la pagina avvisa: l’IVA resta quella del cliente, come l’indirizzo sulla fattura.
+
+**Una riga che va altrove, il corriere e il suo codice.** In un documento con spedizione, ogni riga di merce può indicare un altro indirizzo del cliente in **Indirizzo di consegna di questa riga**; una riga che non ne indica segue il documento. Una consegna va a un solo indirizzo, perciò la finestra di consegna raggruppa le righe per indirizzo e registra una consegna per ciascuno. Una consegna conserva l’indirizzo a cui è andata, anche se la scheda del cliente cambia in seguito. Quando la merce è partita, **Corriere e codice di tracciamento** sulla consegna raccoglie il nome del corriere e il codice, che si possono cambiare o svuotare più tardi; la cronologia dell’ordine lo mostra. Il documento di trasporto stampa l’indirizzo, il corriere e il codice.
 
 **Consegnato in parte o per intero.** La consegna parziale è consentita finché non dite altro. Impeditela per tutta l'azienda nelle impostazioni, in **Consegnare gli ordini in più volte**, oppure scegliete **Consegna parziale** su un gruppo di clienti, un cliente, un ordine o una sua riga: **Consentita**, **Non consentita: consegna completa** o ereditato. Vale il livello più vicino: la riga prima dell'ordine, l'ordine prima del cliente, il cliente prima del suo gruppo, il gruppo prima dell'azienda; una scelta ereditata dice da dove viene, per esempio «Ereditato: non consentita (gruppo di clienti)». Quando una riga non la consente, **Consegnare** inserisce tutto ciò che ne resta, blocca la quantità e dice perché. Se è solo quella riga, potete lasciarla per una consegna successiva; se è l'ordine stesso, tutto ciò che resta parte insieme, tranne le righe che consentono parti. Ciò che dicono l'ordine e le sue righe è fissato con la conferma; ciò che dicono il cliente, il suo gruppo e l'azienda è letto il giorno della consegna. Clienti e gruppi li imposta chi gestisce i clienti di fatturazione.
 

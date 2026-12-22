@@ -150,6 +150,9 @@ class _Port implements GoodsDeliveryPort {
     sent.add({for (final e in lines.entries) e.key: e.value.text});
     return const DeliveryMade(deliveryId: 'd1', replayed: false);
   }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
 }
 
 /// Opens the delivery sheet of an order whose lines the server answered with [delivery].

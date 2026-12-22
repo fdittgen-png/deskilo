@@ -87,8 +87,8 @@ void main() {
       router.go('/money/purchase-orders/order/${order.id}');
       await _frames(tester);
       await _tap(tester, find.byKey(ValueKey('purchase-order-receive-${order.reference}')));
+      await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-different')));
       await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '10');
-      await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-also')));
       await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-confirm')));
       final receipts = (await container.read(stockQueriesProvider).movementsPage(demoFirstSpaceId)).rows.where((m) => m.reason == 'receipt').length;
       expect(receipts, greaterThan(1), reason: 'the delivery is put away into stock');

@@ -75,6 +75,7 @@ begin
     raise exception 'a line is wanted too far from the quote''s date' using errcode = 'DKQ06',
       detail = array_to_string(v_chk, ',');
   end if;
+  v_lines := public.document_line_addresses_set(p_workspace_id, p_subject, p_lines, v_lines, v_rev.lines, v_header);
   -- every line that is not a typed price takes the configured one on the quote's date
   v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb),
                                           v_on, null, null, null);

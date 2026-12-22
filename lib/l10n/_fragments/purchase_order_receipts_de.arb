@@ -5,11 +5,18 @@
   "purchaseOrderReceiveTooMany": "Mehr als von dieser Position noch aussteht",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
   "purchaseOrderReceivedOn": "Angekommen am",
-  "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
   "purchaseBillNoOrder": "Keine Bestellung",
-  "purchaseBillForOrder": "Bestellung {reference}"
+  "purchaseBillForOrder": "Bestellung {reference}",
+  "purchaseOrderReceiveSubmit": "Lieferung erfassen",
+  "purchaseOrderReceiveUsual": "Alles kam wie bestellt an",
+  "purchaseOrderReceiveDifferent": "Etwas ist anders",
+  "purchaseOrderReceiveOrdered": "{ordered} bestellt, {left} noch offen",
+  "purchaseOrderReceiveArrived": "Angekommen",
+  "purchaseOrderReceiveRejected": "Abgelehnt",
+  "purchaseOrderReceiveAccepted": "{accepted} angenommen",
+  "purchaseOrderReceiveRejectedTooMany": "Mehr abgelehnt als angekommen"
 }
