@@ -60,6 +60,7 @@ class ReportStrings {
     this.creditedLine = _creditedLine,
     this.daysOpen = _daysOpen,
     this.countryName = _countryCode,
+    this.paymentMethodLine = _paymentMethodLine,
     this.termsDue = _termsDue,
     this.termsDiscount = _termsDiscount,
     this.termsLatePenalty = _termsLatePenalty,
@@ -165,6 +166,11 @@ class ReportStrings {
   /// of an address abroad; without the app's names, the code itself.
   final String Function(String code) countryName;
   static String _countryCode(String code) => code;
+
+  /// The sentence that says how a document will be paid, from the server's word for the method; without the app's names,
+  /// the word itself. '' for a word the app does not know.
+  final String Function(String method) paymentMethodLine;
+  static String _paymentMethodLine(String method) => 'Payment method: $method';
   static String _participation(String pct) => 'Participation $pct';
   static String _subscription(String pct) => 'Subscription $pct';
   static String _participationMonth(String month, String pct) => '$month $pct';

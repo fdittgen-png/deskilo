@@ -17,7 +17,7 @@
 | Header | The header fields of a revision that are keys of one object, not columns | `customer_order_revisions.header` |
 | Kind | What kind the order is: `sales`, `return`, `project` or `retail`, with the order a return order takes goods back from and the project a project order is for | `customer_orders.order_type`, `returns_order_id`, `project_id` |
 | Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
-| Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
+| Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another. Its invoice states the same | the header key `payment_method`; the customer's in `members.default_payment_method`; the invoice's in `standalone_invoice_drafts.payment_method` and `invoices.payment_method` |
 | Payment | Whether the order's invoice is unpaid, partly paid, paid, credited in full or cancelled (`void`), and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Advance | Money received for a confirmed order before its invoice: a payment of the customer, which once confirmed is a credit on the customer's account; what is left of it is `advance_minor`, per payment `advances`, and what still awaits its confirmation is `advance_pending_minor` | `customer_order_payments` (order, payment event), written only by `record_order_payment_v1`; read by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
@@ -100,7 +100,11 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | A cancelled invoice counts for nothing: `void`, nothing paid, nothing open. The order stays invoiced and is not invoiced again | `customer_order_payment`; one row per order in `customer_order_invoicings` |
 | Credit notes that stand reduce what is owed, and what was paid counts against the rest; once they reach the total the payment is `credited`, never unpaid. A cancelled credit note does not count | `customer_order_payment` |
 | The default layouts head an order by its kind: a sales order as an order confirmation, any other by the name of its kind; a layout the business saved itself is not touched | `order_kind` of `orderReportData`, `orderHeading` |
-| Nothing is carried to the invoice: the invoice draft and the invoice have no method, and the e-invoice states its own payment means | `prepare_order_invoice_v1`, the e-invoice writers |
+| The invoice draft takes the method of the revision in force each time it is prepared, and the issuer copies it to the invoice, which keeps it; an invoice without an order, or issued before, has none | `prepare_order_invoice_v1`, `standalone_invoice_issue_core`, `invoices_immutable` |
+| The method is no part of the signed content of an invoice: the signature covers what it covered before | `standalone_invoice_issue_core`, `verify_invoice_signature` |
+| The invoice prints the sentence the order prints, after its payment terms; without a method it prints what it printed before | `withDueTerms`, `termsWithMethod` |
+| The electronic invoice (UBL and CII) states the payment means of the method: 30 for a bank transfer, 48 for a card, 10 for cash, 68 for an online wallet, and for any other or none 30 where the business has an account. The account and the payment reference are named for a transfer only. XRechnung asks for the details of the card, which no order holds, so a card is stated there as a transfer | `paymentMeansOf` |
+| The method charges no fee and starts no payment | no writer reads it for either |
 | A contact of a customer has a name of 1 to 120 characters, a function of at most 60, an e-mail that is an address or nothing, a phone of at most 40 and a note of at most 200; a customer has at most one preferred contact, never a retired one | `customer_contact_save_v1` (DKQ06 with the field), the checks and the partial unique index of `customer_contacts` |
 | A contact is written only by whoever manages the billing customers, in the app, while sales orders are on, at the revision the editor read; it is read by whoever reads the billing customers | `customer_contacts_write_guard` (DKN01, DKU02, DKQ10), DKQ02, the table's read policy |
 | A retired contact is kept and stays on the orders that name it, but is suggested for nothing new; an erased one is deleted, and the orders keep their own copy | `customer_contact_retire_v1`, `customer_contact_erase_v1` |
@@ -194,7 +198,9 @@ list that says something wins; nothing said anywhere is allowed.
 - `supabase/tests/database/880_payment_method_governed.sql`: the one list of methods, the customer's usual method and
   who may set it, and the payments that keep to the list.
 - `supabase/tests/database/881_order_payment_method.sql`: the method a new order takes, names, keeps and freezes, and
-  that nothing is carried to the invoice.
+  that its invoice states it.
+- `supabase/tests/database/957_invoice_payment_method.sql`: the method on the draft and the invoice, after an amendment,
+  none without an order, outside the signature, and never changed on an issued invoice.
 - `supabase/tests/database/882_order_payment_state.sql`: the payment read from the invoice through its states, a
   reversal, and who may read it.
 - `supabase/tests/database/865_order_advance.sql`: money received before the invoice: once per request, within the total,
@@ -245,3 +251,7 @@ list that says something wins; nothing said anywhere is allowed.
 - `test/core/demo/demo_order_discount_test.dart`: the Demo's discount on an order by the same rules.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new
   order shows and takes, the payment on the order and the list, and the method in the print.
+- `test/features/money/invoice_payment_method_test.dart`: the sentence on the invoice in five languages, none without a
+  method, and the Demo's invoice of an order.
+- `packages/deskilo_invoice_model/test/payment_means_test.dart`: the code of each method in both formats and every
+  profile, and the document without a method byte for byte as before.
