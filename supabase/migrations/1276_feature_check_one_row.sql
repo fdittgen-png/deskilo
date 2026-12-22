@@ -92,8 +92,7 @@ $o$, $n$  while v_key is not null loop
     select e.parent, e.default_on and e.core into v_parent, v_default
       from public.feature_registry_entries e where e.feature_key = v_key;
     -- An unknown key is off: a gate must never open on a typo. A parent without a row follows what is stored for it.
-    -- A session that may read no row at all, an assistant's, cannot tell a typo from a feature: it follows what is stored.
-    if not found and v_depth = 0 and exists (select 1 from public.feature_registry_entries) then
+    if not found and v_depth = 0 then
       return false;
     end if;
     -- the rule of feature_raw, on the row already read

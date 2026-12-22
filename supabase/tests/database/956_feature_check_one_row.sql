@@ -292,7 +292,16 @@ select 'session', flags.value, asked.key
   from unnest(array['moneyTab', 'invoicing', 'adminInvoicing', 'customRoles', 'noSuchFeature']) as asked(key)
  cross join unnest(array[null, '{}', '{"moneyTab": true, "invoicing": true, "adminInvoicing": true, "customRoles": true, "noSuchFeature": true}',
                          '{"moneyTab": false, "invoicing": true, "customRoles": "yes"}']::jsonb[]) as flags(value);
+-- The old bodies call feature_registry() as a plpgsql expression. Within one transaction that expression keeps the query it
+-- prepared for whoever asked first, here the database's owner, whom no policy stops; an assistant asking later would get
+-- the owner's rows. A real request is a transaction of its own, so the old bodies are made anew before each session.
+create function pg_temp.old_bodies_anew() returns void language plpgsql as $f$
+begin
+  execute pg_get_functiondef('pg_temp.old_feature_effective_in(jsonb, text)'::regprocedure);
+  execute pg_get_functiondef('pg_temp.old_feature_available_in(text, text)'::regprocedure);
+end $f$;
 create function pg_temp.session_differences(p_who text) returns text language sql as $f$
+  select pg_temp.old_bodies_anew();
   select concat_ws(' | ',
     pg_temp.answer(p_who, $$select pg_temp.raw_differences(array['session'])$$),
     pg_temp.answer(p_who, $$select pg_temp.effective_differences(array['session'])$$),
@@ -304,8 +313,8 @@ select is(pg_temp.session_differences('assistant'), 'none | none | none | true',
 select is(pg_temp.session_differences('identity token'), 'none | none | none | true', 'an identity token: the same answers');
 select is(pg_temp.session_differences('server'), 'none | none | none | true', 'the server: the same answers');
 select is(pg_temp.answer('person', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab')$$), 'true', 'a person who asks reads the rows');
-select is(pg_temp.answer('assistant', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab') || ',' || public.feature_effective_in('{}', 'moneyTab')$$), 'true,false',
-  'an assistant reads none, so a feature follows the choice it brings along and is off without one');
+select is(pg_temp.answer('assistant', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab')$$), 'false',
+  'an assistant reads none, so every feature is off for it');
 select is(pg_temp.answer('assistant', $$select public.feature_raw('{"moneyTab": true}', 'moneyTab') || ',' || public.feature_raw('{}', 'moneyTab')$$), 'true,false',
   'it is told a choice it brings along, and no default');
 select is((select string_agg(pg_temp.answer('visitor', 'select public.' || call), '; ' order by n)
