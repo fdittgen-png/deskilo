@@ -39361,6 +39361,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Rien n\'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.';
+
+  @override
   String get refusalOpenStock => 'Ouvrir le stock';
 
   @override

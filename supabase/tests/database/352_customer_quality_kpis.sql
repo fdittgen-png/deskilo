@@ -62,7 +62,7 @@ returns void language plpgsql as $$
 begin
   insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
                                currency, member_name, workspace_name, issuer_name, signature, issued_at,
-                               period, kind, vat_totals, replaces_invoice_id)
+                               period, kind, vat_totals, credit_of_invoice_id)
   values (pg_temp.u(p_id), pg_temp.u('b1'), pg_temp.u(p_member), pg_temp.u('c1'), 'K-' || p_id, 'T', '[]'::jsonb,
           p_total, 'EUR', 'Name ' || p_member, 'Customers', 'Owner', 'sig',
           (p_period || '-01 10:00+01')::timestamptz, p_period, p_kind,

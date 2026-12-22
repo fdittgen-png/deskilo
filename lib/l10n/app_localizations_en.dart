@@ -38907,6 +38907,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
+
+  @override
   String get refusalOpenStock => 'Open the stock';
 
   @override

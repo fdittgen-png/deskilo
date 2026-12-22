@@ -39181,6 +39181,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.';
 
   @override
+  String get refusalNothingToRefund =>
+      'No hay nada que devolver por esta nota de crédito: reduce lo que aún se debe de su factura.';
+
+  @override
   String get refusalOpenStock => 'Abrir las existencias';
 
   @override

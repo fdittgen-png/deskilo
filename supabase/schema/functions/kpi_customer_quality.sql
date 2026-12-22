@@ -61,7 +61,7 @@ begin
            m.status as m_status, m.resolution, m.writeoff_at,
            coalesce(m.paid_cents, 0)::bigint as paid,
            (select coalesce(sum(-c.total_cents), 0)::bigint from public.invoices c
-             where c.replaces_invoice_id = e.id and c.total_cents < 0
+             where c.credit_of_invoice_id = e.id and c.total_cents < 0
                and c.voided_at is null and c.currency = e.currency) as credits,
            exists (select 1 from public.invoice_dunning_holds h
                     where h.invoice_id = e.id and h.released_at is null) as held,

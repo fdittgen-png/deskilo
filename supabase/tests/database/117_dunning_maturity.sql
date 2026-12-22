@@ -40,7 +40,7 @@ create or replace function pg_temp.inv(p_id text, p_ws text, p_member text, p_is
                                        p_currency text default 'EUR', p_replaces text default null)
 returns void language sql as $$
   insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
-                               currency, member_name, workspace_name, issuer_name, signature, issued_at, replaces_invoice_id)
+                               currency, member_name, workspace_name, issuer_name, signature, issued_at, credit_of_invoice_id)
   values (('00000000-0000-4000-8000-0000001913' || p_id)::uuid, ('00000000-0000-4000-8000-0000001913' || p_ws)::uuid,
           ('00000000-0000-4000-8000-0000001913' || p_member)::uuid,
           ('00000000-0000-4000-8000-0000001913' || case p_ws when 'b3' then 'c5' else 'c1' end)::uuid,
