@@ -11815,7 +11815,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'Chart of accounts'**
+  /// **'Books'**
   String get bookChartPageTitle;
 
   /// #4645 chart of accounts page
@@ -11851,8 +11851,8 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.'**
-  String get bookChartSuggestedIntro;
+  /// **'These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.'**
+  String bookChartSuggestedIntro(String day);
 
   /// #4645 chart of accounts page
   ///
@@ -12795,6 +12795,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A walk-up check-in must start today.'**
   String get bookingWalkUpTodayError;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the accounts from {day}'**
+  String booksApplyFrom(String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Files for {year}'**
+  String booksExportYear(String year);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{issuer} · {currency} · the year starts on {day}'**
+  String booksFacts(String issuer, String currency, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the accounts'**
+  String get booksFixAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Say who keeps the books'**
+  String get booksFixKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'My accountant does'**
+  String get booksKeeperAccountant;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'I do, here'**
+  String get booksKeeperMe;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}'**
+  String booksLeftOut(int count, String day);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books, the accounts and the files'**
+  String get booksLinkText;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Add the accounts first: this country has no complete suggested list.'**
+  String get booksNeedAccounts;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'The books need the address of your business, and none could be read.'**
+  String get booksNoSite;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps your books?'**
+  String get booksQuestion;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get booksStepDone;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Journals and export'**
+  String get booksStepExport;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Who keeps the books'**
+  String get booksStepKeeper;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get booksStepNotNeeded;
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get booksStepOpen;
 
   /// #2015 Bounded start-up: bootFailedBody
   ///
@@ -18121,6 +18223,54 @@ abstract class AppLocalizations {
   /// **'Include the invoice PDFs and link them from each row (Beleglink)'**
   String get datevVoucherLinks;
 
+  /// Opens the amount below which one person decides their own
+  ///
+  /// In en, this message translates to:
+  /// **'Allow yourself up to an amount'**
+  String get decideAllowLimit;
+
+  /// A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)
+  ///
+  /// In en, this message translates to:
+  /// **'{action} (you are the only one who can)'**
+  String decideAloneAction(String action);
+
+  /// What was decided alone, for how much (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {amount}'**
+  String decideHistoryLine(String what, String amount);
+
+  /// Heading of the decisions taken alone on a document
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by the only person who could'**
+  String get decideHistoryTitle;
+
+  /// No member holds the right
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can decide this at the moment. The owner gives the right under Roles.'**
+  String get decideNobody;
+
+  /// Names, and how many more people
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count, plural, one{1 more person} other{{count} more people}}'**
+  String decidePeopleAnd(String names, int count);
+
+  /// People without a name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 other person} other{{count} other people}}'**
+  String decidePeopleUnnamed(int count);
+
+  /// For whom a decision waits
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who}'**
+  String decideWaitingFor(String who);
+
   /// #1247: decisionSurfaceEmpty
   ///
   /// In en, this message translates to:
@@ -18193,6 +18343,18 @@ abstract class AppLocalizations {
   /// **'Default booking period'**
   String get defaultPeriodTitle;
 
+  /// A field: the name of who carries the delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get deliveryCarrierField;
+
+  /// On a delivery and its printed note: who carries it.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier: {carrier}'**
+  String deliveryCarrierLine(String carrier);
+
   /// #4561 the delivery note
   ///
   /// In en, this message translates to:
@@ -18228,6 +18390,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left to deliver'**
   String get deliveryNoteLeftLabel;
+
+  /// A field: the carrier’s code to follow the delivery by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code'**
+  String get deliveryTrackingField;
+
+  /// On a delivery and its printed note: the code to follow it by.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code: {code}'**
+  String deliveryTrackingLine(String code);
+
+  /// Shown when the save failed for a reason the app has no words for.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier and the code were not saved. Try again.'**
+  String get deliveryTrackingNotSaved;
+
+  /// Shown after the carrier and the code were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery is updated.'**
+  String get deliveryTrackingSaved;
+
+  /// The button on a delivery and the title of its sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier and tracking code'**
+  String get deliveryTrackingTitle;
 
   /// #1379 demo entry: demoEntryAction
   ///
@@ -24199,11 +24391,29 @@ abstract class AppLocalizations {
   /// **'Your request was not accepted: {reason}'**
   String eventSessionRequestDeclinedReason(String reason);
 
+  /// the room and the time a notice about a room speaks of
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {when}'**
+  String eventSessionRoomLine(String room, String when);
+
+  /// notice to a practitioner: the business moved their reservation
+  ///
+  /// In en, this message translates to:
+  /// **'Your room reservation was moved'**
+  String get eventSessionRoomMoved;
+
   /// a practitioner asks for a room reservation to be approved
   ///
   /// In en, this message translates to:
   /// **'{actor} asks to reserve {room}'**
   String eventSessionRoomReservationLine(String actor, String room);
+
+  /// notice to a practitioner: the business reserved a room for them
+  ///
+  /// In en, this message translates to:
+  /// **'A room was reserved for you'**
+  String get eventSessionRoomReserved;
 
   /// #5255 events feed: which practitioner asks for a substitute for which class
   ///
@@ -24216,6 +24426,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.'**
   String eventSettlementReview(String settlement, String reason);
+
+  /// Line of that event (amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} decided as the only person who could: {what} · {amount}'**
+  String eventSoleDecision(String actor, String what, String amount);
 
   /// #2573 open the purchase an expense request was filed as
   ///
@@ -24582,6 +24798,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settlement to review'**
   String get eventTypeSettlementReview;
+
+  /// Event type: a decision on one's own by the only person who can
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone'**
+  String get eventTypeSoleDecision;
 
   /// Event/validation domain: whole desk/office/level reservations (0059)
   ///
@@ -30953,6 +31175,12 @@ abstract class AppLocalizations {
   /// **'A quantity delivered is not below zero.'**
   String get goodsDeliverNegative;
 
+  /// The heading of the lines that say no address, in the delivery sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a delivery address'**
+  String get goodsDeliverNoAddress;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -30964,6 +31192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantity delivered now'**
   String get goodsDeliverQuantity;
+
+  /// In the delivery sheet, above the lines grouped by address.
+  ///
+  /// In en, this message translates to:
+  /// **'The lines go to different addresses. Each address gets a delivery of its own.'**
+  String get goodsDeliverSeveralAddresses;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -31012,6 +31246,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A line whose pieces are named is delivered whole.'**
   String get goodsDeliveryRefusalPiecesWhole;
+
+  /// A delivery was refused: its lines go to several addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.'**
+  String get goodsDeliveryRefusalSeveralAddresses;
+
+  /// Saving the carrier was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier’s name or the tracking code is too long, or holds a line break.'**
+  String get goodsDeliveryRefusalTracking;
+
+  /// Saving the carrier was refused: the business has no such delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery is no longer there. Open the page again.'**
+  String get goodsDeliveryRefusalUnknownDelivery;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -39270,8 +39522,14 @@ abstract class AppLocalizations {
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
-  /// **'Map these roles in the book chart first: {roles}'**
+  /// **'These kinds of entry have no account yet: {roles}.'**
   String journalBlocked(String roles);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'These documents could not be booked: {documents}'**
+  String journalBlockedDocuments(String documents);
 
   /// FEC export (#2376): foreign-currency documents without a recorded rate
   ///
@@ -39294,7 +39552,7 @@ abstract class AppLocalizations {
   /// Shown as a text in accounting export journal (money).
   ///
   /// In en, this message translates to:
-  /// **'The journal is posted from a local book: set up the issuer\'s book chart first.'**
+  /// **'The journal needs books kept here: first say who keeps them.'**
   String get journalNeedsLocalBook;
 
   /// #3031 Posted export: purchases in another currency without a recorded rate.
@@ -39302,6 +39560,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These purchases are in another currency than the space\'s and have no recorded exchange rate, so nothing was written; record each one\'s rate first: {documents}'**
   String journalNeedsRates(String documents);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}'**
+  String journalNothingPosted(int count);
 
   /// SAF-T Financial export (#2379): the postings before the fiscal year could not be read, with the period and the reason
   ///
@@ -39332,6 +39596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{The books hold 1 entry this version of the app does not know, so nothing is exported. Update the app first.} other{The books hold {count} entries this version of the app does not know, so nothing is exported. Update the app first.}}'**
   String journalUnreadableEntries(int count);
+
+  /// Page of the books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}'**
+  String journalWithoutIssuer(int count, String first);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {date} (String).
   ///
@@ -42301,6 +42571,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your templates'**
   String get libraryYours;
+
+  /// The choice of a line that has no address of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the whole document'**
+  String get lineAddressAsDocument;
+
+  /// A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address of this line'**
+  String get lineAddressField;
+
+  /// On the page and the printed confirmation: a line whose goods go to another address than the document’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} goes to {address}'**
+  String lineAddressLine(String line, String address);
 
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
@@ -50588,6 +50876,12 @@ abstract class AppLocalizations {
   /// **'Changed'**
   String get orderEventOther;
 
+  /// A step in the history of an order.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier or tracking code of a delivery updated'**
+  String get orderEventTracked;
+
   /// sales orders: history, when an event happened and the person who acted
   ///
   /// In en, this message translates to:
@@ -57513,11 +57807,53 @@ abstract class AppLocalizations {
   /// **'Why is it cancelled?'**
   String get purchaseOrderCancelReason;
 
+  /// Column of an order's lines: the quantity put away into stock
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get purchaseOrderColumnInStock;
+
+  /// Column of an order's lines: the quantity ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get purchaseOrderColumnOrdered;
+
+  /// Column of an order's lines: the price of one unit before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get purchaseOrderColumnPrice;
+
+  /// Column of an order's lines: the quantity accepted so far
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get purchaseOrderColumnReceived;
+
+  /// Column of an order's lines: the total of the line before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get purchaseOrderColumnTotal;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
   /// **'What is ordered'**
   String get purchaseOrderDescription;
+
+  /// What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43
+  ///
+  /// In en, this message translates to:
+  /// **'Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftOf(String day, int lines, String total);
+
+  /// The same for a draft whose day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}'**
+  String purchaseOrderDraftUndated(int lines, String total);
 
   /// #3307 purchase orders
   ///
@@ -57564,12 +57900,6 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'{rejected} rejected'**
-  String purchaseOrderLineRejected(String rejected);
 
   /// #3307 purchase order e-mail
   ///
@@ -57659,6 +57989,12 @@ abstract class AppLocalizations {
   /// **'New order'**
   String get purchaseOrderNew;
 
+  /// Stands after Expected delivery when the order names no day
+  ///
+  /// In en, this message translates to:
+  /// **'no day given'**
+  String get purchaseOrderNoDay;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -57701,11 +58037,23 @@ abstract class AppLocalizations {
   /// **'Record a delivery'**
   String get purchaseOrderReceive;
 
-  /// #3307 goods receipts
+  /// Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg
   ///
   /// In en, this message translates to:
-  /// **'{description} ({left} to come)'**
-  String purchaseOrderReceiveLine(String description, String left);
+  /// **'{accepted} accepted'**
+  String purchaseOrderReceiveAccepted(String accepted);
+
+  /// Field: how much of the line arrived, rejected goods included
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get purchaseOrderReceiveArrived;
+
+  /// Button that opens the lines of a delivery, to change what arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get purchaseOrderReceiveDifferent;
 
   /// #3307 goods receipts
   ///
@@ -57719,17 +58067,23 @@ abstract class AppLocalizations {
   /// **'Enter what arrived of at least one line'**
   String get purchaseOrderReceiveNothing;
 
-  /// #4968 purchase controls
+  /// Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected'**
-  String purchaseOrderReceiveRejected(String description);
+  /// **'{ordered} ordered, {left} to come'**
+  String purchaseOrderReceiveOrdered(String ordered, String left);
 
-  /// #5226 the field of what a delivery line rejects, with the line's unit
+  /// Field: how much of what arrived was refused at the door
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected, in {unit}'**
-  String purchaseOrderReceiveRejectedIn(String description, String unit);
+  /// **'Rejected'**
+  String get purchaseOrderReceiveRejected;
+
+  /// Problem under the field Rejected
+  ///
+  /// In en, this message translates to:
+  /// **'More rejected than arrived'**
+  String get purchaseOrderReceiveRejectedTooMany;
 
   /// #4968 purchase controls
   ///
@@ -57743,6 +58097,12 @@ abstract class AppLocalizations {
   /// **'Say why these goods are rejected'**
   String get purchaseOrderReceiveRejectionReasonNeeded;
 
+  /// Button that records the delivery of an order as entered
+  ///
+  /// In en, this message translates to:
+  /// **'Record the delivery'**
+  String get purchaseOrderReceiveSubmit;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -57754,6 +58114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than what is left of this line'**
   String get purchaseOrderReceiveTooMany;
+
+  /// What the delivery form opens with when no goods go into stock
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered'**
+  String get purchaseOrderReceiveUsual;
 
   /// #3307 goods receipts
   ///
@@ -58136,13 +58502,13 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
   ///
   /// In en, this message translates to:
-  /// **'It was not recorded. Another person than the one who submitted it must decide, and the bill must still be awaiting approval.'**
+  /// **'It was not recorded. The bill changed meanwhile, or another person has to decide it.'**
   String get purchasesDecisionRefused;
 
   /// #2573 purchases
@@ -60683,6 +61049,18 @@ abstract class AppLocalizations {
   /// **'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.'**
   String get refusalCurrencyWithdrawn;
 
+  /// A decision on one's own refused, nobody named
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.'**
+  String get refusalDecideOwn;
+
+  /// A decision on one's own refused, with who can take it
+  ///
+  /// In en, this message translates to:
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
+  String refusalDecideOwnWho(String who);
+
   /// #4512 expense categories: refusalExpenseCategory
   ///
   /// In en, this message translates to:
@@ -60742,12 +61120,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The held bill was not released: say why it may be paid.'**
   String get refusalPayableRelease;
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'Another person releases a held bill you captured or sent for approval.'**
-  String get refusalPayableReleaseSelf;
 
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
@@ -67863,6 +68235,36 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// the reservation a notice leads to is not there any more
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is no longer there: it was cancelled or moved to another week.'**
+  String get sessionMyRoomsGone;
+
+  /// its reader holds no room in the week shown
+  ///
+  /// In en, this message translates to:
+  /// **'You have no room this week.'**
+  String get sessionMyRoomsNone;
+
+  /// the page of the rooms its reader holds
+  ///
+  /// In en, this message translates to:
+  /// **'My rooms'**
+  String get sessionMyRoomsTitle;
+
+  /// button: the week after
+  ///
+  /// In en, this message translates to:
+  /// **'Week after'**
+  String get sessionMyRoomsWeekAfter;
+
+  /// button: the week before
+  ///
+  /// In en, this message translates to:
+  /// **'Week before'**
+  String get sessionMyRoomsWeekBefore;
+
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
   /// In en, this message translates to:
@@ -68702,6 +69104,30 @@ abstract class AppLocalizations {
   /// **'{room}, {when}. The room is free again for everyone.'**
   String sessionRoomCancelBody(String room, String when);
 
+  /// what cancelling a hired room now costs; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to cancel free. Cancelling now costs {amount}.'**
+  String sessionRoomCancelCosts(String amount);
+
+  /// the business cancels the room of a practitioner, who then owes nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The practitioner pays nothing when the business cancels.'**
+  String get sessionRoomCancelForThem;
+
+  /// cancelling a hired room costs nothing now
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling now costs nothing.'**
+  String get sessionRoomCancelFree;
+
+  /// cancelling costs nothing since the business reserved or moved the room
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling costs nothing, because the business set this time.'**
+  String get sessionRoomCancelFreeBusiness;
+
   /// the question before a room reservation is cancelled: leaves it as it is
   ///
   /// In en, this message translates to:
@@ -68725,6 +69151,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The reservation is cancelled. The room is free again.'**
   String get sessionRoomCancelled;
+
+  /// a hired room was cancelled too late to be free
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is cancelled. A share of its price is charged for cancelling late.'**
+  String get sessionRoomCancelledLate;
+
+  /// a hired room was cancelled too late to be free: what is charged; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation is cancelled. {amount} is charged for cancelling late.'**
+  String sessionRoomCancelledLateAmount(String amount);
 
   /// said once a room reservation is cancelled: the sessions given inside it stay
   ///
@@ -68792,6 +69230,144 @@ abstract class AppLocalizations {
   /// **'Edit the room'**
   String get sessionRoomEdit;
 
+  /// the price of a room changed between reading it and confirming
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed since you read it. Look at the new one, then confirm again.'**
+  String get sessionRoomHireChanged;
+
+  /// what is charged for a room hired; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Charged: {amount}'**
+  String sessionRoomHireCharged(String amount);
+
+  /// what is charged for cancelling a room too late; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Charged for cancelling late: {amount}'**
+  String sessionRoomHireChargedLate(String amount);
+
+  /// button: choose the customer a practitioner’s room hire is invoiced to
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the customer'**
+  String get sessionRoomHireCustomerChoose;
+
+  /// the customer chosen for a practitioner’s room hire is no longer on the list
+  ///
+  /// In en, this message translates to:
+  /// **'The customer chosen is no longer on the list. Choose another.'**
+  String get sessionRoomHireCustomerGone;
+
+  /// choice: room hire is invoiced to nobody
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get sessionRoomHireCustomerNobody;
+
+  /// no customer is chosen for a practitioner’s room hire
+  ///
+  /// In en, this message translates to:
+  /// **'No customer yet: this practitioner cannot reserve a room for their own clients.'**
+  String get sessionRoomHireCustomerNone;
+
+  /// the customer a practitioner’s room hire is invoiced to
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire is invoiced to'**
+  String get sessionRoomHireCustomerTitle;
+
+  /// why a customer is chosen for a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms this practitioner hires for their own clients go on the invoices of this customer.'**
+  String get sessionRoomHireCustomerWhy;
+
+  /// the price of a room before its reservation was moved; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Before it was moved: {amount}'**
+  String sessionRoomHireEarlier(String amount);
+
+  /// until when a room is cancelled for nothing, and what is owed after that
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling is free until {when}. After that it costs {percent} of the price.'**
+  String sessionRoomHireFreeUntil(String when, String percent);
+
+  /// a room is cancelled for nothing until its reservation starts
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling is free until the reservation starts.'**
+  String get sessionRoomHireFreeUntilStart;
+
+  /// a price applies to a room, and its reader may not read which
+  ///
+  /// In en, this message translates to:
+  /// **'A price applies. The practitioner and whoever may see the finances read it.'**
+  String get sessionRoomHireHidden;
+
+  /// how the price of a room came about: how many units at which price
+  ///
+  /// In en, this message translates to:
+  /// **'{units} × {price} ({unit})'**
+  String sessionRoomHireHow(String units, String price, String unit);
+
+  /// the price of a room is one price, whatever the length
+  ///
+  /// In en, this message translates to:
+  /// **'One price for the whole time'**
+  String get sessionRoomHireHowWhole;
+
+  /// the invoice a hired room is on; number is the reference of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'On invoice {number}'**
+  String sessionRoomHireInvoice(String number);
+
+  /// the invoice of a hired room cannot be made until the business completes something
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice waits: something is missing that the business has to complete.'**
+  String get sessionRoomHireInvoiceHeld;
+
+  /// the moment to cancel a room for nothing has passed; what cancelling it costs now
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to cancel free: cancelling costs {percent} of the price.'**
+  String sessionRoomHireLateNow(String percent);
+
+  /// a hired room is charged and on no invoice yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet'**
+  String get sessionRoomHireNotInvoiced;
+
+  /// a room reserved for a practitioner’s own work costs nothing
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation costs nothing.'**
+  String get sessionRoomHireNothing;
+
+  /// what a room reserved for a practitioner’s own work costs; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {amount}'**
+  String sessionRoomHirePrice(String amount);
+
+  /// opens the prices of a room practitioners hire
+  ///
+  /// In en, this message translates to:
+  /// **'Hire prices'**
+  String get sessionRoomHireRates;
+
+  /// a room is not reserved while its price is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The price is not known yet, so nothing was sent.'**
+  String get sessionRoomHireUnread;
+
   /// a room held, for a reader who may not know by whom or what for
   ///
   /// In en, this message translates to:
@@ -68828,6 +69404,18 @@ abstract class AppLocalizations {
   /// **'Matched with the kind a service asks for; leave empty for any.'**
   String get sessionRoomKindHint;
 
+  /// a room was reserved for a practitioner by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved by the business'**
+  String get sessionRoomMadeByBusiness;
+
+  /// a room was reserved for a practitioner by the business, and by whom
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved by the business: {name}'**
+  String sessionRoomMadeByFor(String name);
+
   /// the button that moves a room reservation, and the title of its sheet
   ///
   /// In en, this message translates to:
@@ -68851,6 +69439,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The reservation is moved: {when}.'**
   String sessionRoomMoved(String when);
+
+  /// the reservation of a practitioner was moved by the business
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by the business'**
+  String get sessionRoomMovedByBusiness;
+
+  /// the reservation of a practitioner was moved by the business, and by whom
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by the business: {name}'**
+  String sessionRoomMovedByFor(String name);
 
   /// said once a reservation is moved and waits for an approval
   ///
@@ -70433,7 +71033,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills of the space\'s supplier below this amount may be approved by the person who drafted or sent them, if that person may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.'**
+  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -71585,7 +72185,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Bills one person may approve below (currency units)'**
+  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -76213,6 +76813,12 @@ abstract class AppLocalizations {
   /// **'Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.'**
   String smallBusinessPassedNextYear(String turnover, String limit);
 
+  /// What was decided alone
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
+  String soleDecisionWhat(String what);
+
   /// Shown as the text in space act sheet (reservations), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -78712,7 +79318,7 @@ abstract class AppLocalizations {
   /// #4173 the goods put away against a document
   ///
   /// In en, this message translates to:
-  /// **'No goods are linked to it (nothing is recorded, which is not the same as none).'**
+  /// **'No goods put away are recorded for it.'**
   String get stockGoodsNone;
 
   /// #4173 the goods put away against a document
@@ -78732,6 +79338,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods are not shown to you.'**
   String get stockGoodsUnavailable;
+
+  /// A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} ({stored})'**
+  String stockInStockAs(String entered, String stored);
 
   /// #4350 adding an item, and the first-run stock page
   ///
@@ -79303,6 +79915,12 @@ abstract class AppLocalizations {
   /// **'No lot'**
   String get stockNoLot;
 
+  /// On a purchase order none of whose goods were put away
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this order is in stock.'**
+  String get stockOrderNothingInStock;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -79507,10 +80125,10 @@ abstract class AppLocalizations {
   /// **'Left empty: everything this delivery brings of this line.'**
   String get stockPutAwayAll;
 
-  /// #4171 receiving into stock: a label or message
+  /// Switch in the delivery form: the goods of the delivery go into stock with it
   ///
   /// In en, this message translates to:
-  /// **'Also put it away into stock'**
+  /// **'Put the goods into stock'**
   String get stockPutAwayAlso;
 
   /// Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds
@@ -79519,10 +80137,10 @@ abstract class AppLocalizations {
   /// **'Check'**
   String get stockPutAwayCheck;
 
-  /// #4171 receiving into stock: a label or message
+  /// Heading above the choice of the cost of a line that is put into stock
   ///
   /// In en, this message translates to:
-  /// **'Cost of these goods'**
+  /// **'What the goods cost, before VAT'**
   String get stockPutAwayCost;
 
   /// #4171 receiving into stock: a label or message
@@ -79530,6 +80148,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A total I enter'**
   String get stockPutAwayCostEntered;
+
+  /// Both are currency codes: the one of the order, then the one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'The order is in {orderCurrency}: enter the total in {currency}.'**
+  String stockPutAwayCostForeign(String orderCurrency, String currency);
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79554,6 +80178,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not known'**
   String get stockPutAwayCostUnknown;
+
+  /// Button that opens the fields of one delivery line
+  ///
+  /// In en, this message translates to:
+  /// **'Different place, lot or cost'**
+  String get stockPutAwayDifferent;
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79591,6 +80221,12 @@ abstract class AppLocalizations {
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
 
+  /// Hint of the place field when the lines go to different places
+  ///
+  /// In en, this message translates to:
+  /// **'Each item into its own place'**
+  String get stockPutAwayOwnPlaces;
+
   /// #4379 G13b put-away by piece [not a count: piece] -- the piece's place among the line's tags
   ///
   /// In en, this message translates to:
@@ -79615,11 +80251,11 @@ abstract class AppLocalizations {
   /// **'Quantity to put away ({unit})'**
   String stockPutAwayQuantity(String unit);
 
-  /// #4171 receiving into stock: a label or message
+  /// Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived
   ///
   /// In en, this message translates to:
-  /// **'Put away what remains'**
-  String get stockPutAwayRemaining;
+  /// **'Put away what remains of {day}'**
+  String stockPutAwayRemainingOf(String day);
 
   /// #4379 G13b put-away by piece
   ///
@@ -79663,11 +80299,23 @@ abstract class AppLocalizations {
   /// **'Put away {order}'**
   String stockPutAwayTitle(String order);
 
+  /// What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered · {where, select, one{into {place}} own{each item into its own place} other{choose a place}} · {cost, select, order{at the order\'s price} other{cost not known}}'**
+  String stockPutAwayUsual(String where, String place, String cost);
+
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockPutAwayVariant;
+
+  /// Field: the place every line of the delivery goes to
+  ///
+  /// In en, this message translates to:
+  /// **'Place for the whole delivery'**
+  String get stockPutAwayWholePlace;
 
   /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
   ///

@@ -35,6 +35,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
+import '../../domain/delivery_destination.dart';
 import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
@@ -395,6 +396,8 @@ class _Content extends ConsumerWidget {
             canDeliver: canIssue && quote.status == QuoteStatus.accepted && !quote.invoicedFromOrder,
             sourceNumber: quote.reference ?? '',
             customer: (name: names[quote.subjectId] ?? '', address: ''),
+            destinations: lineDestinations(shown.header.handover, shown.lines),
+            canTrack: canIssue && MoneyViewData.gates(ref).salesOrdersOn,
           ),
         ],
         if (quote.revisions.length > 1) ...[

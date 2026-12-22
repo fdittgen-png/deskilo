@@ -200,7 +200,10 @@ select ok((pg_temp.off(pg_temp.u(1), 1, current_setting('t.iaug'), 100, 4, 15)::
 select ok((pg_temp.off(pg_temp.u(4), 1, current_setting('t.ijun'), 100, 4, 16)::text) like '%may not record outgoing payments%', 'C: an admin without the permission cannot offset');
 select ok((pg_temp.off(pg_temp.u(2), 1, current_setting('t.ijun'), 100, 4, 17)::text) like '%may not record outgoing payments%', 'C: nor the claimant');
 select ok((pg_temp.off(pg_temp.u(5), 1, current_setting('t.ijun'), 100, 4, 18)::text) like '%not an active member%', 'C: nor a foreign owner');
-select ok((pg_temp.off(pg_temp.u(1), 4, current_setting('t.ijun'), 100, 1, 19)::text) like '%another person must offset%', 'C: the owner cannot offset their own claim');
+-- while the admin may do it too: whoever is the only one who can offsets their own (958)
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"admin": ["recordOutgoingPayments", "issueInvoices"]}' where id = current_setting('t.a')::uuid;
+select ok((pg_temp.off(pg_temp.u(1), 4, current_setting('t.ijun'), 100, 1, 19)::text) like '%another person must offset%', 'C: the owner cannot offset their own claim while somebody else can');
+update public.workspaces set role_permissions = role_permissions - 'admin' where id = current_setting('t.a')::uuid;
 select is((select (ledger = (select count(*) from public.ledger_entries) and allocs = (select count(*) from public.purchase_settlement_allocations)
                    and matches = (select count(*) from public.invoice_matches) and pays = (select count(*) from public.invoice_match_payments))::text from c_counts), 'true',
   'C: readback: no refusal wrote a ledger row, an allocation or a match');

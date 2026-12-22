@@ -184,8 +184,10 @@ const List<DeskWalkPage> deskWalkPages = [
   // #3616 — the books at the desk.
   ('/money/accounting', PageKind.dashboard, 'money', 'accounting'),
   ('/money/accounting/exports', PageKind.records, 'money', 'accounting-exports'),
-  // #4645 — the chart of accounts, a page of its own.
-  ('/money/accounting/chart', PageKind.records, 'money', 'book-chart'),
+  // #4645 — the books' page: its first open step, and the accounts' table.
+  ('/money/accounting/chart', PageKind.task, 'money', 'book-chart'),
+  // The table stands beside the steps, so it is not a records page of its own.
+  ('/money/accounting/chart?step=accounts', PageKind.document, 'money', 'book-chart-accounts'),
   // #4690 — the places' rental prices.
   ('/money/space-rental', PageKind.records, 'money', 'space-rental'),
   // #3627 — the payments received at the desk.

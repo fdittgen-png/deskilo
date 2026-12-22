@@ -428,18 +428,47 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 1. In **Purchases**, tap **Add supplier bill**, or use **Add purchase / expense**.
 2. Choose the **Supplier** and enter the **Invoice number**, the lines and the **Total**. A bill saved incomplete stays a draft: "A draft: send it for approval when it is complete."
 3. Tap **Send for approval**.
-4. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason.
+4. Another person opens [Supplier bills to approve](app:/money/purchases/approvals) and taps **Approve**, or **Reject** with the reason. Working alone? Open it yourself.
 5. Once approved, the bill is owed to the supplier until it is paid.
 
 **Good to know**
 
 - A bill needs its supplier and an amount before it can be sent.
 - Choose the **Purchase order** the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity** while you enter the bill.
-- The person who sent a bill cannot decide it. In the workspace settings, **Bills one person may approve below (currency units)** lets that person approve small bills, if they may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.
+- Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
+- If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - Each document shows its approval, its settlement (**Unpaid**, **Partly settled**, **Settled**, **Nothing owed**) and its accounting state apart.
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.delivery -->
+### Record a delivery
+
+**Audience:** Owner · Administrator with the permission
+
+The goods of an order have come and you want to say what arrived, and have it in stock.
+
+**Steps**
+
+1. Open the sent order and tap **Record a delivery**.
+2. If everything came as ordered, check the day under **Arrived on** and tap **Record the delivery**. That is all.
+3. If not, tap **Something is different**. Each line shows what was ordered; enter what **Arrived** and, of that, what you **Rejected**, with the reason.
+4. For another place, a lot or another cost of one line, tap **Different place, lot or cost**.
+
+**Good to know**
+
+- What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
+- **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
+- An order in another currency has no known cost: enter the total in your own currency, or leave it.
+- If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
+- Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+
+**See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
 
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
@@ -483,8 +512,8 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note is applied by another person than the one who captured it, to an approved bill of the same supplier that still owes at least that much.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.
+- A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
@@ -1015,6 +1044,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
 
 **How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
 **Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
 

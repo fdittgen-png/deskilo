@@ -7,7 +7,9 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
+import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -64,6 +66,7 @@ Future<FakeBookProfileRepository> _pump(
           deviceLocale: Locale(locale),
         ),
         bookProfileRepositoryProvider.overrideWithValue(books),
+        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2026, 12, 22))),
       ],
       child: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
@@ -74,7 +77,7 @@ Future<FakeBookProfileRepository> _pump(
   await tester.pumpAndSettle();
   unawaited(
     GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .push('/legal-identity'),
+        .push('/money/accounting/chart?step=keeper'),
   );
   await tester.pumpAndSettle();
   return books;
@@ -105,7 +108,7 @@ void main() {
         Navigator.of(tester.element(find.byKey(const ValueKey('book-save'))))
             .pop();
         await tester.pumpAndSettle();
-        await _open(tester, 'book-chart-s1');
+        await _open(tester, 'books-step-accounts');
         expect(
           find.byKey(const ValueKey('book-chart-suggest')),
           findsOneWidget,

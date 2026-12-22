@@ -6,6 +6,8 @@ CREATE OR REPLACE FUNCTION public.document_tax_place_warning(p_header jsonb, p_l
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select coalesce(p_header #>> '{addresses,delivery,country_code}' <> p_header #>> '{addresses,invoice,country_code}', false)
-         and coalesce(p_lines @? '$[*] ? (@.supply == "goods")', false);
+  select coalesce(bool_or(public.document_line_destination(p_header, e) ->> 'country_code'
+                          <> p_header #>> '{addresses,invoice,country_code}'), false)
+    from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
+   where e ->> 'supply' = 'goods';
 $function$

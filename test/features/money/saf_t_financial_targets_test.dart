@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/accounting_targets_saft.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/book_profile_repository.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_journal.dart';
+import 'package:deskilo/features/money/presentation/books/book_chart_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -315,9 +316,9 @@ void main() {
         FiscalYear(DateTime(2025, 10), DateTime(2026, 3, 31)),
         const ['write_off'],
       ),
-      // The days in the locale's medium format; the rest verbatim.
+      // The days in the locale's medium format; the kinds of entry in words.
       (AppLocalizations l) =>
-          l.journalOpeningRefused('', '', 'write_off').split(': ').last,
+          l.journalOpeningRefused('', '', bookRoleLabel(l, BookRole.writeOff)).split(': ').last,
     ),
   ]) {
     testWidgets(name, (tester) async {

@@ -4062,13 +4062,13 @@
   "bookBasisAccrual": "Soll-Versteuerung",
   "bookBasisCash": "Ist-Versteuerung",
   "bookChartEmpty": "Dieser Standort hat noch keine Konten. Beginnen Sie mit dem vorgeschlagenen Kontenplan oder legen Sie eigene an.",
-  "bookChartPageTitle": "Kontenplan",
+  "bookChartPageTitle": "Buchhaltung",
   "bookChartRefused": "Der Server hat es nicht angenommen. Versuchen Sie es gleich noch einmal.",
   "bookChartSuggest": "Mit dem vorgeschlagenen Kontenplan beginnen",
   "bookChartSuggestedAdd": "{count, plural, one{Dieses Konto anlegen} other{Diese {count} Konten anlegen}}",
   "bookChartSuggestedDone": "Die vorgeschlagenen Konten sind angelegt.",
   "bookChartSuggestedFinish": "{count, plural, one{Vorgeschlagenen Kontenplan vervollständigen: 1 Konto fehlt} other{Vorgeschlagenen Kontenplan vervollständigen: {count} Konten fehlen}}",
-  "bookChartSuggestedIntro": "Diese Konten werden angelegt, jedes mit der Buchungsart, die es ab heute bucht. Sie können jedes danach ändern.",
+  "bookChartSuggestedIntro": "Diese Konten werden angelegt, jedes mit seiner Buchungsart, gültig ab {day}. Sie können jedes danach ändern.",
   "bookChartSuggestedNone": "Für dieses Land ist noch kein Kontenplan vorgeschlagen: legen Sie die Konten selbst an.",
   "bookChartTabAccounts": "Konten",
   "bookChartTabEntries": "Buchungsarten",
@@ -4481,6 +4481,23 @@
     }
   },
   "bookingWalkUpTodayError": "Ein spontaner Check-in muss heute beginnen.",
+  "booksApplyFrom": "Konten ab {day} anwenden",
+  "booksExportYear": "Dateien für {year}",
+  "booksFacts": "{issuer} · {currency} · das Jahr beginnt am {day}",
+  "booksFixAccounts": "Konten vervollständigen",
+  "booksFixKeeper": "Angeben, wer die Bücher führt",
+  "booksKeeperAccountant": "Mein Steuerberater",
+  "booksKeeperMe": "Ich selbst, hier",
+  "booksLeftOut": "{count, plural, one{1 Beleg vor dem {day} hat keine Konten} other{{count} Belege vor dem {day} haben keine Konten}}",
+  "booksLinkText": "Wer die Bücher führt, die Konten und die Dateien",
+  "booksNeedAccounts": "Legen Sie zuerst die Konten an: für dieses Land gibt es keine vollständige Vorschlagsliste.",
+  "booksNoSite": "Die Buchhaltung braucht die Adresse Ihres Betriebs, und keine konnte gelesen werden.",
+  "booksQuestion": "Wer führt Ihre Bücher?",
+  "booksStepDone": "Bereit",
+  "booksStepExport": "Journale und Export",
+  "booksStepKeeper": "Wer die Bücher führt",
+  "booksStepNotNeeded": "Nicht nötig",
+  "booksStepOpen": "Offen",
   "bootFailedBody": "Der Server oder der sichere Speicher dieses Geräts hat nicht geantwortet. Nichts wurde geändert. Schließen Sie die App und öffnen Sie sie erneut; wenn das weiter passiert, prüfen Sie die Netzwerkverbindung.",
   "bootFailedTitle": "DesKilo konnte nicht starten",
   "bootSlowBody": "Es wird weiter versucht. Wenn nichts passiert, schließen Sie die App und öffnen Sie sie erneut.",
@@ -6434,6 +6451,14 @@
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Rechnungs-PDFs beilegen und aus jeder Buchung verlinken (Beleglink)",
+  "decideAllowLimit": "Sich selbst bis zu einem Betrag erlauben",
+  "decideAloneAction": "{action} (nur Sie können das)",
+  "decideHistoryLine": "{what} · {amount}",
+  "decideHistoryTitle": "Entschieden von der einzigen Person, die es konnte",
+  "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.",
+  "decidePeopleAnd": "{names} und {count, plural, one{1 weitere Person} other{{count} weitere Personen}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 andere Person} other{{count} andere Personen}}",
+  "decideWaitingFor": "Wartet auf: {who}",
   "decisionSurfaceEmpty": "Nichts wartet auf Sie",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -6452,6 +6477,8 @@
   "decorWindow": "Fenster",
   "defaultPeriodNone": "Keine Präferenz (ganzer Tag)",
   "defaultPeriodTitle": "Standard-Buchungszeitraum",
+  "deliveryCarrierField": "Transporteur",
+  "deliveryCarrierLine": "Transporteur: {carrier}",
   "deliveryNoteDeliveredOn": "Geliefert am {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -6491,6 +6518,11 @@
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
   },
+  "deliveryTrackingField": "Sendungsnummer",
+  "deliveryTrackingLine": "Sendungsnummer: {code}",
+  "deliveryTrackingNotSaved": "Transporteur und Sendungsnummer wurden nicht gespeichert. Versuchen Sie es noch einmal.",
+  "deliveryTrackingSaved": "Die Lieferung ist aktualisiert.",
+  "deliveryTrackingTitle": "Transporteur und Sendungsnummer",
   "demoEntryAction": "Den Demobereich erkunden",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -9054,9 +9086,32 @@
   "eventSessionRequestAcceptedWaiting": "Ihre Anfrage wurde angenommen: Sie stehen auf der Warteliste",
   "eventSessionRequestDeclined": "Ihre Anfrage wurde nicht angenommen",
   "eventSessionRequestDeclinedReason": "Ihre Anfrage wurde nicht angenommen: {reason}",
+  "eventSessionRoomLine": "{room}, {when}",
+  "@eventSessionRoomLine": {
+    "description": "the room and the time a notice about a room speaks of",
+    "placeholders": {
+      "room": {
+        "type": "String",
+        "description": "the name of the room"
+      },
+      "when": {
+        "type": "String",
+        "description": "the day and the hours, already formatted"
+      }
+    }
+  },
+  "eventSessionRoomMoved": "Ihre Raumreservierung wurde verschoben",
+  "@eventSessionRoomMoved": {
+    "description": "notice to a practitioner: the business moved their reservation"
+  },
   "eventSessionRoomReservationLine": "{actor} möchte {room} reservieren",
+  "eventSessionRoomReserved": "Für Sie wurde ein Raum reserviert",
+  "@eventSessionRoomReserved": {
+    "description": "notice to a practitioner: the business reserved a room for them"
+  },
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
+  "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
   "eventStockCountOverdue": "Die Inventur „{plan}“ ist nach ihrem Fälligkeitstag noch offen.",
@@ -9148,6 +9203,7 @@
   "eventTypeSessionRoomReservation": "Raumreservierung",
   "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
+  "eventTypeSoleDecision": "Allein entschieden",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",
   "eventTypeStockCountOverdue": "Permanente Inventur überfällig",
   "eventTypeStockLow": "Lagerbestand knapp",
@@ -11317,6 +11373,7 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Ohne Lieferadresse",
   "goodsDeliverNothing": "Geben Sie mindestens bei einer Zeile eine Menge ein.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11325,6 +11382,7 @@
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverSeveralAddresses": "Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.",
   "goodsDeliverSheetTitle": "Waren liefern",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11351,6 +11409,9 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalSeveralAddresses": "Diese Zeilen gehen an verschiedene Adressen, und eine Lieferung geht an eine Adresse. Liefern Sie die Zeilen jeder Adresse für sich.",
+  "goodsDeliveryRefusalTracking": "Der Name des Transporteurs oder die Sendungsnummer ist zu lang oder enthält einen Zeilenumbruch.",
+  "goodsDeliveryRefusalUnknownDelivery": "Diese Lieferung gibt es nicht mehr. Öffnen Sie die Seite noch einmal.",
   "goodsDeliveryRow": "{date}: {count, plural, one{1 Zeile} other{{count} Zeilen}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
@@ -14530,17 +14591,20 @@
   "itemGroupsTitle": "Artikelgruppen",
   "itemKindProduct": "Ein Produkt: sein Bestand wird geführt",
   "itemKindService": "Eine Leistung: kein Bestand wird geführt",
-  "journalBlocked": "Ordnen Sie zuerst diese Rollen im Kontenplan zu: {roles}",
+  "journalBlocked": "Diese Buchungsarten haben noch kein Konto: {roles}.",
+  "journalBlockedDocuments": "Diese Belege konnten nicht gebucht werden: {documents}",
   "journalFecMissingRate": "Diese Belege lauten auf eine andere Währung als die Buchführung, und für sie ist kein Wechselkurs erfasst; der FEC wurde nicht erstellt: {documents}",
   "journalFecPartyCode": "Der FEC braucht für jeden Geschäftspartner einen Kundencode aus bis zu 13 Buchstaben und Ziffern: Vergeben Sie zuerst eine Mitglieds- oder Lieferantennummer an: {names}",
   "journalInterchangeRefused": "Das Journal wurde nicht geschrieben: {reasons}",
-  "journalNeedsLocalBook": "Das Journal stammt aus einer hier geführten Buchhaltung: richten Sie zuerst den Kontenplan des Ausstellers ein.",
+  "journalNeedsLocalBook": "Das Journal braucht hier geführte Bücher: Geben Sie zuerst an, wer sie führt.",
   "journalNeedsRates": "Diese Einkäufe sind in einer anderen Währung als der des Space und haben keinen erfassten Wechselkurs; es wurde nichts geschrieben. Erfassen Sie zuerst den Kurs jedes einzelnen: {documents}",
+  "journalNothingPosted": "{count, plural, one{1 Beleg des Jahres ist nicht in den Büchern, darum gibt es keine Datei.} other{{count} Belege des Jahres sind nicht in den Büchern, darum gibt es keine Datei.}}",
   "journalOpeningRefused": "Die Eröffnungssalden ({from} bis {to}) konnten nicht gebucht werden: {reason}",
   "journalSafTRefused": "Die SAF-T-Datei wurde nicht erstellt: {gaps}",
   "journalSageRefused": "Die Sage-50-Datei wurde nicht geschrieben: {reasons}",
   "journalSwissTaxCodes": "Für diese Satzgruppen gibt es in den Steuergrundlagen keinen MWST-Code; es wurde nichts geschrieben. Erfassen Sie zuerst ihre Codes: {keys}",
   "journalUnreadableEntries": "{count, plural, one{Die Bücher enthalten 1 Eintrag, den diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.} other{Die Bücher enthalten {count} Einträge, die diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.}}",
+  "journalWithoutIssuer": "{count, plural, one{1 Beleg gehört zu keiner Adresse Ihres Betriebs: {first}. Es wurde nichts geschrieben.} other{{count} Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist {first}. Es wurde nichts geschrieben.}}",
   "journeyClosedPaid": "Bezahlt am {date} — abgeschlossen",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -15832,6 +15896,9 @@
   "libraryVisibilityPublic": "Alle (die Bibliothek)",
   "libraryVisibilityShared": "Von mir eingeladene Personen",
   "libraryYours": "Ihre Vorlagen",
+  "lineAddressAsDocument": "Wie das ganze Dokument",
+  "lineAddressField": "Lieferadresse dieser Zeile",
+  "lineAddressLine": "{line} geht an {address}",
   "lineFromQuote": "Aus Angebot {quote}, Position {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -18147,6 +18214,7 @@
   "orderEventDelivered": "Ware geliefert",
   "orderEventInvoiced": "In Rechnung gestellt als {number}",
   "orderEventOther": "Geändert",
+  "orderEventTracked": "Transporteur oder Sendungsnummer einer Lieferung aktualisiert",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Kundenaufträge sind in diesem Unternehmen ausgeschaltet.",
   "orderFieldOrderedOn": "Bestellt am",
@@ -20266,7 +20334,14 @@
   "purchaseOrderBadVatRate": "Ein USt-Satz von 0 bis 99",
   "purchaseOrderCancel": "Bestellung stornieren",
   "purchaseOrderCancelReason": "Warum wird storniert?",
+  "purchaseOrderColumnInStock": "Im Lager",
+  "purchaseOrderColumnOrdered": "Bestellt",
+  "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnReceived": "Erhalten",
+  "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
+  "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
+  "purchaseOrderDraftUndated": "Entwurf · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
   "purchaseOrderEdit": "Bestellung bearbeiten",
   "purchaseOrderEmail": "E-Mail-Adresse für den Versand",
   "purchaseOrderExpected": "Erwartete Lieferung",
@@ -20274,7 +20349,6 @@
   "purchaseOrderItem": "Katalogartikel",
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
-  "purchaseOrderLineRejected": "{rejected} abgelehnt",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",
@@ -20303,6 +20377,7 @@
   "purchaseOrderNeedsQuantity": "Eine Menge über null",
   "purchaseOrderNeedsSupplier": "Wählen Sie den Lieferanten",
   "purchaseOrderNew": "Neue Bestellung",
+  "purchaseOrderNoDay": "kein Tag angegeben",
   "purchaseOrderNote": "Hinweis an den Lieferanten",
   "purchaseOrderPickDate": "Erwartetes Lieferdatum wählen",
   "purchaseOrderPriceElsewhere": "Der Preis des Lieferanten ist {price}. Diese Bestellung lautet auf {currency}: Der Preis wird nicht umgerechnet.",
@@ -20321,15 +20396,20 @@
   "purchaseOrderQuantityDecimals": "Höchstens sechs Nachkommastellen",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Wareneingang erfassen",
-  "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
+  "purchaseOrderReceiveAccepted": "{accepted} angenommen",
+  "purchaseOrderReceiveArrived": "Angekommen",
+  "purchaseOrderReceiveDifferent": "Etwas ist anders",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
-  "purchaseOrderReceiveRejected": "{description}: abgelehnt",
-  "purchaseOrderReceiveRejectedIn": "{description}: abgelehnt, in {unit}",
+  "purchaseOrderReceiveOrdered": "{ordered} bestellt, {left} noch offen",
+  "purchaseOrderReceiveRejected": "Abgelehnt",
+  "purchaseOrderReceiveRejectedTooMany": "Mehr abgelehnt als angekommen",
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
+  "purchaseOrderReceiveSubmit": "Lieferung erfassen",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
   "purchaseOrderReceiveTooMany": "Mehr als von dieser Position noch aussteht",
+  "purchaseOrderReceiveUsual": "Alles kam wie bestellt an",
   "purchaseOrderReceivedOn": "Angekommen am",
   "purchaseOrderRecipientFromContact": "Bevorzugter Einkaufskontakt: {name}",
   "@purchaseOrderRecipientFromContact": {
@@ -20463,11 +20543,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.",
+  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "Es wurde nicht erfasst. Eine andere Person als die einreichende muss entscheiden, und die Rechnung muss noch auf Genehmigung warten.",
+  "purchasesDecisionRefused": "Es wurde nichts gespeichert. Die Rechnung hat sich inzwischen geändert, oder eine andere Person muss entscheiden.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -21435,6 +21515,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
+  "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
   "refusalExpenseCategory": "Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -21479,7 +21561,6 @@
   },
   "refusalPayableHeld": "Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.",
   "refusalPayableRelease": "Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.",
-  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.",
   "refusalPaymentTermProfile": "Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -24728,6 +24809,26 @@
   "sessionJoinModeFollows": "Wie in der Leistung eingestellt ({mode})",
   "sessionJoinModeSaved": "Art der Teilnahme: {mode}",
   "sessionJoinModeSession": "Art der Teilnahme an dieser Einheit",
+  "sessionMyRoomsGone": "Diese Reservierung ist nicht mehr da: Sie wurde storniert oder in eine andere Woche verschoben.",
+  "@sessionMyRoomsGone": {
+    "description": "the reservation a notice leads to is not there any more"
+  },
+  "sessionMyRoomsNone": "Sie haben diese Woche keinen Raum.",
+  "@sessionMyRoomsNone": {
+    "description": "its reader holds no room in the week shown"
+  },
+  "sessionMyRoomsTitle": "Meine Räume",
+  "@sessionMyRoomsTitle": {
+    "description": "the page of the rooms its reader holds"
+  },
+  "sessionMyRoomsWeekAfter": "Woche danach",
+  "@sessionMyRoomsWeekAfter": {
+    "description": "button: the week after"
+  },
+  "sessionMyRoomsWeekBefore": "Woche davor",
+  "@sessionMyRoomsWeekBefore": {
+    "description": "button: the week before"
+  },
   "sessionNameRequired": "Geben Sie einen Namen ein.",
   "sessionNoteEdit": "Notiz bearbeiten",
   "sessionNoteField": "Notiz",
@@ -24867,10 +24968,46 @@
   "sessionRoomAdd": "Raum hinzufügen",
   "sessionRoomCancelAction": "Reservierung stornieren",
   "sessionRoomCancelBody": "{room}, {when}. Der Raum ist dann wieder für alle frei.",
+  "sessionRoomCancelCosts": "Für eine kostenlose Stornierung ist es zu spät. Eine Stornierung kostet jetzt {amount}.",
+  "@sessionRoomCancelCosts": {
+    "description": "what cancelling a hired room now costs; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomCancelForThem": "Die Fachkraft zahlt nichts, wenn der Betrieb storniert.",
+  "@sessionRoomCancelForThem": {
+    "description": "the business cancels the room of a practitioner, who then owes nothing"
+  },
+  "sessionRoomCancelFree": "Eine Stornierung kostet jetzt nichts.",
+  "@sessionRoomCancelFree": {
+    "description": "cancelling a hired room costs nothing now"
+  },
+  "sessionRoomCancelFreeBusiness": "Die Stornierung kostet nichts, weil der Betrieb diese Zeit festgelegt hat.",
+  "@sessionRoomCancelFreeBusiness": {
+    "description": "cancelling costs nothing since the business reserved or moved the room"
+  },
   "sessionRoomCancelKeep": "Behalten",
   "sessionRoomCancelLost": "Es kam keine Antwort. Stornieren Sie noch einmal: Nichts wird doppelt storniert.",
   "sessionRoomCancelTitle": "Diese Reservierung stornieren?",
   "sessionRoomCancelled": "Die Reservierung ist storniert. Der Raum ist wieder frei.",
+  "sessionRoomCancelledLate": "Die Reservierung ist storniert. Für die späte Stornierung wird ein Anteil des Preises berechnet.",
+  "@sessionRoomCancelledLate": {
+    "description": "a hired room was cancelled too late to be free"
+  },
+  "sessionRoomCancelledLateAmount": "Die Reservierung ist storniert. Für die späte Stornierung werden {amount} berechnet.",
+  "@sessionRoomCancelledLateAmount": {
+    "description": "a hired room was cancelled too late to be free: what is charged; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
   "sessionRoomCancelledLeft": "{count, plural, one{Die Reservierung ist storniert. {count} darin geplante Einheit bleibt im Stundenplan.} other{Die Reservierung ist storniert. {count} darin geplante Einheiten bleiben im Stundenplan.}}",
   "sessionRoomCapacity": "Kapazität",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} Person} other{{capacity} Personen}}",
@@ -24882,16 +25019,196 @@
   "sessionRoomClashesTitle": "{count, plural, one{1 Buchung trifft seine Kurse oder Reservierungen} other{{count} Buchungen treffen seine Kurse oder Reservierungen}}",
   "sessionRoomCopyHeld": "{count, plural, one{{count} Kurs wurde nicht kopiert: Sein Raum ist dann reserviert.} other{{count} Kurse wurden nicht kopiert: Ihr Raum ist dann reserviert.}}",
   "sessionRoomEdit": "Raum bearbeiten",
+  "sessionRoomHireChanged": "Der Preis hat sich geändert, seit Sie ihn gelesen haben. Sehen Sie sich den neuen an und bestätigen Sie dann noch einmal.",
+  "@sessionRoomHireChanged": {
+    "description": "the price of a room changed between reading it and confirming"
+  },
+  "sessionRoomHireCharged": "Berechnet: {amount}",
+  "@sessionRoomHireCharged": {
+    "description": "what is charged for a room hired; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireChargedLate": "Für die späte Stornierung berechnet: {amount}",
+  "@sessionRoomHireChargedLate": {
+    "description": "what is charged for cancelling a room too late; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireCustomerChoose": "Kunden wählen",
+  "@sessionRoomHireCustomerChoose": {
+    "description": "button: choose the customer a practitioner’s room hire is invoiced to"
+  },
+  "sessionRoomHireCustomerGone": "Der gewählte Kunde steht nicht mehr in der Liste. Wählen Sie einen anderen.",
+  "@sessionRoomHireCustomerGone": {
+    "description": "the customer chosen for a practitioner’s room hire is no longer on the list"
+  },
+  "sessionRoomHireCustomerNobody": "Niemand",
+  "@sessionRoomHireCustomerNobody": {
+    "description": "choice: room hire is invoiced to nobody"
+  },
+  "sessionRoomHireCustomerNone": "Noch kein Kunde: Diese Fachkraft kann keinen Raum für eigene Kunden reservieren.",
+  "@sessionRoomHireCustomerNone": {
+    "description": "no customer is chosen for a practitioner’s room hire"
+  },
+  "sessionRoomHireCustomerTitle": "Raummiete geht an",
+  "@sessionRoomHireCustomerTitle": {
+    "description": "the customer a practitioner’s room hire is invoiced to"
+  },
+  "sessionRoomHireCustomerWhy": "Die Räume, die diese Fachkraft für eigene Kunden mietet, stehen auf den Rechnungen dieses Kunden.",
+  "@sessionRoomHireCustomerWhy": {
+    "description": "why a customer is chosen for a practitioner"
+  },
+  "sessionRoomHireEarlier": "Vor dem Verschieben: {amount}",
+  "@sessionRoomHireEarlier": {
+    "description": "the price of a room before its reservation was moved; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireFreeUntil": "Stornieren ist kostenlos bis {when}. Danach kostet es {percent} des Preises.",
+  "@sessionRoomHireFreeUntil": {
+    "description": "until when a room is cancelled for nothing, and what is owed after that",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "the day and time, already formatted"
+      },
+      "percent": {
+        "type": "String",
+        "description": "the share in percent, already formatted with its sign"
+      }
+    }
+  },
+  "sessionRoomHireFreeUntilStart": "Stornieren ist kostenlos, bis die Reservierung beginnt.",
+  "@sessionRoomHireFreeUntilStart": {
+    "description": "a room is cancelled for nothing until its reservation starts"
+  },
+  "sessionRoomHireHidden": "Es gilt ein Preis. Ihn lesen die Fachkraft und wer die Finanzen sehen darf.",
+  "@sessionRoomHireHidden": {
+    "description": "a price applies to a room, and its reader may not read which"
+  },
+  "sessionRoomHireHow": "{units} × {price} ({unit})",
+  "@sessionRoomHireHow": {
+    "description": "how the price of a room came about: how many units at which price",
+    "placeholders": {
+      "units": {
+        "type": "String",
+        "description": "how many units, already formatted"
+      },
+      "price": {
+        "type": "String",
+        "description": "the price of one unit, already formatted"
+      },
+      "unit": {
+        "type": "String",
+        "description": "the name of the unit, such as hour or half day"
+      }
+    }
+  },
+  "sessionRoomHireHowWhole": "Ein Preis für die ganze Zeit",
+  "@sessionRoomHireHowWhole": {
+    "description": "the price of a room is one price, whatever the length"
+  },
+  "sessionRoomHireInvoice": "Auf Rechnung {number}",
+  "@sessionRoomHireInvoice": {
+    "description": "the invoice a hired room is on; number is the reference of the invoice",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the invoice"
+      }
+    }
+  },
+  "sessionRoomHireInvoiceHeld": "Die Rechnung wartet: Es fehlt etwas, das der Betrieb ergänzen muss.",
+  "@sessionRoomHireInvoiceHeld": {
+    "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireLateNow": "Für eine kostenlose Stornierung ist es zu spät: Stornieren kostet {percent} des Preises.",
+  "@sessionRoomHireLateNow": {
+    "description": "the moment to cancel a room for nothing has passed; what cancelling it costs now",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "description": "the share in percent, already formatted with its sign"
+      }
+    }
+  },
+  "sessionRoomHireNotInvoiced": "Noch nicht in Rechnung gestellt",
+  "@sessionRoomHireNotInvoiced": {
+    "description": "a hired room is charged and on no invoice yet"
+  },
+  "sessionRoomHireNothing": "Diese Reservierung kostet nichts.",
+  "@sessionRoomHireNothing": {
+    "description": "a room reserved for a practitioner’s own work costs nothing"
+  },
+  "sessionRoomHirePrice": "Preis: {amount}",
+  "@sessionRoomHirePrice": {
+    "description": "what a room reserved for a practitioner’s own work costs; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, already formatted"
+      }
+    }
+  },
+  "sessionRoomHireRates": "Mietpreise",
+  "@sessionRoomHireRates": {
+    "description": "opens the prices of a room practitioners hire"
+  },
+  "sessionRoomHireUnread": "Der Preis ist noch nicht bekannt, deshalb wurde nichts gesendet.",
+  "@sessionRoomHireUnread": {
+    "description": "a room is not reserved while its price is not known"
+  },
   "sessionRoomHoldTaken": "Belegt",
   "sessionRoomHoldWaits": "Wartet auf eine Freigabe",
   "sessionRoomHoldsMine": "Meine Räume diese Woche",
   "sessionRoomHoldsTitle": "Reservierte Räume",
   "sessionRoomKind": "Raumart",
   "sessionRoomKindHint": "Wird mit der Raumart einer Leistung verglichen; leer für jede.",
+  "sessionRoomMadeByBusiness": "Vom Betrieb reserviert",
+  "@sessionRoomMadeByBusiness": {
+    "description": "a room was reserved for a practitioner by the business"
+  },
+  "sessionRoomMadeByFor": "Vom Betrieb reserviert: {name}",
+  "@sessionRoomMadeByFor": {
+    "description": "a room was reserved for a practitioner by the business, and by whom",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "the person who reserved it"
+      }
+    }
+  },
   "sessionRoomMoveAction": "Reservierung verschieben",
   "sessionRoomMoveSubmit": "Verschieben",
   "sessionRoomMoveWaits": "Diese Reservierung wartet auf eine Freigabe. Wenn Sie sie verschieben, entscheidet jemand anderes als Sie darüber.",
   "sessionRoomMoved": "Die Reservierung ist verschoben: {when}.",
+  "sessionRoomMovedByBusiness": "Vom Betrieb verschoben",
+  "@sessionRoomMovedByBusiness": {
+    "description": "the reservation of a practitioner was moved by the business"
+  },
+  "sessionRoomMovedByFor": "Vom Betrieb verschoben: {name}",
+  "@sessionRoomMovedByFor": {
+    "description": "the reservation of a practitioner was moved by the business, and by whom",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "the person who moved it"
+      }
+    }
+  },
   "sessionRoomMovedWaits": "Die Reservierung ist verschoben: {when}. Jetzt entscheidet jemand anderes darüber.",
   "sessionRoomNameTaken": "Ein anderer genutzter Raum trägt schon diesen Namen.",
   "sessionRoomNeeded": "Wählen Sie einen freien Raum.",
@@ -25412,7 +25729,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Lieferantenrechnungen unter diesem Betrag darf die Person freigeben, die sie erfasst oder gesendet hat, wenn sie Ausgaben freigeben darf. 0 behält die Regel bei, dass jede Rechnung eine andere Person freigibt. Ablehnen erfordert immer eine andere Person.",
+  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -25790,7 +26107,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Rechnungen, die eine Person freigeben darf, unter (Währungseinheiten)",
+  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -27044,6 +27361,7 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -28038,10 +28356,11 @@
   "stockFirstRunPlace": "Ersten Ort hinzufügen",
   "stockFirstRunTitle": "Ihr Lager ist leer",
   "stockGoodsMore": "Mehr anzeigen",
-  "stockGoodsNone": "Es ist keine Ware damit verknüpft (nichts erfasst heißt nicht „keine“).",
+  "stockGoodsNone": "Dazu ist keine eingelagerte Ware erfasst.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Eingelagerte Ware",
   "stockGoodsUnavailable": "Die Ware wird Ihnen nicht angezeigt.",
+  "stockInStockAs": "{entered} ({stored} im Lager)",
   "stockItemAddButton": "Artikel hinzufügen",
   "stockItemAddIntro": "Oder führen Sie eine vorhandene Leistung im Lager: Wählen Sie eine, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung.",
   "stockItemAddNone": "Jede Leistung wird bereits im Lager geführt, oder es gibt noch keine. Legen Sie zuerst eine Leistung an und kommen Sie dann zurück.",
@@ -28233,6 +28552,7 @@
   "stockMovementTitle": "Bewegung",
   "stockMovementsEmpty": "Noch keine Bewegungen.",
   "stockNoLot": "Ohne Charge",
+  "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28318,21 +28638,33 @@
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayAlso": "Auch ins Lager einlagern",
+  "stockPutAwayAlso": "Ware ins Lager legen",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayCheck": "Prüfen",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   },
-  "stockPutAwayCost": "Kosten dieser Waren",
+  "stockPutAwayCost": "Was die Ware kostet, ohne MwSt.",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostEntered": "Eine Gesamtsumme, die ich eingebe",
   "@stockPutAwayCostEntered": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayCostForeign": "Die Bestellung lautet auf {orderCurrency}: Geben Sie den Gesamtbetrag in {currency} ein.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayCostOrder": "Der Bestellpreis",
   "@stockPutAwayCostOrder": {
@@ -28354,6 +28686,10 @@
   "stockPutAwayCostUnknown": "Unbekannt",
   "@stockPutAwayCostUnknown": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayDifferent": "Anderer Platz, andere Charge oder Kosten",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
   },
   "stockPutAwayDone": "Eingelagert.",
   "@stockPutAwayDone": {
@@ -28384,6 +28720,10 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOwnPlaces": "Jeder Artikel an seinen eigenen Platz",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
+  },
   "stockPutAwayPieceProblem": "Stück {piece}: {problem}",
   "stockPutAwayPlace": "Lagerort",
   "@stockPutAwayPlace": {
@@ -28413,10 +28753,7 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Rest einlagern",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
+  "stockPutAwayRemainingOf": "Rest vom {day} einlagern",
   "stockPutAwayTagAllRead": "{needed, plural, one{Das {needed} Stück dieser Zeile hat schon einen Tag.} other{Alle {needed} Stücke dieser Zeile haben schon einen Tag.}}",
   "stockPutAwayTagField": "Tag des nächsten Stücks",
   "stockPutAwayTagRemove": "Tag {code} entfernen",
@@ -28432,9 +28769,28 @@
       }
     }
   },
+  "stockPutAwayUsual": "Alles kam wie bestellt an · {where, select, one{nach {place}} own{jeder Artikel an seinen eigenen Platz} other{Platz wählen}} · {cost, select, order{zum Preis der Bestellung} other{Kosten nicht bekannt}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "stockPutAwayVariant": "Variante",
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayWholePlace": "Platz für die ganze Lieferung",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
   },
   "stockQuantityPieces": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
   "stockQuantityWithUnit": "{quantity} {unit}",

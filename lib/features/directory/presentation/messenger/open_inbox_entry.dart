@@ -29,24 +29,34 @@ Future<void> openInboxEntry(
     // thread — names, quotes, references to reservations, spaces and
     // documents — so it works from the Me messenger exactly as it did in
     // the workspace. The workspace is selected for the time the thread is
-    // open and the previous one restored after.
+    // open and the previous one restored after; the saved default stays.
+    final account = ref.read(currentAccountIdProvider);
     final previous = await ref.read(activeWorkspaceIdProvider.future);
     // A workspace of a connected installation comes back on it (#2556).
     final host = ref.read(selectedWorkspaceHostProvider);
     final previousHost =
         host != null && host.workspaceId == previous ? host.source : null;
+    // Kept in hand: the page that opened the thread may be gone when it closes.
+    final active = ref.read(activeWorkspaceIdProvider.notifier);
+    void giveBack() {
+      if (previous == null ||
+          (previousHost == null && previous == entry.workspaceId)) {
+        return;
+      }
+      active.giveBack(previous, account: account, source: previousHost);
+    }
+
     if (entry.workspaceId != current || previousHost != null) {
-      await ref.read(activeWorkspaceIdProvider.notifier).select(entry.workspaceId!);
+      active.activate(entry.workspaceId!);
       await ref.read(currentWorkspaceProvider.future);
     }
-    if (!context.mounted) return;
-    await showConversationThread(context, ref, conversationId: entry.contextId);
-    final active = ref.read(activeWorkspaceIdProvider.notifier);
-    if (previousHost != null) {
-      active.activateConnected(previous!, previousHost);
-    } else if (previous != null && previous != entry.workspaceId) {
-      await active.select(previous);
+    if (!context.mounted) return giveBack();
+    try {
+      await showConversationThread(context, ref, conversationId: entry.contextId);
+    } finally {
+      giveBack();
     }
+    if (!context.mounted) return;
   } else {
     final l10n = context.l10n;
     final servers = ref.read(serverLabelsProvider).value ?? const {};

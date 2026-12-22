@@ -21,6 +21,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.billingPartyLinkRequested:
         l10n.eventTypeBillingPartyLinkRequested,
     EventType.supplierPartyLink: l10n.eventTypeSupplierPartyLink,
+    EventType.soleDecision: l10n.eventTypeSoleDecision,
     EventType.memberRolesLeft: l10n.eventTypeMemberRolesLeft,
     EventType.sessionBooked: l10n.eventTypeSessionBooked,
     EventType.sessionReminder: l10n.eventTypeSessionReminder,
@@ -33,6 +34,8 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.sessionPassEnding: l10n.eventTypeSessionPassEnding,
     EventType.sessionRequestAccepted: l10n.eventTypeSessionRequestAccepted,
     EventType.sessionRequestDeclined: l10n.eventTypeSessionRequestDeclined,
+    EventType.sessionRoomReserved: l10n.eventSessionRoomReserved,
+    EventType.sessionRoomMoved: l10n.eventSessionRoomMoved,
     EventType.sessionJoinRequest: l10n.eventTypeSessionJoinRequest,
     EventType.partyLinkRequested: l10n.eventTypePartyLinkRequested,
     EventType.paymentInstructionsChange:

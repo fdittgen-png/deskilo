@@ -20,13 +20,12 @@ import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/space_rental.dart';
 import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/providers/space_rental_providers.dart';
-import '../../features/plan/providers/floor_plan_providers.dart';
-import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'business_rental.dart';
 import 'rate_card_access.dart';
 import 'rate_card_task.dart';
+import 'rentable_places.dart';
 
 /// The query of the page's address that opens it on renting out rather than on its prices (#4994).
 const _modeKey = 'mode';
@@ -37,72 +36,6 @@ final String _rentPath = Uri(path: Routes.spaceRental, queryParameters: {_modeKe
 
 /// Whether [uri] opens the page on renting out.
 bool spaceRentalRentsOut(Uri uri) => uri.queryParameters[_modeKey] == _rentMode;
-
-/// What a rate card is for: the place, its name, where it sits, and the place it may take its prices from.
-typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
-
-/// The rooms practitioners hire, and the practitioners who may have a price of their own.
-typedef _HiredRooms = ({List<RentablePlace> rooms, List<({String id, String name})> practitioners});
-
-const _HiredRooms _noRooms = (rooms: [], practitioners: []);
-
-/// The studio's rooms in use, for whoever prices them (the server asks the same: the services and the finances); none while
-/// rooms are not hired out.
-final _hiredRoomsProvider = FutureProvider.autoDispose.family<_HiredRooms, String>((ref, workspaceId) async {
-  if (!pricesHiredRooms(ref.watch(enabledFeaturesSyncProvider).contains, ref.watch(myPermissionsProvider))) return _noRooms;
-  final rooms = await ref.watch(sessionRoomsProvider(workspaceId).future);
-  final practitioners = await ref.watch(sessionPractitionersProvider(workspaceId).future);
-  final places = {for (final p in await ref.watch(_rentablePlacesProvider.future)) p.place.id: p};
-  return (
-    rooms: [
-      for (final r in rooms)
-        if (!r.retired)
-          (
-            place: (kind: RentalPlaceKind.sessionRoom, id: r.id),
-            name: r.name,
-            path: r.name,
-            parent: switch (places[r.place?.id]) {
-              final at? => (place: at.place, name: at.path),
-              null => null,
-            },
-          ),
-    ],
-    practitioners: [
-      for (final p in practitioners)
-        if (!p.retired) (id: p.id, name: p.displayName),
-    ],
-  );
-});
-
-/// Every level of the business, its offices, their tables and their seats, in the plan's order.
-final _rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
-  final levels = await ref.watch(levelsProvider.future);
-  final out = <RentablePlace>[];
-  for (final level in levels) {
-    final plan = await ref.watch(floorPlanProvider(level.id).future);
-    final levelPlace = (kind: RentalPlaceKind.level, id: level.id);
-    out.add((place: levelPlace, name: level.name, path: level.name, parent: null));
-    for (final office in plan.offices) {
-      final officePlace = (kind: RentalPlaceKind.office, id: office.id);
-      final officePath = '${level.name} › ${office.name}';
-      out.add((place: officePlace, name: office.name, path: officePath, parent: (place: levelPlace, name: level.name)));
-      for (final desk in plan.desksOf(office.id)) {
-        final deskPlace = (kind: RentalPlaceKind.desk, id: desk.id);
-        final deskPath = '$officePath › ${desk.name}';
-        out.add((place: deskPlace, name: desk.name, path: deskPath, parent: (place: officePlace, name: office.name)));
-        for (final seat in plan.seatsOf(desk.id)) {
-          out.add((
-            place: (kind: RentalPlaceKind.seat, id: seat.id),
-            name: seat.name,
-            path: '$deskPath › ${seat.name}',
-            parent: (place: deskPlace, name: desk.name),
-          ));
-        }
-      }
-    }
-  }
-  return out;
-});
 
 /// The page of the rate cards, or of renting a place out.
 class SpaceRentalScreen extends ConsumerWidget {
@@ -134,8 +67,8 @@ class SpaceRentalScreen extends ConsumerWidget {
       body: Padding(
         padding: AppSpacing.gutterAll,
         child: AsyncReadBody<List<RentablePlace>>(
-          value: ref.watch(_rentablePlacesProvider),
-          onRetry: () => ref.invalidate(_rentablePlacesProvider),
+          value: ref.watch(rentablePlacesProvider),
+          onRetry: () => ref.invalidate(rentablePlacesProvider),
           retryKey: const ValueKey('space-rental-retry'),
           data: (places) => rent
               ? BusinessRental(key: ValueKey(workspace?.id), places: places)
@@ -164,12 +97,12 @@ class _RateCards extends ConsumerWidget {
     return AsyncReadBody<List<PriceRuleLine>>(
       value: ref.watch(spaceRentalLinesProvider(workspaceId)),
       onRetry: () => ref.invalidate(spaceRentalLinesProvider(workspaceId)),
-      data: (all) => AsyncReadBody<_HiredRooms>(
-        value: ref.watch(_hiredRoomsProvider(workspaceId)),
-        onRetry: () => ref.invalidate(_hiredRoomsProvider(workspaceId)),
+      data: (all) => AsyncReadBody<HiredRooms>(
+        value: ref.watch(hiredRoomsProvider(workspaceId)),
+        onRetry: () => ref.invalidate(hiredRoomsProvider(workspaceId)),
         data: (hired) {
           String pricesOf(RentablePlace p) => _pricesText(l10n, money, p, all, fallbacks, hired.practitioners);
-          void open(RentablePlace p) => unawaited(_card(p, all, fallbacks, hired.practitioners).open(context));
+          void open(RentablePlace p) => unawaited(rateCardOf(p, all, fallbacks, hired.practitioners, workspaceId: workspaceId, currency: currency).open(context));
           return RecordsTable<RentablePlace>(
             tableId: 'space-rental',
             rows: [...places, ...hired.rooms],
@@ -206,20 +139,6 @@ class _RateCards extends ConsumerWidget {
       ),
     );
   }
-
-  /// The task that edits the card of [p].
-  RateCardTask _card(RentablePlace p, List<PriceRuleLine> all, Set<String> fallbacks, List<({String id, String name})> people) =>
-      RateCardTask(
-        workspaceId: workspaceId,
-        currency: currency,
-        place: p,
-        lines: [
-          for (final l in all)
-            if (l.place.id == p.place.id) l,
-        ],
-        fallback: fallbacks.contains(p.place.id),
-        practitioners: p.place.kind == RentalPlaceKind.sessionRoom ? people : const [],
-      );
 }
 
 /// Where [p] is; a room of the studio says that it is one, since it may carry the name of the place it is.

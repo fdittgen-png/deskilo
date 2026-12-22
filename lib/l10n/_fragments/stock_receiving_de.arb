@@ -1,8 +1,8 @@
 {
   "@@locale": "de",
-  "stockPutAwayAlso": "Auch ins Lager einlagern",
+  "stockPutAwayAlso": "Ware ins Lager legen",
   "@stockPutAwayAlso": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Switch in the delivery form: the goods of the delivery go into stock with it"
   },
   "stockPutAwayTitle": "{order} einlagern",
   "@stockPutAwayTitle": {
@@ -15,10 +15,6 @@
   },
   "stockPutAwayAction": "Einlagern",
   "@stockPutAwayAction": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
-  "stockPutAwayRemaining": "Rest einlagern",
-  "@stockPutAwayRemaining": {
     "description": "#4171 receiving into stock: a label or message"
   },
   "stockPutAwayQuantity": "Einzulagernde Menge ({unit})",
@@ -46,9 +42,9 @@
   "@stockPutAwayExpiry": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayCost": "Kosten dieser Waren",
+  "stockPutAwayCost": "Was die Ware kostet, ohne MwSt.",
   "@stockPutAwayCost": {
-    "description": "#4171 receiving into stock: a label or message"
+    "description": "Heading above the choice of the cost of a line that is put into stock"
   },
   "stockPutAwayCostUnknown": "Unbekannt",
   "@stockPutAwayCostUnknown": {
@@ -178,5 +174,44 @@
   "stockPutAwayCheck": "Prüfen",
   "@stockPutAwayCheck": {
     "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
+  "stockPutAwayCostForeign": "Die Bestellung lautet auf {orderCurrency}: Geben Sie den Gesamtbetrag in {currency} ein.",
+  "@stockPutAwayCostForeign": {
+    "description": "Both are currency codes: the one of the order, then the one of the business",
+    "placeholders": {
+      "orderCurrency": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPutAwayUsual": "Alles kam wie bestellt an · {where, select, one{nach {place}} own{jeder Artikel an seinen eigenen Platz} other{Platz wählen}} · {cost, select, order{zum Preis der Bestellung} other{Kosten nicht bekannt}}",
+  "@stockPutAwayUsual": {
+    "description": "What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPutAwayDifferent": "Anderer Platz, andere Charge oder Kosten",
+  "@stockPutAwayDifferent": {
+    "description": "Button that opens the fields of one delivery line"
+  },
+  "stockPutAwayWholePlace": "Platz für die ganze Lieferung",
+  "@stockPutAwayWholePlace": {
+    "description": "Field: the place every line of the delivery goes to"
+  },
+  "stockPutAwayOwnPlaces": "Jeder Artikel an seinen eigenen Platz",
+  "@stockPutAwayOwnPlaces": {
+    "description": "Hint of the place field when the lines go to different places"
   }
 }

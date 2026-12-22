@@ -41,6 +41,7 @@ void main() {
         overrides: [
           purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
           purchaseRepositoryProvider.overrideWithValue(demo.purchases),
+          purchaseDecisionReadsProvider.overrideWithValue(demo.purchases),
           purchaseApprovalReadsProvider.overrideWithValue(
             FakePurchaseApprovalReads(demo.purchases),
           ),

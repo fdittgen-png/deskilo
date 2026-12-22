@@ -86,6 +86,7 @@ class MatchBill {
     this.approved = false,
     this.pending = false,
     this.credit = false,
+    this.withdrawn = false,
   });
 
   /// A `purchase_documents` row with its `purchase_lines`.
@@ -98,6 +99,7 @@ class MatchBill {
       approved: state == 'approved',
       pending: state == 'pending',
       credit: r.stringOr('kind') == 'credit_note',
+      withdrawn: const {'cancelled', 'rejected'}.contains(state),
       lines: r.objects('purchase_lines', MatchBillLine.fromJson),
     );
   }
@@ -112,6 +114,9 @@ class MatchBill {
 
   /// A supplier credit note: what it credits is taken off what was billed.
   final bool credit;
+
+  /// Cancelled or refused: it charges the order nothing, so the supplier's bill is still to be recorded.
+  final bool withdrawn;
 }
 
 /// An order, its deliveries and every bill charging it: what the comparison of one of them reads.
@@ -121,6 +126,9 @@ class OrderBills {
   final PurchaseOrder order;
   final List<PurchaseOrderReceipt> receipts;
   final List<MatchBill> bills;
+
+  /// Whether a bill of the supplier names the order; a credit note and a bill that was withdrawn are none.
+  bool get billed => bills.any((b) => !b.credit && !b.withdrawn);
 }
 
 ExactQuantity _max0(ExactQuantity q) => q.isNegative ? ExactQuantity.zero : q;

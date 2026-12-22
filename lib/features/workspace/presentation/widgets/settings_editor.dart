@@ -15,10 +15,8 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/setting_place.dart';
@@ -30,9 +28,9 @@ import '../../providers/settings_providers.dart';
 import '../screens/roles_screen_labels.dart';
 import '../setting_value_text.dart';
 import '../settings_labels.dart';
+import 'setting_edit_sheet.dart';
 import 'setting_place_sheet.dart';
 import 'setting_service_sheet.dart';
-import 'setting_value_field.dart';
 
 /// The settings of [scope] (and [group], when given). [workspaceId] is null
 /// for the platform's own values; [canEdit] is whether the signed-in person
@@ -280,11 +278,9 @@ class _SettingTile extends ConsumerWidget {
   }
 
   Future<void> _edit(BuildContext context, WidgetRef ref, Object current) async {
-    final l10n = context.l10n;
-    final commands = ref.read(settingsCommandsProvider);
-    final fields = FormControllers({'value': '$current', 'note': ''});
     final d = definition;
     if (d.key == settingKeyInvoiceSalePlace && workspaceId != null) {
+      final commands = ref.read(settingsCommandsProvider);
       final places = await ref.read(settingPlacesProvider(workspaceId!).future);
       if (!context.mounted) return;
       final picked = await showSettingPlaceSheet(context, commands, definition: d, workspaceId: workspaceId!, places: places, current: '$current');
@@ -294,52 +290,12 @@ class _SettingTile extends ConsumerWidget {
     if (d.key == settingKeyRoomHireService && workspaceId != null) {
       final services = await ref.read(settingServicesProvider(workspaceId!).future);
       if (!context.mounted) return;
+      final commands = ref.read(settingsCommandsProvider);
       final picked = await showSettingServiceSheet(context, commands, definition: d, workspaceId: workspaceId!, services: services, current: '$current');
       if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
       return;
     }
-    final saved = await showAppFormSheet(
-      context,
-      AppFormSheet(
-        title: settingLabel(l10n, d.key),
-        submitLabel: l10n.commonSave,
-        submitKey: const ValueKey('setting-save'),
-        onDispose: fields.dispose,
-        validate: () {
-          final problem = commands.problemOf(d, fields.text('value'));
-          return {if (problem != null) 'value': settingProblemLabel(l10n, problem)};
-        },
-        onSubmit: () async {
-          try {
-            await commands.save(
-              workspaceId: workspaceId,
-              definition: d,
-              text: fields.text('value'),
-              note: fields.text('note'),
-            );
-            return null;
-          } on Object catch (e, st) {
-            TraceLogger.instance.error('settings', 'save ${d.key} failed',
-                error: e, stackTrace: st);
-            return l10n.settingCouldNotSave;
-          }
-        },
-        builder: (context, refresh) => [
-          settingValueField(l10n, d, fields, refresh, money: appFormatOf(context).money),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('setting-note'),
-            controller: fields['note'],
-            label: l10n.settingNoteField,
-          ),
-        ],
-      ),
-    );
-    if (saved) {
-      ref
-        ..invalidate(settingsSetProvider(workspaceId))
-        ..invalidate(currentSettingsProvider);
-    }
+    await SettingEditSheet.open(context, ref, definition: d, workspaceId: workspaceId, current: current);
   }
 }
 

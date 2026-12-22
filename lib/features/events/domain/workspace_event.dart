@@ -203,9 +203,19 @@ enum EventType {
   sessionRequestAccepted('session_request_accepted'),
   sessionRequestDeclined('session_request_declined'),
 
+  /// What a practitioner is told when the business reserves a room for them or moves their reservation, in their own
+  /// account only: the payload names the reservation, the room and its time, never a price. The entry leads to their own
+  /// rooms, where the reservation is opened. Nobody decides it.
+  sessionRoomReserved('session_room_reserved'),
+  sessionRoomMoved('session_room_moved'),
+
   /// The decision audit of a request to join a class: who accepted or declined it, or that it lapsed unanswered. Written
   /// decided; read by the person it is about, who decided and whoever books for anyone.
   sessionJoinRequest('session_join_request'),
+
+  /// The only person who could decide on a bill or a claim of their own did: what, for how much, on which document.
+  /// Written decided, for those who read the finances or decide the expenses.
+  soleDecision('sole_decision'),
 
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been

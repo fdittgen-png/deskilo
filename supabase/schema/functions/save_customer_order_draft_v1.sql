@@ -149,6 +149,10 @@ begin
       if v_rev.header #>> '{addresses,delivery,source}' = 'customer' then
         v_rev.header := v_rev.header || '{"addresses": {"delivery": {"source": "customer"}}}'::jsonb;
       end if;
+      -- and so is each line's
+      v_stored := (select jsonb_agg(case when e #>> '{delivery_address,source}' = 'customer'
+                                         then e || '{"delivery_address": {"source": "customer"}}'::jsonb else e end order by i)
+                     from jsonb_array_elements(v_stored) with ordinality t(e, i));
     end if;
     update public.customer_order_revisions set
       ordered_on = v_on, requested_on = p_requested_on,
@@ -167,7 +171,9 @@ begin
   perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
   -- priced only now: the currency the save sent may not be the one the draft is in, and a price is configured in the
   -- business's currency alone. A new order has no stored lines to compare with.
-  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, v_stored, v_on,
+  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines,
+                                          public.document_line_addresses_set(p_workspace_id, p_subject, p_lines, v_lines,
+                                                                             v_stored, v_rev.header), v_stored, v_on,
                                           v_rev.header ->> 'currency',
                                           coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id,
                                           (v_rev.header ->> 'discount_percent')::numeric, v_discount_was);
