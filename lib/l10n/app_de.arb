@@ -20246,11 +20246,9 @@
   "purchaseOrderCancel": "Bestellung stornieren",
   "purchaseOrderCancelReason": "Warum wird storniert?",
   "purchaseOrderColumnInStock": "Im Lager",
-  "purchaseOrderColumnItem": "Artikel",
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
   "purchaseOrderColumnReceived": "Erhalten",
-  "purchaseOrderColumnRejected": "Abgelehnt",
   "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
   "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
@@ -20262,7 +20260,6 @@
   "purchaseOrderItem": "Katalogartikel",
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
-  "purchaseOrderLineRejected": "{rejected} abgelehnt",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",
@@ -20334,7 +20331,6 @@
       }
     }
   },
-  "purchaseOrderRecordBill": "Lieferantenrechnung erfassen",
   "purchaseOrderRefused": "Die Bestellung wurde nicht geändert. Prüfen Sie die Angaben und versuchen Sie es erneut.",
   "purchaseOrderRemoveLine": "Position entfernen",
   "purchaseOrderSave": "Entwurf speichern",

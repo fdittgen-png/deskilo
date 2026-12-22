@@ -18,10 +18,12 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo/features/stock/presentation/order_goods.dart';
 import 'package:deskilo/features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -383,6 +385,15 @@ void main() {
         final w = await _world();
         await _openWith(tester, w, size, _InBoxes(w));
         expect(_inStock(1, '2 box (12 kg)'), findsOneWidget);
+      });
+
+      testWidgets('the movement chosen among several is the one that opens', (tester) async {
+        final w = await _world();
+        await _open(tester, w, size, _buyer);
+        final chosen = chooseGoodsMovement(tester.element(find.byType(PurchaseOrderRecord)), {'m-1': '12 kg', 'm-2': '8 kg'});
+        await _settle(tester);
+        await _tap(tester, 'purchase-order-goods-m-2');
+        expect(await chosen, 'm-2');
       });
 
       testWidgets('two deliveries still to put away name their day each; goods put away in two goes let the reader choose the movement', (tester) async {

@@ -36935,9 +36935,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderColumnInStock => 'A magazzino';
 
   @override
-  String get purchaseOrderColumnItem => 'Articolo';
-
-  @override
   String get purchaseOrderColumnOrdered => 'Ordinato';
 
   @override
@@ -36945,9 +36942,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnReceived => 'Ricevuto';
-
-  @override
-  String get purchaseOrderColumnRejected => 'Rifiutato';
 
   @override
   String get purchaseOrderColumnTotal => 'Totale senza IVA';
@@ -37004,11 +36998,6 @@ class AppLocalizationsIt extends AppLocalizations {
     String ordered,
   ) {
     return '$description: $received di $ordered ricevuti';
-  }
-
-  @override
-  String purchaseOrderLineRejected(String rejected) {
-    return '$rejected respinti';
   }
 
   @override
@@ -37152,9 +37141,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String purchaseOrderRecipientFromContact(String name) {
     return 'Contatto di acquisto preferito: $name';
   }
-
-  @override
-  String get purchaseOrderRecordBill => 'Registrare la fattura del fornitore';
 
   @override
   String get purchaseOrderRefused =>

@@ -49,7 +49,7 @@ class PurchaseOrderLines extends StatelessWidget {
       (label: l10n.purchaseOrderColumnOrdered, cell: (l) => quantity(l, l.ordered)),
       if (_delivers) ...[
         (label: l10n.purchaseOrderColumnReceived, cell: (l) => quantity(l, l.receivedQuantity)),
-        (label: l10n.purchaseOrderColumnRejected, cell: (l) => quantity(l, l.rejectedQuantity)),
+        (label: l10n.purchaseOrderReceiveRejected, cell: (l) => quantity(l, l.rejectedQuantity)),
         if (inStock case final goods?)
           (label: l10n.purchaseOrderColumnInStock, cell: (l) => goods[l.lineNo] ?? const Text(_none)),
       ],
@@ -97,7 +97,7 @@ class PurchaseOrderLines extends StatelessWidget {
       children: [
         TableRow(
           children: [
-            heading(context.l10n.purchaseOrderColumnItem, figure: false),
+            heading(context.l10n.expenseSupplyItem, figure: false),
             for (final c in columns) heading(c.label),
           ],
         ),

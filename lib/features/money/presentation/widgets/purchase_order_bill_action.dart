@@ -51,7 +51,7 @@ class PurchaseOrderBillAction extends ConsumerWidget {
       key: ValueKey('purchase-order-bill-${order.reference}'),
       onPressed: () => _record(context),
       icon: const Icon(Icons.receipt_long_outlined),
-      label: Text(context.l10n.purchaseOrderRecordBill),
+      label: Text(context.l10n.bankOutRecordBill),
     );
   }
 }

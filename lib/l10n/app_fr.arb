@@ -20246,11 +20246,9 @@
   "purchaseOrderCancel": "Annuler la commande",
   "purchaseOrderCancelReason": "Pourquoi l’annuler ?",
   "purchaseOrderColumnInStock": "En stock",
-  "purchaseOrderColumnItem": "Article",
   "purchaseOrderColumnOrdered": "Commandé",
   "purchaseOrderColumnPrice": "Prix hors TVA",
   "purchaseOrderColumnReceived": "Reçu",
-  "purchaseOrderColumnRejected": "Refusé",
   "purchaseOrderColumnTotal": "Total hors TVA",
   "purchaseOrderDescription": "Ce qui est commandé",
   "purchaseOrderDraftOf": "Brouillon du {day} · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
@@ -20262,7 +20260,6 @@
   "purchaseOrderItem": "Article du catalogue",
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
-  "purchaseOrderLineRejected": "{rejected} refusés",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
   "purchaseOrderMailKey": "Clé d’API Resend",
   "purchaseOrderMailKeyKept": "Une clé est enregistrée. Laissez vide pour la garder ; elle n’est plus jamais affichée.",
@@ -20334,7 +20331,6 @@
       }
     }
   },
-  "purchaseOrderRecordBill": "Saisir la facture du fournisseur",
   "purchaseOrderRefused": "La commande n’a pas été modifiée. Vérifiez les saisies et réessayez.",
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",

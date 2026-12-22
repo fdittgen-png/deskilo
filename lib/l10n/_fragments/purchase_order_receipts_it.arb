@@ -22,12 +22,9 @@
   "purchaseOrderDraftOf": "Bozza del {day} · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
   "purchaseOrderDraftUndated": "Bozza · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
   "purchaseOrderNoDay": "nessun giorno indicato",
-  "purchaseOrderColumnItem": "Articolo",
   "purchaseOrderColumnOrdered": "Ordinato",
   "purchaseOrderColumnReceived": "Ricevuto",
-  "purchaseOrderColumnRejected": "Rifiutato",
   "purchaseOrderColumnInStock": "A magazzino",
   "purchaseOrderColumnPrice": "Prezzo senza IVA",
-  "purchaseOrderColumnTotal": "Totale senza IVA",
-  "purchaseOrderRecordBill": "Registrare la fattura del fornitore"
+  "purchaseOrderColumnTotal": "Totale senza IVA"
 }

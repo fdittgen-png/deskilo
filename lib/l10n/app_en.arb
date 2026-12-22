@@ -48302,10 +48302,6 @@
   "@purchaseOrderColumnInStock": {
     "description": "Column of an order's lines: the quantity put away into stock"
   },
-  "purchaseOrderColumnItem": "Item",
-  "@purchaseOrderColumnItem": {
-    "description": "Column of an order's lines: what is ordered"
-  },
   "purchaseOrderColumnOrdered": "Ordered",
   "@purchaseOrderColumnOrdered": {
     "description": "Column of an order's lines: the quantity ordered"
@@ -48317,10 +48313,6 @@
   "purchaseOrderColumnReceived": "Received",
   "@purchaseOrderColumnReceived": {
     "description": "Column of an order's lines: the quantity accepted so far"
-  },
-  "purchaseOrderColumnRejected": "Rejected",
-  "@purchaseOrderColumnRejected": {
-    "description": "Column of an order's lines: the quantity rejected so far"
   },
   "purchaseOrderColumnTotal": "Total before VAT",
   "@purchaseOrderColumnTotal": {
@@ -48397,15 +48389,6 @@
         "type": "String"
       },
       "ordered": {
-        "type": "String"
-      }
-    }
-  },
-  "purchaseOrderLineRejected": "{rejected} rejected",
-  "@purchaseOrderLineRejected": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "rejected": {
         "type": "String"
       }
     }
@@ -48619,10 +48602,6 @@
         "type": "String"
       }
     }
-  },
-  "purchaseOrderRecordBill": "Record the supplier's bill",
-  "@purchaseOrderRecordBill": {
-    "description": "Button on an order whose goods were accepted and that no bill names yet"
   },
   "purchaseOrderRefused": "The order was not changed. Check the entries and try again.",
   "@purchaseOrderRefused": {

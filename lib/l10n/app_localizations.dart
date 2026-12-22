@@ -57393,12 +57393,6 @@ abstract class AppLocalizations {
   /// **'In stock'**
   String get purchaseOrderColumnInStock;
 
-  /// Column of an order's lines: what is ordered
-  ///
-  /// In en, this message translates to:
-  /// **'Item'**
-  String get purchaseOrderColumnItem;
-
   /// Column of an order's lines: the quantity ordered
   ///
   /// In en, this message translates to:
@@ -57416,12 +57410,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Received'**
   String get purchaseOrderColumnReceived;
-
-  /// Column of an order's lines: the quantity rejected so far
-  ///
-  /// In en, this message translates to:
-  /// **'Rejected'**
-  String get purchaseOrderColumnRejected;
 
   /// Column of an order's lines: the total of the line before VAT
   ///
@@ -57492,12 +57480,6 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
-
-  /// #4968 purchase controls
-  ///
-  /// In en, this message translates to:
-  /// **'{rejected} rejected'**
-  String purchaseOrderLineRejected(String rejected);
 
   /// #3307 purchase order e-mail
   ///
@@ -57730,12 +57712,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preferred purchasing contact: {name}'**
   String purchaseOrderRecipientFromContact(String name);
-
-  /// Button on an order whose goods were accepted and that no bill names yet
-  ///
-  /// In en, this message translates to:
-  /// **'Record the supplier\'s bill'**
-  String get purchaseOrderRecordBill;
 
   /// #3307 purchase orders
   ///

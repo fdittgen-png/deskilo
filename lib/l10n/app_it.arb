@@ -20246,11 +20246,9 @@
   "purchaseOrderCancel": "Annulla l’ordine",
   "purchaseOrderCancelReason": "Perché viene annullato?",
   "purchaseOrderColumnInStock": "A magazzino",
-  "purchaseOrderColumnItem": "Articolo",
   "purchaseOrderColumnOrdered": "Ordinato",
   "purchaseOrderColumnPrice": "Prezzo senza IVA",
   "purchaseOrderColumnReceived": "Ricevuto",
-  "purchaseOrderColumnRejected": "Rifiutato",
   "purchaseOrderColumnTotal": "Totale senza IVA",
   "purchaseOrderDescription": "Cosa si ordina",
   "purchaseOrderDraftOf": "Bozza del {day} · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
@@ -20262,7 +20260,6 @@
   "purchaseOrderItem": "Articolo del catalogo",
   "purchaseOrderLine": "Riga {n}",
   "purchaseOrderLineReceived": "{description}: {received} di {ordered} ricevuti",
-  "purchaseOrderLineRejected": "{rejected} respinti",
   "purchaseOrderMailInvalid": "Un indirizzo del mittente, un nome senza < > o virgolette e, al primo salvataggio, la chiave API",
   "purchaseOrderMailKey": "Chiave API di Resend",
   "purchaseOrderMailKeyKept": "Una chiave è salvata. Lascia vuoto per mantenerla; non viene più mostrata.",
@@ -20334,7 +20331,6 @@
       }
     }
   },
-  "purchaseOrderRecordBill": "Registrare la fattura del fornitore",
   "purchaseOrderRefused": "L’ordine non è stato modificato. Controlla i dati e riprova.",
   "purchaseOrderRemoveLine": "Rimuovi la riga",
   "purchaseOrderSave": "Salva la bozza",

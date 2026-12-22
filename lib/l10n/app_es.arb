@@ -20246,11 +20246,9 @@
   "purchaseOrderCancel": "Anular el pedido",
   "purchaseOrderCancelReason": "¿Por qué se anula?",
   "purchaseOrderColumnInStock": "En existencias",
-  "purchaseOrderColumnItem": "Artículo",
   "purchaseOrderColumnOrdered": "Pedido",
   "purchaseOrderColumnPrice": "Precio sin IVA",
   "purchaseOrderColumnReceived": "Recibido",
-  "purchaseOrderColumnRejected": "Rechazado",
   "purchaseOrderColumnTotal": "Total sin IVA",
   "purchaseOrderDescription": "Qué se pide",
   "purchaseOrderDraftOf": "Borrador del {day} · {lines, plural, one{{lines} línea} other{{lines} líneas}} · {total}",
@@ -20262,7 +20260,6 @@
   "purchaseOrderItem": "Artículo del catálogo",
   "purchaseOrderLine": "Línea {n}",
   "purchaseOrderLineReceived": "{description}: {received} de {ordered} recibidos",
-  "purchaseOrderLineRejected": "{rejected} rechazados",
   "purchaseOrderMailInvalid": "Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API",
   "purchaseOrderMailKey": "Clave de API de Resend",
   "purchaseOrderMailKeyKept": "Hay una clave guardada. Déjelo vacío para conservarla; nunca se vuelve a mostrar.",
@@ -20334,7 +20331,6 @@
       }
     }
   },
-  "purchaseOrderRecordBill": "Registrar la factura del proveedor",
   "purchaseOrderRefused": "El pedido no se modificó. Revise los datos e inténtelo de nuevo.",
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",

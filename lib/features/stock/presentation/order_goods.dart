@@ -107,6 +107,13 @@ List<Widget> _remaining(
   ];
 }
 
+/// Lets the reader choose one of [movements], each named by the quantity it put away; null when none was chosen.
+@visibleForTesting
+Future<String?> chooseGoodsMovement(BuildContext context, Map<String, String> movements) => showChoiceMenu<String>(context, [
+  for (final MapEntry(key: id, value: quantity) in movements.entries)
+    MenuChoice(key: ValueKey('purchase-order-goods-$id'), label: quantity, value: id),
+]);
+
 /// The [goods] of one line in stock, each unit they were put away in once. Pressed, it opens their movement, or lets the
 /// reader choose one when they were put away in several goes.
 class _GoodsInStock extends StatelessWidget {
@@ -135,10 +142,7 @@ class _GoodsInStock extends StatelessWidget {
   Future<void> _open(BuildContext context) async {
     final movement = goods.length == 1
         ? goods.single.movementId
-        : await showChoiceMenu<String>(context, [
-            for (final a in goods)
-              MenuChoice(key: ValueKey('purchase-order-goods-${a.movementId}'), label: _text(context, [a]), value: a.movementId),
-          ]);
+        : await chooseGoodsMovement(context, {for (final a in goods) a.movementId: _text(context, [a])});
     if (movement != null && context.mounted) unawaited(context.push(Routes.stockMovement(movement)));
   }
 

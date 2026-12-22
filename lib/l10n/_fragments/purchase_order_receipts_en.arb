@@ -152,10 +152,6 @@
   "@purchaseOrderNoDay": {
     "description": "Stands after Expected delivery when the order names no day"
   },
-  "purchaseOrderColumnItem": "Item",
-  "@purchaseOrderColumnItem": {
-    "description": "Column of an order's lines: what is ordered"
-  },
   "purchaseOrderColumnOrdered": "Ordered",
   "@purchaseOrderColumnOrdered": {
     "description": "Column of an order's lines: the quantity ordered"
@@ -163,10 +159,6 @@
   "purchaseOrderColumnReceived": "Received",
   "@purchaseOrderColumnReceived": {
     "description": "Column of an order's lines: the quantity accepted so far"
-  },
-  "purchaseOrderColumnRejected": "Rejected",
-  "@purchaseOrderColumnRejected": {
-    "description": "Column of an order's lines: the quantity rejected so far"
   },
   "purchaseOrderColumnInStock": "In stock",
   "@purchaseOrderColumnInStock": {
@@ -179,9 +171,5 @@
   "purchaseOrderColumnTotal": "Total before VAT",
   "@purchaseOrderColumnTotal": {
     "description": "Column of an order's lines: the total of the line before VAT"
-  },
-  "purchaseOrderRecordBill": "Record the supplier's bill",
-  "@purchaseOrderRecordBill": {
-    "description": "Button on an order whose goods were accepted and that no bill names yet"
   }
 }

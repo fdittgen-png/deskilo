@@ -22,12 +22,9 @@
   "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
   "purchaseOrderDraftUndated": "Entwurf · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
   "purchaseOrderNoDay": "kein Tag angegeben",
-  "purchaseOrderColumnItem": "Artikel",
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnReceived": "Erhalten",
-  "purchaseOrderColumnRejected": "Abgelehnt",
   "purchaseOrderColumnInStock": "Im Lager",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
-  "purchaseOrderColumnTotal": "Summe vor MwSt.",
-  "purchaseOrderRecordBill": "Lieferantenrechnung erfassen"
+  "purchaseOrderColumnTotal": "Summe vor MwSt."
 }
