@@ -45264,7 +45264,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSessionsRoomHireLateShare =>
-      'La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Quand vous annulez, rien n’est facturé.';
+      'La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Rien n’est facturé quand vous annulez, ni quand c’est vous qui avez réservé ou déplacé la salle en dernier pour lui.';
 
   @override
   String get settingHintSessionsRoomHireService =>

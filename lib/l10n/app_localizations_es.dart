@@ -45053,7 +45053,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintSessionsRoomHireLateShare =>
-      'La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. Si cancela usted, no se cobra nada.';
+      'La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. No se cobra nada si cancela usted, ni si fue usted quien reservó o movió la sala por última vez para él.';
 
   @override
   String get settingHintSessionsRoomHireService =>

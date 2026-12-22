@@ -25338,7 +25338,7 @@
   "settingHintSessionsRequestMessageMax": "Combien de caractères peut contenir le message envoyé avec une demande. 0 n’envoie aucun message.",
   "settingHintSessionsRequestWhenFull": "Ce que fait l’acceptation d’une demande quand le cours est complet : l’acceptation est refusée et la demande reste en attente, ou la personne passe en liste d’attente.",
   "settingHintSessionsRoomHireInvoicing": "Quand une salle louée est facturée : chaque réservation une fois terminée, ou tout un mois sur une seule facture après sa fin.",
-  "settingHintSessionsRoomHireLateShare": "La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Quand vous annulez, rien n’est facturé.",
+  "settingHintSessionsRoomHireLateShare": "La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Rien n’est facturé quand vous annulez, ni quand c’est vous qui avez réservé ou déplacé la salle en dernier pour lui.",
   "settingHintSessionsRoomHireService": "Le service de votre catalogue sous lequel une salle louée est facturée ; son taux de taxe s’applique. Sans lui, aucune salle ne peut être louée.",
   "settingHintSessionsRoomReserveAheadDays": "Combien de jours à l’avance un praticien peut réserver une salle. Une salle peut fixer sa propre règle.",
   "settingHintSessionsRoomReserveApproval": "Quelles réservations faites par des praticiens attendent votre approbation. La salle est gardée pendant l’attente. Une salle peut fixer sa propre règle.",

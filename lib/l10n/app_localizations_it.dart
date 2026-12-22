@@ -45139,7 +45139,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintSessionsRoomHireLateShare =>
-      'La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Se annulla lei, non si addebita nulla.';
+      'La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Non si addebita nulla se annulla lei, né se è stato lei a prenotare o a spostare per ultimo la sala per lui.';
 
   @override
   String get settingHintSessionsRoomHireService =>

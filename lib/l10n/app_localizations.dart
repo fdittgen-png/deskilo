@@ -70001,7 +70001,7 @@ abstract class AppLocalizations {
   /// hint of the setting sessions.room_hire_late_share
   ///
   /// In en, this message translates to:
-  /// **'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. When you cancel, nothing is charged.'**
+  /// **'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.'**
   String get settingHintSessionsRoomHireLateShare;
 
   /// hint of the setting sessions.room_hire_service

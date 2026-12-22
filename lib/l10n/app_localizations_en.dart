@@ -44748,7 +44748,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintSessionsRoomHireLateShare =>
-      'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. When you cancel, nothing is charged.';
+      'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.';
 
   @override
   String get settingHintSessionsRoomHireService =>

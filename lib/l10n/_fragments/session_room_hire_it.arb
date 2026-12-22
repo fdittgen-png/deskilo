@@ -5,7 +5,7 @@
  "settingLabelSessionsRoomHireInvoicing": "Noleggio sale: fatturazione",
  "settingHintSessionsRoomHireInvoicing": "Quando si fattura una sala noleggiata: ogni prenotazione una volta terminata, o tutto un mese in un’unica fattura dopo la sua fine.",
  "settingLabelSessionsRoomHireLateShare": "Noleggio sale: annullamento tardivo",
- "settingHintSessionsRoomHireLateShare": "La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Se annulla lei, non si addebita nulla.",
+ "settingHintSessionsRoomHireLateShare": "La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Non si addebita nulla se annulla lei, né se è stato lei a prenotare o a spostare per ultimo la sala per lui.",
  "settingLabelSessionsRoomHireService": "Noleggio sale: servizio in fattura",
  "settingHintSessionsRoomHireService": "Il servizio del suo catalogo con cui si fattura una sala noleggiata; vale la sua aliquota. Senza, nessuna sala può essere noleggiata.",
  "settingChoiceSessionsRoomHireInvoicingReservation": "Una fattura per prenotazione",

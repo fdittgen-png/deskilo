@@ -20,7 +20,7 @@
  "@settingLabelSessionsRoomHireLateShare": {
   "description": "label of the setting sessions.room_hire_late_share"
  },
- "settingHintSessionsRoomHireLateShare": "The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. When you cancel, nothing is charged.",
+ "settingHintSessionsRoomHireLateShare": "The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.",
  "@settingHintSessionsRoomHireLateShare": {
   "description": "hint of the setting sessions.room_hire_late_share"
  },

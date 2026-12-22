@@ -5,7 +5,7 @@
  "settingLabelSessionsRoomHireInvoicing": "Raummiete: Abrechnung",
  "settingHintSessionsRoomHireInvoicing": "Wann ein gemieteter Raum abgerechnet wird: jede Reservierung nach ihrem Ende, oder ein ganzer Monat auf einer Rechnung nach seinem Ende.",
  "settingLabelSessionsRoomHireLateShare": "Raummiete: späte Stornierung",
- "settingHintSessionsRoomHireLateShare": "Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Stornieren Sie, wird nichts berechnet.",
+ "settingHintSessionsRoomHireLateShare": "Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Nichts wird berechnet, wenn Sie stornieren oder wenn Sie den Raum für ihn reserviert oder zuletzt verschoben haben.",
  "settingLabelSessionsRoomHireService": "Raummiete: Leistung auf der Rechnung",
  "settingHintSessionsRoomHireService": "Die Leistung Ihres Katalogs, unter der ein gemieteter Raum abgerechnet wird; ihr Steuersatz gilt. Ohne sie kann kein Raum gemietet werden.",
  "settingChoiceSessionsRoomHireInvoicingReservation": "Eine Rechnung je Reservierung",

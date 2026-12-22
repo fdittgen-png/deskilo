@@ -113,13 +113,17 @@ begin
   return case when v_state is distinct from 'reserved' then v_state when v_told = pg_temp.terms(p_of) then v_told
               else 'told ' || v_told || ', frozen ' || pg_temp.terms(p_of) end;
 end $f$;
+-- what is owed for the reservation of [p_req]; a function, so that it sees what the same statement has just written
+create function pg_temp.owes(p_req int) returns text language sql as $f$
+  select coalesce((select c.kind || ' ' || c.amount_minor from public.session_room_hire_charges c where c.reservation_id = pg_temp.rid(p_req)), 'none')
+$f$;
 -- [p_of] is [p_away] from its start; person [p_user] cancels it: whether something is owed, and what
 create function pg_temp.gives_up(p_user int, p_req int, p_of int, p_away interval) returns text language plpgsql as $f$
 declare v text;
 begin
   perform pg_temp.shift(p_of, now() + p_away);
   v := pg_temp.f(pg_temp.cancel(p_user, p_req, p_of), 'late_charge');
-  return v || ' ' || coalesce((select c.kind || ' ' || c.amount_minor from public.session_room_hire_charges c where c.reservation_id = pg_temp.rid(p_of)), 'none');
+  return v || ' ' || pg_temp.owes(p_of);
 end $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
@@ -195,7 +199,7 @@ select is(pg_temp.moves(4, 9300, 9050, 20, '09:00', '12:00') || ' ' || pg_temp.g
 select pg_temp.shift(9051, now() + interval '23 hours 59 minutes');
 select is(pg_temp.moves(4, 9302, 9051, 20, '09:00', '12:00'), '7200 missed', 'moved a minute after it, to a day weeks away, it stays missed');
 select is(pg_temp.moves(4, 9303, 9051, 21, '09:00', '11:00') || ', ' || pg_temp.moves(4, 9304, 9051, 22, '09:00', '13:00'), '4800 missed, 9600 missed', 'and after two moves more');
-select is(pg_temp.f(pg_temp.cancel(4, 9305, 9051), 'late_charge') || ' ' || (select amount_minor from public.session_room_hire_charges where reservation_id = pg_temp.rid(9051)), 'true 4800', 'cancelling it then still costs the half');
+select is(pg_temp.f(pg_temp.cancel(4, 9305, 9051), 'late_charge') || ' ' || pg_temp.owes(9051), 'true late_cancellation 4800', 'cancelling it then still costs the half');
 select pg_temp.shift(9052, now() + interval '23 hours 59 minutes');
 select is(pg_temp.moves(4, 9306, 9052, 20, '09:00', '12:00') || ', ' || pg_temp.moves(1, 9307, 9052, 21, '09:00', '12:00'), '7200 missed, 7200 free', 'the business that moves it after her frees her');
 select is(pg_temp.moves(4, 9308, 9052, 22, '09:00', '12:00') || ' ' || pg_temp.f(pg_temp.cancel(4, 9309, 9052), 'late_charge'), '7200 deadline false', 'and a move of hers after that has a new deadline');
@@ -206,7 +210,7 @@ insert into public.session_practitioner_engagements (id, workspace_id, practitio
   (pg_temp.u(521), pg_temp.u(101), pg_temp.u(504), 'employee', (now() at time zone 'Europe/Paris')::date + 24, (now() at time zone 'Europe/Paris')::date + 25);
 select is(pg_temp.moves(4, 9312, 9053, 24, '09:00', '12:00') || ', ' || pg_temp.moves(4, 9313, 9053, 26, '09:00', '12:00'), 'none, 7200 missed', 'nor by way of a day on which she is an employee');
 update public.session_room_reservations set state = 'requested' where id = pg_temp.rid(9053);
-select is(pg_temp.f(pg_temp.cancel(4, 9314, 9053), 'late_charge') || ' ' || (select amount_minor from public.session_room_hire_charges where reservation_id = pg_temp.rid(9053)), 'true 3600', 'nor by a move that waits for an approval');
+select is(pg_temp.f(pg_temp.cancel(4, 9314, 9053), 'late_charge') || ' ' || pg_temp.owes(9053), 'true late_cancellation 3600', 'nor by a move that waits for an approval');
 
 -- ── one that cost nothing ─────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.switch('sessionRoomHire', false);

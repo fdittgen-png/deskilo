@@ -350,7 +350,7 @@ select is(pg_temp.shift(9023, pg_temp.at(0, '00:00') - interval '1 day') || ' ' 
 update public.profiles set display_name = 'Dalia Roy', street = '2 rue Y', postal_code = '75002', city = 'Paris', country_code = 'FR' where id = pg_temp.u(3);
 -- an employee on the day itself, whatever was true when it was reserved
 select is(pg_temp.f(pg_temp.invoice(1, 9202, 9023), 'x'), 'DKO17 hire_not_due', 'a day worked as an employee is not charged');
-update public.session_practitioner_engagements set valid_from = '2025-01-01', valid_until = '2025-02-01' where id = pg_temp.u(521);
+update public.session_practitioner_engagements set valid_until = (now() at time zone 'Europe/Paris')::date - 5 where id = pg_temp.u(521);
 create temp table answers as select 1 as n, pg_temp.invoice(1, 9203, 9023) as a;
 insert into answers select 2, pg_temp.invoice(1, 9203, 9023);
 insert into answers select 3, pg_temp.invoice(1, 9204, 9023);

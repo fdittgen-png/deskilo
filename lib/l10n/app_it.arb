@@ -25338,7 +25338,7 @@
   "settingHintSessionsRequestMessageMax": "Quanti caratteri può contenere il messaggio inviato con una richiesta. 0 non invia alcun messaggio.",
   "settingHintSessionsRequestWhenFull": "Cosa fa accettare una richiesta quando il corso è pieno: l’accettazione viene rifiutata e la richiesta resta in attesa, oppure la persona va in lista d’attesa.",
   "settingHintSessionsRoomHireInvoicing": "Quando si fattura una sala noleggiata: ogni prenotazione una volta terminata, o tutto un mese in un’unica fattura dopo la sua fine.",
-  "settingHintSessionsRoomHireLateShare": "La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Se annulla lei, non si addebita nulla.",
+  "settingHintSessionsRoomHireLateShare": "La quota del prezzo che paga un professionista che annulla dopo il termine. Vale la quota indicata alla prenotazione. Non si addebita nulla se annulla lei, né se è stato lei a prenotare o a spostare per ultimo la sala per lui.",
   "settingHintSessionsRoomHireService": "Il servizio del suo catalogo con cui si fattura una sala noleggiata; vale la sua aliquota. Senza, nessuna sala può essere noleggiata.",
   "settingHintSessionsRoomReserveAheadDays": "Con quanti giorni di anticipo un professionista può prenotare una sala. Una sala può avere una regola propria.",
   "settingHintSessionsRoomReserveApproval": "Quali prenotazioni fatte dai professionisti attendono la sua approvazione. La sala resta riservata nell’attesa. Una sala può avere una regola propria.",

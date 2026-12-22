@@ -45206,7 +45206,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintSessionsRoomHireLateShare =>
-      'Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Stornieren Sie, wird nichts berechnet.';
+      'Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Nichts wird berechnet, wenn Sie stornieren oder wenn Sie den Raum für ihn reserviert oder zuletzt verschoben haben.';
 
   @override
   String get settingHintSessionsRoomHireService =>

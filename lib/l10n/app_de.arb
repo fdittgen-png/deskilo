@@ -25338,7 +25338,7 @@
   "settingHintSessionsRequestMessageMax": "Wie viele Zeichen die mit einer Anfrage gesendete Nachricht enthalten darf. 0 sendet keine Nachricht.",
   "settingHintSessionsRequestWhenFull": "Was das Annehmen einer Anfrage bewirkt, wenn der Kurs ausgebucht ist: Die Annahme wird abgelehnt und die Anfrage wartet weiter, oder die Person kommt auf die Warteliste.",
   "settingHintSessionsRoomHireInvoicing": "Wann ein gemieteter Raum abgerechnet wird: jede Reservierung nach ihrem Ende, oder ein ganzer Monat auf einer Rechnung nach seinem Ende.",
-  "settingHintSessionsRoomHireLateShare": "Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Stornieren Sie, wird nichts berechnet.",
+  "settingHintSessionsRoomHireLateShare": "Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Nichts wird berechnet, wenn Sie stornieren oder wenn Sie den Raum für ihn reserviert oder zuletzt verschoben haben.",
   "settingHintSessionsRoomHireService": "Die Leistung Ihres Katalogs, unter der ein gemieteter Raum abgerechnet wird; ihr Steuersatz gilt. Ohne sie kann kein Raum gemietet werden.",
   "settingHintSessionsRoomReserveAheadDays": "Wie viele Tage im Voraus ein Behandler einen Raum reservieren darf. Ein Raum kann eine eigene Regel haben.",
   "settingHintSessionsRoomReserveApproval": "Welche Reservierungen von Behandlern auf Ihre Freigabe warten. Der Raum bleibt währenddessen belegt. Ein Raum kann eine eigene Regel haben.",

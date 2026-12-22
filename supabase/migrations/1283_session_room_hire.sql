@@ -88,7 +88,7 @@ insert into public.setting_definitions
    edit_permission, floor_value, editable, choices, source, note)
 values
 ('sessions.room_hire_invoicing', 'enum', '"month"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["reservation","month"]'::jsonb, 'room hire', 'When a room hired for own work is invoiced: reservation = one invoice for each reservation once it is over; month = one invoice per customer for each month that is over, with one line per reservation.'),
-('sessions.room_hire_late_share', 'int', '100'::jsonb, 0, 100, 'percent', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'room hire', 'The share of the price, in percent, a practitioner owes who cancels a hired room after the deadline. It is told and frozen when the room is reserved. 0 = a late cancellation is free. The business cancels for nothing.'),
+('sessions.room_hire_late_share', 'int', '100'::jsonb, 0, 100, 'percent', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'room hire', 'The share of the price, in percent, a practitioner owes who cancels a hired room after the deadline. It is told and frozen when the room is reserved. 0 = a late cancellation is free. Nothing is owed when the business cancels, or made or last moved the reservation.'),
 ('sessions.room_hire_service', 'text', '""'::jsonb, null, 40, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'room hire', 'The id of the service of the catalogue a hired room is invoiced as; its tax rate and category apply. Empty = none chosen, and no room is hired. The setting is picked in the app, never typed.')
 on conflict (key) do nothing;
 -- END GENERATED SEED

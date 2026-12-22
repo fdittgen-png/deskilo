@@ -5,7 +5,7 @@
  "settingLabelSessionsRoomHireInvoicing": "Alquiler de salas: facturación",
  "settingHintSessionsRoomHireInvoicing": "Cuándo se factura una sala alquilada: cada reserva una vez terminada, o todo un mes en una sola factura tras su fin.",
  "settingLabelSessionsRoomHireLateShare": "Alquiler de salas: cancelación tardía",
- "settingHintSessionsRoomHireLateShare": "La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. Si cancela usted, no se cobra nada.",
+ "settingHintSessionsRoomHireLateShare": "La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. No se cobra nada si cancela usted, ni si fue usted quien reservó o movió la sala por última vez para él.",
  "settingLabelSessionsRoomHireService": "Alquiler de salas: servicio en la factura",
  "settingHintSessionsRoomHireService": "El servicio de su catálogo con el que se factura una sala alquilada; se aplica su tipo de impuesto. Sin él no se puede alquilar ninguna sala.",
  "settingChoiceSessionsRoomHireInvoicingReservation": "Una factura por reserva",

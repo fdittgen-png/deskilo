@@ -5,7 +5,7 @@
  "settingLabelSessionsRoomHireInvoicing": "Location de salles : facturation",
  "settingHintSessionsRoomHireInvoicing": "Quand une salle louée est facturée : chaque réservation une fois terminée, ou tout un mois sur une seule facture après sa fin.",
  "settingLabelSessionsRoomHireLateShare": "Location de salles : annulation tardive",
- "settingHintSessionsRoomHireLateShare": "La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Quand vous annulez, rien n’est facturé.",
+ "settingHintSessionsRoomHireLateShare": "La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Rien n’est facturé quand vous annulez, ni quand c’est vous qui avez réservé ou déplacé la salle en dernier pour lui.",
  "settingLabelSessionsRoomHireService": "Location de salles : service sur la facture",
  "settingHintSessionsRoomHireService": "Le service de votre catalogue sous lequel une salle louée est facturée ; son taux de taxe s’applique. Sans lui, aucune salle ne peut être louée.",
  "settingChoiceSessionsRoomHireInvoicingReservation": "Une facture par réservation",

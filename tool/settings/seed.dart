@@ -3573,7 +3573,7 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       editable: true,
       choices: null,
       source: 'room hire',
-      note: 'The share of the price, in percent, a practitioner owes who cancels a hired room after the deadline. It is told and frozen when the room is reserved. 0 = a late cancellation is free. The business cancels for nothing.',
+      note: 'The share of the price, in percent, a practitioner owes who cancels a hired room after the deadline. It is told and frozen when the room is reserved. 0 = a late cancellation is free. Nothing is owed when the business cancels, or made or last moved the reservation.',
     ),
   ),
   (
