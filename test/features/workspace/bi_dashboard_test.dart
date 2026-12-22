@@ -138,9 +138,10 @@ void main() {
     final chip = _key('bi-delta-previous');
     expect(chip, findsOneWidget);
     expect(
-      find.descendant(of: chip, matching: find.textContaining('≈')),
+      find.descendant(of: chip, matching: find.textContaining(RegExp(r'^At this pace .+ vs previous period$'))),
       findsOneWidget,
     );
+    expect(find.textContaining('≈'), findsNothing);
     expect(find.textContaining('Provisional'), findsOneWidget);
     expect(_text(tester, 'bi-narrative'), startsWith('Higher than previous period'));
     // A year ago the data does not know: no chip for it, said plainly.

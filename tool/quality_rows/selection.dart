@@ -12,18 +12,21 @@
 //
 //   gate       everything outside test/features/ except test/core/, test/app/,
 //              test/a11y/ and test/ux/ (lint, tool, i18n, perf and anything a new
-//              root folder adds)
+//              root folder adds), and the nested pages and the invoicing walks of
+//              test/ux/ (nested_*, invoic*, billing_*)
 //   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit) and
 //              test/app/desk_measures_test.dart (moved from core), except the
-//              desk page guards below
-//   money      test/features/money/ files named a..m, and the desk guards of the
-//              money pages (test/ux/desk_guard_money_pages*)
+//              files the other shards name here
+//   money      test/features/money/ files named a..m, the desk guards of the
+//              money pages (test/ux/desk_guard_money_pages*) and the role walks
+//              (test/ux/role_walk_*)
 //   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
 //              30-minute limit three times on 9 Dec 2026), test/a11y/ and
 //              test/app/shell/ (moved from core by measured weight), and the desk
 //              guards of the other feature pages and the settings pages
 //              (test/ux/desk_guard_rest_pages*, desk_guard_settings_pages*)
-//   money2     test/features/money/ files named n..z, and me/ and auth/
+//   money2     test/features/money/ files named n..z, me/ and auth/, and the
+//              demo walks (test/ux/demo_*)
 //   workspace  test/features/workspace/
 //   rest       the other feature folders (a new one lands here)
 //   core       test/core/, test/app/ and test/features/profile/, except the

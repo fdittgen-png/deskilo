@@ -25,12 +25,21 @@ YamlMap _job(String job) =>
         as YamlMap;
 
 /// The verdict the summary prints for [events] and the run's exit [code].
-List<String> _verdict(List<String> events, String code) {
+List<String> _verdict(
+  List<String> events,
+  String code, [
+  List<String> options = const [],
+]) {
   final dir = Directory.systemTemp.createTempSync('branch_check_');
   try {
     final stream = File('${dir.path}/stream.jsonl')
       ..writeAsStringSync(events.join('\n'));
-    final result = Process.runSync('python3', [_summary, stream.path, code]);
+    final result = Process.runSync('python3', [
+      _summary,
+      stream.path,
+      code,
+      ...options,
+    ]);
     expect(result.exitCode, 0, reason: '${result.stderr}');
     return '${result.stdout}'.trim().split('\n');
   } finally {
@@ -189,6 +198,32 @@ void main() {
           '- test/a_test.dart: three',
         ],
       );
+    });
+
+    test('says on request what a failed test said, a long message from both '
+        'its ends', () {
+      final long = [for (var i = 1; i <= 40; i++) 'line $i'].join(r'\n');
+      final events = [
+        _suite,
+        _start(2, 'one'),
+        '{"type":"error","testID":2,"error":"Expected: 1\\n\\n  Actual: 2"}',
+        '{"type":"error","testID":2,"error":"a later one"}',
+        _done(2, 'failure'),
+        _start(3, 'two'),
+        '{"type":"error","testID":3,"error":"$long"}',
+        _done(3, 'failure'),
+      ];
+      final lines = _verdict(events, '1', ['part 1', '--reasons']);
+      expect(lines.first, endsWith('(exit 1) [part 1]'));
+      expect(lines.sublist(1, 4), [
+        '- test/a_test.dart: one',
+        '    Expected: 1',
+        '      Actual: 2',
+      ]);
+      expect(lines, contains('    line 8'));
+      expect(lines, isNot(contains('    line 9')));
+      expect(lines.last, '    line 40');
+      expect(_verdict(events, '1'), hasLength(3));
     });
 
     test(

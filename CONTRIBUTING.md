@@ -30,7 +30,7 @@ Thanks for helping. The project follows the same working methodology as its sibl
 4. **Open a PR** with the template. Keep it **under 400 lines** excluding generated files; split if larger. Link the issue: `Refs #NN` for a partial PR, `Closes #NN` only when the whole acceptance is met.
 5. **Squash-merge only**, once the required checks are green.
 
-Forbidden: direct commits to `master`, force-push to `master`, `--no-verify`, amending pushed commits.
+Forbidden: direct commits to `master`, force-push to `master`, `--no-verify`, amending pushed commits. The rules for `master` are data, in `docs/ci/master-ruleset.json`; the daily instance doctor reports whether GitHub enforces them.
 
 Only one branch at a time touches a shared registry (feature flags, migrations, permissions, validation domains). A migration takes the number master's latest plus one at push time. The details are in the rules file and on the [Implementation page](https://github.com/fdittgen-png/deskilo/wiki/Implementation).
 

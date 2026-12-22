@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The price of a picked item, through the app's own wiring: only the repositories are fakes, and each answers after a
-// pause, long enough for a provider nobody listens to to be disposed. An invoice line takes the catalogue's price, a
-// quotation's or an order's line the one the server configures; a read that fails is said under the price field, and a
-// price typed by hand is never replaced.
+// The price of a picked item, through the app's own wiring: only the repositories are fakes, and each answers some
+// turns of the event loop later, late enough for a provider nobody listens to to be disposed. An invoice line takes the
+// catalogue's price, a quotation's or an order's line the one the server configures; a read that fails is said under the
+// price field, and a price typed by hand is never replaced.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/format/amount_input.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
@@ -27,9 +27,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 import '../stock/stock_items_fakes.dart';
 
-const _pause = Duration(milliseconds: 20);
+/// Lets the event loop turn often enough for a provider nobody listens to to be disposed, without a wait on the clock.
+Future<void> _pause() async {
+  for (var turn = 0; turn < 5; turn++) {
+    await Future<void>.delayed(Duration.zero);
+  }
+}
+
 const _mugs = InvoiceGoodsItem(id: 'mugs', name: 'Mugs', unit: 'piece');
 
 /// A stock that keeps the mugs in pieces and answers late, or not at all while [down].
@@ -38,7 +45,7 @@ class _LateStock extends FakeItemConfig {
 
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async {
-    await Future<void>.delayed(_pause);
+    await _pause();
     if (down) throw StateError('unreached');
     return StockItemConfig(
       itemId: itemId,
@@ -58,7 +65,7 @@ class _LateStock extends FakeItemConfig {
 /// The units of the business, answered late.
 class _LateUnits implements WorkspaceUnits {
   @override
-  Future<List<WorkspaceUnit>> units(String workspaceId) => Future.delayed(_pause, () => builtInUnits);
+  Future<List<WorkspaceUnit>> units(String workspaceId) => _pause().then((_) => builtInUnits);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -67,7 +74,7 @@ class _LateUnits implements WorkspaceUnits {
 /// No conversion of the business's own, answered late.
 class _LateConversions implements UnitConversions {
   @override
-  Future<List<UnitConversion>> conversions(String workspaceId) => Future.delayed(_pause, () => const []);
+  Future<List<UnitConversion>> conversions(String workspaceId) => _pause().then((_) => const []);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -96,9 +103,7 @@ Future<StandaloneLineForm> _pick(WidgetTester tester, {_LateStock? stock, LinePr
   await tester.runAsync(() async {
     // the business is open, as it is behind an editor's page
     container.listen(currentWorkspaceProvider, (_, _) {});
-    for (var i = 0; i < 50 && container.read(currentWorkspaceProvider).value == null; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await untilReal(() => container.read(currentWorkspaceProvider).value != null, what: 'the open business');
     await startGoodsLine(container, form, 'mugs', words, done: () {});
   });
   return form;
@@ -115,9 +120,8 @@ void main() {
   testWidgets('a line of a quotation or an order takes the price the server configures', (tester) async {
     const format = AppFormat(locale: 'en', currencyCode: 'EUR');
     final pricing = LinePricing(
-      read: (_) => Future.delayed(
-        _pause,
-        () => const ConfiguredLinePrice(unitPrice: '20.00', price: LinePrice(LinePriceSource.list, listUnitPrice: '20.00')),
+      read: (_) => _pause().then(
+        (_) => const ConfiguredLinePrice(unitPrice: '20.00', price: LinePrice(LinePriceSource.list, listUnitPrice: '20.00')),
       ),
       document: () => (memberId: null, onDate: null, currency: null, discount: null),
       format: () => format,

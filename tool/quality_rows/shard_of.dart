@@ -27,12 +27,16 @@ const _workspaceFolders = ['test/features/workspace/'];
 /// #4252 — the UX walks are the second half of the gate, by folder.
 const _uxRoot = 'test/ux/';
 
-/// The desk guards of test/ux/ that run beside the lighter shards, by path
-/// prefix. Measured on 21 Dec 2026, UX carried 2,720 test-seconds while money
-/// had 869 and reservations 699; with the money pages (501 s) in money, and the
-/// other feature pages (346 s) and the settings pages (287 s) in reservations,
-/// the three carry 1,586, 1,370 and 1,332. A new page guard follows its prefix.
-const _uxToMoney = ['test/ux/desk_guard_money_pages'];
+/// The files of test/ux/ that run beside the lighter shards, by path prefix.
+/// Measured on 22 Dec 2026, with the page guards of money, of the other feature
+/// pages and of the settings pages already moved, UX still carried 2,274
+/// test-seconds against 800 to 1,229 for the others. With the role walks
+/// (300 s) in money, the demo walks (381 s) in money2, and the nested pages and
+/// the invoicing walks (258 s) in gate, UX carries 1,336 and the busiest of the
+/// others 1,276. A new file follows its prefix.
+const _uxToMoney = ['test/ux/desk_guard_money_pages', 'test/ux/role_walk_'];
+const _uxToMoney2 = ['test/ux/demo_'];
+const _uxToGate = ['test/ux/nested_', 'test/ux/invoic', 'test/ux/billing_'];
 const _uxToReservations = [
   'test/ux/desk_guard_rest_pages',
   'test/ux/desk_guard_settings_pages',
@@ -73,6 +77,8 @@ String shardOf(String path) {
   if (under(_coreToUx)) return gate2Shard;
   if (under(_coreRoots)) return coreShard;
   if (under(_uxToMoney)) return moneyShard;
+  if (under(_uxToMoney2)) return money2Shard;
+  if (under(_uxToGate)) return gateShard;
   if (under(_uxToReservations)) return reservationsShard;
   if (path.startsWith(_uxRoot)) return gate2Shard;
   if (path.startsWith(_moneyRoot)) {

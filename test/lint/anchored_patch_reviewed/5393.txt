@@ -2,4 +2,4 @@
 # pg_get_functiondef of the replayed schema), which carries both patches (an order's goods, a return order delivers
 # none); against it the change is the refusal of a short line, which names the item, the place, what is there and what
 # is asked for by the whole delivery. pgTAP 670 runs it.
-deliver_goods_v1@1273
+deliver_goods_v1@1275

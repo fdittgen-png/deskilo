@@ -4517,6 +4517,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biCashOutflowsTitle => 'Pagato (registrato)';
 
   @override
+  String biChangeAtPace(String change) {
+    return '$change a questo ritmo';
+  }
+
+  @override
   String biChangePoints(String value) {
     return '$value p.p.';
   }
@@ -5705,6 +5710,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biOpenSource => 'Apri la fonte';
+
+  @override
+  String biPaceVsPrevious(String change) {
+    return 'A questo ritmo $change vs periodo precedente';
+  }
+
+  @override
+  String biPaceVsYearAgo(String change) {
+    return 'A questo ritmo $change vs anno scorso';
+  }
 
   @override
   String get biPastBasis =>
@@ -32705,7 +32720,6 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count richieste attendono una decisione nello spazio.',
       one: '1 richiesta attende una decisione nello spazio.',
-      zero: 'Nulla attende una decisione nello spazio.',
     );
     return '$_temp0';
   }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3475 -- the Dart the database job can reach, proven from the tree.
+// #3475 -- the Dart the database jobs can reach, proven from the tree.
 //
 // The classifier used to stand the database job down only for a positive list
 // of path prefixes; every change under `lib/**/domain`, `lib/**/data` or
@@ -9,6 +9,10 @@
 // file computes the TRANSITIVE IMPORT CLOSURE of those entry points from the
 // tree being validated: a changed Dart file outside it cannot change what the
 // database job does.
+//
+// The closure is computed per group of jobs ([DatabaseJobs]): the SQL jobs
+// reach some thirty files, the physical topology several hundred, and one
+// closure over both made the SQL jobs run for nearly every change of the app.
 //
 // A proof, not an estimate -- every doubt is a [DbClosure.problem], and a
 // problem selects the full run (the caller never treats a problem as an empty
@@ -27,7 +31,38 @@
 // Pure `dart:` -- the classifier runs on a runner that has only the Dart SDK.
 import 'dart:io';
 
-/// What the database job can reach, or why that could not be proven.
+/// The two groups of database jobs in quality.yml, each stood down by a verdict
+/// of its own.
+///
+/// Every job key `database` or `database_*` belongs to exactly one group: what
+/// is not the topology is [sql], so a job added later cannot fall between them.
+enum DatabaseJobs {
+  /// The replay with pgTAP and the contracts, the races and the lifecycle
+  /// drills: SQL, shell and Deno, and of the Dart code only a few tools.
+  sql('database'),
+
+  /// The physical topology: the app's own repositories and providers against
+  /// three stacks, which reaches a large part of lib/.
+  topology('topology');
+
+  const DatabaseJobs(this.discipline);
+
+  /// The classifier discipline whose verdict stands the group down.
+  final String discipline;
+
+  static const _topologyJob = 'database_topology';
+
+  /// The job that must exist for the group to be readable at all.
+  String get mainJob => this == topology ? _topologyJob : 'database';
+
+  /// Whether the job with the key [jobKey] of quality.yml is in the group.
+  bool holds(String jobKey) => this == topology
+      ? jobKey == _topologyJob
+      : jobKey == 'database' ||
+            (jobKey.startsWith('database_') && jobKey != _topologyJob);
+}
+
+/// What a group of database jobs can reach, or why that could not be proven.
 class DbClosure {
   const DbClosure(this.files, this.problem);
 
@@ -43,7 +78,7 @@ class DbClosure {
 
 /// The directories the Dart files the database job runs must be under: the
 /// topology consumers (the Flutter test runner) and the tools (`dart run`). A
-/// file outside them is a problem (see [invocationProblem]), never ignored.
+/// file outside them is a problem (see [invokedEntryPoints]), never ignored.
 const dbEntryRoots = ['test/topology/', 'tool/'];
 
 final _skippable = RegExp(r'(?:\s+|//[^\n]*|/\*.*?\*/)+', dotAll: true);
@@ -162,25 +197,26 @@ DbClosure computeClosure(String repo, List<String> entries) {
   return DbClosure(seen, null);
 }
 
-/// The text of the database jobs in [workflow] (quality.yml): `database` and
-/// every job whose key starts with `database_` (the work is split across jobs
-/// that one verdict stands down together), each from its key to the next
-/// top-level job key. Null when `database` itself cannot be found.
-String? databaseJobText(String workflow) {
-  final lines = workflow.split('\n');
+/// The text of one group of database [jobs] in [workflow] (quality.yml), each
+/// job from its key to the next top-level job key. Null when the group's main
+/// job cannot be found.
+String? databaseJobText(
+  String workflow, {
+  DatabaseJobs jobs = DatabaseJobs.sql,
+}) {
   final key = RegExp(r'^  ([A-Za-z_][\w-]*):\s*$');
-  if (!lines.any((l) => RegExp(r'^  database:\s*$').hasMatch(l))) return null;
   final out = <String>[];
   var inside = false;
-  for (final l in lines) {
-    final m = key.firstMatch(l);
-    if (m != null) {
-      final id = m.group(1)!;
-      inside = id == 'database' || id.startsWith('database_');
+  var found = false;
+  for (final l in workflow.split('\n')) {
+    final id = key.firstMatch(l)?.group(1);
+    if (id != null) {
+      inside = jobs.holds(id);
+      found = found || id == jobs.mainJob;
     }
     if (inside) out.add(l);
   }
-  return out.join('\n');
+  return found ? out.join('\n') : null;
 }
 
 /// Options whose next word is their value, not a file (`--reporter expanded`).
@@ -197,48 +233,81 @@ const _optionsWithValue = {
 };
 
 final _scriptRef = RegExp(r'scripts/[\w./-]+\.(?:sh|py)');
+final _actionRef = RegExp(r'uses:\s*\./(\.github/actions/[\w-]+)');
+
+/// The scripts [text] names and the definitions of the local actions it uses:
+/// a command inside either runs as part of the job.
+List<String> _references(String text) => [
+  for (final m in _scriptRef.allMatches(text)) m.group(0)!,
+  for (final m in _actionRef.allMatches(text)) '${m.group(1)}/action.yml',
+];
 
 /// The command words after which a Dart file or a package executable follows.
 final _runners = RegExp(
   r'''(?:^|[\s;&|(])((?:flutter\s+test|dart\s+run|dart))\s+([^\n;&|<>`()]*)''',
 );
 
-/// The Dart files the database job runs, read from the workflow itself, or the
-/// reason they could not be read completely: every test run, `dart run` and
-/// `dart <file>` the job (and the scripts it runs, followed recursively) must
-/// name a Dart file under [dbEntryRoots] that exists in the tree. A target it
-/// cannot read (a variable, a directory, an executable of a package) is a
-/// problem: no entry point would cover it.
-({Set<String> entries, String? problem}) invokedEntryPoints(String repo) {
+/// What a group of database [jobs] runs, by name: its text in quality.yml and
+/// every script and local action it reaches, or the reason one is missing.
+({Map<String, String> texts, String? problem}) databaseJobSources(
+  String repo, {
+  DatabaseJobs jobs = DatabaseJobs.sql,
+}) {
+  final texts = <String, String>{};
+  final workflow = File('$repo/.github/workflows/quality.yml');
+  if (!workflow.existsSync()) {
+    return (texts: texts, problem: 'quality.yml is not in the tree');
+  }
+  final job = databaseJobText(workflow.readAsStringSync(), jobs: jobs);
+  if (job == null) {
+    return (
+      texts: texts,
+      problem:
+          'the database job was not found in quality.yml (${jobs.mainJob})',
+    );
+  }
+  texts['quality.yml ${jobs.mainJob} job'] = job;
+  final queue = _references(job);
+  while (queue.isNotEmpty) {
+    final path = queue.removeLast();
+    if (texts.containsKey(path)) continue;
+    final f = File('$repo/$path');
+    if (!f.existsSync()) {
+      return (
+        texts: texts,
+        problem: '$path is run by the database job but is not in the tree',
+      );
+    }
+    final text = f.readAsStringSync();
+    texts[path] = text;
+    queue.addAll(_references(text));
+  }
+  return (texts: texts, problem: null);
+}
+
+/// The Dart files a group of database [jobs] runs, read from the workflow
+/// itself, or the reason they could not be read completely: every test run,
+/// `dart run` and `dart <file>` the jobs (and the scripts and local actions
+/// they run, followed recursively) must name a Dart file under [dbEntryRoots]
+/// that exists in the tree. A target it cannot read (a variable, a directory,
+/// an executable of a package) is a problem: no entry point would cover it.
+({Set<String> entries, String? problem}) invokedEntryPoints(
+  String repo, {
+  DatabaseJobs jobs = DatabaseJobs.sql,
+}) {
   final entries = <String>{};
-  final p = _scanInvocations(repo, entries);
+  final sources = databaseJobSources(repo, jobs: jobs);
+  final p = sources.problem ?? _scanInvocations(repo, sources.texts, entries);
   return (entries: entries, problem: p);
 }
 
-/// Why the job's Dart invocations are not all inside the entry roots, or null.
-String? invocationProblem(String repo) => invokedEntryPoints(repo).problem;
-
-String? _scanInvocations(String repo, Set<String> entries) {
-  final workflow = File('$repo/.github/workflows/quality.yml');
-  if (!workflow.existsSync()) return 'quality.yml is not in the tree';
-  final job = databaseJobText(workflow.readAsStringSync());
-  if (job == null) return 'the database job was not found in quality.yml';
-  final texts = <String, String>{'quality.yml database job': job};
-  final queue = [for (final m in _scriptRef.allMatches(job)) m.group(0)!];
-  final seen = <String>{};
-  while (queue.isNotEmpty) {
-    final script = queue.removeLast();
-    if (!seen.add(script)) continue;
-    final f = File('$repo/$script');
-    if (!f.existsSync()) {
-      return '$script is run by the database job but is not in the tree';
-    }
-    final text = f.readAsStringSync();
-    texts[script] = text;
-    for (final m in _scriptRef.allMatches(text)) {
-      queue.add(m.group(0)!);
-    }
-  }
+/// Adds the Dart files the commands of [texts] run to [entries]; the first
+/// command it cannot follow is the problem it returns.
+String? _scanInvocations(
+  String repo,
+  Map<String, String> texts,
+  Set<String> entries,
+) {
   for (final e in texts.entries) {
     for (final line in e.value.split('\n')) {
       final code = line.trimLeft();
@@ -302,11 +371,11 @@ String? _scanInvocations(String repo, Set<String> entries) {
   return null;
 }
 
-/// The closure of the database job's entry points in the tree at [repo]: a
-/// problem when the invocations are not all entry points or when the import
-/// graph cannot be followed completely.
-DbClosure databaseClosure(String repo) {
-  final invoked = invokedEntryPoints(repo);
+/// The closure of the entry points of a group of database [jobs] in the tree at
+/// [repo]: a problem when the invocations are not all entry points or when the
+/// import graph cannot be followed completely.
+DbClosure databaseClosure(String repo, {DatabaseJobs jobs = DatabaseJobs.sql}) {
+  final invoked = invokedEntryPoints(repo, jobs: jobs);
   if (invoked.problem != null) return DbClosure(const {}, invoked.problem);
   if (invoked.entries.isEmpty) {
     return const DbClosure(

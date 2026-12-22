@@ -11,7 +11,8 @@ import '../domain/kpi_overview.dart';
 import 'bi_providers.dart';
 import 'overview_kpi_providers.dart';
 
-BiMeasure _overviewMeasure(OverviewFigure f) {
+/// The count or amount of [f]; a missing one is unknown, never 0.
+BiMeasure overviewMeasure(OverviewFigure f) {
   final unknown = f.quality.contains(KpiQuality.unavailable);
   return BiMeasure(
     numerator: f.value ?? 0,
@@ -47,8 +48,8 @@ Future<BiResult> biOverviewResult(
     total: BiRow(
       key: BiRow.totalKey,
       label: null,
-      current: _overviewMeasure(current),
-      compared: before == null ? null : _overviewMeasure(before),
+      current: overviewMeasure(current),
+      compared: before == null ? null : overviewMeasure(before),
     ),
     computedAt: current.computedAt,
     currency: current.currency.isEmpty ? null : current.currency,
