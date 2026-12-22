@@ -41,10 +41,7 @@ final _cut = <String, Map<String, String>>{
     for (final c in _cases)
       if (_nameOf(c) != _overflow) _nameOf(c): 'the help under the place of supply is cut, and at 2.0 labels are too',
   },
-  siteDialog.name: {
-    'fr at 2.0, 390x844': 'the label of the establishment number is cut',
-    'de at 2.0, 390x844': 'the labels of the street and of the establishment number are cut',
-  },
+  siteForm.name: {'de at 2.0, 390x844': 'the label of the establishment number is cut'},
 };
 
 /// The one case where the form of a service does not open whole: a row of it runs past the edge of a phone.
