@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- How the goods of a quote and of an order change hands, and where they go (1288): what a new document takes, the address
+-- How the goods of a quote and of an order change hands, and where they go (1291): what a new document takes, the address
 -- as it stood when it was taken, a confirmation in 'delivered' that needs one, the warning about a delivery to another
 -- country with the VAT as it was, and a quote that gives both to its order. Rolled back.
 begin;

@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../helpers/offline_store_faults.dart';
+import '../../helpers/until_true.dart';
 
 class _Server implements TillPort, TillOfflinePort {
   bool down = false;
@@ -233,7 +234,7 @@ void main() {
     expect(sessions.last.acceptedCount, 1);
     expect(x.queue.unread.single.sessionId, 'sess-1');
     x.session.dismissOfflineReport();
-    await pumpEventQueue();
+    await untilTrue(() => x.queue.unread.isEmpty, reason: 'the report was never marked as read');
     expect(x.queue.unread, isEmpty);
   });
 

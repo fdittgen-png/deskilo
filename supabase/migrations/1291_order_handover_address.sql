@@ -269,7 +269,7 @@ begin
   p_header := public.document_handover_clean(p_header);
   for v_key in select jsonb_object_keys(p_header - 'requested_on' - 'delivery_mode' - 'addresses') loop$n$);
   if v_def is null then
-    raise exception '1288: the customer_quote_header_clean anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1291: the customer_quote_header_clean anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -309,7 +309,7 @@ begin
                     else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
                             from jsonb_each(v_rev.header || v_header) e where e.value <> 'null'::jsonb) end),$n$);
   if v_def is null then
-    raise exception '1288: a save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1291: a save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -507,7 +507,7 @@ begin
   end if;
   if v_o.reference is null then$n$);
   if v_def is null then
-    raise exception '1288: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1291: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -528,7 +528,7 @@ $o$,
         'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
 $n$);
   if v_def is null then
-    raise exception '1288: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1291: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -575,4 +575,4 @@ $fn$;
 revoke execute on function public.customer_quote_json(public.customer_quotes) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1288);
+select public.set_deskilo_schema_version(1291);

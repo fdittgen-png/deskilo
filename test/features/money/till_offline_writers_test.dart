@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/offline_store_faults.dart';
+import '../../helpers/until_true.dart';
 
 const _bread = OfflinePrice(
   itemId: 'bread',
@@ -32,6 +33,9 @@ final _t0 = DateTime.utc(2026, 12, 11, 9);
 /// The server: answers every sale it is sent once it is let to.
 class _Port implements TillOfflinePort {
   Completer<void>? gate;
+
+  /// A send has reached the server, whether or not [gate] lets it be answered yet.
+  bool reached = false;
   final sent = <String>[];
 
   @override
@@ -42,6 +46,7 @@ class _Port implements TillOfflinePort {
     required List<OfflineSale> sales,
     required int minorDigits,
   }) async {
+    reached = true;
     await gate?.future;
     sent.addAll(sales.map((s) => s.requestId));
     return OfflineSyncAnswer(
@@ -211,7 +216,7 @@ void main() {
     );
     final port = _Port()..gate = Completer<void>();
     final sending = a.sync(port, workspaceId: 'w', minorDigits: 2);
-    await pumpEventQueue();
+    await untilTrue(() => port.reached, reason: 'the sales were never sent');
     await b.record(
       basket: _basket,
       cashGivenMinor: 200,

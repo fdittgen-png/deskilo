@@ -5,7 +5,7 @@
 # header and the prices); against them the change is how the goods change hands and where they go: two header keys checked,
 # their defaults and addresses set at a save, carried by the quote to its order, and one key of the quote's answer.
 # pgTAP 960 runs all four; 875 and 895 the header, 850 and 726 the order of a quote, 717 the quotes behind orders.
-customer_order_header_clean@1288
-save_customer_quote_draft_v1@1288
-create_order_from_quote_v1@1288
-customer_quote_json@1288
+customer_order_header_clean@1291
+save_customer_quote_draft_v1@1291
+create_order_from_quote_v1@1291
+customer_quote_json@1291
