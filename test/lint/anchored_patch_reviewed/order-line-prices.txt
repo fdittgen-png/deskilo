@@ -1,0 +1,5 @@
+# restates save_customer_order_draft_v1 (1261, itself a whole restatement that no migration patched since) from
+# that text; against it the change is the configured prices of the lines, worked out once the draft's currency is set,
+# for a new order and a later save alike. pgTAP 894 runs it; 850 to 853, 857, 872 to 882 and 890 to 899 keep their
+# answers.
+save_customer_order_draft_v1@1266

@@ -3,6 +3,9 @@
 // #3632 -- why the server refused a booking (DKO08, 1078): the reason its detail names, decoded once.
 library;
 
+/// What the invoice of a class pass needs from its buyer, as a refused purchase names what is missing.
+enum ClassBuyerField { name, street, city, country }
+
 /// The reason of a refused booking; [notBookable] answers a reason this app does not know.
 enum SessionBookingRefusal {
   notOpen('not_open'),
@@ -29,12 +32,13 @@ enum SessionBookingRefusal {
   ownOnly('own_only'),
   clientName('client_name'),
   // a class place bought: the person holds as many unpaid places as the business allows (the detail names how many),
-  // already holds this class unpaid, let a held place go too recently (the detail names the wait), or is no member of
-  // the business: an account that is no member buys no pass
+  // already holds this class unpaid, let a held place go too recently (the detail names the wait), is no member of a
+  // business that sells to its members only, or left out something the invoice needs (the detail names what)
   tooManyUnpaid('too_many_unpaid'),
   purchasePending('purchase_pending'),
   purchaseCooldown('purchase_cooldown'),
   guestPurchaseOff('guest_purchase_off'),
+  buyerIncomplete('buyer_incomplete'),
   // a compensation on arrhes refused: not arrhes, no paid deposit, more than the deposit, or no right to issue it
   compensation('compensation'),
   // the desk's reassignment of an appointment refused: the practitioner does not give the service, is not free then

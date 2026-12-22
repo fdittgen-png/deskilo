@@ -5,12 +5,14 @@
 // cancellation; a manager publishes a class to its members, while "all accounts" stays closed until the business and
 // its teacher allow public classes. #5000 -- the three publication choices are the kit's committing controls: a refused
 // publication shows its refusal under the switch, which shows the saved value again. #4951 -- each act names its class
-// to a screen reader: two classes of one day are told apart.
+// to a screen reader: two classes of one day are told apart. Classes of several days are shown one day at a time from
+// the chips of their days.
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/ui/form_commit_controls.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +54,7 @@ class _Directory implements ClassDirectory {
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('buying is read in class_directory_buy_test.dart');
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer}) =>
       throw UnimplementedError('buying is read in class_directory_buy_test.dart');
 
   @override
@@ -246,6 +248,47 @@ void main() {
     await _frames(tester);
     expect(_key('class-filter-none'), findsOneWidget, reason: 'Tom gives no beginner class');
     expect(tester.takeException(), isNull);
+  });
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('at ${size.width.toInt()}: a day chosen shows its classes alone, with the other filters, and all days '
+        'again', (tester) async {
+      final barre = ClassListing(id: 'c3', workspace: 'ws-1', service: 'Barre', start: DateTime.utc(2026, 12, 15, 9),
+          end: DateTime.utc(2026, 12, 15, 10), capacity: 4, left: 2, serviceId: 's-barre');
+      await _open(tester, _Directory([ClassFeed(items: [_yoga(), _pilates(), barre])]), size: size);
+      final monday = _key('class-date-${DateTime(2026, 12, 14)}');
+      final tuesday = _key('class-date-${DateTime(2026, 12, 15)}');
+      expect(find.descendant(of: monday, matching: find.text('2')), findsOneWidget, reason: 'two classes on Monday');
+
+      // the chips scroll sideways on a phone
+      Future<void> choose(Finder chip) async {
+        await tester.ensureVisible(chip);
+        await tester.tap(chip);
+        await _frames(tester);
+      }
+
+      await choose(tuesday);
+      expect(_key('published-class-c3'), findsOneWidget);
+      expect(_key('published-class-c1'), findsNothing);
+
+      await choose(monday);
+      expect(_key('published-class-c3'), findsNothing);
+      await tester.tap(_key('class-filter-service-s-pilates'));
+      await _frames(tester);
+      expect(_key('published-class-c1'), findsNothing, reason: 'the day and the service narrow together');
+      expect(_key('published-class-c2'), findsOneWidget);
+      await tester.tap(_key('class-filter-service-all'));
+      await _frames(tester);
+
+      await choose(_key('class-date-null'));
+      expect(_key('published-class-c1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('classes of one day offer no day to choose', (tester) async {
+    await _open(tester, _Directory([ClassFeed(items: [_yoga(), _pilates()])]));
+    expect(_key('class-date-null'), findsNothing);
   });
 
   testWidgets('a manager publishes a class to members; all accounts waits for the public switch', (tester) async {

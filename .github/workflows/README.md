@@ -145,12 +145,13 @@ cancel only a superseded pull request; caches hold dependencies keyed on
 a lockfile. `test/lint/workflow_source_identity_test.dart` reads the YAML
 and holds that shape (#1446 C4, `docs/ci/CI_BASELINE.md`).
 
-The database work runs as three parallel jobs, each with a stack of its own:
+The database work runs as four parallel jobs, each with a stack of its own:
 `quality · database` (the replay, pgTAP, policies, contract, payments, restore
 drill, MCP), `quality · database races` (every script that needs two real
-sessions) and `quality · database lifecycle` (install/resume/upgrade, the
-populated upgrade, the physical topology). One classifier verdict stands them
-all down; `quality · report` needs all three and is red unless each succeeded.
+sessions), `quality · database lifecycle` (install/resume/upgrade, the
+populated upgrade) and `quality · database topology` (the physical topology).
+One classifier verdict stands them all down; `quality · report` needs all four
+and is red unless each succeeded.
 Each job starts its local Supabase stack **once**, through
 `.github/actions/local-stack` — the migration replay from empty (images from GHCR as the job, #3144), with the
 database address as its output — and every discipline after it attaches
@@ -162,7 +163,7 @@ database test is one more step after `migrations`, never a second stack.
 `test/lint/local_stack_harness_test.dart` holds that shape (#1446 C5).
 
 The one exception is the physical topology (#2561 C2). Three projects
-cannot be schemas or endpoint labels on one stack, so the lifecycle job starts
+cannot be schemas or endpoint labels on one stack, so the topology job starts
 two more stacks through the same action with a `workdir`: P and W-B, each
 with its own Postgres, Auth and Storage containers, project id, ports,
 volumes and JWT secret (`scripts/topology_stacks.sh` prepares, seeds and

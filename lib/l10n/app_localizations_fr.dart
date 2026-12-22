@@ -9774,6 +9774,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classBuyAction => 'Acheter pour ce cours';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'Il manque encore à la facture : $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'nom ou société';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9790,6 +9798,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get classBuyCovered =>
       'Un abonnement que vous détenez paie déjà ce cours.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'L’établissement vous facture avec ces coordonnées. Vous devenez son client, pas un membre.';
+
+  @override
+  String get classBuyDetailsTitle => 'Vos coordonnées pour la facture';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9834,6 +9849,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Aucun abonnement payant ce cours n’est en vente ici.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Cet établissement ne peut pas vous facturer avec ces coordonnées. Vérifiez votre adresse et votre numéro de TVA, ou demandez à l’établissement.';
 
   @override
   String get classBuyPass => 'Abonnement';
@@ -44656,6 +44675,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Permet à toute personne connectée d’acheter un abonnement pour un cours ouvert à tous les comptes. Elle confirme ses coordonnées pour la facture et devient cliente de l’établissement, jamais membre. Désactivé : membres uniquement.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Comment une personne rejoint un cours ou une formation dont la prestation ne fixe pas sa propre manière : en réservant une place, ou en envoyant une demande que vous acceptez ou refusez. Une séance peut fixer la sienne.';
 
@@ -45323,6 +45346,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Cours : délai avant de réserver à nouveau un cours';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Cours : vendre des abonnements aux personnes qui ne sont pas membres';
 
   @override
   String get settingLabelSessionsJoinMode => 'Cours : manière de participer';

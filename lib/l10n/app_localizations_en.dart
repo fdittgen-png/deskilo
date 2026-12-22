@@ -9661,6 +9661,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classBuyAction => 'Buy for this class';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'The invoice still needs: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'name or company';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9676,6 +9684,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classBuyCovered => 'A pass you hold already pays for this class.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'The business invoices you with these details. You become its customer, not a member.';
+
+  @override
+  String get classBuyDetailsTitle => 'Your details for the invoice';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9718,6 +9733,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'No pass that pays for this class is on sale here.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'This business cannot invoice you with these details. Check your address and tax number, or ask the business.';
 
   @override
   String get classBuyPass => 'Pass';
@@ -44145,6 +44164,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.';
 
@@ -44784,6 +44807,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Classes: sell passes to people who are not members';
 
   @override
   String get settingLabelSessionsJoinMode => 'Classes: way to join';

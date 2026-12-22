@@ -8,7 +8,9 @@
 -- billing. The person may release their own hold, nobody else's. A person holds at most one unpaid place (the
 -- business's limit), one per class, and after letting a hold go waits before holding any class again. A pass is activated and
 -- used only once its place is paid. A request id reused for another sale is refused, and one invoice backs one
--- purchase. An account that is no member of the business buys nothing and stays no member. Rolled back.
+-- purchase. An account that is no member of the business buys nothing where the business sells to its members only; where it
+-- sells to guests, the account buys a pass and stays no member: its guest record becomes a billing customer. A hold that
+-- cannot be let go keeps no other from ending. Rolled back.
 --
 -- Two connections, proved on one: pgTAP runs in one session, so each race is replayed as the two orders it can take,
 -- and the design is what makes them the only orders. Two buyers of one last place both lock the session's row (the
@@ -17,9 +19,11 @@
 -- purchase's row lock, the lapse only for a hold that has ended and the settlement only for one that has not: whichever
 -- locks first decides, and the other reads the state it left -- the case below where the money comes after the hold
 -- ended is the one where the lapse locks second. A settlement told twice finds the purchase paid, and the take is once
--- per booking.
+-- per booking. Two first purchases of one guest at once: both take the class lock of their account and business before
+-- they look for the guest record, so the second waits, then finds the record the first made. The test below reads that
+-- lock as held, and the second call as the one that waited.
 begin;
-select plan(42);
+select plan(87);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00052510' || lpad(n::text, 4, '0'))::uuid;
@@ -79,13 +83,63 @@ create function pg_temp.end_hold(p_session int, n int) returns void language sql
   update public.session_place_purchases set hold_until = now() - make_interval(mins => 1)
    where id = (pg_temp.pp(p_session, n)).id;
 $f$;
+-- the guest record of person n, and their purchase of class s (each has one)
+create function pg_temp.gid(n int) returns uuid language sql as $f$
+  select g.member_id from public.class_guest_keys g where g.workspace_id = pg_temp.u(101) and g.account_id = pg_temp.u(n)
+$f$;
+create function pg_temp.gpp(p_session int, n int) returns public.session_place_purchases language sql as $f$
+  select d.* from public.session_place_purchases d join public.session_bookings b on b.id = d.booking_id
+   where d.session_id = pg_temp.u(p_session) and b.member_id = pg_temp.gid(n)
+$f$;
+-- person n buys class s under request r as the buyer they confirmed
+create function pg_temp.gbuy(n int, r int, s int, p_buyer jsonb) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select public.class_buy_v1(%L, %L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(r),
+                                  pg_temp.u(s), pg_temp.u(901), p_buyer))
+$f$;
+-- what a refused purchase of Gaston says is missing from the buyer
+create function pg_temp.missing(p_buyer jsonb) returns text language plpgsql as $f$
+declare d text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(5), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  begin
+    perform public.class_buy_v1(pg_temp.u(101), pg_temp.u(2002), pg_temp.u(706), pg_temp.u(901), p_buyer);
+    d := '{"missing": "bought"}';
+  exception when others then
+    get stacked diagnostics d = pg_exception_detail;
+  end;
+  perform set_config('request.jwt.claims', '', true);
+  return d::jsonb ->> 'missing';
+end $f$;
+-- what person n may do as a member of the business: whether they are one, may book, and how many member rows they see
+create function pg_temp.rights(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format($q$select public.is_member_of(%L)::text || ' ' || public.has_permission(%L, 'makeReservations')::text
+    || ' ' || (select count(*) from public.members m where m.workspace_id = %L)$q$, pg_temp.u(101), pg_temp.u(101), pg_temp.u(101)))
+$f$;
+-- everything a purchase could write for an account that is no member: guest records, their bookings, invoices, grants
+create function pg_temp.guest_rows() returns text language sql as $f$
+  select format('%s %s %s %s %s', (select count(*) from public.class_guest_keys where workspace_id = pg_temp.u(101)),
+    (select count(*) from public.members where workspace_id = pg_temp.u(101) and user_id is null),
+    (select count(*) from public.session_bookings where session_id = pg_temp.u(706)),
+    (select count(*) from public.invoices i join public.members m on m.id = i.member_id
+      where i.workspace_id = pg_temp.u(101) and m.user_id is null),
+    (select count(*) from public.billing_access_grants where workspace_id = pg_temp.u(101)))
+$f$;
+-- a hold that cannot be let go: the cancellation of the booking named here fails. Made before any booking is written
+create function pg_temp.fault() returns trigger language plpgsql as $f$
+begin
+  if new.state = 'cancelled' and current_setting('t.fault', true) = old.id::text then
+    raise exception 'the test keeps this hold';
+  end if;
+  return new;
+end $f$;
+create trigger zz_test_fault before update on public.session_bookings for each row execute function pg_temp.fault();
 grant execute on all functions in schema pg_temp to authenticated;
 
--- 1 the owner; 2 Bruno, 3 Clara, 4 Dora (she holds a pass), 7 Eve, members; 6 Ana, who teaches; 5 Gaston, no member.
+-- 1 the owner; 2 Bruno, 3 Clara, 4 Dora (she holds a pass), 7 Eve, members; 6 Ana, who teaches; 5 Gaston and 8 Hugo, no members.
 -- Each row below meets a check the purchase path makes: registered, not anonymous accounts (class_account_v1)
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'buy5251-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 7) n;
+       '', now(), now(), now() from generate_series(1, 8) n;
 -- the features the path asks (sessions, passes, standalone invoices and their credit notes, invoicing on), the seller's
 -- essentials for an invoice (VAT regime and number, legal id, address) and members who may book for themselves
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
@@ -123,7 +177,8 @@ insert into public.session_practitioner_services (workspace_id, practitioner_id,
   (pg_temp.u(101), pg_temp.u(501), pg_temp.u(301)), (pg_temp.u(101), pg_temp.u(501), pg_temp.u(302));
 -- whole hours from now, days ahead: inside the booking window (14 days), before every deadline, at any hour of the day;
 -- one practitioner and one room, so no two classes overlap
--- 701 Pilates, one place; 702 Pilates, four; 703 Yoga, free; 704 Pilates, open to all accounts; 705 Pilates, one place
+-- 701 Pilates, one place; 702 Pilates, four; 703 Yoga, free; 704 Pilates, open to all accounts; 705 Pilates, one place;
+-- 706 Pilates, one place, 707 Pilates and 708 Yoga, free, open to all accounts
 insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin,
                              state, offered_price_minor, currency)
 select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(svc), pg_temp.u(501), pg_temp.u(401),
@@ -133,15 +188,18 @@ select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(svc), pg_temp.u(501), pg_te
                (2, 301, interval '3 days 2 hours', 4, 1500::bigint),
                (3, 302, interval '3 days 4 hours', 4, null::bigint),
                (4, 301, interval '4 days', 4, 1500::bigint),
-               (5, 301, interval '5 days', 1, 1500::bigint)) v(n, svc, start_after, cap, price);
--- the members see every class; 704 is open to all accounts (the business publishes, Ana consents)
+               (5, 301, interval '5 days', 1, 1500::bigint),
+               (6, 301, interval '6 days', 1, 1500::bigint),
+               (7, 301, interval '7 days', 4, 1500::bigint),
+               (8, 302, interval '8 days', 4, null::bigint)) v(n, svc, start_after, cap, price);
+-- the members see every class; 704, 706, 707 and 708 are open to all accounts (the business publishes, Ana consents)
 insert into public.class_public_workspaces (workspace_id) values (pg_temp.u(101));
 insert into public.class_teacher_opt_ins (workspace_id, practitioner_id, member_id, account_id)
 values (pg_temp.u(101), pg_temp.u(501), pg_temp.u(206), pg_temp.u(6));
 insert into public.class_listings (workspace_id, session_id, practitioner_id, service_id, audience)
-select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(case when n = 3 then 302 else 301 end),
-       case when n = 4 then 'registered' else 'members' end
-  from generate_series(1, 5) n;
+select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(case when n in (3, 8) then 302 else 301 end),
+       case when n in (4, 6, 7, 8) then 'registered' else 'members' end
+  from generate_series(1, 8) n;
 -- 901 a pass of five classes for 60 days; 902 a trial of one day, which cannot reach a class three days ahead
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency) values
   (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Cinq cours', 5, 60, 6000, 'EUR'),
@@ -247,7 +305,7 @@ select is(pg_temp.f(pg_temp.buy(2, 1012, 702, 901), 'state'), 'held', 'his place
 select is(pg_temp.f(pg_temp.buy(3, 1007, 705, 901), 'state'), 'held', 'Clara holds the one place of 705');
 do $$ begin perform public.session_book_core(pg_temp.u(101), pg_temp.u(705), pg_temp.u(204), true); end $$;
 do $$ begin perform pg_temp.end_hold(705, 3); end $$;
-select is(public.session_place_purchase_holds_tick()::text, '{"holds_lapsed": 1}', 'her hold ends unpaid');
+select is(public.session_place_purchase_holds_tick()::text, '{"holds_failed": 0, "holds_lapsed": 1}', 'her hold ends unpaid');
 select is((select format('%s %s %s %s %s', d.state, d.lapse_reason, c.total_cents, b.state, e.state)
              from public.session_place_purchases d join public.invoices c on c.id = d.credit_note_id
              join public.session_bookings b on b.id = d.booking_id join public.session_entitlements e on e.id = d.entitlement_id
@@ -255,7 +313,7 @@ select is((select format('%s %s %s %s %s', d.state, d.lapse_reason, c.total_cent
           'lapsed expired -6000 cancelled revoked', 'the place is let go, the invoice credited in full, the pass revoked');
 select is((select b.state from public.session_bookings b where b.session_id = pg_temp.u(705) and b.member_id = pg_temp.u(204)),
           'booked', 'and the waiting list moves: Dora, first waiting, takes it with her pass');
-select is(public.session_place_purchase_holds_tick()::text, '{"holds_lapsed": 0}', 'released once');
+select is(public.session_place_purchase_holds_tick()::text, '{"holds_failed": 0, "holds_lapsed": 0}', 'released once');
 
 -- ── money after the hold ended ──────────────────────────────────────────────────────────────────────────────────────
 -- the lapse locking second: the money is settled first, but for a hold that has already ended
@@ -313,7 +371,7 @@ select is((select format('%s %s', (d.credit_note_id is null)::text, e.state) fro
           'true revoked', 'its pass used once, nothing is credited back, and the pass is revoked');
 
 -- ── an account that is no member ───────────────────────────────────────────────────────────────────────────────────
--- buying as a guest is a later item: refused by name, before any place, guest record or invoice is written
+-- the setting is off unless the business opts in: refused by name, before any place, guest record or invoice is written
 select is(pg_temp.buy(5, 1014, 704, 901)
           || ' ' || ((select count(*) from public.session_bookings where session_id = pg_temp.u(704))
                      + (select count(*) from public.session_place_purchases where session_id = pg_temp.u(704)))
@@ -324,9 +382,158 @@ select ok(not exists (select 1 from public.members m where m.workspace_id = pg_t
 select is((select bool_or(has_function_privilege('authenticated', p.oid, 'execute'))
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'public' and p.proname in ('session_book_core', 'session_entitlement_sell_core',
-                    'class_buyer_of', 'session_place_purchase_lapse', 'session_place_purchases_follow',
+                    'class_buyer_of', 'class_guest_of', 'session_place_purchase_lapse', 'session_place_purchases_follow',
                     'session_place_purchase_holds_tick', 'session_place_purchase_late', 'session_rule_setting')),
           false, 'the hold, the lapse and the server''s sale are not a client''s to call');
+
+-- ── a guest buys, where the business sells to guests ────────────────────────────────────────────────────────────────
+select is((select format('%s %s %s', o ->> 'guest', jsonb_array_length(o -> 'products'), coalesce(o ->> 'buyer', 'none'))
+             from pg_temp.offer(5, 706) o), 'true 0 none', 'the setting off, Gaston is offered no pass');
+select is(pg_temp.gbuy(5, 2000, 706, '{"first_name": "Gaston", "street": "2 rue Y", "city": "Lyon", "country_code": "FR"}'),
+          'ERR DKO08 guest_purchase_off', 'nor may he buy one, however complete his details');
+insert into public.setting_values (scope, workspace_id, key, value, note)
+values ('workspace', pg_temp.u(101), 'sessions.guest_purchases', 'true'::jsonb, 'the studio sells to guests');
+select is((select format('%s %s %s', o ->> 'guest', jsonb_array_length(o -> 'products'), jsonb_typeof(o -> 'buyer'))
+             from pg_temp.offer(5, 706) o), 'true 1 object', 'the setting on, he is offered the pass, with the details to confirm');
+select is((select format('%s %s', o ->> 'guest', coalesce(o ->> 'buyer', 'none')) from pg_temp.offer(2, 706) o), 'false none',
+          'a member is asked for no details');
+select is(pg_temp.rights(5), 'false false 0', 'before buying he is no member, may book nothing, and sees no member');
+-- an app of the last release names four parameters: refused by what is missing, nothing written
+select is(pg_temp.buy(5, 2001, 706, 901), 'ERR DKO08 buyer_incomplete', 'without a buyer the purchase is refused');
+select is(pg_temp.missing('{"first_name": "Gaston"}'), '["street", "city", "country"]', 'the missing address is named');
+select is(pg_temp.missing('{"street": "2 rue Y", "city": "  ", "country_code": "FRA"}'), '["name", "city", "country"]',
+          'and a missing name, a blank city and a country that is no country code');
+-- another country: the seller must know whether the buyer is a business, which it does not: no invoice, no hold
+select ok(pg_temp.gbuy(5, 2003, 706, '{"first_name": "Gaston", "street": "2 rue Y", "city": "Mons", "country_code": "BE"}') like 'ERR DKI01%',
+          'a buyer the business cannot invoice is refused');
+select is(pg_temp.guest_rows(), '0 0 0 0 0', 'none of these wrote a guest record, a hold, an invoice or an access');
+
+select is(pg_temp.f(pg_temp.gbuy(5, 2004, 706,
+            '{"first_name": "Gaston", "last_name": "Roux", "street": "2 rue Y", "postal_code": "69001", "city": "Lyon", "country_code": "fr"}'),
+          'state'), 'held', 'Gaston, his details complete, holds the last place of 706');
+select ok(exists (select 1 from pg_locks l where l.locktype = 'advisory' and l.pid = pg_backend_pid() and l.objsubid = 1
+                     and ((l.classid::bigint << 32) | l.objid::bigint)
+                         = hashtextextended('class:' || pg_temp.u(101)::text || pg_temp.u(5)::text, 0)),
+          'under the class lock of his account: a second call at once waits, then finds the record this one made');
+select is(pg_temp.f(pg_temp.gbuy(5, 2004, 706,
+            '{"first_name": "Gaston", "last_name": "Roux", "street": "2 rue Y", "postal_code": "69001", "city": "Lyon", "country_code": "fr"}'),
+          'state') || ' ' || pg_temp.guest_rows(), 'held 1 1 1 1 1',
+          'the same call again answers the same hold: one guest record, one place, one invoice, one access');
+select is(pg_temp.gbuy(5, 2004, 706, '{"first_name": "Gaston", "street": "3 rue Z", "city": "Lyon", "country_code": "FR"}'),
+          'ERR DKO10', 'its request id names that buyer only');
+select is((select format('%s|%s|%s|%s|%s', i.member_name, i.member_address like '%2 rue Y%', i.parties -> 'buyer' ->> 'city',
+                         i.issuer_name, i.total_cents) from public.invoices i where i.id = (pg_temp.gpp(706, 5)).invoice_id),
+          'Gaston ROUX|t|Lyon|Studio Place|6000', 'the invoice names him and his address, and the business as its issuer');
+select is((select format('%s %s %s %s %s %s', m.status, m.origin, m.user_id is null, m.is_admin or m.is_owner, m.plan_id is null,
+                         m.member_number <> '') from public.members m where m.id = pg_temp.gid(5)),
+          'customer guest t f t t', 'his guest record is a numbered customer: no login, no role, no plan');
+select is(coalesce(current_setting('deskilo.guest_customer', true), '') || coalesce(current_setting('deskilo.member_return', true), ''),
+          '', 'the two markers of the change are gone');
+select is(pg_temp.rights(5), 'false false 0', 'holding a place he is still no member');
+select is(pg_temp.run_as(5, format('select count(*)::text from public.invoices where id = %L', (pg_temp.gpp(706, 5)).invoice_id))
+          || ' ' || pg_temp.run_as(2, format('select count(*)::text from public.invoices where id = %L', (pg_temp.gpp(706, 5)).invoice_id)),
+          '1 0', 'he reads his invoice; Bruno does not');
+select ok(pg_temp.run_as(5, format('select id::text from public.open_standalone_payment_intent_v1(%L, %L, %L, 6000, %L, %L, array[%L::uuid])',
+            pg_temp.u(101), pg_temp.gid(5), 'stripe', 'EUR', pg_temp.u(2100), (pg_temp.gpp(706, 5)).invoice_id)) not like 'ERR%',
+          'and opens an online payment of it');
+select is(pg_temp.gbuy(5, 2005, 707, '{"first_name": "Gaston", "street": "2 rue Y", "city": "Lyon", "country_code": "FR"}'),
+          'ERR DKO08 too_many_unpaid', 'one unpaid place at a time, as for a member');
+do $$ begin perform pg_temp.settle((pg_temp.gpp(706, 5)).invoice_id, 6000, 'confirmed'); end $$;
+select is((select format('%s %s %s %s', d.state, b.state, e.state, e.sessions_left)
+             from public.session_place_purchases d join public.session_bookings b on b.id = d.booking_id
+             join public.session_entitlements e on e.id = d.entitlement_id where d.id = (pg_temp.gpp(706, 5)).id),
+          'paid booked active 4', 'paid in time: his place is booked and the pass used once');
+-- free classes and his calendar go on with the same record
+select is(pg_temp.run_as(5, format('select public.class_reserve_v1(%L, %L)', pg_temp.u(101), pg_temp.u(708))), 'booked',
+          'he books the free class');
+select is((select count(*)::int || ' ' || count(distinct b.member_id) from public.session_bookings b
+            where b.member_id = pg_temp.gid(5) and b.state = 'booked')
+          || ' ' || (select count(*) from public.members where workspace_id = pg_temp.u(101) and user_id is null),
+          '2 1 1', 'on the same guest record');
+select is(pg_temp.run_as(5, $q$select string_agg(right(i ->> 'id', 3) || (i ->> 'state'), ' ' order by i ->> 'id')
+            from jsonb_array_elements(public.class_feed_v1() -> 'items') i where i ->> 'booking' is not null$q$),
+          '706booked 708booked', 'the directory shows him both places');
+select is((select count(*)::int from jsonb_array_elements(public.me_calendar_page(pg_temp.u(5), now(), now() + interval '10 days') -> 'items') i
+            where i::text like '%' || (pg_temp.gpp(706, 5)).booking_id::text || '%'
+               or i::text like '%' || pg_temp.u(706)::text || '%'), 1, 'and his calendar the class he bought');
+select is(pg_temp.rights(5), 'false false 0', 'having paid he is still no member');
+
+-- Hugo books a free class first: the record that made is the one that buys
+select is(pg_temp.run_as(8, format('select public.class_reserve_v1(%L, %L)', pg_temp.u(101), pg_temp.u(708))), 'booked',
+          'Hugo books the free class as a guest');
+create temp table hugo as select pg_temp.gid(8) as id;
+select is(pg_temp.f(pg_temp.gbuy(8, 2010, 707,
+            '{"company": "Hugo SARL", "street": "5 rue W", "city": "Nantes", "country_code": "FR", "vat_id": "FR12345678901"}'), 'state'),
+          'held', 'then holds a priced one');
+select is((select format('%s %s', m.status, m.id = (select id from hugo)) from public.members m where m.id = pg_temp.gid(8)),
+          'customer t', 'with the same record, now a customer');
+do $$ begin
+  update public.session_bookings set held_until = now() - interval '1 minute' where id = (pg_temp.gpp(707, 8)).booking_id;
+  update public.session_place_purchases set hold_until = now() - interval '1 minute' where id = (pg_temp.gpp(707, 8)).id;
+end $$;
+select is(public.session_place_purchase_holds_tick()::text, '{"holds_failed": 0, "holds_lapsed": 1}', 'his hold ends unpaid');
+select is((select format('%s %s %s %s %s', d.state, b.state, e.state, c.total_cents, c.issuer_name)
+             from public.session_place_purchases d join public.invoices c on c.id = d.credit_note_id
+             join public.session_bookings b on b.id = d.booking_id join public.session_entitlements e on e.id = d.entitlement_id
+            where d.id = (pg_temp.gpp(707, 8)).id),
+          'lapsed cancelled revoked -6000 Studio Place', 'let go as a member''s is, the credit note issued by the business');
+select is(pg_temp.gbuy(8, 2011, 704, '{"company": "Hugo SARL", "street": "5 rue W", "city": "Nantes", "country_code": "FR"}'),
+          'ERR DKO08 purchase_cooldown', 'and he waits before the next hold');
+-- the business revokes his access; a new purchase gives a new one, the revoked one stays revoked
+do $$ begin
+  update public.billing_access_grants set revoked_at = now(), revoked_by_user_id = pg_temp.u(1)
+   where financial_subject_id = pg_temp.gid(8);
+  update public.session_place_purchases set lapsed_at = now() - interval '1 hour' where state = 'lapsed';
+end $$;
+select is(pg_temp.f(pg_temp.gbuy(8, 2012, 704, '{"company": "Hugo SARL", "street": "7 rue V", "city": "Nantes", "country_code": "FR"}'),
+                    'state'), 'held', 'the wait over, he holds another class');
+select is((select format('%s %s', count(*), count(*) filter (where g.revoked_at is null and g.accepted_at is not null
+                                                            and g.principal_user_id = pg_temp.u(8)))
+             from public.billing_access_grants g where g.financial_subject_id = pg_temp.gid(8)),
+          '2 1', 'with one live access beside the revoked one');
+select is((select format('%s|%s|%s', b.street, b.vat_id, b.revision) from public.billing_parties b where b.member_id = pg_temp.gid(8)),
+          '7 rue V||2', 'the details as he confirmed them last: the new address, and the tax number he left out gone');
+
+-- ── one hold that cannot be let go ──────────────────────────────────────────────────────────────────────────────────
+select is(pg_temp.f(pg_temp.buy(3, 2020, 707, 901), 'state') || ' ' || pg_temp.f(pg_temp.buy(7, 2021, 707, 901), 'state'),
+          'held held', 'Clara and Eve hold places too');
+do $$ begin
+  -- Eve removed her display name since: her credit note says what a member's always did
+  update public.profiles set display_name = '' where id = pg_temp.u(7);
+  update public.session_bookings set held_until = now() - interval '1 minute'
+   where id in ((pg_temp.gpp(704, 8)).booking_id, (pg_temp.pp(707, 3)).booking_id, (pg_temp.pp(707, 7)).booking_id);
+  update public.session_place_purchases set hold_until = now() - interval '3 minutes' where id = (pg_temp.gpp(704, 8)).id;
+  update public.session_place_purchases set hold_until = now() - interval '2 minutes' where id = (pg_temp.pp(707, 3)).id;
+  update public.session_place_purchases set hold_until = now() - interval '1 minute' where id = (pg_temp.pp(707, 7)).id;
+  perform set_config('t.fault', (pg_temp.pp(707, 3)).booking_id::text, true);
+end $$;
+select is(public.session_place_purchase_holds_tick()::text, '{"holds_failed": 1, "holds_lapsed": 2}',
+          'three holds end, the middle one cannot be let go: it is counted, and the others end');
+select is((pg_temp.gpp(704, 8)).state || ' ' || (pg_temp.pp(707, 3)).state || ' ' || (pg_temp.pp(707, 7)).state, 'lapsed held lapsed',
+          'the one before and the one after it are let go');
+do $$ begin perform set_config('t.fault', '', true); end $$;
+select is(public.session_place_purchase_holds_tick()::text || ' ' || (pg_temp.pp(707, 3)).state,
+          '{"holds_failed": 0, "holds_lapsed": 1} lapsed', 'and the next run lets the third go');
+select is((select format('%s|%s', (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 3)).credit_note_id),
+                         (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 7)).credit_note_id))),
+          'Person 3|', 'a member''s credit note names its issuer as before, also one whose display name is empty');
+
+-- ── the signatures, the setting off again, and a guest who joins ────────────────────────────────────────────────────
+select is(format('%s %s %s', to_regprocedure('public.class_buy_v1(uuid, uuid, uuid, uuid)') is null,
+                 has_function_privilege('authenticated', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)', 'execute'),
+                 has_function_privilege('anon', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)', 'execute')),
+          't t f', 'one purchase command, for signed-in people');
+do $$ begin
+  update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'sessions.guest_purchases';
+end $$;
+select is(pg_temp.gbuy(8, 2030, 704, '{"company": "Hugo SARL", "street": "7 rue V", "city": "Nantes", "country_code": "FR"}')
+          || ' ' || (pg_temp.offer(8, 704) ->> 'covered'), 'ERR DKO08 guest_purchase_off false',
+          'the setting off again, a guest who bought before buys no more');
+insert into public.members (id, workspace_id, user_id, status, joined_at)
+values (pg_temp.u(205), pg_temp.u(101), pg_temp.u(5), 'active', '2026-01-01');
+select is((public.class_buyer_of(pg_temp.u(101), pg_temp.u(5))).id, pg_temp.u(205), 'Gaston joins: he buys as the member he is');
+select ok(pg_temp.run_as(5, format('select public.export_my_data(%L)::text', pg_temp.u(101))) like '%' || pg_temp.gid(5)::text || '%',
+          'and his data export still names the record he bought with as a guest');
 
 select * from finish();
 rollback;

@@ -9741,6 +9741,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classBuyAction => 'Acquista per questa lezione';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'Alla fattura manca ancora: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'nome o azienda';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9757,6 +9765,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get classBuyCovered =>
       'Un abbonamento che Lei possiede paga già questa lezione.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'L’attività Le emette la fattura con questi dati. Lei diventa un suo cliente, non un membro.';
+
+  @override
+  String get classBuyDetailsTitle => 'I Suoi dati per la fattura';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9799,6 +9814,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Qui non è in vendita alcun abbonamento che paghi questa lezione.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Questa attività non può emetterLe fattura con questi dati. Controlli l’indirizzo e la partita IVA, oppure chieda all’attività.';
 
   @override
   String get classBuyPass => 'Abbonamento';
@@ -44533,6 +44552,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Consente a chiunque abbia effettuato l’accesso di acquistare un abbonamento per una lezione aperta a tutti gli account. La persona conferma i propri dati per la fattura e diventa cliente dell’attività, mai membro. Disattivato: solo membri.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Come una persona partecipa a un corso o a un percorso il cui servizio non fissa un proprio modo: prenotando un posto oppure inviando una richiesta che lei accetta o rifiuta. Una sessione può fissare il proprio.';
 
@@ -45204,6 +45227,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Lezioni: attesa prima di tenere di nuovo una lezione';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Lezioni: vendere abbonamenti a chi non è membro';
 
   @override
   String get settingLabelSessionsJoinMode => 'Corsi: modo di partecipare';

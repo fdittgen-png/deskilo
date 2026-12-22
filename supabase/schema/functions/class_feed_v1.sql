@@ -31,8 +31,8 @@ begin
       join public.session_practitioners p on p.id=s.practitioner_id
       left join public.class_listings l on l.session_id=s.id and l.service_id=s.service_id and l.practitioner_id=s.practitioner_id
       left join lateral (select b.* from public.session_bookings b join public.members m on m.id=b.member_id
-        left join public.class_guest_keys g on g.member_id=m.id and m.user_id is null and m.status='exited'
-        where b.session_id=s.id and b.state in ('booked','held','offered','waiting') and (m.user_id=actor or g.account_id=actor)
+        where b.session_id=s.id and b.state in ('booked','held','offered','waiting')
+          and (m.user_id=actor or m.id=(select public.class_guest_of(s.workspace_id,actor)))
         limit 1) mine on true
       where (p_booking is null or mine.id=p_booking) and s.state='scheduled' and s.starts_at>now() and v.offered_as='class'
         and (s.workspace_id=p_workspace or (p_workspace is null and (public.class_visible_v1(s)

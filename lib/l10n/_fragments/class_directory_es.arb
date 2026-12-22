@@ -41,5 +41,12 @@
   "refusalSessionTooManyUnpaid": "Ya reserva {n, plural, one{{n} plaza de clase} other{{n} plazas de clase}} con el bono sin pagar. Pague una, o espere a que venza su reserva, para comprar otra.",
   "refusalSessionPurchasePending": "Esta clase ya está reservada para usted mientras se paga su bono. Reanude esa compra.",
   "refusalSessionPurchaseCooldown": "Liberó una plaza reservada hace un momento. Espere {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} antes de reservar de nuevo una clase.",
-  "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes."
+  "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
+  "classBuyDetailsTitle": "Sus datos para la factura",
+  "classBuyDetailsIntro": "El negocio le factura con estos datos. Usted pasa a ser su cliente, no un miembro.",
+  "classBuyBuyerMissing": "A la factura aún le falta: {fields}.",
+  "classBuyBuyerName": "nombre o empresa",
+  "classBuyNotInvoiceable": "Este negocio no puede facturarle con estos datos. Compruebe su dirección y su número de IVA, o pregunte al negocio.",
+  "settingLabelSessionsGuestPurchases": "Clases: vender bonos a personas que no son miembros",
+  "settingHintSessionsGuestPurchases": "Permite que cualquier persona con sesión iniciada compre un bono para una clase abierta a todas las cuentas. Confirma sus datos para la factura y pasa a ser cliente del negocio, nunca miembro. Desactivado: solo miembros."
 }

@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -61,7 +62,7 @@ class _NoClasses implements ClassDirectory {
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('the peek never buys a class');
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer}) =>
       throw UnimplementedError('the peek never buys a class');
 
   @override
