@@ -53,6 +53,9 @@ Future<FakeSupplierRepository> _pump(
   Widget? child,
   Supplier supplier = _supplier,
   List<BillingParty> customers = const [],
+  Set<WorkspacePermission> rights = const {WorkspacePermission.managePurchases},
+  double? width,
+  Locale? locale,
 }) async {
   final repo = FakeSupplierRepository()..suppliers.add(supplier);
   final billed = FakeBillingCustomerRepository();
@@ -66,7 +69,7 @@ Future<FakeSupplierRepository> _pump(
         ...standardTestOverrides(),
         supplierRepositoryProvider.overrideWithValue(repo),
         billingCustomerRepositoryProvider.overrideWithValue(billed),
-        myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases}),
+        myPermissionsProvider.overrideWithValue(rights),
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.supplyExpenses}),
         memberNamesProvider.overrideWith(
           (ref) async => const {
@@ -78,15 +81,22 @@ Future<FakeSupplierRepository> _pump(
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         home: Scaffold(
-          body:
-              child ??
-              SupplierPartyMemberCard(
-                workspaceId: 'ws-1',
-                supplier: supplier,
-                mayLink: billing,
-                mayReadCustomers: billing,
-              ),
+          // the record scrolls, as on its page
+          body: SingleChildScrollView(
+            child: SizedBox(
+              width: width,
+              child:
+                  child ??
+                  SupplierPartyMemberCard(
+                    workspaceId: 'ws-1',
+                    supplier: supplier,
+                    mayLink: billing,
+                    mayReadCustomers: billing,
+                  ),
+            ),
+          ),
         ),
       ),
     ),
@@ -340,6 +350,37 @@ void main() {
     expect(_key('supplier-party-pick-c-mail'), findsOneWidget);
     expect(find.textContaining('Same name'), findsNothing);
   });
+
+  // the panel beside a table is this narrow, and these are the longest labels
+  for (final locale in const [Locale('de'), Locale('fr')]) {
+    for (final (what, tile, button, linkedTo, customer) in const [
+      ('an unlinked supplier', 'supplier-party-none', 'supplier-party-link', null, null),
+      ('a linked supplier', 'supplier-party-member', 'supplier-party-unlink', 'c-atelier', null),
+      ('an unlinked customer', 'customer-supplier-none', 'customer-supplier-link', null, _atelier),
+      ('a linked customer', 'member-role-supplier-s-mats', 'supplier-party-unlink', 'c-atelier', _atelier),
+    ]) {
+      testWidgets('$what in a narrow panel, $locale: the button stands under the words, inside the tile', (tester) async {
+        await _pump(
+          tester,
+          width: 220,
+          locale: locale,
+          rights: _both,
+          linkedTo: linkedTo,
+          customers: [_atelier],
+          child: customer == null
+              ? null
+              : SupplierRoleTile(workspaceId: 'ws-1', memberId: customer.subjectId, customer: customer),
+        );
+        expect(tester.takeException(), isNull);
+        final all = tester.getRect(_key(tile));
+        final action = tester.getRect(_key(button));
+        expect(all.width, lessThanOrEqualTo(220));
+        expect(action.left >= all.left && action.right <= all.right && action.bottom <= all.bottom, isTrue);
+        final words = find.descendant(of: _key(tile), matching: find.byType(Text)).first;
+        expect(action.top, greaterThanOrEqualTo(tester.getRect(words).bottom));
+      });
+    }
+  }
 
   for (final width in [390.0, 1440.0]) {
     group('a billing customer\'s record at ${width.toInt()}', () {
