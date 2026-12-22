@@ -6301,7 +6301,7 @@ routine public.session_pass_endings_queue(p_limit integer) -> integer | function
 routine public.session_pass_renewed(p_e session_entitlements) -> boolean | function | definer | stable | exec:service_role | body:d74bbc64804d
 routine public.session_place_product_applies(p_p session_entitlement_products, p_s sessions) -> boolean | function | definer | stable | exec:service_role | body:4e38804ace4c
 routine public.session_place_purchase_answer(p_pp session_place_purchases) -> jsonb | function | definer | stable | exec:service_role | body:c7904244eaec
-routine public.session_place_purchase_holds_tick() -> jsonb | function | definer | volatile | exec:service_role | body:cbb664994649
+routine public.session_place_purchase_holds_tick() -> jsonb | function | definer | volatile | exec:service_role | body:de1f624ccf7e
 routine public.session_place_purchase_lapse(p_purchase uuid, p_released boolean) -> boolean | function | definer | volatile | exec:service_role | body:c92c21b1a725
 routine public.session_place_purchase_late(p_purchase uuid, p_kind text, p_ref uuid, p_amount bigint, p_ledger uuid) -> void | function | definer | volatile | exec:service_role | body:54f044be2d25
 routine public.session_place_purchases_follow(p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:a0288ffb4468
