@@ -42,6 +42,7 @@ import 'invoice_details_section.dart';
 import 'invoice_page_bar.dart';
 import 'invoice_page_parts.dart';
 import 'invoicing_reads.dart';
+import 'withdrawal_notices_card.dart';
 
 /// What the story needs beyond the receivable: the hold's reason, and the
 /// day a cancelled invoice was cancelled with the number that replaced it.
@@ -245,6 +246,8 @@ class InvoicePage extends ConsumerWidget {
                     invoice: invoice,
                     replacedByNumber: replacement?.number ?? '',
                   ),
+                  // the withdrawal notice for the pass this invoice sold, for whoever reads the customers' invoices
+                  WithdrawalNoticesCard(workspaceId: invoice.workspaceId, invoiceId: invoice.id),
                 ],
               ),
             ),

@@ -195,6 +195,41 @@ void main() {
     expect(red.out, contains("'Lifecycle' regressed"));
   });
 
+  test('the topology row follows the topology verdict, never the one on the '
+      'SQL jobs', () {
+    final manifest = File('${_dir.path}/manifest.psv')
+      ..writeAsStringSync(
+        '${_manifest}Topology|database-topology|step|conditional||stacks\n',
+      );
+    ({int code, String out}) report(String verdicts) {
+      final reportDir = Directory('${_dir.path}/report')..createSync();
+      File('${reportDir.path}/a.psv').writeAsStringSync(
+        'Tests|success|1 234 tests\n'
+        'Coverage|success|62%\n'
+        'Tenant isolation|success|41 tables\n'
+        'Topology|not_applicable|\n',
+      );
+      File('${reportDir.path}/classification.txt').writeAsStringSync(verdicts);
+      final r = Process.runSync(
+        'bash',
+        ['scripts/quality_report.sh', reportDir.path, manifest.path],
+      );
+      reportDir.deleteSync(recursive: true);
+      return (code: r.exitCode, out: '${r.stdout}${r.stderr}');
+    }
+
+    final own = report(
+      'database|required|x.sql|v8\ntopology|not_applicable|no path|v8\n',
+    );
+    expect(own.code, 0, reason: own.out);
+
+    final borrowed = report(
+      'database|not_applicable|no path|v8\ntopology|required|a.dart|v8\n',
+    );
+    expect(borrowed.code, 1, reason: borrowed.out);
+    expect(borrowed.out, contains('without the classifier'));
+  });
+
   test('not_measured passes for a coverage row only on a run without '
       'coverage (a train run); a pull request keeps the gate', () {
     const rows = 'Tests|success|1 234 tests\n'

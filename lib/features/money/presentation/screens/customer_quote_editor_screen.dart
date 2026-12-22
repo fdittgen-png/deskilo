@@ -165,7 +165,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
     read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
     // a quote is in the business's currency
-    document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: null),
+    // a quotation has no discount of its own
+    document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: null, discount: null),
     format: () => appFormatOf(context),
     currency: ref.read(invoicingBusinessProvider).currency,
     changed: _form.changed,

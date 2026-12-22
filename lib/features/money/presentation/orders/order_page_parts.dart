@@ -20,6 +20,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
 import '../order_print.dart';
 import '../payment_method_labels.dart';
+import '../quotes/document_vat_lines.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
@@ -68,6 +69,7 @@ class OrderSummaryCard extends StatelessWidget {
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
           ),
+          if (shown?.totals case final totals?) DocumentVatLines(totals: totals),
           if (shown != null) ...[
             Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),
             if (shown.requestedOn case final day?)
@@ -81,6 +83,13 @@ class OrderSummaryCard extends StatelessWidget {
               Text(
                 l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
                 key: const ValueKey('order-payment-method'),
+                style: quiet,
+              ),
+            // the discount on the whole order, which its lines' prices already carry
+            if (shown.header.discountRate case final percent?)
+              Text(
+                l10n.orderDiscountLine(appFormatOf(context).ratePercent(percent)),
+                key: const ValueKey('order-discount'),
                 style: quiet,
               ),
             // the person to talk to at the customer, as the revision shown copied them

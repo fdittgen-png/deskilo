@@ -95,8 +95,8 @@ jobs:
             echo "The tree \`$tree\` was proved green by that pull-request run; the suite is not repeated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # The run's scope: `full`, or the shards (and `database`) a queue run's
-  # change touches. Computed HERE, never taken from the dispatcher: only a
+  # The run's scope: `full`, or the shards (and `database`, `topology`) a queue
+  # run's change touches. Computed HERE, never taken from the dispatcher: only a
   # dispatch on train/* or check/* is scoped, against the merge base with the
   # newest int/v3-r* branch, by the calculator and map of THAT base
   # (tool/quality_scope.dart run in a worktree of the merge base, --root on
@@ -107,28 +107,36 @@ jobs:
   # other run, every doubt (no int, no merge base, a failed fetch, diff or
   # calculator, an answer that is not a list of known ids) and a job that
   # died are `full`: every consumer reads `needs.scope.outputs.scope || 'full'`.
+  #
+  # The same job classifies the change, below: two jobs in a row waited twice
+  # for a runner before the first database job could start (3.7 minutes on 22
+  # December 2026 while another merge run held the runners).
   scope:
-    name: scope of the run
+    name: classify the change
     runs-on: ubuntu-latest
     needs: [tested]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 10
     outputs:
       scope: ${{ steps.compute.outputs.scope }}
+      database: ${{ steps.verdict.outputs.database }}
+      topology: ${{ steps.verdict.outputs.topology }}
+      web: ${{ steps.verdict.outputs.web }}
     env:
       QUEUE_RUN: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) }}
     steps:
       - uses: actions/checkout@v4
-        if: env.QUEUE_RUN == 'true'
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
-        if: env.QUEUE_RUN == 'true'
         with:
           sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
+      # A calculator that dies leaves no scope, which every reader takes for
+      # `full`: it must not keep the classification below from running.
       - name: Compute the scope
         id: compute
+        continue-on-error: true
         run: |
           set -uo pipefail
           emit() {
@@ -160,50 +168,35 @@ jobs:
           out=$(cd "$base" && dart tool/quality_scope.dart \
             --base "$mb" --head "$GITHUB_SHA" --root "$GITHUB_WORKSPACE" | tail -n 1) \
             || emit full "the calculator of the base failed"
-          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database'
+          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database|topology'
           if [ "$out" = "full" ] || ! grep -qxE "($ids)(,($ids))*" <<<"$out"; then
             emit full "the calculator answered '$out'"
           fi
           emit "$out" "int/$int, merge base $mb, calculator of the base"
 
-  # #1446 C2 — which work this change REQUIRES, decided by the checked-in
-  # classifier from the complete diff (full git data, NUL-delimited names,
-  # renames counted twice) through .github/actions/classify-change — the
-  # same invocation web.yml makes, so there is one decision and no path
-  # list to drift from it. It selects work, never whether a run may
-  # report: every required context below still reports. Anything the
-  # classifier cannot prove independent runs everything; so does every
-  # push to master, the nightly run, a manual dispatch, a diff it could
-  # not read completely, and a classifier that died — a missing verdict
-  # is `required`, never `not_applicable`.
-  # #3753 -- this job, the static gates and the test shards stop when the run
-  # is cancelled (`!cancelled()`, as the database job since #3318): with
-  # `always()` the jobs of a superseded head ran to their end and the new head
-  # waited behind them. The two required aggregates keep `always()`.
-  classify:
-    name: classify the change
-    runs-on: ubuntu-latest
-    needs: [tested, scope]
-    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
-    timeout-minutes: 5
-    outputs:
-      database: ${{ steps.verdict.outputs.database }}
-      web: ${{ steps.verdict.outputs.web }}
-    env:
-      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none # every commit, file contents only when read
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
-        with:
-          sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
-      - id: verdict
+      # #1446 C2 — which work this change REQUIRES, decided by the checked-in
+      # classifier from the complete diff (full git data, NUL-delimited names,
+      # renames counted twice) through .github/actions/classify-change — the
+      # same invocation web.yml makes, so there is one decision and no path
+      # list to drift from it. It selects work, never whether a run may
+      # report: every required context below still reports. Anything the
+      # classifier cannot prove independent runs everything; so does every
+      # push to master, the nightly run, a manual dispatch, a diff it could
+      # not read completely, and a classifier that died — a missing verdict
+      # is `required`, never `not_applicable`.
+      - name: Classify the change
+        id: verdict
         uses: ./.github/actions/classify-change
+        env:
+          QUALITY_SCOPE: ${{ steps.compute.outputs.scope || 'full' }}
         with:
           artifact: quality-classification-attempt-${{ github.run_attempt }}
 
+  # #3753 -- the job above, the static gates and the test shards stop when the run
+  # is cancelled (`!cancelled()`, as the database job since #3318): with
+  # `always()` the jobs of a superseded head ran to their end and the new head
+  # waited behind them. The two required aggregates keep `always()`.
+  #
   # #3475 -- the static gates run beside the tests, not before them: the gate
   # job used to run its preconditions (secret scan, l10n, codegen, the package
   # suites, analyze, the browser startup proof) and THEN its 7 minutes of tests,
@@ -1411,21 +1404,6 @@ jobs:
             report/test-timings.md
             report/test-events.jsonl
 
-      # ADVISORY, deliberately non-blocking. Master DOES have protection
-      # — one required context, this job's name — and `branch_protection.sh`
-      # names the two the database half should add. Applying that is a
-      # repository-settings change and belongs to whoever owns the
-      # repository, so this reports the drift rather than failing over it.
-      #
-      # #1446: `--advisory` still exits 0, but prints and summarises
-      # `result=`. This token cannot read protection, so the honest answer
-      # is `unverified-access`: a green step is NOT settings evidence.
-      - name: Branch protection drift (advisory)
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/branch_protection.sh verify --advisory
-
       - name: Rows
         if: always()
         run: |
@@ -1512,7 +1490,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     # #3318 — still run if classification fails, but let cancellation stop
     # this long job and release the PR's concurrency slot for its new head.
     # `always()` also survives cancellation and strands the replacement.
@@ -1524,13 +1502,13 @@ jobs:
       # database row as such, with the classifier's reason, and BOTH this
       # job and the report accept that only with the classification
       # artifact in hand.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -1575,9 +1553,9 @@ jobs:
         continue-on-error: true
         env:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
-          # The files that cannot wait on each other run four at a time, the
-          # rest serially after them (scripts/pgtap_run.sh says which). The
-          # nightly runs every file serially, so a leak between files shows.
+          # Four files at a time, each on a copy of the database of its own
+          # (scripts/pgtap_run.sh). The nightly runs them one after another in
+          # one database, so a leak between files shows.
           PGTAP_JOBS: ${{ github.event_name == 'schedule' && '1' || '4' }}
         run: |
           # #1335 — without pipefail this step reported `tee`'s exit code,
@@ -1700,8 +1678,9 @@ jobs:
       # #1446 C5 — its seed is the only data that stays in the SHARED
       # database, so it runs after every step that expects to find only
       # its own rows there (the payment checks name theirs by run). The
-      # two-session scripts and the lifecycle drills have stacks of their
-      # own, in `quality · database races` and `quality · database lifecycle`.
+      # two-session scripts, the install drills and the populated upgrade have
+      # stacks of their own, in `quality · database races`, `quality · database
+      # lifecycle` and `quality · database archive`.
       # test/lint/local_stack_harness_test.dart holds this order.
       - name: Restore drill
         id: restore
@@ -1814,9 +1793,8 @@ jobs:
             "Every MCP tool has executed evidence=${{ steps.mcp_coverage.outcome }}"
 
   # The two-session checks, beside the disciplines above on a stack of their own.
-  # A race needs two real connections and waits on purpose, so its scripts run
-  # one after the other: seven minutes that pgTAP and the payment checks used to
-  # wait for. They need only a replayed database and nothing the disciplines
+  # A race needs two real connections and waits on purpose, so the scripts run
+  # side by side. They need only a replayed database and nothing the disciplines
   # leave behind. The `database` verdict stands this job down with the others,
   # and `quality · report` fails on any result of it but success.
   database_races:
@@ -1826,18 +1804,18 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -1862,93 +1840,16 @@ jobs:
         continue-on-error: true
         uses: ./.github/actions/local-stack
 
-      # #1232 — the one property no pgTAP file can make, because every
-      # one of them runs in a single transaction and a race needs two
-      # connections. Two real psql processes, one seat.
-      - name: Two sessions, one seat
+      # The property no pgTAP file can prove, because each is one transaction and
+      # a race needs two connections. The script holds the list of them; the
+      # report rows below read the verdicts it leaves as outputs.
+      - name: Two real sessions
         id: race
         if: steps.migrations.outcome == 'success'
         continue-on-error: true
         env:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
-        run: |
-          bash scripts/concurrency_check.sh "$DB_URL"
-          # #2587 C2 — the fiscal source is one snapshot under concurrent
-          # writers, uncommitted work and a revocation.
-          bash scripts/snapshot_concurrency_check.sh "$DB_URL"
-          # HMRC submission claims must serialize and grant a fresh lease after waiting.
-          bash scripts/hmrc_recovery_race.sh "$DB_URL"
-          # #3346 — a payment credit is moved or matched, never both.
-          bash scripts/credit_move_match_race.sh "$DB_URL"
-          # #3510 — two readers of one settlement: one books, the other answers unchanged.
-          bash scripts/settlement_record_race.sh "$DB_URL"
-          # #3335 — one e-invoice dispatch owner under real concurrent claims.
-          bash scripts/einvoice_claim_race.sh "$DB_URL"
-          # #3336 — admission of new work and a capability state change serialise.
-          bash scripts/capability_state_race.sh "$DB_URL"
-          # #3336 L10 — one receipted command fired twice is one invoice, one envelope.
-          bash scripts/receipted_replay_race.sh "$DB_URL"
-          # #3556 — two payments naming one invoice: the second waits, then is refused.
-          bash scripts/payment_claim_race.sh "$DB_URL"
-          # #4203 — a reimbursement and an invoice offset of one claim: the last 40.00 is consumed once.
-          bash scripts/reimbursement_offset_race.sh "$DB_URL"
-          # #4169 — two sessions moving one variant: one wins, the other is refused; another variant is untouched.
-          bash scripts/stock_variant_race.sh "$DB_URL"
-          # #4171 — two sessions putting away 18 of a delivery of 24: one wins, the other is refused.
-          bash scripts/stock_receipt_race.sh "$DB_URL"
-          # #4170 — opposing multi-item transfers never deadlock; the last stock is taken once.
-          bash scripts/stock_transfer_race.sh "$DB_URL"
-          # #4433 — two invoices taking the last piece at once: one sells it, the other waits and is refused.
-          bash scripts/invoice_goods_race.sh "$DB_URL"
-          # #4492 — a return and a void of the same sale at once: they wait for each other, nothing comes back twice.
-          bash scripts/invoice_void_return_race.sh "$DB_URL"
-          # #4492 — the counter and the stock door take the goods of one sale back at once: they wait, nothing comes back twice.
-          bash scripts/counter_return_race.sh "$DB_URL"
-          # #4436 — two tills selling the last lots of one item: one takes them, the other waits and is refused DKG03.
-          bash scripts/till_last_lot_race.sh "$DB_URL"
-          # #4366 — two tills selling the last weighed kilo of one item: one takes 0.700 kg, the other waits and is refused DKG03.
-          bash scripts/till_last_weight_race.sh "$DB_URL"
-          # #4668 — a void, a refund and a settlement asked by two sessions under two request ids: one of each.
-          bash scripts/invoice_twice_race.sh "$DB_URL"
-          # #4674 — the same request twice under one request id is one act (G1-G4), and a save from stale billing rules is refused DK409 (G5).
-          bash scripts/twice_is_once_check.sh "$DB_URL"
-          # #3631 — the timetable's run and an operator's edit of one entry at once: the edit waits, then applies one revision.
-          bash scripts/session_timetable_race.sh "$DB_URL"
-          # Twenty reservations of one room and time, against each other, classes, held appointments and bookings of its place: one holds it.
-          bash scripts/session_room_reservation_race.sh "$DB_URL"
-
-      # #1329 — the feature-flag write compares its read-set and merges
-      # under ONE row lock. Two real sessions prove there is no window
-      # between the comparison and the write.
-      - name: Two owners, one decision
-        id: flags
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        env:
-          DB_URL: ${{ steps.migrations.outputs.db-url }}
-        run: bash scripts/feature_flags_race.sh "$DB_URL"
-
-      # #3070 — verify the decision and a concurrent revocation serialize.
-      - name: Purchase decision and revocation
-        id: purchase_decision_race
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        env:
-          DB_URL: ${{ steps.migrations.outputs.db-url }}
-        run: bash scripts/purchase_decision_race.sh "$DB_URL"
-
-      # #1789 — the MCP races no pgTAP file can run: identical booking
-      # intents, void and subscription requests under one request id, and
-      # one person approving natively and through MCP at once. Two psql
-      # sessions per case, the second observed WAITING on the first, then
-      # the counts. Its rows are named by run and stay, so it runs last here.
-      - name: Two sessions, one MCP intent
-        id: mcp_races
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        env:
-          DB_URL: ${{ steps.migrations.outputs.db-url }}
-        run: bash scripts/db_race_check.sh "$DB_URL"
+        run: bash scripts/races_run.sh "$DB_URL"
 
       - name: Rows
         if: always()
@@ -1964,11 +1865,11 @@ jobs:
           fi
           {
             printf 'Concurrency|%s|two sessions race for one seat, exactly one wins\n' \
-              "${{ steps.race.outcome }}"
+              "${{ steps.race.outputs.concurrency || steps.race.outcome }}"
             printf 'Conditional writes|%s|two owners decide on one feature map, the second is refused under the lock\n' \
-              "${{ steps.flags.outcome }}"
+              "${{ steps.race.outputs.flags || steps.race.outcome }}"
             printf 'MCP races|%s|two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP\n' \
-              "${{ steps.mcp_races.outcome }}"
+              "${{ steps.race.outputs.mcp || steps.race.outcome }}"
           } > report/database-races.psv
           cat report/database-races.psv
 
@@ -1994,20 +1895,14 @@ jobs:
           fi
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
-            "Two sessions, one seat=${{ steps.race.outcome }}" \
-            "Two owners, one decision=${{ steps.flags.outcome }}" \
-            "Purchase decision and revocation=${{ steps.purchase_decision_race.outcome }}" \
-            "Two sessions, one MCP intent=${{ steps.mcp_races.outcome }}"
+            "Two real sessions=${{ steps.race.outcome }}"
 
-  # The lifecycle half of the database work, beside the disciplines above on a
-  # stack of its own: the install, resume and upgrade drills, the populated
-  # upgrade and the physical topology. They work in databases and stacks of
-  # their own, never in the shared one, so they need nothing the job above
-  # leaves behind -- only a replayed stack to dump the schema from. Split off
-  # `quality · database` (the critical path, 28.9 min median) so that the two
-  # run in parallel. The classifier stands both down on the one `database`
-  # verdict, and `quality · report` waits for this job and fails on any result
-  # but success.
+  # The install, resume and upgrade drills, beside the disciplines above on a
+  # stack of their own. They work in databases of their own, never in the shared
+  # one, so they need nothing the job above leaves behind -- only a replayed
+  # stack to dump the schema from. The classifier stands both down on the one
+  # `database` verdict, and `quality · report` waits for this job and fails on
+  # any result but success.
   database_lifecycle:
     name: quality · database lifecycle
     runs-on: ubuntu-latest
@@ -2015,18 +1910,18 @@ jobs:
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2084,35 +1979,9 @@ jobs:
         id: lifecycle
         if: steps.migrations.outcome == 'success'
         continue-on-error: true
-        env:
-          KEEP_EMPTY: '1'
         run: |
           flutter pub get
           bash scripts/instance_lifecycle_check.sh
-
-      # #1338 — the replay proves the migrations run and the drill proves
-      # a current backup comes back; neither says what the next twenty
-      # migrations do to an instance that already holds issued invoices,
-      # posted credits and captured payments. This installs a supported
-      # populated baseline (0226) on the empty project the lifecycle check
-      # left behind, seeds that archive, upgrades it, and compares every
-      # signed field, hash, posting and payment relation before and after;
-      # then applies a deliberately destructive control through the same
-      # path to prove the comparison can fail.
-      - name: A populated instance upgrades and keeps its archives
-        id: archive
-        if: steps.migrations.outcome == 'success'
-        continue-on-error: true
-        run: |
-          bash scripts/populated_upgrade_check.sh
-          # #3338 row 8 -- the same archive carried to 0689, with in-flight
-          # e-invoice work seeded there, then 0690..tip over it.
-          STAGE_AT=0689 bash scripts/populated_upgrade_check.sh
-          # #4492 row 6 -- the same archive carried to 0747, the first goods
-          # ledger, with goods moved there (cartons, glasses of a fifth, two
-          # lots), then 0748..tip over them: the variants, the places and the
-          # unit migrations.
-          STOCK_AT=0747 bash scripts/populated_upgrade_check.sh
 
       - name: Rows
         if: always()
@@ -2129,8 +1998,6 @@ jobs:
           {
             printf 'Instance lifecycle|%s|empty install, interrupted resume, upgrade from N, foreign table blocks, marker per migration, doctor probe isolation\n' \
               "${{ steps.lifecycle.outcome }}"
-            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
-              "${{ steps.archive.outcome }}"
           } > report/database-lifecycle.psv
           cat report/database-lifecycle.psv
 
@@ -2158,30 +2025,30 @@ jobs:
           fi
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
-            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}" \
-            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}"
+            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}"
 
-  # 21 Dec 2026 -- the physical topology on a replayed stack of its own, beside the lifecycle drills: it reads nothing
-  # they leave, and together they were the longest job of every run (15 to 17 minutes).
-  database_topology:
-    name: quality · database topology
+  # The populated upgrade, on a stack of its own beside the install drills: together
+  # they were the longest job of a merge run (13 minutes, 22 Dec 2026), and neither
+  # reads what the other leaves. It needs no Dart, so it sets up none.
+  database_archive:
+    name: quality · database archive
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
       contents: read
       packages: read
-    needs: [tested, classify]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
       # The same verdict as `quality · database`, read the same way: only an
       # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      DB_VERDICT: ${{ needs.scope.outputs.database }}
+      DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2196,6 +2063,126 @@ jobs:
         id: standdown
         if: env.DB_REQUIRED != 'true'
         run: grep -E '^database\|not_applicable\|' report/classification.txt
+      # #3473 -- the toolchains come from the cache first, and every binary is
+      # checked against a pinned SHA-256 (the composites say how).
+      - uses: ./.github/actions/supabase-cli
+        if: env.DB_REQUIRED == 'true'
+      - uses: ./.github/actions/deno
+        if: env.DB_REQUIRED == 'true'
+
+      - name: Migration safety
+        id: migrations
+        if: env.DB_REQUIRED == 'true'
+        continue-on-error: true
+        uses: ./.github/actions/local-stack
+
+      # #1338 — the replay proves the migrations run and the drill proves
+      # a current backup comes back; neither says what the next twenty
+      # migrations do to an instance that already holds issued invoices,
+      # posted credits and captured payments. This installs a supported
+      # populated baseline (0226) on an empty project the lifecycle script
+      # prepares, seeds that archive, upgrades it, and compares every
+      # signed field, hash, posting and payment relation before and after;
+      # then applies a deliberately destructive control through the same
+      # path to prove the comparison can fail.
+      - name: A populated instance upgrades and keeps its archives
+        id: archive
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        run: |
+          # The empty project each case installs into; the drills that use the
+          # rest of this script run in the job above.
+          KEEP_EMPTY=1 PREPARE_ONLY=1 bash scripts/instance_lifecycle_check.sh
+          bash scripts/populated_upgrade_check.sh
+          # #3338 row 8 -- the same archive carried to 0689, with in-flight
+          # e-invoice work seeded there, then 0690..tip over it.
+          STAGE_AT=0689 bash scripts/populated_upgrade_check.sh
+          # #4492 row 6 -- the same archive carried to 0747, the first goods
+          # ledger, with goods moved there (cartons, glasses of a fifth, two
+          # lots), then 0748..tip over them: the variants, the places and the
+          # unit migrations.
+          STOCK_AT=0747 bash scripts/populated_upgrade_check.sh
+
+      - name: Rows
+        if: always()
+        run: |
+          mkdir -p report
+          if [ "$DB_REQUIRED" != "true" ]; then
+            # The classifier stood this job down: every row says so, with
+            # its reason, and the report cross-checks the classification.
+            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-archive" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-archive.psv
+            cat report/database-archive.psv
+            exit 0
+          fi
+          {
+            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
+              "${{ steps.archive.outcome }}"
+          } > report/database-archive.psv
+          cat report/database-archive.psv
+
+      - name: What the database looked like when it failed
+        if: failure() || steps.migrations.outcome == 'failure' || steps.archive.outcome == 'failure'
+        run: supabase logs db || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-database-archive-attempt-${{ github.run_attempt }}
+          path: report/
+
+      # The job fails when any step did not SUCCEED -- skipped included, so a
+      # replay that failed here is red although the rows that wait on it are
+      # conditional. Stood down, the only success that counts is the verdict
+      # read back from the artifact.
+      - name: Gate
+        if: always()
+        run: |
+          if [ "$DB_REQUIRED" != "true" ]; then
+            exec bash scripts/job_gate.sh \
+              "The verdict artifact=${{ steps.verdict_file.outcome }}" \
+              "Stand down only with the verdict on record=${{ steps.standdown.outcome }}"
+          fi
+          bash scripts/job_gate.sh \
+            "Migration safety=${{ steps.migrations.outcome }}" \
+            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}"
+
+  # 21 Dec 2026 -- the physical topology on a replayed stack of its own, beside the lifecycle drills: it reads nothing
+  # they leave, and together they were the longest job of every run (15 to 17 minutes).
+  database_topology:
+    name: quality · database topology
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: read
+    needs: [tested, scope]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    env:
+      # A verdict of its own: this job runs the app's repositories and
+      # providers, which most changes touch, while the SQL jobs do not. Read as
+      # theirs is: only an explicit `not_applicable` stands the job down.
+      DB_VERDICT: ${{ needs.scope.outputs.topology }}
+      DB_REQUIRED: ${{ needs.scope.outputs.topology != 'not_applicable' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The verdict
+        run: |
+          echo "classify: ${{ needs.scope.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
+            echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
+          fi
+      - name: The verdict artifact
+        id: verdict_file
+        if: env.DB_REQUIRED != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: quality-classification-attempt-${{ github.run_attempt }}
+          path: report
+      - name: Stand down only with the verdict on record
+        id: standdown
+        if: env.DB_REQUIRED != 'true'
+        run: grep -E '^topology\|not_applicable\|' report/classification.txt
       # #3473 -- the toolchains come from the cache first, and every binary is
       # checked against a pinned SHA-256 (the composites say how).
       - uses: ./.github/actions/supabase-cli
@@ -2289,7 +2276,7 @@ jobs:
           if [ "$DB_REQUIRED" != "true" ]; then
             # The classifier stood this job down: every row says so, with
             # its reason, and the report cross-checks the classification.
-            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            reason=$(sed -n 's/^topology|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
             awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-topology" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-topology.psv
             cat report/database-topology.psv
             exit 0
@@ -2333,18 +2320,18 @@ jobs:
   # row is green or independently stood down by the classifier's own
   # artifact, AND every job it waits on actually succeeded: a classifier
   # that died, a cancelled code job, a database job that never reported —
-  # each is red here, whatever the table says. The four database jobs count
+  # each is red here, whatever the table says. The five database jobs count
   # alike: each is needed, each has its rows input, each must be `success`.
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, classify, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_topology]
+    needs: [tested, scope, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
-      # #2639 — this attempt's six row inputs by exact name, into the
+      # #2639 — this attempt's seven row inputs by exact name, into the
       # flat layout quality_report.sh reads. Never a wildcard: another
       # attempt's rows must not sit beside the current ones. A missing
       # input is a red gate line below, and the report still renders.
@@ -2383,6 +2370,13 @@ jobs:
         with:
           name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
           path: report
+      - name: Download the database archive rows
+        id: dl_database_archive
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: quality-database-archive-attempt-${{ github.run_attempt }}
+          path: report
       - name: Download the database topology rows
         id: dl_database_topology
         uses: actions/download-artifact@v4
@@ -2407,6 +2401,7 @@ jobs:
           [ "${{ steps.dl_database.outcome }}" = "success" ] || missing+=("dl_database:quality-database")
           [ "${{ steps.dl_database_races.outcome }}" = "success" ] || missing+=("dl_database_races:quality-database-races")
           [ "${{ steps.dl_database_lifecycle.outcome }}" = "success" ] || missing+=("dl_database_lifecycle:quality-database-lifecycle")
+          [ "${{ steps.dl_database_archive.outcome }}" = "success" ] || missing+=("dl_database_archive:quality-database-archive")
           [ "${{ steps.dl_database_topology.outcome }}" = "success" ] || missing+=("dl_database_topology:quality-database-topology")
           bash scripts/fallback_attempt_rows.sh report "${missing[@]}"
 
@@ -2424,7 +2419,7 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "classify the change=${{ needs.classify.result }}" \
+            "classify the change=${{ needs.scope.result }}" \
             "quality · test · gates=${{ needs.gate.result }}" \
             "quality · test · UX=${{ needs.gate2.result }}" \
             "quality · static gates=${{ needs.static.result }}" \
@@ -2439,10 +2434,12 @@ jobs:
             "quality · database=${{ needs.database.result }}" \
             "quality · database races=${{ needs.database_races.result }}" \
             "quality · database lifecycle=${{ needs.database_lifecycle.result }}" \
+            "quality · database archive=${{ needs.database_archive.result }}" \
             "quality · database topology=${{ needs.database_topology.result }}" \
             "Classification input=${{ steps.dl_classification.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_classification == 'recovered' && 'success' || steps.dl_classification.outcome) }}" \
             "Code rows input=${{ steps.dl_code.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_code == 'recovered' && 'success' || steps.dl_code.outcome) }}" \
             "Database rows input=${{ steps.dl_database.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database == 'recovered' && 'success' || steps.dl_database.outcome) }}" \
             "Database race rows input=${{ steps.dl_database_races.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_races == 'recovered' && 'success' || steps.dl_database_races.outcome) }}" \
             "Database lifecycle rows input=${{ steps.dl_database_lifecycle.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_lifecycle == 'recovered' && 'success' || steps.dl_database_lifecycle.outcome) }}" \
+            "Database archive rows input=${{ steps.dl_database_archive.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_archive == 'recovered' && 'success' || steps.dl_database_archive.outcome) }}" \
             "Database topology rows input=${{ steps.dl_database_topology.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_topology == 'recovered' && 'success' || steps.dl_database_topology.outcome) }}"

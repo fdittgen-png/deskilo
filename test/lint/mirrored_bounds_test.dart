@@ -156,6 +156,11 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.allocationRuleBasis (0531)', _text, 'allocationRuleBasis', r'basis text not null check \(char_length\(btrim\(basis\)\) between 1 and (\d+)\)', migration: '0531'),
   Mirror('BiSavedView.maxName (0588)', 'lib/features/workspace/domain/bi_saved_view.dart', 'maxName',
       r'char_length\(btrim\(p_name\)\) not between 1 and (\d+)', migration: '0588'),
+  // A notice of withdrawal: the person's own words, and the note the business sends with its answer.
+  Mirror('withdrawalStatementMaxLength', 'lib/features/money/domain/withdrawal_notices.dart', 'withdrawalStatementMaxLength',
+      r"statement text not null default '' check \(char_length\(statement\) <= (\d+)\)"),
+  Mirror('withdrawalNoteMaxLength', 'lib/features/money/domain/withdrawal_notices.dart', 'withdrawalNoteMaxLength',
+      r"char_length\(v_note\) > (\d+) or \(p_action in \('decline', 'by_hand'\)"),
   // #4420 -- a paged read asks for the server's largest page.
   Mirror('PageSizes.templateSearchMax (0283)', 'lib/core/data/page_sizes.dart', 'templateSearchMax',
       r'least\(greatest\(coalesce\(p_limit, 25\), 1\), (\d+)\)', migration: '0283'),

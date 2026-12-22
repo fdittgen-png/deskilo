@@ -5,7 +5,7 @@
 -- payload names the grant; the input refusals carry their codes (DKC07, DKC15, DKC17). After a revocation the payment
 -- stays the subject's. Rolled back.
 begin;
-select plan(18);
+select plan(19);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -82,6 +82,9 @@ select is((select member_id::text from public.payment_intents where id = current
 set local role authenticated;
 select is(pg_temp.code($$select pg_temp.open_sp('GP-3', 700, gen_random_uuid(), 't.s2')$$), 'DKC02',
   'another subject of the same business is not the grant holder''s to pay');
+select is(pg_temp.code($$select public.open_standalone_payment_intent_v1(current_setting('t.ws')::uuid,
+    null, 'stripe', 700, 'USD', gen_random_uuid(), array[]::uuid[])$$), 'DKC02',
+  'a payment that names no subject is nobody''s own: refused before its currency is judged');
 select is(pg_temp.code($$select public.open_standalone_payment_intent_v1(current_setting('t.ws')::uuid,
     current_setting('t.s1')::uuid, 'stripe', 700, 'EUR', gen_random_uuid(), array[pg_temp.inv('GP-3')])$$), 'DKC01',
   'nor is another subject''s invoice, named under the grant holder''s own subject: none of the subject''s is named');

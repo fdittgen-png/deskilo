@@ -9,7 +9,6 @@ AS $function$
   select case
     when jsonb_typeof(coalesce(p_flags, '{}'::jsonb) -> p_key) = 'boolean'
       then (p_flags -> p_key)::boolean
-    else coalesce((public.feature_registry() -> p_key ->> 'default')::boolean
-                  and (public.feature_registry() -> p_key ->> 'core')::boolean, false)
+    else coalesce((select e.default_on and e.core from public.feature_registry_entries e where e.feature_key = p_key), false)
   end;
 $function$

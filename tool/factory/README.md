@@ -1,12 +1,16 @@
 # The development factory's machine tools
 
-These scripts run DesKilo's parallel development: one Lead session, three lane sessions, integration branches and an automatic batch pipeline. The process they serve is described on the wiki page [Delivery pipeline](../../docs/wiki/Delivery-Pipeline.md), which also has the full setup steps.
+These scripts run DesKilo's parallel development: a Coordinator, a Lead and three lane sessions, integration branches, a merge queue and an automatic batch pipeline. The process they serve is described on the wiki page [Delivery pipeline](../../docs/wiki/Delivery-Pipeline.md), which also has the full setup steps.
 
 | Folder | Installed to | What it is |
 |---|---|---|
-| `hooks/guarded-flutter-test.sh` | `~/.claude/hooks/` | The only way to run Flutter tests on the machine. It holds a main test slot and a second slot (1–30 files, opened at ≥ 70% free memory and ≥ 10 GB free disk, one file at a time), and kills a run that grows past its memory caps. |
+| `hooks/guarded-flutter-test.sh` | `~/.claude/hooks/` | The only way to run Flutter tests on the machine. It holds a main test slot and a second, small one (1–5 single test files, one at a time, opened only while enough memory and disk are free), refuses more than 40 separately started files, serves short runs first, and kills a run that grows past its memory caps. |
 | `hooks/require_guarded_flutter_test.py` | `~/.claude/hooks/` | A PreToolUse hook that refuses a bare `flutter test`, so every session goes through the guard. It protects the machine's memory from cooperating sessions; it is not an access control. |
-| `lane/` | `~/.claude/lane-tools/` | `lane_ready.sh`, a lane's READY sequence (tools, fast, touched steps, with `LANE_FROM=<step>` to resume), and its helpers: the file→test map, pgTAP probes, and the file-length check (`budget_check.dart.tmpl`, a template that `lane_ready.sh` fills with the worktree path). |
+| `lane/check.sh` | `~/.claude/lane-tools/` | The one check before READY of an item that gets a merge run (a migration, or more than 500 picked test files): generators, analyzer, `test/lint`, `test/i18n`, changed tests, tests of changed tools, secret scan, package suites, and `sql_check.sh`; about 6 minutes, every red in one answer. When the long test slot is taken it hands the analyzer and the tests to `preview.sh` instead of waiting. |
+| `lane/preview.sh` | `~/.claude/lane-tools/` | The one check of every other item: the generators here, then one lint-preview run in CI with the tests of the touched areas. |
+| `lane/tests.sh` | `~/.claude/lane-tools/` | Any longer list of test files or folders, bundled into a few processes by the merge run's own script, about forty files each. A run the guard stopped starts once more in smaller bundles, never file by file. |
+| `lane/sql_check.sh` | `~/.claude/lane-tools/` | Parses each changed migration and pgTAP file with the real Postgres parser (`sql_parse_check.py`, in a virtual environment `sqlparse-venv` with the package `pglast`) and compares snapshots, digests and migrations (`snapshot_check.py`). No database. |
+| `lane/regen.sh`, `lane/analyze.sh`, `lane/tool_picks.py`, `lane/lane_map_picks.py`, `lane/lane_map.txt` | `~/.claude/lane-tools/` | Their parts: the generators a change makes stale, the analyzer one run at a time, the tests that import or name a changed tool, and the tests a changed path adds. |
 | `lead/` | `~/.claude/lead-tools/` | `autopilot.sh` (watch the batch PR, merge on green, after-merge, open the next PR; it merges only a same-repository PR whose head is the batch's own int head), `after_merge.sh` (applies only the migrations that are in the batch head), `watch_pr.sh`, and the batch gates `pre_pr4.sh` / `pre_pr5.sh`. |
 
 Install or refresh them from a checkout:
@@ -26,7 +30,5 @@ Variables, all with defaults:
 | Variable | Default | Used by |
 |---|---|---|
 | `LEAD_TOOLS` | `~/.claude/lead-tools` | the Lead scripts and their run state (PR bodies, logs) |
-| `LANE_TOOLS` | `~/.claude/lane-tools` | `lane_ready.sh` |
-| `LANE_STATE` | `~/.cache/deskilo-lane` | `lane_ready.sh` run state |
 | `FACTORY_ROOT` | `~/orgcowrk` | the root checkout, kept detached at master |
 | `FACTORY_MAIN_WT` | `~/deskilo-wt/main` | a clean worktree that `after_merge.sh` works in |

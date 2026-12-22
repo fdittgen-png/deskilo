@@ -8406,6 +8406,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bootSlowTitle => 'Starting is taking longer than usual';
 
   @override
+  String get boughtPassesTitle => 'Passes bought online';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'The colour $color was not applied: $pair would be unreadable.';
   }
@@ -13441,6 +13444,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'the sale is exempt';
+
+  @override
+  String get documentNoVatExport => 'the customer is outside the EU';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'No VAT: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject => 'the business is not subject to VAT';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'reverse charge, the customer accounts for it';
+
+  @override
+  String get documentNoVatZeroRate => 'the rate is 0 %';
+
+  @override
   String get documentTermsCustomer => 'The customer\'s terms';
 
   @override
@@ -13449,6 +13473,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Payment terms';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'VAT $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Add a document';
@@ -26902,11 +26931,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Negotiated discount';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Negotiated price would be $price';
+  }
+
+  @override
   String get linePriceNone => 'No configured price';
 
   @override
   String get linePriceNothingToTake =>
       'No price is configured for this item in this unit and currency.';
+
+  @override
+  String get linePriceOrderDiscount => 'Order discount';
 
   @override
   String get linePricePromo => 'Promotion price';
@@ -31727,6 +31764,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'At most $percent is allowed on an order.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'the discount on the order, a percentage from 0 to 100 with at most two decimals';
+
+  @override
+  String get orderDiscountField => 'Order discount';
+
+  @override
+  String get orderDiscountHelper =>
+      'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Order discount: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Enter a percentage from 0 to 100 with at most two decimals.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'The discount on this order is too high: at most $percent is allowed.';
+  }
+
+  @override
   String get orderDocName => 'Sales order';
 
   @override
@@ -36073,6 +36140,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'its unit has no exact conversion to the order line\'s';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Take the accepted quantity';
+
+  @override
   String get purchaseMatchTitle => 'Compared with the order';
 
   @override
@@ -38758,6 +38828,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'A return follows the sale or the delivery it comes from; this movement is not one, or is not corrected here.';
 
   @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have there, $asked asked. Nothing was moved.';
+  }
+
+  @override
   String get refusalStockStale =>
       'This was changed by someone else since you opened it. Read it again, then make your change again.';
 
@@ -38820,6 +38895,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalVatReturn =>
       'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.';
+
+  @override
+  String get refusalWithdrawClosed =>
+      'The last day to send a notice for this purchase here is over.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'This purchase ended unpaid: there is nothing to withdraw from.';
 
   @override
   String get regionalClock => 'Clock';
@@ -44284,6 +44367,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.';
 
@@ -44967,6 +45054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Record retention, US state (years)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Largest discount on an order (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -50397,7 +50488,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'A draft order is made: nothing is ordered, priced or sent until you confirm it.';
+      'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand on hand · $onOrder on order · $promised promised';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand on hand · for all places: $onOrder on order, $promised promised';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50410,6 +50515,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in draft orders';
+  }
+
+  @override
   String get stockReorderIntro =>
       'What is at or below its reorder point, per site, and what to order from whom. Nothing is ordered here: a draft order waits for your confirmation.';
 
@@ -50418,8 +50528,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is at or below its reorder point.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand on hand · reorder point $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · reorder point $point';
   }
 
   @override
@@ -50431,6 +50541,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'No supplier chosen';
+
+  @override
+  String get stockReorderOnItsWay => 'On its way';
+
+  @override
+  String get stockReorderOpenDraft => 'Open the draft order';
 
   @override
   String get stockReorderPointActive => 'In use';
@@ -50497,6 +50613,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'What to order';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count order lines are not counted: their unit has no conversion',
+      one: '$count order line is not counted: its unit has no conversion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines need a price',
+      one: '$count line needs a price',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle => 'Enter the supplier\'s article reference.';
@@ -53529,6 +53667,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefConfirmed => 'Confirmed';
 
   @override
+  String get taxRefConfirmedBy => 'Confirmed by';
+
+  @override
+  String get taxRefConfirmedOn => 'Confirmed on (YYYY-MM-DD)';
+
+  @override
   String get taxRefCouldNotSave => 'The version could not be saved';
 
   @override
@@ -53540,6 +53684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'An invoice may be in its customer\'s language';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'One class on a fixed date is left out';
 
   @override
   String get taxRefDomainAccountMap => 'Export accounts and codes';
@@ -53603,6 +53751,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'VAT id patterns';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Withdrawal period, passes bought online';
 
   @override
   String get taxRefDuty => 'Duty';
@@ -53833,6 +53985,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Reason for withdrawing this planned version';
+
+  @override
+  String get taxRefWithdrawalDays => 'Days after the purchase';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Name who confirmed it';
 
   @override
   String get taxRefYears => 'Years to keep';
@@ -58691,6 +58849,197 @@ class AppLocalizationsEn extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Withdraw from this purchase';
+
+  @override
+  String get withdrawBeforeDated =>
+      'This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'If you change your mind, you can send a notice here until $date. What you have not used is then credited.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Settled by the business: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'The business reads your notice and decides. Until then your pass stays as it is.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Your pass ends as soon as you send the notice.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count booked classes that this pass pays for are cancelled.',
+      one: 'One booked class that this pass pays for is cancelled.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Still open: the credit is settled by the business.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount credited, credit note $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'One class on a fixed date: no withdrawal notice can be sent here for it.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Declined by the business: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count booked classes were cancelled and given back.',
+      one: 'One booked class was cancelled and given back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept => 'The business kept the money as your credit.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'No withdrawal period is recorded here. The business decides on a notice you send.';
+
+  @override
+  String get withdrawNotSent => 'Your notice could not be sent. Try again.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Every class was used, so nothing is credited.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'A withdrawal notice could be sent here until $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'The invoice already has a credit note. Check what is left, then mark this as settled.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'The credit note could not be issued. Try again, or settle it yourself.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Withdrawal notice received on $date at $time: $pass, invoice $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Notice received';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Still open: the business settles the credited money.';
+
+  @override
+  String get withdrawRefunded => 'The business marked the money as refunded.';
+
+  @override
+  String get withdrawReleased => 'The unpaid place was let go.';
+
+  @override
+  String get withdrawSend => 'Send notice';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Message: $text';
+  }
+
+  @override
+  String get withdrawToDecide =>
+      'Still open: the business decides on the notice.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'A withdrawal notice can be sent here until $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes stay used.',
+      one: 'One class stays used.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Your message (optional)';
+
+  @override
+  String get withdrawalAccept => 'Accept';
+
+  @override
+  String get withdrawalByHand => 'Mark as settled';
+
+  @override
+  String get withdrawalDecline => 'Decline';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Accepting a notice or trying its credit again is decided by somebody who issues invoices.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'The notice could not be updated. Try again.';
+
+  @override
+  String get withdrawalNote => 'What the person reads';
+
+  @override
+  String get withdrawalRetry => 'Try the credit again';
+
+  @override
+  String get withdrawalUpdated => 'Notice updated.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.';
+
+  @override
+  String get withdrawalsTitle => 'Withdrawal notices';
 
   @override
   String get wizardBack => 'Back';

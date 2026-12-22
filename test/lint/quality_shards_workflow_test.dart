@@ -4,11 +4,14 @@
 // required context aggregates every shard whatever happened to it, each
 // shard runs the selection the tool derives (never a list in the
 // workflow), and every shard leaves the artifact the aggregate reads.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
+import '../../tool/ci_classify/closure.dart' show DatabaseJobs;
+import '../../tool/quality_rows/scope.dart';
 import '../../tool/quality_rows/scope_map.dart' show ciMachinery;
 import '../../tool/quality_rows/selection.dart';
 
@@ -44,11 +47,13 @@ const _timeouts = {
   coreShard: '40',
 };
 
-/// The jobs one database verdict stands down together.
+/// Every job with a database of its own, each stood down by the verdict of its
+/// group ([DatabaseJobs]).
 const _databaseJobs = [
   'database',
   'database_races',
   'database_lifecycle',
+  'database_archive',
   'database_topology',
 ];
 
@@ -204,7 +209,6 @@ void main() {
       'static',
       'packages',
       'scope',
-      'classify',
       ..._databaseJobs,
     ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
@@ -307,6 +311,7 @@ void main() {
             'quality-database',
             'quality-database-races',
             'quality-database-lifecycle',
+            'quality-database-archive',
             'quality-database-topology',
             'quality-timings',
             'quality-report',
@@ -345,7 +350,7 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and the four '
+    test('the report reads exactly classification, code and the five '
         'database jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
@@ -353,6 +358,7 @@ void main() {
         'quality-database$_attempt',
         'quality-database-races$_attempt',
         'quality-database-lifecycle$_attempt',
+        'quality-database-archive$_attempt',
         'quality-database-topology$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
@@ -362,6 +368,7 @@ void main() {
         'dl_database',
         'dl_database_races',
         'dl_database_lifecycle',
+        'dl_database_archive',
         'dl_database_topology',
       ]) {
         expect(gate, contains('steps.$id.outcome'));
@@ -386,36 +393,179 @@ void main() {
       for (final id in _databaseJobs) {
         expect(gate, contains('needs.$id.result'));
       }
-      // All stand down on the one database verdict, and only with it.
+    });
+
+    // The verdict a job asks for, the record it stands down on and the reason
+    // its rows carry must be one discipline: a job that read another's would
+    // stand down without a verdict on its own work.
+    test('each database job stands down on the verdict of its group, and only '
+        'with that verdict on record', () {
       for (final id in _databaseJobs) {
-        final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
+        final jobs = DatabaseJobs.values.singleWhere((g) => g.holds(id));
+        final other = DatabaseJobs.values.singleWhere((g) => g != jobs);
+        final job = _jobs()[id] as YamlMap;
+        final env = job['env'] as YamlMap;
+        final output = 'needs.scope.outputs.${jobs.discipline}';
+        expect(env['DB_VERDICT'], '\${{ $output }}', reason: id);
         expect(
           env['DB_REQUIRED'],
-          r"${{ needs.classify.outputs.database != 'not_applicable' }}",
+          "\${{ $output != 'not_applicable' }}",
           reason: id,
         );
+        final run = _run(job);
+        expect(run, contains('^${jobs.discipline}\\|not_applicable'), reason: id);
+        expect(run, contains('^${jobs.discipline}|not_applicable'), reason: id);
+        expect(run, isNot(contains('^${other.discipline}')), reason: id);
       }
+    });
+
+    test('the scope job accepts every id a scope may name', () {
+      final ids = RegExp(r"ids='([^']+)'").firstMatch(
+        _run(_jobs()['scope'] as YamlMap),
+      );
+      expect(ids!.group(1)!.split('|'), [...scopeShardIds, ...serverScopeIds]);
     });
   });
 
-  // The merge run repeats every cross-cutting folder; a preview runs them only
-  // for an item that merges without one, and never in place of the lint jobs.
-  test('the lint preview runs the cross-cutting folders on request only', () {
+  group('the lint preview', () {
     final preview = loadYaml(
       File('.github/workflows/lint-preview.yml').readAsStringSync(),
     ) as YamlMap;
     final inputs = ((preview['on'] as YamlMap)['workflow_dispatch']
         as YamlMap)['inputs'] as YamlMap;
-    expect((inputs['crosscut'] as YamlMap)['type'], 'boolean');
-    expect((inputs['crosscut'] as YamlMap)['default'], isFalse);
     final jobs = preview['jobs'] as YamlMap;
-    for (final MapEntry(key: id, value: job) in jobs.entries) {
-      expect(
-        '${(job as YamlMap)['if'] ?? ''}'.contains('inputs.crosscut'),
-        id == 'crosscut',
-        reason: '$id',
-      );
+    YamlMap step(String job, String name) =>
+        ((jobs[job] as YamlMap)['steps'] as YamlList)
+            .cast<YamlMap>()
+            .singleWhere((s) => '${s['name']}'.startsWith(name));
+
+    /// The files the selection step hands to part [part] of [parts], in a
+    /// folder that holds nothing but the folders the step names itself.
+    List<String> selected({
+      String paths = '',
+      String picks = '',
+      bool crosscut = false,
+      int part = 1,
+      int parts = 1,
+    }) {
+      final root = Directory.systemTemp.createTempSync('lint_preview_');
+      try {
+        final run = '${step('tests', 'The test files')['run']}';
+        for (final m in RegExp(r'test/[a-z0-9_/]+').allMatches(run)) {
+          File('${root.path}/${m[0]}/one_test.dart').createSync(recursive: true);
+        }
+        File('${root.path}/test/features/money/a_test.dart')
+            .createSync(recursive: true);
+        final result = Process.runSync(
+          'bash',
+          ['-eo', 'pipefail', '-c', run],
+          workingDirectory: root.path,
+          environment: {
+            'PATHS': paths,
+            'PICKS': picks,
+            'CROSSCUT': '$crosscut',
+            'PART': '$part',
+            'PARTS': '$parts',
+          },
+        );
+        if (result.exitCode != 0) return ['${result.stdout}'.trim()];
+        return File('${root.path}/shard/files.txt').readAsLinesSync();
+      } finally {
+        root.deleteSync(recursive: true);
+      }
     }
+
+    // The merge run repeats every cross-cutting folder; a preview runs them
+    // only for an item that merges without one, and never in place of the lint.
+    test('runs the cross-cutting folders on request only', () {
+      expect((inputs['crosscut'] as YamlMap)['type'], 'boolean');
+      expect((inputs['crosscut'] as YamlMap)['default'], isFalse);
+      expect(selected(), [
+        'test/i18n/one_test.dart',
+        'test/lint/one_test.dart',
+      ]);
+      expect(
+        selected(crosscut: true),
+        containsAll([
+          'test/lint/one_test.dart',
+          'test/a11y/one_test.dart',
+          'test/ux/one_test.dart',
+          'test/core/navigation/one_test.dart',
+        ]),
+      );
+    });
+
+    test('runs the picks beside the lint, and given paths alone', () {
+      expect(selected(picks: 'test/features/money'), [
+        'test/features/money/a_test.dart',
+        'test/i18n/one_test.dart',
+        'test/lint/one_test.dart',
+      ]);
+      expect(
+        selected(
+          paths: 'test/features/money/a_test.dart',
+          picks: 'test/ux',
+          crosscut: true,
+        ),
+        ['test/features/money/a_test.dart'],
+      );
+      expect((jobs['gates'] as YamlMap)['if'], r"${{ inputs.paths == '' }}");
+    });
+
+    test('its parts together run every file once', () {
+      final whole = selected(crosscut: true);
+      final parts = [
+        for (var i = 1; i <= 4; i++)
+          ...selected(crosscut: true, part: i, parts: 4),
+      ];
+      expect(parts..sort(), whole);
+    });
+
+    // A list one number short would leave out a sixth of the files, and the
+    // run would be green.
+    test('every number of parts it offers starts all of them', () {
+      final tests = jobs['tests'] as YamlMap;
+      final matrix = (tests['strategy'] as YamlMap)['matrix'] as YamlMap;
+      final lists = jsonDecode(
+        RegExp(r"fromJSON\('([^']+)'\)\[inputs\.parts\]")
+            .firstMatch('${matrix['part']}')![1]!,
+      ) as Map<String, dynamic>;
+      final offered = (inputs['parts'] as YamlMap)['options'] as YamlList;
+      expect(lists.keys, offered);
+      expect(offered, contains((inputs['parts'] as YamlMap)['default']));
+      for (final n in offered) {
+        expect(lists[n], [for (var i = 1; i <= int.parse('$n'); i++) i]);
+      }
+    });
+
+    test('refuses a path outside test/, one that climbs and one that is not '
+        'there', () {
+      expect(selected(picks: 'lib/main.dart').single, contains('::error::only'));
+      expect(selected(picks: 'test/../lib').single, contains('::error::a path'));
+      expect(selected(picks: 'test/none').single, contains('::error::no such'));
+    });
+
+    // One process per file made a preview hold ten more runners, while the
+    // merge runs waited for one.
+    test('runs its tests bundled, and names what failed and why', () {
+      final tests = step('tests', 'The tests');
+      expect(tests['run'], contains('scripts/test_shard_run.sh'));
+      expect((tests['env'] as YamlMap)['TEST_COVERAGE'], 'off');
+      final verdict = step('tests', 'The verdict');
+      expect(verdict['if'], 'always()');
+      expect(verdict['run'], contains('scripts/branch_check_summary.py'));
+      expect(verdict['run'], contains('--reasons'));
+    });
+
+    test('a red gate does not hide the next one', () {
+      final steps = ((jobs['gates'] as YamlMap)['steps'] as YamlList)
+          .cast<YamlMap>();
+      final first = steps.indexWhere((s) => '${s['name']}'.startsWith('l10n'));
+      expect(first, isPositive);
+      for (final s in steps.skip(first)) {
+        expect('${s['if']}', contains('!cancelled()'), reason: '${s['name']}');
+      }
+    });
   });
 
   // A dispatcher must never be able to narrow a queue run: the scope is
@@ -438,7 +588,8 @@ void main() {
     });
 
     test('QUALITY_SCOPE comes from the scope job only, on every job that '
-        'reads it', () {
+        'reads it; that job classifies the change with the scope it computed, '
+        'and with `full` when the calculator died', () {
       final top = workflow['env'] as YamlMap;
       expect(top.keys, isNot(contains('QUALITY_SCOPE')));
       const computed = "\${{ needs.scope.outputs.scope || 'full' }}";
@@ -446,19 +597,26 @@ void main() {
       for (final MapEntry(key: id, value: job) in jobs.entries) {
         final env = (job as YamlMap)['env'] as YamlMap?;
         final reads =
-            _run(job).contains('QUALITY_SCOPE') ||
-            id == 'classify' ||
-            id == 'report';
+            _run(job).contains('QUALITY_SCOPE') || id == 'report';
         if (!reads) continue;
         readers++;
         expect(env?['QUALITY_SCOPE'], computed, reason: '$id');
         expect(job['needs'] as YamlList, contains('scope'), reason: '$id');
       }
-      // the seven scoped shards, classify, code and report
-      expect(readers, 10);
+      // the seven scoped shards, code and report
+      expect(readers, 9);
+      final steps = ((jobs['scope'] as YamlMap)['steps'] as YamlList)
+          .cast<YamlMap>();
+      YamlMap step(String id) => steps.singleWhere((s) => s['id'] == id);
+      expect(step('compute')['continue-on-error'], isTrue);
+      expect(
+        (step('verdict')['env'] as YamlMap)['QUALITY_SCOPE'],
+        "\${{ steps.compute.outputs.scope || 'full' }}",
+      );
+      expect(steps.indexOf(step('compute')), lessThan(steps.indexOf(step('verdict'))));
       expect(
         RegExp('QUALITY_SCOPE:').allMatches(source).length,
-        readers,
+        readers + 1,
         reason: 'no other definition of QUALITY_SCOPE',
       );
     });

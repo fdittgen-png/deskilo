@@ -4468,6 +4468,7 @@
   "bootFailedTitle": "DesKilo n'a pas pu démarrer",
   "bootSlowBody": "Il continue d'essayer. Si rien ne se passe, fermez l'application et rouvrez-la.",
   "bootSlowTitle": "Le démarrage prend plus de temps que d'habitude",
+  "boughtPassesTitle": "Abonnements achetés en ligne",
   "brandColorRefused": "La couleur {color} n’a pas été appliquée : {pair} serait illisible.",
   "@brandColorRefused": {
     "description": "#1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable",
@@ -7288,9 +7289,52 @@
   "documentLanguageHint": "Les relances, les documents et les notifications push sont rédigés dans cette langue. Une fois que vous en avez choisi une, changer la langue de l'application ne la modifie plus.",
   "documentLanguageTitle": "Langue des courriers et des notifications",
   "documentLineIncomplete": "la ligne {number} n'est pas complète",
+  "documentNoVatExempt": "la vente est exonérée",
+  "@documentNoVatExempt": {
+    "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
+  },
+  "documentNoVatExport": "le client est hors de l'UE",
+  "@documentNoVatExport": {
+    "description": "reason in documentNoVatLine: the customer is outside the EU"
+  },
+  "documentNoVatLine": "Sans TVA : {reason}",
+  "@documentNoVatLine": {
+    "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "documentNoVatNotSubject": "l'entreprise n'est pas assujettie à la TVA",
+  "@documentNoVatNotSubject": {
+    "description": "reason in documentNoVatLine: the business is not subject to VAT"
+  },
+  "documentNoVatReverseCharge": "autoliquidation par le client",
+  "@documentNoVatReverseCharge": {
+    "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatZeroRate": "le taux est de 0 %",
+  "@documentNoVatZeroRate": {
+    "description": "reason in documentNoVatLine: the rate is zero"
+  },
   "documentTermsCustomer": "Conditions du client",
   "documentTermsCustomerHelp": "Le profil de conditions de paiement du client, sinon celui de l'entreprise par défaut.",
   "documentTermsLabel": "Conditions de paiement",
+  "documentVatRateLine": "TVA {rate} : {amount}",
+  "@documentVatRateLine": {
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the VAT, arrives formatted"
+      }
+    }
+  },
   "documentsAdd": "Ajouter un document",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"
@@ -15840,6 +15884,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Le prix négocié serait {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "Aucun prix configuré",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -15847,6 +15900,10 @@
   "linePriceNothingToTake": "Aucun prix n'est configuré pour cet article dans cette unité et cette devise.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Remise sur la commande",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Prix promotionnel",
   "@linePricePromo": {
@@ -17906,6 +17963,49 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDiscountAboveMost": "Une commande admet au plus {percent}.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "la remise sur la commande, un pourcentage de 0 à 100 avec deux décimales au plus",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Remise sur la commande",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "À la place des prix convenus avec le client. Elle est déduite de chaque prix catalogue ; les prix saisis à la main restent.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Remise sur la commande : {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Saisissez un pourcentage de 0 à 100 avec deux décimales au plus.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "La remise sur cette commande est trop élevée : au plus {percent} est autorisé.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Commande client",
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
@@ -19969,6 +20069,7 @@
   "purchaseMatchSkipNotOnOrder": "la commande n'a pas cette ligne (un service, du fret ou un autre frais)",
   "purchaseMatchSkipOtherCurrency": "elle est dans une autre devise que la commande, ce qui n'est pas encore pris en charge",
   "purchaseMatchSkipUnit": "son unité n'a pas de conversion exacte vers celle de la ligne de commande",
+  "purchaseMatchTakeAccepted": "Reprendre la quantité acceptée",
   "purchaseMatchTitle": "Comparaison avec la commande",
   "purchaseMatchUnmatched": "{quantity} non couvert par des marchandises acceptées · {amount} HT d'exposition",
   "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
@@ -21432,6 +21533,21 @@
   "@refusalStockReturnSource": {
     "description": "#4172 refusal"
   },
+  "refusalStockShortAt": "{place} : {have} sur place, {asked} demandés. Rien n'a été déplacé.",
+  "@refusalStockShortAt": {
+    "description": "a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  },
   "refusalStockStale": "Quelqu’un d’autre l’a modifié depuis que vous l’avez ouvert. Relisez-le, puis refaites votre modification.",
   "refusalStockTagBound": "Cette étiquette est déjà posée sur un autre article, lieu ou exemplaire. Retirez-la d'abord à cet endroit.",
   "refusalStockTagRetiredLately": "Cette étiquette a été retirée il y a peu et ne peut pas encore être associée de nouveau. Le délai d'attente est un réglage de l'entreprise.",
@@ -21460,6 +21576,8 @@
   "@refusalVatReturn": {
     "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
+  "refusalWithdrawClosed": "Le dernier jour pour envoyer ici un avis pour cet achat est passé.",
+  "refusalWithdrawEnded": "Cet achat a pris fin sans paiement : il n’y a rien à rétracter.",
   "regionalClock": "Horloge",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -25086,6 +25204,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeLockoutFailures": "Nombre d'essais de code PIN erronés autorisés sur un badge pendant la durée de verrouillage. Peut seulement être diminué.",
@@ -25453,6 +25575,10 @@
   "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",
@@ -28384,15 +28510,20 @@
   "stockRegistrySearch": "Trouver un article par nom, code-barres ou adresse",
   "stockReorderCreateDraft": "Créer un brouillon de commande",
   "stockReorderDraftCreated": "Brouillon de commande {number} créé. Rien n’a été commandé ni envoyé.",
-  "stockReorderDraftHelp": "Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderDraftHelp": "Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n'est commandé ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderFigures": "{onHand} en stock · {onOrder} en commande · {promised} promis",
+  "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
   "stockReorderGapRow": "{site} · {quantity} proposé",
   "stockReorderGroupLine": "{item} : {quantity} pour {site}",
+  "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
   "stockReorderIntro": "Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.",
   "stockReorderLowEmpty": "Rien n’est au niveau de son seuil ou en dessous.",
-  "stockReorderLowRow": "{site} · {onHand} en stock · seuil {point}",
+  "stockReorderLowRow": "{site} · seuil {point}",
   "stockReorderLowTitle": "Stock bas",
   "stockReorderNoSupplierHelp": "Ces articles sont bas, mais aucun article fournisseur n’est marqué comme préféré : choisissez-en un dans les articles fournisseur de l’article.",
   "stockReorderNoSupplierTitle": "Aucun fournisseur choisi",
+  "stockReorderOnItsWay": "En route",
+  "stockReorderOpenDraft": "Ouvrir le brouillon de commande",
   "stockReorderPointActive": "Utilisé",
   "stockReorderPointAdd": "Ajouter un seuil",
   "stockReorderPointInactive": "inutilisé",
@@ -28412,6 +28543,8 @@
   "stockReorderTitle": "Réapprovisionnement",
   "stockReorderToOrderEmpty": "Il n’y a rien à commander.",
   "stockReorderToOrderTitle": "Que commander",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
   "stockRequiredArticle": "Saisissez la référence d’article du fournisseur.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"
@@ -30082,6 +30215,8 @@
   "@taxRefConfirmed": {
     "description": "#2477 tax reference: Badge: the value was checked against its source."
   },
+  "taxRefConfirmedBy": "Confirmé par",
+  "taxRefConfirmedOn": "Confirmé le (AAAA-MM-JJ)",
   "taxRefCouldNotSave": "La version n'a pas pu être enregistrée",
   "@taxRefCouldNotSave": {
     "description": "#2477 tax reference: Snackbar: the server refused the version."
@@ -30095,6 +30230,7 @@
     "description": "#2479 tax reference: Field: ISO currency code."
   },
   "taxRefCustomerLanguage": "Une facture peut être dans la langue de son client",
+  "taxRefDatedClassExcepted": "Un seul cours à date fixe est exclu",
   "taxRefDomainAccountMap": "Comptes et codes d'export",
   "@taxRefDomainAccountMap": {
     "description": "#2481 tax reference: Tab: the accounts and tax codes accounting exports propose."
@@ -30164,6 +30300,7 @@
   "@taxRefDomainVatIdPattern": {
     "description": "#2477 tax reference: Domain filter: VAT identification number patterns."
   },
+  "taxRefDomainWithdrawalPeriod": "Délai de rétractation, abonnements achetés en ligne",
   "taxRefDuty": "Obligation",
   "@taxRefDuty": {
     "description": "#2479 tax reference: Field: the e-invoicing duty."
@@ -30385,6 +30522,8 @@
   "@taxRefWithdrawReason": {
     "description": "#2565 tax reference: taxRefWithdrawReason"
   },
+  "taxRefWithdrawalDays": "Jours après l’achat",
+  "taxRefWithdrawalNoName": "Indiquez qui l’a confirmé",
   "taxRefYears": "Années de conservation",
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
@@ -33233,6 +33372,49 @@
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",
+  "withdrawAction": "Se rétracter de cet achat",
+  "withdrawBeforeDated": "Ceci paie un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici. Vous pouvez toujours annuler le cours comme indiqué ci-dessus.",
+  "withdrawBeforeNone": "Aucun délai de rétractation n’est enregistré ici pour cet achat. Vous pouvez tout de même envoyer un avis après l’achat ; l’entreprise en décide.",
+  "withdrawBeforeOpen": "Si vous changez d’avis, vous pouvez envoyer un avis ici jusqu’au {date}. Ce que vous n’avez pas utilisé est alors crédité.",
+  "withdrawByHand": "Réglé par l’entreprise : {note}",
+  "withdrawConfirmDecided": "L’entreprise lit votre avis et décide. D’ici là, votre abonnement reste inchangé.",
+  "withdrawConfirmEnds": "Votre abonnement prend fin dès l’envoi de l’avis.",
+  "withdrawConfirmUpcoming": "{count, plural, one{{count} cours réservé que cet abonnement paie est annulé.} other{{count} cours réservés que cet abonnement paie sont annulés.}}",
+  "withdrawConfirmUsed": "Les cours suivis, manqués ou annulés trop tard restent utilisés, selon les règles de l’entreprise. Le reste est crédité.",
+  "withdrawCreditOpen": "Encore ouvert : l’entreprise règle le crédit.",
+  "withdrawCredited": "{amount} crédités, avoir {number}.",
+  "withdrawDated": "Un seul cours à date fixe : aucun avis de rétractation ne peut être envoyé ici.",
+  "withdrawDeclined": "Refusé par l’entreprise : {note}",
+  "withdrawGivenBack": "{count, plural, one{{count} cours réservé a été annulé et rendu.} other{{count} cours réservés ont été annulés et rendus.}}",
+  "withdrawKept": "L’entreprise a gardé la somme comme crédit pour vous.",
+  "withdrawNoPeriod": "Aucun délai de rétractation n’est enregistré ici. L’entreprise décide de l’avis que vous envoyez.",
+  "withdrawNotSent": "Votre avis n’a pas pu être envoyé. Réessayez.",
+  "withdrawNothingDue": "Tous les cours ont été utilisés : rien n’est crédité.",
+  "withdrawOver": "Un avis de rétractation pouvait être envoyé ici jusqu’au {date}.",
+  "withdrawReasonCredited": "La facture a déjà un avoir. Vérifiez ce qu’il reste, puis marquez comme réglé.",
+  "withdrawReasonFailed": "L’avoir n’a pas pu être émis. Réessayez ou réglez-le vous-même.",
+  "withdrawReasonMembership": "L’abonnement a été utilisé. Décidez du montant à créditer, émettez l’avoir sur la facture, puis marquez comme réglé.",
+  "withdrawReceived": "Avis de rétractation reçu le {date} à {time} : {pass}, facture {number}.",
+  "withdrawReceivedTitle": "Avis reçu",
+  "withdrawRefundOpen": "Encore ouvert : l’entreprise règle la somme créditée.",
+  "withdrawRefunded": "L’entreprise a indiqué que la somme est remboursée.",
+  "withdrawReleased": "La place non payée a été libérée.",
+  "withdrawSend": "Envoyer l’avis",
+  "withdrawStatement": "Message : {text}",
+  "withdrawToDecide": "Encore ouvert : l’entreprise décide de l’avis.",
+  "withdrawUntil": "Un avis de rétractation peut être envoyé ici jusqu’au {date}.",
+  "withdrawUsed": "{count, plural, one{{count} cours reste utilisé.} other{{count} cours restent utilisés.}}",
+  "withdrawWords": "Votre message (facultatif)",
+  "withdrawalAccept": "Accepter",
+  "withdrawalByHand": "Marquer comme réglé",
+  "withdrawalDecline": "Refuser",
+  "withdrawalNeedsIssuer": "Accepter un avis ou réessayer son crédit revient à une personne qui émet les factures.",
+  "withdrawalNotUpdated": "L’avis n’a pas pu être mis à jour. Réessayez.",
+  "withdrawalNote": "Ce que la personne lira",
+  "withdrawalRetry": "Réessayer le crédit",
+  "withdrawalUpdated": "Avis mis à jour.",
+  "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
+  "withdrawalsTitle": "Avis de rétractation",
   "wizardBack": "Retour",
   "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",

@@ -27,7 +27,7 @@ begin
     raise exception 'place booking is off in this workspace' using errcode = '55000';
   end if;
   if not public.member_has_permission(v_member.id, 'makeReservations') then
-    raise exception 'not allowed to make reservations' using errcode = '42501';
+    raise exception 'not allowed to make reservations' using errcode = 'DKN01';
   end if;
   select timezone, booking_rules into v_tz, v_rules
     from public.workspaces where id = p_workspace_id;
@@ -35,7 +35,7 @@ begin
       + case when p_desk_id is null then 0 else 1 end
       + case when p_office_id is null then 0 else 1 end
       + case when p_level_id is null then 0 else 1 end) <> 1 then
-    raise exception 'exactly one of seat, desk, office or level required';
+    raise exception 'exactly one of seat, desk, office or level required' using errcode = 'DKK41';
   end if;
 
   -- #573: a day-based walk-up check-in books the SLOT the chosen end
@@ -62,7 +62,7 @@ begin
         if v_seat.id is not null and public.booking_place_hidden(v_member.id, v_seat.id, null, null, null) then
           v_seat := null;
         end if;
-        if v_seat.id is null then raise exception 'unknown seat'; end if;
+        if v_seat.id is null then raise exception 'unknown seat' using errcode = 'DKK41'; end if;
         -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
         perform public.assert_place_free(v_seat.id, null, null, v_starts, v_ends);
       elsif p_desk_id is not null then
@@ -142,7 +142,13 @@ begin
       )
       returning id into v_id;
       exit; -- validated and inserted — leave the retry loop.
-    exception when others then
+    exception
+      -- the booking rules' own refusals, the place or its parent or child taken (the exclusion constraints and the
+      -- hierarchy guard) and a class there; a fault of the server is not an early part taken: it ends the call
+      when sqlstate 'DKK01' or sqlstate 'DKK02' or sqlstate 'DKK03' or sqlstate 'DKK04' or sqlstate 'DKK05' or sqlstate 'DKK06'
+        or sqlstate 'DKK07' or sqlstate 'DKK08' or sqlstate 'DKK09' or sqlstate 'DKK10' or sqlstate 'DKK11' or sqlstate 'DKK12'
+        or sqlstate 'DKK13' or sqlstate 'DKK15' or sqlstate 'DKK16' or sqlstate 'DKK19' or sqlstate 'DKK26' or sqlstate 'DKK37'
+        or exclusion_violation then
       -- The one-retry anchor: only a snapped-back walk-up can retry,
       -- and only once — the early slot part was genuinely taken, so
       -- the reservation anchors at now() and keeps the slot's END.

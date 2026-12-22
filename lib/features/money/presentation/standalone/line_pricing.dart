@@ -19,8 +19,9 @@ import 'line_facts.dart';
 import 'standalone_line_form.dart';
 
 /// What of the document a price depends on: its customer, its date and its currency, each null where the server's own
-/// answer stands (nobody yet, today, the business's currency).
-typedef PricedDocument = ({String? memberId, DateTime? onDate, String? currency});
+/// answer stands (nobody yet, today, the business's currency), and the discount on an order (null: none, as on every
+/// quotation).
+typedef PricedDocument = ({String? memberId, DateTime? onDate, String? currency, String? discount});
 
 /// Why the configured price of a line is not in its field.
 enum LinePriceProblem {
@@ -32,8 +33,9 @@ enum LinePriceProblem {
 }
 
 /// A price the customer accepted, as the line showed it: in the quote the line came from, in the confirmed revision an
-/// amendment changes, or in the order a return takes back from. [subject] is what the line sold at it.
-typedef AcceptedLinePrice = ({Object? subject, String text, bool gross, LinePrice? price});
+/// amendment changes, or in the order a return takes back from. [subject] is what the line sold at it, and [discount]
+/// the discount on the order as the draft stores it.
+typedef AcceptedLinePrice = ({Object? subject, String text, bool gross, LinePrice? price, String? discount});
 
 /// What of a line's form its configured price is for, and how that price is put into it.
 extension LinePriceFields on StandaloneLineForm {
@@ -43,9 +45,11 @@ extension LinePriceFields on StandaloneLineForm {
   /// Whether the line still sells what the customer accepted its price for.
   bool get sellsAccepted => sells && accepted?.subject == subject;
 
-  /// Remembers the price now in the field as the one the customer accepted, or, not [kept], that there is none.
-  void acceptPrice({required bool kept}) =>
-      accepted = kept ? (subject: subject, text: price.text, gross: gross, price: priced) : null;
+  /// Remembers the price now in the field as the one the customer accepted, on an order stored with [discount], or, not
+  /// [kept], that there is none.
+  void acceptPrice({required bool kept, String? discount}) => accepted = kept
+      ? (subject: subject, text: price.text, gross: gross, price: priced, discount: discount)
+      : null;
 
   /// Puts the configured [text] into the price field, with where it comes from and what it is for.
   void takeConfiguredPrice(String text, {required bool gross, required LinePrice price, required Object? subject}) {
@@ -65,10 +69,10 @@ extension LinePriceFields on StandaloneLineForm {
 }
 
 /// Remembers which of [lines] keep a price the customer accepted: those the server names in [ids], as their forms show
-/// them. Called once the forms hold the draft as it is stored.
-void acceptPrices(List<StandaloneLineForm> lines, Set<String> ids) {
+/// them, with the [discount] stored on the order. Called once the forms hold the draft as it is stored.
+void acceptPrices(List<StandaloneLineForm> lines, Set<String> ids, {String? discount}) {
   for (final line in lines) {
-    line.acceptPrice(kept: ids.contains(line.lineId));
+    line.acceptPrice(kept: ids.contains(line.lineId), discount: discount);
   }
 }
 
@@ -81,6 +85,9 @@ class LinePricing {
     required this.currency,
     required this.changed,
   }) : _last = document();
+
+  /// What the trace says of a price the server did not answer.
+  static const _unreadTrace = 'a configured line price could not be read';
 
   /// Reads one configured price from the server.
   final Future<ConfiguredLinePrice> Function(LinePriceQuestion question) read;
@@ -106,14 +113,20 @@ class LinePricing {
 
   String get _currency => document().currency ?? currency;
 
-  /// Asks again for every line of [lines] whose price is configured, when the customer, the date or the currency of the
-  /// document changed since the last time. A price the customer accepted does not depend on them.
+  /// Whether [line] keeps the price the customer accepted: it still sells the same, and the discount on the order is the
+  /// one it was accepted with. Another discount is the seller asking for other prices.
+  bool keepsAccepted(StandaloneLineForm line) => line.sellsAccepted && line.accepted?.discount == document().discount;
+
+  /// Asks again for every line of [lines] whose price is configured, when the customer, the date, the currency or the
+  /// discount of the document changed since the last time. Only the discount moves a price the customer accepted, and
+  /// the accepted price comes back with the discount it was accepted with.
   void documentChanged(List<StandaloneLineForm> lines) {
     final now = document();
     if (now == _last) return;
+    final discountChanged = now.discount != _last.discount;
     _last = now;
     for (final line in lines) {
-      if (line.sells && !line.sellsAccepted) unawaited(ask(line));
+      if (line.sells && (discountChanged || !keepsAccepted(line))) unawaited(ask(line));
     }
   }
 
@@ -126,7 +139,7 @@ class LinePricing {
     if (item == null) return;
     final typed = line.priced?.source == LinePriceSource.manual;
     if (typed && !replace) return;
-    final accepted = line.sellsAccepted ? line.accepted : null;
+    final accepted = keepsAccepted(line) ? line.accepted : null;
     if (accepted != null && !replace) {
       // an answer still to come is for what the line sold a moment ago
       line
@@ -153,6 +166,7 @@ class LinePricing {
           quantity: line.quantityField.text.trim(),
           onDate: about.onDate,
           currency: about.currency,
+          orderDiscount: about.discount,
         ),
       );
     } on Object catch (e, st) {
@@ -176,9 +190,8 @@ class LinePricing {
   }
 
   /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
-  /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
-  void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
-    TraceLogger.instance.warn('money', _unreadTrace, error: error, stackTrace: stackTrace);
+  /// item picked) failed: the price would otherwise stay empty without a word. A typed price needs none.
+  void unread(StandaloneLineForm line) {
     if (_closed || line.priced?.source == LinePriceSource.manual) return;
     line.priceRequest++;
     _markUnread(line, line.subject);
@@ -190,8 +203,6 @@ class LinePricing {
     line.priceProblem = LinePriceProblem.unread;
     if (line.priced?.source != LinePriceSource.manual && line.pricedFor != subject) line.dropConfiguredPrice();
   }
-
-  static const _unreadTrace = 'a configured line price could not be read';
 
   /// Takes the prices of [saved], the lines as the server kept them, into [lines], matched by identity, and gives the
   /// lines whose price is no longer the one shown, by their position. Any answer still to come is out of date.
@@ -229,6 +240,13 @@ class LinePricing {
   List<LineFact> facts(AppLocalizations l10n, StandaloneLineForm line, {required String key}) => [
     if (line.sells)
       ?_linePriceFact(l10n, format(), line.priced, unitPrice: _shown(line), currency: _currency, key: key),
+    // what the discount on the order replaced, also when it was the better price for the customer
+    if (line.priced?.negotiatedUnitPrice case final agreed? when line.sells)
+      LineFact(
+        key: '$key-negotiated',
+        icon: Icons.handshake_outlined,
+        text: l10n.linePriceNegotiatedWouldBe(_amountText(agreed, format(), _currency)),
+      ),
   ];
 
   /// What to say of a save that kept the draft: which prices it changed, or that a price the server chose could not be
@@ -256,6 +274,7 @@ LineFact? _linePriceFact(
   final source = switch (price.source) {
     LinePriceSource.negotiatedPrice => l10n.linePriceNegotiated,
     LinePriceSource.negotiatedDiscount => l10n.linePriceNegotiatedDiscount,
+    LinePriceSource.orderDiscount => l10n.linePriceOrderDiscount,
     LinePriceSource.promo => l10n.linePricePromo,
     LinePriceSource.list => l10n.linePriceList,
     LinePriceSource.manual => l10n.linePriceManual,
@@ -334,7 +353,8 @@ String _amountText(String decimal, AppFormat format, String currency) =>
     };
 
 /// Under a line's price: the way from a typed or an accepted price to the configured one, and what is wrong with reading
-/// it; nothing at all while the price is the configured one.
+/// it; nothing at all while the price is the configured one. An invoice line has no configured price, so there only the
+/// problem is said.
 class LinePriceNote extends StatelessWidget {
   const LinePriceNote({
     super.key,
@@ -346,14 +366,16 @@ class LinePriceNote extends StatelessWidget {
 
   final int index;
   final StandaloneLineForm line;
-  final LinePricing pricing;
+  final LinePricing? pricing;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final problem = line.priceProblem;
     final typed = line.priced?.source == LinePriceSource.manual;
-    if (!line.sells || (!typed && !line.sellsAccepted && problem == null)) return const SizedBox.shrink();
+    final prices = pricing;
+    final offersReset = prices != null && (typed || prices.keepsAccepted(line) || problem != null);
+    if (!line.sells || (!offersReset && problem == null)) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -368,12 +390,13 @@ class LinePriceNote extends StatelessWidget {
             key: ValueKey('standalone-line-$index-price-problem'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
           ),
-        TextButton.icon(
-          key: ValueKey('standalone-line-$index-price-reset'),
-          onPressed: enabled ? () => unawaited(pricing.ask(line, replace: true)) : null,
-          icon: const Icon(Icons.restart_alt),
-          label: Text(l10n.linePriceReset),
-        ),
+        if (offersReset)
+          TextButton.icon(
+            key: ValueKey('standalone-line-$index-price-reset'),
+            onPressed: enabled ? () => unawaited(prices.ask(line, replace: true)) : null,
+            icon: const Icon(Icons.restart_alt),
+            label: Text(l10n.linePriceReset),
+          ),
       ],
     );
   }

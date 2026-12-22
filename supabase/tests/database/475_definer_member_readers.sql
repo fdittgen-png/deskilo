@@ -26,6 +26,8 @@ insert into listed (sig, reason) values
    'who moved one order of the business, under the right to issue or to read finances (customer_orders_readable): members are read only to name the member who acted, whose id the order''s own rows already carry'),
   ('class_feed_v1(uuid,integer,uuid)',
    'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),
+  ('class_passes_v1(uuid)',
+   'the passes the caller bought online: members are read only for the caller''s own rows, beside the guest record keyed to their account (class_guest_keys); no other person''s purchase is returned'),
   ('class_reserve_v1(uuid,uuid,uuid)',
    'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
   ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
@@ -40,7 +42,7 @@ insert into listed (sig, reason) values
    'turns one customer of the business into a regular one, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('save_customer_order_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)',
    'an order of the business under the right to issue (customer_order_actor): members are read to name the actor and the order''s customer, and to mark the one-time customer the draft made under manageBillingCustomers'),
-  ('order_line_price_v1(uuid,uuid,uuid,uuid,text,numeric,date,text)',
+  ('order_line_price_v1(uuid,uuid,uuid,uuid,text,numeric,date,text,numeric)',
    'the price of one item for one customer, under the right to issue (customer_order_actor, or customer_quote_actor without sales orders): members are read only to refuse a customer of another business; a customer-only subject is a legitimate target, the seller quotes and bills it'),
   ('take_bank_line_payment_v1(uuid,uuid,uuid)',
    'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
@@ -257,7 +259,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 78, 'the list holds 78 reasoned exceptions');
+select ok((select count(*) from listed) = 79, 'the list holds 79 reasoned exceptions');
 
 select * from finish();
 rollback;

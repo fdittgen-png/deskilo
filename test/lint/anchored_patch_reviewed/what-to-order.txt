@@ -1,0 +1,6 @@
+# restates create_replenishment_draft_v1 and stock_replenishment_v1 (0856, patched by 1012) from their snapshots
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry the patch (the unit of the
+# article); against them the change is what the draft takes from the article (price, description, minimum, multiple,
+# day) and, in the list, the figures and what is already on its way. pgTAP 498 and 617 run both.
+create_replenishment_draft_v1@1272
+stock_replenishment_v1@1272

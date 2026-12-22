@@ -148,5 +148,9 @@
   "purchaseMatchReadFailed": "The comparison with the order could not be read.",
   "@purchaseMatchReadFailed": {
     "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchTakeAccepted": "Take the accepted quantity",
+  "@purchaseMatchTakeAccepted": {
+    "description": "Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead"
   }
 }

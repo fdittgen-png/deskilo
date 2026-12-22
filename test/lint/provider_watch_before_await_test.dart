@@ -14,11 +14,84 @@
 // dispose — and the fix is always the same one line, because a watch
 // is a registration and belongs where there is not yet anything to be
 // disposed during.
+//
+// A closure given to `overrideWith` is a provider too, and is read more strictly: there a second `await ref.watch(x)`
+// counts as well, because it registers only after the first await came back. A line of a form reads such a provider once
+// with nobody listening, so it is disposed as soon as it waits.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
+/// [source] without its line comments: prose about this rule holds both words the scanner looks for.
+String _withoutComments(String source) => source
+    .split('\n')
+    .map((line) {
+      final at = line.indexOf('//');
+      return at < 0 ? line : line.substring(0, at);
+    })
+    .join('\n');
+
+/// The closures given to `overrideWith` in [source] that register a dependency after an await, each by the provider it
+/// overrides.
+List<String> overridesWatchingLate(String source) {
+  final src = _withoutComments(source);
+  final late = <String>[];
+  for (final m in RegExp(r'(\w+)(?:\([^()]*\))?\.overrideWith\(\s*\((\w+)[^()]*\)\s*async\b').allMatches(src)) {
+    // the whole argument, an arrow or a block, up to the parenthesis that closes the call
+    final open = src.indexOf('(', src.indexOf('.overrideWith', m.start));
+    var depth = 1;
+    var end = open + 1;
+    while (end < src.length && depth > 0) {
+      if (src[end] == '(') depth++;
+      if (src[end] == ')') depth--;
+      end++;
+    }
+    final body = src.substring(m.end, end);
+    final firstAwait = RegExp(r'\bawait\s+').firstMatch(body);
+    if (firstAwait == null) continue;
+    final watches = RegExp('\\b${RegExp.escape(m.group(2)!)}\\.(?:watch|listen)\\(').allMatches(body);
+    // the operand of the first await runs before it suspends
+    if (watches.any((w) => w.start > firstAwait.end)) late.add(m.group(1)!);
+  }
+  return late;
+}
+
+/// Closures that read one record per row of the first read, so they cannot watch everything first. The set only shrinks.
+const _perRow = {
+  // the places a till's board may stand on: one plan per level, listened to by the open settings page
+  'lib/app/till_wiring.dart: tillBoardPlacesProvider',
+};
+
 void main() {
+  test('no overriding closure watches after its first await', () {
+    final offenders = [
+      for (final file in handWrittenDartFiles('lib'))
+        for (final name in overridesWatchingLate(file.readAsStringSync())) '${file.path}: $name',
+    ];
+    expect(offenders, unorderedEquals(_perRow), reason: 'watch everything before the first await and await the futures afterwards.');
+  });
+
+  test('a planted closure is found, and one that watches first is not', () {
+    expect(
+      overridesWatchingLate('''
+final a = [
+  blockProvider.overrideWith((ref, key) async {
+    final one = await ref.watch(first.future);
+    return one + await ref.watch(second.future);
+  }),
+  arrowProvider.overrideWith((ref) async => [await ref.watch(first.future), ref.watch(second)]),
+  hoistedProvider.overrideWith((ref) async {
+    final second = ref.watch(secondProvider.future); // await ref.watch(x)
+    return await ref.watch(first.future) + await second;
+  }),
+  readProvider.overrideWith((ref, key) async => (await ref.watch(first.future)).length),
+  plainProvider.overrideWith((ref) => ref.watch(first)),
+];
+'''),
+      ['blockProvider', 'arrowProvider'],
+    );
+  });
+
   test('no provider watches after an await', () {
     final offenders = <String>[];
     for (final file in handWrittenDartFiles('lib')) {

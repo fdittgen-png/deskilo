@@ -18,5 +18,6 @@
   "purchaseMatchBillApproved": "Freigegebene Rechnung {reference}",
   "purchaseMatchBillPending": "Rechnung in Freigabe {reference}",
   "purchaseMatchChanged": "Inzwischen wurde eine andere Rechnung für dieselbe Ware freigegeben. Prüfen Sie den Abgleich erneut, bevor Sie freigeben.",
-  "purchaseMatchReadFailed": "Der Abgleich mit der Bestellung konnte nicht gelesen werden."
+  "purchaseMatchReadFailed": "Der Abgleich mit der Bestellung konnte nicht gelesen werden.",
+  "purchaseMatchTakeAccepted": "Angenommene Menge übernehmen"
 }

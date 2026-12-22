@@ -218,6 +218,7 @@ void main() {
     final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
     expect(find.text(_en.orderPageTitle('ORD-2026-0001')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-total')), findsOneWidget);
+    expect(find.byKey(const ValueKey('document-vat')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-wanted-by')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-no-invoice-yet')), findsOneWidget);
     // a confirmed order's main action is its invoice (#4623 SO3): nothing is left to confirm

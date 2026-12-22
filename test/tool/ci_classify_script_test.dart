@@ -101,18 +101,22 @@ void main() {
     expect(r.verdicts, contains('database|required|database-relevant: lib/'));
     expect(r.verdicts, contains('web|required|'));
     expect(r.outputs, contains('database=required\n'));
+    expect(r.outputs, contains('topology=required\n'));
     expect(r.outputs, contains('web=required\n'));
   });
 
   test('the green control: a docs-only change over a complete diff '
-      'stands both jobs down, with the verdict on record', () {
+      'stands every job down, with the verdict on record', () {
     final repo = Directory('${_tmp.path}/repo')..createSync();
     final base = _repo(repo, wide: false);
     final r = _run(repo, base);
     expect(r.code, 0, reason: r.out);
     expect(r.verdicts, contains('database|not_applicable|'));
     expect(r.verdicts, contains('web|not_applicable|'));
-    expect(r.outputs, 'database=not_applicable\nweb=not_applicable\n');
+    expect(
+      r.outputs,
+      'database=not_applicable\ntopology=not_applicable\nweb=not_applicable\n',
+    );
   });
 
   test('a base git cannot resolve is not "nothing changed": everything '
@@ -184,6 +188,6 @@ void main(List<String> a) {
 ''');
     final r = _run(repo, base, env: {'CI_CLASSIFY_TOOL': partial.path});
     expect(r.code, 1, reason: r.out);
-    expect(r.out, contains("0 verdict lines for 'web'"));
+    expect(r.out, contains("0 verdict lines for 'topology'"));
   });
 }

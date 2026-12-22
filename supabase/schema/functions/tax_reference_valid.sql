@@ -280,6 +280,21 @@ begin
                   where (c ->> 'percent')::numeric <= 0) then return false; end if;
       return (select abs(sum((c ->> 'percent')::numeric) - (p_value ->> 'percent')::numeric) < 0.0000001
                 from jsonb_array_elements(p_value -> 'components') c);
+    when 'withdrawal_period' then
+      -- For how many days after an online purchase a notice can be sent, and who confirmed it and when.
+      if exists (select 1 from jsonb_object_keys(p_value) k
+                  where k <> all (array['days', 'dated_class_excepted', 'confirmed_by', 'confirmed_on'])) then return false; end if;
+      if jsonb_typeof(p_value -> 'days') is distinct from 'number'
+         or (p_value ->> 'days') !~ '^[1-9][0-9]{0,2}$' then return false; end if;
+      if jsonb_typeof(p_value -> 'dated_class_excepted') is distinct from 'boolean' then return false; end if;
+      if jsonb_typeof(p_value -> 'confirmed_by') is distinct from 'string'
+         or btrim(p_value ->> 'confirmed_by') = '' then return false; end if;
+      begin
+        return coalesce(jsonb_typeof(p_value -> 'confirmed_on') = 'string'
+           and to_char((p_value ->> 'confirmed_on')::date, 'YYYY-MM-DD') = (p_value ->> 'confirmed_on'), false);
+      exception when invalid_datetime_format or datetime_field_overflow or invalid_text_representation then
+        return false;
+      end;
     when 'taxability' then
       -- Whether a kind of line is taxed in a state.
       if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'status') then return false; end if;

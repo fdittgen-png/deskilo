@@ -161,6 +161,12 @@ class GoodsDeliverySection extends ConsumerWidget {
         if (!r.done) r,
     ];
     final fields = FormControllers();
+    // each field starts with what is left, selected so that typing replaces it; a line that stays is cleared
+    for (final r in open) {
+      fields[r.lineId].text = r.left.text;
+      _selectAll(fields[r.lineId]);
+    }
+    final reached = <String>{};
     final intent = SameIntent();
     final key = (workspaceId: workspaceId, source: source, sourceId: sourceId);
     final l10n = context.l10n;
@@ -213,6 +219,10 @@ class GoodsDeliverySection extends ConsumerWidget {
               fieldKey: r.lineId,
               label: '${r.label} · ${l10n.goodsDeliverQuantity}',
               helper: l10n.goodsLineLeft(r.left.text, r.ordered.text),
+              // a tap places the cursor and so drops the selection: the first one into a field selects it again
+              onTap: () {
+                if (reached.add(r.lineId)) _selectAll(fields[r.lineId]);
+              },
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
@@ -230,6 +240,10 @@ class GoodsDeliverySection extends ConsumerWidget {
     }
   }
 }
+
+/// Selects the whole text of [field].
+void _selectAll(TextEditingController field) =>
+    field.selection = TextSelection(baseOffset: 0, extentOffset: field.text.length);
 
 /// Each line's problem as words under its own field.
 Map<String, String> _deliveryFieldErrors(

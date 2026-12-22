@@ -8,6 +8,7 @@
 
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/routing/demo_withdrawals.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -20,6 +21,7 @@ import 'package:deskilo/features/money/presentation/invoicing/invoicing_live_pag
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/money/presentation/invoicing/payments_to_match_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/bill_view.dart';
+import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +63,7 @@ Future<void> _pump(WidgetTester tester, Widget page) => pumpApp(
       auth: FakeAuthRepository.signedIn(),
       workspace: FakeWorkspaceRepository.withWorkspace(),
     ),
+    withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
     invoicingReceivablesProvider.overrideWith(
       (ref) => [_late('a', 'Anna'), _late('b', 'Ben')],
     ),

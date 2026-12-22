@@ -12,7 +12,8 @@
 // the business's currency and keeps the one it was confirmed in. The third is
 // how the order will be paid: a method of the app's list, or none; a new order
 // the issuer leaves it on takes the customer's usual method on the server. The
-// fourth is the person to talk to at the customer (order_contact_field.dart).
+// fourth is the discount on the whole order (order_discount_field.dart). The
+// fifth is the person to talk to at the customer (order_contact_field.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,6 +28,7 @@ import '../../providers/customer_order_providers.dart';
 import '../payment_method_labels.dart';
 import '../screens/money_view_data.dart';
 import 'order_contact_field.dart';
+import 'order_discount_field.dart';
 import 'order_text.dart';
 
 /// What a header field may need beside the header: the business, the customer
@@ -54,6 +56,7 @@ const List<_OrderHeaderField> _fields = [
   _OrderTypeField(),
   _OrderCurrencyField(),
   _OrderPaymentMethodField(),
+  _OrderDiscountField(),
   _OrderContactField(),
 ];
 
@@ -251,6 +254,23 @@ class _OrderPaymentMethodInput extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The discount on the whole order, in percent, which stands in place of what was agreed with the customer. A draft may
+/// change it whenever it is edited; a confirmed revision keeps the one it was confirmed with.
+class _OrderDiscountField implements _OrderHeaderField {
+  const _OrderDiscountField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) =>
+      // recorder-key-exempt: hands the callback on; the field inside carries its key
+      OrderDiscountInput(header: header, onChanged: onChanged, locked: locked, confirmedBefore: scope.typeFixed);
 }
 
 /// The person the order names to talk to at its customer: one of the persons suggested for that customer, a person

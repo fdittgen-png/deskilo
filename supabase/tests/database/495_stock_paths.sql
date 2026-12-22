@@ -126,7 +126,7 @@ select pg_temp.cmd(1, 'stock_transfer_v1', 924, pg_temp.arr(pg_temp.line(303, '1
 select is(pg_temp.on_hand(303, 'MAIN')::text || ' ' || pg_temp.on_hand(303, 'SHELF-B')::text, '13.000000 11.000000', 'a carton is converted by its exact factor: 12 pieces');
 
 -- ALL-LINE ROLLBACK and NO CLIPPING.
-select is(pg_temp.cmd(1, 'stock_transfer_v1', 925, pg_temp.arr(pg_temp.line(303, '1', 'SHELF-B', 'MAIN') || ', ' || pg_temp.line(303, '500', 'SHELF-B', 'MAIN'))),
+select is(left(pg_temp.cmd(1, 'stock_transfer_v1', 925, pg_temp.arr(pg_temp.line(303, '1', 'SHELF-B', 'MAIN') || ', ' || pg_temp.line(303, '500', 'SHELF-B', 'MAIN'))), 10),
   'ERR DKG03 ', 'more than there is refuses the whole request');
 select is(pg_temp.on_hand(303, 'SHELF-B')::text, '11.000000', 'and the first line of it moved nothing');
 
@@ -149,7 +149,7 @@ insert into public.setting_values (scope, workspace_id, key, value) values ('wor
 select is(pg_temp.try(format($q$update public.events set status = 'confirmed' where workspace_id = %L and type = 'service_charge' and status <> 'confirmed'$q$, pg_temp.u(101))), 'ok',
   'with the setting on, the same confirmation of an untracked item is allowed');
 select is(pg_temp.on_hand(301, 'MAIN')::text, '-0.500000', 'and the shortage shows as a negative quantity at MAIN');
-select is(pg_temp.cmd(1, 'stock_loss_v1', 940, pg_temp.arr(pg_temp.line(302, '20', 'MAIN', 'LOSS', format(', "lot_id": "%s", "expired_ack": true', current_setting('t.new'))))),
+select is(left(pg_temp.cmd(1, 'stock_loss_v1', 940, pg_temp.arr(pg_temp.line(302, '20', 'MAIN', 'LOSS', format(', "lot_id": "%s", "expired_ack": true', current_setting('t.new'))))), 10),
   'ERR DKG03 ', 'a lot never goes below zero, setting or not');
 delete from public.setting_values where key = 'stock.allow_negative' and workspace_id = pg_temp.u(101);
 

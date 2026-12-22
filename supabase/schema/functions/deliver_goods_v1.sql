@@ -29,6 +29,9 @@ declare
   v_parts jsonb;
   v_moved jsonb;
   v_fact text;
+  v_short jsonb;
+  v_detail text;
+  v_taken numeric;
   t record;
   v_delivery uuid := gen_random_uuid();
   v_dl uuid;
@@ -146,6 +149,7 @@ begin
     v_base := jsonb_strip_nulls(jsonb_build_object('item_id', v_item.id, 'variant_id', v_var, 'from', v_from, 'to', v_to,
                 'invoice_line_id', case when v_invoice is not null then v_line_id end));
     v_parts := '[]'::jsonb;
+    begin -- the stock part of the line: a shortage is told for all this delivery asks of the item (handler below)
     if v_item.tracking = 'none' or v_lot is not null then
       v_parts := jsonb_build_array(v_base || jsonb_strip_nulls(jsonb_build_object(
         'lot_id', v_lot, 'quantity', trim_scale(v_qty)::text, 'unit', v_unit, 'units', v_units)));
@@ -175,7 +179,8 @@ begin
         -- the stock path's own choice: the earliest expiry first, a part per lot
         for t in select * from public.stock_take(p_workspace_id, v_item.id, v_from, v_inv_qty, v_var) loop
           if t.lot_id is null then
-            raise exception 'not enough in stock' using errcode = 'DKG03', detail = v_line_id::text;
+            perform public.refuse('DKG03', public.stock_short_facts(v_item.id, v_from, v_inv_qty - t.quantity, v_inv_qty),
+              'not enough in stock');
           end if;
           v_parts := v_parts || jsonb_build_array(v_base || jsonb_build_object(
             'lot_id', t.lot_id, 'quantity', trim_scale(t.quantity)::text, 'unit', v_item.inventory_unit));
@@ -191,6 +196,24 @@ begin
       md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', now(),
       case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
            else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
+    exception when sqlstate 'DKG03' then
+      get stacked diagnostics v_detail = pg_exception_detail;
+      -- a shortage of another kind (goods packed in a unit) names no place: it passes as it is
+      if coalesce(v_detail, '') not like '{%"place"%' then
+        raise;
+      end if;
+      v_short := v_detail::jsonb;
+      -- nothing of this delivery stays moved, so what its earlier lines took of the item is there, and is asked for too
+      select coalesce(sum(m.quantity), 0) into v_taken
+        from public.goods_delivery_lines dl
+        join public.goods_delivery_movements gm on gm.delivery_line_id = dl.id
+        join public.stock_movements m on m.id = gm.movement_id
+       where dl.delivery_id = v_delivery and m.item_id = v_item.id and m.variant_id is not distinct from v_var
+         and m.from_location_id = v_from and (v_lot is null or m.lot_id = v_lot);
+      perform public.refuse('DKG03', v_short || jsonb_build_object(
+        'have', trim_scale((v_short ->> 'have')::numeric + v_taken)::text,
+        'asked', trim_scale((v_short ->> 'asked')::numeric + v_taken)::text), 'not enough in stock');
+    end;
     perform set_config('deskilo.invoice_links', 'off', true);
     perform set_config('deskilo.delivery_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)

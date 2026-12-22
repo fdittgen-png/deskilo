@@ -25,15 +25,15 @@ const _address = r'${{ steps.migrations.outputs.db-url }}';
 /// Steps whose fixtures stay in the shared database (the restore seed
 /// persists; `restore` is the boundary), in the order the job must keep
 /// them. The drills that work in databases of their own run in the
-/// lifecycle job, on its own stack: archive reads what lifecycle left. The
+/// lifecycle and the archive job, each on its own stack. The
 /// two-session scripts run in the races job, on its own stack.
 const _sharedThenSeed = [
   'payments', 'settlement', // own rows, by run
   'restore', // the seed persists: after the two above
 ];
-/// The two-session steps of the races job, in order; the rows of the last one
-/// stay in its database.
-const _races = ['race', 'flags', 'purchase_decision_race', 'mcp_races'];
+/// The step of the races job; scripts/races_run.sh holds the list of what it
+/// starts, each on a copy of the database.
+const _races = ['race'];
 const _ownDatabases = ['lifecycle', 'archive'];
 
 YamlMap _yaml(String path) =>
@@ -44,8 +44,10 @@ List<YamlMap> _steps(YamlMap job) =>
 List<YamlMap> _job(String id) =>
     _steps((_yaml('.github/workflows/quality.yml')['jobs'] as YamlMap)[id] as YamlMap);
 List<YamlMap> _database() => _job('database');
-/// The second database job: the lifecycle drills.
+/// The second database job: the install, resume and upgrade drills.
 List<YamlMap> _lifecycle() => _job('database_lifecycle');
+/// The fifth: the populated upgrade, on a stack of its own.
+List<YamlMap> _archive() => _job('database_archive');
 /// The fourth: the physical topology, on a stack of its own.
 List<YamlMap> _topology() => _job('database_topology');
 /// The third: the scripts that need two real sessions.
@@ -54,6 +56,7 @@ const _databaseJobs = [
   'database',
   'database_races',
   'database_lifecycle',
+  'database_archive',
   'database_topology',
 ];
 Iterable<File> _files(String dir, String ext) =>
@@ -218,22 +221,36 @@ void main() {
       expect(ids.indexOf(id), lessThan(restore), reason: '$id after restore');
     }
     for (final id in _ownDatabases) {
-      expect(ids, isNot(contains(id)), reason: '$id runs in the lifecycle job');
+      expect(ids, isNot(contains(id)), reason: '$id runs in a job of its own');
     }
     for (final id in _races) {
       expect(ids, isNot(contains(id)), reason: '$id runs in the races job');
     }
     final races = _raceJob().map((s) => '${s['id']}').toList();
-    expect(races.where(_races.contains), _races,
-        reason: 'the scripts whose rows stay run last');
+    expect(races.where(_races.contains), _races);
     final raceGate = _run(_raceJob().firstWhere((s) => s['name'] == 'Gate'));
     for (final id in _races) {
       expect(raceGate, contains('steps.$id.outcome'), reason: 'gate: $id');
     }
     final own = _lifecycle().map((s) => '${s['id']}').toList();
     expect(own.indexOf('lifecycle'), greaterThan(own.indexOf('migrations')));
-    expect(own.indexOf('lifecycle'), lessThan(own.indexOf('archive')),
-        reason: 'archive reads the empty project lifecycle leaves behind');
+    expect(own, isNot(contains('archive')));
+    final archive = _archive().map((s) => '${s['id']}').toList();
+    expect(archive.indexOf('archive'), greaterThan(archive.indexOf('migrations')));
+  });
+
+  test('the archive job prepares the empty project before the first upgrade of it', () {
+    final lines = _run(_archive().firstWhere((s) => s['id'] == 'archive'))
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty && !l.startsWith('#'))
+        .toList();
+    expect(lines.first, 'KEEP_EMPTY=1 PREPARE_ONLY=1 bash scripts/instance_lifecycle_check.sh');
+    expect(lines.skip(1), [
+      'bash scripts/populated_upgrade_check.sh',
+      'STAGE_AT=0689 bash scripts/populated_upgrade_check.sh',
+      'STOCK_AT=0747 bash scripts/populated_upgrade_check.sh',
+    ]);
   });
 
   test('every pgTAP file is one transaction that rolls back', () {
@@ -254,6 +271,9 @@ void main() {
     final scripts = {
       for (final s in [for (final id in _databaseJobs) ..._job(id)])
         ...RegExp(r'scripts/[a-z_]+\.sh').allMatches(_run(s)).map((m) => m[0]!),
+      // Two of these may meet on one copy, so the rule holds for them too.
+      for (final l in File('scripts/races_run.sh').readAsLinesSync())
+        if (RegExp(r'^scripts/[a-z_]+\.sh$').hasMatch(l)) l,
     };
     expect(scripts, hasLength(greaterThanOrEqualTo(7)), reason: '$scripts');
     final dml = RegExp(r'^\s*(insert|update|delete|truncate)\s',

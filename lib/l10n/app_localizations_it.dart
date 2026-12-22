@@ -8477,6 +8477,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bootSlowTitle => 'L\'avvio richiede più tempo del solito';
 
   @override
+  String get boughtPassesTitle => 'Abbonamenti acquistati online';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'Il colore $color non è stato applicato: $pair sarebbe illeggibile.';
   }
@@ -13549,6 +13552,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'la vendita è esente';
+
+  @override
+  String get documentNoVatExport => 'il cliente è fuori dall\'UE';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'Senza IVA: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject => 'l\'azienda non è soggetta all\'IVA';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'inversione contabile, l\'imposta è a carico del cliente';
+
+  @override
+  String get documentNoVatZeroRate => 'l\'aliquota è dello 0 %';
+
+  @override
   String get documentTermsCustomer => 'Condizioni del cliente';
 
   @override
@@ -13557,6 +13581,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Condizioni di pagamento';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'IVA $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Aggiungi un documento';
@@ -27136,11 +27165,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Sconto negoziato';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Il prezzo negoziato sarebbe $price';
+  }
+
+  @override
   String get linePriceNone => 'Nessun prezzo configurato';
 
   @override
   String get linePriceNothingToTake =>
       'Nessun prezzo è configurato per questo articolo in questa unità e valuta.';
+
+  @override
+  String get linePriceOrderDiscount => 'Sconto sull\'ordine';
 
   @override
   String get linePricePromo => 'Prezzo promozionale';
@@ -32013,6 +32050,36 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'Su un ordine è consentito al massimo $percent.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'lo sconto sull\'ordine, una percentuale da 0 a 100 con al massimo due decimali';
+
+  @override
+  String get orderDiscountField => 'Sconto sull\'ordine';
+
+  @override
+  String get orderDiscountHelper =>
+      'Al posto dei prezzi concordati con il cliente. Viene tolto da ogni prezzo di listino; i prezzi inseriti a mano restano.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Sconto sull\'ordine: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Inserisci una percentuale da 0 a 100 con al massimo due decimali.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'Lo sconto su questo ordine è troppo alto: è consentito al massimo $percent.';
+  }
+
+  @override
   String get orderDocName => 'Ordine cliente';
 
   @override
@@ -36400,6 +36467,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'la sua unità non ha una conversione esatta in quella della riga d\'ordine';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Usa la quantità accettata';
+
+  @override
   String get purchaseMatchTitle => 'Confronto con l\'ordine';
 
   @override
@@ -39102,6 +39172,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un reso segue la vendita o la consegna da cui proviene; questo movimento non lo è, o non si corregge qui.';
 
   @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have presenti, $asked richiesti. Non è stato spostato nulla.';
+  }
+
+  @override
   String get refusalStockStale =>
       'Qualcun altro lo ha modificato da quando lo ha aperto. Lo rilegga e rifaccia la sua modifica.';
 
@@ -39164,6 +39239,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalVatReturn =>
       'Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.';
+
+  @override
+  String get refusalWithdrawClosed =>
+      'L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.';
 
   @override
   String get regionalClock => 'Orologio';
@@ -44672,6 +44755,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Anni per cui uno spazio statunitense conserva i documenti quando il suo stato chiede più della regola federale. Un periodo più lungo vale per tutti i documenti; uno più breve non cambia nulla. 0 significa che vale la regola di conservazione. Non è consulenza legale: verifichi il termine del Suo stato.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.';
 
@@ -45383,6 +45470,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Conservazione negli USA, stato (anni)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Sconto massimo su un ordine (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -50869,7 +50960,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Viene creata una bozza d’ordine: nulla viene ordinato, valorizzato o inviato finché non la conferma.';
+      'Viene creata una bozza d\'ordine con i prezzi, le quantità e i tempi di consegna del fornitore: nulla viene ordinato o inviato finché non la conferma.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand disponibili · $onOrder in ordine · $promised promessi';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand disponibili · per tutti i luoghi: $onOrder in ordine, $promised promessi';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50882,6 +50987,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in bozze d\'ordine';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Ciò che è al suo punto di riordino o sotto, per sede, e cosa ordinare a chi. Qui non si ordina nulla: una bozza attende la Sua conferma.';
 
@@ -50889,8 +50999,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReorderLowEmpty => 'Nulla è al punto di riordino o sotto.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand disponibili · punto di riordino $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · punto di riordino $point';
   }
 
   @override
@@ -50902,6 +51012,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Nessun fornitore scelto';
+
+  @override
+  String get stockReorderOnItsWay => 'In arrivo';
+
+  @override
+  String get stockReorderOpenDraft => 'Apri la bozza d\'ordine';
 
   @override
   String get stockReorderPointActive => 'In uso';
@@ -50968,6 +51084,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Cosa ordinare';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count righe d\'ordine non sono contate: la loro unità non ha conversione',
+      one:
+          '$count riga d\'ordine non è contata: la sua unità non ha conversione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe hanno bisogno di un prezzo',
+      one: '$count riga ha bisogno di un prezzo',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>
@@ -54039,6 +54179,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taxRefConfirmed => 'Confermato';
 
   @override
+  String get taxRefConfirmedBy => 'Confermato da';
+
+  @override
+  String get taxRefConfirmedOn => 'Confermato il (AAAA-MM-GG)';
+
+  @override
   String get taxRefCouldNotSave => 'Impossibile salvare la versione';
 
   @override
@@ -54050,6 +54196,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Una fattura può essere nella lingua del suo cliente';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Una sola lezione a data fissa è esclusa';
 
   @override
   String get taxRefDomainAccountMap => 'Conti e codici di esportazione';
@@ -54113,6 +54263,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'Formati di partita IVA';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Periodo di recesso, abbonamenti acquistati online';
 
   @override
   String get taxRefDuty => 'Obbligo';
@@ -54346,6 +54500,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Motivo del ritiro di questa versione prevista';
+
+  @override
+  String get taxRefWithdrawalDays => 'Giorni dopo l’acquisto';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Indichi chi l’ha confermato';
 
   @override
   String get taxRefYears => 'Anni di conservazione';
@@ -59251,6 +59411,200 @@ class AppLocalizationsIt extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Recedere da questo acquisto';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Questo paga una sola lezione a data fissa: qui non si può inviare un avviso di recesso. Può comunque annullare la lezione come indicato sopra.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Qui non è registrato alcun periodo di recesso per questo acquisto. Può comunque inviare un avviso dopo l’acquisto; decide l’azienda.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Se cambia idea, può inviare un avviso qui fino al $date. Ciò che non ha usato viene allora accreditato.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Definito dall’azienda: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'L’azienda legge il suo avviso e decide. Fino ad allora il suo abbonamento resta com’è.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Il suo abbonamento termina appena invia l’avviso.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lezioni prenotate pagate da questo abbonamento vengono annullate.',
+      one:
+          'Una lezione prenotata pagata da questo abbonamento viene annullata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Le lezioni frequentate, mancate o annullate troppo tardi restano usate, secondo le regole dell’azienda. Il resto viene accreditato.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Ancora aperto: l’azienda definisce l’accredito.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount accreditati, nota di credito $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Una sola lezione a data fissa: qui non si può inviare un avviso di recesso.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Rifiutato dall’azienda: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni prenotate sono state annullate e restituite.',
+      one: 'Una lezione prenotata è stata annullata e restituita.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept => 'L’azienda ha tenuto la somma come suo credito.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Qui non è registrato alcun periodo di recesso. L’azienda decide sull’avviso che invia.';
+
+  @override
+  String get withdrawNotSent =>
+      'Non è stato possibile inviare l’avviso. Riprovi.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Tutte le lezioni sono state usate: non viene accreditato nulla.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Un avviso di recesso poteva essere inviato qui fino al $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'La fattura ha già una nota di credito. Verifichi quanto resta e segni come definito.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'Non è stato possibile emettere la nota di credito. Riprovi o la definisca lei.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'L’abbonamento è stato usato. Decida quanto accreditare, emetta la nota di credito sulla fattura e segni come definito.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Avviso di recesso ricevuto il $date alle $time: $pass, fattura $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Avviso ricevuto';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Ancora aperto: l’azienda regola la somma accreditata.';
+
+  @override
+  String get withdrawRefunded =>
+      'L’azienda ha segnato la somma come rimborsata.';
+
+  @override
+  String get withdrawReleased => 'Il posto non pagato è stato liberato.';
+
+  @override
+  String get withdrawSend => 'Invia avviso';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Messaggio: $text';
+  }
+
+  @override
+  String get withdrawToDecide => 'Ancora aperto: l’azienda decide sull’avviso.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Un avviso di recesso può essere inviato qui fino al $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni restano usate.',
+      one: 'Una lezione resta usata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Il suo messaggio (facoltativo)';
+
+  @override
+  String get withdrawalAccept => 'Accetta';
+
+  @override
+  String get withdrawalByHand => 'Segna come definito';
+
+  @override
+  String get withdrawalDecline => 'Rifiuta';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Accettare un avviso o riprovare l’accredito spetta a chi emette le fatture.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'Non è stato possibile aggiornare l’avviso. Riprovi.';
+
+  @override
+  String get withdrawalNote => 'Che cosa leggerà la persona';
+
+  @override
+  String get withdrawalRetry => 'Riprova l’accredito';
+
+  @override
+  String get withdrawalUpdated => 'Avviso aggiornato.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Avvisi sugli abbonamenti acquistati online. I rimborsi avvengono fuori dall’app; indichi qui che cosa ne è stato della somma.';
+
+  @override
+  String get withdrawalsTitle => 'Avvisi di recesso';
 
   @override
   String get wizardBack => 'Indietro';
