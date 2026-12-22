@@ -234,3 +234,22 @@ CustomerOrder demoOrderView(
 
 /// A day as the server writes it in the order's JSON.
 String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);
+
+/// The discount [header] leaves on the order [o] in percent, as decimal text (null: none), judged as the server judges
+/// it: a text that is no discount is refused, and one above [most] too, unless [o] is confirmed with it.
+String? demoOrderDiscount(DemoOrderRow o, Map<String, Object?> header, {required int most}) {
+  final asked = CustomerOrderHeader(header);
+  final inForce = o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+  final confirmed = inForce == null ? null : CustomerOrderHeader(inForce.header).discountPercent;
+  return switch (orderDiscountProblem(asked.discountText, most: most, confirmed: confirmed)) {
+    OrderDiscountProblem.shape => throw const OrderRefusal(
+      OrderRefusalKind.incomplete,
+      missing: [CustomerOrderHeader.discountKey],
+    ),
+    OrderDiscountProblem.aboveMost => throw OrderRefusal(
+      OrderRefusalKind.discountTooHigh,
+      missing: ['${CustomerOrderHeader.discountKey}:$most'],
+    ),
+    null => asked.discountPercent,
+  };
+}

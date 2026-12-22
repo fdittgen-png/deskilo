@@ -15840,6 +15840,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Verhandelter Preis wäre {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "Kein Preis hinterlegt",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -15847,6 +15856,10 @@
   "linePriceNothingToTake": "Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Auftragsrabatt",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Aktionspreis",
   "@linePricePromo": {
@@ -17906,6 +17919,49 @@
   "orderCurrencyField": "Währung",
   "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
   "orderCurrencyLine": "Währung: {currency}",
+  "orderDiscountAboveMost": "Auf einen Auftrag sind höchstens {percent} erlaubt.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "der Auftragsrabatt, ein Prozentsatz von 0 bis 100 mit höchstens zwei Nachkommastellen",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Auftragsrabatt",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "Anstelle der mit dem Kunden vereinbarten Preise. Er wird von jedem Listenpreis abgezogen; von Hand eingegebene Preise bleiben.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Auftragsrabatt: {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Geben Sie einen Prozentsatz von 0 bis 100 mit höchstens zwei Nachkommastellen ein.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "Der Rabatt auf diesen Auftrag ist zu hoch: Höchstens {percent} sind erlaubt.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Kundenauftrag",
   "orderEditTitle": "Auftrag bearbeiten",
   "orderEventAmended": "Änderung {revision} begonnen",
@@ -25086,6 +25142,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Wie viele Scans innerhalb des Sperrzeitraums von einem Ort kommen dürfen, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Wie oft ein Badge innerhalb des Sperrzeitraums gescannt werden darf, bevor der Scan um Geduld bittet. Die Grenze kann nur gesenkt werden.",
   "settingHintSecurityBadgeLockoutFailures": "Wie viele falsche PIN-Eingaben an einem Badge innerhalb der Sperrzeit erlaubt sind. Kann nur verringert werden.",
@@ -25453,6 +25513,10 @@
   "settingLabelRetentionUsYears": "Aufbewahrung in den USA, Bundesstaat (Jahre)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesMaxOrderDiscount": "Höchster Rabatt auf einen Auftrag (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans von einem Ort",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Scans eines Badges",

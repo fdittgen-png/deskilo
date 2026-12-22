@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4291, #4996 -- the words of the quotes' settings (how long a quote stays valid, the step of the line numbers of
-// quotes and orders), read by `settings_labels.dart`: a key that is not a quote's goes on to [rest].
+// quotes and orders, the largest discount on an order), read by `settings_labels.dart`: a key that is not one of them
+// goes on to [rest].
 import '../../../l10n/app_localizations.dart';
 
 // the settings chain reads the client records' words through this file too
@@ -16,6 +17,7 @@ String quoteSettingLabel(
   'quotes.default_validity_days' => l10n.settingLabelQuoteDefaultValidity,
   'quotes.max_validity_days' => l10n.settingLabelQuoteMaxValidity,
   'quotes.line_number_step' => l10n.settingLabelQuoteLineNumberStep,
+  'sales.max_order_discount_percent' => l10n.settingLabelSalesMaxOrderDiscount,
   _ => rest(l10n, key),
 };
 
@@ -28,5 +30,6 @@ String? quoteSettingHint(
   'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
   'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
   'quotes.line_number_step' => l10n.settingHintQuoteLineNumberStep,
+  'sales.max_order_discount_percent' => l10n.settingHintSalesMaxOrderDiscount,
   _ => rest(l10n, key),
 };

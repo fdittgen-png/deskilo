@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where the unit price of a quotation or an order line comes from, as the server answers it (migration 1262): the
-// customer's negotiated price or percentage, a promotion, the list price, a price typed by hand, or nothing at all.
+// Where the unit price of a quotation or an order line comes from, as the server answers it (migration 1266): the
+// customer's negotiated price or percentage, the discount on the order, a promotion, the list price, a price typed by
+// hand, or nothing at all.
 // The server chooses the price, here only its answer is read: an amount is never worked out in the app.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
@@ -13,6 +14,9 @@ enum LinePriceSource {
 
   /// The list price less the percentage agreed with the customer.
   negotiatedDiscount('negotiated_discount'),
+
+  /// The list price less the discount on the order, which stands in place of what was agreed with the customer.
+  orderDiscount('order_discount'),
 
   /// The item's promotion.
   promo('promo'),
@@ -46,7 +50,7 @@ enum LinePriceSource {
 /// Where one line's price comes from, with what it was reduced from.
 @immutable
 class LinePrice {
-  const LinePrice(this.source, {this.listUnitPrice, this.discountPercent, this.agreedFrom});
+  const LinePrice(this.source, {this.listUnitPrice, this.discountPercent, this.agreedFrom, this.negotiatedUnitPrice});
 
   /// A price typed by hand.
   static const manual = LinePrice(LinePriceSource.manual);
@@ -65,6 +69,7 @@ class LinePrice {
             listUnitPrice: r.stringOrNull('list_unit_price'),
             discountPercent: r.stringOrNull('discount_percent'),
             agreedFrom: DateTime.tryParse(r.stringOrNull('agreed_from') ?? ''),
+            negotiatedUnitPrice: r.stringOrNull('negotiated_unit_price'),
           );
   }
 
@@ -78,6 +83,10 @@ class LinePrice {
 
   /// The first day of the customer's agreement that gave the price; null when no agreement did.
   final DateTime? agreedFrom;
+
+  /// The price the customer's agreement would have given, which the discount on the order replaced, as decimal text;
+  /// null when there is no such discount or nothing was agreed.
+  final String? negotiatedUnitPrice;
 
   /// The list price when [unitPrice] is not it, so a reader is told what the price was reduced (or raised) from.
   String? listBeside(String unitPrice) => switch (listUnitPrice) {
@@ -115,7 +124,8 @@ Set<String> acceptedLinesOf(JsonReader r) => switch (r.raw('accepted_lines')) {
   _ => const {},
 };
 
-/// What the configured price of a line depends on: who buys, what, in which unit, when and in which currency.
+/// What the configured price of a line depends on: who buys, what, in which unit, when, in which currency and
+/// at which discount on the order.
 @immutable
 class LinePriceQuestion {
   const LinePriceQuestion({
@@ -126,6 +136,7 @@ class LinePriceQuestion {
     this.quantity,
     this.onDate,
     this.currency,
+    this.orderDiscount,
   });
 
   /// The item or the service of the line.
@@ -144,6 +155,9 @@ class LinePriceQuestion {
 
   /// The document's currency; null: the business's.
   final String? currency;
+
+  /// The discount on the order in percent, as decimal text; null when it has none, as every quotation.
+  final String? orderDiscount;
 }
 
 /// The configured price of a line, as the server answers it.
