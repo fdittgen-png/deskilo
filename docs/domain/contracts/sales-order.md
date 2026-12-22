@@ -18,13 +18,14 @@
 | Kind | What kind the order is: `sales`, `return`, `project` or `retail`, with the order a return order takes goods back from and the project a project order is for | `customer_orders.order_type`, `returns_order_id`, `project_id` |
 | Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
 | Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
-| Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
+| Payment | Whether the order's invoice is unpaid, partly paid, paid, credited in full or cancelled (`void`), and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
 | Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on`; on a quote, the header key `requested_on` of `customer_quote_revisions.header` |
 | Price source | Where a line's price comes from: `negotiated_price`, `negotiated_discount`, `order_discount`, `promo`, `list`, `manual` or `none`, with the list price and the percentage it was chosen from and the first day of the agreement that gave it | the line keys `price_source`, `list_unit_price`, `discount_percent`, `agreed_from` of `customer_order_revisions.lines` and `customer_quote_revisions.lines`; read per revision as `line_prices` by `line_id` |
 | Order discount | A percentage on the whole order that stands in place of what was negotiated with the customer, 0 to 100 with at most two decimals; none when the key is absent | the header key `discount_percent` of `customer_order_revisions.header`, decimal text; what an agreement would have given is the line key `negotiated_unit_price` |
 | Ship day | The day the seller promises to ship the order, or one line: the seller's, set without a new revision | `customer_order_ship_dates` (`line_id` `''` the order's own), `customer_orders.ship_dates_version` |
+| Canceller | The member who cancelled the order; none for an order not cancelled, or cancelled by an account that is no member | `customer_orders.cancelled_by_member_id` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -54,7 +55,7 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | `draft` | invoice, cancel or amend | always | `draft` | refused (DKQ03); a draft is discarded instead |
 | `confirmed` | amend | no amendment already open | `confirmed` | a new draft revision copied from the one in force, header included |
 | `confirmed` | confirm the amendment | the draft at the version read | `confirmed` | the new revision in force, the earlier one superseded |
-| `confirmed` | cancel | nothing delivered from the order | `cancelled` | the open draft removed, the reason kept |
+| `confirmed` | cancel | nothing delivered from the order | `cancelled` | the open draft removed, the reason and the member who cancelled kept |
 | `confirmed` | cancel | goods were delivered | `confirmed` | refused (DKQ03) |
 | `confirmed` | invoice | no amendment open, the invoice draft prepared | `invoiced` | the one invoice issued |
 | `invoiced` | confirm, amend or cancel | always | `invoiced` | refused (DKQ03) |
@@ -71,7 +72,9 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | A header holds only keys the cleaner knows, each validated | `customer_order_header_clean`, called by the save |
 | A save that sends no header keeps the stored one; a header sent is merged key by key | `save_customer_order_draft_v1` |
 | A revision without a header key reads that field's default | every reader of the header |
-| The history is read, never stored | `customer_order_history_v1` reads the order's own rows |
+| The history is read, never stored | `customer_order_events`, read by `customer_order_history_v1`, reads the order's own rows |
+| The cancellation names the member who cancelled, whoever writes the order later; an order cancelled before the column was given the member of the account that wrote it last, once | `cancel_customer_order_v1` writes `cancelled_by_member_id`, the history reads it |
+| The history comes by page when asked: at most 50 events, newest first, with the cursor {at, rank, id} of the next page; asked without a page it is the whole array, oldest first | `customer_order_history_v1` (DKQ06 `before` for a cursor it did not give) |
 | Every order has a kind; one written before the kinds, made from a quote or saved without one is `sales` | the column's default |
 | The kind is sent as the header keys `order_type`, `returns_order_id`, `project_id` and kept on the order, never in the header | `customer_order_header_clean`, `customer_order_type_set` |
 | A return order, and only one, names its order; a project order, and only one, names its project | checks of `customer_orders`, `customer_order_type_set` (DKQ06) |
@@ -93,6 +96,9 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | The method is frozen with the header at the confirmation and an amendment copies it; the customer's usual method changing later moves no order | `confirm_customer_order_v1`, `amend_customer_order_v1` |
 | The customer's usual method is set by whoever may manage billing customers, for a customer of the business, while sales orders are on | `set_customer_payment_method_v1` (DKN01, DKU02, DKU04, DKQ10, DKQ06) |
 | The order stores no payment and no "paid" flag: it reads the state of its invoice's payment, counting only confirmed matches; a reversed match is no payment; a remainder written off leaves nothing open | `customer_order_payment`, read by `customer_order_json` |
+| A cancelled invoice counts for nothing: `void`, nothing paid, nothing open. The order stays invoiced and is not invoiced again | `customer_order_payment`; one row per order in `customer_order_invoicings` |
+| Credit notes that stand reduce what is owed, and what was paid counts against the rest; once they reach the total the payment is `credited`, never unpaid. A cancelled credit note does not count | `customer_order_payment` |
+| The default layouts head an order by its kind: a sales order as an order confirmation, any other by the name of its kind; a layout the business saved itself is not touched | `order_kind` of `orderReportData`, `orderHeading` |
 | Nothing is carried to the invoice: the invoice draft and the invoice have no method, and the e-invoice states its own payment means | `prepare_order_invoice_v1`, the e-invoice writers |
 | A contact of a customer has a name of 1 to 120 characters, a function of at most 60, an e-mail that is an address or nothing, a phone of at most 40 and a note of at most 200; a customer has at most one preferred contact, never a retired one | `customer_contact_save_v1` (DKQ06 with the field), the checks and the partial unique index of `customer_contacts` |
 | A contact is written only by whoever manages the billing customers, in the app, while sales orders are on, at the revision the editor read; it is read by whoever reads the billing customers | `customer_contacts_write_guard` (DKN01, DKU02, DKQ10), DKQ02, the table's read policy |
@@ -143,7 +149,7 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 
 - `supabase/tests/database/872_order_status_transitions.sql`: the whole transition table.
 - `supabase/tests/database/873_order_status_counts.sql`: the counts, the filter and the open change.
-- `supabase/tests/database/874_order_history.sql`: the history and who may read it.
+- `supabase/tests/database/874_order_history.sql`: the history, who cancelled, the pages, and who may read it.
 - `supabase/tests/database/875_order_header_store.sql`: the header store.
 - `supabase/tests/database/876_order_type.sql`: the kind, its default, when it may change, the project order and the
   filter by kind.

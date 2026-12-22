@@ -84,6 +84,7 @@
   "orderEventInvoiced": "Facturée sous le n° {number}",
   "orderEventCancelled": "Annulée",
   "orderEventOther": "Modifiée",
+  "orderHistoryEarlier": "Afficher les précédents",
   "orderEventWhenWho": "{when} · {who}",
   "documentVatRateLine": "TVA {rate} : {amount}",
   "@documentVatRateLine": {

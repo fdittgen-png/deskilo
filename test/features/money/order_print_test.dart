@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
+import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
 import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
 import 'package:deskilo/features/money/presentation/report_layout_defaults.dart';
@@ -358,6 +359,7 @@ void main() {
         customer: (name: 'Atelier Lumi', address: '3 rue des Arts'),
         format: quoteFormatsFor(language: l10n.localeName, formatLocale: l10n.localeName, currency: 'EUR'),
         issuedBy: 'Camille',
+        kind: orderDocumentKind(l10n, order.type),
         letterhead: const {'workspace': 'Atelier du Marché', 'workspace_address': '4 avenue de Castelnau'},
       );
     }
@@ -377,6 +379,32 @@ void main() {
       final file = File('test/features/money/goldens/order_confirmation_printed.txt');
       if (_write) file.writeAsStringSync('$said');
       expect('$said', file.readAsStringSync(), reason: 'regenerate with --dart-define=WRITE_GOLDEN=true');
+    });
+
+    test('a return order is headed by its kind, in five languages, in the bands and in the letter', () async {
+      await initializeDateFormatting();
+      const kinds = {
+        'en': 'Return order',
+        'fr': 'Commande de retour',
+        'de': 'Rücksendeauftrag',
+        'es': 'Pedido de devolución',
+        'it': 'Ordine di reso',
+      };
+      for (final MapEntry(key: language, value: kind) in kinds.entries) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        final data = printed(l10n, type: 'return');
+        final bands = _bandWords(data, l10n);
+        expect(bands, contains('$kind ORD-2026-0007'), reason: '$language bands');
+        expect(bands, isNot(contains(l10n.reportDocOrder)), reason: '$language bands');
+        final letter = await _letterWords(data, l10n);
+        expect(letter, contains(kind.toUpperCase()), reason: '$language letter');
+        expect(letter, isNot(contains(l10n.reportDocOrder.toUpperCase())), reason: '$language letter');
+      }
+    });
+
+    test('the default layout the command line prints is headed by the kind too; data without one keeps its title', () {
+      expect(defaultLetterLayoutXml('order', const LetterStrings()), contains(orderHeading('Order confirmation')));
+      expect(_bandWords({...printed(_en), 'order_kind': ''}, _en), contains('Order confirmation ORD-2026-0007'));
     });
   });
 }

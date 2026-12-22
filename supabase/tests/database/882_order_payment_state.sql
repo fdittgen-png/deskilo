@@ -185,7 +185,8 @@ create function pg_temp.voided(p_invoice text) returns text language sql as $$
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
-select is(pg_temp.invoiced_again() || '|' || pg_temp.voided(current_setting('op.invoice')),
+select set_config('op.said', pg_temp.invoiced_again(), false);
+select is(current_setting('op.said') || '|' || pg_temp.voided(current_setting('op.invoice')),
   'unpaid|0|' || current_setting('op.total') || '|', 'fixture: a second order, invoiced, its invoice then cancelled');
 select is(pg_temp.said(current_setting('op.order')), 'void|0|0', 'a cancelled invoice counts for nothing: void, nothing paid, nothing open');
 select is((pg_temp.run_as(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('op.order')))::jsonb ->> 'status')

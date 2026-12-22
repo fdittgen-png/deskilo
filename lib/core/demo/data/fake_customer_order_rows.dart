@@ -40,22 +40,34 @@ class DemoOrderRow {
   /// sets it.
   int paidMinor = 0;
 
+  /// What credit notes that stand took off the order's invoice, in minor units, and whether that invoice was cancelled;
+  /// only a seed sets them, as [paidMinor].
+  int creditedMinor = 0;
+  bool invoiceVoided = false;
+
   /// The ship days the seller promised, by line identity (`demoOrderShipKey` the order's own), at [shipVersion].
   final Map<String, DateTime> shipDates = {};
   int shipVersion = 0;
 
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
-  /// ([paidMinor], never above the total) and what is still open of the total of the revision in force.
+  /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
+  /// credit notes. A cancelled invoice counts for nothing.
   Map<String, Object?> get paymentJson {
     final i = invoice;
     if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0};
     final total = revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
-    final paid = paidMinor.clamp(0, total);
+    final owed = invoiceVoided ? 0 : total - creditedMinor.clamp(0, total);
+    final paid = paidMinor.clamp(0, owed);
     return {
-      'state': paid >= total ? 'paid' : (paid == 0 ? 'unpaid' : 'partly'),
+      'state': switch (owed - paid) {
+        _ when invoiceVoided => 'void',
+        _ when creditedMinor > 0 && owed == 0 => 'credited',
+        0 => 'paid',
+        _ => paid == 0 ? 'unpaid' : 'partly',
+      },
       'invoice_id': i.id,
       'paid_minor': paid,
-      'open_minor': total - paid,
+      'open_minor': owed - paid,
     };
   }
 }

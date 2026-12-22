@@ -18,7 +18,13 @@ enum OrderPaymentState {
   partly('partly'),
 
   /// Invoiced, and nothing of the invoice left open.
-  paid('paid');
+  paid('paid'),
+
+  /// The invoice was cancelled: it counts for nothing, so nothing is paid and nothing is owed.
+  voided('void'),
+
+  /// Credit notes that stand reach the invoice's total: nothing is owed on it.
+  credited('credited');
 
   const OrderPaymentState(this.wire);
 
@@ -56,7 +62,7 @@ class OrderPayment {
   /// The order's invoice; null while it has none.
   final String? invoiceId;
 
-  /// What was paid of the invoice, in its minor units.
+  /// What was paid of what the invoice still asks, its credit notes taken off, in its minor units.
   final int paidMinor;
 
   /// What is still open on the invoice, in its minor units.

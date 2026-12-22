@@ -8,6 +8,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/vat/tax_reference_active.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
+import '../domain/order_report.dart' show orderHeading;
 import '../domain/report_kind.dart';
 import '../domain/report_letter_layouts.dart';
 import 'report_defaults.dart';
@@ -101,7 +102,10 @@ String? resolveLayoutXmlFor({
   // Use the complete kind-specific content, including reminder wording,
   // pending payments and usage detail, in the standard postal frame.
   final bands = defaultBandsForDoc(kindId, l10n ?? englishL10n);
-  final content = '## ${reportKindLabel(l10n ?? englishL10n, kind)}\n'
+  final label = reportKindLabel(l10n ?? englishL10n, kind);
+  // an order is headed by its own kind, as its bands are
+  final heading = kind.document == ReportDocument.order ? orderHeading(label) : label;
+  final content = '## $heading\n'
       '{{ member }} · {{ period }}\n'
       '${kind.document == ReportDocument.status ? '{{ status_from }} → {{ status_to }}' : ''}'
       '\n\n${bands.body}\n\n${bands.footer}';

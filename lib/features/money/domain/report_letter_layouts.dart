@@ -11,6 +11,7 @@ import 'package:deskilo_document_model/paper.dart';
 
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
+import 'order_report.dart' show orderHeading;
 import 'report_kind.dart';
 import 'report_till_layouts.dart';
 
@@ -379,7 +380,7 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
 /// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
 String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
   'quote' => _quoteBody(s, title, lines),
-  'order' => _orderBody(s, title, lines), // #4623
+  'order' => _orderBody(s, orderHeading(title), lines), // #4623
   'delivery_note' => _deliveryNoteBody(s, title), // #4561
   _ => _purchaseOrderBody(s, title, lines),
 };

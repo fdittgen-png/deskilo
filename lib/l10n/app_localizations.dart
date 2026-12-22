@@ -49952,6 +49952,12 @@ abstract class AppLocalizations {
   /// **'From quote {reference}'**
   String orderFromQuote(String reference);
 
+  /// sales orders: the button under the history of an order that shows its earlier events
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier'**
+  String get orderHistoryEarlier;
+
   /// sales orders: the card of an order listing who moved it and when
   ///
   /// In en, this message translates to:
@@ -50107,6 +50113,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**
   String orderPaymentUnpaid(String amount);
+
+  /// the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice cancelled'**
+  String get orderPaymentVoid;
 
   /// on a project order's page: the project it is for
   ///

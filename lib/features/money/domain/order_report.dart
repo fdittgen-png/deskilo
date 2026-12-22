@@ -16,7 +16,8 @@ import 'customer_order.dart';
 import 'quote_report.dart';
 
 /// The data of [revision] of [order] to its customer for the `order` kind, under [letterhead] (the space's name and
-/// address). The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
+/// address). [kind] is the title of the order's kind in the document's language, which heads the default layouts
+/// ([orderHeading]). The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
 /// revision names, else the customer's, over them.
 Map<String, Object?> orderReportData(
   CustomerOrder order,
@@ -24,6 +25,7 @@ Map<String, Object?> orderReportData(
   required QuoteCustomer customer,
   required QuoteFormats format,
   required String issuedBy,
+  String kind = '',
   Map<String, Object?> letterhead = const {},
 }) {
   final amounts = revision.amounts;
@@ -31,6 +33,7 @@ Map<String, Object?> orderReportData(
   final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
   return {
     ...letterhead,
+    'order_kind': kind,
     'number': order.reference ?? '',
     'ordered': format.date(revision.orderedOn),
     'wanted': _day(revision.requestedOn, format),
@@ -59,6 +62,11 @@ Map<String, Object?> orderReportData(
     for (final key in quotePaymentClauseKeys) key: '',
   };
 }
+
+/// What heads the default layouts of an order: the kind its data names, or [fallback] for data that names none (a
+/// design previewed on sample data).
+String orderHeading(String fallback) =>
+    '{% if order_kind != nil and order_kind != "" %}{{ order_kind }}{% else %}$fallback{% endif %}';
 
 /// [day] as the print writes it; empty when there is none.
 String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.date(day);

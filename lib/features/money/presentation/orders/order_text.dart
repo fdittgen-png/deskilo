@@ -59,6 +59,8 @@ StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) 
     OrderPaymentState.unpaid => (l10n.orderPaymentUnpaid(open()), InvoiceStatusKind.dueIn),
     OrderPaymentState.partly => (l10n.invoicingStatusPartlyPaid(open()), InvoiceStatusKind.partlyPaid),
     OrderPaymentState.paid => (l10n.invoicingStatusPaidUndated, InvoiceStatusKind.paid),
+    OrderPaymentState.voided => (l10n.orderPaymentVoid, InvoiceStatusKind.cancelled),
+    OrderPaymentState.credited => (l10n.invoicingStatusCredited, InvoiceStatusKind.credited),
   };
   return label == null ? null : StatusChip(key: key, label: label, tone: statusToneOf(kind));
 }
@@ -95,6 +97,12 @@ String orderPageTitle(AppLocalizations l10n, CustomerOrder order) => switch ((or
   (OrderType.sales, null) => l10n.orderDocName,
   (final type, final reference?) => l10n.orderTypedTitle(orderTypeLabel(l10n, type), reference),
   (final type, null) => orderTypeLabel(l10n, type),
+};
+
+/// What the paper is headed by, before the number: a sales order is an order confirmation; another kind is its kind.
+String orderDocumentKind(AppLocalizations l10n, OrderType type) => switch (type) {
+  OrderType.sales => l10n.reportDocOrder,
+  _ => orderTypeLabel(l10n, type),
 };
 
 /// The title of [order]'s printed document: a sales order is an order
