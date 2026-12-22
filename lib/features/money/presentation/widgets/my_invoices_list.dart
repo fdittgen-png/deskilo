@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -11,7 +10,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/money_face.dart';
@@ -70,8 +68,6 @@ class MyInvoicesList extends ConsumerWidget {
     final invoices = _myInvoicesOf(invoicesAsync.requireValue, memberId, fold: fold);
     final matches = matchesAsync.requireValue;
     final reminders = remindersAsync.requireValue;
-    final now = ref.watch(clockProvider).now();
-    final dateFormat = appFormatOf(context).dates(DateShape.date);
     if (invoices.isEmpty) {
       return Padding(
         key: const ValueKey('my-invoices-empty'),
@@ -87,27 +83,30 @@ class MyInvoicesList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final invoice in invoices)
-          _row(context, ref, l10n, theme, invoice, matches[invoice.id],
-              // The credit notes are read from the whole archive, not from the member's visible list.
-              invoiceLifecycleOf(invoice, matches[invoice.id],
-                  all: invoicesAsync.requireValue, matches: matches),
-              reminders[invoice.id], dateFormat, now),
+          _row(context, ref, invoice, (
+            match: matches[invoice.id],
+            // The credit notes are read from the whole archive, not from the member's visible list.
+            status: invoiceLifecycleOf(invoice, matches[invoice.id],
+                all: invoicesAsync.requireValue, matches: matches),
+          ), reminders[invoice.id]),
       ],
     );
   }
 
+  /// One invoice of the member as it stands: its state, its journey and what
+  /// they can do.
   Widget _row(
     BuildContext context,
     WidgetRef ref,
-    AppLocalizations l10n,
-    ThemeData theme,
     Invoice invoice,
-    InvoiceMatch? match,
-    InvoiceLifecycle status,
+    ({InvoiceMatch? match, InvoiceLifecycle status}) standing,
     ({int count, DateTime last})? reminder,
-    DateFormat dateFormat,
-    DateTime now,
   ) {
+    final (:match, :status) = standing;
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final dateFormat = appFormatOf(context).dates(DateShape.date);
+    final now = ref.watch(clockProvider).now();
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
     final days = exposure.daysToTerm(invoice, now);
     final overdue = open && days <= 0;

@@ -78,8 +78,7 @@ class ReceivablesReader {
       rules: rules,
       at: (now: now, today: dayOf(now)),
       // #4892 — what the invoice's credit notes took off is not owed.
-      facts: withCredits(facts?.journey ?? noJourneyFacts, all),
-      matches: matches,
+      facts: withCredits(facts?.journey ?? noJourneyFacts, all, matches),
     );
     final balance = invoiceBalanceOf(invoice, match, all: all, matches: matches);
     final folded = fold && invoice.isFolded;

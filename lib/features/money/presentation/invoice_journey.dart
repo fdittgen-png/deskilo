@@ -116,6 +116,9 @@ typedef InvoiceJourneyFacts = ({
   /// #4892 — the documents the invoice's credit notes are read from (#4558):
   /// what they credited is no longer owed, nor reminded.
   Iterable<Invoice> credits,
+
+  /// The matches by document: what was paid back on a credit note is owed again.
+  Map<String, InvoiceMatch> matches,
 });
 
 /// The facts of an invoice no payment event mentions.
@@ -126,19 +129,23 @@ const InvoiceJourneyFacts noJourneyFacts = (
   registeredCents: 0,
   writeoffPending: false,
   credits: <Invoice>[],
+  matches: <String, InvoiceMatch>{},
 );
 
-/// [facts] with the documents [all] the invoice's credit notes are read from.
+/// [facts] with the documents [all] the invoice's credit notes are read from,
+/// and the [matches] that say what was paid back on them.
 InvoiceJourneyFacts withCredits(
   InvoiceJourneyFacts facts,
-  Iterable<Invoice> all,
-) => (
+  Iterable<Invoice> all, [
+  Map<String, InvoiceMatch> matches = const {},
+]) => (
   declaredCents: facts.declaredCents,
   recordedForMemberCents: facts.recordedForMemberCents,
   memberHasLogin: facts.memberHasLogin,
   registeredCents: facts.registeredCents,
   writeoffPending: facts.writeoffPending,
   credits: all,
+  matches: matches,
 );
 
 /// Reads the [InvoiceJourneyFacts] of [invoice] out of the workspace's
@@ -197,6 +204,7 @@ InvoiceJourneyFacts journeyFactsOf(
     registeredCents: registered,
     writeoffPending: writeoffPending,
     credits: const <Invoice>[],
+    matches: const {},
   );
 }
 
@@ -319,22 +327,18 @@ class InvoiceJourney {
     required DunningRules rules,
     required BusinessMoment at,
     InvoiceJourneyFacts facts = noJourneyFacts,
-    Map<String, InvoiceMatch> matches = const {},
     String replacedByNumber = '',
   }) {
-    final lifecycle = invoiceLifecycleOf(invoice, match, all: facts.credits, matches: matches);
-    final remaining = invoiceRemainingCents(invoice, match, all: facts.credits, matches: matches);
+    final lifecycle = invoiceLifecycleOf(invoice, match, all: facts.credits, matches: facts.matches);
+    final remaining = invoiceRemainingCents(invoice, match, all: facts.credits, matches: facts.matches);
     final settled = invoice.settledByInvoiceId != null &&
         (lifecycle == InvoiceLifecycle.open ||
             lifecycle == InvoiceLifecycle.partiallyPaid);
     final move = switch (lifecycle) {
       _ when settled => InvoiceMove.none,
-      InvoiceLifecycle.paid ||
-      InvoiceLifecycle.settledWithCredit ||
-      InvoiceLifecycle.credited ||
-      InvoiceLifecycle.takenOffInvoice ||
-      InvoiceLifecycle.remainderCancelled ||
-      InvoiceLifecycle.refunded =>
+      InvoiceLifecycle.paid || InvoiceLifecycle.settledWithCredit ||
+      InvoiceLifecycle.credited || InvoiceLifecycle.takenOffInvoice ||
+      InvoiceLifecycle.remainderCancelled || InvoiceLifecycle.refunded =>
         InvoiceMove.none,
       InvoiceLifecycle.erroneous => replacedByNumber.isEmpty
           ? InvoiceMove.issuerReplaces

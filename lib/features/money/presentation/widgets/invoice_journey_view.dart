@@ -105,9 +105,9 @@ InvoiceJourney? _journey(
       ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
+      // empty-ok: until they are read, nothing was paid back on a credit note
+      matches ?? const {},
     ),
-    // empty-ok: until they are read, nothing was paid back on a credit note
-    matches: matches ?? const {},
     replacedByNumber: replacedByNumber,
   );
 }

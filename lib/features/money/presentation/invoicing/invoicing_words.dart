@@ -62,6 +62,15 @@ List<String> statusPartsOf(
   _ => [statusWordsOf(l, format, r, s, today)],
 };
 
+/// [dated] with the day of [on], or [undated] where no day was recorded.
+String _onDay(
+  DateTime? on, {
+  required String undated,
+  required String Function(DateTime day) dated,
+}) => on == null ? undated : dated(on);
+
+/// The status [s] of [r] in words, its amounts and days as the reader writes
+/// them.
 String statusWordsOf(
   AppLocalizations l,
   AppFormat format,
@@ -69,7 +78,7 @@ String statusWordsOf(
   InvoiceStatus s,
   DateTime today,
 ) {
-  String day(DateTime? d) => d == null ? '' : invoicingDay(format, d, today);
+  String day(DateTime d) => invoicingDay(format, d, today);
   return switch (s.kind) {
     InvoiceStatusKind.draft => l.invoicingStatusDraft,
     InvoiceStatusKind.dueIn => l.invoicingDueIn(s.number),
@@ -82,9 +91,11 @@ String statusWordsOf(
     InvoiceStatusKind.lateEveryReminderSent =>
       l.invoicingStatusEveryReminderSent(s.number),
     InvoiceStatusKind.paymentDeclared =>
-      r.declaredOn == null
-          ? l.invoicingStatusSaysPaidUndated
-          : l.invoicingStatusSaysPaid(day(r.declaredOn)),
+      _onDay(
+        r.declaredOn,
+        undated: l.invoicingStatusSaysPaidUndated,
+        dated: (d) => l.invoicingStatusSaysPaid(day(d)),
+      ),
     InvoiceStatusKind.awaitingCustomer => l.invoicingStatusAwaitingCustomer,
     InvoiceStatusKind.paymentToMatch => l.invoicingStatusToMatch,
     InvoiceStatusKind.awaitingSecondApproval => l.invoicingStatusSecondApproval,
@@ -95,9 +106,11 @@ String statusWordsOf(
       format.moneyIn(r.currency).formatMinor(s.number),
     ),
     InvoiceStatusKind.paid =>
-      r.paidOn == null
-          ? l.invoicingStatusPaidUndated
-          : l.invoicingStatusPaid(day(r.paidOn)),
+      _onDay(
+        r.paidOn,
+        undated: l.invoicingStatusPaidUndated,
+        dated: (d) => l.invoicingStatusPaid(day(d)),
+      ),
     InvoiceStatusKind.settledWithCredit => l.invoicingStatusSettled(
       format.moneyIn(r.currency).formatMinor(s.number),
       format.moneyIn(r.currency).formatMinor(s.level),
