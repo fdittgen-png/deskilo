@@ -34,6 +34,7 @@ import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
     show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
+import '../seed/demo_roster_payments.dart' show demoRosterPayments;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -98,7 +99,9 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
     final seed = demoSessionRosters(clock());
-    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder);
+    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
+      payments: demoRosterPayments(), tellsMoney: () => ref.read(myPermissionsProvider).any(
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices));
   }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(

@@ -3,7 +3,7 @@
 -- services, settled once by a pass or by one invoice, open again after a void, owed by nobody once it is cancelled in
 -- time. The minimum number of people counts who is checked in. Rolled back.
 begin;
-select plan(67);
+select plan(66);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009592' || lpad(n::text, 4, '0'))::uuid;
@@ -164,10 +164,8 @@ select is(pg_temp.settle(3, 1102, pg_temp.f(current_setting('t.w1'), 'booking_id
 select is(pg_temp.settle(6, 1103, pg_temp.f(current_setting('t.w1'), 'booking_id')::uuid, 'invoice'), 'ERR DKN01',
           'nor the owner of another business');
 select is(pg_temp.run_as(6, format('select public.session_place_settle_v1(%L, %L, %L, %L)::text', pg_temp.u(102), pg_temp.u(1104),
-            pg_temp.f(current_setting('t.w1'), 'booking_id'), 'invoice')), 'ERR DKN01', 'nor from their own business, without the right');
-update public.workspaces set feature_flags = feature_flags || '{"invoicing": true, "standaloneInvoicing": true}' where id = pg_temp.u(102);
-select matches(pg_temp.run_as(6, format('select public.session_place_settle_v1(%L, %L, %L, %L)::text', pg_temp.u(102), pg_temp.u(1105),
-            pg_temp.f(current_setting('t.w1'), 'booking_id'), 'pass')), '^ERR DK(O14 unknown|N01)$', 'a place of another business is unknown');
+            pg_temp.f(current_setting('t.w1'), 'booking_id'), 'invoice')), 'ERR DKO14 unknown',
+          'and in their own business the place is unknown');
 
 -- ── one invoice ──
 select set_config('t.i1', pg_temp.settle(1, 1110, pg_temp.f(current_setting('t.w1'), 'booking_id')::uuid, 'invoice'), false);
@@ -293,8 +291,8 @@ select is(pg_temp.open_of(704), '0 0', 'and is not open meanwhile');
 -- ── the minimum number of people ──
 insert into public.setting_values (scope, workspace_id, key, value) values
   ('workspace', pg_temp.u(101), 'sessions.min_participants', '2'::jsonb);
-insert into public.session_bookings (workspace_id, session_id, member_id, state, checked_in_at) values
-  (pg_temp.u(101), pg_temp.u(704), pg_temp.u(203), 'attended', now());
+insert into public.session_bookings (workspace_id, session_id, member_id, state, checked_in_at, checked_in_via) values
+  (pg_temp.u(101), pg_temp.u(704), pg_temp.u(203), 'attended', now(), 'roster');
 do $$ begin perform public.session_offers_tick(); end $$;
 select is((select state from public.sessions where id = pg_temp.u(704)), 'scheduled',
           'one booked and one checked in are the two people the class needs: it is not called off');

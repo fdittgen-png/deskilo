@@ -1,0 +1,164 @@
+{
+  "@@locale": "en",
+  "rosterPriceVat": "{amount} incl. VAT",
+  "@rosterPriceVat": {
+    "description": "the price of a class with the VAT inside; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenNoPass": "No pass · {price} open",
+  "@rosterOpenNoPass": {
+    "description": "a roster row: the person holds no pass and owes the class; price arrives formatted, with or without the words for VAT",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenUnpaid": "Not paid · {price} open",
+  "@rosterOpenUnpaid": {
+    "description": "a roster row: the class is owed, by somebody who holds a pass or in a business without passes; price arrives formatted",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenTotal": "{count, plural, one{{count} open} other{{count} open}} · {amount}",
+  "@rosterOpenTotal": {
+    "description": "above the people of a class: how many places are owed and their sum; amount arrives formatted with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidPass": "Pass",
+  "@rosterPaidPass": {
+    "description": "a roster row: a pass that counts no classes paid the place"
+  },
+  "rosterPaidPassLeft": "{count, plural, =0{Pass · none left} one{Pass · {count} left} other{Pass · {count} left}}",
+  "@rosterPaidPassLeft": {
+    "description": "a roster row: a pass paid the place, with the classes left on it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rosterPaidTrial": "Trial class",
+  "@rosterPaidTrial": {
+    "description": "a roster row: a trial paid the place"
+  },
+  "rosterPaidMembership": "Membership",
+  "@rosterPaidMembership": {
+    "description": "a roster row: a membership covers the place"
+  },
+  "rosterPaidInvoice": "Charged · invoice {number}",
+  "@rosterPaidInvoice": {
+    "description": "a roster row: an invoice of the class was issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidInvoiceCredited": "Charged · invoice {number}, credited",
+  "@rosterPaidInvoiceCredited": {
+    "description": "a roster row: the invoice of the class was credited whole, so nothing is owed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidOnline": "Being paid online",
+  "@rosterPaidOnline": {
+    "description": "a roster row: the person is paying for the place online at this moment"
+  },
+  "rosterPaidOther": "Paid",
+  "@rosterPaidOther": {
+    "description": "a roster row: the place is paid, by something this version does not know"
+  },
+  "rosterPaymentActions": "Payment of {person}",
+  "@rosterPaymentActions": {
+    "description": "the name of the menu that settles a person's open place, for a tooltip and a screen reader",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterUsePass": "Use a pass",
+  "@rosterUsePass": {
+    "description": "the roster: takes the class from a pass the person holds"
+  },
+  "rosterCharge": "Charge this class",
+  "@rosterCharge": {
+    "description": "the roster: issues an invoice of this one class"
+  },
+  "rosterPassUsed": "{person}: the pass paid this class.",
+  "@rosterPassUsed": {
+    "description": "after an open place was settled with a pass",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterCharged": "{person}: invoice {number} issued, {amount}.",
+  "@rosterCharged": {
+    "description": "after an open place was charged; amount arrives formatted with its currency",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPassSoldPays": "Pass sold to {person}. Once its invoice is paid, choose “Use a pass” to pay this class.",
+  "@rosterPassSoldPays": {
+    "description": "after a pass was sold from an open place: the pass counts once its invoice is paid",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterSettleLost": "The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.",
+  "@rosterSettleLost": {
+    "description": "the settlement of a place lost its answer; the button beside it says Try again"
+  },
+  "rosterCannotInvoice": "This class cannot be invoiced yet. Missing: {what}.",
+  "@rosterCannotInvoice": {
+    "description": "an open place whose invoice the server refused; what arrives as a list of the missing facts in words",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalRosterPlaceSettled": "This place was settled another way meanwhile. Nothing was charged.",
+  "@refusalRosterPlaceSettled": {
+    "description": "refusal DKO14 settled"
+  },
+  "refusalRosterNothingOpen": "This place owes nothing.",
+  "@refusalRosterNothingOpen": {
+    "description": "refusal DKO14 nothing_open"
+  },
+  "refusalRosterPurchaseRunning": "This place is being paid online. Wait until that payment ends.",
+  "@refusalRosterPurchaseRunning": {
+    "description": "refusal DKO14 purchase_running"
+  }
+}

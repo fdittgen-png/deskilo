@@ -39012,6 +39012,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
 
   @override
+  String get refusalRosterNothingOpen => 'Für diesen Platz ist nichts offen.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.';
+
+  @override
   String get refusalServiceCategory =>
       'Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
@@ -42203,6 +42214,104 @@ class AppLocalizationsDe extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'Ab $from, ohne Enddatum';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Diese Stunde kann noch nicht berechnet werden. Es fehlt: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Diese Stunde berechnen';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: Rechnung $number ausgestellt, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Keine Karte · $price offen';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offen',
+      one: '$count offen',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Nicht bezahlt · $price offen';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Berechnet · Rechnung $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Berechnet · Rechnung $number, gutgeschrieben';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Mitgliedschaft';
+
+  @override
+  String get rosterPaidOnline => 'Wird gerade online bezahlt';
+
+  @override
+  String get rosterPaidOther => 'Bezahlt';
+
+  @override
+  String get rosterPaidPass => 'Karte';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Karte · noch $count',
+      one: 'Karte · noch $count',
+      zero: 'Karte · aufgebraucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Probestunde';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Karte an $person verkauft. Sobald die Rechnung bezahlt ist, wählen Sie „Karte verwenden“, um diese Stunde zu bezahlen.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: Die Karte hat diese Stunde bezahlt.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Bezahlung von $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount inkl. MwSt.';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.';
+
+  @override
+  String get rosterUsePass => 'Karte verwenden';
 
   @override
   String get saftContactIntro =>

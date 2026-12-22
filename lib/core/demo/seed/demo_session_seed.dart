@@ -18,6 +18,7 @@ import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'demo_appointment_deposits.dart';
+import 'demo_roster_payments.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
@@ -271,6 +272,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
         state: state,
         checkedInAt: at,
         checkedInVia: at == null ? null : via,
+        payment: demoPlacePayment(id),
       );
   SessionRoster session(
     String id,

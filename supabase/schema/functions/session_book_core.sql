@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false, p_hold_until timestamp with time zone DEFAULT NULL::timestamp with time zone)
+CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false, p_hold_until timestamp with time zone DEFAULT NULL::timestamp with time zone, p_may_owe boolean DEFAULT false)
  RETURNS session_bookings
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -37,7 +37,7 @@ begin
       return v_b;
     end if;
     if coalesce(v_s.offered_price_minor, 0) > 0 then
-      perform public.session_entitlement_take(p_workspace_id, v_b.id);
+      perform public.session_place_take(p_workspace_id, v_b.id, p_may_owe);
     end if;
     update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id returning * into v_b;
     return v_b;
@@ -73,8 +73,9 @@ begin
         'this person holds as many places as the business allows');
     end if;
   end if;
-  -- a priced session without the session passes would be a debt nobody approved
-  if coalesce(v_s.offered_price_minor, 0) > 0 and not public.feature_effective(p_workspace_id, 'sessionPasses') then
+  -- a priced session without the session passes would be a debt nobody approved, unless the desk or the door books it
+  if coalesce(v_s.offered_price_minor, 0) > 0 and not p_may_owe
+     and not public.feature_effective(p_workspace_id, 'sessionPasses') then
     perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb, 'this session is paid for and nothing here pays for it');
   end if;
   -- a person checked in holds their place: once people come in (from the check-in's opening on), they count
@@ -97,10 +98,10 @@ begin
   values (p_workspace_id, v_s.id, p_member_id, case when p_hold_until is null then 'booked' else 'held' end, p_hold_until,
           v_version.version, v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
   returning * into v_b;
-  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03); a held place is paid by its
-  -- purchase once settled
+  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03), or leaves the place open when
+  -- the desk or the door books it; a held place is paid by its purchase once settled
   if coalesce(v_s.offered_price_minor, 0) > 0 and p_hold_until is null then
-    perform public.session_entitlement_take(p_workspace_id, v_b.id);
+    perform public.session_place_take(p_workspace_id, v_b.id, p_may_owe);
   end if;
   return v_b;
 end;

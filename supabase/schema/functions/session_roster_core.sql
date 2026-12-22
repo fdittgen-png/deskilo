@@ -8,6 +8,9 @@ CREATE OR REPLACE FUNCTION public.session_roster_core(p_workspace_id uuid, p_ses
 AS $function$
 declare
   v_s public.sessions;
+  -- who sees what a place costs and what paid it: whoever manages the billing or the services, never an assistant
+  v_money boolean := not public.mcp_is_delegated() and (public.has_permission(p_workspace_id, 'manageBilling')
+                                                        or public.has_permission(p_workspace_id, 'manageServices'));
 begin
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id;
   if v_s.id is null or v_s.state not in ('scheduled', 'completed') then
@@ -25,6 +28,7 @@ begin
                'booking_id', b.id, 'member_id', b.member_id,
                'person', coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''),
                'state', b.state, 'checked_in_at', b.checked_in_at, 'checked_in_via', b.checked_in_via)
+             || case when v_money then public.session_place_payment(b.id) else '{}'::jsonb end
              order by coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''), b.id)
         from public.session_bookings b join public.members m on m.id = b.member_id
        where b.workspace_id = p_workspace_id and b.session_id = v_s.id
