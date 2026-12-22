@@ -2,7 +2,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/policy_read.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
 import '../providers/payment_term_profile_providers.dart';
 
 /// #3742 — the policies a document is drawn from (the owner's template and
@@ -17,4 +19,11 @@ Future<void> readDocumentPolicies(WidgetRef ref) async {
   // from (`invoiceBalanceFor`): what was paid and credited is printed as read.
   await readPolicy(ref, invoicesProvider, invoicesProvider.future);
   await readPolicy(ref, invoiceMatchesProvider, invoiceMatchesProvider.future);
+  // the people a document names: unread, it names nobody and prints all the same
+  try {
+    await ref.read(workspaceMembersProvider.future);
+    await ref.read(memberProfilesProvider.future);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'the people of a document were not read', error: e, stackTrace: st);
+  }
 }

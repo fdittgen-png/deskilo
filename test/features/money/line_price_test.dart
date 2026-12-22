@@ -195,6 +195,17 @@ void main() {
         ),
       );
     });
+
+    test('goods to deliver without an address refuse the confirmation by a kind of its own', () async {
+      final refused = client(
+        '{"code":"DKQ15","message":"refused","details":"delivery_address","hint":null}',
+        status: 400,
+      );
+      await expectLater(
+        SupabaseCustomerOrderRepository(refused).confirm('w', 'o', revision: 1, version: 1),
+        throwsA(isA<OrderRefusal>().having((r) => r.kind, 'kind', OrderRefusalKind.addressMissing)),
+      );
+    });
   });
 
   group('a revision', () {
@@ -240,9 +251,9 @@ void main() {
       }
 
       final less = printed('45', prices['l-1']!);
-      expect((less['list_price'], less['discount']), ('50.00', '10%'));
+      expect((less['list_price'], less['discount']), ('€50.00', '10%'));
       final deal = printed('45', const {'source': 'negotiated_price', 'list_unit_price': '50'});
-      expect((deal['list_price'], deal['discount']), ('50.00', ''));
+      expect((deal['list_price'], deal['discount']), ('€50.00', ''));
       final list = printed('50', const {'source': 'list', 'list_unit_price': '50'});
       expect((list['list_price'], list['discount']), ('', ''));
       final dearer = printed('60', const {'source': 'negotiated_price', 'list_unit_price': '50'});

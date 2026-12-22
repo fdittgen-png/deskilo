@@ -128,6 +128,13 @@ enum SalesDocumentFact {
 
   /// The order's own ship day, before the order's date.
   shipConfirmedOn('ship_confirmed_on'),
+
+  /// How the goods change hands.
+  deliveryMode('delivery_mode'),
+
+  /// The choice of the addresses, or the one the goods go to.
+  addresses('addresses'),
+  deliveryAddress('delivery_address'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

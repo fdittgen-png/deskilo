@@ -144,30 +144,31 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
         ),
       );
       if (part.tags.isNotEmpty) tags?.addPieces(row.itemId, part.tags, allocation: i);
-      written.add(
-        ReceiptAllocation(
-          id: row.id,
-          receiptLineId: row.receiptLineId,
-          itemId: row.itemId,
-          variantId: row.variantId,
-          lotId: row.lotId,
-          locationId: row.locationId,
-          movementId: moved.id,
-          enteredQuantity: row.enteredQuantity,
-          inventoryQuantity: row.inventoryQuantity,
-          lineNo: row.lineNo,
-          enteredUnit: row.enteredUnit,
-          orderReference: row.orderReference,
-          supplierName: row.supplierName,
-          lineText: row.lineText,
-        ),
-      );
+      written.add(_answered(row, moved.id));
     }
     for (final row in written) {
       _rows.add((row: row, receiptId: receiptId));
     }
     return written;
   }
+
+  /// [row] with its movement as the server answers it: read from JSON, both quantities as text.
+  static ReceiptAllocation _answered(ReceiptAllocation row, String movementId) => ReceiptAllocation.fromJson({
+    'id': row.id,
+    'receipt_line_id': row.receiptLineId,
+    'item_id': row.itemId,
+    'variant_id': row.variantId,
+    'lot_id': row.lotId,
+    'location_id': row.locationId,
+    'movement_id': movementId,
+    'entered_quantity': row.enteredQuantity.text,
+    'inventory_quantity': row.inventoryQuantity.text,
+    'purchase_order_lines': {'line_no': row.lineNo},
+    'entered_unit': row.enteredUnit,
+    'order_reference': row.orderReference,
+    'supplier_name': row.supplierName,
+    'line_text': row.lineText,
+  });
 
   /// One part, refused as the server refuses it, or the allocation it makes.
   /// As 0889: an item tagged piece by piece needs one tag per piece of what is put away (DKG25), each tag new

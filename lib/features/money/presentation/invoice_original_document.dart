@@ -34,6 +34,7 @@ import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_actions.dart' show invoiceShareOptions, savePdfToDownloads;
+import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 import 'widgets/report_image_picker.dart' show showReportImagePicker;
 
@@ -317,6 +318,7 @@ class InvoiceDocumentFlow {
         reference: reference,
         reportImage: (String name) => layoutImage(ref, name),
         memberTerms: memberTermsFor(ref, invoice.memberId),
+        people: invoicePrintPeopleOf(ref, invoice),
         dueAt: invoiceDueAt(ref, invoice),
         copy: copy,
         facturXml: icc == null ? '' : xml,

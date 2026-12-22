@@ -82,9 +82,9 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select is(public.customer_order_header_clean(pg_temp.u(101), null), '{}'::jsonb, 'no header cleans to an empty one');
-select set_config('o.a', pg_temp.save(null, null, '{}')::jsonb ->> 'order_id', false);
+select set_config('o.a', pg_temp.save(null, null, '{"delivery_mode": null}')::jsonb ->> 'order_id', false);
 select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"currency": "EUR"}'::jsonb,
-  'a new order with an empty header stores only the currency every save states');
+  'a new order that names nothing, not even how its goods change hands, stores only the currency every save states');
 select is(pg_temp.save(current_setting('o.a')::uuid, 1, '{"colour": "red"}'), 'ERR DKQ06 header.colour',
   'a key the cleaner does not know is refused, named');
 select is(pg_temp.save(current_setting('o.a')::uuid, 1, '["colour"]'), 'ERR DKQ06 header',

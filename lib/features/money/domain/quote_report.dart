@@ -42,9 +42,8 @@ QuoteFormats quoteFormatsFor({
   final money = moneyFormat(currency, locale: formatLocale);
   final day = DateFormat.yMMMd(language);
   // Exact decimals as entered on the quote: a quantity as it is, a price with
-  // two places at least and six at most.
+  // the currency's places at least and six at most.
   final quantity = NumberFormat('#,##0.######', formatLocale);
-  final price = NumberFormat('#,##0.00####', formatLocale);
   final rate = NumberFormat.percentPattern(formatLocale)
     ..minimumFractionDigits = 0
     ..maximumFractionDigits = 2;
@@ -52,7 +51,7 @@ QuoteFormats quoteFormatsFor({
     money: money.formatMinor,
     date: day.format,
     quantity: (text) => quantity.format(num.tryParse(text) ?? 0),
-    price: (text) => price.format(num.tryParse(text) ?? 0),
+    price: (text) => money.formatUnitPrice(num.tryParse(text) ?? 0),
     percent: (percent) => rate.format(percent / 100),
     unitQuantity: unitQuantity,
   );

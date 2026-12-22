@@ -300,7 +300,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     required String memberAddress,
     required String workspaceName,
     required String workspaceAddress,
-    required String issuerName,
+    required String issuerName, String? issuerMemberId, // the member who issued it
     required String signature,
     DateTime? voidedAt,
     @Default('') String voidedByName,
@@ -457,7 +457,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     memberAddress: row['member_address'] as String? ?? '',
     workspaceName: row['workspace_name'] as String? ?? '',
     workspaceAddress: row['workspace_address'] as String? ?? '',
-    issuerName: row['issuer_name'] as String? ?? '',
+    issuerName: row['issuer_name'] as String? ?? '', issuerMemberId: row['issuer_member_id'] as String?,
     signature: row['signature'] as String,
     voidedAt: row['voided_at'] == null ? null : DateTime.parse(row['voided_at'] as String).toLocal(),
     voidedByName: row['voided_by_name'] as String? ?? '',

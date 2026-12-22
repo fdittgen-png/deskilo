@@ -20,6 +20,7 @@ import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/bank_statement_fit.dart';
 import '../domain/bank/csv_statement.dart';
+import 'bank_request_ids.dart';
 
 /// What reading and importing one file came to: the server's answer, or
 /// the reason the file was refused before anything was sent.
@@ -40,9 +41,12 @@ typedef BankImportOutcome = ({
 String _cut(String s, int width) => s.length <= width ? s : s.substring(0, width);
 
 class BankImportCommands {
-  const BankImportCommands(this._repository);
+  BankImportCommands(this._repository, {BankRequestIds? requests}) : _requests = requests ?? BankRequestIds();
 
   final BankStatementRepository _repository;
+
+  /// The ids of the splits and undoings sent and not answered yet.
+  final BankRequestIds _requests;
 
   /// Reads [bytes] as [format] under [settings]' bounds, keeps the file as
   /// the statement's original and imports the statement; a file that
@@ -216,6 +220,37 @@ class BankImportCommands {
       line.id,
       reason: _cut(why, BankColumnWidths.unreconcileReason),
       requestId: requestId,
+    );
+  }
+
+  /// Splits what is free of [line] over [parts], all of them or none; the
+  /// rest stays its credit. Null when nothing was sent: it is not money in
+  /// that can pay now, no part is given, one is not above zero or above its
+  /// due amount, or an invoice is named twice.
+  Future<BankLineStatus?> allocate(StoredBankLine line, {required List<BankSplitPart> parts, String note = ''}) async {
+    final pays = switch (line.status) {
+      BankLineStatus.open || BankLineStatus.recorded || BankLineStatus.matched => line.isMoneyIn,
+      _ => false,
+    };
+    final fits = parts.every((p) => p.amountCents > 0 && p.amountCents <= p.dueCents);
+    if (!pays || parts.isEmpty || !fits || {for (final p in parts) p.invoiceId}.length < parts.length) return null;
+    final said = note.trim();
+    return _requests.send(
+      '${line.id} pays ${[for (final p in parts) '${p.invoiceId}:${p.amountCents}/${p.dueCents}'].join(' ')} $said',
+      (id) => _repository.allocateLine(line.id, parts: parts, note: said, requestId: id),
+    );
+  }
+
+  /// Undoes what [line] paid on the invoice [invoiceId] for [reason]; its
+  /// other parts stand. Null when nothing was sent: no part of it that stands
+  /// is on that invoice, or no reason is given. A reason longer than its
+  /// column is cut to it.
+  Future<BankLineStatus?> unallocate(StoredBankLine line, {required String invoiceId, required String reason}) async {
+    final why = _cut(reason.trim(), BankColumnWidths.unreconcileReason);
+    if (why.isEmpty || !line.allocations.any((a) => a.invoiceId == invoiceId && !a.pending)) return null;
+    return _requests.send(
+      '${line.id} frees $invoiceId $why',
+      (id) => _repository.unallocateLine(line.id, invoiceId: invoiceId, reason: why, requestId: id),
     );
   }
 

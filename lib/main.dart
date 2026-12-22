@@ -28,6 +28,7 @@ import 'app/till_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
 import 'core/instance/tax_reference_bundle_asset.dart';
+import 'core/navigation/view_focus_after_frame.dart';
 import 'core/notifications/deferred_notification_service.dart';
 import 'core/notifications/local_notification_service.dart';
 import 'core/notifications/notification_providers.dart';
@@ -51,7 +52,7 @@ import 'features/workspace/providers/workspace_providers.dart';
 import 'features/workspace/providers/workspace_roles_providers.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  installViewFocusAfterFrame(WidgetsFlutterBinding.ensureInitialized());
   // #2478 — the VAT functions answer from the bundled reference data until
   // the installation's own rows replace it. #3102 — parsed off the UI
   // isolate while the start-up below runs; awaited before the first screen.

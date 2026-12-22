@@ -66,16 +66,7 @@ Future<PaymentApplied> applyPaymentInDemo(
     }
     parts.add((invoice.id, a.amountCents, a.amountCents == due));
   }
-  final matches = Map.of(m.invoiceMatchesStore);
-  final used = Map.of(m.usedPaymentCents);
-  final rows = {
-    for (final e in m.invoiceMatchPaymentsStore.entries)
-      e.key: List.of(e.value),
-  };
-  final ledgerLength = m.ledger.length;
-  final events = m.eventRepository?.events;
-  final eventLength = events?.length;
-  try {
+  await demoAllOrNone(m, () async {
     for (final (invoiceId, amount, exact) in parts) {
       final before = m.invoiceMatchesStore[invoiceId];
       await match(
@@ -88,6 +79,24 @@ Future<PaymentApplied> applyPaymentInDemo(
       // The junction keeps one row per part, as the server does (#2380).
       demoRecordMatchPayment(m, invoiceId, before);
     }
+  });
+  return PaymentApplied(invoices: parts.length, leftCents: left - total);
+}
+
+/// Runs [write] on the money store [m]; when it is refused, everything it
+/// changed there is put back, as the server's transaction does.
+Future<void> demoAllOrNone(DemoMoney m, Future<void> Function() write) async {
+  final matches = Map.of(m.invoiceMatchesStore);
+  final used = Map.of(m.usedPaymentCents);
+  final rows = {
+    for (final e in m.invoiceMatchPaymentsStore.entries)
+      e.key: List.of(e.value),
+  };
+  final ledgerLength = m.ledger.length;
+  final events = m.eventRepository?.events;
+  final eventLength = events?.length;
+  try {
+    await write();
   } on Object {
     m.invoiceMatchesStore
       ..clear()
@@ -104,7 +113,6 @@ Future<PaymentApplied> applyPaymentInDemo(
     }
     rethrow;
   }
-  return PaymentApplied(invoices: parts.length, leftCents: left - total);
 }
 
 /// What is still due on [invoice] in the demo, as `invoice_still_due_cents`
