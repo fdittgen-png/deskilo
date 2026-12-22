@@ -17,6 +17,7 @@ import '../../../core/backend/connected_installations.dart'
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart';
 import '../../../core/backend/operation_context.dart';
+import '../../../core/backend/refused_client.dart';
 import '../../../core/instance/data/installation_tax_reference.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/time/workspace_calendar.dart';
@@ -197,6 +198,11 @@ WorkspaceContext? readyWorkspaceContext(Ref ref) {
 /// selected, still resolving) it is the root client -- the combined
 /// deployment's one installation, where the two are the same object; a split
 /// deployment's resolver (#2562) never yields the root client for a W target.
+///
+/// While a connected workspace is resolving or refused, the answer is a
+/// [RefusedClient]: each use of it throws the typed refusal. It is returned
+/// and not thrown, because a build that throws leaves its subscriptions
+/// behind and the graph would grow with every change of the context.
 @Riverpod(keepAlive: true)
 SupabaseClient selectedWorkspaceClient(Ref ref) {
   // Whole-context watch: an unchanged client compares equal, so dependents
@@ -211,9 +217,14 @@ SupabaseClient selectedWorkspaceClient(Ref ref) {
     final split = ref.watch(selectedWorkspaceHostProvider);
     if (split != null) {
       final error = context.error;
-      throw error is ConnectionFailure
-          ? error
-          : ConnectionFailure(split.source, ConnectionFailureReason.unavailable);
+      return RefusedClient(
+        error is ConnectionFailure
+            ? error
+            : ConnectionFailure(
+                split.source,
+                ConnectionFailureReason.unavailable,
+              ),
+      );
     }
     return clients.legacyActive;
   }
@@ -227,6 +238,8 @@ SupabaseClient selectedWorkspaceClient(Ref ref) {
     // the typed refusal in that window too, never a raw registry error.
     final split = ref.watch(selectedWorkspaceHostProvider);
     if (split == null) rethrow;
-    throw ConnectionFailure(split.source, ConnectionFailureReason.unavailable);
+    return RefusedClient(
+      ConnectionFailure(split.source, ConnectionFailureReason.unavailable),
+    );
   }
 }

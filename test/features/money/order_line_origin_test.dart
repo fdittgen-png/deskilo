@@ -69,7 +69,8 @@ Future<({FakeCustomerOrderRepository orders, String workspaceId})> _open(
   WidgetTester tester,
   Widget screen,
 ) async {
-  tester.view.physicalSize = const Size(900, 1600);
+  // tall enough for three lines with their day fields and the actions under them
+  tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final orders = FakeCustomerOrderRepository(

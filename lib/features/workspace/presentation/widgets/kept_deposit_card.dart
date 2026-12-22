@@ -15,6 +15,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/help_row.dart';
@@ -123,7 +124,11 @@ class _KeptDepositCardState extends ConsumerState<KeptDepositCard> {
               anchor: HelpAnchor.sessionAppointments,
               contentPadding: EdgeInsets.zero,
             ),
-            Text(l10n.keptDepositBody),
+            ConstrainedBox(
+              // content-fit: a paragraph, readable on a wide services page.
+              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              child: Text(l10n.keptDepositBody),
+            ),
             AppChoiceChips<String>(
               key: const ValueKey('kept-deposit-treatment'),
               choices: [

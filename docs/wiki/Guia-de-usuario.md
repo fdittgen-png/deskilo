@@ -5029,6 +5029,30 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
 
+<!-- anchor: user.sessions.requests -->
+### Pedir unirse a una clase
+
+**Público:** Miembro · Administrador/a · Propietario
+
+A algunas clases se accede bajo solicitud: usted lo pide y el estudio acepta o rechaza.
+
+**Pasos**
+
+1. Abra **Clases**. Una clase bajo solicitud muestra **Bajo solicitud** bajo sus plazas, y su botón es **Pedir unirse**.
+2. Toque **Pedir unirse**, escriba un **Mensaje (opcional)** para quien decide y toque **Enviar la solicitud**.
+3. La clase muestra ahora **Esperando al estudio**. Para retirar la solicitud, toque **Retirar** y confirme con **Retirar**; **Mantenerla** no cambia nada.
+
+**Conviene saber**
+
+- Una solicitud en espera no reserva ninguna plaza. Aceptada, su plaza se reserva comprobando de nuevo las reglas de la clase y lo que la paga, y se le avisa. Si la clase está completa en ese momento, la aceptación se rechaza y la solicitud sigue esperando, o usted pasa a la lista de espera, según lo fije el negocio (**Clases: aceptar una solicitud si está completa**).
+- Las solicitudes se cierran 24 horas antes del inicio, salvo que el negocio lo cambie (**Clases: cierre de solicitudes antes del inicio**); una solicitud aún en espera caduca entonces.
+- El mensaje tiene como máximo 280 caracteres, salvo que el negocio lo cambie (**Clases: longitud del mensaje de una solicitud**); con 0 no se ofrece mensaje.
+- Una solicitud no aceptada lo indica en la clase, con el motivo si se dio; puede volver a pedirlo.
+- Un curso se pide una vez, para todas sus sesiones.
+- Si la respuesta no llega, envíe de nuevo: la solicitud nunca se envía dos veces.
+
+**Véase también:** [Clases](#clases)
+
 <!-- anchor: user.sessions.held -->
 ### Mis bonos y abonos
 
@@ -5151,6 +5175,31 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
+
+<!-- anchor: user.sessions.requests.decide -->
+### Solicitudes para unirse
+
+**Público:** Administrador/a · Propietario
+
+Acepte o rechace las solicitudes para unirse a una clase que esperan una decisión, y fije cómo se participa en una sesión.
+
+**Pasos**
+
+1. Abra **Lista de asistencia**. Mientras haya solicitudes en espera, **Solicitudes para unirse** aparece sobre el día: cada una nombra a la persona, la clase y su hora, su mensaje y cuándo caduca. Las solicitudes de una sesión aparecen también sobre sus personas.
+2. Toque **Aceptar**: la persona queda reservada.
+3. O toque **Rechazar**, escriba un **Motivo (opcional)** que la persona leerá y toque **Rechazar la solicitud**.
+4. Para fijar cómo se participa en una sesión, abra sus personas y elija **Forma de participar en esta sesión**: **Como lo fija su servicio**, **Reservar una plaza** o **Bajo solicitud**. La elección se guarda al instante.
+
+**Conviene saber**
+
+- Decide quien reserva para cualquiera. El profesional de la sesión decide también sus propias sesiones cuando **Clases: quién decide una solicitud** es **El equipo, y el profesional para sus sesiones**. Nadie decide su propia solicitud.
+- Aceptar reserva la plaza comprobando de nuevo las reglas de la clase y lo que la paga. Una clase completa rechaza la aceptación y la solicitud sigue esperando, salvo que **Clases: aceptar una solicitud si está completa** ponga a la persona en la lista de espera.
+- Un motivo tiene como máximo 500 caracteres; uno más largo se indica bajo el campo.
+- Cuando dos personas aceptan a la vez la última plaza, una aceptación pasa y a la otra se le dice que la clase está completa.
+- Una solicitud sin respuesta caduca cuando se cierran las solicitudes antes del inicio. Se avisa a la persona de cada decisión.
+- La forma de participar de un servicio se fija en el servicio (**Forma de participar**), la del negocio en **Clases: forma de participar**. Solo quien gestiona los servicios fija la de una sesión.
+
+**Véase también:** [Lista de asistencia](#lista-de-asistencia)
 
 <!-- anchor: user.sessions.book-for-client -->
 ### Reservar para un cliente

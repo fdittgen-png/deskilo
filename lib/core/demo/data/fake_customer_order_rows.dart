@@ -11,6 +11,7 @@
 import 'package:meta/meta.dart';
 
 import 'demo_orders_domain.dart';
+import 'fake_customer_order_dates.dart';
 
 /// One Demo order: its customer, number, state, kind and revisions.
 class DemoOrderRow {
@@ -36,6 +37,10 @@ class DemoOrderRow {
   /// What was paid on the order's invoice, in minor units: the Demo follows no payment of an invoice, so only a seed
   /// sets it.
   int paidMinor = 0;
+
+  /// The ship days the seller promised, by line identity (`demoOrderShipKey` the order's own), at [shipVersion].
+  final Map<String, DateTime> shipDates = {};
+  int shipVersion = 0;
 
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
   /// ([paidMinor], never above the total) and what is still open of the total of the revision in force.
@@ -165,12 +170,13 @@ class DemoOrderKind {
 
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
 /// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
-/// [referenceOf] gives another order's number (what a return order names).
+/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
   required bool delivered,
   required String? Function(String id) referenceOf,
+  bool late = false,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
   'subject_id': o.subjectId,
@@ -188,6 +194,13 @@ CustomerOrder demoOrderView(
       o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
   // as the server reads it from the invoice: the Demo's orders follow no payment of their invoice
   'payment': o.paymentJson,
+  // the seller's ship day, moved without a revision, and whether goods are left past their day
+  'ship_confirmed_on': switch (o.shipDates[demoOrderShipKey]) {
+    final day? => _demoDay(day),
+    null => null,
+  },
+  'ship_dates_version': o.shipVersion,
+  'late': late,
   'invoicing': switch (o.invoice) {
     final i? => {'invoice_id': i.id, 'number': i.number},
     null => null,
@@ -202,13 +215,14 @@ CustomerOrder demoOrderView(
         'requested_on': r.requestedOn == null ? null : _demoDay(r.requestedOn!),
         'buyer_reference': r.buyerReference,
         'notes': r.notes,
-        'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toWire()],
+        'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toDatedWire()],
         'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': r.currencyOr(currency)} : null,
         'currency': r.currencyOr(currency),
         'superseded': r.superseded,
         'payment_term_profile_id': r.termsProfileId,
         'header': r.header,
         'line_origins': r.origins,
+        'line_dates': demoLineDates(o, r),
       },
   ],
 });

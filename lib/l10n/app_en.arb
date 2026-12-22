@@ -41702,6 +41702,10 @@
   "@orderFieldRequestedOn": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderFieldShipsOn": "Ships on",
+  "@orderFieldShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship, as a field label and a column of the orders list"
+  },
   "orderFromQuote": "From quote {reference}",
   "@orderFromQuote": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
@@ -41748,6 +41752,14 @@
   "orderInvoiceNeedsReview": "The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.",
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderLateLine": "Late: goods are left to deliver past their day",
+  "@orderLateLine": {
+    "description": "#5077 sales orders: an order with goods left to deliver past their day (the ship day promised, else the day wanted)"
+  },
+  "orderLineDateSetByOrder": "Set by the order's day: clear that day to give each line its own",
+  "@orderLineDateSetByOrder": {
+    "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
@@ -41875,6 +41887,49 @@
   "@orderReturnsNone": {
     "description": "under the picker of the order returned when the customer has no confirmed or invoiced order"
   },
+  "orderShipDayLine": "{line}: ships on",
+  "@orderShipDayLine": {
+    "description": "#5077 sales orders: the field of one line's ship day, named by the line's description",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipDayWholeOrder": "Ships on (the whole order)",
+  "@orderShipDayWholeOrder": {
+    "description": "#5077 sales orders: the field of the ship day of the whole order; while it is set every line takes it"
+  },
+  "orderShipDaysNone": "No ship day promised yet",
+  "@orderShipDaysNone": {
+    "description": "#5077 sales orders: no ship day was promised yet for the order or any of its lines"
+  },
+  "orderShipDaysSet": "Set ship days",
+  "@orderShipDaysSet": {
+    "description": "#5077 sales orders: the button that opens the ship days, and the sheet's save button"
+  },
+  "orderShipDaysTitle": "Ship days",
+  "@orderShipDaysTitle": {
+    "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
+  },
+  "orderShipsAfterWanted": "Ships on {date}, after the day wanted",
+  "@orderShipsAfterWanted": {
+    "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipsOn": "Ships on {date}",
+  "@orderShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship an order or one of its lines",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
   "@orderStale": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -41975,6 +42030,10 @@
   "ordersIntro": "What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.",
   "@ordersIntro": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersLate": "Late",
+  "@ordersLate": {
+    "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "New order",
   "@ordersNew": {
@@ -50136,6 +50195,16 @@
   "@refusalSessionRequestOwn": {
     "description": "a decision refused: nobody decides their own request"
   },
+  "refusalSessionRequestReasonLong": "{max, plural, one{The reason may hold at most {max} character.} other{The reason may hold at most {max} characters.}}",
+  "@refusalSessionRequestReasonLong": {
+    "description": "a decline refused: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "500"
+      }
+    }
+  },
   "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
@@ -55247,6 +55316,30 @@
   "@sessionHoursWeekly": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
   },
+  "sessionJoinModeFollows": "As its service sets it ({mode})",
+  "@sessionJoinModeFollows": {
+    "description": "choice of a session's way to join: follow its service (and the business)",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Book a place"
+      }
+    }
+  },
+  "sessionJoinModeSaved": "Way to join: {mode}",
+  "@sessionJoinModeSaved": {
+    "description": "a session's way to join was saved",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "On request"
+      }
+    }
+  },
+  "sessionJoinModeSession": "Way to join this class",
+  "@sessionJoinModeSession": {
+    "description": "label of a session's own way to join"
+  },
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
@@ -55838,6 +55931,150 @@
   "sessionProductsTitle": "Passes and memberships",
   "@sessionProductsTitle": {
     "description": "#3633 the session products editor"
+  },
+  "sessionRequestAccept": "Accept",
+  "@sessionRequestAccept": {
+    "description": "accept a request to join a class"
+  },
+  "sessionRequestAcceptedBooked": "{person} is booked",
+  "@sessionRequestAcceptedBooked": {
+    "description": "a request was accepted and the place booked",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestAcceptedWaiting": "{person} is on the waiting list",
+  "@sessionRequestAcceptedWaiting": {
+    "description": "a request was accepted onto the waiting list",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestAsk": "Ask to join",
+  "@sessionRequestAsk": {
+    "description": "the act of a class joined on request: send a request"
+  },
+  "sessionRequestDecline": "Decline",
+  "@sessionRequestDecline": {
+    "description": "decline a request to join a class"
+  },
+  "sessionRequestDeclineReasonHelp": "The person reads it with the answer.",
+  "@sessionRequestDeclineReasonHelp": {
+    "description": "helper of the reason of a decline"
+  },
+  "sessionRequestDeclineSubmit": "Decline the request",
+  "@sessionRequestDeclineSubmit": {
+    "description": "submit of the sheet that declines a request"
+  },
+  "sessionRequestDeclineTitle": "Decline {person}’s request",
+  "@sessionRequestDeclineTitle": {
+    "description": "title of the sheet that declines a request",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestDeclinedDone": "{person}’s request was declined",
+  "@sessionRequestDeclinedDone": {
+    "description": "a request was declined",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestKeep": "Keep it",
+  "@sessionRequestKeep": {
+    "description": "keep a request instead of withdrawing it"
+  },
+  "sessionRequestLapses": "Lapses {when} unless answered",
+  "@sessionRequestLapses": {
+    "description": "when a waiting request lapses",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Fri 8 Jan, 11:30"
+      }
+    }
+  },
+  "sessionRequestMessage": "Message (optional)",
+  "@sessionRequestMessage": {
+    "description": "label of the message sent with a request to join a class"
+  },
+  "sessionRequestMessageHelp": "{max, plural, one{At most {max} character, read by whoever decides.} other{At most {max} characters, read by whoever decides.}}",
+  "@sessionRequestMessageHelp": {
+    "description": "helper of the message of a request: its longest length",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "280"
+      }
+    }
+  },
+  "sessionRequestOnRequest": "Joined on request",
+  "@sessionRequestOnRequest": {
+    "description": "a line of a class: one joins it by sending a request"
+  },
+  "sessionRequestSend": "Send the request",
+  "@sessionRequestSend": {
+    "description": "submit of the sheet that sends a request to join a class"
+  },
+  "sessionRequestSent": "Your request was sent: the studio will answer it",
+  "@sessionRequestSent": {
+    "description": "a request to join a class was sent"
+  },
+  "sessionRequestSheetBody": "The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.",
+  "@sessionRequestSheetBody": {
+    "description": "what sending a request to join a class does"
+  },
+  "sessionRequestSheetTitle": "Ask to join {service}",
+  "@sessionRequestSheetTitle": {
+    "description": "title of the sheet that sends a request to join a class",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "sessionRequestWaiting": "Waiting for the studio",
+  "@sessionRequestWaiting": {
+    "description": "where a class stands for the person: their request waits for an answer"
+  },
+  "sessionRequestWithdraw": "Withdraw",
+  "@sessionRequestWithdraw": {
+    "description": "the act of a class whose request waits: withdraw the request"
+  },
+  "sessionRequestWithdrawBody": "{target}: the studio will no longer see your request.",
+  "@sessionRequestWithdrawBody": {
+    "description": "body of the question before a request is withdrawn",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "Advanced inversions, Saturday 9 January"
+      }
+    }
+  },
+  "sessionRequestWithdrawTitle": "Withdraw your request?",
+  "@sessionRequestWithdrawTitle": {
+    "description": "title of the question before a request is withdrawn"
+  },
+  "sessionRequestWithdrawn": "Your request was withdrawn",
+  "@sessionRequestWithdrawn": {
+    "description": "a request to join a class was withdrawn"
+  },
+  "sessionRequestsTitle": "Requests to join",
+  "@sessionRequestsTitle": {
+    "description": "title of the list of requests to join a class waiting for a decision"
   },
   "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
   "@sessionResourceChanged": {

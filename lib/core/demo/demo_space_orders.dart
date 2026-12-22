@@ -84,8 +84,9 @@ Future<void> seedDemoOrderDelivery(
 }
 
 /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
-/// [monday], confirmed, wanted three days later -- aprons, and six mugs from
-/// the store (#4623: delivered on the Thursday); and the draft of another
+/// [monday], confirmed, wanted three days later and promised to ship the day
+/// before -- aprons, and six mugs from the store (#4623: delivered on the
+/// Thursday); and the draft of another
 /// for Hanna Weiss, taken [today].
 void _seedTelephoneOrders(
 FakeCustomerOrderRepository orders,
@@ -118,6 +119,8 @@ required DateTime today,
         notes: 'Delivered to the shop, rue du Port.',
       ),
     )
+    // the seller promised to ship it the day before it is wanted
+    ..seedShipDayLast(workspaceId, addCalendarDays(monday, 2))
     ..seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today)
     ..seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday)
     ..seedCancelLast(workspaceId, 'Customer cancelled before delivery');

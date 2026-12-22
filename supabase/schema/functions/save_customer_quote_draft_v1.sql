@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb)
+CREATE OR REPLACE FUNCTION public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -11,6 +11,8 @@ declare
   v_q public.customer_quotes;
   v_rev public.customer_quote_revisions;
   v_lines jsonb;
+  v_header jsonb;
+  v_wanted date;
   v_on date;
   v_until date;
   v_default integer;
@@ -20,6 +22,7 @@ begin
   v_actor := public.customer_quote_actor(p_workspace_id);
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
+  v_header := public.customer_quote_header_clean(p_workspace_id, p_header);
   v_on := coalesce(p_issued_on, public.workspace_today(p_workspace_id));
   -- the business's own validity: the registry's default is the fallback
   v_max := (public.setting_value(p_workspace_id, 'quotes.max_validity_days') #>> '{}')::int;
@@ -28,24 +31,7 @@ begin
   if v_until < v_on or v_until > v_on + v_max then
     raise exception 'the validity is out of range' using errcode = 'DKQ06', detail = 'valid_until';
   end if;
-  if p_quote_id is null then
-    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);
-    if cardinality(v_chk) > 0 then
-      raise exception 'the quote is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
-    end if;
-    insert into public.customer_quotes (workspace_id, subject_member_id)
-    values (p_workspace_id, p_subject) returning * into v_q;
-    insert into public.customer_quote_revisions
-      (quote_id, workspace_id, revision, issued_on, valid_until, buyer_reference, purchase_order, notes, lines)
-    values (v_q.id, p_workspace_id, 1, v_on, v_until, coalesce(btrim(p_buyer_reference), ''),
-            coalesce(btrim(p_purchase_order), ''), coalesce(btrim(p_notes), ''), v_lines)
-    returning * into v_rev;
-    -- the series exists before the first number, so the owner may set it first
-    insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
-    select p_workspace_id, 'quote', d.prefix, d.date_part, d.reset
-      from public.number_sequence_defaults('quote') d
-    on conflict (workspace_id, journal) do nothing;
-  else
+  if p_quote_id is not null then
     select * into v_q from public.customer_quotes
      where id = p_quote_id and workspace_id = p_workspace_id for update;
     if v_q.id is null then raise exception 'unknown quote' using errcode = 'DKQ01'; end if;
@@ -60,15 +46,42 @@ begin
     if v_rev.draft_version is distinct from p_expected_version then
       raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
     end if;
-    v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
-    if cardinality(v_chk) > 0 then
-      raise exception 'the quote is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
-    end if;
+  end if;
+  -- no header sent keeps the stored one, so a save of an app that knows no header loses no key; a header sent is merged
+  -- key by key, and a key sent as null is removed
+  v_header := case when p_header is null then coalesce(v_rev.header, '{}'::jsonb)
+                   else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+                           from jsonb_each(coalesce(v_rev.header, '{}'::jsonb) || v_header) e
+                          where e.value <> 'null'::jsonb) end;
+  -- the quote's day wanted replaces its lines' days, as an order's does
+  v_wanted := public.document_day(v_header ->> 'requested_on');
+  if v_wanted < v_on then
+    raise exception 'the day wanted is before the quote''s date' using errcode = 'DKQ06', detail = 'requested_on';
+  end if;
+  v_lines := public.document_lines_dated(p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb), v_wanted, v_on);
+  v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, coalesce(v_rev.lines, '[]'::jsonb));
+  if cardinality(v_chk) > 0 then
+    raise exception 'the quote is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
+  end if;
+  if p_quote_id is null then
+    insert into public.customer_quotes (workspace_id, subject_member_id)
+    values (p_workspace_id, p_subject) returning * into v_q;
+    insert into public.customer_quote_revisions
+      (quote_id, workspace_id, revision, issued_on, valid_until, buyer_reference, purchase_order, notes, lines, header)
+    values (v_q.id, p_workspace_id, 1, v_on, v_until, coalesce(btrim(p_buyer_reference), ''),
+            coalesce(btrim(p_purchase_order), ''), coalesce(btrim(p_notes), ''), v_lines, v_header)
+    returning * into v_rev;
+    -- the series exists before the first number, so the owner may set it first
+    insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
+    select p_workspace_id, 'quote', d.prefix, d.date_part, d.reset
+      from public.number_sequence_defaults('quote') d
+    on conflict (workspace_id, journal) do nothing;
+  else
     update public.customer_quote_revisions set
       issued_on = v_on, valid_until = v_until,
       buyer_reference = coalesce(btrim(p_buyer_reference), ''),
       purchase_order = coalesce(btrim(p_purchase_order), ''),
-      notes = coalesce(btrim(p_notes), ''), lines = v_lines,
+      notes = coalesce(btrim(p_notes), ''), lines = v_lines, header = v_header,
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;

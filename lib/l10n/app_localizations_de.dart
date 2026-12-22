@@ -31922,6 +31922,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderFieldRequestedOn => 'Gewünscht bis';
 
   @override
+  String get orderFieldShipsOn => 'Versand am';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
@@ -31953,6 +31956,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.';
+
+  @override
+  String get orderLateLine =>
+      'Verspätet: Ware ist nach ihrem Termin noch zu liefern';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
   String get orderNoCustomers =>
@@ -32050,6 +32061,33 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: Versand am';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Versand am (ganzer Auftrag)';
+
+  @override
+  String get orderShipDaysNone => 'Noch kein Versandtermin zugesagt';
+
+  @override
+  String get orderShipDaysSet => 'Versandtermine festlegen';
+
+  @override
+  String get orderShipDaysTitle => 'Versandtermine';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Versand am $date, nach dem Wunschtermin';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Versand am $date';
+  }
+
+  @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
 
@@ -32124,6 +32162,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.';
+
+  @override
+  String get ordersLate => 'Verspätet';
 
   @override
   String get ordersNew => 'Neuer Auftrag';
@@ -38536,6 +38577,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Niemand entscheidet über die eigene Anfrage: Eine andere Person im Team entscheidet.';
 
   @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Der Grund darf höchstens $max Zeichen enthalten.',
+      one: 'Der Grund darf höchstens $max Zeichen enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionRequestReused =>
       'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
 
@@ -42692,6 +42744,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHoursWeekly => 'Wochenzeiten';
 
   @override
+  String sessionJoinModeFollows(String mode) {
+    return 'Wie in der Leistung eingestellt ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Art der Teilnahme: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Art der Teilnahme an dieser Einheit';
+
+  @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
 
   @override
@@ -43146,6 +43211,103 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Karten und Mitgliedschaften';
+
+  @override
+  String get sessionRequestAccept => 'Annehmen';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person ist gebucht';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person steht auf der Warteliste';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Teilnahme anfragen';
+
+  @override
+  String get sessionRequestDecline => 'Ablehnen';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'Die Person liest ihn mit der Antwort.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Anfrage ablehnen';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Anfrage von $person ablehnen';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return 'Die Anfrage von $person wurde abgelehnt';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Behalten';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Verfällt $when, wenn sie nicht beantwortet wird';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Nachricht (optional)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Höchstens $max Zeichen, gelesen von der Person, die entscheidet.',
+      one: 'Höchstens $max Zeichen, gelesen von der Person, die entscheidet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Teilnahme auf Anfrage';
+
+  @override
+  String get sessionRequestSend => 'Anfrage senden';
+
+  @override
+  String get sessionRequestSent =>
+      'Ihre Anfrage wurde gesendet: Das Studio wird sie beantworten';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'Das Studio nimmt Ihre Anfrage an oder lehnt sie ab. Solange sie wartet, hält sie keinen Platz: Ihr Platz wird erst gebucht, wenn sie angenommen ist.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Teilnahme an $service anfragen';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'Wartet auf das Studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Zurückziehen';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: Das Studio sieht Ihre Anfrage nicht mehr.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Anfrage zurückziehen?';
+
+  @override
+  String get sessionRequestWithdrawn => 'Ihre Anfrage wurde zurückgezogen';
+
+  @override
+  String get sessionRequestsTitle => 'Teilnahmeanfragen';
 
   @override
   String get sessionResourceChanged =>

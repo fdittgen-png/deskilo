@@ -5029,6 +5029,30 @@ You book a place in the business's classes of the next two weeks, join the waiti
 - With a screen reader, each button names its class: its day, time, room and practitioner.
 - A course is booked whole: every one of its sessions, or none.
 
+<!-- anchor: user.sessions.requests -->
+### Ask to join a class
+
+**Audience:** Member · Administrator · Owner
+
+Some classes are joined on request: you ask, and the studio accepts or declines.
+
+**Steps**
+
+1. Open **Classes**. A class joined on request says **Joined on request** under its places, and its button is **Ask to join**.
+2. Tap **Ask to join**, write a **Message (optional)** for whoever decides, and tap **Send the request**.
+3. The class now says **Waiting for the studio**. To take the request back, tap **Withdraw** and confirm with **Withdraw**; **Keep it** changes nothing.
+
+**Good to know**
+
+- A request holds no place while it waits. Accepted, your place is booked with the class's rules and what pays for it checked again, and you are told. If the class is full by then, the acceptance is refused and the request keeps waiting, or you go on the waiting list, as the business sets it (**Classes: accepting a request when full**).
+- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
+- The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
+- A request not accepted says so on the class, with the reason when one was given; you may ask again.
+- A course is asked for once, for all its sessions.
+- If the answer does not arrive, send again: the request is never sent twice.
+
+**See also:** [Classes](#classes)
+
 <!-- anchor: user.sessions.held -->
 ### What I hold
 
@@ -5151,6 +5175,31 @@ The people booked into a class, who came and who did not: check them in as they 
 - A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.requests.decide -->
+### Requests to join
+
+**Audience:** Administrator · Owner
+
+Accept or decline the requests to join a class that wait for a decision, and set how one session is joined.
+
+**Steps**
+
+1. Open **Roster**. While requests wait, **Requests to join** stands above the day: each names the person, the class and its time, their message and when it lapses. A session's own requests also stand above its people.
+2. Tap **Accept**: the person is booked.
+3. Or tap **Decline**, write a **Reason (optional)** the person reads, and tap **Decline the request**.
+4. To set how one session is joined, open its people and choose **Way to join this class**: **As its service sets it**, **Book a place** or **On request**. The choice is saved at once.
+
+**Good to know**
+
+- Whoever books for anyone decides. The session's practitioner decides their own sessions too when **Classes: who decides a request** is **Staff, and the practitioner for their own sessions**. Nobody decides their own request.
+- Accepting books the place with the class's rules and what pays for it checked again. A full class refuses the acceptance and the request keeps waiting, unless **Classes: accepting a request when full** puts the person on the waiting list.
+- A reason holds at most 500 characters; a longer one is said under the field.
+- When two people accept the last place at once, one acceptance goes through and the other is told the class is full.
+- A request nobody answers lapses when requests close before the start. The person is told of each decision.
+- A service's way to join is set on the service (**Way to join**), the business's in **Classes: way to join**. Only whoever manages the services sets a session's own.
+
+**See also:** [Roster](#roster)
 
 <!-- anchor: user.sessions.book-for-client -->
 ### Book for a client

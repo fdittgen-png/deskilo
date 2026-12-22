@@ -56,6 +56,17 @@ class CustomerOrderCommands {
   Future<CommandOutcome<void>> discardDraft(String workspaceId, String orderId) =>
       runCommand(() => _repository.discardDraft(workspaceId, orderId), what: 'order draft not discarded');
 
+  /// Sets the ship days the seller promises at their [expectedVersion], with no new revision; answers the new version.
+  Future<CommandOutcome<int>> setShipDates(
+    String workspaceId,
+    String orderId, {
+    required int expectedVersion,
+    required OrderShipDatesInput input,
+  }) => runCommand(
+    () => _repository.setShipDates(workspaceId, orderId, expectedVersion: expectedVersion, input: input),
+    what: 'order ship days not set',
+  );
+
   /// #4623 SO2 -- the order of an accepted quote; asking again answers the order it has.
   Future<CommandOutcome<OrderFromQuote>> fromQuote(String workspaceId, String quoteId) =>
       runCommand(() => _repository.fromQuote(workspaceId, quoteId), what: 'order not made from the quote');

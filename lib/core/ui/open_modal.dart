@@ -2,8 +2,8 @@
 //
 // #4722 -- every dialog, sheet and picker opens once. A tap, a double click or a
 // repeated Enter asks again for a modal that is still being prepared or is on
-// screen; the second request is the first one: it gets the same answer and
-// pushes nothing. This file is the only place that calls Flutter's modal
+// screen; the second request is the first one repeated: it pushes nothing and
+// hears null, so what a caller does after a yes is done once. This file is the only place that calls Flutter's modal
 // openers, with app_sheet.dart (a sheet) and app_date_picker.dart (a date), each
 // through [openModal] (test/lint/modal_once_test.dart).
 //
@@ -29,14 +29,10 @@ class _Hold {
   /// Null while the opener is still running, before it has returned a future.
   Future<Object?>? answer;
 
-  /// What a repeated request hears: the held answer when [share], else null
-  /// once the held modal has closed.
-  Future<T?> repeat<T>({required bool share}) {
-    final answer = this.answer;
-    // the opener itself is asking: waiting for its own answer would never end
-    if (answer == null) return Future.value();
-    if (!share) return answer.then((_) => null, onError: (Object _) => null);
-    return answer is Future<T?> ? answer : answer.then((value) => value is T ? value : null);
+  /// Completes when the held modal has closed, however it closed.
+  Future<void> closed() async {
+    // no answer yet: the opener itself is asking, and waiting for its own modal would never end
+    await answer?.then<void>((_) {}, onError: (Object _) {});
   }
 }
 
@@ -44,21 +40,18 @@ final Map<Object, _Hold> _held = {};
 
 /// Opens what [open] shows, once per identity: [id] when given, else the
 /// [context] it is asked from with its [kind]. While that identity is held, a
-/// request runs nothing and answers the held request's future.
-///
-/// With [shareAnswer] false a repeated request hears null once the held modal
-/// has closed, as if it had been cancelled: for a modal whose callers act on
-/// the answer, so one answer is acted on once.
+/// request runs nothing and hears null once the held modal has closed, as if it
+/// had been cancelled. The answer goes to the first request alone, because a
+/// caller writes after a yes: heard twice, one yes would write twice.
 Future<T?> openModal<T>(
   BuildContext context,
   Future<T?> Function() open, {
   ModalKind kind = ModalKind.dialog,
   Object? id,
-  bool shareAnswer = true,
 }) {
   final identity = id ?? (context, kind);
   final held = _held[identity];
-  if (held != null) return held.repeat<T>(share: shareAnswer);
+  if (held != null) return held.closed().then((_) => null);
   final hold = _held[identity] = _Hold();
   final Future<T?> opened;
   try {

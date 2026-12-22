@@ -53,6 +53,8 @@ void main() {
     expect(refused(DkCode.dko08, '{"reason": "already_booked"}'), l10n.refusalSessionRequestBooked);
     expect(refused(DkCode.dko08, '{"reason": "own_request"}'), l10n.refusalSessionRequestOwn);
     expect(refused(DkCode.dko08, '{"state": "lapsed", "reason": "request_decided"}'), l10n.refusalSessionRequestDecided);
+    expect(refused(DkCode.dko08, '{"max": 500, "reason": "reason_too_long"}'), 'The reason may hold at most 500 characters.');
+    expect(refused(DkCode.dko08, '{"reason": "reason_too_long"}'), l10n.refusalSessionRequestReasonLong(500));
   });
 
   test('a withdrawal after the decision says so; any other unknown cancellation reads as before', () {
