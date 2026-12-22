@@ -379,6 +379,7 @@ begin
     'price_source', nullif(p_line ->> 'price_source', ''))));
 end
 $function$;
+revoke execute on function public.customer_quote_line_clean(jsonb, integer) from public, anon, authenticated;
 
 -- The confirmation: the business may have lowered its maximum since the save, and the prices are judged with the
 -- discount.
@@ -471,6 +472,8 @@ begin
                             'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
 end;
 $function$;
+revoke execute on function public.confirm_customer_order_v1(uuid, uuid, integer, integer) from public, anon;
+grant execute on function public.confirm_customer_order_v1(uuid, uuid, integer, integer) to authenticated;
 
 -- ── the anchored changes ────────────────────────────────────────────────────────────────────────────────────────────
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
