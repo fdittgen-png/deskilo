@@ -9,7 +9,7 @@ begin
   if new.status <> 'customer' then
     new.customer_group_id := null;
   elsif current_user in ('authenticated', 'anon') and new.customer_group_id is distinct from old.customer_group_id then
-    raise exception 'the group of a customer changes through its command' using errcode = '42501';
+    raise exception 'the group of a customer changes through its command' using errcode = 'DKN01';
   end if;
   return new;
 end;

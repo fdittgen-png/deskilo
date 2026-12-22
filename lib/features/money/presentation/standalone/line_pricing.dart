@@ -190,9 +190,8 @@ class LinePricing {
   }
 
   /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
-  /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
-  void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
-    TraceLogger.instance.warn('money', _unreadTrace, error: error, stackTrace: stackTrace);
+  /// item picked) failed: the price would otherwise stay empty without a word. A typed price needs none.
+  void unread(StandaloneLineForm line) {
     if (_closed || line.priced?.source == LinePriceSource.manual) return;
     line.priceRequest++;
     _markUnread(line, line.subject);

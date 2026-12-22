@@ -5638,7 +5638,7 @@ routine public.member_vies_verified(p_member_id uuid, p_vat_id text) -> boolean 
 routine public.member_workspaces_without_external_level() -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:c11e8a71b80a
 routine public.members_administrator_holding() -> trigger | function | definer | volatile | exec:service_role | body:c7f82b3888a8
 routine public.members_customer_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:1ab650aa6854
-routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:d4fd9c683460
+routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:db3772ed5150
 routine public.members_invitation_roles() -> trigger | function | definer | volatile | exec:service_role | body:bd2f17c947c3
 routine public.members_mcp_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:780fabdcf82f
 routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:8de2272104f1

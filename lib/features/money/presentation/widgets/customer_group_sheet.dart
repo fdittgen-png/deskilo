@@ -9,6 +9,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/sales_policy_commands.dart';
 import '../../domain/customer_group.dart';
 import '../../domain/sales_policy.dart';
 import '../../providers/billing_customer_providers.dart' show billingCustomersProvider;
@@ -27,19 +28,15 @@ void customerGroupsChanged(WidgetRef ref, String workspaceId) {
     ..invalidate(partialDeliveryProvider);
 }
 
-/// Opens the sheet of [group], or of a new one (null).
-Future<void> showCustomerGroupSheet(
-  BuildContext context,
-  WidgetRef ref,
-  String workspaceId,
-  CustomerGroup? group,
-) async {
+/// Opens the sheet of [group] of the business [workspaceId], or of a new one (null). It saves through its own scope.
+Future<void> showCustomerGroupSheet(BuildContext context, {required String workspaceId, CustomerGroup? group}) async {
   final l10n = context.l10n;
-  final commands = ref.read(customerGroupCommandsProvider);
-  final fields = FormControllers({'code': group?.code ?? '', 'name': group?.name ?? ''});
+  final fields = FormControllers({
+    CustomerGroupFields.code: group?.code ?? '',
+    CustomerGroupFields.name: group?.name ?? '',
+  });
   // one request per content, so a save sent again after a lost answer makes no second group
   final requests = <String, String>{};
-  final gates = MoneyViewData.gates(ref);
   final partialDelivery = PartialDeliveryChoice();
   // a group saved whose policy was not: the sheet saves the policy again, and makes no second group
   var kept = group;
@@ -52,9 +49,10 @@ Future<void> showCustomerGroupSheet(
       onDispose: fields.dispose,
       validate: () => _problems(l10n, fields),
       onSubmit: () async {
-        final (code, name) = (fields.text('code'), fields.text('name'));
+        final policies = ref.read(salesPolicyCommandsProvider);
+        final (code, name) = (fields.text(CustomerGroupFields.code), fields.text(CustomerGroupFields.name));
         final requestId = requests.putIfAbsent('$code\n$name', newRequestId);
-        final problem = await commands.save(
+        final problem = await ref.read(customerGroupCommandsProvider).save(
           workspaceId,
           existing: kept,
           code: code,
@@ -62,13 +60,15 @@ Future<void> showCustomerGroupSheet(
           requestId: requestId,
           onSaved: (saved) => kept = saved,
         );
-        customerGroupsChanged(ref, workspaceId);
+        if (ref.context.mounted) customerGroupsChanged(ref, workspaceId);
         if (problem != null) return customerGroupProblemText(l10n, problem);
-        return _savePartialDelivery(ref, l10n, workspaceId, kept, partialDelivery);
+        final unsaved = await _savePartialDelivery(policies, l10n, workspaceId, kept, partialDelivery);
+        if (ref.context.mounted) ref.invalidate(partialDeliveryProvider);
+        return unsaved;
       },
       builder: (context, refresh) => [
         ..._fields(l10n, fields),
-        if (gates.salesOrdersOn && gates.goodsDeliveryOn)
+        if (MoneyViewData.gates(ref) case final gates when gates.salesOrdersOn && gates.goodsDeliveryOn)
           PartyPartialDeliveryField(
             workspaceId: workspaceId,
             party: (scope: SalesPolicyScope.group, id: group?.id),
@@ -84,33 +84,30 @@ Future<void> showCustomerGroupSheet(
 /// Saves what was chosen for the partial delivery of the group just [saved]; null when nothing was, or it was kept, else
 /// the sentence to show.
 Future<String?> _savePartialDelivery(
-  WidgetRef ref,
+  SalesPolicyCommands policies,
   AppLocalizations l10n,
   String workspaceId,
   CustomerGroup? saved,
   PartialDeliveryChoice choice,
 ) async {
   if (saved == null || !choice.touched) return null;
-  final kept = await ref
-      .read(salesPolicyCommandsProvider)
-      .setPartialDelivery(workspaceId, SalesPolicyScope.group, saved.id, allowed: choice.own);
+  final kept = await policies.setPartialDelivery(workspaceId, SalesPolicyScope.group, saved.id, allowed: choice.own);
   if (!kept) return l10n.customerGroupPartialDeliveryNotSaved;
   choice.saved();
-  ref.invalidate(partialDeliveryProvider);
   return null;
 }
 
 /// What is wrong with the fields, each under its own.
 Map<String, String> _problems(AppLocalizations l10n, FormControllers fields) =>
-    validateCustomerGroup(code: fields.text('code'), name: fields.text('name'))
+    validateCustomerGroup(code: fields.text(CustomerGroupFields.code), name: fields.text(CustomerGroupFields.name))
         .map((field, problem) => MapEntry(field, customerGroupProblemText(l10n, problem)));
 
 /// The code and the name.
 List<Widget> _fields(AppLocalizations l10n, FormControllers fields) => [
   AppTextField(
     key: const ValueKey('customer-group-code'),
-    controller: fields['code'],
-    fieldKey: 'code',
+    controller: fields[CustomerGroupFields.code],
+    fieldKey: CustomerGroupFields.code,
     label: l10n.customerGroupCode,
     helper: l10n.customerGroupCodeHint,
     maxLength: CustomerGroupLimits.code,
@@ -119,8 +116,8 @@ List<Widget> _fields(AppLocalizations l10n, FormControllers fields) => [
   const FormGap(),
   AppTextField(
     key: const ValueKey('customer-group-name'),
-    controller: fields['name'],
-    fieldKey: 'name',
+    controller: fields[CustomerGroupFields.name],
+    fieldKey: CustomerGroupFields.name,
     label: l10n.customerGroupName,
     maxLength: CustomerGroupLimits.name,
   ),

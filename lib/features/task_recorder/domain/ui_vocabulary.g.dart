@@ -646,6 +646,7 @@ const Set<String> uiKeys = {
   'billing-customer-email',
   'billing-customer-first-name',
   'billing-customer-group',
+  'billing-customer-group-retry',
   'billing-customer-last-name',
   'billing-customer-legal-id',
   'billing-customer-payment-method',

@@ -185,7 +185,7 @@ select is(pg_temp.code(pg_temp.run_as(1, format(
   pg_temp.u(101)))), '42501', 'nor is it written directly');
 select is(pg_temp.code(pg_temp.run_as(1, format(
   $s$update public.members set customer_group_id = null where id = %L returning id::text$s$, current_setting('cg.a')))),
-  '42501', 'nor is the group of a customer');
+  'DKN01', 'nor is the group of a customer: it changes through its command');
 
 -- ── a customer that stops being one, and the export ──
 select set_config('deskilo.customer_handover', 'on', true);

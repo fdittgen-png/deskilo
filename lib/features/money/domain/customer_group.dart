@@ -12,6 +12,12 @@ abstract final class CustomerGroupLimits {
   static const name = 80;
 }
 
+/// The names of the fields a group is written with, as the server names them in a refusal and a form names them.
+abstract final class CustomerGroupFields {
+  static const code = 'code';
+  static const name = 'name';
+}
+
 /// One group of a business, as the groups' list and a customer's row name it.
 class CustomerGroup {
   const CustomerGroup({
@@ -47,6 +53,10 @@ class CustomerGroup {
   final int revision;
 }
 
+/// The groups an editor of a customer offers, and the failure when they could not be read: then none are known, which is
+/// not the same as a business without groups.
+typedef OfferedCustomerGroups = ({List<CustomerGroup> groups, Object? failure});
+
 /// Why a change of a group, or of a customer's group, was not made.
 enum CustomerGroupProblem {
   /// The code is missing or too long.
@@ -76,8 +86,8 @@ enum CustomerGroupProblem {
 
 /// The rules [code] and [name] pass before they are sent, by the field each problem shows under; empty when both do.
 Map<String, CustomerGroupProblem> validateCustomerGroup({required String code, required String name}) => {
-  if (code.trim().isEmpty || code.trim().length > CustomerGroupLimits.code) 'code': CustomerGroupProblem.codeInvalid,
-  if (name.trim().isEmpty || name.trim().length > CustomerGroupLimits.name) 'name': CustomerGroupProblem.nameInvalid,
+  if (code.trim().isEmpty || code.trim().length > CustomerGroupLimits.code) CustomerGroupFields.code: CustomerGroupProblem.codeInvalid,
+  if (name.trim().isEmpty || name.trim().length > CustomerGroupLimits.name) CustomerGroupFields.name: CustomerGroupProblem.nameInvalid,
 };
 
 /// The groups of a business's billing customers, and which group a customer is in.

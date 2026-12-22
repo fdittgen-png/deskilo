@@ -15,7 +15,7 @@ import 'payment_method.dart';
 import 'sales_policy.dart';
 
 // a customer's group and usual method are part of what a billing party answers, so its readers need no second import for them
-export 'customer_group.dart' show CustomerGroup;
+export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
 export 'payment_method.dart' show PaymentMethod;
 
 /// What a customer is billed under, and how to reach them.

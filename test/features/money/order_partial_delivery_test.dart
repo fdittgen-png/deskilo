@@ -59,7 +59,7 @@ FakeBillingCustomerRepository _customers() {
   final repo = FakeBillingCustomerRepository()
     ..seed(
       _ws,
-      const BillingParty(subjectId: 'c-1', revision: 1, status: BillingParty.customerOnly, draft: BillingPartyDraft(company: 'Atelier Lumi')),
+      const BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDraft(company: 'Atelier Lumi')),
     );
   repo.groups.seed(_ws, const CustomerGroup(id: 'g-1', code: 'RESALE', name: 'Resellers'), members: ['c-1']);
   repo.policies.say(SalesPolicyScope.group, 'g-1', allowed: false);

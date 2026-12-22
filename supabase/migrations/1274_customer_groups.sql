@@ -15,6 +15,7 @@
 --   * An archived group stays on its customers and is given to no other.
 -- Who may: writing, whoever manages the billing customers, in the app (billing_manage_guard: DKN01, DKU02); reading,
 -- whoever reads the billing customers (DKN01). Part of the billing customers: no feature and no right of its own.
+-- A direct write of a customer's group from the API is refused as a missing right (DKN01).
 -- Refusals: DKU04 no such billing customer (a member is answered as an unknown one); DKU05 the group changed since it was
 -- read; DKU10 a code or a name that is missing or too long, or a group that is no object of named fields (detail `code`,
 -- `name` or `group`); DKU11 another group of the business has the code; DKU12 no such group in the business; DKU13 the
@@ -65,7 +66,7 @@ begin
   if new.status <> 'customer' then
     new.customer_group_id := null;
   elsif current_user in ('authenticated', 'anon') and new.customer_group_id is distinct from old.customer_group_id then
-    raise exception 'the group of a customer changes through its command' using errcode = '42501';
+    raise exception 'the group of a customer changes through its command' using errcode = 'DKN01';
   end if;
   return new;
 end;

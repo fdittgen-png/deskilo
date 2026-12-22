@@ -6961,6 +6961,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerGroup => 'Kundengruppe';
 
   @override
+  String billingCustomerGroupArchived(String name) {
+    return '$name (archiviert)';
+  }
+
+  @override
   String get billingCustomerGroupNone => 'Keine Gruppe';
 
   @override
@@ -11348,7 +11353,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.';
 
   @override
-  String get customerGroupCode => 'Code';
+  String get customerGroupCode => 'Gruppencode';
 
   @override
   String get customerGroupCodeHint =>
@@ -11356,7 +11361,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String customerGroupCodeInvalid(int max) {
-    return 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Code mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -11367,11 +11378,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerGroupEditTitle => 'Kundengruppe bearbeiten';
 
   @override
-  String get customerGroupName => 'Name';
+  String get customerGroupName => 'Gruppenname';
 
   @override
   String customerGroupNameInvalid(int max) {
-    return 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+      one: 'Geben Sie der Gruppe einen Namen mit höchstens $max Zeichen.',
+    );
+    return '$_temp0';
   }
 
   @override

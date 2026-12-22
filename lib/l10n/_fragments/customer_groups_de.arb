@@ -6,11 +6,11 @@
   "customerGroupAdd": "Neue Gruppe",
   "customerGroupNewTitle": "Neue Kundengruppe",
   "customerGroupEditTitle": "Kundengruppe bearbeiten",
-  "customerGroupCode": "Code",
+  "customerGroupCode": "Gruppencode",
   "customerGroupCodeHint": "Ein eigener kurzer Code, zum Beispiel HANDEL",
-  "customerGroupName": "Name",
-  "customerGroupCodeInvalid": "Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.",
-  "customerGroupNameInvalid": "Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.",
+  "customerGroupName": "Gruppenname",
+  "customerGroupCodeInvalid": "{max, plural, one{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.}}",
+  "customerGroupNameInvalid": "{max, plural, one{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.}}",
   "customerGroupCodeTaken": "Eine andere Kundengruppe hat diesen Code bereits.",
   "customerGroupUnknown": "Diese Kundengruppe gehört nicht mehr zu Ihren.",
   "customerGroupArchivedRefused": "Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.",
@@ -18,5 +18,6 @@
   "customerGroupSaveFailed": "Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "billingCustomerGroup": "Kundengruppe",
   "billingCustomerGroupNone": "Keine Gruppe",
+  "billingCustomerGroupArchived": "{name} (archiviert)",
   "billingCustomerGroupNotSaved": "Der Kunde wurde gespeichert, seine Gruppe aber nicht. {reason}"
 }

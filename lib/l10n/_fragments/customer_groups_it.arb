@@ -9,8 +9,8 @@
   "customerGroupCode": "Codice",
   "customerGroupCodeHint": "Un codice breve a scelta, ad esempio RIVENDITA",
   "customerGroupName": "Nome",
-  "customerGroupCodeInvalid": "Dare al gruppo un codice di al massimo {max} caratteri.",
-  "customerGroupNameInvalid": "Dare al gruppo un nome di al massimo {max} caratteri.",
+  "customerGroupCodeInvalid": "{max, plural, one{Dare al gruppo un codice di al massimo {max} carattere.} other{Dare al gruppo un codice di al massimo {max} caratteri.}}",
+  "customerGroupNameInvalid": "{max, plural, one{Dare al gruppo un nome di al massimo {max} carattere.} other{Dare al gruppo un nome di al massimo {max} caratteri.}}",
   "customerGroupCodeTaken": "Un altro gruppo di clienti ha già questo codice.",
   "customerGroupUnknown": "Questo gruppo di clienti non è più tra i propri.",
   "customerGroupArchivedRefused": "Questo gruppo di clienti è archiviato: nessun altro cliente può esservi inserito.",
@@ -18,5 +18,6 @@
   "customerGroupSaveFailed": "Non è stato possibile salvare il gruppo di clienti. Riprovare.",
   "billingCustomerGroup": "Gruppo di clienti",
   "billingCustomerGroupNone": "Nessun gruppo",
+  "billingCustomerGroupArchived": "{name} (archiviato)",
   "billingCustomerGroupNotSaved": "Il cliente è stato salvato, ma non il suo gruppo. {reason}"
 }

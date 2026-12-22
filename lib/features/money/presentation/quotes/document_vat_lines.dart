@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What VAT is in the total of a quote's or an order's page, as its revision froze it.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceVatTotal;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceVatTotal, uncl5305ReverseCharge;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -45,7 +45,7 @@ class DocumentVatLines extends StatelessWidget {
 String _noVatReason(AppLocalizations l10n, InvoiceVatTotal total) {
   if (total.exemptionReason.isNotEmpty) return total.exemptionReason;
   return switch (total.category) {
-    'AE' => l10n.documentNoVatReverseCharge,
+    uncl5305ReverseCharge => l10n.documentNoVatReverseCharge,
     'G' => l10n.documentNoVatExport,
     'O' => l10n.documentNoVatNotSubject,
     'E' => l10n.documentNoVatExempt,

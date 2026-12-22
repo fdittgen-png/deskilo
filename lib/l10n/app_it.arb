@@ -3761,6 +3761,7 @@
   "billingCustomerEmailInvalid": "Non sembra un indirizzo e-mail.",
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
   "billingCustomerGroup": "Gruppo di clienti",
+  "billingCustomerGroupArchived": "{name} (archiviato)",
   "billingCustomerGroupNone": "Nessun gruppo",
   "billingCustomerGroupNotSaved": "Il cliente è stato salvato, ma non il suo gruppo. {reason}",
   "billingCustomerIdentity": "Identità",
@@ -6107,11 +6108,11 @@
   "customerGroupArchivedRefused": "Questo gruppo di clienti è archiviato: nessun altro cliente può esservi inserito.",
   "customerGroupCode": "Codice",
   "customerGroupCodeHint": "Un codice breve a scelta, ad esempio RIVENDITA",
-  "customerGroupCodeInvalid": "Dare al gruppo un codice di al massimo {max} caratteri.",
+  "customerGroupCodeInvalid": "{max, plural, one{Dare al gruppo un codice di al massimo {max} carattere.} other{Dare al gruppo un codice di al massimo {max} caratteri.}}",
   "customerGroupCodeTaken": "Un altro gruppo di clienti ha già questo codice.",
   "customerGroupEditTitle": "Modificare il gruppo di clienti",
   "customerGroupName": "Nome",
-  "customerGroupNameInvalid": "Dare al gruppo un nome di al massimo {max} caratteri.",
+  "customerGroupNameInvalid": "{max, plural, one{Dare al gruppo un nome di al massimo {max} carattere.} other{Dare al gruppo un nome di al massimo {max} caratteri.}}",
   "customerGroupNewTitle": "Nuovo gruppo di clienti",
   "customerGroupPartialDeliveryNotSaved": "Il gruppo è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.",
   "customerGroupSaveFailed": "Non è stato possibile salvare il gruppo di clienti. Riprovare.",
@@ -7340,13 +7341,15 @@
   "documentTermsLabel": "Condizioni di pagamento",
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
-    "description": "under the total of a quote or an order: the VAT of one rate and its amount",
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
     "placeholders": {
       "rate": {
-        "type": "String"
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
       },
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the VAT, arrives formatted"
       }
     }
   },

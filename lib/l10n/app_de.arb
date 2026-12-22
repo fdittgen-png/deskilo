@@ -3761,6 +3761,7 @@
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerGroup": "Kundengruppe",
+  "billingCustomerGroupArchived": "{name} (archiviert)",
   "billingCustomerGroupNone": "Keine Gruppe",
   "billingCustomerGroupNotSaved": "Der Kunde wurde gespeichert, seine Gruppe aber nicht. {reason}",
   "billingCustomerIdentity": "Identität",
@@ -6105,13 +6106,13 @@
   "customerContactsNone": "Noch kein Kontakt.",
   "customerGroupAdd": "Neue Gruppe",
   "customerGroupArchivedRefused": "Diese Kundengruppe ist archiviert: Kein weiterer Kunde kann ihr zugeordnet werden.",
-  "customerGroupCode": "Code",
+  "customerGroupCode": "Gruppencode",
   "customerGroupCodeHint": "Ein eigener kurzer Code, zum Beispiel HANDEL",
-  "customerGroupCodeInvalid": "Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.",
+  "customerGroupCodeInvalid": "{max, plural, one{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.}}",
   "customerGroupCodeTaken": "Eine andere Kundengruppe hat diesen Code bereits.",
   "customerGroupEditTitle": "Kundengruppe bearbeiten",
-  "customerGroupName": "Name",
-  "customerGroupNameInvalid": "Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.",
+  "customerGroupName": "Gruppenname",
+  "customerGroupNameInvalid": "{max, plural, one{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.}}",
   "customerGroupNewTitle": "Neue Kundengruppe",
   "customerGroupPartialDeliveryNotSaved": "Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.",
   "customerGroupSaveFailed": "Die Kundengruppe konnte nicht gespeichert werden. Versuchen Sie es erneut.",
@@ -7340,13 +7341,15 @@
   "documentTermsLabel": "Zahlungsbedingungen",
   "documentVatRateLine": "MwSt. {rate}: {amount}",
   "@documentVatRateLine": {
-    "description": "under the total of a quote or an order: the VAT of one rate and its amount",
+    "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
     "placeholders": {
       "rate": {
-        "type": "String"
+        "type": "String",
+        "description": "the rate, arrives formatted as a percent"
       },
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the VAT, arrives formatted"
       }
     }
   },

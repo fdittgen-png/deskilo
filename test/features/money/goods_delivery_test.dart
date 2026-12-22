@@ -2,6 +2,7 @@
 //
 // #4561 -- what is left to deliver per goods line, and what a typed delivery may send: a blank or zero line is left out,
 // a line above what is left, negative or not a number is that line's problem, decimals in either notation are read.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -20,7 +21,7 @@ void main() {
   test('a short stock says the place, what it has and what was asked; without a place, the general words', () {
     final en = AppLocalizationsEn();
     PostgrestException refusal(String? details) =>
-        PostgrestException(message: 'not enough in stock', code: 'DKG03', details: details);
+        PostgrestException(message: 'not enough in stock', code: DkCode.dkg03, details: details);
     expect(
       knownRefusalText(
         en,
