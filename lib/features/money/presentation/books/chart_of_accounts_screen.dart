@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -169,6 +170,16 @@ class _Steps extends ConsumerWidget {
   /// Shows a step, or with null the first one still open.
   final ValueChanged<BookStep?> onStep;
 
+  /// A step of words and answers keeps the reading width, beside the steps; the
+  /// accounts take the whole room for their table.
+  static Widget _toRead(Widget body) => Align(
+    alignment: AlignmentDirectional.topStart,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+      child: body,
+    ),
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final day = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
@@ -211,7 +222,7 @@ class _Steps extends ConsumerWidget {
       selected: shown,
       onSelected: onStep,
       child: switch (shown) {
-        BookStep.keeper => BookKeeperStep(
+        BookStep.keeper => _toRead(BookKeeperStep(
           draft: BookProfile(
             id: '',
             workspaceId: scope.workspaceId,
@@ -231,7 +242,7 @@ class _Steps extends ConsumerWidget {
           mappings: mappings,
           missing: missing,
           onAnswered: () => onStep(null),
-        ),
+        )),
         BookStep.accounts => BookAccountsStep(
           workspaceId: scope.workspaceId,
           siteId: scope.siteId,
@@ -248,11 +259,11 @@ class _Steps extends ConsumerWidget {
             documentDays: begin.documentDays,
           ),
         ),
-        BookStep.export => BookExportStep(
+        BookStep.export => _toRead(BookExportStep(
           workspaceId: scope.workspaceId,
           country: scope.homeCountry,
           onFix: onStep,
-        ),
+        )),
       },
     );
   }
