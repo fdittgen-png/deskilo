@@ -304,8 +304,8 @@ select is(pg_temp.session_differences('assistant'), 'none | none | none | true',
 select is(pg_temp.session_differences('identity token'), 'none | none | none | true', 'an identity token: the same answers');
 select is(pg_temp.session_differences('server'), 'none | none | none | true', 'the server: the same answers');
 select is(pg_temp.answer('person', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab')$$), 'true', 'a person who asks reads the rows');
-select is(pg_temp.answer('assistant', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab')$$), 'false',
-  'an assistant reads none, so every feature is off for it');
+select is(pg_temp.answer('assistant', $$select public.feature_effective_in('{"moneyTab": true}', 'moneyTab') || ',' || public.feature_effective_in('{}', 'moneyTab')$$), 'true,false',
+  'an assistant reads none, so a feature follows the choice it brings along and is off without one');
 select is(pg_temp.answer('assistant', $$select public.feature_raw('{"moneyTab": true}', 'moneyTab') || ',' || public.feature_raw('{}', 'moneyTab')$$), 'true,false',
   'it is told a choice it brings along, and no default');
 select is((select string_agg(pg_temp.answer('visitor', 'select public.' || call), '; ' order by n)
