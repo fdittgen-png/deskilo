@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A class of the timetable costs what its service costs (1297): the price it is made with, what a pass, a membership and
+-- A class of the timetable costs what its service costs (1296): the price it is made with, what a pass, a membership and
 -- a trial pay for it, a new price that reaches only what nobody booked, what stays without a price, and one count of the
 -- places for every reader. Rolled back.
 begin;

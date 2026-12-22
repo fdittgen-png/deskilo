@@ -522,4 +522,4 @@ begin
   raise notice 'class sessions still to come: % priced, % booked before and left without a price', v_priced, v_kept;
 end $step$;
 
-select public.set_deskilo_schema_version(1297);
+select public.set_deskilo_schema_version(1296);
