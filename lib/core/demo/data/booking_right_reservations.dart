@@ -14,7 +14,6 @@ import '../../../features/reservations/domain/reservation_refusal.dart';
 import '../../../features/reservations/domain/reservation_repository.dart';
 import '../../../features/workspace/domain/booking_policies.dart';
 import '../../codes/dk_code.dart';
-import '../../codes/pg_code.dart';
 import 'demo_booking_refusal.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -57,9 +56,10 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
   /// subject admin_create_reservation_for accepts.
   bool Function(String memberId) isActiveMember = (_) => true;
 
+  /// The server's refusal of a booking by someone without the right to book.
   ReservationRefused get _refusal => demoBookingRefusal(
     message: 'not allowed to make reservations',
-    code: PgCode.insufficientPrivilege,
+    code: DkCode.dkn01,
   );
 
   @override
@@ -130,7 +130,10 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       );
     }
     if (!isActiveMember(subjectMemberId)) {
-      throw demoBookingRefusal(message: 'unknown subject member');
+      throw demoBookingRefusal(
+        message: 'unknown subject member',
+        code: DkCode.dkn04,
+      );
     }
     return super.createFor(
       workspaceId: workspaceId,

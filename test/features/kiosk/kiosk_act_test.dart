@@ -3,6 +3,7 @@
 // #2494 / #2603 -- what a badge does at the kiosk, how a refusal reads and
 // whose booking blocks a tap, as tables on the decisions (no taps): the
 // screen only maps each answer to its call and its words.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/kiosk/domain/kiosk_act.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
@@ -94,6 +95,12 @@ void main() {
         () => expect(ReservationRefusal.fromServer(message: message).kind, kind),
       );
     }
+    test('an unknown badge by its code, whatever the sentence', () {
+      expect(
+        ReservationRefusal.fromServer(code: DkCode.dkk47, message: 'another sentence').kind,
+        ReservationRefusalKind.badgeRejected,
+      );
+    });
   });
 
   group('whose booking blocks the tap', () {

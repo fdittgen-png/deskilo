@@ -6,8 +6,9 @@
 //             --manifest <json> --args <list>
 //       Writes up to n entrypoints under dir for the files that may share an
 //       isolate, the manifest that maps each entrypoint to its files, and the
-//       arguments of the bundled `flutter test` (entrypoints, then the files
-//       that run alone). Prints every file left alone, with its reason.
+//       arguments of the bundled `flutter test` (entrypoints and the files that
+//       run alone, the longest first). Prints every file left alone, with its
+//       reason.
 //   unbundle  --manifest <json> --stream <jsonl> --exit-code <n> --out <jsonl>
 //             --rerun <list>
 //       Rewrites the bundled stream as one suite per file (writes --out only
@@ -148,7 +149,14 @@ int _generate(String? Function(String) option) {
     manifestPath!,
     '${const JsonEncoder.withIndent('  ').convert(BundleManifest(bundles: bundles, files: files).toJson())}\n',
   );
-  _write(argsPath!, [...bundles.keys, ...alone.keys].map((a) => '$a\n').join());
+  // The runner starts them in this order: a long file started last would run on
+  // alone after every other process has ended.
+  final expected = {
+    for (final f in alone.keys) f: weight[f]!,
+    for (final MapEntry(:key, :value) in bundles.entries)
+      key: value.fold(0, (sum, f) => sum + weight[f]!),
+  };
+  _write(argsPath!, longestFirst(expected).map((a) => '$a\n').join());
   final inBundles = bundles.values.fold(0, (n, m) => n + m.length);
   stdout.writeln(
     '$shard: $inBundles files in ${bundles.length} bundles, '

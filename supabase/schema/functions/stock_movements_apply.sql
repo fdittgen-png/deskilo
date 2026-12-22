@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.stock_movements_apply()
 AS $function$
 declare
   v_left numeric;
+  v_taken numeric;
 begin
   insert into public.stock_balances (workspace_id, item_id, variant_id, lot_id, location_id, quantity)
   values (new.workspace_id, new.item_id, new.variant_id, new.lot_id, new.from_location_id, -new.quantity),
@@ -23,7 +24,13 @@ begin
     if v_left < 0 and (coalesce((public.setting_value(new.workspace_id, 'stock.allow_negative') #>> '{}')::boolean, false) = false
                           or new.lot_id is not null
                           or exists (select 1 from public.services s where s.id = new.item_id and s.tracking <> 'none')) then
-      raise exception 'not that much on hand at this place' using errcode = 'DKG03';
+      -- one line takes its goods in parts, and nothing of a refused request stays moved
+      select coalesce(sum(m.quantity), 0) into v_taken from public.stock_movements m
+       where m.workspace_id = new.workspace_id and m.request_id = new.request_id and m.id <> new.id
+         and m.item_id = new.item_id and m.variant_id is not distinct from new.variant_id
+         and m.from_location_id = new.from_location_id and (new.lot_id is null or m.lot_id = new.lot_id);
+      perform public.refuse('DKG03', public.stock_short_facts(new.item_id, new.from_location_id,
+        v_left + new.quantity + v_taken, new.quantity + v_taken), 'not that much on hand at this place');
     end if;
   end if;
 

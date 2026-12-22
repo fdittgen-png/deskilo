@@ -190,9 +190,8 @@ class LinePricing {
   }
 
   /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
-  /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
-  void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
-    TraceLogger.instance.warn('money', _unreadTrace, error: error, stackTrace: stackTrace);
+  /// item picked) failed: the price would otherwise stay empty without a word. A typed price needs none.
+  void unread(StandaloneLineForm line) {
     if (_closed || line.priced?.source == LinePriceSource.manual) return;
     line.priceRequest++;
     _markUnread(line, line.subject);
@@ -354,7 +353,8 @@ String _amountText(String decimal, AppFormat format, String currency) =>
     };
 
 /// Under a line's price: the way from a typed or an accepted price to the configured one, and what is wrong with reading
-/// it; nothing at all while the price is the configured one.
+/// it; nothing at all while the price is the configured one. An invoice line has no configured price, so there only the
+/// problem is said.
 class LinePriceNote extends StatelessWidget {
   const LinePriceNote({
     super.key,
@@ -366,14 +366,16 @@ class LinePriceNote extends StatelessWidget {
 
   final int index;
   final StandaloneLineForm line;
-  final LinePricing pricing;
+  final LinePricing? pricing;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final problem = line.priceProblem;
     final typed = line.priced?.source == LinePriceSource.manual;
-    if (!line.sells || (!typed && !pricing.keepsAccepted(line) && problem == null)) return const SizedBox.shrink();
+    final prices = pricing;
+    final offersReset = prices != null && (typed || prices.keepsAccepted(line) || problem != null);
+    if (!line.sells || (!offersReset && problem == null)) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -388,12 +390,13 @@ class LinePriceNote extends StatelessWidget {
             key: ValueKey('standalone-line-$index-price-problem'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
           ),
-        TextButton.icon(
-          key: ValueKey('standalone-line-$index-price-reset'),
-          onPressed: enabled ? () => unawaited(pricing.ask(line, replace: true)) : null,
-          icon: const Icon(Icons.restart_alt),
-          label: Text(l10n.linePriceReset),
-        ),
+        if (offersReset)
+          TextButton.icon(
+            key: ValueKey('standalone-line-$index-price-reset'),
+            onPressed: enabled ? () => unawaited(prices.ask(line, replace: true)) : null,
+            icon: const Icon(Icons.restart_alt),
+            label: Text(l10n.linePriceReset),
+          ),
       ],
     );
   }

@@ -76,6 +76,14 @@ language sql stable as $q$
 $q$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
+-- Every name a text calls: a word directly before an opening bracket. The words of each text are read once and compared
+-- with the function names; asking each text for each name was two million searches and took this file a minute and a half.
+create or replace function pg_temp.called_names(p_text text) returns setof text
+language sql immutable as $q$
+  select distinct m[1] from regexp_matches(p_text, '\m(\w+)\s*\(', 'g') m;
+$q$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
 create or replace function pg_temp.authorization_functions() returns setof oid
 language sql stable as $q$
   with fns as (
@@ -83,12 +91,11 @@ language sql stable as $q$
       from pg_proc p
      where p.pronamespace = 'public'::regnamespace
   ), called as (
-    select distinct f.oid from fns f
-      join pg_temp.policy_texts() t on t.expr ~ ('\m' || f.name || '\(')
+    select f.oid, f.prosrc from fns f
+     where f.name in (select n from pg_temp.policy_texts() t cross join lateral pg_temp.called_names(t.expr) n)
   ), one_down as (
-    select distinct g.oid from fns g
-      join fns f on f.oid in (select oid from called)
-                and f.prosrc ~ ('\m' || g.name || '\s*\(')
+    select g.oid from fns g
+     where g.name in (select n from called c cross join lateral pg_temp.called_names(c.prosrc) n)
   ), deciders as (
     select f.oid from fns f
      where f.prorettype = 'boolean'::regtype or f.prosrc ~ '42501'

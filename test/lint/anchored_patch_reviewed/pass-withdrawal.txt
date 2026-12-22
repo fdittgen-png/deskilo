@@ -1,0 +1,5 @@
+# splits issue_invoice_credit_note_v1 (1043, patched by 1050, 1186 and 1217) from its snapshot (supabase/schema/functions),
+# which carries those patches: the right, the switch and the request id stay in it, the rest moves unchanged into
+# invoice_credit_note_lines_core, where an actor without a profile issues in the business's name. pgTAP 954 runs the core,
+# the credit note files run the command.
+issue_invoice_credit_note_v1@1276

@@ -384,6 +384,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('quote-total')), findsOneWidget);
+    // 120.00 net and 24.00 of VAT make the 144.00
+    final vat = find.byKey(const ValueKey('document-vat'));
+    expect(find.descendant(of: vat, matching: find.textContaining('120.00')), findsOneWidget);
+    expect(find.descendant(of: vat, matching: find.textContaining('24.00')), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-sent-as')), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-edit')), findsNothing);
     // the action of the moment is in the bottom bar; the corrections are

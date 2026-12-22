@@ -6,10 +6,13 @@ CREATE OR REPLACE FUNCTION public.resolved_feature_flags(p_flags jsonb)
  STABLE
  SET search_path TO 'public'
 AS $function$
-  select coalesce(jsonb_object_agg(k, public.feature_raw(p_flags, k)), '{}'::jsonb)
+  with registry as materialized (select public.feature_registry() as features)
+  select coalesce(jsonb_object_agg(f.key,
+           case when jsonb_typeof(p_flags -> f.key) = 'boolean' then (p_flags -> f.key)::boolean
+                else coalesce((f.value ->> 'default')::boolean and (f.value ->> 'core')::boolean, false) end), '{}'::jsonb)
          || coalesce((select jsonb_object_agg(e.key, e.value)
-                        from jsonb_each(coalesce(p_flags, '{}'::jsonb)) e
-                       where not public.feature_registry() ? e.key
+                        from registry r cross join jsonb_each(coalesce(p_flags, '{}'::jsonb)) e
+                       where not r.features ? e.key
                          and jsonb_typeof(e.value) = 'boolean'), '{}'::jsonb)
-    from jsonb_object_keys(public.feature_registry()) k;
+    from registry r cross join lateral jsonb_each(r.features) f;
 $function$

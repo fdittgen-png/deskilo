@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The scripts that need two real sessions, which no pgTAP file has (each is one
+# transaction): one seat for two bookings, one last piece for two sales, one act
+# for one request sent twice. Each script says at its top what it proves.
+#
+# Nearly all of their time is one session waiting for the other, so they run
+# side by side, RACE_JOBS at a time, each on a copy of the database that no other
+# script uses meanwhile (scripts/lib/db_copies.sh).
+#
+#   scripts/races_run.sh <db-url>              every script
+#   scripts/races_run.sh <db-url> <name>...    these only, by file name in scripts/
+#
+# Exit 1 when one fails; the last lines name it and what it said. On GitHub the
+# full run writes a verdict for each row of the quality report as a step output:
+# concurrency, flags, mcp.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+. scripts/lib/db_copies.sh
+
+# Every script, the longest first: one that starts last would run on alone. Each
+# is named in full, because the change classifier follows these names to know
+# what the database jobs run (tool/ci_classify/closure.dart), and a script that
+# is missing here fails test/tool/races_run_test.dart.
+ALL='
+scripts/stock_transfer_race.sh
+scripts/snapshot_concurrency_check.sh
+scripts/db_race_check.sh
+scripts/payment_claim_race.sh
+scripts/concurrency_check.sh
+scripts/hmrc_recovery_race.sh
+scripts/invoice_goods_race.sh
+scripts/invoice_twice_race.sh
+scripts/session_timetable_race.sh
+scripts/session_room_reservation_race.sh
+scripts/session_room_hire_race.sh
+scripts/invoice_void_return_race.sh
+scripts/counter_return_race.sh
+scripts/reimbursement_offset_race.sh
+scripts/purchase_decision_race.sh
+scripts/credit_move_match_race.sh
+scripts/capability_state_race.sh
+scripts/stock_variant_race.sh
+scripts/stock_receipt_race.sh
+scripts/till_last_lot_race.sh
+scripts/till_last_weight_race.sh
+scripts/einvoice_claim_race.sh
+scripts/receipted_replay_race.sh
+scripts/settlement_record_race.sh
+scripts/feature_flags_race.sh
+scripts/twice_is_once_check.sh
+'
+
+DB_URL=${1:?usage: scripts/races_run.sh <db-url> [script name...]}; shift
+JOBS=${RACE_JOBS:-6}
+
+names=("$@")
+[ $# -gt 0 ] || for f in $ALL; do names+=("${f#scripts/}"); done
+for f in "${names[@]}"; do
+  case "$f" in *[!A-Za-z0-9_.-]*) echo "::error::not a script name: $f"; exit 1 ;; esac
+  [ -f "scripts/$f" ] || { echo "::error::no scripts/$f"; exit 1; }
+done
+[ ${#names[@]} -ge "$JOBS" ] || JOBS=${#names[@]}
+
+work=$(mktemp -d); trap 'copies_drop; rm -rf "$work"' EXIT
+copies_make "$DB_URL" "$JOBS" || { echo "::error::the copies of the database could not be made"; exit 1; }
+
+# One script on a free copy: what it says goes to NAME.log, its verdict and its seconds to NAME.verdict.
+race() {
+  local start=$SECONDS verdict=success
+  copies_take
+  bash "scripts/$1" "$COPY_URL" > "$work/$1.log" 2>&1 || verdict=failure
+  echo "$verdict $((SECONDS - start))" > "$work/$1.verdict"
+}
+for f in "${names[@]}"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep .1; done
+  race "$f" &
+done
+wait
+
+failed=()
+for f in "${names[@]}"; do
+  read -r verdict seconds < "$work/$f.verdict" || verdict=failure
+  echo "::group::$f: $verdict, ${seconds:-?} s"; cat "$work/$f.log"; echo "::endgroup::"
+  [ "$verdict" = success ] || failed+=("$f")
+done
+for f in ${failed[@]+"${failed[@]}"}; do echo "::error::$f failed:"; tail -5 "$work/$f.log"; done
+echo "races: ${#names[@]} scripts in $SECONDS s, ${#failed[@]} failed"
+
+if [ $# -eq 0 ] && [ -n "${GITHUB_OUTPUT:-}" ]; then
+  flags=success mcp=success concurrency=success
+  for f in ${failed[@]+"${failed[@]}"}; do
+    case "$f" in
+      feature_flags_race.sh) flags=failure ;;
+      db_race_check.sh) mcp=failure ;;
+      *) concurrency=failure ;;
+    esac
+  done
+  printf '%s\n' "concurrency=$concurrency" "flags=$flags" "mcp=$mcp" >> "$GITHUB_OUTPUT"
+fi
+[ ${#failed[@]} -eq 0 ]

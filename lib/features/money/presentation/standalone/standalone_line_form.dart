@@ -434,7 +434,7 @@ class StandaloneLineEditor extends StatelessWidget {
                 },
               ),
             ),
-            if (pricing case final prices?) LinePriceNote(index: index, line: form, pricing: prices, enabled: enabled),
+            LinePriceNote(index: index, line: form, pricing: pricing, enabled: enabled),
             if (pieces && (sold?.byPiece ?? form.tags.text.isNotEmpty)) ...[
               const FormGap(),
               AppTextField(

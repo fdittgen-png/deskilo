@@ -12718,6 +12718,12 @@ abstract class AppLocalizations {
   /// **'Starting is taking longer than usual'**
   String get bootSlowTitle;
 
+  /// Withdrawing from a pass bought online: boughtPassesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Passes bought online'**
+  String get boughtPassesTitle;
+
   /// #1289 workspace branding: an imported brand colour the app refuses, naming the pair that would be unreadable
   ///
   /// In en, this message translates to:
@@ -20556,6 +20562,42 @@ abstract class AppLocalizations {
   /// **'line {number} is not complete'**
   String documentLineIncomplete(String number);
 
+  /// reason in documentNoVatLine: an exempt sale without a frozen legal wording
+  ///
+  /// In en, this message translates to:
+  /// **'the sale is exempt'**
+  String get documentNoVatExempt;
+
+  /// reason in documentNoVatLine: the customer is outside the EU
+  ///
+  /// In en, this message translates to:
+  /// **'the customer is outside the EU'**
+  String get documentNoVatExport;
+
+  /// under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT: {reason}'**
+  String documentNoVatLine(String reason);
+
+  /// reason in documentNoVatLine: the business is not subject to VAT
+  ///
+  /// In en, this message translates to:
+  /// **'the business is not subject to VAT'**
+  String get documentNoVatNotSubject;
+
+  /// reason in documentNoVatLine: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'reverse charge, the customer accounts for it'**
+  String get documentNoVatReverseCharge;
+
+  /// reason in documentNoVatLine: the rate is zero
+  ///
+  /// In en, this message translates to:
+  /// **'the rate is 0 %'**
+  String get documentNoVatZeroRate;
+
   /// #4712: the picker's first choice: the document names no profile and follows the customer's.
   ///
   /// In en, this message translates to:
@@ -20573,6 +20615,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment terms'**
   String get documentTermsLabel;
+
+  /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}: {amount}'**
+  String documentVatRateLine(String rate, String amount);
 
   /// Workspace document library (#500)
   ///
@@ -60899,6 +60947,12 @@ abstract class AppLocalizations {
   /// **'A return follows the sale or the delivery it comes from; this movement is not one, or is not corrected here.'**
   String get refusalStockReturnSource;
 
+  /// a movement or a delivery refused because a place holds less than asked: the place, what it has, what was asked
+  ///
+  /// In en, this message translates to:
+  /// **'{place}: {have} there, {asked} asked. Nothing was moved.'**
+  String refusalStockShortAt(String place, String have, String asked);
+
   /// #4169 (0836) DKG10: a stock configuration save of a revision that is no longer current.
   ///
   /// In en, this message translates to:
@@ -60994,6 +61048,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.'**
   String get refusalVatReturn;
+
+  /// Withdrawing from a pass bought online: refusalWithdrawClosed
+  ///
+  /// In en, this message translates to:
+  /// **'The last day to send a notice for this purchase here is over.'**
+  String get refusalWithdrawClosed;
+
+  /// Withdrawing from a pass bought online: refusalWithdrawEnded
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase ended unpaid: there is nothing to withdraw from.'**
+  String get refusalWithdrawEnded;
 
   /// #711 - globalization
   ///
@@ -84856,6 +84922,18 @@ abstract class AppLocalizations {
   /// **'Confirmed'**
   String get taxRefConfirmed;
 
+  /// Withdrawing from a pass bought online: taxRefConfirmedBy
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by'**
+  String get taxRefConfirmedBy;
+
+  /// Withdrawing from a pass bought online: taxRefConfirmedOn
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed on (YYYY-MM-DD)'**
+  String get taxRefConfirmedOn;
+
   /// #2477 tax reference: Snackbar: the server refused the version.
   ///
   /// In en, this message translates to:
@@ -84879,6 +84957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An invoice may be in its customer\'s language'**
   String get taxRefCustomerLanguage;
+
+  /// Withdrawing from a pass bought online: taxRefDatedClassExcepted
+  ///
+  /// In en, this message translates to:
+  /// **'One class on a fixed date is left out'**
+  String get taxRefDatedClassExcepted;
 
   /// #2481 tax reference: Tab: the accounts and tax codes accounting exports propose.
   ///
@@ -85005,6 +85089,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT id patterns'**
   String get taxRefDomainVatIdPattern;
+
+  /// Withdrawing from a pass bought online: taxRefDomainWithdrawalPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal period, passes bought online'**
+  String get taxRefDomainWithdrawalPeriod;
 
   /// #2479 tax reference: Field: the e-invoicing duty.
   ///
@@ -85413,6 +85503,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason for withdrawing this planned version'**
   String get taxRefWithdrawReason;
+
+  /// Withdrawing from a pass bought online: taxRefWithdrawalDays
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the purchase'**
+  String get taxRefWithdrawalDays;
+
+  /// Withdrawing from a pass bought online: taxRefWithdrawalNoName
+  ///
+  /// In en, this message translates to:
+  /// **'Name who confirmed it'**
+  String get taxRefWithdrawalNoName;
 
   /// #2571 retention: taxRefYears
   ///
@@ -92985,6 +93087,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place} — {app}'**
   String windowTitleNoBusiness(String place, String app);
+
+  /// Withdrawing from a pass bought online: withdrawAction
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from this purchase'**
+  String get withdrawAction;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeDated
+  ///
+  /// In en, this message translates to:
+  /// **'This pays for one class on a fixed date: no withdrawal notice can be sent here for it. You can still cancel the class as described above.'**
+  String get withdrawBeforeDated;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeNone
+  ///
+  /// In en, this message translates to:
+  /// **'No withdrawal period is recorded here for this purchase. You can still send a notice after buying; the business decides on it.'**
+  String get withdrawBeforeNone;
+
+  /// Withdrawing from a pass bought online: withdrawBeforeOpen
+  ///
+  /// In en, this message translates to:
+  /// **'If you change your mind, you can send a notice here until {date}. What you have not used is then credited.'**
+  String withdrawBeforeOpen(String date);
+
+  /// Withdrawing from a pass bought online: withdrawByHand
+  ///
+  /// In en, this message translates to:
+  /// **'Settled by the business: {note}'**
+  String withdrawByHand(String note);
+
+  /// Withdrawing from a pass bought online: withdrawConfirmDecided
+  ///
+  /// In en, this message translates to:
+  /// **'The business reads your notice and decides. Until then your pass stays as it is.'**
+  String get withdrawConfirmDecided;
+
+  /// Withdrawing from a pass bought online: withdrawConfirmEnds
+  ///
+  /// In en, this message translates to:
+  /// **'Your pass ends as soon as you send the notice.'**
+  String get withdrawConfirmEnds;
+
+  /// Withdrawing from a pass bought online: withdrawConfirmUpcoming
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One booked class that this pass pays for is cancelled.} other{{count} booked classes that this pass pays for are cancelled.}}'**
+  String withdrawConfirmUpcoming(int count);
+
+  /// Withdrawing from a pass bought online: withdrawConfirmUsed
+  ///
+  /// In en, this message translates to:
+  /// **'Classes you attended, missed or cancel too late stay used, under the business’s rules. The rest is credited.'**
+  String get withdrawConfirmUsed;
+
+  /// Withdrawing from a pass bought online: withdrawCreditOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the credit is settled by the business.'**
+  String get withdrawCreditOpen;
+
+  /// Withdrawing from a pass bought online: withdrawCredited; amount arrives formatted, number is the credit note's reference
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} credited, credit note {number}.'**
+  String withdrawCredited(String amount, String number);
+
+  /// Withdrawing from a pass bought online: withdrawDated
+  ///
+  /// In en, this message translates to:
+  /// **'One class on a fixed date: no withdrawal notice can be sent here for it.'**
+  String get withdrawDated;
+
+  /// Withdrawing from a pass bought online: withdrawDeclined
+  ///
+  /// In en, this message translates to:
+  /// **'Declined by the business: {note}'**
+  String withdrawDeclined(String note);
+
+  /// Withdrawing from a pass bought online: withdrawGivenBack
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One booked class was cancelled and given back.} other{{count} booked classes were cancelled and given back.}}'**
+  String withdrawGivenBack(int count);
+
+  /// Withdrawing from a pass bought online: withdrawKept
+  ///
+  /// In en, this message translates to:
+  /// **'The business kept the money as your credit.'**
+  String get withdrawKept;
+
+  /// Withdrawing from a pass bought online: withdrawNoPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'No withdrawal period is recorded here. The business decides on a notice you send.'**
+  String get withdrawNoPeriod;
+
+  /// Withdrawing from a pass bought online: withdrawNotSent
+  ///
+  /// In en, this message translates to:
+  /// **'Your notice could not be sent. Try again.'**
+  String get withdrawNotSent;
+
+  /// Withdrawing from a pass bought online: withdrawNothingDue
+  ///
+  /// In en, this message translates to:
+  /// **'Every class was used, so nothing is credited.'**
+  String get withdrawNothingDue;
+
+  /// Withdrawing from a pass bought online: withdrawOver
+  ///
+  /// In en, this message translates to:
+  /// **'A withdrawal notice could be sent here until {date}.'**
+  String withdrawOver(String date);
+
+  /// Withdrawing from a pass bought online: withdrawReasonCredited
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice already has a credit note. Check what is left, then mark this as settled.'**
+  String get withdrawReasonCredited;
+
+  /// Withdrawing from a pass bought online: withdrawReasonFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note could not be issued. Try again, or settle it yourself.'**
+  String get withdrawReasonFailed;
+
+  /// Withdrawing from a pass bought online: withdrawReasonMembership
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was used. Decide what to credit, issue the credit note on the invoice, then mark this as settled.'**
+  String get withdrawReasonMembership;
+
+  /// Withdrawing from a pass bought online: withdrawReceived; date and time arrive formatted, number is the invoice's reference
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal notice received on {date} at {time}: {pass}, invoice {number}.'**
+  String withdrawReceived(String date, String time, String pass, String number);
+
+  /// Withdrawing from a pass bought online: withdrawReceivedTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Notice received'**
+  String get withdrawReceivedTitle;
+
+  /// Withdrawing from a pass bought online: withdrawRefundOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the business settles the credited money.'**
+  String get withdrawRefundOpen;
+
+  /// Withdrawing from a pass bought online: withdrawRefunded
+  ///
+  /// In en, this message translates to:
+  /// **'The business marked the money as refunded.'**
+  String get withdrawRefunded;
+
+  /// Withdrawing from a pass bought online: withdrawReleased
+  ///
+  /// In en, this message translates to:
+  /// **'The unpaid place was let go.'**
+  String get withdrawReleased;
+
+  /// Withdrawing from a pass bought online: withdrawSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send notice'**
+  String get withdrawSend;
+
+  /// Withdrawing from a pass bought online: withdrawStatement
+  ///
+  /// In en, this message translates to:
+  /// **'Message: {text}'**
+  String withdrawStatement(String text);
+
+  /// Withdrawing from a pass bought online: withdrawToDecide
+  ///
+  /// In en, this message translates to:
+  /// **'Still open: the business decides on the notice.'**
+  String get withdrawToDecide;
+
+  /// Withdrawing from a pass bought online: withdrawUntil
+  ///
+  /// In en, this message translates to:
+  /// **'A withdrawal notice can be sent here until {date}.'**
+  String withdrawUntil(String date);
+
+  /// Withdrawing from a pass bought online: withdrawUsed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One class stays used.} other{{count} classes stay used.}}'**
+  String withdrawUsed(int count);
+
+  /// Withdrawing from a pass bought online: withdrawWords
+  ///
+  /// In en, this message translates to:
+  /// **'Your message (optional)'**
+  String get withdrawWords;
+
+  /// Withdrawing from a pass bought online: withdrawalAccept
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get withdrawalAccept;
+
+  /// Withdrawing from a pass bought online: withdrawalByHand
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as settled'**
+  String get withdrawalByHand;
+
+  /// Withdrawing from a pass bought online: withdrawalDecline
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get withdrawalDecline;
+
+  /// Withdrawing from a pass bought online: withdrawalNeedsIssuer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting a notice or trying its credit again is decided by somebody who issues invoices.'**
+  String get withdrawalNeedsIssuer;
+
+  /// Withdrawing from a pass bought online: withdrawalNotUpdated
+  ///
+  /// In en, this message translates to:
+  /// **'The notice could not be updated. Try again.'**
+  String get withdrawalNotUpdated;
+
+  /// Withdrawing from a pass bought online: withdrawalNote
+  ///
+  /// In en, this message translates to:
+  /// **'What the person reads'**
+  String get withdrawalNote;
+
+  /// Withdrawing from a pass bought online: withdrawalRetry
+  ///
+  /// In en, this message translates to:
+  /// **'Try the credit again'**
+  String get withdrawalRetry;
+
+  /// Withdrawing from a pass bought online: withdrawalUpdated
+  ///
+  /// In en, this message translates to:
+  /// **'Notice updated.'**
+  String get withdrawalUpdated;
+
+  /// Withdrawing from a pass bought online: withdrawalsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Notices about passes bought online. Refunds are paid outside the app; say here what became of the money.'**
+  String get withdrawalsIntro;
+
+  /// Withdrawing from a pass bought online: withdrawalsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal notices'**
+  String get withdrawalsTitle;
 
   /// Shown as a button or chip label in wizard scaffold (core).
   ///

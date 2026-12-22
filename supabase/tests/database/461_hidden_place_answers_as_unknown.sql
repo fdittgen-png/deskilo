@@ -98,7 +98,7 @@ select is(pg_temp.book(3, pg_temp.u(332), null, 10), pg_temp.book(3, (select id 
   'a seat of a room the member may not see, taken, is answered as an unknown seat');
 select is(pg_temp.book(3, pg_temp.u(332), null, 14), pg_temp.book(3, (select id from unknown_place), null, 14),
   'and so is it free');
-select ok(pg_temp.book(3, pg_temp.u(332), null, 14) like 'ERR P0001 unknown seat%', 'the answer is the unknown seat''s');
+select ok(pg_temp.book(3, pg_temp.u(332), null, 14) like 'ERR DKK41 unknown seat%', 'the answer is the unknown seat''s');
 -- a seat with a booking slot of its own: a window off the business's grid
 update public.seats set slot_minutes = 60 where id = pg_temp.u(332);
 create function pg_temp.book_off_grid(p_seat uuid) returns text language sql as $$

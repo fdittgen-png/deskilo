@@ -60,10 +60,20 @@ void main() {
       for (final f in filesWithExtension('.github/workflows', '.yml'))
         f.readAsStringSync(),
     ].join('\n');
+    // A script a workflow starts may start others: those it lists, each alone
+    // on its line, run as well. A name in a comment or a message is no start.
+    final listed = {
+      for (final m in RegExp(r'scripts/[\w/.-]+\.sh').allMatches(workflows))
+        if (File(m[0]!).existsSync())
+          for (final line in File(m[0]!).readAsLinesSync())
+            if (RegExp(r'^scripts/[\w/.-]+\.sh$').hasMatch(line)) line,
+    };
     final unrun = [
       for (final r in rows)
         for (final t in r.tests)
-          if (t.endsWith('.sh') && !workflows.contains(t))
+          if (t.endsWith('.sh') &&
+              !workflows.contains(t) &&
+              !listed.contains(t))
             'row ${r.number}: $t',
     ];
     expect(unrun, isEmpty, reason: 'a script no workflow runs proves nothing');
