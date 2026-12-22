@@ -13,7 +13,7 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/order_report.dart';
+import 'package:deskilo/features/money/domain/invoice_due_terms.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_order_payment.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
@@ -172,11 +172,11 @@ void main() {
   });
 
   test('the print says the method after the payment terms, and either alone', () {
-    expect(orderTermsWithMethod('Payable within 30 days.', 'Payment method: Card'),
+    expect(termsWithMethod('Payable within 30 days.', 'Payment method: Card'),
         'Payable within 30 days. Payment method: Card');
-    expect(orderTermsWithMethod(null, 'Payment method: Card'), 'Payment method: Card');
-    expect(orderTermsWithMethod('Payable within 30 days.', null), 'Payable within 30 days.');
-    expect(orderTermsWithMethod(' ', ''), '');
+    expect(termsWithMethod(null, 'Payment method: Card'), 'Payment method: Card');
+    expect(termsWithMethod('Payable within 30 days.', null), 'Payable within 30 days.');
+    expect(termsWithMethod(' ', ''), '');
   });
 
   testWidgets('the customer editor chooses the usual method while sales orders are on', (tester) async {

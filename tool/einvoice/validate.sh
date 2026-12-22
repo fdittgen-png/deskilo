@@ -141,6 +141,14 @@ kosit en16931-cii-gross.xml "KoSIT 1.6.3, EN 16931 1.3.16 (a price entered gross
 kosit xrechnung.xml "KoSIT 1.6.3, XRechnung 3.0.2" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit peppol-bis.xml "KoSIT 1.6.3, Peppol BIS 3.0.21" -s "$work/bis/scenarios.xml" -r "$work/bis"
 kosit cius-ro.xml "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16" -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"
+# The payment means code of each agreed method (48 card, 10 cash, 68 online wallet), in every profile that states one.
+for paid in card cash wallet; do
+  kosit "en16931-ubl-$paid.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (paid by $paid)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "en16931-cii-$paid.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (paid by $paid)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "xrechnung-$paid.xml" "KoSIT 1.6.3, XRechnung 3.0.2 (paid by $paid)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "peppol-bis-$paid.xml" "KoSIT 1.6.3, Peppol BIS 3.0.21 (paid by $paid)" -s "$work/bis/scenarios.xml" -r "$work/bis"
+  kosit "cius-ro-$paid.xml" "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16 (paid by $paid)" -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"
+done
 
 # Mustang prints its verdict as XML on stdout; the LAST summary is the
 # document's (PDF part, XML part, then the whole).

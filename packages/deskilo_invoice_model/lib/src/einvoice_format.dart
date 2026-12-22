@@ -45,6 +45,9 @@ enum UblProfile {
 
   /// Whether BT-34 and BT-49 (the electronic addresses) are mandatory.
   bool get needsEndpoints => this == peppolBis || this == xrechnung;
+
+  /// Whether a card payment (BT-81 code 48) must name the card (BG-18): XRechnung's BR-DE-24-a refuses it without.
+  bool get asksCardDetails => this == xrechnung;
 }
 
 /// #2358 — one syntax a document can leave in. The channel decides it,
