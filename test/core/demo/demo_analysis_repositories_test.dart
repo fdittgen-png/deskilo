@@ -113,7 +113,7 @@ Invoice _invoice(
   voidedAt: voidedAt,
   kind: kind,
   dueOn: dueOn,
-  replacesInvoiceId: replaces,
+  creditOfInvoiceId: replaces,
   settledByInvoiceId: settledBy,
   vatTotals: [
     if (net != null)

@@ -7007,12 +7007,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerConsumer => 'Privatperson';
 
   @override
-  String get billingCustomerCountry => 'Ländercode';
-
-  @override
-  String get billingCustomerCountryHint => 'Zwei Buchstaben, zum Beispiel DE';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Verwenden Sie zwei Buchstaben, zum Beispiel DE.';
 
@@ -8222,7 +8216,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
 
   @override
+  String get bookRolePurchasesGoods => 'Wareneinkauf zum Weiterverkauf';
+
+  @override
   String get bookRoleRevenue => 'Erlöse';
+
+  @override
+  String get bookRoleRevenueGoods => 'Warenverkauf';
 
   @override
   String get bookRoleStock => 'Vorräte (Handelswaren)';
@@ -39308,6 +39308,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
+
+  @override
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
@@ -39361,6 +39365,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalRetentionHold =>
       'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
+
+  @override
+  String get refusalRosterNothingOpen => 'Für diesen Platz ist nichts offen.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.';
 
   @override
   String get refusalServiceCategory =>
@@ -42554,6 +42569,104 @@ class AppLocalizationsDe extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'Ab $from, ohne Enddatum';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Diese Stunde kann noch nicht berechnet werden. Es fehlt: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Diese Stunde berechnen';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: Rechnung $number ausgestellt, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Keine Karte · $price offen';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offen',
+      one: '$count offen',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Nicht bezahlt · $price offen';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Berechnet · Rechnung $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Berechnet · Rechnung $number, gutgeschrieben';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Mitgliedschaft';
+
+  @override
+  String get rosterPaidOnline => 'Wird gerade online bezahlt';
+
+  @override
+  String get rosterPaidOther => 'Bezahlt';
+
+  @override
+  String get rosterPaidPass => 'Karte';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Karte · noch $count',
+      one: 'Karte · noch $count',
+      zero: 'Karte · aufgebraucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Probestunde';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Karte an $person verkauft. Sobald die Rechnung bezahlt ist, wählen Sie „Karte verwenden“, um diese Stunde zu bezahlen.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: Die Karte hat diese Stunde bezahlt.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Bezahlung von $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount inkl. MwSt.';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.';
+
+  @override
+  String get rosterUsePass => 'Karte verwenden';
 
   @override
   String get saftContactIntro =>
@@ -49553,12 +49666,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutViewWeek => 'Eine Woche zeigen';
 
   @override
-  String get siteCity => 'Ort';
-
-  @override
-  String get siteCountry => 'Land (Code)';
-
-  @override
   String get siteDelete => 'Diesen Standort löschen';
 
   @override
@@ -49575,7 +49682,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteName => 'Name des Standorts';
 
   @override
-  String get sitePostalCode => 'Postleitzahl';
+  String get siteNameMissing => 'Ein Standort braucht einen Namen.';
 
   @override
   String get siteRegistrationHint =>
@@ -49586,9 +49693,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get siteStreet => 'Straße';
-
-  @override
-  String get siteVatId => 'USt-IdNr. (diese Einheit)';
 
   @override
   String get sitesAdd => 'Standort hinzufügen';
@@ -53534,7 +53638,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Wählen Sie das Land des Lieferanten.';
+      'Wählen Sie das Land des Unternehmens.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53545,10 +53649,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierLookupEnterManually => 'Manuell eingeben';
 
   @override
-  String get supplierLookupFind => 'Firmendaten suchen';
-
-  @override
-  String get supplierLookupIdentifier => 'USt-IdNr.';
+  String get supplierLookupFind => 'Mit der USt-IdNr. suchen';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53564,7 +53665,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
+      'Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53573,10 +53674,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Oder tragen Sie die Angaben unten selbst ein.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53594,7 +53691,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.';
+      'Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.';
 
   @override
   String get supplierLookupRetry => 'Erneut versuchen';
@@ -53807,13 +53904,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersEmpty => 'Noch kein Lieferant.';
 
   @override
-  String get suppliersFieldCity => 'Ort';
-
-  @override
   String get suppliersFieldContact => 'Kontakt';
-
-  @override
-  String get suppliersFieldCountry => 'Land (2 Buchstaben)';
 
   @override
   String get suppliersFieldGroup => 'Das ist eine Umsatzsteuer-Gruppennummer';
@@ -53827,15 +53918,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leer lassen für die nächste freie Nummer.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postleitzahl';
-
-  @override
-  String get suppliersFieldTaxId => 'Steuernummer';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'USt-IdNr. mit Länderpräfix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53908,9 +53990,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Nach Name, Nummer oder Steuer-ID suchen';
-
-  @override
-  String get suppliersSectionCompany => 'Unternehmen';
 
   @override
   String get suppliersSectionTax => 'Steuer';

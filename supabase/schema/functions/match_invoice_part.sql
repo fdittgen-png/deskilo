@@ -31,20 +31,17 @@ begin
   -- written off) accepts more; #3671 an invoice a waiting part already
   -- covers takes nothing more, not even an intended overpayment.
   case public.invoice_match_blocker(p_invoice_id)
-    when 'unknown' then raise exception 'unknown invoice' using errcode = 'P0001';
+    when 'unknown' then raise exception 'unknown invoice' using errcode = 'DKB02';
     when 'voided' then raise exception 'invoice is voided' using errcode = 'DKI03';
-    when 'settled' then raise exception 'invoice is settled' using errcode = 'P0001';
+    when 'settled' then raise exception 'invoice is settled' using errcode = 'DKI04';
     when 'matched' then raise exception 'invoice already matched' using errcode = 'DKI06';
-    when 'nothing_due' then raise exception 'nothing is due on this invoice' using errcode = 'P0001';
+    when 'nothing_due' then raise exception 'nothing is due on this invoice' using errcode = 'DKI06';
     else null;
   end case;
-  if v_existing.invoice_id is not null then
-    v_additional := true;
-    -- #3671: what is still due also leaves out the parts awaiting approval.
-    v_due := public.invoice_still_due_cents(p_invoice_id);
-  else
-    v_due := v_invoice.total_cents;
-  end if;
+  v_additional := v_existing.invoice_id is not null;
+  -- One amount due for the first payment and for every further one: less the credit notes, the payments and the parts
+  -- that await their approval.
+  v_due := public.invoice_still_due_cents(p_invoice_id);
   -- #3556 — who matches was decided by the caller: match_invoice checks
   -- the permission of the person; a claim's settlement names the payer.
 
@@ -57,7 +54,7 @@ begin
       and member_id = v_invoice.member_id
       and kind = 'credit' and category in ('payment', 'adjustment')
     for update;
-  if v_payment.id is null then raise exception 'unknown payment' using errcode = 'P0001'; end if;
+  if v_payment.id is null then raise exception 'unknown payment' using errcode = 'DKB02'; end if;
   -- A credit already BAKED into an issued invoice (negative line at
   -- derivation) was spent there — it cannot settle a second document.
   if exists (
@@ -66,7 +63,7 @@ begin
       and i.period = v_payment.period
       and i.voided_at is null
       and i.issued_at > v_payment.created_at) then
-    raise exception 'credit already deducted on an issued invoice' using errcode = 'P0001';
+    raise exception 'credit already deducted on an issued invoice' using errcode = 'DKB02';
   end if;
   -- #3671: a payment may settle several invoices, each its own part; what
   -- is left of it is its amount less the parts already taken. Without an
@@ -75,30 +72,38 @@ begin
   if v_left <= 0 or exists (select 1 from public.invoice_match_payments
                              where payment_ledger_id = p_payment_ledger_id
                                and invoice_id = p_invoice_id) then
-    raise exception 'payment already matched' using errcode = 'P0001';
+    raise exception 'payment already matched' using errcode = 'DKI06';
   end if;
   if p_amount_cents is not null and (p_amount_cents <= 0 or p_amount_cents > v_left) then
-    raise exception 'the amount is more than what is left of the payment' using errcode = 'P0001';
+    raise exception 'the amount is more than what is left of the payment' using errcode = 'DKB02';
   end if;
   v_paid := coalesce(p_amount_cents, v_left);
 
   if p_resolution not in
       ('exact','over_forced','over_credit_note','under_accepted') then
-    raise exception 'unknown resolution' using errcode = 'P0001';
+    raise exception 'unknown resolution' using errcode = 'DKB02';
+  end if;
+  -- An app of the last release leaves the credit notes out of what it shows as due: the payment that settles a credited
+  -- invoice looks to it like a part. It is recorded as what it is. Without a credit note the word sent stays refused.
+  if p_resolution = 'under_accepted' and v_paid = v_due and exists (
+       select 1 from public.invoices c
+        where c.workspace_id = v_invoice.workspace_id and c.credit_of_invoice_id = p_invoice_id
+          and c.voided_at is null) then
+    p_resolution := 'exact';
   end if;
   -- All amount rules compare against what is STILL DUE (#506).
   if p_resolution = 'exact' and v_paid <> v_due then
-    raise exception 'amount does not match the invoice' using errcode = 'P0001';
+    raise exception 'amount does not match the invoice' using errcode = 'DK409';
   end if;
   if p_resolution in ('over_forced','over_credit_note')
      and v_paid <= v_due then
-    raise exception 'amount does not exceed the invoice' using errcode = 'P0001';
+    raise exception 'amount does not exceed the invoice' using errcode = 'DK409';
   end if;
   if p_resolution = 'under_accepted' and v_paid >= v_due then
-    raise exception 'amount is not below the invoice' using errcode = 'P0001';
+    raise exception 'amount is not below the invoice' using errcode = 'DK409';
   end if;
   if p_resolution in ('over_forced','under_accepted') and v_note = '' then
-    raise exception 'a note is required' using errcode = 'P0001';
+    raise exception 'a note is required' using errcode = 'DKB02';
   end if;
 
   select coalesce(display_name, '') into v_actor_name

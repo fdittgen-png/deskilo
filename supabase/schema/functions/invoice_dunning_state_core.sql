@@ -17,6 +17,7 @@ declare
   v_today date;
   v_credits int;
   v_foreign int;
+  v_refunded int;
   v_confirmed int := 0;
   v_pending int := 0;
   v_written_off boolean := false;
@@ -28,7 +29,7 @@ declare
   v_phase text;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
-  if v_inv.id is null then raise exception 'unknown invoice'; end if;
+  if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKN04'; end if;
   select * into v_mat from public.invoice_maturities where invoice_id = p_invoice_id;
   select * into v_match from public.invoice_matches where invoice_id = p_invoice_id;
   select coalesce(w.dunning_rules, '{}'::jsonb), coalesce(nullif(w.timezone, ''), 'UTC')
@@ -38,10 +39,15 @@ begin
   v_today := (p_at at time zone v_tz)::date;
 
   select coalesce(sum(-c.total_cents) filter (where c.currency = v_inv.currency), 0)::int,
-         count(*) filter (where c.currency <> v_inv.currency)::int
-    into v_credits, v_foreign
+         count(*) filter (where c.currency <> v_inv.currency)::int,
+         -- what was paid back on a credit note no longer lowers the invoice
+         coalesce(sum(abs(m.paid_cents)) filter (where c.currency = v_inv.currency), 0)::int
+    into v_credits, v_foreign, v_refunded
     from public.invoices c
-   where c.replaces_invoice_id = v_inv.id and c.total_cents < 0 and c.voided_at is null;
+    left join public.invoice_matches m
+           on m.invoice_id = c.id and m.resolution = 'refunded' and m.status = 'confirmed'
+   where c.workspace_id = v_inv.workspace_id and c.credit_of_invoice_id = v_inv.id
+     and c.total_cents < 0 and c.voided_at is null and c.settled_by_invoice_id is null;
 
   if v_match.id is not null then
     if v_match.status = 'confirmed' then
@@ -53,9 +59,10 @@ begin
   end if;
   v_collectible := case
     when v_inv.voided_at is not null or v_inv.settled_by_invoice_id is not null or v_written_off then 0
+    -- settled, nothing is due; the rest is asked for again once a credit note that lowered it is cancelled
     when v_match.resolution in ('exact', 'over_forced', 'over_credit_note', 'refunded')
-         and v_match.status = 'confirmed' then 0
-    else greatest(v_inv.total_cents - v_confirmed - v_credits, 0) end;
+         and v_match.status = 'confirmed' then public.invoice_still_due_cents(p_invoice_id)
+    else greatest(v_inv.total_cents - v_confirmed - v_credits + v_refunded, 0) end;
 
   select count(*), max(sent_at) into v_count, v_last
     from public.invoice_reminders r where r.invoice_id = p_invoice_id;

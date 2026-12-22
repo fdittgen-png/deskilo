@@ -107,7 +107,7 @@ select is((select invoice_id from public.invoice_match_payments where payment_le
 
 -- stale candidate: the cached list still offers p1 for invoice B
 select throws_ok(format($$ select public.match_invoice(%L, %L, 'exact', '') $$, pg_temp.g('ib'), pg_temp.g('p1')),
-  'P0001', 'payment already matched', 'a payment consumed by another match is refused for a second invoice');
+  'DKI06', 'payment already matched', 'a payment consumed by another match is refused for a second invoice');
 select is(pg_temp.state(), '1/1/1', 'the refusal changed no match, no junction row and no event');
 select is((select invoice_id from public.invoice_match_payments where payment_ledger_id = pg_temp.g('p1')),
           pg_temp.g('ia'), 'the payment is still consumed by A only');
@@ -121,7 +121,7 @@ select lives_ok(format($$ select public.match_invoice(%L, %L, 'under_accepted', 
 select is((select paid_cents from public.invoice_matches where invoice_id = pg_temp.g('ic')), 2000,
   'C reads back 2000 paid');
 select throws_ok(format($$ select public.match_invoice(%L, %L, 'exact', '') $$, pg_temp.g('ic'), pg_temp.g('p4')),
-  'P0001', 'amount does not match the invoice', 'a 5000 payment is not exact against the 3000 that remains');
+  'DK409', 'amount does not match the invoice', 'a 5000 payment is not exact against the 3000 that remains');
 select is((select paid_cents from public.invoice_matches where invoice_id = pg_temp.g('ic')), 2000,
   'the remainder read back is unchanged after the refusal');
 select ok(not exists (select 1 from public.invoice_match_payments where payment_ledger_id = pg_temp.g('p4')),
@@ -131,7 +131,7 @@ select lives_ok(format($$ select public.match_invoice(%L, %L, 'exact', '') $$, p
 
 -- isolation: another workspace's payment, and callers without permission
 select throws_ok(format($$ select public.match_invoice(%L, %L, 'exact', '') $$, pg_temp.g('ib'), pg_temp.g('px')),
-  'P0001', 'unknown payment', 'a payment of another workspace is unknown to this workspace');
+  'DKB02', 'unknown payment', 'a payment of another workspace is unknown to this workspace');
 select pg_temp.act_as('up');
 select throws_ok(format($$ select public.match_invoice(%L, %L, 'exact', '') $$, pg_temp.g('ib'), pg_temp.g('p4')),
   'P0001', 'admins may not issue invoices here', 'a plain member may not match');

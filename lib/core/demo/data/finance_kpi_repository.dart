@@ -158,6 +158,8 @@ class DemoRecordedPaymentsRepository implements RecordedPaymentsRepository {
       final day = _day(WorkspaceTime.wall(m.matchedAt));
       if (day.isBefore(first) || day.isAfter(last)) continue;
       final entry = ledger[paymentId];
+      // An account credit is money that was recorded when it came in.
+      if (entry?.category == LedgerCategory.adjustment) continue;
       rows.add(
         RecordedPayment(
           // One row per invoice and payment, as the junction row's id.

@@ -75,37 +75,13 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identificador fiscal",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "NIF-IVA con prefijo de país.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
-  },
   "suppliersFieldGroup": "Es un identificador de grupo de IVA",
   "@suppliersFieldGroup": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Código postal",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCity": "Ciudad",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "País (2 letras)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldContact": "Contacto",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
-  },
-  "suppliersSectionCompany": "Empresa",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersSectionTax": "Impuestos",
   "@suppliersSectionTax": {

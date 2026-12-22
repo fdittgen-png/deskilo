@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Ort",
   "billingCustomerCompany": "Firma",
   "billingCustomerConsumer": "Privatperson",
-  "billingCustomerCountry": "Ländercode",
-  "billingCustomerCountryHint": "Zwei Buchstaben, zum Beispiel DE",
   "billingCustomerCountryInvalid": "Verwenden Sie zwei Buchstaben, zum Beispiel DE.",
   "billingCustomerCourtesy": "Anrede",
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
@@ -4223,7 +4221,9 @@
   "bookRoleFixedAssets": "Anlagevermögen (Ausstattung)",
   "bookRoleMappedUnreadable": "Einem Konto zugeordnet, das diese Version der App nicht lesen kann.",
   "bookRolePrepayments": "Aktive Rechnungsabgrenzung",
+  "bookRolePurchasesGoods": "Wareneinkauf zum Weiterverkauf",
   "bookRoleRevenue": "Erlöse",
+  "bookRoleRevenueGoods": "Warenverkauf",
   "bookRoleStock": "Vorräte (Handelswaren)",
   "bookRoleSuppliers": "Lieferanten",
   "bookRoleVatInput": "Vorsteuer",
@@ -21555,6 +21555,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Lager öffnen",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -21583,6 +21587,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Für diesen Platz ist nichts offen.",
+  "refusalRosterPlaceSettled": "Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.",
+  "refusalRosterPurchaseRunning": "Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.",
   "refusalServiceCategory": "Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24027,6 +24034,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCharge": "Diese Stunde berechnen",
+  "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
+  "rosterOpenNoPass": "Keine Karte · {price} offen",
+  "rosterOpenTotal": "{count, plural, one{{count} offen} other{{count} offen}} · {amount}",
+  "rosterOpenUnpaid": "Nicht bezahlt · {price} offen",
+  "rosterPaidInvoice": "Berechnet · Rechnung {number}",
+  "rosterPaidInvoiceCredited": "Berechnet · Rechnung {number}, gutgeschrieben",
+  "rosterPaidMembership": "Mitgliedschaft",
+  "rosterPaidOnline": "Wird gerade online bezahlt",
+  "rosterPaidOther": "Bezahlt",
+  "rosterPaidPass": "Karte",
+  "rosterPaidPassLeft": "{count, plural, =0{Karte · aufgebraucht} one{Karte · noch {count}} other{Karte · noch {count}}}",
+  "rosterPaidTrial": "Probestunde",
+  "rosterPassSoldPays": "Karte an {person} verkauft. Sobald die Rechnung bezahlt ist, wählen Sie „Karte verwenden“, um diese Stunde zu bezahlen.",
+  "rosterPassUsed": "{person}: Die Karte hat diese Stunde bezahlt.",
+  "rosterPaymentActions": "Bezahlung von {person}",
+  "rosterPriceVat": "{amount} inkl. MwSt.",
+  "rosterSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Stunde bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
+  "rosterUsePass": "Karte verwenden",
   "saftContactIntro": "Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.",
   "saftContactTitle": "Ansprechperson für diese Datei",
   "saftDocumentsOnly": "Nur Belege",
@@ -27243,14 +27270,6 @@
   "shortcutViewDay": "Einen Tag zeigen",
   "shortcutViewMonth": "Einen Monat zeigen",
   "shortcutViewWeek": "Eine Woche zeigen",
-  "siteCity": "Ort",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
-  "siteCountry": "Land (Code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Diesen Standort löschen",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27271,9 +27290,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Postleitzahl",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Ein Standort braucht einen Namen.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Nur wenn der Standort eine eigene juristische Person ist — das ist meist ein eigener Arbeitsbereich. Leer: die Nummern des Arbeitsbereichs gelten.",
   "@siteRegistrationHint": {
@@ -27286,10 +27305,6 @@
   "siteStreet": "Straße",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "USt-IdNr. (diese Einheit)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Standort hinzufügen",
   "@sitesAdd": {
@@ -29740,7 +29755,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Wählen Sie das Land des Lieferanten.",
+  "supplierLookupCountryMissing": "Wählen Sie das Land des Unternehmens.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29757,12 +29772,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Firmendaten suchen",
+  "supplierLookupFind": "Mit der USt-IdNr. suchen",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "USt-IdNr.",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Mit oder ohne Länderpräfix; Leerzeichen, Punkte und Bindestriche werden ignoriert.",
@@ -29777,7 +29788,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Lieferanten ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
+  "supplierLookupIntro": "Geben Sie die USt-IdNr. des Unternehmens ein. Das Register antwortet mit dem, was es hat; Sie prüfen alles vor dem Speichern.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29787,10 +29798,6 @@
   },
   "supplierLookupMalformed": "Die Antwort des Registers konnte nicht gelesen werden. Versuchen Sie es erneut oder fahren Sie manuell fort.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Oder tragen Sie die Angaben unten selbst ein.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Das Register kennt diese USt-IdNr. nicht. Prüfen Sie Nummer und Land oder fahren Sie manuell fort.",
@@ -29809,7 +29816,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie verwalten hier keine Lieferanten, oder die USt-Prüfung ist ausgeschaltet.",
+  "supplierLookupRefused": "Die Suche wurde abgelehnt: Sie dürfen sie hier nicht nutzen, oder die USt-Prüfung ist ausgeschaltet.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -30002,16 +30009,8 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ort",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Kontakt",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Land (2 Buchstaben)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "Das ist eine Umsatzsteuer-Gruppennummer",
@@ -30029,18 +30028,6 @@
   "suppliersFieldNumberHelp": "Leer lassen für die nächste freie Nummer.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Postleitzahl",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Steuernummer",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -30145,10 +30132,6 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
-  "suppliersSectionCompany": "Unternehmen",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Steuer",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"

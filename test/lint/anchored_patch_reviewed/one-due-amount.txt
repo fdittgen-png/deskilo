@@ -1,0 +1,23 @@
+# restates match_invoice_part (0797, patched by 0861 and 0901) and settle_credit_invoice (0436, patched by 0742) from their
+# snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those patches (a waiting
+# part that covers the invoice, the workspace's day, the allocation mode, the refusal codes); against them the change is the
+# amount due of a first payment and what a payout pays back, both from their one function, and codes on the refusals that
+# had the general one. pgTAP 960 runs both; 199, 388, 389, 398, 858 and 943 run what the earlier patches brought.
+match_invoice_part@1299
+settle_credit_invoice@1299
+# restates customer_statement_items (1202) and member_account (0103, patched by 0131 and 0901) from their snapshots, which
+# carry those patches (who may read a member's finances, explicit credits); against them the change is what a settled
+# invoice and a credit note paid back in part keep, and codes on the two refusals. pgTAP 960 reads both; 388, 389, 398, 413,
+# 528 and 771 read what was there before.
+customer_statement_items@1299
+member_account@1299
+# restates apply_validated_decision_0181 (0181, patched by 0198, 0206, 0766, 0782 and 0822) from its snapshot, which carries
+# those patches (one right of a role at a time, the dated terms, a member who comes back as a new one, the number an approved
+# invoice gets); against it the change is an approved payout that never pays more than was approved. pgTAP 960 runs it; 82,
+# 425, 438 and 478 run the statuses, the terms, the return and the invoice number. No test approves a change of a role's
+# rights; those lines are the snapshot's.
+apply_validated_decision_0181@1299
+# restates mcp_execute_v1 (1273) and mcp_outcome_of (1141) from their snapshots; against them the change is three refusal
+# codes answered with their reason (2 lines and 1 line). pgTAP 76 reads both; 78, 82, 171, 406, 409 and 954 keep their answers.
+mcp_execute_v1@1299
+mcp_outcome_of@1299

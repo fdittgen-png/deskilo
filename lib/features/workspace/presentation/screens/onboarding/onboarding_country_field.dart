@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/country/country_catalog.dart';
-import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/ui/country_field.dart';
 
 /// The country of the business being created. The wizard keeps the chosen
@@ -50,7 +49,6 @@ class _OnboardingCountryFieldState extends State<OnboardingCountryField> {
   Widget build(BuildContext context) => CountryField(
         controller: _country,
         textKey: const ValueKey('onboarding-workspace-country-label'),
-        label: context.l10n.workspaceCountryLabel,
         onPicked: widget.onChanged,
       );
 }

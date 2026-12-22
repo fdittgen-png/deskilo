@@ -258,13 +258,12 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     return latest?.memberName ?? '';
   }
 
-  /// What the credit notes give back to each invoice they replace.
+  /// What the credit notes give back to each invoice they credit.
   static Map<String, int> _creditsOf(List<Invoice> standing) {
     final credits = <String, int>{};
     for (final c in standing) {
-      if (c.totalCents < 0 && c.replacesInvoiceId != null) {
-        credits[c.replacesInvoiceId!] =
-            (credits[c.replacesInvoiceId!] ?? 0) - c.totalCents;
+      if (c.creditOfInvoiceId case final credited? when c.totalCents < 0) {
+        credits[credited] = (credits[credited] ?? 0) - c.totalCents;
       }
     }
     return credits;

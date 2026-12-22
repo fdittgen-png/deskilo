@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Ville",
   "billingCustomerCompany": "Société",
   "billingCustomerConsumer": "Particulier",
-  "billingCustomerCountry": "Code pays",
-  "billingCustomerCountryHint": "Deux lettres, par exemple FR",
   "billingCustomerCountryInvalid": "Utilisez deux lettres, par exemple FR.",
   "billingCustomerCourtesy": "Civilité",
   "billingCustomerEditTitle": "Modifier le client facturé",
@@ -4223,7 +4221,9 @@
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleMappedUnreadable": "Associé à un compte que cette version de l'application ne peut pas lire.",
   "bookRolePrepayments": "Charges constatées d'avance",
+  "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleRevenue": "Produits",
+  "bookRoleRevenueGoods": "Ventes de marchandises",
   "bookRoleStock": "Stocks (marchandises)",
   "bookRoleSuppliers": "Fournisseurs",
   "bookRoleVatInput": "TVA déductible",
@@ -16329,7 +16329,7 @@
   "masterDataSuppliersDesc": "Ceux à qui vous achetez",
   "masterDataTills": "Caisses",
   "masterDataTillsDesc": "Les caisses du comptoir et la disposition de leurs touches",
-  "masterDataUnknownCode": "Ce n'est pas une entrée valide. Choisissez-en une dans la liste.",
+  "masterDataUnknownCode": "Entrée non valide. Choisissez-en une dans la liste.",
   "masterDataUnlisted": "Ce n'est pas dans la liste : choisissez-en un",
   "@masterDataUnlisted": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
@@ -21555,6 +21555,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Rien n'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Ouvrir le stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -21583,6 +21587,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
+  "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
+  "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
   "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -24027,6 +24034,26 @@
       }
     }
   },
+  "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
+  "rosterCharge": "Facturer cette séance",
+  "rosterCharged": "{person} : facture {number} émise, {amount}.",
+  "rosterOpenNoPass": "Sans carte · {price} à régler",
+  "rosterOpenTotal": "{count, plural, one{{count} à régler} other{{count} à régler}} · {amount}",
+  "rosterOpenUnpaid": "Non réglé · {price} à régler",
+  "rosterPaidInvoice": "Facturé · facture {number}",
+  "rosterPaidInvoiceCredited": "Facturé · facture {number}, avoir émis",
+  "rosterPaidMembership": "Abonnement",
+  "rosterPaidOnline": "Paiement en ligne en cours",
+  "rosterPaidOther": "Réglé",
+  "rosterPaidPass": "Carte",
+  "rosterPaidPassLeft": "{count, plural, =0{Carte · plus aucune séance} one{Carte · {count} restante} other{Carte · {count} restantes}}",
+  "rosterPaidTrial": "Séance d'essai",
+  "rosterPassSoldPays": "Carte vendue à {person}. Une fois sa facture réglée, choisissez « Utiliser une carte » pour régler cette séance.",
+  "rosterPassUsed": "{person} : la carte a réglé cette séance.",
+  "rosterPaymentActions": "Règlement de {person}",
+  "rosterPriceVat": "{amount} TTC",
+  "rosterSettleLost": "La réponse n'est pas arrivée : on ne sait pas si cette séance est réglée. Vous pouvez réessayer, rien n'est facturé deux fois.",
+  "rosterUsePass": "Utiliser une carte",
   "saftContactIntro": "Le fichier de l’administration nomme une personne de contact, et celui du Luxembourg aussi un téléphone. Elle n’est écrite que dans ce fichier.",
   "saftContactTitle": "Contact pour ce fichier",
   "saftDocumentsOnly": "Documents seuls",
@@ -27243,14 +27270,6 @@
   "shortcutViewDay": "Afficher un jour",
   "shortcutViewMonth": "Afficher un mois",
   "shortcutViewWeek": "Afficher une semaine",
-  "siteCity": "Ville",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
-  "siteCountry": "Pays (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Supprimer ce site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -27271,9 +27290,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Code postal",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "Un site a besoin d'un nom.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Seulement si le site est une entité juridique distincte — c'est en général un espace séparé. Vide : les numéros de l'espace s'appliquent.",
   "@siteRegistrationHint": {
@@ -27286,10 +27305,6 @@
   "siteStreet": "Rue",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "Numéro de TVA (cette entité)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Ajouter un site",
   "@sitesAdd": {
@@ -29740,7 +29755,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choisissez le pays du fournisseur.",
+  "supplierLookupCountryMissing": "Choisissez le pays de l'entreprise.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -29757,12 +29772,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Rechercher la société",
+  "supplierLookupFind": "Rechercher par numéro de TVA",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "Numéro de TVA",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "Avec ou sans préfixe pays ; les espaces, points et tirets sont ignorés.",
@@ -29777,7 +29788,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
+  "supplierLookupIntro": "Saisissez le numéro de TVA de l'entreprise. Le registre répond avec ce qu'il détient ; vous vérifiez tout avant d'enregistrer.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -29787,10 +29798,6 @@
   },
   "supplierLookupMalformed": "La réponse du registre n'a pas pu être lue. Réessayez, ou continuez manuellement.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Ou saisissez les informations ci-dessous.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "Le registre ne connaît pas ce numéro de TVA. Vérifiez le numéro et le pays, ou continuez manuellement.",
@@ -29809,7 +29816,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.",
+  "supplierLookupRefused": "La recherche a été refusée : vous ne pouvez pas l'utiliser ici, ou la vérification de TVA est désactivée.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -30002,16 +30009,8 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "Ville",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Pays (2 lettres)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "C’est un identifiant de groupe TVA",
@@ -30029,18 +30028,6 @@
   "suppliersFieldNumberHelp": "Laissez vide pour le prochain numéro libre.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Code postal",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Identifiant fiscal",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En attente : {amount}",
   "@suppliersHeld": {
@@ -30145,10 +30132,6 @@
   },
   "suppliersSavedOpen": "Ouvrir",
   "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
-  "suppliersSectionCompany": "Entreprise",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionTax": "Fiscalité",
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"

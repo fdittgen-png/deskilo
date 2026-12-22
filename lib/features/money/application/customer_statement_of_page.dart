@@ -12,25 +12,36 @@ import 'receivables.dart';
 
 export '../domain/customer_statement.dart';
 
+/// What the statement keeps of a document, a credit note's below zero, and
+/// whether its own credit notes cover it.
+typedef StatementLeft = ({int cents, bool credited});
+
 /// [customerId]'s statement as of [asOf], from the page's [receivables] and
 /// the [unassigned] payments of that customer, which the ledger keeps in
-/// [ledgerCurrency]. One statement per currency, by code.
+/// [ledgerCurrency]. One statement per currency, by code. [left] says, by
+/// document, what the statement keeps of it where that is not what is still to
+/// be collected: a settled invoice keeps what its credit notes cover.
 CustomerStatement customerStatementOfPage({
   required String customerId,
   required DateTime asOf,
   required Iterable<Receivable> receivables,
   required Iterable<PaymentLeft> unassigned,
   required String ledgerCurrency,
+  Map<String, StatementLeft> left = const {},
 }) {
   final lines = <String, List<StatementLine>>{};
   for (final r in receivables) {
-    if (r.customerId != customerId || r.openMinor == 0) continue;
+    final kept = left[r.invoiceId];
+    final openMinor = kept?.cents.abs() ?? r.openMinor;
+    if (r.customerId != customerId || openMinor == 0) continue;
     final state = switch (r.stage) {
-      ReceivableStage.refundOwed => StatementLineState.creditNote,
+      ReceivableStage.refundOwed ||
+      ReceivableStage.refunded => StatementLineState.creditNote,
       ReceivableStage.open when r.awaitingSecondApproval =>
         StatementLineState.awaitingApproval,
       ReceivableStage.open => StatementLineState.open,
-      ReceivableStage.partlyPaid => StatementLineState.partlyPaid,
+      ReceivableStage.partlyPaid ||
+      ReceivableStage.paid => StatementLineState.partlyPaid,
       _ => null,
     };
     if (state == null) continue;
@@ -40,9 +51,10 @@ CustomerStatement customerStatementOfPage({
         number: r.number,
         totalCents: r.totalMinor,
         stillDueCents: state == StatementLineState.creditNote
-            ? -r.openMinor
-            : r.openMinor,
+            ? -openMinor
+            : openMinor,
         state: state,
+        credited: kept?.credited ?? false,
         issuedAt: r.issuedOn,
         dueOn: r.dueOn,
       ),

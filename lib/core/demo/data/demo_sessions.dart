@@ -102,7 +102,9 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
     final seed = demoSessionRosters(clock());
-    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder);
+    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
+      payments: demoRosterPayments(), tellsMoney: () => ref.read(myPermissionsProvider).any(
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices));
   }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(
@@ -339,7 +341,10 @@ Future<List<RoomClass>> _demoRoomClasses(
 ];
 
 class DemoSessionBooking implements SessionBookingPort {
-  DemoSessionBooking(DateTime Function() now) : _now = now {
+  /// The classes on the clock [now]; [priceOf] is what a service offered as a class costs now, in minor units (0 for any
+  /// other service, and without it).
+  DemoSessionBooking(DateTime Function() now, {int Function(String serviceId)? priceOf})
+    : _now = now, _priceOf = priceOf ?? ((_) => 0) {
     // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
     // would draw a 09:00 class at 18:00 and an 18:00 one at 03:00
     final day = demoDateOf(_now());
@@ -406,6 +411,7 @@ class DemoSessionBooking implements SessionBookingPort {
   }
 
   final DateTime Function() _now;
+  final int Function(String serviceId) _priceOf;
   final DemoTable<BookableSession> _sessions = DemoTable((s) => s.id);
   final DemoTable<({MySessionBooking booking, String memberId})> _bookings =
       DemoTable((b) => b.booking.id);
@@ -438,13 +444,27 @@ class DemoSessionBooking implements SessionBookingPort {
         practitionerId: at.practitionerId,
         serviceId: 'demo-service-${name.toLowerCase().replaceAll(' ', '-')}',
         level: level,
+        priced: _priceOf('demo-service-${name.toLowerCase().replaceAll(' ', '-')}') > 0,
       ),
     );
   }
 
-  BookableSession _of(String sessionId) =>
-      _sessions.byId(sessionId) ??
-      (throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire));
+  /// [s] as the server prices a class (session_prices_follow): still to come and with nobody booked or waiting, it costs
+  /// what its service costs now; any other keeps what it was made or booked at. A course and an appointment never follow.
+  BookableSession _following(BookableSession s) {
+    final open = s.taken == 0 && s.waiting == 0 && s.startsAt.isAfter(_now());
+    if (!open || s.appointment || s.courseSeriesId != null) return s;
+    final priced = _priceOf(s.serviceId) > 0;
+    if (priced == s.priced) return s;
+    final now = s.withPlaces(taken: s.taken, waiting: s.waiting, priced: priced);
+    put(now);
+    return now;
+  }
+
+  BookableSession _of(String sessionId) => switch (_sessions.byId(sessionId)) {
+    final s? => _following(s),
+    null => throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire),
+  };
 
   /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
   void put(BookableSession s) => _sessions.upsert(s);
@@ -556,7 +576,7 @@ class DemoSessionBooking implements SessionBookingPort {
     for (final s in [
       ..._sessions,
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
-      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) s,
+      if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) _following(s),
   ];
 
   /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
@@ -630,6 +650,13 @@ class DemoSessionBooking implements SessionBookingPort {
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko09, 'unknown');
     final (:booking, :memberId) = _bookings[i];
+    // as the server: a marked place keeps its record, and a class that has begun is no longer the person's to cancel
+    if (booking.state == SessionBookingState.attended || booking.state == SessionBookingState.noShow) {
+      throw _refused(DkCode.dko09, 'attendance_marked');
+    }
+    if (booking.state == SessionBookingState.booked && !_of(booking.sessionId).startsAt.isAfter(_now())) {
+      throw _refused(DkCode.dko09, SessionBookingRefusal.closed.wire);
+    }
     final late = booking.lateAt(_now());
     if (booking.state != SessionBookingState.cancelled) {
       final s = _of(booking.sessionId);
@@ -749,9 +776,14 @@ List<MySessionItem> _demoMySessions(
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(
-  Object owner,
+  DemoMoney owner,
   DateTime Function() now,
-) => _books[owner] ??= DemoSessionBooking(now);
+) => _books[owner] ??= DemoSessionBooking(
+  now,
+  priceOf: (id) => owner.services
+      .where((s) => s.id == id && s.session.offeredAs?.wire == 'class')
+      .fold(0, (_, s) => s.priceCents),
+);
 
 // The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
 // and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one

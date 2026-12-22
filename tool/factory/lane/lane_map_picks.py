@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lane_map_picks.py MAP CHANGED_LIST — the tests lane_map.txt adds for the changed paths (one per line, deduplicated).
-# Shared by check.sh and preview.sh (18 Dec). A rule prefix with * is an fnmatch glob (prefix + anything).
+# Shared by lane_ready.sh and preview.sh (18 Dec). A rule prefix with * is an fnmatch glob (prefix + anything).
 import fnmatch, os, subprocess, sys
 rules = []
 for line in open(sys.argv[1], encoding='utf-8'):

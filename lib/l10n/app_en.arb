@@ -9135,14 +9135,6 @@
   "@billingCustomerConsumer": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerCountry": "Country code",
-  "@billingCustomerCountry": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
-  "billingCustomerCountryHint": "Two letters, for example FR",
-  "@billingCustomerCountryHint": {
-    "description": "the billing customers screen and editor (#4164)"
-  },
   "billingCustomerCountryInvalid": "Use two letters, for example FR.",
   "@billingCustomerCountryInvalid": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10707,9 +10699,17 @@
   "@bookRolePrepayments": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"
   },
+  "bookRolePurchasesGoods": "Purchase of goods for resale",
+  "@bookRolePurchasesGoods": {
+    "description": "Kind of entry of the books: a purchase line bought for resale, apart from running costs"
+  },
   "bookRoleRevenue": "Revenue",
   "@bookRoleRevenue": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookRoleRevenueGoods": "Sale of goods",
+  "@bookRoleRevenueGoods": {
+    "description": "Kind of entry of the books: an invoice line that sells goods, apart from services"
   },
   "bookRoleStock": "Stock (goods for resale)",
   "@bookRoleStock": {
@@ -51391,6 +51391,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Nothing is to be paid back on this credit note: it lowers what its invoice still owes.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Open the stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
@@ -51462,6 +51466,18 @@
   "refusalRetentionHold": "This hold was not placed: its issuer, its class of record or its reason was refused.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
+  },
+  "refusalRosterNothingOpen": "This place owes nothing.",
+  "@refusalRosterNothingOpen": {
+    "description": "refusal DKO14 nothing_open"
+  },
+  "refusalRosterPlaceSettled": "This place was settled another way meanwhile. Nothing was charged.",
+  "@refusalRosterPlaceSettled": {
+    "description": "refusal DKO14 settled"
+  },
+  "refusalRosterPurchaseRunning": "This place is being paid online. Wait until that payment ends.",
+  "@refusalRosterPurchaseRunning": {
+    "description": "refusal DKO14 purchase_running"
   },
   "refusalServiceCategory": "This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalServiceCategory": {
@@ -55289,6 +55305,155 @@
         "type": "String"
       }
     }
+  },
+  "rosterCannotInvoice": "This class cannot be invoiced yet. Missing: {what}.",
+  "@rosterCannotInvoice": {
+    "description": "an open place whose invoice the server refused; what arrives as a list of the missing facts in words",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterCharge": "Charge this class",
+  "@rosterCharge": {
+    "description": "the roster: issues an invoice of this one class"
+  },
+  "rosterCharged": "{person}: invoice {number} issued, {amount}.",
+  "@rosterCharged": {
+    "description": "after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenNoPass": "No pass · {price} open",
+  "@rosterOpenNoPass": {
+    "description": "a roster row: the person holds no pass and owes the class; price arrives formatted, with or without the words for VAT",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenTotal": "{count, plural, one{{count} open} other{{count} open}} · {amount}",
+  "@rosterOpenTotal": {
+    "description": "above the people of a class: how many places are owed and their sum; amount arrives formatted with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterOpenUnpaid": "Not paid · {price} open",
+  "@rosterOpenUnpaid": {
+    "description": "a roster row: the class is owed, by somebody who holds a pass or in a business without passes; price arrives formatted",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidInvoice": "Charged · invoice {number}",
+  "@rosterPaidInvoice": {
+    "description": "a roster row: an invoice of the class was issued; number is the reference printed on the invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidInvoiceCredited": "Charged · invoice {number}, credited",
+  "@rosterPaidInvoiceCredited": {
+    "description": "a roster row: the invoice of the class was credited whole, so nothing is owed; number is the reference printed on the invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaidMembership": "Membership",
+  "@rosterPaidMembership": {
+    "description": "a roster row: a membership covers the place"
+  },
+  "rosterPaidOnline": "Being paid online",
+  "@rosterPaidOnline": {
+    "description": "a roster row: the person is paying for the place online at this moment"
+  },
+  "rosterPaidOther": "Paid",
+  "@rosterPaidOther": {
+    "description": "a roster row: the place is paid, by something this version does not know"
+  },
+  "rosterPaidPass": "Pass",
+  "@rosterPaidPass": {
+    "description": "a roster row: a pass that counts no classes paid the place"
+  },
+  "rosterPaidPassLeft": "{count, plural, =0{Pass · none left} one{Pass · {count} left} other{Pass · {count} left}}",
+  "@rosterPaidPassLeft": {
+    "description": "a roster row: a pass paid the place, with the classes left on it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rosterPaidTrial": "Trial class",
+  "@rosterPaidTrial": {
+    "description": "a roster row: a trial paid the place"
+  },
+  "rosterPassSoldPays": "Pass sold to {person}. Once its invoice is paid, choose “Use a pass” to pay this class.",
+  "@rosterPassSoldPays": {
+    "description": "after a pass was sold from an open place: the pass counts once its invoice is paid",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPassUsed": "{person}: the pass paid this class.",
+  "@rosterPassUsed": {
+    "description": "after an open place was settled with a pass",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPaymentActions": "Payment of {person}",
+  "@rosterPaymentActions": {
+    "description": "the name of the menu that settles a person's open place, for a tooltip and a screen reader",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterPriceVat": "{amount} incl. VAT",
+  "@rosterPriceVat": {
+    "description": "the price of a class with the VAT inside; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterSettleLost": "The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.",
+  "@rosterSettleLost": {
+    "description": "the settlement of a place lost its answer; the button beside it says Try again"
+  },
+  "rosterUsePass": "Use a pass",
+  "@rosterUsePass": {
+    "description": "the roster: takes the class from a pass the person holds"
   },
   "saftContactIntro": "The authority's file names a contact person, and Luxembourg's a telephone too. It is written into this file only.",
   "@saftContactIntro": {
@@ -63849,14 +64014,6 @@
   "@shortcutViewWeek": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
   },
-  "siteCity": "City",
-  "@siteCity": {
-    "description": "#945 sites: siteCity"
-  },
-  "siteCountry": "Country (code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Delete this site",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -63877,9 +64034,9 @@
   "@siteName": {
     "description": "#945 sites: siteName"
   },
-  "sitePostalCode": "Post code",
-  "@sitePostalCode": {
-    "description": "#945 sites: sitePostalCode"
+  "siteNameMissing": "A site needs a name.",
+  "@siteNameMissing": {
+    "description": "said under the name of a site saved without one"
   },
   "siteRegistrationHint": "Only for a site that is a distinct legal entity — usually that is a separate workspace. Empty inherits the workspace's numbers.",
   "@siteRegistrationHint": {
@@ -63892,10 +64049,6 @@
   "siteStreet": "Street",
   "@siteStreet": {
     "description": "#945 sites: siteStreet"
-  },
-  "siteVatId": "VAT number (this entity)",
-  "@siteVatId": {
-    "description": "#948 site registrations: siteVatId"
   },
   "sitesAdd": "Add a site",
   "@sitesAdd": {
@@ -69075,7 +69228,7 @@
   "@supplierLookupContinueManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupCountryMissing": "Choose the supplier's country.",
+  "supplierLookupCountryMissing": "Choose the country of the business.",
   "@supplierLookupCountryMissing": {
     "description": "#2863 supplier lookup"
   },
@@ -69092,12 +69245,8 @@
   "@supplierLookupEnterManually": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupFind": "Find company details",
+  "supplierLookupFind": "Find by VAT number",
   "@supplierLookupFind": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupIdentifier": "VAT number",
-  "@supplierLookupIdentifier": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupIdentifierHelp": "With or without the country prefix; spaces, dots and dashes are ignored.",
@@ -69112,7 +69261,7 @@
   "@supplierLookupIdentifierMissing": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupIntro": "Enter the supplier's VAT number. The registry answers with what it holds; you review everything before saving.",
+  "supplierLookupIntro": "Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.",
   "@supplierLookupIntro": {
     "description": "#2863 supplier lookup"
   },
@@ -69122,10 +69271,6 @@
   },
   "supplierLookupMalformed": "The registry's answer could not be read. Retry, or continue manually.",
   "@supplierLookupMalformed": {
-    "description": "#2863 supplier lookup"
-  },
-  "supplierLookupManualHint": "Or enter the details yourself below.",
-  "@supplierLookupManualHint": {
     "description": "#2863 supplier lookup"
   },
   "supplierLookupNotFound": "The registry does not know this VAT number. Check the number and the country, or continue manually.",
@@ -69144,7 +69289,7 @@
   "@supplierLookupProviderVies": {
     "description": "#2863 supplier lookup"
   },
-  "supplierLookupRefused": "The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.",
+  "supplierLookupRefused": "The lookup was refused: you may not use it here, or VAT verification is switched off.",
   "@supplierLookupRefused": {
     "description": "#2863 supplier lookup"
   },
@@ -69419,16 +69564,8 @@
   "@suppliersEmpty": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldCity": "City",
-  "@suppliersFieldCity": {
-    "description": "#2567 suppliers"
-  },
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Country (2 letters)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "This is a VAT-group identifier",
@@ -69446,18 +69583,6 @@
   "suppliersFieldNumberHelp": "Leave blank for the next free number.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
-  },
-  "suppliersFieldPostalCode": "Postal code",
-  "@suppliersFieldPostalCode": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxId": "Tax identifier",
-  "@suppliersFieldTaxId": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldTaxIdHelp": "VAT number with its country prefix.",
-  "@suppliersFieldTaxIdHelp": {
-    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "On hold: {amount}",
   "@suppliersHeld": {
@@ -69570,10 +69695,6 @@
   "suppliersSearch": "Search by name, number or tax ID",
   "@suppliersSearch": {
     "description": "#3070 the search field of the suppliers screen"
-  },
-  "suppliersSectionCompany": "Company",
-  "@suppliersSectionCompany": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersSectionTax": "Tax",
   "@suppliersSectionTax": {

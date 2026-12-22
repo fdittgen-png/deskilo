@@ -4,7 +4,7 @@
 // (`CountryField`), over the operating list for the business and its sites,
 // the postal list for parties and addresses, and the installed filings for a
 // VAT filing profile. The telephone prefix is the
-// one exception, with its own field. Two rules hold that shape for every file
+// one exception, with its own field. Three rules hold that shape for every file
 // under lib/:
 //
 // 1. Outside the two fields, no file builds a list of options from the
@@ -20,7 +20,11 @@
 //    `country`): a controller that reaches any other widget is a free-text
 //    country, or a lookup that is not the shared one.
 //
-// Both rules count from zero: a new offender fails the test with its path.
+// 3. The field is called "Country" everywhere: `CountryField` takes no label,
+//    so a form that wants another name for it is refused here. Whose country
+//    it is, where that needs saying, is its helper text.
+//
+// The rules count from zero: a new offender fails the test with its path.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -143,6 +147,13 @@ bool _handedToCountryInput(String code, String controller) {
       _calls(code, 'PhoneField').any(asPhone.hasMatch);
 }
 
+/// A label of its own in the arguments of a country lookup, or taken by the
+/// lookup's constructor.
+final _ownLabel = RegExp(r'[(,{]\s*label\s*:|\bthis\s*\.\s*label\b|\bsuper\s*\.\s*label\b');
+
+/// Whether a country lookup in [code] is given, or takes, a label of its own.
+bool _labelsACountry(String code) => _calls(code, 'CountryField').any(_ownLabel.hasMatch);
+
 /// Whether the public field [controller] of a class is handed through an
 /// instance of it (`form.country`) to the country lookup or the phone field
 /// in one of [codes]: a screen's form object owns the controller, a tile of
@@ -224,6 +235,23 @@ void main() {
     );
   });
 
+  test('no country lookup has a label of its own (ceiling 0)', () {
+    final found = [
+      for (final s in sources)
+        if (_labelsACountry(s.code)) s.path,
+      for (final f in handWrittenDartFiles('lib'))
+        if (_relative(f.path) == 'lib/core/ui/country_field.dart' && _labelsACountry(_code(f.readAsStringSync())))
+          _relative(f.path),
+    ];
+    expect(
+      found,
+      isEmpty,
+      reason:
+          'the country field is called "Country" in every form, by CountryField '
+          'itself; say whose country it is in its helper:\n${found.join('\n')}',
+    );
+  });
+
   test('every helper exception still names a declared controller', () {
     final declared = {
       for (final s in sources)
@@ -275,9 +303,12 @@ void main() {
         "MasterDataField(controller: fields['country'])";
     expect(_countryControllers(bag), {"fields['country']"});
     expect(_handedToCountryInput(bag, "fields['country']"), isFalse);
+    expect(_labelsACountry('CountryField(controller: c, label: l10n.siteCountry)'), isTrue);
+    expect(_labelsACountry('const CountryField({super.key, required this.label})'), isTrue);
+    expect(_labelsACountry('CountryField(controller: c, helper: l10n.siteLabel)'), isFalse);
     expect(
       _handedToCountryInput(
-        "CountryField(label: l, controller: fields['country'])",
+        "CountryField(helper: l, controller: fields['country'])",
         "fields['country']",
       ),
       isTrue,

@@ -56,6 +56,7 @@ class StatementLine {
     required this.totalCents,
     required this.stillDueCents,
     required this.state,
+    this.credited = false,
     this.issuedAt,
     this.dueOn,
     this.allocations = const [],
@@ -67,6 +68,7 @@ class StatementLine {
     totalCents: r.integer('total_cents'),
     stillDueCents: r.integer('still_due_cents'),
     state: StatementLineState.of(r.stringOr('state')),
+    credited: r.boolOr('credited', fallback: false),
     issuedAt: DateTime.tryParse(r.stringOr('issued_at')),
     dueOn: DateTime.tryParse(r.stringOr('due_on')),
     allocations: r.objects('allocations', StatementAllocation.fromJson),
@@ -77,6 +79,10 @@ class StatementLine {
   final int totalCents;
   final int stillDueCents;
   final StatementLineState state;
+
+  /// What is left of the invoice is covered by its own credit notes, lines of their own below zero: it counts in the
+  /// balance, and nothing of it is to be collected.
+  final bool credited;
   final DateTime? issuedAt;
   final DateTime? dueOn;
   final List<StatementAllocation> allocations;

@@ -24,21 +24,25 @@ import 'billing_party_fields.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
 /// null creates one. [may] says what else the sheet offers: `capacity` the
-/// business/person choice, which needs the right to issue invoices,
+/// business/person choice, which needs the right to issue invoices, `vatLookup` the search in the EU VAT register,
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
-/// `groups` the customer groups of the business, or why they could not be read. Returns true when something was saved.
+/// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
+/// country of [business], the person's own. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
-  required String workspaceId,
+  required ({String id, String country}) business,
   BillingParty? existing,
-  required ({bool capacity, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
+  required ({bool capacity, bool vatLookup, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
+  final workspaceId = business.id;
   final form = _BillingCustomerForm(
     existing,
+    homeCountry: business.country,
+    asksRegister: may.vatLookup,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
     offersPartialDelivery: may.partialDelivery,
@@ -66,13 +70,16 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale})
-    : party = BillingPartyFields(existing?.draft),
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale})
+    : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
       groupId = existing?.group?.id;
 
   final BillingParty? existing;
+
+  /// Whether the EU VAT register is offered beside the VAT number.
+  final bool asksRegister;
   final bool canSetCapacity;
 
   /// The identity's fields: the one form every billing party is entered in.
@@ -173,7 +180,7 @@ class _BillingCustomerForm {
     AppLocalizations l10n,
     VoidCallback refresh,
   ) => [
-    ...party.widgets(l10n, refresh),
+    ...party.widgets(l10n, refresh, lookupWorkspaceId: asksRegister ? workspaceId : null),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
     if (_hasGroup)

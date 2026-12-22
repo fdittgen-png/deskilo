@@ -38,6 +38,9 @@ begin
   if e.id is null then
     raise exception 'no such timetable entry' using errcode = 'DKO01', detail = 'entry_unknown';
   end if;
+  -- the service first, then the sessions, as a change of its price takes them: a change under way is waited for and then
+  -- read, and one that comes while the sessions are made waits and then finds them
+  perform 1 from public.services v where v.workspace_id = e.workspace_id and v.id = e.service_id for share;
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = e.workspace_id;
   v_today := (now() at time zone v_zone)::date;
   if e.course_series_id is not null then
@@ -171,6 +174,9 @@ begin
     update public.sessions set state = 'cancelled', state_reason = 'entry_changed' where id = s.id;
     v_cancelled := v_cancelled + 1;
   end loop;
+
+  -- the sessions made, changed or freed above cost what the service costs now; a price alone is not told as a change
+  perform public.session_prices_follow(e.workspace_id, e.service_id, e.id);
 
   return jsonb_build_object('made', v_made, 'changed', v_changed, 'cancelled', v_cancelled,
                             'affected', to_jsonb(v_affected), 'skipped', v_skipped,

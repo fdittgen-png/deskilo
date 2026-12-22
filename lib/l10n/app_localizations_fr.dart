@@ -7018,12 +7018,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerConsumer => 'Particulier';
 
   @override
-  String get billingCustomerCountry => 'Code pays';
-
-  @override
-  String get billingCustomerCountryHint => 'Deux lettres, par exemple FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Utilisez deux lettres, par exemple FR.';
 
@@ -8227,7 +8221,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookRolePrepayments => 'Charges constatées d\'avance';
 
   @override
+  String get bookRolePurchasesGoods => 'Achats de marchandises à revendre';
+
+  @override
   String get bookRoleRevenue => 'Produits';
+
+  @override
+  String get bookRoleRevenueGoods => 'Ventes de marchandises';
 
   @override
   String get bookRoleStock => 'Stocks (marchandises)';
@@ -28167,7 +28167,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get masterDataUnknownCode =>
-      'Ce n\'est pas une entrée valide. Choisissez-en une dans la liste.';
+      'Entrée non valide. Choisissez-en une dans la liste.';
 
   @override
   String get masterDataUnlisted =>
@@ -39361,6 +39361,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Rien n\'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.';
+
+  @override
   String get refusalOpenStock => 'Ouvrir le stock';
 
   @override
@@ -39414,6 +39418,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalRetentionHold =>
       'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
+
+  @override
+  String get refusalRosterNothingOpen => 'Rien n\'est dû pour cette place.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Cette place a été réglée autrement entre-temps. Rien n\'a été facturé.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.';
 
   @override
   String get refusalServiceCategory =>
@@ -42608,6 +42623,104 @@ class AppLocalizationsFr extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'À partir du $from, sans date de fin';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Cette séance ne peut pas encore être facturée. Il manque : $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Facturer cette séance';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person : facture $number émise, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Sans carte · $price à régler';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count à régler',
+      one: '$count à régler',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Non réglé · $price à régler';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Facturé · facture $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Facturé · facture $number, avoir émis';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Abonnement';
+
+  @override
+  String get rosterPaidOnline => 'Paiement en ligne en cours';
+
+  @override
+  String get rosterPaidOther => 'Réglé';
+
+  @override
+  String get rosterPaidPass => 'Carte';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Carte · $count restantes',
+      one: 'Carte · $count restante',
+      zero: 'Carte · plus aucune séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Séance d\'essai';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Carte vendue à $person. Une fois sa facture réglée, choisissez « Utiliser une carte » pour régler cette séance.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person : la carte a réglé cette séance.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Règlement de $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount TTC';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'La réponse n\'est pas arrivée : on ne sait pas si cette séance est réglée. Vous pouvez réessayer, rien n\'est facturé deux fois.';
+
+  @override
+  String get rosterUsePass => 'Utiliser une carte';
 
   @override
   String get saftContactIntro =>
@@ -49648,12 +49761,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutViewWeek => 'Afficher une semaine';
 
   @override
-  String get siteCity => 'Ville';
-
-  @override
-  String get siteCountry => 'Pays (code)';
-
-  @override
   String get siteDelete => 'Supprimer ce site';
 
   @override
@@ -49670,7 +49777,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteName => 'Nom du site';
 
   @override
-  String get sitePostalCode => 'Code postal';
+  String get siteNameMissing => 'Un site a besoin d\'un nom.';
 
   @override
   String get siteRegistrationHint =>
@@ -49681,9 +49788,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get siteStreet => 'Rue';
-
-  @override
-  String get siteVatId => 'Numéro de TVA (cette entité)';
 
   @override
   String get sitesAdd => 'Ajouter un site';
@@ -53610,7 +53714,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupCountryMissing =>
-      'Choisissez le pays du fournisseur.';
+      'Choisissez le pays de l\'entreprise.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -53621,10 +53725,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierLookupEnterManually => 'Saisir manuellement';
 
   @override
-  String get supplierLookupFind => 'Rechercher la société';
-
-  @override
-  String get supplierLookupIdentifier => 'Numéro de TVA';
+  String get supplierLookupFind => 'Rechercher par numéro de TVA';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -53640,7 +53741,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Saisissez le numéro de TVA du fournisseur. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
+      'Saisissez le numéro de TVA de l\'entreprise. Le registre répond avec ce qu\'il détient ; vous vérifiez tout avant d\'enregistrer.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -53649,10 +53750,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'La réponse du registre n\'a pas pu être lue. Réessayez, ou continuez manuellement.';
-
-  @override
-  String get supplierLookupManualHint =>
-      'Ou saisissez les informations ci-dessous.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53670,7 +53767,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'La recherche a été refusée : vous ne gérez pas les fournisseurs ici, ou la vérification de TVA est désactivée.';
+      'La recherche a été refusée : vous ne pouvez pas l\'utiliser ici, ou la vérification de TVA est désactivée.';
 
   @override
   String get supplierLookupRetry => 'Réessayer';
@@ -53882,13 +53979,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersEmpty => 'Aucun fournisseur pour le moment.';
 
   @override
-  String get suppliersFieldCity => 'Ville';
-
-  @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Pays (2 lettres)';
 
   @override
   String get suppliersFieldGroup => 'C’est un identifiant de groupe TVA';
@@ -53902,15 +53993,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Laissez vide pour le prochain numéro libre.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Code postal';
-
-  @override
-  String get suppliersFieldTaxId => 'Identifiant fiscal';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'N° de TVA avec préfixe pays.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53982,9 +54064,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Rechercher par nom, numéro ou numéro fiscal';
-
-  @override
-  String get suppliersSectionCompany => 'Entreprise';
 
   @override
   String get suppliersSectionTax => 'Fiscalité';

@@ -10417,18 +10417,6 @@ abstract class AppLocalizations {
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Country code'**
-  String get billingCustomerCountry;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
-  /// **'Two letters, for example FR'**
-  String get billingCustomerCountryHint;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
   /// **'Use two letters, for example FR.'**
   String get billingCustomerCountryInvalid;
 
@@ -12304,11 +12292,23 @@ abstract class AppLocalizations {
   /// **'Prepaid expenses'**
   String get bookRolePrepayments;
 
+  /// Kind of entry of the books: a purchase line bought for resale, apart from running costs
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase of goods for resale'**
+  String get bookRolePurchasesGoods;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Revenue'**
   String get bookRoleRevenue;
+
+  /// Kind of entry of the books: an invoice line that sells goods, apart from services
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of goods'**
+  String get bookRoleRevenueGoods;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -61103,6 +61103,12 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
+  String get refusalNothingToRefund;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -61180,6 +61186,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
   String get refusalRetentionHold;
+
+  /// refusal DKO14 nothing_open
+  ///
+  /// In en, this message translates to:
+  /// **'This place owes nothing.'**
+  String get refusalRosterNothingOpen;
+
+  /// refusal DKO14 settled
+  ///
+  /// In en, this message translates to:
+  /// **'This place was settled another way meanwhile. Nothing was charged.'**
+  String get refusalRosterPlaceSettled;
+
+  /// refusal DKO14 purchase_running
+  ///
+  /// In en, this message translates to:
+  /// **'This place is being paid online. Wait until that payment ends.'**
+  String get refusalRosterPurchaseRunning;
 
   /// #4529 service categories: refusalServiceCategory
   ///
@@ -66112,6 +66136,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {from}, no end date'**
   String roomRentWindowOpen(String from);
+
+  /// an open place whose invoice the server refused; what arrives as a list of the missing facts in words
+  ///
+  /// In en, this message translates to:
+  /// **'This class cannot be invoiced yet. Missing: {what}.'**
+  String rosterCannotInvoice(String what);
+
+  /// the roster: issues an invoice of this one class
+  ///
+  /// In en, this message translates to:
+  /// **'Charge this class'**
+  String get rosterCharge;
+
+  /// after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: invoice {number} issued, {amount}.'**
+  String rosterCharged(String person, String number, String amount);
+
+  /// a roster row: the person holds no pass and owes the class; price arrives formatted, with or without the words for VAT
+  ///
+  /// In en, this message translates to:
+  /// **'No pass · {price} open'**
+  String rosterOpenNoPass(String price);
+
+  /// above the people of a class: how many places are owed and their sum; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} open} other{{count} open}} · {amount}'**
+  String rosterOpenTotal(int count, String amount);
+
+  /// a roster row: the class is owed, by somebody who holds a pass or in a business without passes; price arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid · {price} open'**
+  String rosterOpenUnpaid(String price);
+
+  /// a roster row: an invoice of the class was issued; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Charged · invoice {number}'**
+  String rosterPaidInvoice(String number);
+
+  /// a roster row: the invoice of the class was credited whole, so nothing is owed; number is the reference printed on the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Charged · invoice {number}, credited'**
+  String rosterPaidInvoiceCredited(String number);
+
+  /// a roster row: a membership covers the place
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get rosterPaidMembership;
+
+  /// a roster row: the person is paying for the place online at this moment
+  ///
+  /// In en, this message translates to:
+  /// **'Being paid online'**
+  String get rosterPaidOnline;
+
+  /// a roster row: the place is paid, by something this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get rosterPaidOther;
+
+  /// a roster row: a pass that counts no classes paid the place
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get rosterPaidPass;
+
+  /// a roster row: a pass paid the place, with the classes left on it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Pass · none left} one{Pass · {count} left} other{Pass · {count} left}}'**
+  String rosterPaidPassLeft(int count);
+
+  /// a roster row: a trial paid the place
+  ///
+  /// In en, this message translates to:
+  /// **'Trial class'**
+  String get rosterPaidTrial;
+
+  /// after a pass was sold from an open place: the pass counts once its invoice is paid
+  ///
+  /// In en, this message translates to:
+  /// **'Pass sold to {person}. Once its invoice is paid, choose “Use a pass” to pay this class.'**
+  String rosterPassSoldPays(String person);
+
+  /// after an open place was settled with a pass
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: the pass paid this class.'**
+  String rosterPassUsed(String person);
+
+  /// the name of the menu that settles a person's open place, for a tooltip and a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {person}'**
+  String rosterPaymentActions(String person);
+
+  /// the price of a class with the VAT inside; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String rosterPriceVat(String amount);
+
+  /// the settlement of a place lost its answer; the button beside it says Try again
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.'**
+  String get rosterSettleLost;
+
+  /// the roster: takes the class from a pass the person holds
+  ///
+  /// In en, this message translates to:
+  /// **'Use a pass'**
+  String get rosterUsePass;
 
   /// SAF-T Financial export (#2379): why the contact is asked
   ///
@@ -76675,18 +76819,6 @@ abstract class AppLocalizations {
   /// **'Show a week'**
   String get shortcutViewWeek;
 
-  /// #945 sites: siteCity
-  ///
-  /// In en, this message translates to:
-  /// **'City'**
-  String get siteCity;
-
-  /// #945 sites: siteCountry
-  ///
-  /// In en, this message translates to:
-  /// **'Country (code)'**
-  String get siteCountry;
-
   /// #945 sites: siteDelete
   ///
   /// In en, this message translates to:
@@ -76717,11 +76849,11 @@ abstract class AppLocalizations {
   /// **'Site name'**
   String get siteName;
 
-  /// #945 sites: sitePostalCode
+  /// said under the name of a site saved without one
   ///
   /// In en, this message translates to:
-  /// **'Post code'**
-  String get sitePostalCode;
+  /// **'A site needs a name.'**
+  String get siteNameMissing;
 
   /// #948 site registrations: siteRegistrationHint
   ///
@@ -76740,12 +76872,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Street'**
   String get siteStreet;
-
-  /// #948 site registrations: siteVatId
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number (this entity)'**
-  String get siteVatId;
 
   /// #945 sites: sitesAdd
   ///
@@ -82975,7 +83101,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Choose the supplier\'s country.'**
+  /// **'Choose the country of the business.'**
   String get supplierLookupCountryMissing;
 
   /// #2863 supplier lookup
@@ -82993,14 +83119,8 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Find company details'**
+  /// **'Find by VAT number'**
   String get supplierLookupFind;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number'**
-  String get supplierLookupIdentifier;
 
   /// #2863 supplier lookup
   ///
@@ -83023,7 +83143,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.'**
+  /// **'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.'**
   String get supplierLookupIntro;
 
   /// #2863 supplier lookup
@@ -83037,12 +83157,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The registry\'s answer could not be read. Retry, or continue manually.'**
   String get supplierLookupMalformed;
-
-  /// #2863 supplier lookup
-  ///
-  /// In en, this message translates to:
-  /// **'Or enter the details yourself below.'**
-  String get supplierLookupManualHint;
 
   /// #2863 supplier lookup
   ///
@@ -83071,7 +83185,7 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.'**
+  /// **'The lookup was refused: you may not use it here, or VAT verification is switched off.'**
   String get supplierLookupRefused;
 
   /// #2863 supplier lookup
@@ -83425,20 +83539,8 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'City'**
-  String get suppliersFieldCity;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
   /// **'Contact'**
   String get suppliersFieldContact;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Country (2 letters)'**
-  String get suppliersFieldCountry;
 
   /// #2567 suppliers
   ///
@@ -83463,24 +83565,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave blank for the next free number.'**
   String get suppliersFieldNumberHelp;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Postal code'**
-  String get suppliersFieldPostalCode;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Tax identifier'**
-  String get suppliersFieldTaxId;
-
-  /// #4608 the supplier form: what the tax identifier is, under its field
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number with its country prefix.'**
-  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -83595,12 +83679,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
-
-  /// #4608 the supplier form: the name of a group of its fields
-  ///
-  /// In en, this message translates to:
-  /// **'Company'**
-  String get suppliersSectionCompany;
 
   /// #4608 the supplier form: the name of a group of its fields
   ///

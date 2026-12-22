@@ -24,7 +24,7 @@ begin
         'service_id',v.id,'level',nullif(btrim(v.level),''),'time_zone',w.timezone,
         'practitioner',case when p_workspace is not null or p.public_consent then p.id end,
         'start',s.starts_at,'end',s.ends_at,'capacity',s.capacity,'price',s.offered_price_minor,'currency',s.currency,
-        'left',greatest(0,s.capacity-(select count(*) from public.session_bookings b where b.session_id=s.id and b.state in ('booked','held','offered'))),
+        'left',greatest(0,s.capacity-public.session_places_taken(s.id)),
         'booking',mine.id,'deadline',mine.cancel_deadline,'state',mine.state,
         'public',public.class_open_v1(s),'audience',case when p_workspace is not null then coalesce(l.audience,'off') end) item
       from public.sessions s join public.workspaces w on w.id=s.workspace_id join public.services v on v.id=s.service_id

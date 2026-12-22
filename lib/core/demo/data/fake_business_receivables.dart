@@ -9,6 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../features/money/domain/business_receivables.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import 'demo_money.dart';
+import 'money/demo_payment_apply.dart' show demoRefundDue, demoStillDue;
 
 class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository {
   const FakeBusinessReceivablesRepository(this._moneyOf);
@@ -36,9 +37,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
     final claimed = _claimedInvoiceIds(money);
     for (final Invoice i in money.invoices) {
       if (i.isVoided || i.settledByInvoiceId != null) continue;
-      final paid = money.invoiceMatchesStore[i.id]?.paidCents ?? 0;
-      final owed = i.totalCents - paid;
-      final cents = i.totalCents < 0 ? -i.totalCents : owed;
+      final cents = _openCents(money, i);
       if (cents <= 0) continue;
       final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, refund: 0, n: 0);
       final isClaimed = i.totalCents >= 0 && claimed.contains(i.id);
@@ -68,6 +67,14 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
     );
   }
 
+  /// What is still due on invoice [i], or to be paid back on a credit note no payout stands for: the figures a payment
+  /// and a payout are measured against.
+  static int _openCents(DemoMoney money, Invoice i) => i.totalCents >= 0
+      ? demoStillDue(money, i)
+      : money.invoiceMatchesStore.containsKey(i.id)
+      ? 0
+      : demoRefundDue(money, i);
+
   /// The invoices a payment declared and not withdrawn names: the server buckets
   /// them as declared, not to collect (0830).
   static Set<String> _claimedInvoiceIds(DemoMoney money) => {
@@ -91,9 +98,8 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
       if (i.isVoided || i.settledByInvoiceId != null || i.currency != currency) {
         continue;
       }
-      final paid = money.invoiceMatchesStore[i.id]?.paidCents ?? 0;
       final credit = i.totalCents < 0;
-      final cents = credit ? -i.totalCents : i.totalCents - paid;
+      final cents = _openCents(money, i);
       if (cents <= 0) continue;
       final rowState = credit
           ? ReceivableState.refundDue

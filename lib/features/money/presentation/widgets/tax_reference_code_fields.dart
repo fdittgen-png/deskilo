@@ -17,10 +17,13 @@ import '../../../../core/ui/form_kit.dart';
 /// What a field of the sheet holds: a code picked from its list, or text.
 enum _Holds { country, currency, timeZone, text }
 
+/// The field that names the member another code stands for.
+const _aliasOf = 'alias_of';
+
 /// The fields that hold a code.
 const _codeFields = {
   'country': _Holds.country,
-  'alias_of': _Holds.country,
+  _aliasOf: _Holds.country,
   'currency': _Holds.currency,
   'time_zone': _Holds.timeZone,
 };
@@ -39,7 +42,8 @@ Widget taxReferenceField(
       key: ValueKey('tax-ref-$k'),
       controller: controller,
       fieldKey: k,
-      label: label,
+      // the sheet of an EU member asks for two countries: the second one says which it is
+      helper: k == _aliasOf ? label : null,
       enabled: enabled,
     ),
     _Holds.currency => CurrencyField(

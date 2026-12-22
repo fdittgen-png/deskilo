@@ -6938,12 +6938,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerConsumer => 'Person';
 
   @override
-  String get billingCustomerCountry => 'Country code';
-
-  @override
-  String get billingCustomerCountryHint => 'Two letters, for example FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Use two letters, for example FR.';
 
@@ -8139,7 +8133,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookRolePrepayments => 'Prepaid expenses';
 
   @override
+  String get bookRolePurchasesGoods => 'Purchase of goods for resale';
+
+  @override
   String get bookRoleRevenue => 'Revenue';
+
+  @override
+  String get bookRoleRevenueGoods => 'Sale of goods';
 
   @override
   String get bookRoleStock => 'Stock (goods for resale)';
@@ -38907,6 +38907,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
+
+  @override
   String get refusalOpenStock => 'Open the stock';
 
   @override
@@ -38960,6 +38964,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalRetentionHold =>
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
+
+  @override
+  String get refusalRosterNothingOpen => 'This place owes nothing.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'This place was settled another way meanwhile. Nothing was charged.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'This place is being paid online. Wait until that payment ends.';
 
   @override
   String get refusalServiceCategory =>
@@ -42114,6 +42129,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'From $from, no end date';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'This class cannot be invoiced yet. Missing: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Charge this class';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: invoice $number issued, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'No pass · $price open';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open',
+      one: '$count open',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Not paid · $price open';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Charged · invoice $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Charged · invoice $number, credited';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Membership';
+
+  @override
+  String get rosterPaidOnline => 'Being paid online';
+
+  @override
+  String get rosterPaidOther => 'Paid';
+
+  @override
+  String get rosterPaidPass => 'Pass';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pass · $count left',
+      one: 'Pass · $count left',
+      zero: 'Pass · none left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Trial class';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Pass sold to $person. Once its invoice is paid, choose “Use a pass” to pay this class.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: the pass paid this class.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Payment of $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'The answer did not arrive: it is not known whether this class is paid. Trying again is safe, nothing is charged twice.';
+
+  @override
+  String get rosterUsePass => 'Use a pass';
 
   @override
   String get saftContactIntro =>
@@ -49037,12 +49150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutViewWeek => 'Show a week';
 
   @override
-  String get siteCity => 'City';
-
-  @override
-  String get siteCountry => 'Country (code)';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -49059,7 +49166,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteName => 'Site name';
 
   @override
-  String get sitePostalCode => 'Post code';
+  String get siteNameMissing => 'A site needs a name.';
 
   @override
   String get siteRegistrationHint =>
@@ -49070,9 +49177,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteStreet => 'Street';
-
-  @override
-  String get siteVatId => 'VAT number (this entity)';
 
   @override
   String get sitesAdd => 'Add a site';
@@ -52957,7 +53061,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupContinueManually => 'Continue manually';
 
   @override
-  String get supplierLookupCountryMissing => 'Choose the supplier\'s country.';
+  String get supplierLookupCountryMissing =>
+      'Choose the country of the business.';
 
   @override
   String supplierLookupDuplicate(String supplier) {
@@ -52968,10 +53073,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLookupEnterManually => 'Enter manually';
 
   @override
-  String get supplierLookupFind => 'Find company details';
-
-  @override
-  String get supplierLookupIdentifier => 'VAT number';
+  String get supplierLookupFind => 'Find by VAT number';
 
   @override
   String get supplierLookupIdentifierHelp =>
@@ -52987,7 +53089,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupIntro =>
-      'Enter the supplier\'s VAT number. The registry answers with what it holds; you review everything before saving.';
+      'Enter the VAT number of the business. The registry answers with what it holds; you review everything before saving.';
 
   @override
   String get supplierLookupInvalidInput =>
@@ -52996,9 +53098,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supplierLookupMalformed =>
       'The registry\'s answer could not be read. Retry, or continue manually.';
-
-  @override
-  String get supplierLookupManualHint => 'Or enter the details yourself below.';
 
   @override
   String get supplierLookupNotFound =>
@@ -53016,7 +53115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierLookupRefused =>
-      'The lookup was refused: you may not manage suppliers here, or VAT verification is switched off.';
+      'The lookup was refused: you may not use it here, or VAT verification is switched off.';
 
   @override
   String get supplierLookupRetry => 'Retry';
@@ -53226,13 +53325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersEmpty => 'No supplier yet.';
 
   @override
-  String get suppliersFieldCity => 'City';
-
-  @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Country (2 letters)';
 
   @override
   String get suppliersFieldGroup => 'This is a VAT-group identifier';
@@ -53246,15 +53339,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leave blank for the next free number.';
-
-  @override
-  String get suppliersFieldPostalCode => 'Postal code';
-
-  @override
-  String get suppliersFieldTaxId => 'Tax identifier';
-
-  @override
-  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -53326,9 +53410,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
-
-  @override
-  String get suppliersSectionCompany => 'Company';
 
   @override
   String get suppliersSectionTax => 'Tax';

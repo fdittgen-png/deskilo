@@ -43,13 +43,13 @@ flowchart LR
 
 1. Work in an isolated worktree from the newest int branch.
 2. While working, run only the touched tests, through the test guard: up to five files at once, a longer list through `tests.sh`.
-3. A migration passes `sql_check.sh` (seconds, no database), then the database preview, whose contract, policies and function files go into the commit byte for byte. No session runs SQL on a hosted database.
+3. A migration and its pgTAP files run on the development machine's own database while they are written (`db.py`, seconds), which also writes the contract, policies and function files to commit. No session runs SQL on a hosted database.
 4. When the item is done and committed, run **one** check:
    - an item with a migration, or one with more than 500 picked test files (*wide*): `check.sh` on the development machine, about six minutes. It gets a merge run later, so it needs no lint preview. When the machine is busy, the command sends its tests to CI itself (`CHECK IN CI`) and names the run, whose green answer is the same evidence;
    - every other item: `preview.sh`, one run in CI. Green merges without a merge run.
 5. A red answer names everything it found. Fix all of it, then ask once more.
 6. Merge the newest int **right before** the READY push, not each time it moves.
-7. READY is a push to `refs/ready/<branch>` with a note: what it does, the evidence (`CHECK GREEN <sha>` with the database preview's run id, or the lint preview's run id), Closes or Refs.
+7. READY is a push to `refs/ready/<branch>` with a note: what it does, the evidence (`CHECK GREEN <sha>`, with `database green here` for a migration, or the lint preview's run id), Closes or Refs.
 
 What each command runs is in [CI and automation](CI-and-Automation#local-preparation-and-maintenance).
 
@@ -120,7 +120,7 @@ The machine tools are in the repository under [`tool/factory`](https://github.co
 ```bash
 mkdir -p ~/.claude/hooks ~/.claude/lane-tools ~/.claude/lead-tools
 cp tool/factory/hooks/* ~/.claude/hooks/
-cp tool/factory/lane/*  ~/.claude/lane-tools/
+cp -R tool/factory/lane/*  ~/.claude/lane-tools/
 cp tool/factory/lead/*  ~/.claude/lead-tools/
 chmod +x ~/.claude/hooks/*.sh ~/.claude/lane-tools/*.sh ~/.claude/lead-tools/*.sh
 ```
