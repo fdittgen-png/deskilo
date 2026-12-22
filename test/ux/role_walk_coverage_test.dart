@@ -36,8 +36,6 @@ final _walks = <String, List<SurfaceWalk>>{
 
 /// The surfaces a walk was tried on and cannot pass, with the reason.
 const _blocked = <String, String>{
-  'lib/features/money/presentation/counter_receipt_view.dart::showCounterReceiptSheet::showAppSheet>_CounterReceiptSheet':
-      'opened from the receipts of the till, the Demo shows "no longer an open draft" instead of the issued receipt',
   'lib/core/files/file_saver_io.dart::_pickWithFileSelector::getSaveLocation>-':
       "the save window belongs to the operating system: a widget test cannot open or read it",
 };

@@ -12,7 +12,7 @@
     "lib/features/me/presentation/me_meeting_sheet.dart::_MeetingBody._actions::showAppDialog>-": {"status":"walked","walks":[{"role":"me","walk":"the question before a meeting is called off"}]},
     "lib/features/me/presentation/me_meeting_sheet.dart::showMeMeetingSheet::showAppSheet>_MeMeetingSheet": {"status":"walked","walks":[{"role":"me","walk":"a meeting set before"}]},
     "lib/features/money/presentation/counter_receipt_sheets.dart::showCounterCorrectSheet::showAppFormSheet>-": {"status":"walked","walks":[{"role":"till","walk":"a receipt put right"}]},
-    "lib/features/money/presentation/counter_receipt_view.dart::showCounterReceiptSheet::showAppSheet>_CounterReceiptSheet": {"status":"blocked","reason":"opened from the receipts of the till, the Demo shows \"no longer an open draft\" instead of the issued receipt"},
+    "lib/features/money/presentation/counter_receipt_view.dart::showCounterReceiptSheet::showAppSheet>_CounterReceiptSheet": {"status":"walked","walks":[{"role":"till","walk":"an issued receipt"}]},
     "lib/features/money/presentation/engagements/direct_engagement_sheet.dart::showDirectEngagementSheet::showAppFormSheet>DirectEngagementInput": {"status":"walked","walks":[{"role":"finance","walk":"an engagement without a quote"}]},
     "lib/features/money/presentation/screens/suppliers_desk.dart::SuppliersDesk._table::RecordsTable>-": {"status":"walked","walks":[{"role":"finance","walk":"a supplier beside the table","sizes":["1366x768","1920x1080"],"sizesReason":"below the desk a supplier opens on a page of its own"}]},
     "lib/features/money/presentation/till_drawer/till_categories_screen.dart::_showTillCategorySheet::showAppFormSheet>-": {"status":"walked","walks":[{"role":"till","walk":"a category sold today"}]},
