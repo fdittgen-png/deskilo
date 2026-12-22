@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -22,6 +23,7 @@ import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import '../event_labels.dart';
+import '../rule_deciders_text.dart';
 import '../validation_workflow.dart';
 import '../widgets/policy_editor_sheet.dart';
 import '../widgets/validation_policy_card.dart';
@@ -171,7 +173,9 @@ class ValidationSettingsScreen extends ConsumerWidget {
       );
       return;
     }
-    ref.invalidate(validationPoliciesProvider);
+    ref
+      ..invalidate(validationPoliciesProvider)
+      ..invalidate(decisionOverviewProvider);
     if (!context.mounted) return;
     AppSnack.success(
       context,
@@ -206,16 +210,34 @@ class ValidationSettingsScreen extends ConsumerWidget {
   /// is a control a person changes, and a lazily built list would drop the rows Tab passes.
   Widget _rules(BuildContext context, WidgetRef ref, List<ValidationPolicy> policies, String workspaceId) {
     final l10n = context.l10n;
-    ValidationPolicyCard card(EventType? type, String label) => ValidationPolicyCard(
-      label: label,
-      effective: switch (type) {
+    final names = ref.watch(memberNamesProvider).value ?? const <String, String>{};
+    final me = ref.watch(myMemberProvider).value?.id;
+    final filming = ref.watch(recordingPrivacyProvider);
+    // somebody invited who has not joined, or kept without a login, decides nothing
+    final people = switch (ref.watch(workspaceMembersProvider).value) {
+      final members? => [
+        for (final m in members)
+          if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin),
+      ],
+      null => null,
+    };
+    ValidationPolicyCard card(EventType? type, String label) {
+      final effective = switch (type) {
         null => policies.where((p) => p.eventType == null).firstOrNull ?? ValidationPolicy.defaults(workspaceId, null),
         _ when policies.isEmpty => ValidationPolicy.defaults(workspaceId, type.dbName),
         _ => policyFor(type.dbName, policies),
-      },
-      customized: policies.any((p) => p.eventType == type?.dbName),
-      onEdit: () => _edit(context, ref, eventType: type?.dbName, label: label),
-    );
+      };
+      return ValidationPolicyCard(
+        label: label,
+        effective: effective,
+        customized: policies.any((p) => p.eventType == type?.dbName),
+        onEdit: () => _edit(context, ref, eventType: type?.dbName, label: label),
+        whoNow: people == null
+            ? null
+            : ruleDecidersText(l10n, effective, people, names: names, me: me, filming: filming),
+      );
+    }
+
     return SectionedPage(
       id: 'validation',
       header: [

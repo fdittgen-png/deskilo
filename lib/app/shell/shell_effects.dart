@@ -41,6 +41,7 @@ import '../webmcp_confirmation_sheet.dart';
 import '../webmcp_confirmations.dart';
 import '../webmcp_wiring.dart';
 import 'house_birth_notice.dart';
+import 'shared_decisions_notice.dart';
 import 'shell_session.dart';
 import 'snack_scope.dart';
 
@@ -57,6 +58,7 @@ void watchShellEffects(WidgetRef ref, AppLocalizations l10n) {
   _askWebMcpConfirmations(ref);
   watchSnackScope(ref);
   watchHouseBirthNotice(ref);
+  watchSharedDecisions(ref, l10n);
 }
 
 /// #2504 — an assistant's request that needs the person: the sheet opens,
