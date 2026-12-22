@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The record of one billing customer, read by everyone the page admits: who
-// it is, where, its tax numbers, how to reach it, the persons known there and
-// the business it is linked to. Who manages the customers also has the doors to edit it, to its link and
+// it is, where, its tax numbers, how to reach it, the persons known there,
+// the business it is linked to and the supplier it also is. Who manages the customers also has the doors to edit it, to its link and
 // to its account access. Beside the table it carries its own way to close; as
 // a page of its own, the bar above it leads back.
 import 'package:flutter/material.dart';
@@ -27,6 +27,7 @@ import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
 import 'customer_contacts_section.dart';
 import 'held_classes_card.dart';
+import 'supplier_party_member_card.dart';
 
 /// A line of a section: what it is and its value.
 typedef _Field = (String label, String value);
@@ -198,6 +199,8 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
           ],
         ),
+        // the supplier the customer also is: drawn only for who may open suppliers, so no heading stands over nothing
+        SupplierRoleTile(workspaceId: workspaceId, memberId: id, customer: customer),
         // #4182 -- the customer's client records, for whoever may read them; the server decides the customer
         if (ref.watch(clientRecordsOfferedProvider))
           _Section(
@@ -216,25 +219,30 @@ class BillingCustomerRecord extends ConsumerWidget {
           HeldClassesCard(workspaceId: workspaceId, hostWorkspaceId: targetWorkspaceId),
         // #4164 B2 — the customer's own account access: its grants are read
         // by who manages the customers only.
-        if (canManage)
-          _Section(
-            title: l10n.billingAccessAction,
-            children: [
-              Text(l10n.billingAccessIntro),
-              _door(
-                key: ValueKey('billing-customer-access-$id'),
-                icon: Icons.key_outlined,
-                label: l10n.billingCustomerManage,
-                onPressed: () => showBillingAccessDialog(
-                  context,
-                  commands: ref.read(billingAccessCommandProvider),
-                  workspaceId: workspaceId,
-                  customer: customer,
-                  now: ref.read(clockProvider).now,
-                ),
-              ),
-            ],
+        if (canManage) _access(context, ref),
+      ],
+    );
+  }
+
+  /// The customer's own account access, and the task that grants or ends it.
+  Widget _access(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return _Section(
+      title: l10n.billingAccessAction,
+      children: [
+        Text(l10n.billingAccessIntro),
+        _door(
+          key: ValueKey('billing-customer-access-${customer.subjectId}'),
+          icon: Icons.key_outlined,
+          label: l10n.billingCustomerManage,
+          onPressed: () => showBillingAccessDialog(
+            context,
+            commands: ref.read(billingAccessCommandProvider),
+            workspaceId: workspaceId,
+            customer: customer,
+            now: ref.read(clockProvider).now,
           ),
+        ),
       ],
     );
   }

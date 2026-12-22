@@ -77,10 +77,19 @@ GoRouter _router(String at) => GoRouter(
       pageBuilder: (context, state) => MaterialPage<void>(
         key: const ValueKey('/m'),
         child: Scaffold(
-          body: TextButton(
-            key: const ValueKey('link-b'),
-            onPressed: () => openRecordFrom(context, '/x/b'),
-            child: const Text('open b from m'),
+          body: Column(
+            children: [
+              TextButton(
+                key: const ValueKey('link-b'),
+                onPressed: () => openRecordFrom(context, '/x/b'),
+                child: const Text('open b from m'),
+              ),
+              TextButton(
+                key: const ValueKey('over-b'),
+                onPressed: () => openRecordOver(context, '/x/b'),
+                child: const Text('open b over m'),
+              ),
+            ],
           ),
         ),
       ),
@@ -270,4 +279,18 @@ void main() {
     expect(_at(r), '/m');
     expect(_k('link-b'), findsOneWidget);
   });
+
+  for (final size in [desk, phone]) {
+    testWidgets('at ${size.width.toInt()} a record opened over a page is a page of its own, and Back returns to that page', (tester) async {
+      final r = await _pump(tester, '/m', size);
+      await tester.tap(_k('over-b'));
+      await _frames(tester);
+      expect(_at(r), '/x/b', reason: 'the record is opened by its own address');
+      expect(_k('page-b'), findsOneWidget);
+      r.pop();
+      await _frames(tester);
+      expect(_at(r), '/m');
+      expect(_k('over-b'), findsOneWidget);
+    });
+  }
 }
