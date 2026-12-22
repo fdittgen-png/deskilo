@@ -145,6 +145,14 @@ Map<String, String> memberMonograms(Ref ref) {
   );
 }
 
+/// The member the open business knows as the account given, for whoever holds
+/// an account only (a badge at the kiosk). Null while the member list is not
+/// read, and for an account the business does not count.
+final memberIdOfAccountProvider = Provider.autoDispose.family<String?, String>((ref, userId) {
+  final members = ref.watch(workspaceMembersProvider).value;
+  return userId.isEmpty ? null : members?.where((m) => m.userId == userId).firstOrNull?.id;
+});
+
 /// One account/workspace context for private personal preferences (#1791).
 @Riverpod(keepAlive: true)
 ({String? account, String? workspace}) personalPreferenceContext(Ref ref) => (

@@ -46,15 +46,17 @@ void main() {
               MemberAvatarByMember(memberId: 'hugo', name: 'Hugo Leroy'),
               MemberAvatarByMember(memberId: 'ines', name: 'Ines Arnaud'),
               MemberAvatarByMember(memberId: 'marc', name: 'Marc Petit'),
+              // the same person, known by the account of a badge
+              MemberAvatarOfAccount(userId: 'user-marc', name: 'Marc Petit', avatarPath: null),
             ],
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(MemberAvatar), findsNWidgets(3));
+    expect(find.byType(MemberAvatar), findsNWidgets(4));
     expect(find.text('HL'), findsOneWidget);
     expect(find.text('IA'), findsOneWidget);
-    expect(find.text('MP'), findsOneWidget);
+    expect(find.text('MP'), findsNWidgets(2));
   });
 }

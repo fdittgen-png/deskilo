@@ -79,3 +79,34 @@ class MemberAvatar extends ConsumerWidget {
     );
   }
 }
+
+/// A [MemberAvatar] of the person known by their account alone, as a badge
+/// names them: the same letters as everywhere else once the members are read.
+class MemberAvatarOfAccount extends ConsumerWidget {
+  const MemberAvatarOfAccount({
+    required this.userId,
+    required this.name,
+    required this.avatarPath,
+    this.radius = 20,
+    super.key,
+  });
+
+  /// The auth user id of the person.
+  final String userId;
+
+  /// As [MemberAvatar.name].
+  final String name;
+
+  /// As [MemberAvatar.avatarPath].
+  final String? avatarPath;
+
+  final double radius;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => MemberAvatar(
+    memberId: ref.watch(memberIdOfAccountProvider(userId)),
+    name: name,
+    avatarPath: avatarPath,
+    radius: radius,
+  );
+}

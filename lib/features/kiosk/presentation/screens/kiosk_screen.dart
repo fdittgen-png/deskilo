@@ -159,25 +159,15 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
         .contains(WorkspaceFeature.kioskMemberPhotos);
     unawaited(showAppDialog<void>(
       context: context,
-      // A badge names an account; the member it belongs to is watched, so the
-      // monogram comes as soon as the member list is read.
-      builder: (_) => Consumer(
-        builder: (_, ref, _) => KioskSuccessCard(
-          actionLabel: actionLabel,
-          memberName: identity.name,
-          showsAvatar: showPhoto && identity.userId.isNotEmpty,
-          memberId: ref
-              .watch(workspaceMembersProvider)
-              .value
-              ?.where((m) => m.userId == identity.userId)
-              .firstOrNull
-              ?.id,
-          avatarPath: identity.hasAvatar ? _photoPathOf(identity.userId) : null,
-          targetName: title,
-          rangeText: booksWindow
-              ? bookingRangeText(context, appFormatOf(context), l10n, request.start, request.end)
-              : null,
-        ),
+      builder: (_) => KioskSuccessCard(
+        actionLabel: actionLabel,
+        memberName: identity.name,
+        avatarUserId: showPhoto ? identity.userId : null,
+        avatarPath: identity.hasAvatar ? _photoPathOf(identity.userId) : null,
+        targetName: title,
+        rangeText: booksWindow
+            ? bookingRangeText(context, appFormatOf(context), l10n, request.start, request.end)
+            : null,
       ),
     ));
   }

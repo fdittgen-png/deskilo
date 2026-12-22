@@ -15,8 +15,7 @@ class KioskSuccessCard extends StatefulWidget {
     super.key,
     required this.actionLabel,
     required this.memberName,
-    required this.showsAvatar,
-    required this.memberId,
+    required this.avatarUserId,
     required this.avatarPath,
     required this.targetName,
     required this.rangeText,
@@ -25,13 +24,9 @@ class KioskSuccessCard extends StatefulWidget {
   final String actionLabel;
   final String memberName;
 
-  /// Whether the subject's face is on the receipt (#616): not with the
-  /// feature off, nor for a badge that names no account.
-  final bool showsAvatar;
-
-  /// The subject as a member, for their monogram; null while the member list
-  /// is not read, which shows the plain first letter.
-  final String? memberId;
+  /// The subject's auth user id for their profile photo (#616) — null
+  /// hides the avatar entirely (feature off or unknown user).
+  final String? avatarUserId;
 
   /// The photo the subject's profile names; null shows their initial.
   final String? avatarPath;
@@ -75,10 +70,11 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
         children: [
           // #616 — the badge's face: the member's photo when they set
           // one, their initial otherwise.
-          if (widget.showsAvatar) ...[
-            MemberAvatar(
+          if (widget.avatarUserId case final userId?
+              when userId.isNotEmpty) ...[
+            MemberAvatarOfAccount(
               key: const ValueKey('kiosk-summary-avatar'),
-              memberId: widget.memberId,
+              userId: userId,
               name: widget.memberName,
               avatarPath: widget.avatarPath,
               radius: 32,

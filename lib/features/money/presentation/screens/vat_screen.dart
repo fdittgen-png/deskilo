@@ -224,6 +224,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     AppSnack.success(context, l10n.vatSaved);
   }
 
+  /// Whether [rates] cannot be shown yet: none were read, or they are those of
+  /// the business before, which must not be taken as drafts either.
+  bool _waitsFor(AsyncValue<List<VatRate>> rates) =>
+      !rates.hasValue && rates.isLoading || !_loaded && rates.isReloading;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -235,10 +240,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     final ratesAsync = ref.watch(vatRatesProvider);
     final title = l10n.vatTitle;
     // #4659 -- only the first read shows the spinner: a re-read (after a Save) keeps the page, its scroll and its focus
-    // -- while the rates of the business before are neither shown nor taken as drafts.
-    if (workspace == null ||
-        !ratesAsync.hasValue && ratesAsync.isLoading ||
-        !_loaded && ratesAsync.isReloading) {
+    if (workspace == null || _waitsFor(ratesAsync)) {
       return Scaffold(
         appBar: pageBar(context, title: title),
         body: const LoadingView(),

@@ -242,7 +242,7 @@ Future<ProviderContainer> _sessionInFirst(_TwoBusinesses businesses, _CountedPla
 /// Lets every read under way answer.
 Future<void> _settle(ProviderContainer container) async {
   for (var i = 0; i < 40; i++) {
-    await Future<void>.delayed(const Duration(milliseconds: 1));
+    await Future<void>.delayed(Duration.zero);
     await container.pump();
   }
 }
