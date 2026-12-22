@@ -6,12 +6,11 @@
 // rules are the server's: only a real, active place of the business is a home, the filters keep
 // what is homed in a place or below it, and a page is bounded and continues from its cursor.
 import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import 'demo_stock_ids.dart';
+import 'demo_stock_config_commands.dart';
 import 'demo_stock_ledger.dart';
 
 class DemoStockRegistry implements StockRegistry {
@@ -19,7 +18,7 @@ class DemoStockRegistry implements StockRegistry {
 
   final String _workspaceId;
   final DemoStockLedger _ledger;
-  final StockConfigCommands _config;
+  final DemoStockConfigCommands _config;
 
   /// Item id -> (barcode, price in cents, cost in minor units of one inventory unit).
   static const catalogue = <String, (String, int, String?)>{
@@ -30,14 +29,6 @@ class DemoStockRegistry implements StockRegistry {
     'demo-item-bottle': ('2000000000251', 25, '10'),
     // #4442 -- the installation cable, priced and costed per metre
     'demo-item-cable': ('2000000000268', 135, '62'),
-  };
-
-  /// Item id -> the place it belongs at: the eye-level shelf of the sales floor, the back room,
-  /// the store's shelf A where the mugs are kept (#5061); the syrup has none yet.
-  final Map<String, String?> _homes = {
-    'demo-item-beans': DemoStockPlace.eyeShelf,
-    'demo-item-milk': DemoStockPlace.back,
-    'demo-item-mugs': DemoStockPlace.shelf,
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);
@@ -71,7 +62,7 @@ class DemoStockRegistry implements StockRegistry {
     final rows = <StockRegistryRow>[];
     for (final item in _ledger.itemList) {
       final entry = catalogue[item.id];
-      final home = byId[_homes[item.id]];
+      final home = byId[_config.homePlaces[item.id]];
       if (noHome && home != null) continue;
       if (scope != null && (home == null || !scope.contains(home.id))) continue;
       var held = ExactQuantity.zero;
@@ -119,6 +110,6 @@ class DemoStockRegistry implements StockRegistry {
         throw const StockConfigRefused('home_location_id', StockRefusal.homeInvalid);
       }
     }
-    _homes[itemId] = placeId;
+    _config.homePlaces[itemId] = placeId;
   }
 }

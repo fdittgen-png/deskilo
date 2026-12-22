@@ -65,9 +65,8 @@ Future<bool> runOnboardingAction({required BuildContext context,
             intent.destination != null &&
             Uri.parse(intent.destination!).path != '/onboarding';
         if (!explicitTask) {
-          // The result selects this session's destination, not the account's
-          // saved default. Synchronous activation leaves no delayed selection
-          // write that could race another account or workspace switch.
+          // Entered at once, before anything is awaited: no other account or
+          // workspace switch can come between the answer and the selection.
           subscriptions[2].close();
           _activateCreated(ref, workspaceId);
           subscriptions.add(ref.listenManual<AsyncValue<String?>>(activeWorkspaceIdProvider, (before, after) {
@@ -99,15 +98,18 @@ Future<void> _settle(WidgetRef ref) async {
   await ref.read(enabledFeaturesProvider.future);
 }
 
-/// #2562 C2c -- a space created on the chosen host is selected THERE (its
-/// connection, session only), never as a space of this server.
+/// Enters the created or joined space, which is also where the next start
+/// opens. #2562 C2c -- a space created on the chosen host is selected THERE
+/// (its connection, session only), never as a space of this server.
 void _activateCreated(WidgetRef ref, String workspaceId) {
   final notifier = ref.read(activeWorkspaceIdProvider.notifier);
   switch (ref.read(creationHostProvider)) {
     case final host?:
       notifier.activateConnected(workspaceId, host.source);
     case null:
-      notifier.activate(workspaceId);
+      // Not awaited: the person enters without waiting for the save, which
+      // traces its own failure and stops when another choice replaces it.
+      unawaited(notifier.select(workspaceId));
   }
 }
 

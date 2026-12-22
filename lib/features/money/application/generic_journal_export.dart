@@ -39,10 +39,30 @@ final class JournalNeedsLocalBook extends GenericJournal {
   const JournalNeedsLocalBook();
 }
 
-/// These roles have no usable account; nothing was written.
+/// These kinds of entry ([roles]) have no usable account, and these
+/// [documents] could not be booked; nothing was written.
 final class JournalBlocked extends GenericJournal {
-  const JournalBlocked(this.roles);
+  const JournalBlocked(this.roles, {this.documents = const []});
   final List<String> roles;
+  final List<String> documents;
+
+  /// Everything that stopped the journal, for a file that lists it in one row.
+  List<String> get subjects => [...roles, ...documents];
+}
+
+/// [count] documents belong to no issuer, [first] the earliest one's number:
+/// the postings leave them out, so nothing was written.
+final class JournalWithoutIssuer extends GenericJournal {
+  const JournalWithoutIssuer(this.count, this.first);
+  final int count;
+  final String first;
+}
+
+/// The register holds [count] documents of the year and the books none of
+/// their entries: a file would be a header line that looks finished.
+final class JournalNothingPosted extends GenericJournal {
+  const JournalNothingPosted(this.count);
+  final int count;
 }
 
 /// #3884 -- the books hold [count] entries (or chart accounts) this build
@@ -251,14 +271,9 @@ DatevPurchases? datevPurchasesOf(GenericJournal? read, int creditorBase) =>
         postings: postings,
         parties: parties,
       ),
-      JournalBlocked(:final roles) => DatevPurchases(
-        creditorBase: creditorBase,
-        blocked: roles,
-      ),
-      JournalNeedsRates(:final documents) => DatevPurchases(
-        creditorBase: creditorBase,
-        blocked: documents,
-      ),
+      JournalBlocked(:final subjects) => DatevPurchases(creditorBase: creditorBase, blocked: subjects),
+      JournalWithoutIssuer(:final first) => DatevPurchases(creditorBase: creditorBase, blocked: [first]),
+      JournalNeedsRates(:final documents) => DatevPurchases(creditorBase: creditorBase, blocked: documents),
       _ => null,
     };
 
@@ -310,7 +325,8 @@ class GenericJournalExport {
     if (opening is JournalUnreadable) return opening;
     if (opening is! JournalPosted) {
       return JournalOpeningRefused(FiscalYear(start, eve), switch (opening) {
-        JournalBlocked(:final roles) => roles,
+        JournalBlocked(:final subjects) => subjects,
+        JournalWithoutIssuer(:final first) => [first],
         JournalNeedsRates(:final documents) => documents,
         _ => const <String>[],
       });
@@ -432,12 +448,23 @@ class GenericJournalExport {
   }) {
     if (set.unreadable > 0) return JournalUnreadable(set.unreadable);
     if (set.blockers.isNotEmpty) {
-      final roles = {
-        for (final b in set.blockers)
-          if (b.block != PostingBlock.missingRate) b.subject,
-      };
-      return roles.isNotEmpty
-          ? JournalBlocked([...roles])
+      final roles = <String>{};
+      final documents = <String>{};
+      for (final b in set.blockers) {
+        switch (b.block) {
+          // Named first: without them no other answer is complete.
+          case PostingBlock.documentsWithoutIssuer:
+            return JournalWithoutIssuer(b.count, b.subject);
+          case PostingBlock.unclassifiedTax || PostingBlock.unbalanced:
+            documents.add(b.subject);
+          case PostingBlock.missingRate:
+            break;
+          case _:
+            roles.add(b.subject);
+        }
+      }
+      return roles.isNotEmpty || documents.isNotEmpty
+          ? JournalBlocked([...roles], documents: [...documents])
           : JournalNeedsRates([for (final b in set.blockers) b.subject]);
     }
     if (chart == null) {

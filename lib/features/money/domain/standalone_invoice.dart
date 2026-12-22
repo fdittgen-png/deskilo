@@ -7,6 +7,7 @@
 // preview is its own answer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'document_handover.dart';
 import 'line_price.dart';
 import 'previewed_document.dart';
 import 'sales_policy.dart';
@@ -36,6 +37,7 @@ class StandaloneLine {
     this.requestedOn,
     this.price,
     this.policies = const SalesPolicies(),
+    this.deliveryAddress,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -85,6 +87,9 @@ class StandaloneLine {
 
   /// Whether a part of the line may be delivered, on a quotation or an order line; nothing said: the order's word.
   final SalesPolicies policies;
+
+  /// Where the line's goods go, on a quotation or an order line; null: where the document's go.
+  final HandoverAddress? deliveryAddress;
 
   /// Whether the line supplies goods, from the stock or not: its way of changing hands is asked for.
   bool get suppliesGoods => supply == 'goods';
@@ -161,7 +166,7 @@ class StandaloneLine {
 
   /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
   /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day),
-  /// with its policies, said as none in the same way, and with where its price comes from, when that is known: the server
+  /// with its policies and its own delivery address, said as none in the same way, and with where its price comes from, when that is known: the server
   /// keeps a price sent as typed and works any other out again.
   Map<String, Object?> toDatedWire() => {
     ...toWire(),
@@ -170,6 +175,7 @@ class StandaloneLine {
       null => null,
     },
     SalesPolicies.key: policies.toWire(),
+    DocumentHandover.addressFact: deliveryAddress?.toWire(),
     if (price case final p?) 'price_source': p.source.wire,
   };
 
@@ -195,6 +201,9 @@ class StandaloneLine {
   /// The same line with [policies] as its own word on being delivered in parts.
   StandaloneLine withPolicies(SalesPolicies policies) => _copy((c) => c.policies = policies);
 
+  /// The same line with its goods going to [address] (null: where the document's go).
+  StandaloneLine withDeliveryAddress(HandoverAddress? address) => _copy((c) => c.deliveryAddress = address);
+
   factory StandaloneLine.fromJson(JsonReader r) {
     final u = r.objectOrNull('unit');
     return StandaloneLine(
@@ -218,6 +227,7 @@ class StandaloneLine {
         null => null,
       },
       policies: SalesPolicies.fromJson(r.raw(SalesPolicies.key)),
+      deliveryAddress: HandoverAddress.ofLine(r.raw(DocumentHandover.addressFact)),
       pieceTags: [
         for (final u in r.objects('units', (u) => u.stringOr('tag')))
           if (u.isNotEmpty) u,
@@ -245,7 +255,8 @@ class _LineCopy {
       lineNo = _from.lineNo,
       requestedOn = _from.requestedOn,
       price = _from.price,
-      policies = _from.policies;
+      policies = _from.policies,
+      deliveryAddress = _from.deliveryAddress;
 
   final StandaloneLine _from;
   String? lineId;
@@ -264,6 +275,7 @@ class _LineCopy {
   DateTime? requestedOn;
   LinePrice? price;
   SalesPolicies policies;
+  HandoverAddress? deliveryAddress;
 
   /// The line as set.
   StandaloneLine get line => StandaloneLine(
@@ -286,6 +298,7 @@ class _LineCopy {
     requestedOn: requestedOn,
     price: price,
     policies: policies,
+    deliveryAddress: deliveryAddress,
   );
 }
 

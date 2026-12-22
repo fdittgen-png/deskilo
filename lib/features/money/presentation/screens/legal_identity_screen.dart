@@ -27,9 +27,9 @@ import '../../application/jurisdiction/installed_vat_filings.dart';
 import '../../application/save_legal_identity.dart' show LegalIdentityRequest;
 import '../../domain/address_window.dart';
 import '../../providers/money_providers.dart';
+import '../books/books_link_tile.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../widgets/address_window_field.dart';
-import '../widgets/book_profile_sheet.dart';
 import '../widgets/canada_tax_fields.dart';
 import '../widgets/einvoice_identity_fields.dart';
 import '../widgets/legal_identity_sections.dart';
@@ -416,7 +416,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
             id: 'accounting',
             title: l10n.purchaseBillSectionAccounting,
             padded: true,
-            children: const [BookProfileSection()],
+            children: const [BooksLinkTile()],
           ),
     ];
   }

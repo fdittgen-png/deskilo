@@ -1,0 +1,89 @@
+{
+  "@@locale": "en",
+  "lineAddressField": "Delivery address of this line",
+  "@lineAddressField": {
+    "description": "A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to."
+  },
+  "lineAddressAsDocument": "Same as the whole document",
+  "@lineAddressAsDocument": {
+    "description": "The choice of a line that has no address of its own."
+  },
+  "lineAddressLine": "{line} goes to {address}",
+  "@lineAddressLine": {
+    "description": "On the page and the printed confirmation: a line whose goods go to another address than the document’s.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "description": "the description of the line"
+      },
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
+  "goodsDeliverSeveralAddresses": "The lines go to different addresses. Each address gets a delivery of its own.",
+  "@goodsDeliverSeveralAddresses": {
+    "description": "In the delivery sheet, above the lines grouped by address."
+  },
+  "goodsDeliverNoAddress": "Without a delivery address",
+  "@goodsDeliverNoAddress": {
+    "description": "The heading of the lines that say no address, in the delivery sheet."
+  },
+  "deliveryTrackingTitle": "Carrier and tracking code",
+  "@deliveryTrackingTitle": {
+    "description": "The button on a delivery and the title of its sheet."
+  },
+  "deliveryCarrierField": "Carrier",
+  "@deliveryCarrierField": {
+    "description": "A field: the name of who carries the delivery."
+  },
+  "deliveryTrackingField": "Tracking code",
+  "@deliveryTrackingField": {
+    "description": "A field: the carrier’s code to follow the delivery by."
+  },
+  "deliveryCarrierLine": "Carrier: {carrier}",
+  "@deliveryCarrierLine": {
+    "description": "On a delivery and its printed note: who carries it.",
+    "placeholders": {
+      "carrier": {
+        "type": "String",
+        "description": "the name of the carrier"
+      }
+    }
+  },
+  "deliveryTrackingLine": "Tracking code: {code}",
+  "@deliveryTrackingLine": {
+    "description": "On a delivery and its printed note: the code to follow it by.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "description": "the carrier’s code, a reference"
+      }
+    }
+  },
+  "deliveryTrackingSaved": "The delivery is updated.",
+  "@deliveryTrackingSaved": {
+    "description": "Shown after the carrier and the code were saved."
+  },
+  "deliveryTrackingNotSaved": "The carrier and the code were not saved. Try again.",
+  "@deliveryTrackingNotSaved": {
+    "description": "Shown when the save failed for a reason the app has no words for."
+  },
+  "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
+  "@goodsDeliveryRefusalSeveralAddresses": {
+    "description": "A delivery was refused: its lines go to several addresses."
+  },
+  "goodsDeliveryRefusalTracking": "The carrier’s name or the tracking code is too long, or holds a line break.",
+  "@goodsDeliveryRefusalTracking": {
+    "description": "Saving the carrier was refused."
+  },
+  "goodsDeliveryRefusalUnknownDelivery": "This delivery is no longer there. Open the page again.",
+  "@goodsDeliveryRefusalUnknownDelivery": {
+    "description": "Saving the carrier was refused: the business has no such delivery."
+  },
+  "orderEventTracked": "Carrier or tracking code of a delivery updated",
+  "@orderEventTracked": {
+    "description": "A step in the history of an order."
+  }
+}

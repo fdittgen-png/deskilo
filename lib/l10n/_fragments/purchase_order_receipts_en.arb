@@ -39,18 +39,6 @@
   "@purchaseOrderReceivedOn": {
     "description": "#3307 goods receipts"
   },
-  "purchaseOrderReceiveLine": "{description} ({left} to come)",
-  "@purchaseOrderReceiveLine": {
-    "description": "#3307 goods receipts",
-    "placeholders": {
-      "description": {
-        "type": "String"
-      },
-      "left": {
-        "type": "String"
-      }
-    }
-  },
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "@purchaseOrderQuantityInUnit": {
     "description": "#5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word",
@@ -87,5 +75,101 @@
         "type": "String"
       }
     }
+  },
+  "purchaseOrderReceiveSubmit": "Record the delivery",
+  "@purchaseOrderReceiveSubmit": {
+    "description": "Button that records the delivery of an order as entered"
+  },
+  "purchaseOrderReceiveUsual": "Everything arrived as ordered",
+  "@purchaseOrderReceiveUsual": {
+    "description": "What the delivery form opens with when no goods go into stock"
+  },
+  "purchaseOrderReceiveDifferent": "Something is different",
+  "@purchaseOrderReceiveDifferent": {
+    "description": "Button that opens the lines of a delivery, to change what arrived"
+  },
+  "purchaseOrderReceiveOrdered": "{ordered} ordered, {left} to come",
+  "@purchaseOrderReceiveOrdered": {
+    "description": "Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg",
+    "placeholders": {
+      "ordered": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveArrived": "Arrived",
+  "@purchaseOrderReceiveArrived": {
+    "description": "Field: how much of the line arrived, rejected goods included"
+  },
+  "purchaseOrderReceiveRejected": "Rejected",
+  "@purchaseOrderReceiveRejected": {
+    "description": "Field: how much of what arrived was refused at the door"
+  },
+  "purchaseOrderReceiveAccepted": "{accepted} accepted",
+  "@purchaseOrderReceiveAccepted": {
+    "description": "Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg",
+    "placeholders": {
+      "accepted": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectedTooMany": "More rejected than arrived",
+  "@purchaseOrderReceiveRejectedTooMany": {
+    "description": "Problem under the field Rejected"
+  },
+  "purchaseOrderDraftOf": "Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftOf": {
+    "description": "What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderDraftUndated": "Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftUndated": {
+    "description": "The same for a draft whose day is not known",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderNoDay": "no day given",
+  "@purchaseOrderNoDay": {
+    "description": "Stands after Expected delivery when the order names no day"
+  },
+  "purchaseOrderColumnOrdered": "Ordered",
+  "@purchaseOrderColumnOrdered": {
+    "description": "Column of an order's lines: the quantity ordered"
+  },
+  "purchaseOrderColumnReceived": "Received",
+  "@purchaseOrderColumnReceived": {
+    "description": "Column of an order's lines: the quantity accepted so far"
+  },
+  "purchaseOrderColumnInStock": "In stock",
+  "@purchaseOrderColumnInStock": {
+    "description": "Column of an order's lines: the quantity put away into stock"
+  },
+  "purchaseOrderColumnPrice": "Price before VAT",
+  "@purchaseOrderColumnPrice": {
+    "description": "Column of an order's lines: the price of one unit before VAT"
+  },
+  "purchaseOrderColumnTotal": "Total before VAT",
+  "@purchaseOrderColumnTotal": {
+    "description": "Column of an order's lines: the total of the line before VAT"
   }
 }

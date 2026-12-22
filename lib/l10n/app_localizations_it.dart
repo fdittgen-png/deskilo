@@ -7907,7 +7907,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa sede non ha ancora conti. Parta dal piano proposto o aggiunga i suoi.';
 
   @override
-  String get bookChartPageTitle => 'Piano dei conti';
+  String get bookChartPageTitle => 'Contabilità';
 
   @override
   String get bookChartRefused =>
@@ -7942,8 +7942,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'Questi conti saranno aggiunti, ognuno con il tipo di scrittura che registra da oggi. Potrà modificarli in seguito.';
+  String bookChartSuggestedIntro(String day) {
+    return 'Questi conti saranno aggiunti, ognuno con il suo tipo di scrittura, dal $day. Potrà modificarli in seguito.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8542,6 +8543,73 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bookingWalkUpTodayError =>
       'Un check-in spontaneo deve iniziare oggi.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Applicare i conti dal $day';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'File per il $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · l’anno inizia il $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Completare i conti';
+
+  @override
+  String get booksFixKeeper => 'Indicare chi tiene i conti';
+
+  @override
+  String get booksKeeperAccountant => 'Il mio commercialista';
+
+  @override
+  String get booksKeeperMe => 'Io, qui';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documenti prima del $day non hanno conti',
+      one: '1 documento prima del $day non ha conti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText => 'Chi tiene i conti, il piano dei conti e i file';
+
+  @override
+  String get booksNeedAccounts =>
+      'Aggiunga prima i conti: per questo paese non c’è un elenco proposto completo.';
+
+  @override
+  String get booksNoSite =>
+      'La contabilità richiede l’indirizzo della sua attività e non è stato possibile leggerne uno.';
+
+  @override
+  String get booksQuestion => 'Chi tiene la sua contabilità?';
+
+  @override
+  String get booksStepDone => 'Pronto';
+
+  @override
+  String get booksStepExport => 'Registri ed esportazione';
+
+  @override
+  String get booksStepKeeper => 'Chi tiene i conti';
+
+  @override
+  String get booksStepNotNeeded => 'Non serve';
+
+  @override
+  String get booksStepOpen => 'Da fare';
 
   @override
   String get bootFailedBody =>
@@ -12079,6 +12147,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get defaultPeriodTitle => 'Periodo di prenotazione predefinito';
 
   @override
+  String get deliveryCarrierField => 'Corriere';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Corriere: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Consegnato il $date';
   }
@@ -12101,6 +12177,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Da consegnare';
+
+  @override
+  String get deliveryTrackingField => 'Codice di tracciamento';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Codice di tracciamento: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'Il corriere e il codice non sono stati salvati. Riprova.';
+
+  @override
+  String get deliveryTrackingSaved => 'La consegna è aggiornata.';
+
+  @override
+  String get deliveryTrackingTitle => 'Corriere e codice di tracciamento';
 
   @override
   String get demoEntryAction => 'Esplora lo spazio dimostrativo';
@@ -19973,11 +20067,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverNegative => 'Una quantità consegnata non è negativa.';
 
   @override
+  String get goodsDeliverNoAddress => 'Senza indirizzo di consegna';
+
+  @override
   String get goodsDeliverNothing =>
       'Inserisca una quantità su almeno una riga.';
 
   @override
   String get goodsDeliverQuantity => 'Quantità consegnata ora';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'Le righe vanno a indirizzi diversi. Ogni indirizzo riceve una consegna propria.';
 
   @override
   String get goodsDeliverSheetTitle => 'Consegnare merci';
@@ -20008,6 +20109,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Una riga i cui pezzi sono nominati si consegna per intero.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'Queste righe vanno a indirizzi diversi, e una consegna va a un solo indirizzo. Consegna separatamente le righe di ogni indirizzo.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'Il nome del corriere o il codice di tracciamento è troppo lungo o contiene un’interruzione di riga.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'Questa consegna non esiste più. Apri di nuovo la pagina.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -25554,7 +25667,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Associa prima questi ruoli nel piano dei conti: $roles';
+    return 'Questi tipi di scrittura non hanno ancora un conto: $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'Questi documenti non sono stati registrati: $documents';
   }
 
   @override
@@ -25574,11 +25692,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'Il giornale nasce da una contabilità tenuta qui: configura prima il piano dei conti dell\'emittente.';
+      'Il registro richiede una contabilità tenuta qui: indichi prima chi la tiene.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'Questi acquisti sono in una valuta diversa da quella dello spazio e non hanno un tasso di cambio registrato; non è stato scritto nulla. Registri prima il tasso di ciascuno: $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documenti dell’anno non sono nei conti: nessun file creato.',
+      one: '1 documento dell’anno non è nei conti: nessun file creato.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25609,6 +25739,19 @@ class AppLocalizationsIt extends AppLocalizations {
       other:
           'I libri contengono $count registrazioni che questa versione dell\'app non conosce, quindi non viene esportato nulla. Aggiorna prima l\'app.',
       one: 'I libri contengono 1 registrazione che questa versione dell\'app non conosce, quindi non viene esportato nulla. Aggiorna prima l\'app.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documenti non appartengono a nessun indirizzo della sua attività, il primo è $first. Non è stato scritto nulla.',
+      one:
+          '1 documento non appartiene a nessun indirizzo della sua attività: $first. Non è stato scritto nulla.',
     );
     return '$_temp0';
   }
@@ -27485,6 +27628,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get libraryYours => 'I suoi modelli';
+
+  @override
+  String get lineAddressAsDocument => 'Come tutto il documento';
+
+  @override
+  String get lineAddressField => 'Indirizzo di consegna di questa riga';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line va all’indirizzo $address';
+  }
 
   @override
   String lineFromQuote(String quote, String line) {
@@ -32635,6 +32789,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderEventOther => 'Modificato';
 
   @override
+  String get orderEventTracked =>
+      'Corriere o codice di tracciamento di una consegna aggiornato';
+
+  @override
   String orderEventWhenWho(String when, String who) {
     return '$when · $who';
   }
@@ -37092,7 +37250,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderCancelReason => 'Perché viene annullato?';
 
   @override
+  String get purchaseOrderColumnInStock => 'A magazzino';
+
+  @override
+  String get purchaseOrderColumnOrdered => 'Ordinato';
+
+  @override
+  String get purchaseOrderColumnPrice => 'Prezzo senza IVA';
+
+  @override
+  String get purchaseOrderColumnReceived => 'Ricevuto';
+
+  @override
+  String get purchaseOrderColumnTotal => 'Totale senza IVA';
+
+  @override
   String get purchaseOrderDescription => 'Cosa si ordina';
+
+  @override
+  String purchaseOrderDraftOf(String day, int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Bozza del $day · $_temp0 · $total';
+  }
+
+  @override
+  String purchaseOrderDraftUndated(int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Bozza · $_temp0 · $total';
+  }
 
   @override
   String get purchaseOrderEdit => 'Modifica l’ordine';
@@ -37121,11 +37316,6 @@ class AppLocalizationsIt extends AppLocalizations {
     String ordered,
   ) {
     return '$description: $received di $ordered ricevuti';
-  }
-
-  @override
-  String purchaseOrderLineRejected(String rejected) {
-    return '$rejected respinti';
   }
 
   @override
@@ -37183,6 +37373,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderNew => 'Nuovo ordine';
 
   @override
+  String get purchaseOrderNoDay => 'nessun giorno indicato';
+
+  @override
   String get purchaseOrderNote => 'Nota per il fornitore';
 
   @override
@@ -37208,9 +37401,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderReceive => 'Registra una consegna';
 
   @override
-  String purchaseOrderReceiveLine(String description, String left) {
-    return '$description ($left in arrivo)';
+  String purchaseOrderReceiveAccepted(String accepted) {
+    return '$accepted accettato';
   }
+
+  @override
+  String get purchaseOrderReceiveArrived => 'Arrivato';
+
+  @override
+  String get purchaseOrderReceiveDifferent => 'Qualcosa è diverso';
 
   @override
   String get purchaseOrderReceiveNote => 'Nota (facoltativa)';
@@ -37220,14 +37419,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indica cosa è arrivato di almeno una riga';
 
   @override
-  String purchaseOrderReceiveRejected(String description) {
-    return '$description: respinti';
+  String purchaseOrderReceiveOrdered(String ordered, String left) {
+    return '$ordered ordinato, $left in arrivo';
   }
 
   @override
-  String purchaseOrderReceiveRejectedIn(String description, String unit) {
-    return '$description: rifiutato, in $unit';
-  }
+  String get purchaseOrderReceiveRejected => 'Rifiutato';
+
+  @override
+  String get purchaseOrderReceiveRejectedTooMany =>
+      'Più rifiutato che arrivato';
 
   @override
   String get purchaseOrderReceiveRejectionReason => 'Motivo del rifiuto';
@@ -37237,6 +37438,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indicate perché questa merce è respinta';
 
   @override
+  String get purchaseOrderReceiveSubmit => 'Registra la consegna';
+
+  @override
   String purchaseOrderReceiveTitle(String reference) {
     return 'Consegna di $reference';
   }
@@ -37244,6 +37448,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get purchaseOrderReceiveTooMany =>
       'Più di quanto resta di questa riga';
+
+  @override
+  String get purchaseOrderReceiveUsual => 'Tutto è arrivato come ordinato';
 
   @override
   String get purchaseOrderReceivedOn => 'Arrivato il';
@@ -51055,7 +51262,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockGoodsNone =>
-      'Nessuna merce è collegata (nulla di registrato non equivale a nessuna).';
+      'Non risulta registrata merce messa a magazzino.';
 
   @override
   String stockGoodsRow(String item, String entered, String stored) {
@@ -51067,6 +51274,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockGoodsUnavailable => 'La merce non le viene mostrata.';
+
+  @override
+  String stockInStockAs(String entered, String stored) {
+    return '$entered ($stored a magazzino)';
+  }
 
   @override
   String get stockItemAddButton => 'Aggiungi un articolo';
@@ -51376,6 +51588,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockNoLot => 'Senza lotto';
 
   @override
+  String get stockOrderNothingInStock =>
+      'Nulla di questo ordine è a magazzino.';
+
+  @override
   String get stockPlaceActive => 'In uso';
 
   @override
@@ -51482,16 +51698,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lasciato vuoto: tutto ciò che questa consegna porta di questa riga.';
 
   @override
-  String get stockPutAwayAlso => 'Collocare anche a magazzino';
+  String get stockPutAwayAlso => 'Metti la merce a magazzino';
 
   @override
   String get stockPutAwayCheck => 'Controlla';
 
   @override
-  String get stockPutAwayCost => 'Costo di queste merci';
+  String get stockPutAwayCost => 'Quanto costa la merce, IVA esclusa';
 
   @override
   String get stockPutAwayCostEntered => 'Un totale che inserisco';
+
+  @override
+  String stockPutAwayCostForeign(String orderCurrency, String currency) {
+    return 'L’ordine è in $orderCurrency: inserisci il totale in $currency.';
+  }
 
   @override
   String get stockPutAwayCostOrder => 'Il prezzo dell’ordine';
@@ -51506,6 +51727,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPutAwayCostUnknown => 'Non noto';
+
+  @override
+  String get stockPutAwayDifferent => 'Altro posto, lotto o costo';
 
   @override
   String get stockPutAwayDone => 'Collocato.';
@@ -51529,6 +51753,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPutAwayNothing => 'Non resta nulla da collocare.';
 
   @override
+  String get stockPutAwayOwnPlaces => 'Ogni articolo al suo posto';
+
+  @override
   String stockPutAwayPieceProblem(int piece, String problem) {
     return 'Pezzo $piece: $problem';
   }
@@ -51547,7 +51774,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayRemaining => 'Collocare il resto';
+  String stockPutAwayRemainingOf(String day) {
+    return 'Collocare il resto del $day';
+  }
 
   @override
   String stockPutAwayTagAllRead(int needed) {
@@ -51611,7 +51840,24 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockPutAwayUsual(String where, String place, String cost) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'one': 'in $place',
+      'own': 'ogni articolo al suo posto',
+      'other': 'scegli un posto',
+    });
+    String _temp1 = intl.Intl.selectLogic(cost, {
+      'order': 'al prezzo dell’ordine',
+      'other': 'costo non noto',
+    });
+    return 'Tutto è arrivato come ordinato · $_temp0 · $_temp1';
+  }
+
+  @override
   String get stockPutAwayVariant => 'Variante';
+
+  @override
+  String get stockPutAwayWholePlace => 'Posto per tutta la consegna';
 
   @override
   String stockQuantityPieces(int count, String quantity) {

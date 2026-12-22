@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity, JsonReader;
 
 import '../../../core/format/decimal_input.dart' show exactQuantityFromInput;
+import 'document_handover.dart' show DocumentHandover;
 import 'standalone_invoice.dart' show StandaloneLine;
 
 /// What a delivery is made from. The wire word is [wire].
@@ -69,12 +70,14 @@ class DeliverableLine {
   bool get done => left.isZero;
 }
 
-/// One delivery: when, and how much of each line.
+/// One delivery: when, how much of each line, how the goods changed hands and who carries them.
 class GoodsDelivery {
   const GoodsDelivery({
     required this.id,
     required this.deliveredAt,
     required this.lines,
+    this.handover = const DocumentHandover(),
+    this.carriage = const DeliveryCarriage(),
   });
 
   final String id;
@@ -82,6 +85,25 @@ class GoodsDelivery {
 
   /// Line id -> quantity delivered.
   final Map<String, ExactQuantity> lines;
+
+  /// How the goods changed hands and the address they went to, as the document confirmed them; neither on a delivery from
+  /// before.
+  final DocumentHandover handover;
+
+  /// Who carries the goods and the code to follow them by.
+  final DeliveryCarriage carriage;
+}
+
+/// Who carries a delivery and the code it is followed by; either may be blank, which is none.
+class DeliveryCarriage {
+  const DeliveryCarriage({this.carrier = '', this.trackingCode = ''});
+
+  /// The longest name and the longest code the server takes (set_delivery_tracking_v1).
+  static const carrierMaxLength = 80;
+  static const trackingCodeMaxLength = 64;
+
+  final String carrier;
+  final String trackingCode;
 }
 
 /// The goods lines of a document with what its deliveries took out of each.
@@ -186,4 +208,7 @@ abstract interface class GoodsDeliveryPort {
     required Map<String, ExactQuantity> lines,
     required String requestId,
   });
+
+  /// Says who carries the delivery [deliveryId] and its code; the same said again changes nothing.
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage);
 }

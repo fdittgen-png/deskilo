@@ -33,6 +33,7 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.origin => l.lineOriginKept,
   StandaloneLineFact.priceSource => l.standaloneFieldPrice,
   StandaloneLineFact.requestedOn => l.orderFieldRequestedOn,
+  StandaloneLineFact.deliveryAddress => l.handoverAddressField,
   StandaloneLineFact.shipConfirmedOn => l.orderFieldShipsOn,
   _ => null,
 };

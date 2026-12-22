@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../../core/backend/context_client_providers.dart';
 import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../workspace/presentation/widgets/member_note_composer.dart';
@@ -50,8 +51,9 @@ class ContextThreadComposer extends ConsumerStatefulWidget {
 }
 
 class _ContextThreadComposerState extends ConsumerState<ContextThreadComposer> {
-  String? _previousWorkspace;
-  bool _switchedWorkspace = false;
+  /// The business the session was in before a reference chose another one, who was in it, and the connected
+  /// installation it lives on. Null until one is chosen.
+  ({String? account, String workspaceId, String? host})? _loan;
   bool _autoChosen = false;
 
   late final ActiveWorkspaceId _activeNotifier = ref.read(activeWorkspaceIdProvider.notifier);
@@ -67,21 +69,27 @@ class _ContextThreadComposerState extends ConsumerState<ContextThreadComposer> {
   @override
   void dispose() {
     // The workspace chosen for references is only lent to this thread.
-    final previous = _previousWorkspace;
-    if (_switchedWorkspace && previous != null) {
+    if (_loan case final loan?) {
       final notifier = _activeNotifier;
-      unawaited(Future.microtask(() => notifier.select(previous)));
+      unawaited(Future.microtask(
+          () => notifier.giveBack(loan.workspaceId, account: loan.account, source: loan.host)));
     }
     super.dispose();
   }
 
   /// References (a reservation, a space, an invoice…) belong to a workspace: when I belong to several, I choose
-  /// which one the picker and the links speak about.
+  /// which one the picker and the links speak about. For this thread only: the saved default stays.
   Future<void> _chooseWorkspace(String id) async {
-    _previousWorkspace ??= await ref.read(activeWorkspaceIdProvider.future);
-    _switchedWorkspace = true;
+    final account = ref.read(currentAccountIdProvider);
+    final before = await ref.read(activeWorkspaceIdProvider.future);
+    // Nothing is lent to a thread that closed, or to another account, meanwhile.
+    if (!mounted || ref.read(currentAccountIdProvider) != account) return;
+    final host = ref.read(selectedWorkspaceHostProvider);
+    if (before != null) {
+      _loan ??= (account: account, workspaceId: before, host: host?.workspaceId == before ? host?.source : null);
+    }
     // The composer watches the active workspace: it rebuilds on its own.
-    await ref.read(activeWorkspaceIdProvider.notifier).select(id);
+    _activeNotifier.activate(id);
   }
 
   /// A group's other members, who can be mentioned.

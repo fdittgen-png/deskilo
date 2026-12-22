@@ -10,7 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
-import 'demo_document_handover.dart' show demoTaxPlaceWarning;
+import 'demo_document_handover.dart' show demoLineAddressesJson, demoTaxPlaceWarning;
 import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
@@ -290,6 +290,7 @@ CustomerOrder demoOrderView(
         'line_origins': r.origins,
         'line_dates': demoLineDates(o, r),
         'line_prices': demoLinePricesJson(r.lines),
+        'line_addresses': demoLineAddressesJson(r.lines),
         'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],

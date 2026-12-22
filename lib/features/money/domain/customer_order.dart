@@ -33,6 +33,7 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+export 'delivery_destination.dart' show lineDestinations;
 export 'document_handover.dart';
 // the goods lines an order delivers
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;

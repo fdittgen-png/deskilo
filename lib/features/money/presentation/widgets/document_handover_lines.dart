@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_address.dart';
 import '../../domain/document_handover.dart';
+import '../../domain/standalone_invoice.dart' show StandaloneLine;
 
 /// The name of [mode]; a word this app does not know is shown as the server sent it ([word]).
 String deliveryModeLabel(AppLocalizations l10n, DeliveryMode mode, {String word = ''}) => switch (mode) {
@@ -30,17 +31,25 @@ String handoverAddressText(AppLocalizations l10n, CustomerAddressDraft d) => [
 ].where((part) => part.trim().isNotEmpty).join(', ');
 
 /// What the paper says of [handover], worded: how the goods change hands and where they go, each empty when the document
-/// does not say it.
-({String mode, String address}) handoverPrintWords(AppLocalizations l10n, DocumentHandover handover) => (
+/// does not say it. A line of [lines] that goes elsewhere is named with its address after the document's.
+({String mode, String address}) handoverPrintWords(
+  AppLocalizations l10n,
+  DocumentHandover handover, [
+  Iterable<StandaloneLine> lines = const [],
+]) => (
   mode: switch (handover.mode) {
     final mode? => l10n.handoverLine(deliveryModeLabel(l10n, mode, word: handover.modeWord)),
     null => '',
   },
-  address: switch (handover.delivery) {
-    final address? when handover.mode == DeliveryMode.delivered && address.taken =>
-      l10n.handoverAddressLine(handoverAddressText(l10n, address.draft)),
-    _ => '',
-  },
+  address: [
+    if (handover.mode == DeliveryMode.delivered) ...[
+      if (handover.delivery case final address? when address.taken)
+        l10n.handoverAddressLine(handoverAddressText(l10n, address.draft)),
+      for (final line in lines)
+        if (line.deliveryAddress case final own? when own.taken && own.place != handover.delivery?.place)
+          l10n.lineAddressLine(line.description, handoverAddressText(l10n, own.draft)),
+    ],
+  ].join(' · '),
 );
 
 /// The lines of a document's page: how the goods change hands, where they go or that no address is there yet, and the
@@ -50,7 +59,7 @@ class DocumentHandoverLines extends StatelessWidget {
     super.key,
     required this.handover,
     required this.taxPlaceWarning,
-    required this.holdsGoods,
+    required this.lines,
     this.style,
   });
 
@@ -59,15 +68,15 @@ class DocumentHandoverLines extends StatelessWidget {
   /// The goods go to another country than the customer's, as the server says.
   final bool taxPlaceWarning;
 
-  /// Whether a line of the document sells goods; without any, nothing changes hands.
-  final bool holdsGoods;
+  /// The document's lines; without goods among them, nothing changes hands.
+  final List<StandaloneLine> lines;
   final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final words = handoverPrintWords(l10n, handover);
-    if (!holdsGoods || words.mode.isEmpty) return const SizedBox.shrink();
+    final words = handoverPrintWords(l10n, handover, lines);
+    if (!lines.any((line) => line.suppliesGoods) || words.mode.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

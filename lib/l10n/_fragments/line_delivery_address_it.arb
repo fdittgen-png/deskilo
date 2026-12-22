@@ -1,0 +1,19 @@
+{
+  "@@locale": "it",
+  "lineAddressField": "Indirizzo di consegna di questa riga",
+  "lineAddressAsDocument": "Come tutto il documento",
+  "lineAddressLine": "{line} va all’indirizzo {address}",
+  "goodsDeliverSeveralAddresses": "Le righe vanno a indirizzi diversi. Ogni indirizzo riceve una consegna propria.",
+  "goodsDeliverNoAddress": "Senza indirizzo di consegna",
+  "deliveryTrackingTitle": "Corriere e codice di tracciamento",
+  "deliveryCarrierField": "Corriere",
+  "deliveryTrackingField": "Codice di tracciamento",
+  "deliveryCarrierLine": "Corriere: {carrier}",
+  "deliveryTrackingLine": "Codice di tracciamento: {code}",
+  "deliveryTrackingSaved": "La consegna è aggiornata.",
+  "deliveryTrackingNotSaved": "Il corriere e il codice non sono stati salvati. Riprova.",
+  "goodsDeliveryRefusalSeveralAddresses": "Queste righe vanno a indirizzi diversi, e una consegna va a un solo indirizzo. Consegna separatamente le righe di ogni indirizzo.",
+  "goodsDeliveryRefusalTracking": "Il nome del corriere o il codice di tracciamento è troppo lungo o contiene un’interruzione di riga.",
+  "goodsDeliveryRefusalUnknownDelivery": "Questa consegna non esiste più. Apri di nuovo la pagina.",
+  "orderEventTracked": "Corriere o codice di tracciamento di una consegna aggiornato"
+}

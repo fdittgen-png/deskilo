@@ -1,7 +1,4 @@
 {
-  "purchaseOrderLineRejected": "{rejected} abgelehnt",
-  "purchaseOrderReceiveRejected": "{description}: abgelehnt",
-  "purchaseOrderReceiveRejectedIn": "{description}: abgelehnt, in {unit}",
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
   "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
