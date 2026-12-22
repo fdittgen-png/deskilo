@@ -241,7 +241,10 @@ class SupplierRecord extends ConsumerWidget {
                 key: const ValueKey('search-record-unreadable'),
               ),
             )
-          : Column(
+          // The whole record is one scrolling page: the payables are a plain column that the purchases sheet scrolls
+          // itself, and a short window has no room for a list of its own under the cards.
+          : SingleChildScrollView(
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // #3855 -- the member this supplier also is, linked as the same person
@@ -255,16 +258,15 @@ class SupplierRecord extends ConsumerWidget {
                 if (supplier != null && held.contains(purchaseManagePermission))
                   PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.supplier, subjectId: supplier.id,
                       subjectName: supplier.name),
-                Expanded(
-                  child: SupplierPayablesView(
-                    workspaceId: workspaceId,
-                    supplierId: supplierId,
-                    canPay: held.contains(purchasePayPermission),
-                    canOffset: held.contains(purchaseOffsetPermission),
-                    onOpen: (id) async => openRecordFrom(context, '$purchaseDocPath/$id'),
-                  ),
+                SupplierPayablesView(
+                  workspaceId: workspaceId,
+                  supplierId: supplierId,
+                  canPay: held.contains(purchasePayPermission),
+                  canOffset: held.contains(purchaseOffsetPermission),
+                  onOpen: (id) async => openRecordFrom(context, '$purchaseDocPath/$id'),
                 ),
               ],
+              ),
             ),
     );
   }
