@@ -5,6 +5,7 @@
 // to the route or the surface that reaches it, that route's class, permissions and features, the record a walk seeds,
 // a locale and a stable test key; where the syntax cannot say which route reaches it, the row says "unresolved" and
 // why, for the walks of the flows to settle. `dart run tool/build_surface_manifest.dart` writes the manifest.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -156,6 +157,37 @@ extension on _PlantedState { void _more() => showAppSheet<void>(context: context
       expect(_row(rows, 'showAppSheet').parents, ['/planted']);
     });
 
+    test('a call through an import prefix, and a provider marked for generation, lead to what they open', () {
+      final rows = _rows({
+        'lib/app/routes/planted_routes.dart': _routes,
+        'lib/features/planted/planted_saver.dart': '''
+void askPlanted(BuildContext context) => showAppDialog<void>(context: context, builder: (_) => const Text(''));
+''',
+        'lib/features/planted/planted_provider.dart': '''
+import 'planted_saver.dart' as impl;
+@Riverpod(keepAlive: true)
+Saver plantedSaver(Ref ref) => Saver(impl.askPlanted);
+''',
+        'lib/features/planted/planted_page.dart':
+            'class PlantedPage extends ConsumerWidget { Widget build(c, ref) => TextButton(onPressed: () => ref.read(plantedSaverProvider)(c)); }',
+      });
+      expect(_row(rows, 'showAppDialog').parents, ['/planted']);
+    });
+
+    test('a row of tabs is a site of the page that builds it, whichever way it is built', () {
+      final rows = _rows({
+        'lib/app/routes/planted_routes.dart': _routes,
+        'lib/features/planted/planted_page.dart':
+            'class PlantedPage extends StatelessWidget { Widget build(c) => AppBar(bottom: AppTabBar.bottom(tabs: const [])); }',
+        'lib/features/planted/planted_record.dart':
+            'class PlantedRecord extends StatelessWidget { Widget build(c) => AppTabBar(tabs: const []); }',
+      });
+      expect(
+        {for (final r in rows) (r.kind, r.parents.single)},
+        {('tabs', '/planted'), ('tabs', '/planted/:id')},
+      );
+    });
+
     test('a launch no route, shell or surface reaches is unresolved, naming where its uses end', () {
       final rows = _rows({
         'lib/features/planted/planted_hook.dart': '''
@@ -229,6 +261,25 @@ class PlantedDraft extends StatelessWidget {
         manifest!,
       );
       expect(problems, isEmpty, reason: problems.join('\n'));
+    });
+
+    // The counts are worked out here and not kept in the file: a total would change with every surface added, and two
+    // changes that each add one would meet on that line.
+    test('the manifest keeps one line per row and no totals, and its rows have the standing the sources give them', () {
+      final json = jsonDecode(File('$root/$manifestPath').readAsStringSync()) as Map<String, Object?>;
+      expect(json.keys, ['generatedBy', 'routes', 'surfaces']);
+      final written = {'resolved': 0, 'unresolved': 0, 'excluded': 0};
+      for (final row in (json['surfaces']! as List<Object?>).cast<Map<String, Object?>>()) {
+        final standing = row.containsKey('excluded') ? 'excluded' : row['parent'] is String ? 'unresolved' : 'resolved';
+        written[standing] = written[standing]! + 1;
+      }
+      final excluded = built.rows.where((r) => r.excluded != null).length;
+      final unresolved = built.rows.where((r) => r.unresolved != null).length;
+      expect(written, {
+        'resolved': built.rows.length - excluded - unresolved,
+        'unresolved': unresolved,
+        'excluded': excluded,
+      }, reason: 'run `$manifestCommand`');
     });
 
     test('every surface the nested-surfaces scan finds has a row: the two scans agree', () {
