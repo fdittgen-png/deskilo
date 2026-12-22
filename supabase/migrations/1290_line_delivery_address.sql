@@ -1,4 +1,4 @@
- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
 -- (six columns, six internal functions and one command; the readers and writers of quotes, orders and deliveries keep their
@@ -154,6 +154,14 @@ $fn$;
 revoke execute on function public.document_tax_place_warning(jsonb, jsonb) from public, anon, authenticated;
 
 
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
 
 -- customer_quote_line_clean: the key of the line, checked and kept as a choice
 do $patch$

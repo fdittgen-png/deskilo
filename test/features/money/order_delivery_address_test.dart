@@ -166,7 +166,7 @@ class _Port implements GoodsDeliveryPort {
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {
-    if (carriage.carrier == 'Refused') throw PostgrestException(message: 'refused', code: DkCode.dkj08);
+    if (carriage.carrier == 'Refused') throw const PostgrestException(message: 'refused', code: DkCode.dkj08);
     said.add((deliveryId, carriage.carrier, carriage.trackingCode));
   }
 }
