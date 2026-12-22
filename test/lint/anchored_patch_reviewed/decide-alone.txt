@@ -1,0 +1,15 @@
+# restates the functions that decide a bill, a credit note, a held bill and a claim from their snapshots
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every later patch (the approval
+# limit, the request records, the currency's own grain, the closed periods, the named codes); against them the change is
+# the block that refuses one's own decision and, after the write, the record of a decision taken alone. The list of bills
+# to approve asks the same function, and a payable's JSON has one key more. pgTAP 957 and 958 run every branch; 206, 212
+# to 215, 226, 340 to 342 and 751 keep their answers.
+decide_purchase_v1@1284
+purchase_approval_eligible@1284
+release_purchase_hold_v1@1284
+apply_supplier_credit_note_v1@1284
+offset_member_claim_v1@1284
+record_member_reimbursement_v1@1284
+reverse_purchase_allocation_v1@1284
+record_supplier_payment_v1@1284
+purchase_obligation_json@1284

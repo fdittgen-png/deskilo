@@ -113,7 +113,7 @@ reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000035a2","role":"authenticated"}',true);
 set local role authenticated;
 select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035aa','00000000-0000-4000-8000-0000000035a7',1,false,'No','00000000-0000-4000-8000-0000000035c5')$$,'42501','purchase decision is not available','other tenant refused');
-select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a9',1,true,'','00000000-0000-4000-8000-0000000035c6')$$,'P0001','another person must decide a purchase you submitted','default zero still refuses own approval');
+select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a9',1,true,'','00000000-0000-4000-8000-0000000035c6')$$,'DKX11','another person must decide a purchase you submitted','default zero still refuses own approval');
 select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a7',2,false,'No','00000000-0000-4000-8000-0000000035cd')$$,'P0001','stale revision','stale revision is still refused');
 select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035ac',1,true,'','00000000-0000-4000-8000-0000000035cc')$$,'P0001','only a supplier bill is decided here','receipt decision remains on event path');
 
@@ -123,9 +123,9 @@ select is((select count(*)::int from public.purchase_requests where workspace_id
 select is((select count(*)::int from public.purchase_obligations where workspace_id='00000000-0000-4000-8000-0000000035a3'),0,'denied attempts create no obligations');
 insert into public.setting_values (scope,workspace_id,key,value) values ('workspace','00000000-0000-4000-8000-0000000035a3','purchase.single_approval_below_units','1');
 set local role authenticated;
-select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035af',1,true,'','00000000-0000-4000-8000-0000000035c7')$$,'P0001','another person must decide a purchase you submitted','sender at threshold refused');
-select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035b1',1,true,'','00000000-0000-4000-8000-0000000035c8')$$,'P0001','another person must decide a purchase you submitted','drafter above threshold refused');
-select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a9',1,false,'No','00000000-0000-4000-8000-0000000035c9')$$,'P0001','another person must decide a purchase you submitted','own rejection still refused');
+select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035af',1,true,'','00000000-0000-4000-8000-0000000035c7')$$,'DKX11','another person must decide a purchase you submitted','sender at threshold refused');
+select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035b1',1,true,'','00000000-0000-4000-8000-0000000035c8')$$,'DKX11','another person must decide a purchase you submitted','drafter above threshold refused');
+select throws_ok($$select public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a9',1,false,'No','00000000-0000-4000-8000-0000000035c9')$$,'DKX11','another person must decide a purchase you submitted','own rejection still refused');
 select is(public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a9',1,true,'','00000000-0000-4000-8000-0000000035ca')->>'state','approved','below threshold own approval preserved');
 select is(public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a7',1,false,'No','00000000-0000-4000-8000-0000000035cb')->>'state','rejected','other-maker decision succeeds after recovery');
 select is(public.decide_purchase_v1('00000000-0000-4000-8000-0000000035a3','00000000-0000-4000-8000-0000000035a7',1,false,'No','00000000-0000-4000-8000-0000000035cb')->>'state','rejected','same request replay remains idempotent');
