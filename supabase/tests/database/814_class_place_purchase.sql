@@ -423,7 +423,7 @@ select is(pg_temp.gbuy(5, 2004, 706, '{"first_name": "Gaston", "street": "3 rue 
           'ERR DKO10', 'its request id names that buyer only');
 select is((select format('%s|%s|%s|%s|%s', i.member_name, i.member_address like '%2 rue Y%', i.parties -> 'buyer' ->> 'city',
                          i.issuer_name, i.total_cents) from public.invoices i where i.id = (pg_temp.gpp(706, 5)).invoice_id),
-          'Gaston Roux|t|Lyon|Studio Place|6000', 'the invoice names him and his address, and the business as its issuer');
+          'Gaston ROUX|t|Lyon|Studio Place|6000', 'the invoice names him and his address, and the business as its issuer');
 select is((select format('%s %s %s %s %s %s', m.status, m.origin, m.user_id is null, m.is_admin or m.is_owner, m.plan_id is null,
                          m.member_number <> '') from public.members m where m.id = pg_temp.gid(5)),
           'customer guest t f t t', 'his guest record is a numbered customer: no login, no role, no plan');

@@ -1009,7 +1009,10 @@ begin
       if public.session_place_purchase_lapse(v_id, false) then
         v_lapsed := v_lapsed + 1;
       end if;
-    exception when others then
+    -- a refusal (every DK code), a broken constraint or a value that does not fit belongs to this hold alone. A deadlock
+    -- or a server short of memory is no fault of the hold: it ends the run, and the next minute tries them all again
+    exception when sqlstate 'DK000' or plpgsql_error or integrity_constraint_violation or data_exception
+                or insufficient_privilege then
       v_failed := v_failed + 1;
       raise warning 'class place purchase % could not be let go: %', v_id, sqlstate;
     end;

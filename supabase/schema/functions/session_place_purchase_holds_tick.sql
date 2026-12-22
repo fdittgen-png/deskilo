@@ -9,14 +9,25 @@ AS $function$
 declare
   v_id uuid;
   v_lapsed int := 0;
+  v_failed int := 0;
 begin
   for v_id in select d.id from public.session_place_purchases d where d.state = 'held' and d.hold_until <= now()
                order by d.hold_until, d.id
   loop
-    if public.session_place_purchase_lapse(v_id, false) then
-      v_lapsed := v_lapsed + 1;
-    end if;
+    -- each hold in its own block: one that cannot be let go stays held for the next minute's run and never keeps the
+    -- holds of other people, or of other businesses, from ending
+    begin
+      if public.session_place_purchase_lapse(v_id, false) then
+        v_lapsed := v_lapsed + 1;
+      end if;
+    -- a refusal (every DK code), a broken constraint or a value that does not fit belongs to this hold alone. A deadlock
+    -- or a server short of memory is no fault of the hold: it ends the run, and the next minute tries them all again
+    exception when sqlstate 'DK000' or plpgsql_error or integrity_constraint_violation or data_exception
+                or insufficient_privilege then
+      v_failed := v_failed + 1;
+      raise warning 'class place purchase % could not be let go: %', v_id, sqlstate;
+    end;
   end loop;
-  return jsonb_build_object('holds_lapsed', v_lapsed);
+  return jsonb_build_object('holds_lapsed', v_lapsed, 'holds_failed', v_failed);
 end;
 $function$
