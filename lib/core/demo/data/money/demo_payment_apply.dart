@@ -136,14 +136,27 @@ int _notPaidBack(DemoMoney m, Invoice note) {
 
 /// What is settled of [invoice] in the demo, as `invoice_settled_cents`: its live credit notes less what was paid back
 /// on them, and what its match paid less what of it was kept as a credit on the account.
-int _settled(DemoMoney m, Invoice invoice) {
+int demoSettled(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
   final credited = _creditNotesOf(m, invoice).fold(0, (sum, c) => sum + _notPaidBack(m, c));
   final paid = match == null || match.pending ? 0 : match.paidCents;
-  final kept = m.ledger
-      .where((e) => m.creditsMade[e.id]?.invoiceId == invoice.id)
-      .fold(0, (sum, e) => sum + e.amountCents);
-  return credited + paid - kept;
+  return credited + paid - demoKeptCredit(m, invoice.id);
+}
+
+/// What the payments of invoice [invoiceId] left as a credit on the account, of the credits made [before] an instant.
+int demoKeptCredit(DemoMoney m, String invoiceId, {bool Function(DateTime at)? before}) => m.ledger
+    .where((e) => m.creditsMade[e.id]?.invoiceId == invoiceId && (before == null || before(e.createdAt)))
+    .fold(0, (sum, e) => sum + e.amountCents);
+
+/// What the customer's statement and account keep of [document] under [match], as `customer_statement_items` and
+/// `member_account` do: an invoice what its payments did not cover, also once it is settled (its credit note, below
+/// zero, covers that), with [kept] of them a credit on the account; a credit note what was not paid back, below zero;
+/// nothing once the remainder is written off.
+int demoAccountLeft(Invoice document, InvoiceMatch? match, {required int kept}) {
+  if (match == null || match.pending) return document.totalCents;
+  if (match.writeoffAt != null) return 0;
+  if (document.totalCents >= 0) return max(0, document.totalCents - match.paidCents + kept);
+  return match.settles == MatchResolution.refunded ? min(0, document.totalCents + match.paidCents.abs()) : 0;
 }
 
 /// What is still due on [invoice] in the demo, as `invoice_still_due_cents`: the total less what is settled, less the
@@ -155,7 +168,7 @@ int demoStillDue(DemoMoney m, Invoice invoice) {
       : (m.invoiceMatchPaymentsStore[invoice.id] ?? const <InvoiceMatch>[])
             .where((p) => p.pending)
             .fold(0, (sum, p) => sum + p.paidCents);
-  return max(0, invoice.totalCents - _settled(m, invoice) - waiting);
+  return max(0, invoice.totalCents - demoSettled(m, invoice) - waiting);
 }
 
 /// What is to be paid back on credit note [note] in the demo, as `credit_note_refund_due_cents`: what its invoice has
@@ -172,7 +185,7 @@ int demoRefundDue(DemoMoney m, Invoice note) {
         final later => later > 0,
       })
       .fold(0, (sum, c) => sum + _notPaidBack(m, c));
-  return max(0, min(own, _settled(m, credited) - credited.totalCents - newer));
+  return max(0, min(own, demoSettled(m, credited) - credited.totalCents - newer));
 }
 
 /// The open invoices of [paymentLedgerId]'s payer and what each can take of

@@ -374,13 +374,14 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (invoice == null) throw StateError('unknown invoice');
     if (invoice.isVoided) throw const PostgrestException(message: 'invoice is voided', code: DkCode.dki03);
     // #506 — a STANDING partial accepts ADDITIONAL payments against the
-    // remaining amount; anything else refuses like before.
+    // remaining amount, and so does a settled invoice once a cancelled credit
+    // note leaves something due; anything else refuses like before.
     final existing = _m.invoiceMatchesStore[invoiceId];
     final additional =
         existing != null &&
         !existing.pending &&
-        existing.settles == MatchResolution.underAccepted &&
-        existing.writeoffAt == null;
+        existing.writeoffAt == null &&
+        (existing.settles == MatchResolution.underAccepted || demoStillDue(_m, invoice) > 0);
     if (existing != null && !additional) {
       throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
     }

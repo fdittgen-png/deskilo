@@ -5,13 +5,27 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_business_receivables.dart';
+import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart';
+import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/invoices.dart' show seededMoney;
+
+/// A space that has [money] and nothing else the statement reads.
+class _Space extends Fake implements DemoSpaceParts {
+  _Space(this.money);
+
+  @override
+  final DemoMoney money;
+
+  @override
+  final FakeWorkspaceRepository workspaces = FakeWorkspaceRepository();
+}
 
 /// The documents of one customer, by a short name.
 class _Books {
@@ -60,6 +74,19 @@ class _Books {
 
   Future<void> payOut(String id) =>
       money.invoiceCommands.settleCreditInvoice(id);
+
+  /// The customer's statement: each document with what is left of it, "credited" where credit notes cover it, and the
+  /// balance; then the balance of the account, which counts what is owed to the customer.
+  Future<String> statement() async {
+    final read = await demoCustomerStatementReader(_Space(money))
+        .read('ws-1', _first.memberId, _first.issuedAt.add(const Duration(days: 365)));
+    final account = await money.accountQueries.fetchMemberAccount(_first.memberId);
+    return [
+      for (final c in read.currencies)
+        for (final l in c.lines) '${l.number} ${l.stillDueCents} ${l.state.name}${l.credited ? ' credited' : ''}',
+      '${read.currencies.fold(0, (sum, c) => sum + c.balanceCents)} / ${account.netPositionCents}',
+    ].join(', ');
+  }
 
   /// What the receivables list: each document with its amount.
   Future<Map<String, int>> listed() async {
@@ -182,5 +209,55 @@ void main() {
       'over_credit_note',
     );
     expect((books.due('A'), books.back('CN')), (0, 0));
+  });
+
+  test('settled at the lowered amount, the balance is nothing: the invoice keeps what its credit note covers', () async {
+    final books = await _Books.open();
+    books
+      ..issue('A', 373680)
+      ..issue('CN', -17760, credits: 'A', day: 1);
+    expect(await books.statement(), 'A 373680 open, CN -17760 creditNote, 355920 / -355920');
+    expect(await books.pay('A', 355920), 'exact');
+    expect(await books.statement(), 'A 17760 partlyPaid credited, CN -17760 creditNote, 0 / 0');
+  });
+
+  test('an excess kept as a credit is the customer\'s once; an invoice without a credit note leaves the statement', () async {
+    final books = await _Books.open();
+    books
+      ..issue('A', 10000)
+      ..issue('CN', -3000, credits: 'A', day: 1);
+    await books.pay('A', 9000, MatchResolution.overCreditNote);
+    expect(await books.statement(), 'A 3000 partlyPaid credited, CN -3000 creditNote, -2000 / 2000');
+    final plain = await _Books.open();
+    plain.issue('B', 10000);
+    await plain.pay('B', 10000);
+    expect(await plain.statement(), '0 / 0');
+  });
+
+  test('a credit note paid back in part keeps the rest, which closed the invoice', () async {
+    final books = await _Books.open();
+    books.issue('A', 10000);
+    await books.pay('A', 9000, MatchResolution.underAccepted);
+    books.issue('CN', -3000, credits: 'A', day: 1);
+    expect(await books.statement(), 'A 1000 partlyPaid credited, CN -3000 creditNote, -2000 / 2000');
+    await books.payOut('CN');
+    expect(await books.statement(), 'A 1000 partlyPaid credited, CN -1000 creditNote, 0 / 0');
+  });
+
+  test('a credit note cancelled after the lowered amount was paid leaves the rest to be collected', () async {
+    final books = await _Books.open();
+    books
+      ..issue('A', 10000)
+      ..issue('CN', -3000, credits: 'A', day: 1);
+    await books.pay('A', 7000);
+    books.money.invoices[1] = books.of('CN').copyWith(voidedAt: DateTime(2026));
+    expect(books.due('A'), 3000);
+    expect(await books.pay('A', 3000), 'exact');
+    expect((books.due('A'), await books.statement()), (0, '0 / 0'));
+    await expectLater(
+      books.pay('A', 100),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dki06)),
+      reason: 'settled, it takes no more',
+    );
   });
 }

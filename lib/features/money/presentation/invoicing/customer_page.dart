@@ -266,7 +266,8 @@ class CustomerPage extends StatelessWidget {
   /// Where each open document of [c] stands: money on its way (the invoice
   /// is declared or to match, or its match waits for a second approval) is
   /// to confirm whatever the due date; the rest is late from its due day or
-  /// not yet due. A credit note is not owed by the customer: no bucket.
+  /// not yet due. A credit note is not owed by the customer, nor is what
+  /// credit notes cover of an invoice: no bucket.
   Map<OwedBucket, ({int count, int minor})> _bucketsOf(
     StatementCurrency c,
     List<Receivable> mine,
@@ -274,7 +275,7 @@ class CustomerPage extends StatelessWidget {
     final byId = {for (final r in mine) r.invoiceId: r};
     final buckets = <OwedBucket, ({int count, int minor})>{};
     for (final line in c.lines) {
-      if (line.state == StatementLineState.creditNote) continue;
+      if (line.state == StatementLineState.creditNote || line.credited) continue;
       final due = line.dueOn;
       final bucket =
           line.state == StatementLineState.awaitingApproval ||
