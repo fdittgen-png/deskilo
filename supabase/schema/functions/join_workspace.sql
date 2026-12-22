@@ -53,7 +53,12 @@ begin
       street       = case when coalesce(p.street, '') = ''       then coalesce(v_mi->>'street', '')       else p.street end,
       postal_code  = case when coalesce(p.postal_code, '') = ''  then coalesce(v_mi->>'postal_code', '')  else p.postal_code end,
       city         = case when coalesce(p.city, '') = ''         then coalesce(v_mi->>'city', '')         else p.city end,
-      country_code = case when coalesce(p.country_code, '') = '' then coalesce(v_mi->>'country_code', '') else p.country_code end,
+      -- a stored country no list holds is dropped, not refused: an identity kept from before the country rule must not
+      -- fail the join; the profile's country stays empty, as for an identity without one, and the person picks it
+      country_code = case when coalesce(p.country_code, '') <> '' then p.country_code
+                          when public.country_known(upper(btrim(coalesce(v_mi->>'country_code', ''))), 'postal')
+                          then upper(btrim(v_mi->>'country_code'))
+                          else '' end,
       subdivision  = case when coalesce(p.subdivision, '') = '' then public.subdivision_code(v_mi->>'subdivision') else p.subdivision end,
       phone        = case when coalesce(p.phone, '') = ''        then coalesce(v_mi->>'phone', '')        else p.phone end,
       email        = case when coalesce(p.email, '') = ''        then coalesce(v_mi->>'email', '')        else p.email end,

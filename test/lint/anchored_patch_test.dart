@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // 1260 restates join_workspace (whole in 0200, patched by 0201, 0221, 0781 and 0782, past the ceiling) from its
+  // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
+  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it
+  // (6 lines, migration_share). pgTAP 890 claims a managed profile through it; 441 and 438 keep their answers.
+  'join_workspace@1260',
   // 1256 restates create_order_from_quote_v1 (1122, patched by 1243 and 1248) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the order's currency, the
   // customer's usual method); against it the change is the lines, each naming the quote line it came from (1 line).
@@ -619,7 +624,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_params': 3,
   'item_group_save_core': 3,
   'join_by_invitation': 3,
-  'join_workspace': 4,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'kiosk_act': 6,
   'preview_my_erasure': 4,
