@@ -363,4 +363,4 @@ grant execute on function public.session_room_hire_v1(uuid, uuid) to authenticat
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1291);
+select public.set_deskilo_schema_version(1294);
