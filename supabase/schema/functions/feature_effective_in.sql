@@ -29,7 +29,7 @@ begin
     v_key := v_parent;
     v_depth := v_depth + 1;
     if v_depth > 32 then
-      raise exception 'feature registry cycle at %', p_key;
+      raise exception 'feature registry cycle at %', p_key using errcode = 'XX000';
     end if;
   end loop;
   return true;
