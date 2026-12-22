@@ -12,7 +12,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
-import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
@@ -82,9 +81,9 @@ InvoiceJourney? _journey(
   final invoices = watch
       ? ref.watch(invoicesProvider).value
       : ref.read(invoicesProvider).value;
-  final members = watch
-      ? ref.watch(workspaceMembersProvider).value
-      : ref.read(workspaceMembersProvider).value;
+  final withoutLogin = watch
+      ? ref.watch(_membersWithoutLoginProvider)
+      : ref.read(_membersWithoutLoginProvider);
   // #3742 — no journey on the default rules: none until the business's own
   // are read.
   if (rules == null) return null;
@@ -99,7 +98,7 @@ InvoiceJourney? _journey(
         invoice,
         match,
         events ?? const [],
-        memberHasLogin: _hasLogin(invoice.memberId, members),
+        memberHasLogin: !withoutLogin.contains(invoice.memberId),
       ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
@@ -108,10 +107,14 @@ InvoiceJourney? _journey(
   );
 }
 
-/// Whether the member [memberId] of an invoice has a login; one not among
-/// the [members] read is taken to have one, as nearly every member has.
-bool _hasLogin(String memberId, List<Member>? members) =>
-    members?.any((m) => m.id == memberId && m.isManaged) != true;
+/// The members without a login, customers included: nobody can wait for them
+/// to confirm a payment. One who is not read counts as having a login.
+final _membersWithoutLoginProvider = Provider.autoDispose<Set<String>>(
+  (ref) => {
+    for (final m in ref.watch(workspaceMembersProvider).value ?? const []) // empty-ok: until the members are read, the customer is named as before
+      if (m.isManaged) m.id,
+  },
+);
 
 String invoiceStepLabel(AppLocalizations l10n, InvoiceStep step) =>
     switch (step) {
@@ -399,13 +402,13 @@ final invoiceEventFactsProvider =
     Provider.autoDispose<InvoiceEventFacts Function(Invoice, InvoiceMatch?)>(
       (ref) {
         final events = ref.watch(eventsProvider).value ?? const []; // empty-ok: a failed read is the source `declarations`, whose figures and actions the invoicing screens withhold
-        final members = ref.watch(workspaceMembersProvider).value;
+        final withoutLogin = ref.watch(_membersWithoutLoginProvider);
         return (invoice, match) => (
           journey: journeyFactsOf(
             invoice,
             match,
             events,
-            memberHasLogin: _hasLogin(invoice.memberId, members),
+            memberHasLogin: !withoutLogin.contains(invoice.memberId),
           ),
           declaration: declarationOf(invoice, events),
         );

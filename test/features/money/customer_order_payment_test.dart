@@ -56,6 +56,13 @@ const _lumi = BillingParty(
   paymentMethod: PaymentMethod.bankTransfer,
 );
 
+/// [amountMinor] received by bank transfer before an order's invoice.
+OrderPaymentInput _deposit(int amountMinor) => OrderPaymentInput(
+  amountMinor: amountMinor,
+  method: PaymentMethod.bankTransfer,
+  paidOn: DateTime(2026, 12, 18),
+);
+
 /// Lets the futures and frames of one interaction finish: a few bounded pumps.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
@@ -302,7 +309,7 @@ void main() {
     final (orders, _, workspaceId) = await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
       orders
         ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
-        ..seedMethodLast(ws, PaymentMethod.card);
+        ..seedMethodLast(ws, PaymentMethod.card.wireName);
     });
     await tester.tap(find.byKey(const ValueKey('order-record-payment')));
     await _settle(tester);
@@ -342,8 +349,8 @@ void main() {
     await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
       orders
         ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
-        ..seedAdvanceLast(ws, 1000)
-        ..seedAdvanceLast(ws, 600, confirmed: false);
+        ..seedAdvanceLast(ws, _deposit(1000))
+        ..seedAdvanceLast(ws, _deposit(600), confirmed: false);
     });
     expect(find.text(_en.orderAdvanceReceived('€10.00')), findsOneWidget);
     expect(find.text(_en.orderAdvancePending('€6.00')), findsOneWidget);
@@ -362,7 +369,7 @@ void main() {
     await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
       orders
         ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
-        ..seedAdvanceLast(ws, 600, confirmed: false)
+        ..seedAdvanceLast(ws, _deposit(600), confirmed: false)
         ..seedInvoicedLast(ws, 'INV-2026-0011');
     });
     expect(find.text(_en.orderAdvancePending('€6.00')), findsOneWidget);
@@ -373,7 +380,7 @@ void main() {
     await _open(tester, const CustomerOrderScreen(orderId: 'order-5'), before: (orders, ws) {
       orders
         ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 17))
-        ..seedAdvanceLast(ws, 1000)
+        ..seedAdvanceLast(ws, _deposit(1000))
         ..seedInvoicedLast(ws, 'INV-2026-0011');
     });
     expect(find.text(_en.orderAdvanceReceived('€10.00')), findsOneWidget);
