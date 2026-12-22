@@ -4703,9 +4703,13 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 #### Vínculos
 
-Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie.
+Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie. En **Servicios de este vínculo**, un vínculo puede nombrar los servicios que la persona imparte con él — empleada para las clases, autónoma para las clases particulares; ninguno elegido los cubre todos. Para cambiarlos, termine el vínculo y añada otro ese día.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
+
+#### Sesiones a la espera de un vínculo
+
+Bajo los profesionales, las sesiones por venir cuyo vínculo hay que elegir. Una sesión se imparte bajo el vínculo de su profesional vigente ese día que cubre su servicio, y lo toma sola cuando hay exactamente uno; **Sin indicar** solo cuenta si ningún vínculo indicado la cubre. Una sesión espera cuando **Varios vínculos sirven** — elija uno en **Impartida como** —, cuando su vínculo habrá terminado para entonces (terminar un vínculo lista sus sesiones por venir), o cuando **Ningún vínculo cubre este servicio ese día**: entonces cambie los vínculos del profesional. Una elección hecha sobre la de otra persona se rechaza y la lista se vuelve a leer. Una sesión completada conserva el vínculo bajo el que se impartió, aunque termine más tarde. El vendedor de una sesión es siempre el negocio; nada aquí factura ni paga a nadie.
 
 ### Horario
 
@@ -4783,6 +4787,29 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.
 - Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
+
+### Pedir unirse a una clase
+
+**Público:** Miembro · Administrador/a · Propietario
+
+A algunas clases se accede bajo solicitud: usted lo pide y el estudio acepta o rechaza.
+
+**Pasos**
+
+1. Abra **Clases**. Una clase bajo solicitud muestra **Bajo solicitud** bajo sus plazas, y su botón es **Pedir unirse**.
+2. Toque **Pedir unirse**, escriba un **Mensaje (opcional)** para quien decide y toque **Enviar la solicitud**.
+3. La clase muestra ahora **Esperando al estudio**. Para retirar la solicitud, toque **Retirar** y confirme con **Retirar**; **Mantenerla** no cambia nada.
+
+**Conviene saber**
+
+- Una solicitud en espera no reserva ninguna plaza. Aceptada, su plaza se reserva comprobando de nuevo las reglas de la clase y lo que la paga, y se le avisa. Si la clase está completa en ese momento, la aceptación se rechaza y la solicitud sigue esperando, o usted pasa a la lista de espera, según lo fije el negocio (**Clases: aceptar una solicitud si está completa**).
+- Las solicitudes se cierran 24 horas antes del inicio, salvo que el negocio lo cambie (**Clases: cierre de solicitudes antes del inicio**); una solicitud aún en espera caduca entonces.
+- El mensaje tiene como máximo 280 caracteres, salvo que el negocio lo cambie (**Clases: longitud del mensaje de una solicitud**); con 0 no se ofrece mensaje.
+- Una solicitud no aceptada lo indica en la clase, con el motivo si se dio; puede volver a pedirlo.
+- Un curso se pide una vez, para todas sus sesiones.
+- Si la respuesta no llega, envíe de nuevo: la solicitud nunca se envía dos veces.
+
+**Véase también:** [Clases](help:user.sessions.booking)
 
 ### Mis bonos y abonos
 
@@ -4901,6 +4928,30 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
+
+### Solicitudes para unirse
+
+**Público:** Administrador/a · Propietario
+
+Acepte o rechace las solicitudes para unirse a una clase que esperan una decisión, y fije cómo se participa en una sesión.
+
+**Pasos**
+
+1. Abra **Lista de asistencia**. Mientras haya solicitudes en espera, **Solicitudes para unirse** aparece sobre el día: cada una nombra a la persona, la clase y su hora, su mensaje y cuándo caduca. Las solicitudes de una sesión aparecen también sobre sus personas.
+2. Toque **Aceptar**: la persona queda reservada.
+3. O toque **Rechazar**, escriba un **Motivo (opcional)** que la persona leerá y toque **Rechazar la solicitud**.
+4. Para fijar cómo se participa en una sesión, abra sus personas y elija **Forma de participar en esta sesión**: **Como lo fija su servicio**, **Reservar una plaza** o **Bajo solicitud**. La elección se guarda al instante.
+
+**Conviene saber**
+
+- Decide quien reserva para cualquiera. El profesional de la sesión decide también sus propias sesiones cuando **Clases: quién decide una solicitud** es **El equipo, y el profesional para sus sesiones**. Nadie decide su propia solicitud.
+- Aceptar reserva la plaza comprobando de nuevo las reglas de la clase y lo que la paga. Una clase completa rechaza la aceptación y la solicitud sigue esperando, salvo que **Clases: aceptar una solicitud si está completa** ponga a la persona en la lista de espera.
+- Un motivo tiene como máximo 500 caracteres; uno más largo se indica bajo el campo.
+- Cuando dos personas aceptan a la vez la última plaza, una aceptación pasa y a la otra se le dice que la clase está completa.
+- Una solicitud sin respuesta caduca cuando se cierran las solicitudes antes del inicio. Se avisa a la persona de cada decisión.
+- La forma de participar de un servicio se fija en el servicio (**Forma de participar**), la del negocio en **Clases: forma de participar**. Solo quien gestiona los servicios fija la de una sesión.
+
+**Véase también:** [Lista de asistencia](help:user.sessions.roster)
 
 ### Reservar para un cliente
 
@@ -7361,6 +7412,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**.
+- **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
 **Véase también:** [Compartir los recordatorios](help:user.invoicing.reminders) · [Conciliar un pago recibido](help:user.invoicing.payments)
 
@@ -8072,7 +8124,7 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 - Conectar requiere la función **Interfaz MCP** en el espacio. Si está desactivada, la pantalla le envía a Asistentes.
 - ¿No funciona? **Probar la conexión** indica qué está esperando aún.
 - **Desconectar** elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.
-- Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.
+- Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo. Si en una clase se participa bajo solicitud, su asistente puede enviar su solicitud, con un mensaje breve si lo desea, y retirarla mientras espera; solo el negocio la acepta o la rechaza, nunca un asistente.
 - Si usted puede leer la lista de inscritos o registrar llegadas, su asistente también puede hacerlo por usted: listar las clases y las citas de su día, ver quién está inscrito en una clase, registrar la llegada de una persona, marcar a una persona como no presentada y añadir a una persona sin reserva. Si usted pide citas para clientes, puede buscar a uno de sus clientes por su nombre y pedirle una cita. Pide los mismos derechos que la app y da los mismos motivos cuando rechaza. Un cliente nuevo solo se crea después de que usted lo confirme en la app.
 
 **Véase también:** [Aprobaciones](help:user.advanced.assistants-approve)

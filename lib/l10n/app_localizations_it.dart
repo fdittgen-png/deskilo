@@ -24219,6 +24219,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceTabToInvoice => 'Da fatturare';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule, prima versione, letta al $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule, prima versione, letta al $on, momento impositivo della fattura corretta';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Regole di fatturazione ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Aliquota del $rate ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule, versione del $from, letta al $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule, versione del $from, letta al $on, momento impositivo della fattura corretta';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Regole fiscali applicate';
+
+  @override
   String get invoiceTemplateBodyLabel =>
       'Banda del corpo (le righe della fattura)';
 
@@ -28224,6 +28257,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mcpOpRefund => 'Rimborsare una fattura';
 
   @override
+  String get mcpOpRequestToJoinSession =>
+      'Inviare la sua richiesta di partecipare a un corso';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Chiedere l\'eliminazione di una prenotazione già iniziata';
 
@@ -28288,6 +28325,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Modificare le sue prenotazioni';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Ritirare la sua richiesta di partecipare a un corso';
 
   @override
   String get mcpOverviewTitle => 'Altri database collegati';
@@ -38456,8 +38497,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un rapporto termina dopo il suo inizio';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'Una sessione completata mantiene il rapporto in cui è stata tenuta';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un dipendente è collegato a un membro, un libero professionista o una persona messa a disposizione a un fornitore';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'Questo rapporto è terminato o non è di questo professionista';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -38595,6 +38644,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionRequestOwn =>
       'Nessuno decide la propria richiesta: la decide un’altra persona dello staff.';
+
+  @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Il motivo può contenere al massimo $max caratteri.',
+      one: 'Il motivo può contenere al massimo $max carattere.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionRequestReused =>
@@ -40028,6 +40088,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningStatusTo =>
       'L\'ultimo giorno del periodo di situazione';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'Le regole fiscali datate fissate all’emissione, una riga per regola';
 
   @override
   String get reportFieldMeaningTotal => 'L\'importo dovuto, tutto compreso';
@@ -42520,6 +42584,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Anche fornitore';
 
   @override
+  String get sessionEngagementChoice => 'Tenuta come';
+
+  @override
+  String get sessionEngagementChosen => 'Rapporto salvato';
+
+  @override
   String get sessionEngagementEnd => 'Termina';
 
   @override
@@ -42572,9 +42642,40 @@ class AppLocalizationsIt extends AppLocalizations {
       'Si sovrappone a un altro rapporto dello stesso tipo';
 
   @override
+  String get sessionEngagementServices => 'Servizi di questo rapporto';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'Nessuno scelto: tutti i servizi che il professionista offre.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'dal $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose => 'Più rapporti vanno bene';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Il suo rapporto ($kind) sarà terminato per allora';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'Una sessione è tenuta nel rapporto del suo professionista in vigore quel giorno che copre il suo servizio. Ne scelga uno qui quando più d’uno va bene, o quando è terminato.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'Nessuna sessione attende un rapporto.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'Nessun rapporto copre questo servizio quel giorno: modifichi i rapporti del professionista';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sessioni in attesa di un rapporto';
 
   @override
   String get sessionEngagementsHint =>
@@ -42705,6 +42806,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionHoursWeekly => 'Orari settimanali';
+
+  @override
+  String sessionJoinModeFollows(String mode) {
+    return 'Come lo imposta il suo servizio ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Modo di partecipare: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Modo di partecipare a questa sessione';
 
   @override
   String get sessionNameRequired => 'Dagli un nome.';
@@ -43160,6 +43274,103 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Carnet e abbonamenti';
+
+  @override
+  String get sessionRequestAccept => 'Accetta';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person è prenotato/a';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person è in lista d’attesa';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Chiedi di partecipare';
+
+  @override
+  String get sessionRequestDecline => 'Rifiuta';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'La persona lo legge con la risposta.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Rifiuta la richiesta';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Rifiuta la richiesta di $person';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return 'La richiesta di $person è stata rifiutata';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Tenerla';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Scade il $when senza risposta';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Messaggio (facoltativo)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Al massimo $max caratteri, letti da chi decide.',
+      one: 'Al massimo $max carattere, letto da chi decide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Su richiesta';
+
+  @override
+  String get sessionRequestSend => 'Invia la richiesta';
+
+  @override
+  String get sessionRequestSent =>
+      'La sua richiesta è stata inviata: lo studio le risponderà';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'Lo studio accetta o rifiuta la sua richiesta. Finché attende non tiene alcun posto: il suo posto è prenotato solo quando viene accettata.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Chiedi di partecipare a $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'In attesa dello studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Ritira';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: lo studio non vedrà più la sua richiesta.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Ritirare la richiesta?';
+
+  @override
+  String get sessionRequestWithdrawn => 'La sua richiesta è stata ritirata';
+
+  @override
+  String get sessionRequestsTitle => 'Richieste di partecipazione';
 
   @override
   String get sessionResourceChanged =>

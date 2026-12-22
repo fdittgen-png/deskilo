@@ -37421,6 +37421,48 @@ abstract class AppLocalizations {
   /// **'To invoice'**
   String get invoiceTabToInvoice;
 
+  /// As invoiceTaxRuleVersion, for a rule that has had one version only.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, first version, read on {on}'**
+  String invoiceTaxRuleFirstVersion(String rule, String on);
+
+  /// As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, first version, read on {on}, the tax point of the corrected invoice'**
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on);
+
+  /// Name of a tax rule: the conditions a country sets for issuing an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoicing rules for {country}'**
+  String invoiceTaxRuleIssuing(String country);
+
+  /// Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {rate} for {country}'**
+  String invoiceTaxRuleRate(String rate, String country);
+
+  /// Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, version from {from}, read on {on}'**
+  String invoiceTaxRuleVersion(String rule, String from, String on);
+
+  /// As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, version from {from}, read on {on}, the tax point of the corrected invoice'**
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on);
+
+  /// Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rules applied'**
+  String get invoiceTaxRulesTitle;
+
   /// Invoice report editor (#470)
   ///
   /// In en, this message translates to:
@@ -43664,6 +43706,12 @@ abstract class AppLocalizations {
   /// **'Refund an invoice'**
   String get mcpOpRefund;
 
+  /// #2394 generated from contracts/mcp/operations.json (request_to_join_session)
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request to join a class'**
+  String get mcpOpRequestToJoinSession;
+
   /// #2394 generated from contracts/mcp/operations.json (request_reservation_deletion)
   ///
   /// In en, this message translates to:
@@ -43783,6 +43831,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change your reservations'**
   String get mcpOpUpdateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (withdraw_join_request)
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request to join a class'**
+  String get mcpOpWithdrawJoinRequest;
 
   /// #1625 MCP status: mcpOverviewTitle
   ///
@@ -59945,11 +59999,23 @@ abstract class AppLocalizations {
   /// **'An engagement ends after it starts'**
   String get refusalSessionEngagementDates;
 
+  /// refusal: a completed session keeps its engagement
+  ///
+  /// In en, this message translates to:
+  /// **'A completed session keeps the engagement it was given under'**
+  String get refusalSessionEngagementFrozen;
+
   /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
   ///
   /// In en, this message translates to:
   /// **'An employee is linked to a member, a contractor or a supplied practitioner to a supplier'**
   String get refusalSessionEngagementLink;
+
+  /// refusal: a session given an engagement that has ended or is another practitioner's
+  ///
+  /// In en, this message translates to:
+  /// **'This engagement has ended or is not this practitioner\'s'**
+  String get refusalSessionEngagementNotInForce;
 
   /// #4352 practitioner engagements: the server refused two engagements of one kind at once
   ///
@@ -60136,6 +60202,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nobody decides their own request: another person of the team decides it.'**
   String get refusalSessionRequestOwn;
+
+  /// a decline refused: the reason is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The reason may hold at most {max} character.} other{The reason may hold at most {max} characters.}}'**
+  String refusalSessionRequestReasonLong(int max);
 
   /// #3632 a session booking refused
   ///
@@ -62410,6 +62482,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The status period\'s last day'**
   String get reportFieldMeaningStatusTo;
+
+  /// Report guide: meaning of tax_rules
+  ///
+  /// In en, this message translates to:
+  /// **'The dated tax rules frozen at issue, one line for each rule'**
+  String get reportFieldMeaningTaxRules;
 
   /// #966 report guide: meaning of total
   ///
@@ -66255,6 +66333,18 @@ abstract class AppLocalizations {
   /// **'Also a supplier'**
   String get sessionEngagementAlsoSupplier;
 
+  /// session engagements: the label of the engagement chosen for a session
+  ///
+  /// In en, this message translates to:
+  /// **'Given as'**
+  String get sessionEngagementChoice;
+
+  /// session engagements: the engagement chosen for a session was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement saved'**
+  String get sessionEngagementChosen;
+
   /// #4352 practitioner engagements: the button that ends an engagement today
   ///
   /// In en, this message translates to:
@@ -66345,11 +66435,59 @@ abstract class AppLocalizations {
   /// **'It meets another engagement of the same kind'**
   String get sessionEngagementOverlap;
 
+  /// practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one
+  ///
+  /// In en, this message translates to:
+  /// **'Services under this engagement'**
+  String get sessionEngagementServices;
+
+  /// practitioner engagements: an engagement that names no service covers them all
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen: every service the practitioner gives.'**
+  String get sessionEngagementServicesHint;
+
   /// #4352 practitioner engagements: an engagement that goes on
   ///
   /// In en, this message translates to:
   /// **'since {from}'**
   String sessionEngagementSince(String from);
+
+  /// session engagements: a session several engagements could be given under
+  ///
+  /// In en, this message translates to:
+  /// **'Several engagements could be chosen'**
+  String get sessionEngagementWaitingChoose;
+
+  /// session engagements: a session whose engagement has ended by its day; kind is the engagement word
+  ///
+  /// In en, this message translates to:
+  /// **'Its engagement ({kind}) has ended by then'**
+  String sessionEngagementWaitingEnded(String kind);
+
+  /// session engagements: what the list of waiting sessions says
+  ///
+  /// In en, this message translates to:
+  /// **'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.'**
+  String get sessionEngagementWaitingHint;
+
+  /// session engagements: no session waits
+  ///
+  /// In en, this message translates to:
+  /// **'No session waits for an engagement.'**
+  String get sessionEngagementWaitingNone;
+
+  /// session engagements: a session no engagement covers
+  ///
+  /// In en, this message translates to:
+  /// **'No engagement covers this service on that day: change the practitioner\'s engagements'**
+  String get sessionEngagementWaitingNoneCovers;
+
+  /// session engagements: the heading of the sessions waiting for their engagement on the practitioners page
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions waiting for an engagement'**
+  String get sessionEngagementWaitingTitle;
 
   /// #4352 practitioner engagements: what the engagements say
   ///
@@ -66536,6 +66674,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly hours'**
   String get sessionHoursWeekly;
+
+  /// choice of a session's way to join: follow its service (and the business)
+  ///
+  /// In en, this message translates to:
+  /// **'As its service sets it ({mode})'**
+  String sessionJoinModeFollows(String mode);
+
+  /// a session's way to join was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Way to join: {mode}'**
+  String sessionJoinModeSaved(String mode);
+
+  /// label of a session's own way to join
+  ///
+  /// In en, this message translates to:
+  /// **'Way to join this class'**
+  String get sessionJoinModeSession;
 
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
@@ -67189,6 +67345,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passes and memberships'**
   String get sessionProductsTitle;
+
+  /// accept a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get sessionRequestAccept;
+
+  /// a request was accepted and the place booked
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is booked'**
+  String sessionRequestAcceptedBooked(String person);
+
+  /// a request was accepted onto the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is on the waiting list'**
+  String sessionRequestAcceptedWaiting(String person);
+
+  /// the act of a class joined on request: send a request
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get sessionRequestAsk;
+
+  /// decline a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get sessionRequestDecline;
+
+  /// helper of the reason of a decline
+  ///
+  /// In en, this message translates to:
+  /// **'The person reads it with the answer.'**
+  String get sessionRequestDeclineReasonHelp;
+
+  /// submit of the sheet that declines a request
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request'**
+  String get sessionRequestDeclineSubmit;
+
+  /// title of the sheet that declines a request
+  ///
+  /// In en, this message translates to:
+  /// **'Decline {person}’s request'**
+  String sessionRequestDeclineTitle(String person);
+
+  /// a request was declined
+  ///
+  /// In en, this message translates to:
+  /// **'{person}’s request was declined'**
+  String sessionRequestDeclinedDone(String person);
+
+  /// keep a request instead of withdrawing it
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get sessionRequestKeep;
+
+  /// when a waiting request lapses
+  ///
+  /// In en, this message translates to:
+  /// **'Lapses {when} unless answered'**
+  String sessionRequestLapses(String when);
+
+  /// label of the message sent with a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get sessionRequestMessage;
+
+  /// helper of the message of a request: its longest length
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most {max} character, read by whoever decides.} other{At most {max} characters, read by whoever decides.}}'**
+  String sessionRequestMessageHelp(int max);
+
+  /// a line of a class: one joins it by sending a request
+  ///
+  /// In en, this message translates to:
+  /// **'Joined on request'**
+  String get sessionRequestOnRequest;
+
+  /// submit of the sheet that sends a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get sessionRequestSend;
+
+  /// a request to join a class was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent: the studio will answer it'**
+  String get sessionRequestSent;
+
+  /// what sending a request to join a class does
+  ///
+  /// In en, this message translates to:
+  /// **'The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.'**
+  String get sessionRequestSheetBody;
+
+  /// title of the sheet that sends a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join {service}'**
+  String sessionRequestSheetTitle(String service);
+
+  /// where a class stands for the person: their request waits for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the studio'**
+  String get sessionRequestWaiting;
+
+  /// the act of a class whose request waits: withdraw the request
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get sessionRequestWithdraw;
+
+  /// body of the question before a request is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'{target}: the studio will no longer see your request.'**
+  String sessionRequestWithdrawBody(String target);
+
+  /// title of the question before a request is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request?'**
+  String get sessionRequestWithdrawTitle;
+
+  /// a request to join a class was withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was withdrawn'**
+  String get sessionRequestWithdrawn;
+
+  /// title of the list of requests to join a class waiting for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to join'**
+  String get sessionRequestsTitle;
 
   /// #4801 a room or practitioner changed by someone else since it was opened
   ///

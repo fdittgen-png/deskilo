@@ -3,3 +3,16 @@
 # The national tax schemas and layouts under test/fixtures/vat_filing/ are the authorities' bytes, pinned by SHA-256 in tool/vat_filing/validate.sh.
 test/fixtures/vat_filing/** -text
 test/parity/golden/** -text
+# Written by a generator: a diff names the file and leaves its text out. For the text: git diff --text. The same paths are in .ignore.
+assets/instance/bundle.json -diff linguist-generated=true
+assets/help/*.md -diff linguist-generated=true
+docs/database/dictionary.html -diff linguist-generated=true
+docs/database/dictionary.json -diff linguist-generated=true
+docs/product/capabilities.release.json -diff linguist-generated=true
+lib/features/task_recorder/domain/ui_vocabulary.g.dart -diff linguist-generated=true
+lib/features/task_recorder/presentation/ui_labels.g.dart -diff linguist-generated=true
+lib/l10n/app_*.arb -diff linguist-generated=true
+lib/l10n/app_localizations*.dart -diff linguist-generated=true
+test/fixtures/surface_manifest.json -diff linguist-generated=true
+web/api/** -diff linguist-generated=true
+web/guide/** -diff linguist-generated=true

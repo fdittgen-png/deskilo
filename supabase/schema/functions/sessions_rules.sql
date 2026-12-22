@@ -25,11 +25,12 @@ begin
     raise exception 'the practitioner gives this service' using errcode = 'DKO01', detail = 'practitioner_service';
   end if;
   if public.session_state_occupies(new.state) then
-    if exists (select 1 from public.sessions o
-                where o.workspace_id = new.workspace_id and o.id <> new.id and o.practitioner_id = new.practitioner_id
-                  and public.session_state_occupies(o.state) and o.occupied && new.occupied) then
+    if public.session_practitioner_taken(new.workspace_id, new.practitioner_id, new.occupied, new.id) then
       raise exception 'the practitioner is already taken then' using errcode = 'DKO02', detail = 'practitioner_taken';
     end if;
+    -- Only the sessions are asked here, not session_room_taken: that one also counts the bookings of the room's place, and
+    -- those are refused by session_shared_room_guard, after its lock and in its own words (DKO15). Asked here, they would
+    -- be refused first as another class, and a timetable that skips a booked day would stop instead.
     if new.room_id is not null and exists (
          select 1 from public.sessions o
           where o.workspace_id = new.workspace_id and o.id <> new.id and o.room_id = new.room_id

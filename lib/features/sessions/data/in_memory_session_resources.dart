@@ -115,7 +115,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (before != null && expectedRevision != null && before.revision != expectedRevision) throw _changed('practitioner_changed');
     final savedId = id ?? '$workspaceId-practitioner-${_next++}';
     // #4352 -- refused before anything is kept, as the server's one transaction
-    engagements?.apply(workspaceId, savedId, draft.engagements);
+    engagements?.apply(workspaceId, savedId, draft.engagements, given: draft.serviceIds);
     final saved = SessionPractitioner(
       id: savedId,
       displayName: name,

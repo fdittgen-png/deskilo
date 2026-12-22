@@ -156,7 +156,7 @@ class LinePricing {
         ),
       );
     } on Object catch (e, st) {
-      _traceUnread(e, st);
+      TraceLogger.instance.warn('money', _unreadTrace, error: e, stackTrace: st);
     }
     // a later question, a price typed meanwhile or a line removed makes this answer out of date
     if (_closed || line.priceRequest != request) return;
@@ -178,7 +178,7 @@ class LinePricing {
   /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
   /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
   void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
-    _traceUnread(error, stackTrace);
+    TraceLogger.instance.warn('money', _unreadTrace, error: error, stackTrace: stackTrace);
     if (_closed || line.priced?.source == LinePriceSource.manual) return;
     line.priceRequest++;
     _markUnread(line, line.subject);
@@ -191,8 +191,7 @@ class LinePricing {
     if (line.priced?.source != LinePriceSource.manual && line.pricedFor != subject) line.dropConfiguredPrice();
   }
 
-  void _traceUnread(Object error, StackTrace stackTrace) =>
-      TraceLogger.instance.warn('money', 'a configured line price could not be read', error: error, stackTrace: stackTrace);
+  static const _unreadTrace = 'a configured line price could not be read';
 
   /// Takes the prices of [saved], the lines as the server kept them, into [lines], matched by identity, and gives the
   /// lines whose price is no longer the one shown, by their position. Any answer still to come is out of date.

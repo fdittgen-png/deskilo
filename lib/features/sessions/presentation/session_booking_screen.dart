@@ -14,6 +14,9 @@
 // #5233 -- the time, room and teacher columns are as wide as their longest value: a time range is never broken, a room
 // is named whole (its full name also on hover, focus and long press), and a class with no teacher named says so. The
 // places bar is drawn only: the places are said in words, and the act is the row's one named control.
+//
+// A class joined on request says so under its places; the person asks to join it, sees their request waiting for the
+// studio and may withdraw it, all from the class's act.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -38,10 +41,13 @@ import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, enabledFeaturesSyncProvider, myMemberProvider, myPermissionsProvider;
 import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_join_requests.dart';
 import '../domain/studio_pages.dart';
 import '../providers/session_booking_providers.dart';
+import '../providers/session_join_request_providers.dart';
 import 'appointment_book_button.dart';
 import 'session_booking_act.dart';
+import 'session_join_request_acts.dart';
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -128,9 +134,26 @@ class _SessionsState extends ConsumerState<_Sessions> {
           },
           // the teacher's name only labels a class: one not read names nobody
           ref.watch(sessionTeachersProvider(workspaceId)).value ?? const {}, // empty-ok: a name only labels the class
+          _joinOf(sessions),
         ),
       ),
     );
+  }
+
+  /// How each class of [sessions] is joined for this person, by id: whether it is asked for, and their latest request.
+  /// A request not yet read only hides "waiting": the server refuses a second one in words.
+  Map<String, _Join> _joinOf(List<BookableSession> sessions) {
+    final on = ref.watch(sessionRequestsOnProvider);
+    if (!on) return const {};
+    final business = ref.watch(sessionJoinSettingsProvider(workspaceId)).business;
+    final requests = ref.watch(myJoinRequestsProvider(workspaceId)).value ?? const <JoinRequest>[]; // empty-ok: see above
+    return {
+      for (final s in sessions)
+        s.id: (
+          onRequest: effectiveJoinMode(requestsOn: on, session: s.join, business: business) == SessionJoinMode.request,
+          request: latestJoinRequest(requests, s),
+        ),
+    };
   }
 
   /// #3634 -- the table's chips: a service, a teacher (only one named) or a level narrows the classes, each group offered
@@ -155,6 +178,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     List<BookableSession> sessions,
     Map<String, MySessionBooking> mine,
     Map<String, String> teachers,
+    Map<String, _Join> joins,
   ) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
@@ -175,6 +199,8 @@ class _SessionsState extends ConsumerState<_Sessions> {
       workspaceId: workspaceId,
       memberId: memberId,
       teacher: teachers[s.practitionerId],
+      onRequest: joins[s.id]?.onRequest ?? false,
+      request: joins[s.id]?.request,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -227,12 +253,13 @@ class _SessionsState extends ConsumerState<_Sessions> {
             // a class has no page of its own: its act is in its row
             onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
-            cardBuilder: (context, s) => _SessionTile(session: s, mine: mine[s.id], teacher: teachers[s.practitionerId]),
+            cardBuilder: (context, s) =>
+                _SessionTile(session: s, mine: mine[s.id], teacher: teachers[s.practitionerId], join: joins[s.id]),
             // #4951 -- the act outside the card's merged words: its own button, naming its class
             cardAction: (_, s) => act(s),
             // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
-            rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId])],
-            columns: _columns(context, sessions, mine, teachers, act),
+            rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId], joins[s.id])],
+            columns: _columns(context, sessions, mine, teachers, joins, act),
           ),
         ),
       ],
@@ -245,6 +272,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     List<BookableSession> sessions,
     Map<String, MySessionBooking> mine,
     Map<String, String> teachers,
+    Map<String, _Join> joins,
     Widget Function(BookableSession s) act,
   ) {
     final l10n = context.l10n;
@@ -312,7 +340,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             id: 'places',
             label: l10n.sessionBookingColumnPlaces,
             flex: 3,
-            cell: (context, s) => _placesCell(context, s, mine[s.id]),
+            cell: (context, s) => _placesCell(context, s, mine[s.id], joins[s.id]),
           ),
           RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
     ];
@@ -323,7 +351,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
       values.fold<String?>(null, (widest, v) => v.length > (widest?.length ?? 0) ? v : widest);
 
   /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
-  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine) => Column(
+  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine, _Join? join) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -333,7 +361,15 @@ class _SessionsState extends ConsumerState<_Sessions> {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      if (sessionMineText(context, s, mine) case final held?)
+      if (join?.onRequest ?? false)
+        Text(
+          context.l10n.sessionRequestOnRequest,
+          key: ValueKey('session-on-request-${s.id}'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      if (sessionMineText(context, s, mine, request: join?.request) case final held?)
         Text(
           held,
           key: ValueKey('session-mine-${s.id}'),
@@ -348,8 +384,14 @@ class _SessionsState extends ConsumerState<_Sessions> {
   );
 
   /// #4951 -- the act of a class in its row's menu at the desk: the same act as its button, run on that class.
-  RecordAction<BookableSession> _rowAct(BuildContext context, BookableSession s, MySessionBooking? mine, String? teacher) {
-    final kind = SessionActKind.of(s, mine);
+  RecordAction<BookableSession> _rowAct(
+    BuildContext context,
+    BookableSession s,
+    MySessionBooking? mine,
+    String? teacher,
+    _Join? join,
+  ) {
+    final kind = SessionActKind.of(s, mine, onRequest: join?.onRequest ?? false, request: join?.request);
     final spoken = sessionSpokenName(businessClockFormatOf(context), s, teacher);
     return RecordAction(
       id: kind.keyPart,
@@ -357,20 +399,27 @@ class _SessionsState extends ConsumerState<_Sessions> {
       icon: kind.givesUp ? Icons.event_busy_outlined : Icons.event_available_outlined,
       destructive: kind.givesUp,
       onRun: (s) => unawaited(
-        SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId).run(kind, s, mine, spoken),
+        SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId)
+            .run(kind, s, mine, spoken, request: join?.request),
       ),
     );
   }
 }
 
+/// How a class is joined for the person: asked for ([onRequest]) or booked, and their latest request for it.
+typedef _Join = ({bool onRequest, JoinRequest? request});
+
 /// A class as a card on a phone: what, when, where and with whom, and where it stands for the person. Its act follows the
 /// card (the table's cardAction): a wide one (leave the waiting list) never squeezes the words.
 class _SessionTile extends StatelessWidget {
-  const _SessionTile({required this.session, required this.mine, this.teacher});
+  const _SessionTile({required this.session, required this.mine, this.teacher, this.join});
 
   final BookableSession session;
   final MySessionBooking? mine;
   final String? teacher;
+
+  /// How the class is joined, where it is joined on request.
+  final _Join? join;
 
   @override
   Widget build(BuildContext context) {
@@ -385,7 +434,8 @@ class _SessionTile extends StatelessWidget {
           format.datesAndTime(DateShape.weekdayDate, session.startsAt),
           if (where.isNotEmpty) where,
           sessionPlacesText(context.l10n, session),
-          ?sessionMineText(context, session, mine),
+          if (join?.onRequest ?? false) context.l10n.sessionRequestOnRequest,
+          ?sessionMineText(context, session, mine, request: join?.request),
         ].join('\n'),
       ),
       isThreeLine: true,

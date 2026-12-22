@@ -7,15 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../application/session_engagement_commands.dart';
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
 import '../data/supabase_practitioner_engagements.dart';
 import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
+import '../data/supabase_session_engagements.dart';
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
+import '../domain/session_engagement_choice.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
@@ -26,6 +29,7 @@ export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractition
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
+export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
@@ -43,6 +47,7 @@ export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 export '../domain/session_change_set.dart' show DateChange, DateMoved;
 export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answer the same port
 export '../domain/session_desk_customers.dart';
+export '../domain/session_join_requests.dart'; // the Demo's requests to join a class answer the same port
 export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
@@ -55,6 +60,7 @@ export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
 export 'session_desk_customer_providers.dart' show deskCustomersPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
+export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
 // #3639 -- the notices a person chooses, and where the Demo keeps them
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;
@@ -99,6 +105,24 @@ final practitionerEngagementsProvider = FutureProvider.autoDispose
   await ref.watch(sessionPractitionersProvider(key.workspaceId).future);
   return ref.watch(practitionerEngagementReaderProvider).engagements(key.workspaceId, key.practitionerId);
 });
+
+/// Where the sessions waiting for their engagement are read, and one is chosen. The Demo overrides it.
+final sessionEngagementPortProvider = Provider<SessionEngagementPort>(
+  (ref) => SupabaseSessionEngagements(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The sessions of a business waiting for their engagement, read again whenever the practitioners are (ending an
+/// engagement in a practitioner's sheet lists its sessions).
+final sessionEngagementsWaitingProvider =
+    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) async {
+  await ref.watch(sessionPractitionersProvider(workspaceId).future);
+  return ref.watch(sessionEngagementPortProvider).waiting(workspaceId);
+});
+
+/// What the list of waiting sessions does: chooses an engagement.
+final sessionEngagementCommandsProvider = Provider<SessionEngagementCommands>(
+  (ref) => SessionEngagementCommands(ref.watch(sessionEngagementPortProvider)),
+);
 
 /// What the editors of rooms and practitioners do.
 final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(

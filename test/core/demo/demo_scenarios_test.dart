@@ -27,7 +27,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking, DemoSessionJoinRequests;
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -1677,7 +1677,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // of another business's member.
   WorkspaceFeature.sessions: _action(
     _owner,
-    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session; Ana is an independent contractor linked to the mats supplier, and making her an employee of a member of Studio Brighton is refused',
+    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session; Ana is an independent contractor linked to the mats supplier, and making her an employee of a member of Studio Brighton is refused; her Monday class is given under that contract by itself, and naming an engagement of nobody for it is refused',
     (w) async {
       const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
       final engagements = InMemoryPractitionerEngagements(
@@ -1735,9 +1735,28 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         elsewhereRefused = e.details == 'member_not_employee';
       }
       final engaged = await engagements.engagements(demoFirstSpaceId, ana.id);
+      // her class takes the one engagement in force by itself; a choice must name one in force for it
+      final sessions = InMemorySessionEngagements(
+        engagements: engagements,
+        now: () => DateTime(2026, 12, 2),
+        sessions: {
+          demoFirstSpaceId: [
+            HeldSession(id: 'ana-yoga', practitionerId: ana.id, practitionerName: 'Ana', serviceId: 'demo-yoga',
+                serviceName: 'Yoga', startsAt: DateTime(2026, 12, 7, 9)),
+          ],
+        },
+      );
+      final givenUnder = await sessions.engagementOf(demoFirstSpaceId, 'ana-yoga');
+      var nobodysRefused = false;
+      try {
+        await sessions.choose(demoFirstSpaceId, 'ana-yoga', 'no-such-engagement', expectedRevision: 1);
+      } on PostgrestException catch (e) {
+        nobodysRefused = e.details == 'engagement_not_in_force';
+      }
       return yoga.toRow()['offered_as'] == 'class' && room.capacity == 12 && roomTaken && coffeeRefused &&
           kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1 && elsewhereRefused &&
-          engaged.single.kind == EngagementKind.contractor && engaged.single.supplierName == 'Bruno Kessler';
+          engaged.single.kind == EngagementKind.contractor && engaged.single.supplierName == 'Bruno Kessler' &&
+          givenUnder == engaged.single.id && nobodysRefused && (await sessions.waiting(demoFirstSpaceId)).isEmpty;
     },
   ),
   // #3633 — passes and memberships: the studio's products; a change raises the revision, a change over another's is refused,
@@ -1838,6 +1857,39 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         return booked.booking.state == SessionBookingState.held && booked.booking.deposit?.amountMinor == 1500 &&
             nextFreeTimesOf(e.details).isNotEmpty;
       }
+    },
+  ),
+  // Classes on request: Advanced inversions (Dalia, Saturday, six places) is joined on request; one request was accepted,
+  // one declined with a reason, one waits and one lapsed the Saturday before. Bruno asks to join, Ada accepts, and
+  // Bruno's Me shows the class booked.
+  WorkspaceFeature.sessionRequests: _action(
+    _member,
+    'Bruno asks to join Saturday\'s Advanced inversions with Dalia, a class of six places joined on request, and his '
+        'request waits for the studio beside Tom\'s; Ada accepts it and Bruno\'s Me shows the class booked. Ellie\'s '
+        'request was accepted, Priya\'s declined with a reason, and Sam\'s lapsed unanswered the Saturday before',
+    (w) async {
+      final book = DemoSessionBooking(w.f.money.clock);
+      var me = 'member-2';
+      var decides = false;
+      final requests = DemoSessionJoinRequests(book, me: () => me, decides: () => decides, now: w.f.money.clock);
+      final seeded = {for (final r in requests.all) r.person: r};
+      const id = DemoSessionBooking.demoInversionsId;
+      final sent = await requests.send(demoFirstSpaceId, requestId: 'r-bruno', sessionId: id, memberId: me,
+          message: 'I hold a headstand.');
+      final waits = (await requests.mine(demoFirstSpaceId)).single.waits;
+      (me, decides) = ('member-1', true);
+      final open = await requests.waiting(demoFirstSpaceId);
+      final accepted = await requests.decide(demoFirstSpaceId, requestId: 'r-ada',
+          joinRequestId: open.singleWhere((r) => r.memberId == 'member-2').id, accept: true);
+      final mine = book.mineOf('member-2', workspaceId: demoFirstSpaceId, workspaceName: 'Atelier du Marché');
+      final s = book.sessionOf(id)!;
+      return s.join == SessionJoinMode.request && s.capacity == 6 && s.startsAt.weekday == DateTime.saturday &&
+          seeded['Ellie Hughes']?.state == JoinRequestState.accepted &&
+          (seeded['Priya Shah']?.reason ?? '').isNotEmpty && seeded['Tom Ellis']?.waits == true &&
+          seeded['Sam Carter']?.state == JoinRequestState.lapsed &&
+          sent.state == JoinRequestState.requested && waits && open.length == 2 &&
+          accepted.outcome == JoinRequestOutcome.booked && s.taken == 2 &&
+          mine.any((m) => m.sessionId == id && m.state == SessionBookingState.booked);
     },
   ),
   // #4620 — the main activity first: Ada puts the classes first for the members; the staff keep the calendar first.

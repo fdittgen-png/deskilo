@@ -1,0 +1,81 @@
+{
+  "invoiceTaxRulesTitle": "Tax rules applied",
+  "@invoiceTaxRulesTitle": {
+    "description": "Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet."
+  },
+  "invoiceTaxRuleIssuing": "Invoicing rules for {country}",
+  "@invoiceTaxRuleIssuing": {
+    "description": "Name of a tax rule: the conditions a country sets for issuing an invoice.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleRate": "Rate {rate} for {country}",
+  "@invoiceTaxRuleRate": {
+    "description": "Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersion": "{rule}, version from {from}, read on {on}",
+  "@invoiceTaxRuleVersion": {
+    "description": "Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleFirstVersion": "{rule}, first version, read on {on}",
+  "@invoiceTaxRuleFirstVersion": {
+    "description": "As invoiceTaxRuleVersion, for a rule that has had one version only.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersionCorrected": "{rule}, version from {from}, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleVersionCorrected": {
+    "description": "As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, first version, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleFirstVersionCorrected": {
+    "description": "As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  }
+}

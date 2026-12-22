@@ -24005,6 +24005,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTabToInvoice => 'To invoice';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule, first version, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule, first version, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Invoicing rules for $country';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Rate $rate for $country';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule, version from $from, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule, version from $from, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Tax rules applied';
+
+  @override
   String get invoiceTemplateBodyLabel => 'Body band (the invoice lines)';
 
   @override
@@ -27968,6 +28001,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpRefund => 'Refund an invoice';
 
   @override
+  String get mcpOpRequestToJoinSession => 'Send your request to join a class';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Ask to delete a booking that has started';
 
@@ -28028,6 +28064,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Change your reservations';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Withdraw your request to join a class';
 
   @override
   String get mcpOverviewTitle => 'Other connected databases';
@@ -38115,8 +38155,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'An engagement ends after it starts';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'A completed session keeps the engagement it was given under';
+
+  @override
   String get refusalSessionEngagementLink =>
       'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'This engagement has ended or is not this practitioner\'s';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -38253,6 +38301,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionRequestOwn =>
       'Nobody decides their own request: another person of the team decides it.';
+
+  @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The reason may hold at most $max characters.',
+      one: 'The reason may hold at most $max character.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionRequestReused =>
@@ -39673,6 +39732,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusTo => 'The status period\'s last day';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'The dated tax rules frozen at issue, one line for each rule';
 
   @override
   String get reportFieldMeaningTotal => 'The amount due, everything included';
@@ -42136,6 +42199,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Also a supplier';
 
   @override
+  String get sessionEngagementChoice => 'Given as';
+
+  @override
+  String get sessionEngagementChosen => 'Engagement saved';
+
+  @override
   String get sessionEngagementEnd => 'End';
 
   @override
@@ -42187,9 +42256,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'It meets another engagement of the same kind';
 
   @override
+  String get sessionEngagementServices => 'Services under this engagement';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'None chosen: every service the practitioner gives.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'since $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose =>
+      'Several engagements could be chosen';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Its engagement ($kind) has ended by then';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'No session waits for an engagement.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'No engagement covers this service on that day: change the practitioner\'s engagements';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sessions waiting for an engagement';
 
   @override
   String get sessionEngagementsHint =>
@@ -42320,6 +42421,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionHoursWeekly => 'Weekly hours';
+
+  @override
+  String sessionJoinModeFollows(String mode) {
+    return 'As its service sets it ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Way to join: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Way to join this class';
 
   @override
   String get sessionNameRequired => 'Give it a name.';
@@ -42774,6 +42888,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Passes and memberships';
+
+  @override
+  String get sessionRequestAccept => 'Accept';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person is booked';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person is on the waiting list';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Ask to join';
+
+  @override
+  String get sessionRequestDecline => 'Decline';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'The person reads it with the answer.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Decline the request';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Decline $person’s request';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return '$person’s request was declined';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Keep it';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Lapses $when unless answered';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Message (optional)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'At most $max characters, read by whoever decides.',
+      one: 'At most $max character, read by whoever decides.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Joined on request';
+
+  @override
+  String get sessionRequestSend => 'Send the request';
+
+  @override
+  String get sessionRequestSent =>
+      'Your request was sent: the studio will answer it';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Ask to join $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'Waiting for the studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Withdraw';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: the studio will no longer see your request.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Withdraw your request?';
+
+  @override
+  String get sessionRequestWithdrawn => 'Your request was withdrawn';
+
+  @override
+  String get sessionRequestsTitle => 'Requests to join';
 
   @override
   String get sessionResourceChanged =>

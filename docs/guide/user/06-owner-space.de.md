@@ -722,9 +722,14 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 <!-- anchor: user.sessions.practitioners.engagements -->
 #### Tätigkeitsverhältnisse
 
-Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden.
+Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden. Unter **Leistungen in diesem Tätigkeitsverhältnis** kann ein Tätigkeitsverhältnis die Leistungen nennen, die die Person darin gibt — angestellt für die Kurse, freiberuflich für die Einzelstunden; keine gewählt umfasst alle ihre Leistungen. Um sie zu ändern, beenden Sie das Tätigkeitsverhältnis und fügen an diesem Tag ein neues hinzu.
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
+
+<!-- anchor: user.sessions.practitioners.waiting -->
+#### Termine ohne Tätigkeitsverhältnis
+
+Unter den Fachkräften stehen die kommenden Termine, deren Tätigkeitsverhältnis zu wählen ist. Ein Termin wird in dem Tätigkeitsverhältnis seiner Fachkraft gegeben, das an seinem Tag gilt und seine Leistung umfasst, und übernimmt es von selbst, wenn es genau eines gibt; **Nicht angegeben** zählt nur, wenn kein angegebenes ihn umfasst. Ein Termin wartet, wenn **Mehrere Tätigkeitsverhältnisse kommen in Frage** — wählen Sie eines unter **Gegeben als** —, wenn sein Tätigkeitsverhältnis ist bis dahin beendet (ein beendetes Tätigkeitsverhältnis listet seine kommenden Termine), oder wenn **Kein Tätigkeitsverhältnis umfasst diese Leistung an diesem Tag**: dann ändern Sie die Tätigkeitsverhältnisse der Fachkraft. Eine Wahl über die einer anderen Person hinweg wird abgelehnt und die Liste neu gelesen. Ein abgeschlossener Termin behält sein Tätigkeitsverhältnis, auch wenn es später endet. Verkäufer eines Termins ist immer der Betrieb; nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden.
 
 <!-- anchor: user.sessions.timetable -->
 ### Stundenplan
@@ -805,6 +810,30 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 - **Buchung stornieren** und **Liste verlassen** fragen zuerst und nennen den Kurs; **Platz behalten** ändert nichts.
 - Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs: Tag, Uhrzeit, Raum und Fachkraft.
 - Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
+
+<!-- anchor: user.sessions.requests -->
+### Teilnahme an einem Kurs anfragen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+An manchen Kursen nimmt man auf Anfrage teil: Sie fragen an, und das Studio nimmt an oder lehnt ab.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse**. Ein Kurs auf Anfrage zeigt **Teilnahme auf Anfrage** unter seinen Plätzen, und seine Schaltfläche heißt **Teilnahme anfragen**.
+2. Tippen Sie auf **Teilnahme anfragen**, schreiben Sie eine **Nachricht (optional)** für die Person, die entscheidet, und tippen Sie auf **Anfrage senden**.
+3. Der Kurs zeigt nun **Wartet auf das Studio**. Um die Anfrage zurückzunehmen, tippen Sie auf **Zurückziehen** und bestätigen mit **Zurückziehen**; **Behalten** ändert nichts.
+
+**Gut zu wissen**
+
+- Eine wartende Anfrage hält keinen Platz. Angenommen, wird Ihr Platz gebucht, wobei die Regeln des Kurses und was ihn bezahlt erneut geprüft werden, und Sie werden benachrichtigt. Ist der Kurs dann ausgebucht, wird die Annahme abgelehnt und die Anfrage wartet weiter, oder Sie kommen auf die Warteliste, wie der Betrieb es einstellt (**Kurse: Anfrage annehmen, wenn ausgebucht**).
+- Anfragen enden 24 Stunden vor dem Beginn, sofern der Betrieb nichts anderes einstellt (**Kurse: Anfragen enden vor dem Beginn**); eine dann noch wartende Anfrage verfällt.
+- Die Nachricht enthält höchstens 280 Zeichen, sofern der Betrieb nichts anderes einstellt (**Kurse: Länge der Nachricht einer Anfrage**); bei 0 wird keine Nachricht angeboten.
+- Eine nicht angenommene Anfrage zeigt das am Kurs, mit dem Grund, wenn einer genannt wurde; Sie können erneut anfragen.
+- Eine Kursreihe wird einmal angefragt, für alle ihre Einheiten.
+- Kommt die Antwort nicht an, senden Sie erneut: Die Anfrage wird nie zweimal gesendet.
+
+**Siehe auch:** [Kurse](help:user.sessions.booking)
 
 <!-- anchor: user.sessions.held -->
 ### Meine Karten und Mitgliedschaften
@@ -928,6 +957,31 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung und bezahlt wie jede Buchung: Ein bezahlter Kurs nimmt, was die Person hält, und aus der Teilnehmerliste wird nichts verkauft. Bezahlt nichts, was sie hält, den Kurs, wird Ihnen das gesagt und niemand wird hinzugefügt.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
+
+<!-- anchor: user.sessions.requests.decide -->
+### Teilnahmeanfragen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Nehmen Sie die wartenden Anfragen zur Teilnahme an einem Kurs an oder lehnen Sie sie ab, und legen Sie fest, wie an einer Einheit teilgenommen wird.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste**. Solange Anfragen warten, steht **Teilnahmeanfragen** über dem Tag: Jede nennt die Person, den Kurs und seine Zeit, ihre Nachricht und wann sie verfällt. Die Anfragen einer Einheit stehen auch über ihren Personen.
+2. Tippen Sie auf **Annehmen**: Die Person ist gebucht.
+3. Oder tippen Sie auf **Ablehnen**, schreiben Sie einen **Grund (optional)**, den die Person liest, und tippen Sie auf **Anfrage ablehnen**.
+4. Um festzulegen, wie an einer Einheit teilgenommen wird, öffnen Sie ihre Personen und wählen **Art der Teilnahme an dieser Einheit**: **Wie in der Leistung eingestellt**, **Platz buchen** oder **Auf Anfrage**. Die Wahl wird sofort gespeichert.
+
+**Gut zu wissen**
+
+- Es entscheidet, wer für alle bucht. Die Lehrperson der Einheit entscheidet auch über ihre eigenen Einheiten, wenn **Kurse: wer über eine Anfrage entscheidet** auf **Wer für alle bucht, und die Lehrperson für ihre Einheiten** steht. Niemand entscheidet über die eigene Anfrage.
+- Die Annahme bucht den Platz, wobei die Regeln des Kurses und was ihn bezahlt erneut geprüft werden. Ein ausgebuchter Kurs lehnt die Annahme ab und die Anfrage wartet weiter, es sei denn, **Kurse: Anfrage annehmen, wenn ausgebucht** setzt die Person auf die Warteliste.
+- Ein Grund enthält höchstens 500 Zeichen; ein längerer wird unter dem Feld gemeldet.
+- Nehmen zwei Personen gleichzeitig für den letzten Platz an, geht eine Annahme durch, und der anderen wird gesagt, dass der Kurs ausgebucht ist.
+- Eine unbeantwortete Anfrage verfällt, wenn die Anfragen vor dem Beginn enden. Die Person wird über jede Entscheidung benachrichtigt.
+- Die Art der Teilnahme einer Leistung wird an der Leistung festgelegt (**Art der Teilnahme**), die des Betriebs in **Kurse: Art der Teilnahme**. Die eigene Art einer Einheit legt nur fest, wer die Leistungen verwaltet.
+
+**Siehe auch:** [Teilnehmerliste](help:user.sessions.roster)
 
 <!-- anchor: user.sessions.book-for-client -->
 ### Für einen Kunden buchen
