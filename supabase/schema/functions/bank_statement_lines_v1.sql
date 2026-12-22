@@ -317,6 +317,8 @@ begin
                      order by f.rank, abs(-l.amount_cents - f.amount_cents), abs(f.due_on - l.value_date), f.id)
               from f), '[]'::jsonb)
         else '[]'::jsonb end)
+      -- where money in went: the invoices it paid and what is still credit
+      || public.bank_line_money_in(l)
       order by l.position)
       from public.bank_statement_lines l where l.statement_id = p_statement_id), '[]'::jsonb);
 end;

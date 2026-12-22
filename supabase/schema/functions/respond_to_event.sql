@@ -57,7 +57,10 @@ begin
 
   -- #4881 -- the subject's say decides only what someone else did to them: never their own request
   v_subject_decides := v_event.type in ('reservation','payment','service_charge','usage_record_delete')
-    and v_event.actor_member_id <> v_event.subject_member_id;
+    and v_event.actor_member_id <> v_event.subject_member_id
+    -- nobody can say yes to a payment for a subject without a login: the business's rule then decides alone
+    and not (v_event.type = 'payment' and exists (
+      select 1 from public.members m where m.id = v_event.subject_member_id and m.user_id is null));
 
   select count(*) into v_pool_size from public.members m
     where m.workspace_id = v_event.workspace_id and m.status = 'active'

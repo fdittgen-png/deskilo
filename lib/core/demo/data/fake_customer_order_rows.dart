@@ -11,6 +11,7 @@
 import 'package:meta/meta.dart';
 
 import 'demo_line_prices.dart' show demoLinePricesJson;
+import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'quotes/demo_frozen_line.dart' show demoFrozenVatTotals;
@@ -45,17 +46,36 @@ class DemoOrderRow {
   int creditedMinor = 0;
   bool invoiceVoided = false;
 
+  /// The payments recorded from the order before its invoice, the first one first.
+  final List<DemoOrderAdvance> advances = [];
+
   /// The ship days the seller promised, by line identity (`demoOrderShipKey` the order's own), at [shipVersion].
   final Map<String, DateTime> shipDates = {};
   int shipVersion = 0;
 
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
   /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
-  /// credit notes. A cancelled invoice counts for nothing.
-  Map<String, Object?> get paymentJson {
+  /// credit notes. A cancelled invoice counts for nothing. The advances are said beside it.
+  Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson};
+
+  /// What the confirmed payments recorded before the invoice still hold, and what awaits its confirmation.
+  Map<String, Object?> get _advancesJson {
+    final held = advances.where((a) => a.confirmed).toList();
+    return {
+      'advance_minor': held.fold<int>(0, (sum, a) => sum + a.amountMinor),
+      'advance_pending_minor': advances.where((a) => !a.confirmed).fold<int>(0, (sum, a) => sum + a.amountMinor),
+      'advances': [for (final a in held) {'payment_id': a.paymentId, 'left_minor': a.amountMinor}],
+    };
+  }
+
+  /// The total of the revision in force, which its advances never pass.
+  int get totalInForce =>
+      revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
+
+  Map<String, Object?> get _invoicePaymentJson {
     final i = invoice;
     if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0};
-    final total = revisions.lastWhere((r) => r.confirmed && !r.superseded, orElse: () => revisions.last).totalCents;
+    final total = totalInForce;
     final owed = invoiceVoided ? 0 : total - creditedMinor.clamp(0, total);
     final paid = paidMinor.clamp(0, owed);
     return {
@@ -70,6 +90,26 @@ class DemoOrderRow {
       'open_minor': owed - paid,
     };
   }
+}
+
+/// One payment recorded from a Demo order before its invoice, under the request that recorded it. It waits for its
+/// confirmation, as on the server; only a seed confirms one.
+class DemoOrderAdvance {
+  DemoOrderAdvance({required this.paymentId, required this.requestId, required this.input, this.confirmed = false});
+
+  final String paymentId;
+  final String requestId;
+  final OrderPaymentInput input;
+  final bool confirmed;
+
+  int get amountMinor => input.amountMinor;
+
+  /// Whether [other] says the same payment, so that the same request is no other one.
+  bool says(OrderPaymentInput other) =>
+      input.amountMinor == other.amountMinor &&
+      input.method == other.method &&
+      input.paidOn == other.paidOn &&
+      input.note == other.note;
 }
 
 /// One revision of a Demo order: the working draft or a confirmed one.
@@ -183,15 +223,14 @@ class DemoOrderKind {
 }
 
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
-/// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
-/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day
-/// and [acceptedLines] names the lines of a draft whose price the customer accepted.
+/// Demo cannot drift from the shape. [currency] is the business's and [referenceOf] gives another order's number (what a
+/// return order names); [goods] says whether the goods of the order all left, whether some are left past their day, and
+/// what was delivered line by line; [acceptedLines] names the lines of a draft whose price the customer accepted.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
-  required bool delivered,
   required String? Function(String id) referenceOf,
-  bool late = false,
+  required ({bool allLeft, bool late, OrderDelivery? delivery}) goods,
   List<String> Function(DemoOrderRevision draft)? acceptedLines,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
@@ -206,8 +245,9 @@ CustomerOrder demoOrderView(
   // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only); a
   // return order delivers nothing
   'goods_to_deliver': o.kind.type != OrderType.returnOrder && o.status != OrderStatus.cancelled &&
-      !delivered &&
+      !goods.allLeft &&
       o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
+  'delivery': demoOrderDeliveryJson(goods.delivery),
   // as the server reads it from the invoice: the Demo's orders follow no payment of their invoice
   'payment': o.paymentJson,
   // the seller's ship day, moved without a revision, and whether goods are left past their day
@@ -216,7 +256,7 @@ CustomerOrder demoOrderView(
     null => null,
   },
   'ship_dates_version': o.shipVersion,
-  'late': late,
+  'late': goods.late,
   'invoicing': switch (o.invoice) {
     final i? => {'invoice_id': i.id, 'number': i.number},
     null => null,

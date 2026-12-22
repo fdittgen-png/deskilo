@@ -1662,6 +1662,15 @@
   "@journeyValidatorsMatch": {
     "description": "Shown as a text in invoice journey view (money)."
   },
+  "journeyValidatorsPayment": "A payment of {amount} was recorded — awaiting the validators' confirmation",
+  "@journeyValidatorsPayment": {
+    "description": "the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "journeyValidatorsWriteoff": "Write-off of the remainder requested — awaiting the validators",
   "@journeyValidatorsWriteoff": {
     "description": "Shown as a text in invoice journey view (money)."
@@ -1872,7 +1881,7 @@
   "@journeyHowConfirmationWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -2340,7 +2349,7 @@
   "@registerPaymentTitle": {
     "description": "Shown as a title in register payment sheet (money), and 1 other place."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },

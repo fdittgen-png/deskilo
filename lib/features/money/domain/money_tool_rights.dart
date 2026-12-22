@@ -20,6 +20,13 @@ abstract final class MoneyToolRights {
     'managePurchases',
   };
 
+  /// One supplier's own page, with what the business owes them: narrower than their list, so a link to a supplier is
+  /// drawn only for who may follow it.
+  static const Set<String> supplierRecord = {'viewFinances', 'managePurchases'};
+
+  /// The billing customers, as their page and the server's reader ask.
+  static const Set<String> billingCustomers = {'manageBillingCustomers', 'issueInvoices', 'viewFinances'};
+
   /// #5002 -- who may open a purchase itself, with its evidence: told where it is from an approval view.
   static const Set<String> purchaseEvidence = {'managePurchases'};
 }

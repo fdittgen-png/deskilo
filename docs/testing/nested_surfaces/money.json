@@ -12,7 +12,6 @@
     "lib/features/money/presentation/customer_statement_print.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/dunning_hold_actions.dart::showTask>_DunningHoldDialog": 1,
     "lib/features/money/presentation/engagements/engagement_invoice_link.dart::showTask>_EngagementLinkDialog": 1,
-    "lib/features/money/presentation/goods_delivery_section.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/invoice_actions.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_email_actions.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/invoice_followup_actions.dart::showAppDialog>inline": 1,

@@ -24,7 +24,9 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
+import '../../domain/purchase.dart' show purchaseManagePermission;
 import '../../domain/statement.dart';
+import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../providers/money_providers.dart';
 import '../invoice_status.dart';
 import '../widgets/online_payment_status_card.dart';
@@ -201,6 +203,17 @@ class MoneyViewData {
   bool get suppliersOn =>
       _on(WorkspaceFeature.supplyExpenses) &&
       _holdsAny(MoneyToolRights.suppliers);
+
+  /// Whether the person may open one supplier's page: a link to a supplier is drawn, and its links are read, only then.
+  bool get supplierRecordOn =>
+      _on(WorkspaceFeature.supplyExpenses) &&
+      _holdsAny(MoneyToolRights.supplierRecord);
+
+  /// Whether the person may link a supplier to a member or a billing customer (both rights, as the server asks).
+  bool get mayLinkSuppliers => permissionNames.containsAll(const [
+    purchaseManagePermission,
+    billingCustomersManagePermission,
+  ]);
 
   /// #2863 — the supplier form may ask a company registry: the same
   /// verification VIES gives a member's VAT number.

@@ -38,9 +38,9 @@ const demoSessionRooms = <String, List<SessionRoom>>{
     SessionRoom(id: 'demo-room-old', name: 'Petit salon', kind: 'Studio', capacity: 6, retired: true),
   ],
   demoStudioSpaceId: [
-    SessionRoom(id: 'demo-studio-room-a', name: 'Studio A', kind: 'Studio', capacity: 12),
+    SessionRoom(id: demoStudioARoomId, name: 'Studio A', kind: 'Studio', capacity: 12),
     // #5348 -- where Emil gives his massages
-    SessionRoom(id: 'demo-studio-room-treatment', name: 'Treatment room', kind: 'Treatment'),
+    SessionRoom(id: demoTreatmentRoomId, name: 'Treatment room', kind: 'Treatment'),
   ],
 };
 
@@ -81,6 +81,8 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     SessionPractitioner(
       id: 'demo-studio-dalia',
       displayName: 'Dalia Okafor',
+      linkedToMember: true,
+      memberId: demoStudioDaliaMemberId,
       publicConsent: true, // #5348: named on the desk's appointments, a column of her own
       serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId},
       hours: [
@@ -98,6 +100,9 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     SessionPractitioner(
       id: 'demo-studio-emil',
       displayName: 'Emil Brandt',
+      // a member too, so that he reserves the Treatment room himself; his contract still names his own studio
+      linkedToMember: true,
+      memberId: demoStudioEmilMemberId,
       publicConsent: true,
       serviceIds: {demoStudioPilatesMatId, demoBrightonDeepTissueId, demoBrightonPrivateLessonId},
       hours: [

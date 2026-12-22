@@ -50,5 +50,6 @@
   "refusalSessionRoomReserveRefused": "Questa sala non si può prenotare così",
   "refusalSessionRoomReserved": "La sala è prenotata in quel momento",
   "mcpConfirmRoomForBusiness": "Per le sessioni dell’attività",
-  "mcpConfirmRoomOwnWork": "Per il suo lavoro"
+  "mcpConfirmRoomOwnWork": "Per il suo lavoro",
+  "sessionRoomClashReserved": "{when}, mentre la sala è prenotata"
 }

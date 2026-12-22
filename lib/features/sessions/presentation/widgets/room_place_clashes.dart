@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4719 -- under a class room on the rooms page: the bookings of its place that meet its planned classes. Giving the room
+// #4719 -- under a class room on the rooms page: the bookings of its place that meet its planned classes or its reservations. Giving the room
 // its place saved; these are what the owner still settles, each booking opening where it is moved or cancelled.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,11 +46,16 @@ class RoomPlaceClashes extends ConsumerWidget {
           Text(l10n.sessionRoomClashesHint, style: theme.textTheme.bodySmall),
           for (final c in clashes)
             ListTile(
-              key: ValueKey('session-room-clash-$roomId-${c.reservationId}'),
+              key: c.className.isEmpty
+                  ? ValueKey('session-room-clash-reserved-$roomId-${c.reservationId}-${c.classStartsAt.millisecondsSinceEpoch}')
+                  : ValueKey('session-room-clash-$roomId-${c.reservationId}'),
               dense: true,
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.sessionRoomClashBooking(c.person.isEmpty ? '—' : c.person, c.place)),
-              subtitle: Text(l10n.sessionRoomClashWhen(when(c), c.className)),
+              // a clash that names no class is with a reservation of the room
+              subtitle: Text(c.className.isEmpty
+                  ? l10n.sessionRoomClashReserved(when(c))
+                  : l10n.sessionRoomClashWhen(when(c), c.className)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Routes.reservation(c.reservationId)),
             ),

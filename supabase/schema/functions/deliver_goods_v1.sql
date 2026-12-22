@@ -110,6 +110,10 @@ begin
    where s.workspace_id = p_workspace_id
      and s.id in (select (x #>> '{stock,item_id}')::uuid from jsonb_array_elements(v_src) x where x ->> 'supply' = 'goods')
    order by s.id for update;
+  -- a stopped line leaves whole, and a stopped order in one delivery
+  if p_source_kind = 'order' then
+    perform public.order_delivery_policy_check(p_source_id, p_lines);
+  end if;
   insert into public.goods_deliveries (id, workspace_id, source_kind, source_id, request_id, delivered_by_member_id)
   values (v_delivery, p_workspace_id, p_source_kind, p_source_id, p_request_id, v_actor.id);
   for r in select e from jsonb_array_elements(p_lines) e order by e ->> 'line_id' loop

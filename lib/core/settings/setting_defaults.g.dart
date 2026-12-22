@@ -228,8 +228,12 @@ abstract final class SettingDefaults {
   static const int reportsDesignImportMaxBytes = 2097152;
   /// `retention.us_years`
   static const int retentionUsYears = 0;
+  /// `sales.delivery_charges`
+  static const bool salesDeliveryCharges = true;
   /// `sales.max_order_discount_percent`
   static const int salesMaxOrderDiscountPercent = 100;
+  /// `sales.partial_delivery`
+  static const bool salesPartialDelivery = true;
   /// `security.badge_identify_per_source_limit`
   static const int securityBadgeIdentifyPerSourceLimit = 30;
   /// `security.badge_identify_per_tag_limit`
@@ -302,6 +306,12 @@ abstract final class SettingDefaults {
   static const int sessionsRequestMessageMax = 280;
   /// `sessions.request_when_full`
   static const String sessionsRequestWhenFull = 'refuse';
+  /// `sessions.room_hire_invoicing`
+  static const String sessionsRoomHireInvoicing = 'month';
+  /// `sessions.room_hire_late_share`
+  static const int sessionsRoomHireLateShare = 100;
+  /// `sessions.room_hire_service`
+  static const String sessionsRoomHireService = '';
   /// `sessions.room_reserve_ahead_days`
   static const int sessionsRoomReserveAheadDays = 60;
   /// `sessions.room_reserve_approval`

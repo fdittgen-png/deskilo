@@ -182,7 +182,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/purchases/approvals', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/suppliers', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/suppliers/:id', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/money/customers', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/customers', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/customer-groups', CoverageStatus.planned, owner: '#1884'),
   // #4161 — the stock records and one movement at its address.
   RouteCoverage('/stock', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/stock/movements', CoverageStatus.planned, owner: '#1884'),

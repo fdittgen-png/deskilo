@@ -3,13 +3,15 @@
 // The billing customers as a table at the desk -- name, city, country, VAT
 // number, invoice e-mail, how the customer is billed and the link to the
 // business it is -- and a two-line card per customer on a phone. Typing filters
-// on the name, the city, the e-mail, the VAT number and the country code.
+// on the name, the city, the e-mail, the VAT number and the country code; a chip
+// per customer group in use keeps the customers of that group.
 // Opening a customer is the page's: the table only says which one.
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/empty_state.dart';
@@ -70,6 +72,15 @@ class BillingCustomersTable extends StatelessWidget {
   final Map<String, BillingPartyLinkState> links;
   final ValueChanged<String> onOpen;
 
+  /// One chip per group a listed customer is in, by name; none for a business that sorts its customers into no group.
+  List<RecordChip<BillingParty>> _groupChips() {
+    final groups = {for (final p in customers) ?p.group?.id: ?p.group}.values.toList()
+      ..sort((a, b) => compareNames(a.name, b.name));
+    return [
+      for (final g in groups) RecordChip(id: 'group-${g.id}', label: g.name, keeps: (p) => p.group?.id == g.id),
+    ];
+  }
+
   /// The key of a customer marked as a verified business; none otherwise.
   Key? _verifiedKey(BillingParty p) =>
       links[p.subjectId] == BillingPartyLinkState.confirmed
@@ -93,6 +104,7 @@ class BillingCustomersTable extends StatelessWidget {
         p.draft.countryCode,
       ].join(' '),
       onOpen: (p) => onOpen(p.subjectId),
+      chips: _groupChips(),
       empty: EmptyState(
         key: const ValueKey('billing-customers-empty'),
         icon: Icons.storefront_outlined,
@@ -112,6 +124,7 @@ class BillingCustomersTable extends StatelessWidget {
       [d.postalCode, d.city].where((s) => s.isNotEmpty).join(' '),
       d.countryCode,
       billingCapacityWord(l10n, p),
+      ?p.group?.name,
       if (_verifiedKey(p) != null) l10n.billingCustomerLinkVerified,
       ..._marks(l10n, p).map((m) => m.label),
     ].where((s) => s.isNotEmpty).join(' · ');

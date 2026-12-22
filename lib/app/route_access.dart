@@ -77,6 +77,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/stock/places': {_P.viewStock, _P.manageStock},
   '/stock/settings': {_P.manageStock, _P.manageConfiguration, _P.workspaceSettings},
   '/money/customers': {_P.manageBillingCustomers, _P.issueInvoices, _P.viewFinances},
+  '/money/customer-groups': {_P.manageBillingCustomers, _P.issueInvoices, _P.viewFinances},
   // #4166 — the quotes read under the right to issue or the finances; the server decides who acts.
   '/money/quotes': {_P.issueInvoices, _P.viewFinances},
   // #4366 — the till sells at the counter: a member who may issue invoices.
@@ -177,7 +178,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/repartition-wizard': {_P.issueInvoices, _P.manageBilling},
   '/report-editor': {_P.designDocuments, _P.manageDocuments},
   '/billing': {_P.manageBilling},
-  '/money/space-rental': {_P.manageBilling}, // #4690, as set_space_rental_fees_v1
+  // #4690, as set_space_rental_fees_v1; and who prices the rooms practitioners hire (rate_card_access.dart)
+  '/money/space-rental': {_P.manageBilling, _P.manageServices},
   '/money/catalogue': {_P.manageBilling}, // #4718, as the pricing pages it opens
   '/settings/number-sequences': {_P.manageBilling},
   '/vat': {_P.manageBilling},
@@ -310,6 +312,7 @@ class RouteAccess {
     this.permission,
     this.bypass = RoleBypass.none,
     this.when,
+    this.or,
     this.to,
   });
 
@@ -325,6 +328,9 @@ class RouteAccess {
   /// A further condition no table can state (a twin, a report registry).
   final bool Function(AccessContext)? when;
 
+  /// Another way in, for a page two functions share; it opens the page when this one does not.
+  final RouteAccess? or;
+
   /// Where a refused person goes; null: their own start page (#4866).
   final String? to;
 
@@ -335,6 +341,12 @@ class RouteAccess {
   /// Why [context] may not open the route, or null when it opens: a
   /// switched-off function first, since no role opens it then.
   RouteRefusal? refusalFor(AccessContext context) {
+    final refusal = _ownRefusal(context);
+    return refusal != null && or != null && or!.refusalFor(context) == null ? null : refusal;
+  }
+
+  /// Why this way in is closed to [context], whatever [or] says.
+  RouteRefusal? _ownRefusal(AccessContext context) {
     if (!features.every(context.featureEnabled)) return RouteRefusal.switchedOff;
     return _personMay(context) && (when?.call(context) ?? true)
         ? null

@@ -1,14 +1,15 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- utc-date-file: the dates of global tax reference rows: no business day is involved, and the bodies compared here read the database's own date
 -- A check of one feature reads the row of the feature and the rows of its parents, never the whole registry. The bodies
--- that built the whole document stand here word for word under names of their own and answer beside the new ones: every
+-- that built the whole document stand here word for word under names of their own, but for the error of a circle of
+-- parents, which has the code of an internal fault since; they answer beside the new ones: every
 -- feature chosen, refused and not chosen, under every parent; flags that are missing, empty or hold something else than
 -- true and false; unknown features; parents that are missing, too many or in a circle; rows that hold nulls; country
 -- lists; and the sessions of a person, an assistant, an identity token, the server and a visitor. A time zone is accepted
 -- by the spelling the server gives back, answers as the server's own list does, and leaves the session's zone alone.
 -- Rolled back.
 begin;
-select plan(46);
+select plan(48);
 
 -- ── the bodies as they stood: only the names of the copies differ ──
 create function pg_temp.old_feature_raw(p_flags jsonb, p_key text)
@@ -47,7 +48,7 @@ begin
     v_key := v_registry -> v_key ->> 'parent';
     v_depth := v_depth + 1;
     if v_depth > 32 then
-      raise exception 'feature registry cycle at %', p_key;
+      raise exception 'feature registry cycle at %', p_key using errcode = 'XX000';
     end if;
   end loop;
   return true;
@@ -176,9 +177,11 @@ create function pg_temp.raw_differences(p_sorts text[] default null) returns tex
    where (p_sorts is null or c.sort = any(p_sorts))
      and public.feature_raw(c.flags, c.key) is distinct from pg_temp.old_feature_raw(c.flags, c.key)
 $f$;
+-- A check without a key answered on; it answers off now and is asserted on its own below.
 create function pg_temp.effective_differences(p_sorts text[] default null) returns text language sql as $f$
   select coalesce(string_agg(format('%s: %s in %s', c.sort, c.key, c.flags), '; '), 'none') from feature_cases c
    where (p_sorts is null or c.sort = any(p_sorts))
+     and c.key is not null
      and public.feature_effective_in(c.flags, c.key) is distinct from pg_temp.old_feature_effective_in(c.flags, c.key)
 $f$;
 create function pg_temp.country_differences(p_keys text default null) returns text language sql as $f$
@@ -247,10 +250,11 @@ select is(public.feature_effective_in('{"noSuchFeature": true}'::jsonb, 'noSuchF
 select is(public.feature_effective_in('{"moneyTab": "false"}'::jsonb, 'moneyTab'), true, 'a value that is not true or false counts as not chosen');
 select is(public.feature_effective_in('{"probeGone": true}'::jsonb, 'probeOrphan'), true, 'a parent without a row follows what is stored for it');
 select is(public.feature_effective_in('{}'::jsonb, 'probeOrphan'), false, 'and is off when nothing is');
+select is(public.feature_effective_in('{}'::jsonb, null), false, 'no key names no feature: off');
 
 -- ── a circle and a chain that is too long ──
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeLoopA')$$),
-  'ERR P0001 feature registry cycle at probeLoopA', 'a circle of parents is an error');
+  'ERR XX000 feature registry cycle at probeLoopA', 'a circle of parents is an error');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeLoopA')$$),
   pg_temp.answer('owner', $$select pg_temp.old_feature_effective_in('{}', 'probeLoopA')$$), 'the same error as before');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeIntoLoop')$$),
@@ -259,7 +263,7 @@ select is(pg_temp.answer('owner', $$select public.feature_effective_in('{"probeL
   'a circle that is switched off answers off');
 select is(public.feature_effective_in('{}'::jsonb, 'probeChain32'), true, 'thirty-two features in a row are read to the end');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeChain33')$$),
-  'ERR P0001 feature registry cycle at probeChain33', 'the thirty-third is the error');
+  'ERR XX000 feature registry cycle at probeChain33', 'the thirty-third is the error');
 select is(pg_temp.answer('owner', $$select public.feature_effective_in('{}', 'probeChain33')$$),
   pg_temp.answer('owner', $$select pg_temp.old_feature_effective_in('{}', 'probeChain33')$$), 'at the same length as before');
 
@@ -331,6 +335,7 @@ values ('00000000-0000-4000-8000-000000542501', '00000000-0000-0000-0000-0000000
 do $$ begin
   perform set_config('t.ws', pg_temp.answer('person', $q$select public.create_workspace('One row', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)$q$), true);
 end $$;
+select is(public.feature_effective(current_setting('t.ws')::uuid, null), false, 'a check of a business without a key is off as well');
 create function pg_temp.set_zone(p_who text, p_zone text) returns text language sql as $f$
   select pg_temp.answer(p_who, format('update public.workspaces set timezone = %L where id = %L returning timezone', p_zone, current_setting('t.ws')))
 $f$;

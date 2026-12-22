@@ -823,6 +823,8 @@
   "assignPaymentAction": "Asignar a facturas",
   "assignPaymentActionFor": "Asignar {amount} a facturas",
   "assignPaymentAmountLabel": "Importe para la factura {number}",
+  "assignPaymentCreditOn": "Saldo a favor del {day}",
+  "assignPaymentCreditReceipt": "Del pago recibido el {day}",
   "assignPaymentFull": "{count, plural, one{1 factura pagada por completo} other{{count} facturas pagadas por completo}}",
   "assignPaymentNoOpen": "Ninguna factura abierta de este cliente: el pago queda como saldo a favor.",
   "assignPaymentNoteDefault": "El pago cubrió solo una parte de esta factura.",
@@ -833,6 +835,7 @@
   "assignPaymentReadFailedInvoices": "No se pudieron leer las facturas.",
   "assignPaymentReadFailedPayment": "No se pudo leer el pago.",
   "assignPaymentReceived": "Recibido: {amount}",
+  "assignPaymentReceivedOn": "Recibido el {day}",
   "assignPaymentRowCaption": "Vence {date} · pendiente {amount}",
   "assignPaymentRowCaptionNoDate": "Pendiente: {amount}",
   "assignPaymentRowOver": "Más de lo que queda por pagar en esta factura",
@@ -840,6 +843,7 @@
   "assignPaymentStays": "{amount} quedan como saldo a favor",
   "assignPaymentStaysNone": "No queda saldo a favor",
   "assignPaymentTickLabel": "Pagar la factura {number}",
+  "assignPaymentTitle": "Asignar un pago existente",
   "assignPaymentUsedHead": "Recibido {received} · ya asignado {assigned} · queda {left}",
   "assignRefuseBusiness": "No se encuentra este pago en esta empresa. No se registró nada.",
   "assignRefuseCreditDeducted": "Este pago ya se descontó en una factura emitida después: no puede pagar otra factura. No se registró nada.",
@@ -1427,6 +1431,9 @@
   "bankAccountsNone": "Todavía no hay ninguna cuenta bancaria.",
   "bankAccountsSubtitle": "Las cuentas en las que se importan los extractos",
   "bankAccountsTitle": "Cuentas bancarias",
+  "bankAllocationsElsewhere": "{amount} ya no son saldo a favor: una factura posterior los descontó o se traspasaron a otro cliente.",
+  "bankAllocationsReceived": "{amount} recibidos el {day}",
+  "bankAllocationsTitle": "Adónde fue el dinero",
   "bankBasisAmount": "mismo importe y pagador",
   "bankBasisCreditorReference": "referencia RF",
   "bankBasisInvoiceNumber": "número de factura en el concepto",
@@ -1495,6 +1502,8 @@
   "bankImportRepeated": "Este archivo ya se había importado. No se ha añadido nada.",
   "bankImported": "Importado: {created, plural, one{1 entrada nueva} other{{created} entradas nuevas}}, {known, plural, one{1 ya conocida} other{{known} ya conocidas}}, {review} por revisar.",
   "bankImportedOriginalLost": "{imported} El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.",
+  "bankLineAllocated": "{count, plural, one{{count} factura} other{{count} facturas}} · {allocated} asignados · {credit} a favor",
+  "bankLineAllocatedPending": "{allocation}: pendiente de aprobación",
   "bankLineBillApproved": "Aprobada: pagar con este movimiento",
   "bankLineBillAwaiting": "Factura pendiente de aprobación",
   "bankLineCameBack": "Devuelto el {day}",
@@ -3763,6 +3772,10 @@
   "billingCustomerEmail": "Correo para facturas",
   "billingCustomerEmailInvalid": "Esto no parece una dirección de correo.",
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
+  "billingCustomerGroup": "Grupo de clientes",
+  "billingCustomerGroupArchived": "{name} (archivado)",
+  "billingCustomerGroupNone": "Ningún grupo",
+  "billingCustomerGroupNotSaved": "Se guardó el cliente, pero no su grupo. {reason}",
   "billingCustomerIdentity": "Identidad",
   "billingCustomerLastName": "Apellidos",
   "billingCustomerLegalId": "Número de registro mercantil",
@@ -3782,6 +3795,7 @@
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
+  "billingCustomerPartialDeliveryNotSaved": "El cliente se guardó, pero no su entrega parcial. Guarde de nuevo.",
   "billingCustomerPaymentMethod": "Forma de pago habitual",
   "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",
   "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo.",
@@ -6067,6 +6081,24 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "Nueva dirección",
+  "customerAddressArchivedRefused": "Una dirección archivada no puede ser la predeterminada. Recupérela primero.",
+  "customerAddressCountryUnknown": "Elija un país de la lista.",
+  "customerAddressDefault": "Predeterminada para entregas",
+  "customerAddressDefaultHint": "Sustituye a la predeterminada que este cliente tiene ahora.",
+  "customerAddressEditTitle": "Editar la dirección",
+  "customerAddressLabel": "Nombre de la dirección",
+  "customerAddressLabelHint": "Su propia palabra, por ejemplo Almacén",
+  "customerAddressLabelInvalid": "{max, plural, one{Dé a la dirección un nombre de {max} carácter como máximo.} other{Dé a la dirección un nombre de {max} caracteres como máximo.}}",
+  "customerAddressNewTitle": "Nueva dirección del cliente",
+  "customerAddressPlaceMissing": "Indique una calle, un código postal o una ciudad.",
+  "customerAddressRecipient": "Destinatario",
+  "customerAddressSaveFailed": "La dirección no se ha guardado. Inténtelo de nuevo.",
+  "customerAddressStale": "Alguien ha cambiado esta dirección entretanto. Ciérrela y ábrala de nuevo.",
+  "customerAddressTooLong": "Este texto es demasiado largo.",
+  "customerAddressUnknown": "Esta dirección ya no es del cliente. No se ha guardado nada.",
+  "customerAddressesNone": "Todavía no hay otra dirección.",
+  "customerAddressesTitle": "Otras direcciones",
   "customerCapacityBusiness": "Empresa",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
@@ -6103,6 +6135,23 @@
   "customerContactStale": "Alguien cambió este contacto mientras tanto. Se ha vuelto a leer: inténtelo de nuevo.",
   "customerContactTooLong": "El cargo, el teléfono o la nota es demasiado largo.",
   "customerContactsNone": "Aún no hay ningún contacto.",
+  "customerGroupAdd": "Nuevo grupo",
+  "customerGroupArchivedRefused": "Este grupo de clientes está archivado: no se puede poner en él a ningún otro cliente.",
+  "customerGroupCode": "Código",
+  "customerGroupCodeHint": "Un código corto propio, por ejemplo REVENTA",
+  "customerGroupCodeInvalid": "{max, plural, one{Dé al grupo un código de {max} carácter como máximo.} other{Dé al grupo un código de {max} caracteres como máximo.}}",
+  "customerGroupCodeTaken": "Otro grupo de clientes ya tiene este código.",
+  "customerGroupEditTitle": "Editar el grupo de clientes",
+  "customerGroupName": "Nombre",
+  "customerGroupNameInvalid": "{max, plural, one{Dé al grupo un nombre de {max} carácter como máximo.} other{Dé al grupo un nombre de {max} caracteres como máximo.}}",
+  "customerGroupNewTitle": "Nuevo grupo de clientes",
+  "customerGroupPartialDeliveryNotSaved": "El grupo se guardó, pero no su entrega parcial. Guarde de nuevo.",
+  "customerGroupSaveFailed": "No se pudo guardar el grupo de clientes. Inténtelo de nuevo.",
+  "customerGroupStale": "Este grupo de clientes ha cambiado desde que lo abrió. Ciérrelo y vuelva a abrirlo; no se guardó nada.",
+  "customerGroupUnknown": "Este grupo de clientes ya no es uno de los suyos.",
+  "customerGroupsEmpty": "Aún no hay grupos de clientes.",
+  "customerGroupsSubtitle": "Los grupos en los que clasifica a sus clientes facturados",
+  "customerGroupsTitle": "Grupos de clientes",
   "customerLinksColumnAsked": "Solicitado el",
   "customerLinksColumnCode": "Código",
   "customerLinksColumnRequest": "Solicitud",
@@ -6209,6 +6258,11 @@
   "customerStoryNow": "Ahora: {words}",
   "customerStoryPaid": "Factura {number} pagada",
   "customerStoryReminders": "{count, plural, one{Recordatorio compartido para {number}} other{{count} recordatorios compartidos para {number}}}",
+  "customerSupplierLink": "Vincular a un proveedor",
+  "customerSupplierOwed": "Usted debe a este proveedor: {amount}",
+  "customerSupplierPickTitle": "¿Qué proveedor es este cliente?",
+  "customerSupplierQuestion": "¿Este cliente es también uno de sus proveedores?",
+  "customerSupplierSuggested": "Mismo nombre que el cliente",
   "dashboardTrendDown": "Baja",
   "dashboardTrendFlat": "Sin cambios",
   "dashboardTrendUp": "Sube",
@@ -8232,12 +8286,12 @@
   "einvoiceEnvTestHint": "Un ensayo — registrado como envío de prueba.",
   "einvoiceEnvTitle": "¿Enviar a qué plataforma?",
   "einvoiceEnvUat": "UAT (plataforma de prueba)",
-  "einvoiceTestAccepted": "La plataforma aceptó el documento de prueba: este espacio emite facturas.",
+  "einvoiceTestAccepted": "La plataforma aceptó el documento de prueba: este espacio está listo para pasar a real. Las facturas reales esperan la autorización de producción.",
   "einvoiceTestAwaiting": "Un documento de prueba espera el veredicto de la plataforma. Vuelva a consultarla en unos minutos.",
   "einvoiceTestEnvsHelp": "Endpoints y tokens separados para ensayos. La opción aparece al enviar solo con el modo desarrollador activo.",
   "einvoiceTestEnvsTitle": "Entornos de prueba (UAT / Dev)",
   "einvoiceTestFailed": "La plataforma no pudo recibir el documento de prueba. Inténtelo más tarde.",
-  "einvoiceTestIntro": "La plataforma nacional debe aceptar un documento de este espacio antes de que emita facturas aquí. Envíele un documento de prueba: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.",
+  "einvoiceTestIntro": "Envíe a la plataforma nacional un documento de prueba para comprobar la conexión: la proforma del mes en curso de un miembro, con un número de prueba, al entorno de pruebas de la plataforma. Nada se emite, numera ni contabiliza.",
   "einvoiceTestMember": "Miembro cuya proforma se envía",
   "einvoiceTestNone": "Aún no se ha enviado ningún documento de prueba.",
   "einvoiceTestNotAllowed": "Solo quien gestiona las integraciones envía un documento de prueba.",
@@ -8248,7 +8302,7 @@
   "einvoiceTestSandboxMissing": "Las credenciales del entorno de pruebas están incompletas: {fields}. Complételas en la pantalla de la plataforma de facturación electrónica.",
   "einvoiceTestSend": "Enviar un documento de prueba",
   "einvoiceTestSent": "Documento de prueba enviado. Pida el veredicto de la plataforma en unos minutos.",
-  "einvoiceTestTitle": "Abrir la emisión con un documento de prueba",
+  "einvoiceTestTitle": "Probar la plataforma con un documento de prueba",
   "einvoiceTestUnavailable": "La plataforma configurada no acepta documentos de prueba.",
   "einvoiceUatEndpoint": "URL de subida UAT",
   "einvoiceUatToken": "Token o credencial UAT",
@@ -10348,6 +10402,8 @@
   "featureSessionPassesTitle": "Bonos de sesiones",
   "featureSessionRequestsDesc": "Una clase o un curso al que se accede bajo solicitud: la persona envía una solicitud con un mensaje opcional y usted la acepta o la rechaza. Una solicitud aceptada reserva la plaza, comprobando de nuevo sus reglas y lo que la paga. Una solicitud pendiente no retiene ninguna plaza. Desactivado: cada clase se reserva directamente.",
   "featureSessionRequestsTitle": "Clases bajo solicitud",
+  "featureSessionRoomHireDesc": "Un profesional paga la sala que reserva para su propio trabajo. Usted fija un precio por sala, o uno para un solo profesional; lo ve antes de reservar y recibe una factura por reserva o por mes. Usted fija lo que cuesta una cancelación tardía. Requiere las facturas sin reserva. Desactivado: reservar una sala no cuesta nada.",
+  "featureSessionRoomHireTitle": "Alquiler de salas",
   "featureSessionRoomReservationsDesc": "Un profesional reserva una sala durante un tiempo: para las sesiones de la empresa, o para su propio trabajo donde usted abra la sala a ello. La sala queda entonces ocupada para todos los demás. Usted fija las horas, la antelación, la duración mínima y máxima y si la aprueba, para la empresa y por sala. Desactivado: solo usted decide qué ocupa una sala, en el horario.",
   "featureSessionRoomReservationsTitle": "Reservas de salas",
   "featureSessionsDesc": "Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.",
@@ -11232,6 +11288,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Entregar ahora: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Escriba una cantidad, como 2 o 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11265,6 +11330,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Una línea de este pedido no se puede entregar por partes: entregue todo lo que queda.",
   "goodsDeliveryRefusalMoreThanLeft": "Más de lo que queda por entregar en una línea, quizá entregado entretanto: vuelva a leer las líneas.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11277,6 +11343,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
   "goodsDeliveryRefusalPiecesWhole": "Una línea cuyas piezas están nombradas se entrega entera.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11305,6 +11372,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "se entrega entera ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -14484,7 +14560,7 @@
   "journeyHowButton": "Cómo funciona",
   "journeyHowClosedMember": "El mes se lee saldado y la factura sigue legible para siempre: vista rápida, PDF, compartir.",
   "journeyHowClosedWorkspace": "Pagada, resto cancelado o reembolsada: la factura pasa al archivo. Una factura errónea se marca como tal y se reemplaza — antes del pago, nunca después.",
-  "journeyHowConfirmationMember": "Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos.",
+  "journeyHowConfirmationMember": "Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos, si tiene cuenta.",
   "journeyHowConfirmationWorkspace": "Otro admin confirma el pago declarado; el emisor concilia luego el pago registrado con la factura (Marcar pagada) — una regla de validación puede pasar la conciliación a los validadores. ¿Pagó de más? Una nota de crédito. ¿De menos? Parcialmente pagada, el resto se debe hasta pagarlo o cancelarlo.",
   "journeyHowIntro": "Cuatro pasos, los mismos para cada factura. Cada uno dice a quién le toca.",
   "journeyHowIssuedMember": "La encuentra en la vista Facturas: partidas, saldo, vencimiento.",
@@ -14679,6 +14755,7 @@
   "journeyStepIssued": "Emitida",
   "journeyTimelineTitle": "Cronología",
   "journeyValidatorsMatch": "Pago conciliado — a la espera de la decisión de los validadores",
+  "journeyValidatorsPayment": "Se registró un pago de {amount}: espera la confirmación de los validadores",
   "journeyValidatorsWriteoff": "Cancelación del resto solicitada — a la espera de los validadores",
   "jpkKrPdFieldAccountIdentifier": "identificador o nombre de la cuenta",
   "jpkKrPdFieldAccountMarker": "marcador polaco de la cuenta",
@@ -16204,6 +16281,7 @@
   "mcpConfirmRefuse": "Su respuesta: rechazar",
   "mcpConfirmRoomForBusiness": "Para las sesiones de la empresa",
   "mcpConfirmRoomOwnWork": "Para su propio trabajo",
+  "mcpConfirmRoomPrice": "Cuesta {price}",
   "mcpConfirmShareFrom": "Nueva parte de suscripción: {pct} desde el {date}",
   "mcpConfirmStale": "Esta solicitud ya no coincide con los datos actuales o con su acceso. No se ha hecho nada.",
   "mcpConfirmStepDone": "Se marcará como hecho.",
@@ -17604,6 +17682,25 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Autorización de producción: registrada. Se emiten facturas reales.",
+  "nationalChannelsChanged": "Autorización de producción: ya no es válida. La conexión cambió desde que se registró; el operador de la instalación la registra de nuevo.",
+  "nationalChannelsDay": "Día de la autorización",
+  "nationalChannelsDayNeeded": "Introduzca el día, hoy o antes.",
+  "nationalChannelsEmpty": "Ningún negocio de esta instalación está conectado a un canal nacional.",
+  "nationalChannelsEvidence": "Referencia {reference}, {day}",
+  "nationalChannelsFormIntro": "Para {name} ({taxNumbers}) y su conexión actual. Una conexión nueva u otros números fiscales requieren un nuevo registro.",
+  "nationalChannelsIntro": "Donde la ley envía cada factura por una plataforma nacional, un negocio emite facturas reales cuando usted registra su autorización de producción. Una prueba aceptada por la plataforma no abre la emisión real.",
+  "nationalChannelsKeptOpen": "Autorización de producción: falta. Las facturas se emiten como antes hasta que el operador de la instalación la registre.",
+  "nationalChannelsNotSaved": "La autorización no se registró.",
+  "nationalChannelsNotTested": "Prueba: ninguna aceptada con los ajustes actuales.",
+  "nationalChannelsRecord": "Registrar la autorización",
+  "nationalChannelsReference": "Referencia de la autorización",
+  "nationalChannelsReferenceHelper": "El número o la referencia que dio la autoridad. Nunca una contraseña ni una clave.",
+  "nationalChannelsReferenceNeeded": "Introduzca la referencia.",
+  "nationalChannelsRefused": "La autorización no se registró: el emisor o su conexión cambió, o la referencia o el día no es válido. Abra la lista de nuevo.",
+  "nationalChannelsTested": "Prueba: aceptada por la plataforma.",
+  "nationalChannelsTitle": "Canales nacionales de factura electrónica",
+  "nationalChannelsWaiting": "Autorización de producción: falta. No se emite ninguna factura real hasta que el operador de la instalación la registre.",
   "navBookClass": "Reservar una clase",
   "navLevelSetup": "Configuración",
   "navPartThisSpace": "Este espacio",
@@ -17942,7 +18039,12 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.",
+  "orderAdvancePending": "{amount} registrados por adelantado, a la espera de confirmación",
+  "orderAdvanceReceived": "{amount} recibidos por adelantado: un saldo a favor en la cuenta del cliente",
+  "orderAdvanceTooHigh": "Los pagos de un pedido nunca superan su total. Aún se pueden registrar {amount}.",
   "orderAmountsOnConfirm": "Los importes se calculan al confirmar el pedido, según su propia configuración fiscal.",
+  "orderAssignAdvance": "Asignar {amount} a esta factura",
   "orderCancelAction": "Cancelar el pedido",
   "orderCancelKeep": "Conservar el pedido",
   "orderCancelReason": "¿Por qué se cancela? (opcional)",
@@ -17963,6 +18065,18 @@
   "orderCurrencyField": "Moneda",
   "orderCurrencyHelper": "Todos los precios del pedido están en esta moneda. Queda fijada en cuanto se confirma el pedido.",
   "orderCurrencyLine": "Moneda: {currency}",
+  "orderDeliveryColumn": "Entrega",
+  "orderDeliveryComplete": "Entregado",
+  "orderDeliveryPartial": "Entregado en parte",
+  "orderDeliveryUnknown": "Estado de entrega desconocido: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "En un pedido se permite como máximo {percent}.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18163,6 +18277,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Nuevo pedido",
+  "ordersRemainingEmpty": "No queda nada por entregar.",
+  "ordersRemainingLeft": "Queda",
+  "ordersRemainingLine": "Línea",
+  "ordersRemainingOf": "{left} de {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Pendiente de entrega",
   "ordersTitle": "Pedidos de clientes",
   "ordersToDeliver": "Por entregar",
   "@ordersToDeliver": {
@@ -18353,6 +18483,43 @@
       }
     }
   },
+  "partialDeliveryAllow": "Permitida",
+  "partialDeliveryField": "Entrega parcial",
+  "partialDeliveryInherit": "Heredado",
+  "partialDeliveryInheritedAllowed": "Heredado: permitida ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Heredado: no permitida ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "cliente",
+  "partialDeliverySourceDefault": "valor predeterminado",
+  "partialDeliverySourceGroup": "grupo de clientes",
+  "partialDeliverySourceLine": "esta línea",
+  "partialDeliverySourceOrder": "pedido",
+  "partialDeliverySourceUnknown": "nivel desconocido: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceWorkspace": "empresa",
+  "partialDeliveryStop": "No permitida: entrega completa",
   "partyLinkAskedSupplier": "{host} pide vincular a su proveedor {name} con esta empresa",
   "partyLinkAskedTeacher": "{host} pide vincular a su profesor {name} con esta empresa",
   "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
@@ -20997,6 +21164,8 @@
   "quotesNew": "Nuevo presupuesto",
   "quotesNotAllowed": "No puede leer los presupuestos de este negocio.",
   "quotesTitle": "Presupuestos",
+  "rateCardFor": "Precio para",
+  "rateCardForEveryone": "Todos los profesionales",
   "readStateDenied": "No tiene acceso a esto. Si lo necesita, pídaselo a un administrador del espacio.",
   "@readStateDenied": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
@@ -21427,6 +21596,11 @@
   },
   "refusalSessionRequestWaiting": "Su solicitud ya está pendiente",
   "refusalSessionRequestsClosed": "{hours, plural, one{Las solicitudes se cierran {hours} hora antes del inicio} other{Las solicitudes se cierran {hours} horas antes del inicio}}",
+  "refusalSessionRoomCustomerUnknown": "A este cliente no se le puede facturar aquí",
+  "refusalSessionRoomHireNotDue": "No se debe nada por esta reserva, o todavía no",
+  "refusalSessionRoomNoBillingCustomer": "Vincule primero un cliente de facturación",
+  "refusalSessionRoomNoHirePrice": "No hay precio de alquiler para esta sala, pregunte a la empresa",
+  "refusalSessionRoomNoHireService": "La empresa no ha elegido el servicio con el que se factura el alquiler",
   "refusalSessionRoomPlaceBooked": "El espacio de la sala está reservado a esa hora.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -21454,6 +21628,7 @@
   "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Reserve esta sala durante al menos {minutes} minuto} other{Reserve esta sala durante al menos {minutes} minutos}}",
   "refusalSessionRoomReserveUnknown": "Esta sala o esta reserva ya no existe",
   "refusalSessionRoomReserved": "La sala está reservada a esa hora",
+  "refusalSessionRoomServiceUnknown": "Este servicio no se ofrece aquí",
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
   "refusalSessionRoomTooSmall": "La sala admite menos personas que las plazas de la clase.",
   "refusalSessionRosterBadgeUnknown": "Esta credencial no se reconoce.",
@@ -21632,7 +21807,7 @@
   "registerPaymentAmount": "Importe",
   "registerPaymentDate": "Pagado el",
   "registerPaymentDone": "Pago registrado: el socio lo confirma por su parte.",
-  "registerPaymentHint": "Un pago que llegó al espacio: el socio lo confirma y luego puede conciliarse con una factura.",
+  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.",
   "registerPaymentMember": "Socio",
   "registerPaymentMethod": "Medio",
   "registerPaymentSubmit": "Registrar",
@@ -24672,17 +24847,36 @@
   "sessionRetire": "Retirar",
   "sessionRetiredSection": "Retirados",
   "sessionRoomAdd": "Añadir una sala",
+  "sessionRoomCancelAction": "Cancelar la reserva",
+  "sessionRoomCancelBody": "{room}, {when}. La sala vuelve a quedar libre para todos.",
+  "sessionRoomCancelKeep": "Mantenerla",
+  "sessionRoomCancelLost": "No llegó ninguna respuesta. Vuelva a cancelarla: nada se cancela dos veces.",
+  "sessionRoomCancelTitle": "¿Cancelar esta reserva?",
+  "sessionRoomCancelled": "La reserva está cancelada. La sala vuelve a estar libre.",
+  "sessionRoomCancelledLeft": "{count, plural, one{La reserva está cancelada. {count} sesión prevista en ella sigue en el horario.} other{La reserva está cancelada. {count} sesiones previstas en ella siguen en el horario.}}",
   "sessionRoomCapacity": "Capacidad",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} persona} other{{capacity} personas}}",
   "sessionRoomCapacityRange": "Una capacidad de 1 a {max}.",
   "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashReserved": "{when}, mientras la sala está reservada",
   "sessionRoomClashWhen": "{when}, durante {className}",
-  "sessionRoomClashesHint": "Mueva o anule cada reserva, o la clase.",
-  "sessionRoomClashesTitle": "{count, plural, one{1 reserva coincide con sus clases} other{{count} reservas coinciden con sus clases}}",
+  "sessionRoomClashesHint": "Mueva o anule cada reserva, o la clase o la reserva de la sala con la que coincide.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 reserva del espacio coincide con sus clases o reservas} other{{count} reservas del espacio coinciden con sus clases o reservas}}",
+  "sessionRoomCopyHeld": "{count, plural, one{{count} clase no se copió: su sala está reservada a esa hora.} other{{count} clases no se copiaron: su sala está reservada a esa hora.}}",
   "sessionRoomEdit": "Editar la sala",
+  "sessionRoomHoldTaken": "Ocupada",
+  "sessionRoomHoldWaits": "Pendiente de aprobación",
+  "sessionRoomHoldsMine": "Mis salas de esta semana",
+  "sessionRoomHoldsTitle": "Salas reservadas",
   "sessionRoomKind": "Tipo de sala",
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
+  "sessionRoomMoveAction": "Mover la reserva",
+  "sessionRoomMoveSubmit": "Mover",
+  "sessionRoomMoveWaits": "Esta reserva está pendiente de aprobación. Si la mueve, decide otra persona, no usted.",
+  "sessionRoomMoved": "La reserva se ha movido: {when}.",
+  "sessionRoomMovedWaits": "La reserva se ha movido: {when}. Ahora decide otra persona.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
+  "sessionRoomNeeded": "Elija una sala libre.",
   "sessionRoomNew": "Nueva sala",
   "sessionRoomPlace": "Esta sala es un espacio",
   "@sessionRoomPlace": {
@@ -24696,6 +24890,29 @@
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
+  "sessionRoomPlanClass": "Planificar una clase aquí",
+  "sessionRoomPlanClassHint": "Va al borrador de la planificación: los clientes no ven nada hasta que la publique.",
+  "sessionRoomPurposeBusiness": "Sesiones de la empresa",
+  "sessionRoomPurposeNeeded": "Elija para qué es la sala.",
+  "sessionRoomPurposeNotBookable": "Limpieza o mantenimiento",
+  "sessionRoomPurposeOwnWork": "Clientes propios del profesional",
+  "sessionRoomPurposeTitle": "¿Para qué es la sala?",
+  "sessionRoomRequested": "Solicitada: {when}. La sala queda guardada hasta que se decida.",
+  "sessionRoomReserveAction": "Reservar una sala",
+  "sessionRoomReserveDay": "Día",
+  "sessionRoomReserveEarlier": "Su reserva anterior sí se hizo: {when}. Pulse Reservar otra vez si también quiere esta.",
+  "sessionRoomReserveFailed": "No ha funcionado. No se ha cambiado nada.",
+  "sessionRoomReserveFrom": "Desde las {time}",
+  "sessionRoomReserveLead": "Mientras está reservada, la sala está ocupada: nadie más recibe allí una clase, una cita ni una reserva.",
+  "sessionRoomReserveLost": "No llegó ninguna respuesta. Vuelva a pulsar el botón: se hace una sola vez.",
+  "sessionRoomReserveNoRooms": "Todavía no hay ninguna sala: añada una en Salas de sesiones.",
+  "sessionRoomReserveNote": "Nota (opcional)",
+  "sessionRoomReserveNoteHelper": "La leen el profesional para quien es y quien gestiona los servicios.",
+  "sessionRoomReserveRoomsLater": "Elija para qué es la sala y la hora para ver las salas libres.",
+  "sessionRoomReserveSubmit": "Reservar",
+  "sessionRoomReserveUntil": "Hasta las {time}",
+  "sessionRoomReserved": "La sala está reservada: {when}.",
+  "sessionRoomTimesOrder": "El final es posterior al inicio.",
   "sessionRoomsEmpty": "Aún no hay salas.",
   "sessionRoomsSubtitle": "Las salas donde se imparten las sesiones, con su tipo y el número de personas que admiten.",
   "sessionRoomsTitle": "Salas de sesiones",
@@ -24873,6 +25090,8 @@
   "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "El equipo, y el profesional para sus sesiones",
   "settingChoiceSessionsRequestWhenFullRefuse": "Rechazar la aceptación",
   "settingChoiceSessionsRequestWhenFullWaiting": "Poner a la persona en la lista de espera",
+  "settingChoiceSessionsRoomHireInvoicingMonth": "Una factura por mes",
+  "settingChoiceSessionsRoomHireInvoicingReservation": "Una factura por reserva",
   "settingChoiceSessionsRoomReserveApprovalAlways": "Todas",
   "settingChoiceSessionsRoomReserveApprovalNone": "Ninguna",
   "settingChoiceSessionsRoomReserveApprovalOwnWork": "Las de su propio trabajo",
@@ -25206,10 +25425,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste.",
   "settingHintSalesMaxOrderDiscount": "El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Cuántas lecturas pueden venir de un mismo lugar durante el período de bloqueo antes de que la lectura pida esperar. Solo se puede reducir.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Cuántas veces puede leerse una credencial durante el período de bloqueo antes de que la lectura pida esperar. Solo se puede reducir.",
   "settingHintSecurityBadgeLockoutFailures": "Cuántos intentos de PIN erróneos se permiten en una credencial durante el tiempo de bloqueo. Solo se puede reducir.",
@@ -25282,6 +25503,9 @@
   "settingHintSessionsRequestDeciders": "Quién acepta o rechaza una solicitud: quien reserva para cualquiera y, si lo desea, también el profesional de la sesión, solo para sus propias sesiones. Nadie decide su propia solicitud.",
   "settingHintSessionsRequestMessageMax": "Cuántos caracteres puede contener el mensaje enviado con una solicitud. 0 no envía ningún mensaje.",
   "settingHintSessionsRequestWhenFull": "Qué hace aceptar una solicitud cuando la clase está completa: se rechaza la aceptación y la solicitud sigue pendiente, o la persona pasa a la lista de espera.",
+  "settingHintSessionsRoomHireInvoicing": "Cuándo se factura una sala alquilada: cada reserva una vez terminada, o todo un mes en una sola factura tras su fin.",
+  "settingHintSessionsRoomHireLateShare": "La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. No se cobra nada si cancela usted, ni si fue usted quien reservó o movió la sala por última vez para él.",
+  "settingHintSessionsRoomHireService": "El servicio de su catálogo con el que se factura una sala alquilada; se aplica su tipo de impuesto. Sin él no se puede alquilar ninguna sala.",
   "settingHintSessionsRoomReserveAheadDays": "Con cuántos días de antelación puede un profesional reservar una sala. Una sala puede fijar su propia regla.",
   "settingHintSessionsRoomReserveApproval": "Qué reservas hechas por profesionales esperan su aprobación. La sala queda guardada mientras tanto. Una sala puede fijar su propia regla.",
   "settingHintSessionsRoomReserveCancelHours": "Hasta cuántas horas antes del inicio puede un profesional cancelar su reserva. Usted siempre puede cancelarla. Una sala puede fijar su propia regla.",
@@ -25578,10 +25802,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Cobrar la entrega",
   "settingLabelSalesMaxOrderDiscount": "Descuento máximo de un pedido (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Entregar los pedidos por partes",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lecturas desde un lugar",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lecturas de una credencial",
   "settingLabelSecurityBadgeLockoutFailures": "Intentos de PIN de la credencial antes del bloqueo",
@@ -25654,6 +25880,9 @@
   "settingLabelSessionsRequestDeciders": "Clases: quién decide una solicitud",
   "settingLabelSessionsRequestMessageMax": "Clases: longitud del mensaje de una solicitud",
   "settingLabelSessionsRequestWhenFull": "Clases: aceptar una solicitud si está completa",
+  "settingLabelSessionsRoomHireInvoicing": "Alquiler de salas: facturación",
+  "settingLabelSessionsRoomHireLateShare": "Alquiler de salas: cancelación tardía",
+  "settingLabelSessionsRoomHireService": "Alquiler de salas: servicio en la factura",
   "settingLabelSessionsRoomReserveAheadDays": "Salas: con cuánta antelación",
   "settingLabelSessionsRoomReserveApproval": "Salas: aprobación",
   "settingLabelSessionsRoomReserveCancelHours": "Salas: cancelación",
@@ -25826,6 +26055,9 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
+  "settingServiceGone": "El servicio elegido ya no se ofrece. Elija otro.",
+  "settingServiceNone": "Ningún servicio elegido",
+  "settingServicePick": "Elegir un servicio",
   "settingUnitAttempts": "intentos",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -26123,7 +26355,7 @@
   "setupGrowDocumentsOwn": "Sus facturas se imprimen con su propio diseño.",
   "setupGrowDocumentsReplaces": "Elegir un estilo sustituye su propio diseño de factura.",
   "setupGrowDocumentsSaved": "El estilo de las facturas se ha guardado.",
-  "setupGrowEinvoicingChannel": "Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas una vez que la plataforma ha aceptado un documento de este espacio.",
+  "setupGrowEinvoicingChannel": "Aquí cada factura pasa por la plataforma nacional del país: el servidor emite facturas reales cuando el operador de la instalación ha registrado la autorización de producción.",
   "setupGrowEinvoicingIncomplete": "{provider} está guardado, pero todavía no puede enviar: aún faltan algunos de sus campos.",
   "setupGrowEinvoicingLawTitle": "Lo que la ley exige en su país",
   "setupGrowEinvoicingNoMandate": "Los datos fiscales de referencia no registran ninguna obligación de facturación electrónica para este país. Pregunte a su asesor si se aplica alguna: el operador la registra en los datos fiscales de referencia.",
@@ -29260,15 +29492,17 @@
   },
   "supplierNameMissing": "Un proveedor necesita un nombre.",
   "supplierPartyChanged": "Alguien cambió este vínculo mientras tanto; se muestra como está ahora.",
+  "supplierPartyCustomerTag": "Cliente facturado",
   "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo.",
-  "supplierPartyGone": "Este proveedor o miembro ya no está aquí.",
+  "supplierPartyGone": "Este proveedor, miembro o cliente ya no está aquí.",
+  "supplierPartyIsCustomer": "También cliente facturado: {name}",
   "supplierPartyIsMember": "También miembro: {name}",
-  "supplierPartyLink": "Vincular a un miembro",
+  "supplierPartyLink": "Vincular a un miembro o cliente",
   "supplierPartyNoMember": "Vinculado a una persona que ya no es miembro aquí",
   "supplierPartyNoNetting": "El vínculo no mueve dinero: lo que usted debe y lo que le deben siguen separados.",
-  "supplierPartyNotAllowed": "Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.",
-  "supplierPartyPickTitle": "¿Qué miembro es este proveedor?",
-  "supplierPartyQuestion": "¿Este proveedor es también uno de sus miembros?",
+  "supplierPartyNotAllowed": "Vincular un proveedor a un miembro o a un cliente facturado requiere los permisos de compras y clientes facturados.",
+  "supplierPartyPickTitle": "¿Qué miembro o cliente facturado es este proveedor?",
+  "supplierPartyQuestion": "¿Este proveedor es también uno de sus miembros o clientes facturados?",
   "supplierPartySuggested": "Mismo nombre que el proveedor",
   "supplierPartyUnlink": "Desvincular",
   "supplierSaving": "Guardando el proveedor…",

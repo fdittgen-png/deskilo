@@ -55,6 +55,8 @@ AS $function$
                            where s.order_id = o.id and s.line_id = ''),
     'ship_dates_version', o.ship_dates_version,
     'late', public.customer_order_late(o),
+    -- what is delivered and left, per line, and whether a part of it may leave
+    'delivery', public.customer_order_delivery(o),
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
 $function$

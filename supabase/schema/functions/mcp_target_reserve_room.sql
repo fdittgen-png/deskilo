@@ -9,6 +9,7 @@ AS $function$
 declare
   v_room public.session_rooms;
   v_zone text;
+  v_hire jsonb;
 begin
   if not public.feature_effective(p_workspace_id, 'sessionRoomReservations')
      or not (public.has_permission(p_workspace_id, 'reserveRooms') or public.has_permission(p_workspace_id, 'manageServices')) then
@@ -20,11 +21,22 @@ begin
     return null;
   end if;
   select w.timezone into v_zone from public.workspaces w where w.id = p_workspace_id;
+  begin
+    v_hire := public.session_room_hire_terms(p_workspace_id, v_room.id, p_args ->> 'purpose',
+      (select p.id from public.session_practitioners p
+        where p.workspace_id = p_workspace_id and p.member_id = public.session_caller_member(p_workspace_id) and p.retired_at is null),
+      public.mcp_time_arg(p_args, 'starts_at'), public.mcp_time_arg(p_args, 'ends_at'));
+  exception when sqlstate 'DKO17' then
+    -- the operation itself says why the room cannot be hired
+    v_hire := null;
+  end;
   return jsonb_strip_nulls(jsonb_build_object('kind', 'room_reservation', 'room', v_room.name, 'purpose', p_args ->> 'purpose',
     'starts_local', to_char(public.mcp_time_arg(p_args, 'starts_at') at time zone v_zone, 'YYYY-MM-DD"T"HH24:MI'),
     'ends_local', to_char(public.mcp_time_arg(p_args, 'ends_at') at time zone v_zone, 'YYYY-MM-DD"T"HH24:MI'),
     'note', nullif(btrim(coalesce(p_args ->> 'note', '')), ''),
-    -- a name given to another room since is another room
-    'revision', v_room.id::text));
+    -- the person confirms what they will be invoiced; the assistant is not told
+    'price_minor', v_hire -> 'amount_minor', 'currency', v_hire -> 'currency',
+    -- a name given to another room since is another room, and another price is not the one confirmed
+    'revision', concat_ws(' ', v_room.id, v_hire ->> 'amount_minor', v_hire ->> 'currency')));
 end;
 $function$

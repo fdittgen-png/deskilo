@@ -847,6 +847,7 @@
     }
   },
   "journeyValidatorsMatch": "Pagamento abbinato — in attesa della decisione dei validatori",
+  "journeyValidatorsPayment": "È stato registrato un pagamento di {amount}: attende la conferma dei validatori",
   "journeyValidatorsWriteoff": "Richiesta cancellazione del residuo — in attesa dei validatori",
   "journeyIssuerRefunds": "Nota di credito — rimborsi {amount} a {name} e lo registri",
   "@journeyIssuerRefunds": {
@@ -981,7 +982,7 @@
   "journeyHowPaymentWorkspace": "Aspetta il denaro. Scaduto il termine invia i livelli di sollecito configurati — a mano o automaticamente.",
   "journeyHowPaymentMember": "Paga online (saldato subito) o con bonifico, poi registra il pagamento perché lo spazio lo sappia.",
   "journeyHowConfirmationWorkspace": "Un altro admin conferma il pagamento dichiarato; l'emittente abbina poi il pagamento registrato alla fattura (Segna come pagata) — una regola di validazione può affidare l'abbinamento ai validatori. Pagato di più? Una nota di credito. Di meno? Parzialmente pagata, il resto dovuto fino al pagamento o alla cancellazione.",
-  "journeyHowConfirmationMember": "Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi.",
+  "journeyHowConfirmationMember": "Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.",
   "journeyHowClosedWorkspace": "Pagata, residuo cancellato o rimborsata: la fattura passa in archivio. Una fattura sbagliata è segnata come errata e sostituita — prima del pagamento, mai dopo.",
   "journeyHowClosedMember": "Il mese si legge saldato e la fattura resta leggibile per sempre: anteprima, PDF, condivisione.",
   "journeyTimelineTitle": "Cronologia",
@@ -1167,7 +1168,7 @@
   "wizardTodoNone": "Non resta nulla di aperto.",
   "wizardWhoValidators": "Convalidatori",
   "registerPaymentTitle": "Registra un pagamento",
-  "registerPaymentHint": "Un pagamento arrivato allo spazio: il membro lo conferma, poi può essere abbinato a una fattura.",
+  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro, o i validatori se la persona non ha un account; poi può essere abbinato a una fattura.",
   "registerPaymentMember": "Membro",
   "registerPaymentAmount": "Importo",
   "registerPaymentMethod": "Metodo",

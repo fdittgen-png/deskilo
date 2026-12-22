@@ -3,10 +3,8 @@
     "lib/features/mcp/presentation/assistant_setup_screen.dart::showAppDialog>AssistantPreviewDialog": 1,
     "lib/features/mcp/presentation/assistants_screen.dart::showAppDialog>inline": 1,
     "lib/features/mcp/presentation/diagnostics_screen.dart::showAppSheet>_Breakdown": 1,
-    "lib/features/mcp/presentation/eligibility_review_screen.dart::showTask>SecondFactorSheet": 1,
     "lib/features/mcp/presentation/instance_assistants_screen.dart::showAppDialog>InstanceGrantDialog": 1,
     "lib/features/mcp/presentation/instance_assistants_screen.dart::showAppDialog>inline": 1,
-    "lib/features/mcp/presentation/instance_assistants_screen.dart::showTask>SecondFactorSheet": 1,
     "lib/features/mcp/presentation/widgets/instance_error_reports.dart::showAppSheet>InstanceErrorReportsList": 1
   },
   "excluded": {}

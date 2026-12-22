@@ -83,8 +83,9 @@ select is((select non_conforming - (select non_conforming from audit_before b wh
   1::bigint, 'a stored value outside the rule is counted where it is');
 select is((select array_agg(table_name || '.' || column_name order by table_name, column_name) from audit_after),
   array['billing_parties.country_code', 'counter_country_operations.country_code', 'counter_evidence.country_code',
-        'counter_evidence_kinds.country_code', 'counter_exemptions.country_code', 'feature_registry_entries.countries',
-        'national_channel_acceptances.country_code', 'profiles.country_code', 'sites.country_code',
+        'counter_evidence_kinds.country_code', 'counter_exemptions.country_code', 'customer_addresses.country_code',
+        'feature_registry_entries.countries', 'national_channel_acceptances.country_code',
+        'national_channel_authorisations.country_code', 'profiles.country_code', 'sites.country_code',
         'suppliers.country_code', 'vat_filing_profiles.country_code', 'workspaces.country_code'],
   'every column the rule holds is counted');
 

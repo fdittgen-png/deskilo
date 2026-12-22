@@ -7,8 +7,10 @@ import '../../core/navigation/routes.dart';
 import '../../features/money/presentation/books/chart_of_accounts_screen.dart';
 import '../../features/money/presentation/screens/accounting_exports_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import '../space_rental/rate_card_access.dart';
 import '../space_rental/space_rental_screen.dart';
 
 /// The routes of the books' own pages, and the places' rental prices.
@@ -17,8 +19,11 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.spaceRental,
     redirect: env.guard(
-      const RouteAccess(
-        features: [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+      RouteAccess(
+        features: const [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+        permission: WorkspacePermission.manageBilling,
+        // the rooms practitioners hire are priced on the same page
+        or: RouteAccess(when: (access) => pricesHiredRooms(access.featureEnabled, access.permissions)),
         to: '/money',
       ),
     ),

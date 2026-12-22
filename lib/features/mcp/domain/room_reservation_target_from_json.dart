@@ -19,7 +19,7 @@ enum RoomAskedFor {
 
 /// A room, the time it is asked for and what for.
 class RoomReservationTarget {
-  const RoomReservationTarget._({required this.room, this.starts, this.ends, this.purpose, this.note = ''});
+  const RoomReservationTarget._({required this.room, this.starts, this.ends, this.purpose, this.note = '', this.price});
 
   /// The reservation a confirmation's [target] describes; a field that is missing or unreadable is left out, never thrown.
   factory RoomReservationTarget.fromJson(Map<String, Object?> target) {
@@ -31,6 +31,10 @@ class RoomReservationTarget {
       ends: DateTime.tryParse(r.textOrAbsent('ends_local') ?? ''),
       purpose: RoomAskedFor.values.where((p) => p.wire == purpose).firstOrNull,
       note: r.textOrAbsent('note') ?? '',
+      price: switch ((r.intOrAbsent('price_minor'), r.textOrAbsent('currency'))) {
+        (final int minor, final String currency) => (minor: minor, currency: currency),
+        _ => null,
+      },
     );
   }
 
@@ -44,4 +48,7 @@ class RoomReservationTarget {
   /// Null for a purpose this app does not know.
   final RoomAskedFor? purpose;
   final String note;
+
+  /// What the room costs the person, in minor units of the currency; null when it costs nothing.
+  final ({int minor, String currency})? price;
 }

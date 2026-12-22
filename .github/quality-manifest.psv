@@ -40,6 +40,7 @@ Policy drift|database|step|conditional||live policies equal the set the migratio
 Effective contract|database|step|conditional||routines, grants, constraints and triggers of the replay equal the committed contract; the data dictionary is read from its catalogues (drift is a warning, refreshed after the merge)
 Restore drill|database|step|conditional||seeded, dumped, restored into a fresh database, counts equal and reconciled
 MCP races|database-races|step|conditional||two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP
+Posted documents|database-races|step|conditional||every write tried on the posted rows the suite makes: the owner and an assistant change nothing, and what the server role still can is listed with its reason
 Payments|database|step|conditional||the real payment handler opens the caller's intent; strangers and no token refused
 Payment settlement|database|step|conditional||Stripe: paid credits once, unpaid does not, async success once, failure and expiry mark failed, bad signature and wrong amount refused, duplicate and concurrent delivery credit once, a lost webhook stays pending, reconciliation clean
 PayPal settlement|database|step|conditional||PayPal: approval is not money; one capture per order, refusals before capture, lost reply and reordered callbacks credit once

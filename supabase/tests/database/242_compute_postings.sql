@@ -234,7 +234,7 @@ select is((select sum((l ->> 'credit_cents')::bigint - (l ->> 'debit_cents')::bi
 
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000002365a2","role":"authenticated"}',true);
 select throws_ok($$select public.compute_postings('00000000-0000-4000-8000-0000002365b1',
-  '00000000-0000-4000-8000-0000002365d1', '2026-01-01', '2026-12-31')$$, '42501', null, 'a plain member reads no books');
+  '00000000-0000-4000-8000-0000002365d1', '2026-01-01', '2026-12-31')$$, 'DKN01', null, 'a plain member reads no books');
 
 select * from finish();
 rollback;

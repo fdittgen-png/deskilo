@@ -153,6 +153,12 @@ const Map<String, String> _notExported = {
           'answered by the space (record_rights_request) from the workspace records '
           'export, which carries this table (1250), and the space erases a person '
           'with customer_contact_erase_v1',
+  'sales_policy_overrides':
+      'whether the business allows orders of a billing customer to be delivered '
+          'in parts, keyed by that customer\'s subject. A customer has no account '
+          'here, so no export_my_data call is theirs; a rights request is '
+          'answered by the space (record_rights_request) from the workspace '
+          'records export, which carries this table',
   'billing_parties':
       '#4164 A1 — the billed name, address, tax identifiers and contact the '
           'business holds for a customer it invoices. A customer-only subject '
