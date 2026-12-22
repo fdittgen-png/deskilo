@@ -11,6 +11,7 @@
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'demo_document_dates.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
@@ -473,7 +474,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   DemoOrderRow _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
     final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
-    final lines = _withIds(quote.lines);
+    // as the server: a day already past on the order's date is not carried over, neither the quote's nor a line's
+    final lines = _withIds([
+      for (final l in quote.lines) l.withRequestedOn(demoDayNotPast(l.requestedOn, on)),
+    ]);
     // as the server: each line names its quote line, and the quote line's own number where it has one (the Demo's
     // seeded quotes number no lines, so their orders name the quote alone)
     final rev = DemoOrderRevision(1, on, lines)
@@ -489,6 +493,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
             'quote_line_no': quote.lines[i].lineNo,
           },
       }
+      ..requestedOn = demoDayNotPast(quote.wantedOn, on)
       ..buyerReference = quote.customerReference
       ..notes = quote.notes
       ..termsProfileId = quote.termsProfileId

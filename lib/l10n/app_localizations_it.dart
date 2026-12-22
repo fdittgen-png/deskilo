@@ -37391,6 +37391,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Fissato dalla data desiderata del preventivo: cancellala per dare a ogni riga la sua';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }

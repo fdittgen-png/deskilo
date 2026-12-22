@@ -61,6 +61,8 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
             'p_purchase_order': input.purchaseOrder,
             'p_notes': input.notes,
             'p_lines': [for (final l in input.lines) l.toDatedWire()],
+            // named only when the save states a header: the server keeps the stored one otherwise
+            if (input.header case final header?) 'p_header': header.toWire(),
           },
         ),
       ),

@@ -8109,6 +8109,7 @@ Map<String, _Getter> _part14() => {
   'purchasesTaxNotStated': (l) => l.purchasesTaxNotStated,
   'qrBillSeparate': (l) => l.qrBillSeparate,
   'questionsSubtitle': (l) => l.questionsSubtitle,
+  'quoteLineDateSetByQuote': (l) => l.quoteLineDateSetByQuote,
   'quoteStatusExpired': (l) => l.quoteStatusExpired,
   'readinessAreaInvitations': (l) => l.readinessAreaInvitations,
   'recordingPrivacyBadgeHint': (l) => l.recordingPrivacyBadgeHint,

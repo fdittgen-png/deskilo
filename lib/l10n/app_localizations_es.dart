@@ -37317,6 +37317,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Fijado por la fecha deseada del presupuesto: bórrela para dar a cada línea la suya';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }

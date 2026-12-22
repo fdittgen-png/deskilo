@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The days of an order and of its lines on the order's screens: the facts a line shows (the day it is wanted by, the
-// day it ships and whether that is after the day wanted), the date field of a line in the order editor, locked while
-// the order's own day is set, and the card and the sheet where the seller sets the ship days, which change no
-// revision. The order's day replaces its lines' days; the server applies that rule, and the screens show it.
+// day it ships and whether that is after the day wanted), and the card and the sheet where the seller sets the ship
+// days, which change no revision. The order's day replaces its lines' days; the server applies that rule, and the screens show it.
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/app_failure.dart';
@@ -15,7 +14,6 @@ import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
-import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'order_text.dart';
 
 /// The facts of a line's days, as the server gave them: the day it is wanted by unless [wanted] is false (the editor
@@ -44,44 +42,6 @@ List<LineFact> orderLineDateFacts(
             : l10n.orderShipsOn(quoteDate(context, day)),
       ),
   ];
-}
-
-/// The day one line of the order editor is wanted by. While the order's own [orderDay] is set the line takes it: the
-/// field shows that day, is locked and says why.
-class OrderLineWantedField extends StatelessWidget {
-  const OrderLineWantedField({
-    super.key,
-    required this.line,
-    required this.fieldKey,
-    required this.orderDay,
-    required this.locked,
-    required this.onChanged,
-  });
-
-  final StandaloneLineForm line;
-
-  /// The key of the date field itself, which a test or a task recording drives.
-  final String fieldKey;
-  final DateTime? orderDay;
-  final bool locked;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final fromOrder = orderDay != null;
-    return AppDateField(
-      key: ValueKey(fieldKey),
-      label: l10n.orderFieldRequestedOn,
-      value: orderDay ?? line.requestedOn,
-      enabled: !locked && !fromOrder,
-      helper: fromOrder ? l10n.orderLineDateSetByOrder : null,
-      onChanged: (d) {
-        line.requestedOn = d.date;
-        onChanged();
-      },
-    );
-  }
 }
 
 /// The ship days of an order on its page: the order's own day, or that none was promised yet, whether the order is

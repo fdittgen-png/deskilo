@@ -20680,6 +20680,10 @@
   "quoteIncomplete": "Das Angebot ist noch nicht vollständig: {missing}.",
   "quoteIssuerRecordsNote": "Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineDateSetByQuote": "Vom gewünschten Tag des Angebots vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  },
   "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Auftrag anlegen",

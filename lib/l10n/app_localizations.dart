@@ -58337,6 +58337,12 @@ abstract class AppLocalizations {
   /// **'{line} = {amount}'**
   String quoteLineComesTo(String line, String amount);
 
+  /// A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why
+  ///
+  /// In en, this message translates to:
+  /// **'Set by the day the quote is wanted by: clear that day to give each line its own'**
+  String get quoteLineDateSetByQuote;
+
   /// #4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)
   ///
   /// In en, this message translates to:
