@@ -18481,6 +18481,7 @@ const Set<String> uiLabelKeys = {
   'requestDecideYourself',
   'requestDecideYourselfHint',
   'requestIgnore',
+  'requestPersonAway',
   'requestRuleStuck',
   'requestWithdraw',
   'requestWithdrawBody',

@@ -1251,8 +1251,9 @@ Somebody asked you to confirm something, and you want to answer.
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
-- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.
+- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
+- A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 

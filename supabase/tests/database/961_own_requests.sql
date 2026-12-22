@@ -254,7 +254,7 @@ select is(pg_temp.does('a1', pg_temp.withdraw(current_setting('t.e1'))), 'DKD01 
 select isnt(pg_temp.deal(), null, 'after it, a new deal is proposed');
 select is((select string_agg(t, ',' order by t) from unnest(array['reservation','space_reservation','member_join','payment','invoice_payment',
     'expense','expense_schedule','session_room_reservation','session_substitute','price_negotiation','quota']) t
-   where public.request_withdrawable(t, '{}')), 'price_negotiation,quota,session_substitute',
+   where public.request_withdrawable(t, '{}')), 'payment,price_negotiation,quota,session_substitute',
   'a kind with its own way out is not withdrawn here');
 select is(array[public.request_withdrawable('subscription_change', '{}'), public.request_withdrawable('subscription_change', '{"change_id": "x"}')],
   array[true, false], 'a planned change of a share is cancelled where it is planned');

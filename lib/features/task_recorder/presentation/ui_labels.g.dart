@@ -9985,6 +9985,7 @@ Map<String, _Getter> _part17() => {
   'reportFieldMeaningUsageIncludedHalfDays': (l) => l.reportFieldMeaningUsageIncludedHalfDays,
   'reportPreviewTitle': (l) => l.reportPreviewTitle,
   'reportSubject': (l) => l.reportSubject,
+  'requestPersonAway': (l) => l.requestPersonAway,
   'reservationCalendarFileWhen': (l) => l.reservationCalendarFileWhen,
   'reservationEndEarlyButton': (l) => l.reservationEndEarlyButton,
   'reserveLegendTooltip': (l) => l.reserveLegendTooltip,
