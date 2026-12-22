@@ -4,32 +4,41 @@
 // price, else the lower of the promotion (or the list price) and the list price less the negotiated percentage; a price
 // typed by hand is kept, and one the customer accepted is not worked out again. The reader answers the editors as the
 // server's RPC does; the two repositories price their saves and check their confirmations through the functions here.
-import 'package:deskilo/features/money/domain/price_negotiation.dart';
-import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
-import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
-import 'package:deskilo/features/stock/domain/unit_conversions.dart';
-
 import '../../format/amount_input.dart' show amountInputText;
+import 'quotes/demo_quotes_domain.dart';
+
+/// The catalogue's prices of an item or a service per inventory unit: the list price, and the promotion running today.
+typedef DemoCataloguePrice = ({int listCents, int? promoCents});
+
+/// What a customer's deal says of an item: from when, the percentage off the list price, and the item's own price.
+typedef DemoDealPrice = ({DateTime validFrom, double? percent, int? itemCents});
+
+/// How an item is sold: its variant's own price, and what a price per inventory unit makes of the unit sold (`own`: a
+/// price the unit carries itself stands first), null when the item does not convert to it.
+typedef DemoSoldAs = ({int? ownCents, int? Function(int cents, {required bool own}) inUnit});
 
 /// What the Demo's prices are read from, each at the moment a price is asked for.
 abstract interface class DemoPriceSources {
   /// The business's currency.
   String get currency;
 
-  /// The business's today, which decides a promotion.
+  /// The business's today, the day of a document that names none.
   DateTime get today;
+
+  /// Whether the space has price negotiations on.
   bool get negotiationsOn;
+
+  /// Whether the space has promotions on.
   bool get promotionsOn;
 
-  /// The catalogue with the retired items.
-  List<ServiceItem> get services;
+  /// The prices of the item or service [itemId], a retired one too; null for one the space does not know.
+  DemoCataloguePrice? catalogue(String itemId);
 
-  /// The deal in force of the customer [memberId]; null when there is none.
-  NegotiationDeal? dealOf(String memberId);
-  StockConfigCommands get stock;
-  Future<List<UnitConversion>> conversions(String workspaceId);
+  /// What the deal in force of the customer [memberId] says of [itemId]; null when there is none.
+  DemoDealPrice? dealOf(String memberId, String itemId);
+
+  /// How [itemId], or its variant [variantId], is sold in [unit]; null for a variant the item does not have.
+  Future<DemoSoldAs?> soldAs(String workspaceId, String itemId, {required String unit, String? variantId});
 }
 
 /// Answers the configured price of a line as `order_line_price_v1` does.
@@ -44,66 +53,37 @@ class DemoLinePrices implements LinePriceReader {
   Future<ConfiguredLinePrice> linePrice(String workspaceId, LinePriceQuestion question) async {
     final currency = _sources.currency;
     if ((question.currency ?? currency) != currency) return _nothing;
-    final item = _sources.services.where((s) => s.id == question.itemId).firstOrNull;
-    if (item == null) return _nothing;
-    final config = await _sources.stock.item(workspaceId, item.id);
-    int? ownPrice;
-    if (question.variantId case final id?) {
-      final variant = (await _sources.stock.variants(workspaceId, item.id)).where((v) => v.id == id).firstOrNull;
-      if (variant == null) return _nothing;
-      ownPrice = variant.priceCents;
-    }
-    final conversions = await _sources.conversions(workspaceId);
-    int? inUnit(int cents, {required bool own}) => _unitPrice(config, question.unit, cents, conversions, own: own);
-    final list = inUnit(ownPrice ?? item.priceCents, own: ownPrice == null);
+    final item = _sources.catalogue(question.itemId);
+    final sold = item == null
+        ? null
+        : await _sources.soldAs(workspaceId, question.itemId, unit: question.unit, variantId: question.variantId);
+    if (item == null || sold == null) return _nothing;
+    final own = sold.ownCents;
+    final list = sold.inUnit(own ?? item.listCents, own: own == null);
     // a variant with its own price takes no promotion of its item
-    final promoted = ownPrice == null && _sources.promotionsOn && item.promotion.runsOn(_sources.today);
-    final today = promoted ? inUnit(item.promotion.priceCents!, own: true) : list;
+    final promo = own == null && _sources.promotionsOn ? item.promoCents : null;
+    final today = promo == null ? list : sold.inUnit(promo, own: true);
     if (list == null || today == null) return _nothing;
-    return _chosen(list, today, _dealFor(question), agreedOf: (deal) => switch (deal.itemPrice('services', item.id)) {
-      final cents? => inUnit(cents, own: false),
+    final deal = _dealFor(question);
+    // a deal's price is of one inventory unit: a unit's own price does not stand before it
+    final agreed = switch (deal?.itemCents) {
+      final cents? => sold.inUnit(cents, own: false),
       null => null,
-    });
+    };
+    return _chosen(list, today, percent: deal?.percent, agreed: agreed);
   }
 
-  /// The customer's deal in force on the document's date.
-  NegotiationDeal? _dealFor(LinePriceQuestion question) {
+  /// What the customer's deal says of the item, when it is in force on the document's date.
+  DemoDealPrice? _dealFor(LinePriceQuestion question) {
     final member = question.memberId;
     if (member == null || !_sources.negotiationsOn) return null;
-    final deal = _sources.dealOf(member);
+    final deal = _sources.dealOf(member, question.itemId);
     return deal == null || deal.validFrom.isAfter(question.onDate ?? _sources.today) ? null : deal;
   }
 
-  /// The price of one [unit] made of [cents] per inventory unit; with [own] a unit's own price stands before the
-  /// conversion. Null when the item does not convert to it. A service has one price whatever its line calls the unit.
-  static int? _unitPrice(
-    StockItemConfig? config,
-    String unit,
-    int cents,
-    List<UnitConversion> conversions, {
-    required bool own,
-  }) => config == null || !config.stockable
-      ? cents
-      : unitPriceCents(
-          itemPriceCents: cents,
-          unit: unit,
-          inventoryUnit: config.inventoryUnit,
-          itemUnits: [
-            for (final u in config.units)
-              if (own) u else StockUnitDraft(unit: u.unit, factorNum: u.factorNum, factorDen: u.factorDen),
-          ],
-          general: conversions,
-        );
-
-  /// The price the server chooses among [list], [today]'s and [deal]'s, with where it comes from.
-  ConfiguredLinePrice _chosen(
-    int list,
-    int today,
-    NegotiationDeal? deal, {
-    required int? Function(NegotiationDeal deal) agreedOf,
-  }) {
-    final agreed = deal == null ? null : agreedOf(deal);
-    final percent = deal?.discountPercent;
+  /// The price the server chooses among the [agreed] one, [today]'s and [list] less [percent], with where it comes
+  /// from.
+  ConfiguredLinePrice _chosen(int list, int today, {required double? percent, required int? agreed}) {
     final less = percent == null ? null : (list * (100 - percent) / 100).round();
     final (cents, source) = switch ((agreed, less)) {
       (final agreed?, _) => (agreed, LinePriceSource.negotiatedPrice),
@@ -150,7 +130,12 @@ LinePrice? _agreed(StandaloneLine line, LinePriceSource source, DemoPricedDocume
   return accepted != null && price?.source == source && _facts(accepted) == _facts(line) ? price : null;
 }
 
-Future<ConfiguredLinePrice> _configured(LinePriceReader? prices, StandaloneLine line, DemoPricedDocument document) async =>
+/// The price configured now for [line] of [document].
+Future<ConfiguredLinePrice> _configured(
+  LinePriceReader? prices,
+  StandaloneLine line,
+  DemoPricedDocument document,
+) async =>
     // a repository of a widget test has no catalogue: nothing is configured there
     await prices?.linePrice(
       document.workspaceId,

@@ -88,7 +88,7 @@ ReportBands _orderBands(AppLocalizations l10n) {
     body:
         // #4996 -- each line under its number, with its own days when the order's do not stand for them
         '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
-        '{{ line.unit_price }}{% if line.list_price != "" %} (${l10n.linePriceList} {{ line.list_price }}'
+        '{{ line.unit_price }}{% if line.list_price != nil and line.list_price != "" %} (${l10n.linePriceList} {{ line.list_price }}'
         '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}{% if line.wanted != "" %} · ${l10n.orderWantedBy('{{ line.wanted }}')}{% endif %}'
         '{% if line.shipped != "" %} · ${l10n.orderShipsOn('{{ line.shipped }}')}{% endif %} | {{ line.amount }}\n{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'

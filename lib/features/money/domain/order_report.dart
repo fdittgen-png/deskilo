@@ -71,7 +71,7 @@ Map<String, Object?> _lineDays(OrderRevision revision, StandaloneLine line, Quot
 /// each empty when there is none. A price at or above the list price says nothing of it to the customer.
 Map<String, Object?> _lineReduction(StandaloneLine line, QuoteFormats format) {
   final list = line.price?.reducedFrom(line.unitPrice);
-  final percent = list == null ? null : double.tryParse(line.price?.discountPercent ?? '');
+  final percent = list == null ? null : line.price?.percent?.toDouble();
   return {
     'list_price': list == null ? '' : format.price(list),
     'discount': percent == null ? '' : format.percent(percent),

@@ -332,7 +332,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
   /// customer accepted a line made from a quote at the quote's price, and a return takes a line back at its order's.
-  DemoPricedDocument _priced(String workspaceId, DemoOrderRow o, DemoOrderRevision rev, {DateTime? on, String? currency}) => (
+  DemoPricedDocument _priced(
+    String workspaceId,
+    DemoOrderRow o,
+    DemoOrderRevision rev, {
+    DateTime? on,
+    String? currency,
+  }) => (
     workspaceId: workspaceId,
     memberId: o.subjectId,
     on: on ?? rev.orderedOn,

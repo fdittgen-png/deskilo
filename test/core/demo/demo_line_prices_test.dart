@@ -5,6 +5,7 @@
 // is kept, an accepted one is not worked out again, and a price that moved is refused at the confirmation.
 import 'package:deskilo/core/demo/data/demo_line_prices.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_unit_conversions.dart' show demoUnitPriceCents;
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -13,11 +14,7 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
-import 'package:deskilo/features/money/domain/price_negotiation.dart';
-import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/line_price_provider.dart';
-import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
-import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,11 +22,13 @@ import 'package:flutter_test/flutter_test.dart';
 const _ws = demoFirstSpaceId;
 final _today = DateTime(2026, 11, 21);
 
-/// One item, the mugs, at 50.00 a piece; a box holds six and a carton twelve.
+/// One item, the mugs, at 50.00 a piece; a box holds six and a carton twelve, by the Demo's own stock.
 class _Sources implements DemoPriceSources {
   int list = 5000;
   int? promo;
-  NegotiationDeal? deal;
+
+  /// The deal of the customer c-1.
+  DemoDealPrice? deal;
 
   @override
   String currency = 'EUR';
@@ -41,32 +40,22 @@ class _Sources implements DemoPriceSources {
   bool promotionsOn = true;
 
   @override
-  List<ServiceItem> get services => [
-    ServiceItem(
-      id: 'demo-item-mugs',
-      workspaceId: _ws,
-      name: 'Mugs',
-      priceCents: list,
-      active: true,
-      promotion: ItemPromotion(priceCents: promo),
-    ),
-  ];
+  DemoCataloguePrice? catalogue(String itemId) =>
+      itemId == 'demo-item-mugs' ? (listCents: list, promoCents: promo) : null;
   @override
-  NegotiationDeal? dealOf(String memberId) => memberId == 'c-1' ? deal : null;
+  DemoDealPrice? dealOf(String memberId, String itemId) => memberId == 'c-1' ? deal : null;
   @override
-  final StockConfigCommands stock = DemoStockConfigCommands(_ws);
-  @override
-  Future<List<UnitConversion>> conversions(String workspaceId) async => const [];
+  Future<DemoSoldAs?> soldAs(String workspaceId, String itemId, {required String unit, String? variantId}) async {
+    final config = await DemoStockConfigCommands(_ws).item(workspaceId, itemId);
+    return (
+      ownCents: null,
+      inUnit: (int cents, {required bool own}) => demoUnitPriceCents(config, unit, cents, const [], own: own),
+    );
+  }
 }
 
-NegotiationDeal _deal({double? percent, int? price, DateTime? from}) => NegotiationDeal(
-  validFrom: from ?? DateTime(2026),
-  status: 'active',
-  discountPercent: percent,
-  items: {
-    if (price != null) 'services': {'demo-item-mugs': price},
-  },
-);
+DemoDealPrice _deal({double? percent, int? price, DateTime? from}) =>
+    (validFrom: from ?? DateTime(2026), percent: percent, itemCents: price);
 
 const _mugs = StandaloneLine(
   description: 'Mugs',

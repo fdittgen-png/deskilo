@@ -94,65 +94,36 @@ class StandaloneLine {
     String? unitPrice,
     bool? grossPrice,
     String? Function()? vatRateId,
-  }) => _with(
-    description: description,
-    quantity: quantity,
-    unit: unit,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    vatRateId: vatRateId,
-  );
+  }) => _copy((c) {
+    c
+      ..description = description ?? c.description
+      ..quantity = quantity ?? c.quantity
+      ..unit = unit ?? c.unit
+      ..unitPrice = unitPrice ?? c.unitPrice
+      ..grossPrice = grossPrice ?? c.grossPrice;
+    if (vatRateId != null) c.vatRateId = vatRateId();
+  });
 
-  /// The one copy of a line: every fact not given is kept, and one given as a function may be set to none.
-  StandaloneLine _with({
-    String? Function()? lineId,
-    String? description,
-    String? quantity,
-    ({String code, String label, String un})? unit,
-    String? unitPrice,
-    bool? grossPrice,
-    String? supply,
-    String? Function()? vatRateId,
-    String? Function()? itemId,
-    List<String>? pieceTags,
-    String? Function()? serviceId,
-    String? Function()? variantId,
-    String? Function()? lineNo,
-    DateTime? Function()? requestedOn,
-    LinePrice? Function()? price,
-  }) => StandaloneLine(
-    lineId: lineId == null ? this.lineId : lineId(),
-    description: description ?? this.description,
-    quantity: quantity ?? this.quantity,
-    unitCode: unit?.code ?? unitCode,
-    unitLabel: unit?.label ?? unitLabel,
-    unEceCode: unit?.un ?? unEceCode,
-    unitPrice: unitPrice ?? this.unitPrice,
-    grossPrice: grossPrice ?? this.grossPrice,
-    baseQuantity: baseQuantity,
-    supply: supply ?? this.supply,
-    vatRateId: vatRateId == null ? this.vatRateId : vatRateId(),
-    itemId: itemId == null ? this.itemId : itemId(),
-    pieceTags: pieceTags ?? this.pieceTags,
-    serviceId: serviceId == null ? this.serviceId : serviceId(),
-    variantId: variantId == null ? this.variantId : variantId(),
-    lineNo: lineNo == null ? this.lineNo : lineNo(),
-    requestedOn: requestedOn == null ? this.requestedOn : requestedOn(),
-    price: price == null ? this.price : price(),
-  );
+  /// The same line with what [change] sets in it; every other fact is kept.
+  StandaloneLine _copy(void Function(_LineCopy c) change) {
+    final copy = _LineCopy(this);
+    change(copy);
+    return copy.line;
+  }
 
   /// The same line selling [goods] (the item, or none, and the piece tags): the supply kind follows the item, and a line
   /// given back to the free text drops its pieces.
-  StandaloneLine withGoods(({String? itemId, List<String> tags}) goods) => _with(
-    supply: goods.itemId != null ? 'goods' : (supply == 'goods' ? 'general' : supply),
-    itemId: () => goods.itemId,
-    pieceTags: goods.itemId == null ? const [] : goods.tags,
-    serviceId: () => goods.itemId == null ? serviceId : null,
-    variantId: () => goods.itemId == null || goods.itemId != itemId ? null : variantId,
+  StandaloneLine withGoods(({String? itemId, List<String> tags}) goods) => _copy(
+    (c) => c
+      ..supply = goods.itemId != null ? 'goods' : (supply == 'goods' ? 'general' : supply)
+      ..itemId = goods.itemId
+      ..pieceTags = goods.itemId == null ? const [] : goods.tags
+      ..serviceId = goods.itemId == null ? serviceId : null
+      ..variantId = goods.itemId == null || goods.itemId != itemId ? null : variantId,
   );
 
   /// #4544 -- the same line selling [variant] of its item (null: none).
-  StandaloneLine withVariant(String? variant) => _with(variantId: () => itemId == null ? null : variant);
+  StandaloneLine withVariant(String? variant) => _copy((c) => c.variantId = itemId == null ? null : variant);
 
   /// #4817 -- the quantity as a number (the canonical dot-decimal the line keeps); null while it is not one yet.
   num? get quantityValue => num.tryParse(quantity);
@@ -194,22 +165,23 @@ class StandaloneLine {
   };
 
   /// The same line picked from the catalogue service [id] (or from none): a service line supplies [supply], `property` or `general`.
-  StandaloneLine withService(String? id, {String? supply}) => _with(
-    supply: id == null || isGoods ? null : supply,
-    serviceId: () => isGoods ? null : id,
+  StandaloneLine withService(String? id, {String? supply}) => _copy(
+    (c) => c
+      ..supply = id == null || isGoods ? c.supply : supply ?? c.supply
+      ..serviceId = isGoods ? null : id,
   );
 
   /// The same line wanted by [day] (null: no day of its own).
-  StandaloneLine withRequestedOn(DateTime? day) => _with(requestedOn: () => day);
+  StandaloneLine withRequestedOn(DateTime? day) => _copy((c) => c.requestedOn = day);
 
   /// #4996 -- the same line under the line number [number] (null: none).
-  StandaloneLine withLineNo(String? number) => _with(lineNo: () => number);
+  StandaloneLine withLineNo(String? number) => _copy((c) => c.lineNo = number);
 
   /// The same line under the identity [id] the server gave it.
-  StandaloneLine withLineId(String? id) => _with(lineId: () => id);
+  StandaloneLine withLineId(String? id) => _copy((c) => c.lineId = id);
 
   /// The same line with where its price comes from (null: not said).
-  StandaloneLine withPrice(LinePrice? price) => _with(price: () => price);
+  StandaloneLine withPrice(LinePrice? price) => _copy((c) => c.price = price);
 
   factory StandaloneLine.fromJson(JsonReader r) {
     final u = r.objectOrNull('unit');
@@ -239,6 +211,66 @@ class StandaloneLine {
       ],
     );
   }
+}
+
+/// A line being copied: every fact of the line it starts from, any of which may be set before [line] is read. One place
+/// names all the facts, so a fact added to a line is not lost by one of its copies.
+class _LineCopy {
+  _LineCopy(this._from)
+    : lineId = _from.lineId,
+      description = _from.description,
+      quantity = _from.quantity,
+      unit = (code: _from.unitCode, label: _from.unitLabel, un: _from.unEceCode),
+      unitPrice = _from.unitPrice,
+      grossPrice = _from.grossPrice,
+      supply = _from.supply,
+      vatRateId = _from.vatRateId,
+      itemId = _from.itemId,
+      pieceTags = _from.pieceTags,
+      serviceId = _from.serviceId,
+      variantId = _from.variantId,
+      lineNo = _from.lineNo,
+      requestedOn = _from.requestedOn,
+      price = _from.price;
+
+  final StandaloneLine _from;
+  String? lineId;
+  String description;
+  String quantity;
+  ({String code, String label, String un}) unit;
+  String unitPrice;
+  bool grossPrice;
+  String supply;
+  String? vatRateId;
+  String? itemId;
+  List<String> pieceTags;
+  String? serviceId;
+  String? variantId;
+  String? lineNo;
+  DateTime? requestedOn;
+  LinePrice? price;
+
+  /// The line as set.
+  StandaloneLine get line => StandaloneLine(
+    lineId: lineId,
+    description: description,
+    quantity: quantity,
+    unitCode: unit.code,
+    unitLabel: unit.label,
+    unEceCode: unit.un,
+    unitPrice: unitPrice,
+    grossPrice: grossPrice,
+    baseQuantity: _from.baseQuantity,
+    supply: supply,
+    vatRateId: vatRateId,
+    itemId: itemId,
+    pieceTags: pieceTags,
+    serviceId: serviceId,
+    variantId: variantId,
+    lineNo: lineNo,
+    requestedOn: requestedOn,
+    price: price,
+  );
 }
 
 /// #4712 -- the payment terms a quote or a standalone invoice names: a payment-term profile of the business, or none (the

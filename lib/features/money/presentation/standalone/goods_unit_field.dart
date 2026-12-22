@@ -23,11 +23,16 @@ import 'line_unit_text.dart';
 import 'standalone_line_form.dart';
 
 /// What a goods line needs to word its unit and its price: the business, the member's number format and how a unit is named.
-typedef GoodsLineWords = ({String workspaceId, String locale, String Function(LineUnit unit) labelOf});
+/// With a pricing (a quotation or an order) the price is the configured one for the document; without, the catalogue's.
+typedef GoodsLineWords = ({
+  String workspaceId,
+  String locale,
+  String Function(LineUnit unit) labelOf,
+  LinePricing? pricing,
+});
 
 /// Makes the line of [form] sell [itemId] in [unit] (null: the item's sale unit): the unit becomes the one chosen, and the price the unit's
-/// while the price is empty or still the one set before. [locale] is the member's number format. With [pricing]
-/// (a quotation or an order) the price is the configured one for the document's customer and date instead.
+/// while the price is empty or still the one set before. [locale] is the member's number format.
 Future<void> startGoodsLine(
   ProviderContainer container,
   StandaloneLineForm form,
@@ -35,9 +40,8 @@ Future<void> startGoodsLine(
   GoodsLineWords words, {
   String? unit,
   required VoidCallback done,
-  LinePricing? pricing,
 }) async {
-  final (:workspaceId, :locale, :labelOf) = words;
+  final (:workspaceId, :locale, :labelOf, :pricing) = words;
   // the line is under the sale rate its item is under (its own, else its group's), unless one was picked
   final rate = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.sale;
   if (form.itemId != itemId) return;
@@ -99,8 +103,8 @@ class GoodsUnitField extends ConsumerWidget {
       enabled: enabled && item != null,
       onChanged: (code) {
         if (item == null || code == form.goodsUnit!.code) return;
-        final words = (workspaceId: workspaceId, locale: locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label));
-        unawaited(startGoodsLine(ProviderScope.containerOf(context), form, item, words, unit: code, done: onChanged, pricing: pricing));
+        final words = (workspaceId: workspaceId, locale: locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing);
+        unawaited(startGoodsLine(ProviderScope.containerOf(context), form, item, words, unit: code, done: onChanged));
       },
     );
   }

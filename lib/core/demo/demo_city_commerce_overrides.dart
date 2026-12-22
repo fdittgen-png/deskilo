@@ -3,7 +3,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../features/money/domain/quote_validity.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
@@ -32,6 +31,7 @@ import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
+import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
 import 'demo_analysis_overrides.dart';

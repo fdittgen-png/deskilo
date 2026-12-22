@@ -413,7 +413,7 @@ class StandaloneLineEditor extends StatelessWidget {
                     ? (v) {
                         form.sell(goods.where((g) => g.id == v).firstOrNull);
                         onChanged();
-                        if (v != null) unawaited(startGoodsLine(ProviderScope.containerOf(context), form, v, (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label)), done: onChanged, pricing: pricing));
+                        if (v != null) unawaited(startGoodsLine(ProviderScope.containerOf(context), form, v, (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing), done: onChanged));
                       }
                     : null,
               ),

@@ -81,6 +81,9 @@ class LinePrice {
     _ => null,
   };
 
+  /// The percentage taken off the list price, as a number; null when there is none.
+  num? get percent => num.tryParse(discountPercent ?? '');
+
   /// The list price when [unitPrice] is below it: what a customer's document says the price was reduced from.
   String? reducedFrom(String unitPrice) {
     final list = num.tryParse(listUnitPrice ?? '');
@@ -88,6 +91,9 @@ class LinePrice {
     return list != null && price != null && price < list ? listUnitPrice : null;
   }
 }
+
+/// Whether the decimal texts [a] and [b] are the same price ("45" and "45.00" are).
+bool samePrice(String a, String b) => num.tryParse(a) == num.tryParse(b);
 
 /// The price source of each line of a revision by the line's identity, as `line_prices` gives them; empty from a server
 /// before them.

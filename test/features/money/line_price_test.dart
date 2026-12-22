@@ -11,11 +11,14 @@ import 'package:deskilo/features/money/data/supabase_customer_quote_repository.d
 import 'package:deskilo/features/money/data/supabase_line_price_reader.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
+import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/quotes/quote_text.dart';
+import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_test/flutter_test.dart';
@@ -244,6 +247,32 @@ void main() {
       expect(dearer['list_price'], '', reason: 'a price above the list price is not announced to the customer');
       final typed = printed('45', const {'source': 'manual'});
       expect(typed['list_price'], '');
+    });
+  });
+
+  group('the order confirmation', () {
+    /// The body of the confirmation of one line, printed by the app's own bands.
+    String body(Map<String, Object?> line) => renderReportBands(
+      bands: tradingDocumentBands('order', _en),
+      data: {
+        'lines': [
+          {'no': '0010', 'label': 'Mugs', 'qty': '12', 'unit_price': '45.00', 'amount': '540.00', 'wanted': '', ...line},
+        ],
+      },
+    )!.body.whereType<ReportTableRow>().first.cells.first;
+
+    test('says the list price and the percentage beside a reduced price, and nothing beside another', () {
+      expect(body({'list_price': '50.00', 'discount': '10%'}), contains('45.00 (${_en.linePriceList} 50.00, −10%)'));
+      expect(body({'list_price': '50.00', 'discount': ''}), contains('45.00 (${_en.linePriceList} 50.00)'));
+      expect(body({'list_price': '', 'discount': ''}), isNot(contains(_en.linePriceList)));
+    });
+
+    test('says it in the letter layout too, and no other document does', () {
+      String letter(String kind) => defaultLetterLayoutXml(kind, const LetterStrings());
+      expect(letter('order'), contains('{{ line.list_price }}'));
+      for (final other in ['quote', 'invoice', 'purchase_order']) {
+        expect(letter(other), isNot(contains('list_price')));
+      }
     });
   });
 

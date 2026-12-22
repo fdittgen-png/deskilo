@@ -138,7 +138,7 @@ class LinePricing {
       if (kept == null || price == null) continue;
       line.priceProblem = null;
       final shown = _shown(line);
-      final same = line.gross == kept.grossPrice && num.tryParse(shown) == num.tryParse(kept.unitPrice);
+      final same = line.gross == kept.grossPrice && samePrice(shown, kept.unitPrice);
       if (!price.source.configured || same) {
         line.priced = price;
         continue;
@@ -161,7 +161,7 @@ class LinePricing {
   /// The fact of [line]'s price for its facts area; none for a line that sells nothing of the catalogue.
   List<LineFact> facts(AppLocalizations l10n, StandaloneLineForm line, {required String key}) => [
     if (line.sells)
-      ?linePriceFact(l10n, format(), line.priced, unitPrice: _shown(line), currency: _currency, key: key),
+      ?_linePriceFact(l10n, format(), line.priced, unitPrice: _shown(line), currency: _currency, key: key),
   ];
 
   /// What to say of a save that kept the draft: which prices it changed, or that a price the server chose could not be
@@ -171,13 +171,13 @@ class LinePricing {
     final unseen = lines.any((l) => l.sells && l.priced?.source != LinePriceSource.manual && !read.contains(l.lineId));
     final moved = takeSaved(lines, saved ?? const []);
     if (unseen) return l10n.linePricesUnchecked;
-    return moved.isEmpty ? null : l10n.linePricesTaken(linePriceChangesText(l10n, moved, format(), currency: _currency));
+    return moved.isEmpty ? null : l10n.linePricesTaken(_linePriceChangesText(l10n, moved, format(), currency: _currency));
   }
 }
 
 /// Where a line's price comes from, with its list price and the percentage taken off it when they differ from
 /// [unitPrice]; null when the server did not say.
-LineFact? linePriceFact(
+LineFact? _linePriceFact(
   AppLocalizations l10n,
   AppFormat format,
   LinePrice? price, {
@@ -195,16 +195,15 @@ LineFact? linePriceFact(
     LinePriceSource.none => l10n.linePriceNone,
   };
   final list = price.listBeside(unitPrice);
-  final percent = num.tryParse(price.discountPercent ?? '');
   return LineFact(
     key: key,
     icon: Icons.sell_outlined,
-    text: switch ((list, percent)) {
+    text: switch ((list, price.percent)) {
       (null, _) => source,
-      (final list?, null) => l10n.linePriceBesideList(source, _money(list, format, currency)),
+      (final list?, null) => l10n.linePriceBesideList(source, _amountText(list, format, currency)),
       (final list?, final percent?) => l10n.linePriceLessPercent(
         source,
-        _money(list, format, currency),
+        _amountText(list, format, currency),
         format.ratePercent(percent),
       ),
     },
@@ -221,11 +220,11 @@ List<LineFact> savedLinePriceFacts(
   required String key,
 }) => [
   if (line.isGoods || line.price?.source != LinePriceSource.none)
-    ?linePriceFact(l10n, format, line.price, unitPrice: line.unitPrice, currency: currency, key: key),
+    ?_linePriceFact(l10n, format, line.price, unitPrice: line.unitPrice, currency: currency, key: key),
 ];
 
 /// The lines whose price moved, each with both prices as money.
-String linePriceChangesText(
+String _linePriceChangesText(
   AppLocalizations l10n,
   List<LinePriceChange> changes,
   AppFormat format, {
@@ -235,18 +234,18 @@ String linePriceChangesText(
   return [
     for (final c in changes)
       switch (c.now) {
-        final now? => l10n.linePriceMoved('${c.line}', _money(c.saved, format, code), _money(now, format, code)),
-        null => l10n.linePriceGone('${c.line}', _money(c.saved, format, code)),
+        final now? => l10n.linePriceMoved('${c.line}', _amountText(c.saved, format, code), _amountText(now, format, code)),
+        null => l10n.linePriceGone('${c.line}', _amountText(c.saved, format, code)),
       },
   ].join('; ');
 }
 
 /// The refusal of a confirmation or a sending whose configured prices moved, from the [facts] the server named.
 String linePricesRefusalText(AppLocalizations l10n, List<String> facts, AppFormat format) =>
-    l10n.linePricesChangedRefusal(linePriceChangesText(l10n, [for (final f in facts) ?LinePriceChange.parse(f)], format));
+    l10n.linePricesChangedRefusal(_linePriceChangesText(l10n, [for (final f in facts) ?LinePriceChange.parse(f)], format));
 
 /// [decimal] as money of [currency]; a dash for a price that is none yet, and the text itself when it is no amount.
-String _money(String decimal, AppFormat format, String currency) =>
+String _amountText(String decimal, AppFormat format, String currency) =>
     switch (currency.isEmpty ? null : textToMinor(decimal, currency)) {
       final minor? => format.money(minor, currency: currency),
       null => decimal.isEmpty ? '–' : decimal,
