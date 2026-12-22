@@ -90,4 +90,100 @@ void main() {
       throwsA(isA<PostgrestException>().having((e) => e.code, 'code', PgCode.exclusionViolation)),
     );
   });
+
+  group('a whole site', () {
+    late SiteRentalRepository rentals;
+    late SiteRental ask;
+
+    /// The rental of the annex's site in [on]: every floor at €400 the day, eight hours on a day nothing is booked.
+    Future<SiteRental> priced(DemoFixture on) async {
+      final home = demoSpaceRentals(on, DemoSpaceKey.home);
+      for (var i = 0; i < 20 && home.rentals.length < 4; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final levels = on.floorPlan.levels.where((l) => l.workspaceId == DemoSpaceKey.home.id).toList();
+      final sites = on.workspaces.sites.where((s) => s.workspaceId == DemoSpaceKey.home.id);
+      final annex = levels.firstWhere((l) => l.id == _annex.id);
+      final site = sites.firstWhere((s) => annex.siteId == null ? s.isDefault : s.id == annex.siteId);
+      final prices = {
+        for (final l in levels)
+          if (l.siteId == site.id || (l.siteId == null && site.isDefault)) l.id: 40000,
+      };
+      for (final id in prices.keys) {
+        final floor = (kind: RentalPlaceKind.level, id: id);
+        await home.setLines(DemoSpaceKey.home.id, floor, [
+          PriceRuleLine(place: floor, unit: PriceUnit.day, priceMinor: 40000),
+        ]);
+      }
+      final from = DateTime.utc(on.seededAt.year + 1, 6, 2, 9);
+      return (
+        workspaceId: DemoSpaceKey.home.id,
+        requestId: 'site-1',
+        customerId: 'demo-customer-lumi',
+        siteId: site.id,
+        from: from,
+        to: from.add(const Duration(hours: 8)),
+        prices: prices,
+      );
+    }
+
+    setUp(() async {
+      rentals = demoSpaceRentals(f, DemoSpaceKey.home) as SiteRentalRepository;
+      ask = await priced(f);
+      // every floor is the business's own, so the site can be rented whole
+      final rooms = f.stores.at(DemoSpaceKey.home).figures.contracts.rooms;
+      rooms.rentals.clear();
+      await rooms.setLevelKind(DemoSpaceKey.home.id, _annex.id, LevelKind.own);
+    });
+
+    /// Rents the site as [ask] with what is changed: 'rented', or the code and the words of the refusal.
+    Future<String> rentSite({String? request, String? customer, DateTime? to, Map<String, int>? prices}) async {
+      try {
+        await rentals.rentSite((
+          workspaceId: ask.workspaceId,
+          requestId: request ?? ask.requestId,
+          customerId: customer ?? ask.customerId,
+          siteId: ask.siteId,
+          from: ask.from,
+          to: to ?? ask.to,
+          prices: prices ?? ask.prices,
+        ));
+        return 'rented';
+      } on PostgrestException catch (e) {
+        return '${e.code} ${e.message}';
+      }
+    }
+
+    test('is refused with the server\'s codes and words, and books nothing then', () async {
+      final before = f.reservations.reservations.length;
+      final floor = ask.prices.keys.first;
+      expect(await rentSite(to: ask.from), '${DkCode.dkk41} invalid rental');
+      expect(await rentSite(prices: const {}), '${DkCode.dkk41} invalid rental');
+      expect(await rentSite(prices: {...ask.prices, 'gone': 1}), '${DkCode.dkk41} site changed');
+      expect(await rentSite(customer: 'nobody'), startsWith(DkCode.dkk39));
+      expect(await rentSite(prices: {...ask.prices, floor: 1}), '${DkCode.dkk38} price changed');
+      await demoSpaceRentals(f, DemoSpaceKey.home).setLines(ask.workspaceId, (kind: RentalPlaceKind.level, id: floor), const []);
+      expect(await rentSite(), '${DkCode.dkk38} the place has no rental price for this length');
+      expect(f.reservations.reservations.length, before);
+    });
+
+    test('is rented once: the same request is answered, another content or another rental refused', () async {
+      expect(await rentSite(), 'rented');
+      final booked = f.reservations.reservations.length;
+      expect(await rentSite(), 'rented');
+      expect(f.reservations.reservations.length, booked);
+      expect(await rentSite(to: ask.to.add(const Duration(hours: 1))), startsWith(DkCode.dkg30));
+      expect(await rentSite(request: 'site-2'), startsWith(PgCode.exclusionViolation));
+    });
+
+    test('with a floor rented next door is refused by that floor\'s rule', () async {
+      final fresh = DemoFixture.build();
+      final other = demoSpaceRentals(fresh, DemoSpaceKey.home) as SiteRentalRepository;
+      final whole = await priced(fresh);
+      await expectLater(
+        other.rentSite(whole),
+        throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkk48)),
+      );
+    });
+  });
 }
