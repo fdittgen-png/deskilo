@@ -18,7 +18,7 @@
 //
 // Bump [preflightVersion] whenever a rule changes.
 
-const String preflightVersion = '5';
+const String preflightVersion = '6';
 
 /// One generator, and why this change reached it.
 class Step {
@@ -72,7 +72,18 @@ const List<({String command, String owns})> _order = [
     command: 'dart run tool/build_public_network_contract.dart',
     owns: 'contracts/public_network/generated/*, lib/core/public_network/public_network_operations.dart',
   ),
+  // The recorder names a control by its key, and by the message it shows.
+  (
+    command: 'dart run tool/recorder_vocabulary.dart',
+    owns: 'the task recorder\'s ui_vocabulary.g.dart and ui_labels.g.dart',
+  ),
+  // The chapters make the wiki guides; the help and the site are compiled from those.
+  (
+    command: 'dart run tool/build_user_guide.dart',
+    owns: 'docs/wiki: the user and setup guides',
+  ),
   (command: 'dart run tool/build_help.dart', owns: 'assets/help/*.md'),
+  (command: 'dart run tool/build_guide_site.dart', owns: 'web/guide/*.html'),
   (
     command: 'dart run tool/build_dk_codes.dart',
     owns: 'lib/core/codes/dk_code.dart',
@@ -142,6 +153,7 @@ List<Step> preflightSteps(
     if (p.startsWith('lib/l10n/_fragments/')) {
       select('dart run tool/build_arb.dart', p);
       select('flutter gen-l10n', p);
+      select('dart run tool/recorder_vocabulary.dart', p);
     }
     if (_isFeatureRegistry(p)) {
       select('dart run tool/build_feature_registry_sql.dart', p);
@@ -177,8 +189,14 @@ List<Step> preflightSteps(
       select('dart run tool/build_public_network_contract.dart', p);
       select('dart run tool/build_instance.dart', p);
     }
+    if (p.startsWith('docs/guide/') && p.endsWith('.md')) {
+      select('dart run tool/build_user_guide.dart', p);
+      select('dart run tool/build_help.dart', p);
+      select('dart run tool/build_guide_site.dart', p);
+    }
     if (p.startsWith('docs/wiki/')) {
       select('dart run tool/build_help.dart', p);
+      select('dart run tool/build_guide_site.dart', p);
     }
     if (p.startsWith('supabase/migrations/') || p == 'tool/build_dk_codes.dart') {
       // a migration may raise a code the app reads by its constant (#4417)
@@ -192,13 +210,15 @@ List<Step> preflightSteps(
     if (p.startsWith('supabase/functions/') || p.startsWith('supabase/restore/')) {
       select('dart run tool/build_instance.dart', p);
     }
-    // Any hand-written lib/ file can add a user-facing literal.
+    // Any hand-written lib/ file can add a user-facing literal, or a key the
+    // recorder names a control by.
     if (p.startsWith('lib/') &&
         p.endsWith('.dart') &&
         !p.startsWith('lib/l10n/') &&
         !p.endsWith('.g.dart') &&
         !p.endsWith('.freezed.dart')) {
       select('dart run tool/l10n_audit.dart', p);
+      select('dart run tool/recorder_vocabulary.dart', p);
     }
     // #2121 — a test file selects nothing: the test inventory is printed
     // (`dart run tool/test_inventory.dart`) and published by CI, never

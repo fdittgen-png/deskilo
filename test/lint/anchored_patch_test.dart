@@ -27,7 +27,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// `function` re-created after being patched, each verified by hand.
-/// Recorded as `function@recreating-migration`.
+/// Recorded as `function@recreating-migration`. Closed at migration [_lastInlineReview]: a new pair goes into a file of
+/// its own under [_reviewedFolder], so two migrations in flight never edit the same lines.
 const _reviewed = {
   // 1261 restates save_customer_order_draft_v1 (1253, patched by 1256 and 1258) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the line origins, the line
@@ -604,6 +605,46 @@ const _foundWhenWidened = {
 /// A function whose generator restates it whole every time it changes (`tool/build_template_field_registry_sql.dart`):
 /// its history is restatements by design, and #4396 turns it into rows. Exempt until then.
 const _generatedWhole = {'template_field_registry'};
+
+/// One text file per item that restates a patched function, named after the item (`draft-order-currency.txt`): what was
+/// checked on lines that start with `#`, then one `function@migration` per line.
+const _reviewedFolder = 'test/lint/anchored_patch_reviewed';
+
+/// The last migration whose reviewed pairs stand in [_reviewed] itself.
+const _lastInlineReview = '1264';
+
+/// The pairs of one file of [_reviewedFolder], or a complaint for each line that is neither a pair nor a note and for a
+/// file that says nothing about what was checked.
+({Set<String> pairs, List<String> complaints}) reviewedPairsOf(String name, String text) {
+  final pairs = <String>{};
+  final complaints = <String>[];
+  var noted = false;
+  for (final raw in text.split('\n')) {
+    final line = raw.trim();
+    if (line.isEmpty) continue;
+    if (line.startsWith('#')) {
+      noted = true;
+    } else if (RegExp(r'^\w+@\d{4}$').hasMatch(line)) {
+      pairs.add(line);
+    } else {
+      complaints.add('$name: "$line" is no function@migration');
+    }
+  }
+  if (!noted) complaints.add('$name: say on a # line what was checked');
+  return (pairs: pairs, complaints: complaints);
+}
+
+/// Every file of [_reviewedFolder], read once: its name and its text. The folder's README keeps it in the repository
+/// while no item has written one.
+final Map<String, String> _reviewedFiles = {
+  for (final f in filesWithExtension(_reviewedFolder, '.txt')) f.uri.pathSegments.last: f.readAsStringSync(),
+};
+
+/// All reviewed pairs: the closed list and the files.
+final Set<String> _allReviewed = {
+  ..._reviewed,
+  for (final e in _reviewedFiles.entries) ...reviewedPairsOf(e.key, e.value).pairs,
+};
 /// A whole definition of a public function, in any case (a body restated from `pg_get_functiondef` reads `CREATE OR REPLACE FUNCTION`).
 final _definition = RegExp(r'create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)\s*\(', caseSensitive: false);
 
@@ -689,7 +730,7 @@ Set<String> patchedFunctions(String source) => {
 };
 
 /// `function@migration` for each wholesale re-creation of a function AFTER the last migration that patched it, that
-/// is not in [_reviewed] (nor, unless [withBaseline], in `_foundWhenWidened`). [sources] maps a migration's four-digit number to its text.
+/// is not in [_allReviewed] (nor, unless [withBaseline], in `_foundWhenWidened`). [sources] maps a migration's four-digit number to its text.
 List<String> recreatedAfterPatch(Map<String, String> sources, {bool withBaseline = false}) {
   final patchedIn = <String, List<String>>{};
   final recreatedIn = <String, List<String>>{};
@@ -708,7 +749,7 @@ List<String> recreatedAfterPatch(Map<String, String> sources, {bool withBaseline
     for (final recreation in recreatedIn[entry.key] ?? const <String>[]) {
       if (recreation.compareTo(lastPatch) <= 0) continue;
       final key = '${entry.key}@$recreation';
-      if (!_reviewed.contains(key) && (withBaseline || !_foundWhenWidened.contains(key))) offenders.add(key);
+      if (!_allReviewed.contains(key) && (withBaseline || !_foundWhenWidened.contains(key))) offenders.add(key);
     }
   }
   return offenders..sort();
@@ -748,8 +789,8 @@ select pg_temp.anchor_replace(pg_get_functiondef('public.mcp_authorize(uuid, uui
             'unless the new body repeats it:\n  ${offenders.join('\n  ')}\n'
             'Carry the earlier rules forward, verify against the LIVE '
             'function with pg_get_functiondef — not against the migration '
-            'text — and then add the pair to _reviewed with what you '
-            'checked.');
+            'text — and then add the pair, with what you checked, to a '
+            'file of its own in $_reviewedFolder.');
   });
 
   test('#4397 the guard sees a patch however it reads the live body, and can fail', () {
@@ -782,10 +823,24 @@ begin execute pg_temp.anchor_replace(v_def, 'a', 'b'); end \$p\$;''';
     final numbers = sqlFiles('supabase/migrations')
         .map((f) => f.uri.pathSegments.last.substring(0, 4))
         .toSet();
-    for (final key in {..._reviewed, ..._foundWhenWidened}) {
+    for (final key in {..._allReviewed, ..._foundWhenWidened}) {
       expect(numbers, contains(key.split('@').last),
           reason: '$key names a migration that no longer exists');
     }
+  });
+
+  test('a new reviewed pair stands in a file of its own, with what was checked', () {
+    expect([for (final e in _reviewedFiles.entries) ...reviewedPairsOf(e.key, e.value).complaints], isEmpty);
+    expect(_reviewed.where((key) => key.split('@').last.compareTo(_lastInlineReview) > 0), isEmpty,
+        reason: 'the inline list is closed: write $_reviewedFolder/<item>.txt instead');
+  });
+
+  test('a file of reviewed pairs is read line by line, and can fail', () {
+    final good = reviewedPairsOf('a.txt', '# pgTAP 850 runs it\njoin_workspace@1270\n\nkiosk_act@1270\n');
+    expect(good.pairs, {'join_workspace@1270', 'kiosk_act@1270'});
+    expect(good.complaints, isEmpty);
+    expect(reviewedPairsOf('b.txt', 'join_workspace@1270').complaints, ['b.txt: say on a # line what was checked']);
+    expect(reviewedPairsOf('c.txt', '# read\njoin_workspace').complaints, ['c.txt: "join_workspace" is no function@migration']);
   });
 
   test('#4397 a function takes at most two patches since its last whole definition (the recorded ones only fall)', () {
