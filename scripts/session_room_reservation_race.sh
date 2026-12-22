@@ -15,7 +15,7 @@
 set -euo pipefail
 url=${1:?usage: session_room_reservation_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
-ws=$(uid); service=$(uid); room=$(uid); shared=$(uid); held=$(uid); moved=$(uid); placed=$(uid); massage=$(uid); level=$(uid); office=$(uid)
+ws=$(uid); service=$(uid); room=$(uid); shared=$(uid); held=$(uid); moved=$(uid); placed=$(uid); massage=$(uid); level=$(uid); office=$(uid); healer=$(uid)
 n=20
 scratch=$(mktemp -d)
 cleanup() {
@@ -43,7 +43,9 @@ for ((i = 0; i < n; i++)); do users+=("$(uid)"); members+=("$(uid)"); teachers+=
     insert into public.session_rooms (id, workspace_id, name, kind, capacity, place_kind, place_id) values
       ('$room', '$ws', 'Studio', 'yoga', 12, null, null), ('$shared', '$ws', 'Studio 2', 'yoga', 12, null, null),
       ('$held', '$ws', 'Cabin', 'treatment', 1, null, null), ('$moved', '$ws', 'Studio 4', 'yoga', 12, null, null),
-      ('$placed', '$ws', 'Studio 3', 'yoga', 12, 'office', '$office');"
+      ('$placed', '$ws', 'Studio 3', 'yoga', 12, 'office', '$office');
+    insert into public.session_practitioners (id, workspace_id, display_name) values ('$healer', '$ws', 'Healer');
+    insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values ('$ws', '$healer', '$massage');"
   for ((i = 0; i < n; i++)); do
     echo "insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
         values ('${members[i]}', '$ws', '${users[i]}', $([[ $i == 0 ]] && echo true || echo false), false, 'active', '2026-01-01');
@@ -64,9 +66,10 @@ class() { # INDEX ROOM
   echo "insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
     values ('$ws', '$service', '${teachers[$1]}', '$2', $(at 10), $(at 11), 8, 'single', 'scheduled');"
 }
-appointment() { # INDEX ROOM: held while its deposit is paid
-  echo "insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
-    values ('$ws', '$massage', '${teachers[$1]}', '$2', $(at 10), $(at 11), 1, 'appointment', 'held_for_payment');"
+# given by a practitioner of its own: the one of the class may be teaching at that time already
+appointment() { # ROOM: held while its deposit is paid
+  echo "insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state, hold_until)
+    values ('$ws', '$massage', '$healer', '$1', $(at 10), $(at 11), 1, 'appointment', 'held_for_payment', now() + interval '1 day');"
 }
 # moves the reservation process INDEX already has, onto the time every other process wants
 move() { # INDEX RESERVATION
@@ -138,7 +141,7 @@ echo "class: one of twenty holds the room: $(tr -s ' \n' ' ' <"$scratch/class.co
 
 # (A) reservations against an appointment held for its payment
 for ((i = 1; i < n; i++)); do reserve "$i" "$held" >"$scratch/held.$i.sql"; done
-appointment 0 "$held" >"$scratch/held.0.sql"
+appointment "$held" >"$scratch/held.0.sql"
 all held
 expect "one of nineteen reservations and an appointment holds the room" "$won" "1"
 only_codes held 'DKO17|DKO15'
