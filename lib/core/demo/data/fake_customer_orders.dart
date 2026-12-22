@@ -223,6 +223,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     delivered: _delivered.contains(o.id),
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
+    // the order names no space of its own: a line's quote and the order returned are read in the space that holds it
+    acceptedLines: (r) => demoAcceptedLines(r.lines, _priced(_spaceOf(o), o, r)),
   );
 
   @override
@@ -331,7 +333,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// What the lines of revision [rev] of [o] are priced for, on [on] in [currency] (null: the one it states). The
-  /// customer accepted a line made from a quote at the quote's price, and a return takes a line back at its order's.
+  /// customer accepted a line made from a quote at the quote's price, a return takes a line back at its order's, and an
+  /// amendment keeps the prices of the revision in force.
   DemoPricedDocument _priced(
     String workspaceId,
     DemoOrderRow o,
@@ -349,7 +352,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       (null, final returned?) => linesInForce(workspaceId, returned).where((l) => l.lineId == line.lineId).firstOrNull,
       _ => null,
     },
+    inForce: o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull?.lines ?? const [],
   );
+
+  /// The space that holds the order [o].
+  String _spaceOf(DemoOrderRow o) =>
+      _byWorkspace.entries.firstWhere((e) => e.value.byId(o.id) != null).key;
 
   /// Refuses a requested date before the order's day or past the longest wait after it, as the server does.
   static void _checkRequestedOn(DateTime on, DateTime? wanted) {

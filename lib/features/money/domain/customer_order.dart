@@ -42,22 +42,6 @@ export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 /// `requested_on`).
 const orderLongestWaitDays = 366;
 
-/// Where an order stands, by the word the server stores. An order that was
-/// confirmed is never deleted. The screens say [draft] as "Open".
-enum OrderStatus {
-  draft,
-  confirmed,
-  invoiced,
-  cancelled;
-
-  static OrderStatus? of(String wire) {
-    for (final s in values) {
-      if (s.name == wire) return s;
-    }
-    return null;
-  }
-}
-
 /// One revision of an order: the working draft (editable at its version) or a
 /// confirmed one (frozen: the lines are its snapshot).
 @immutable
@@ -80,6 +64,7 @@ class OrderRevision {
     this.currency,
     this.lineOrigins = const {},
     this.lineDates = const {},
+    this.acceptedLines = const {},
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -112,6 +97,7 @@ class OrderRevision {
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
       lineOrigins: lineOriginsOf(r),
       lineDates: lineDatesOf(r),
+      acceptedLines: acceptedLinesOf(r),
     );
   }
 
@@ -158,6 +144,10 @@ class OrderRevision {
 
   /// The day wanted and the ship day of each line, by the line's identity; empty from a server before them.
   final Map<String, OrderLineDates> lineDates;
+
+  /// The lines of a draft, by their identity, whose price the customer accepted: a save keeps it, whatever is configured
+  /// by now, until another one is asked for.
+  final Set<String> acceptedLines;
 }
 
 /// An order with its revisions.

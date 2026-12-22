@@ -111,6 +111,7 @@ class _OrderForm extends ChangeNotifier {
     origins = draft.lineOrigins;
     dates = draft.lineDates;
     doc.replaceLines(draft.lines);
+    acceptPrices(doc.lines, draft.acceptedLines);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
   }
@@ -166,8 +167,6 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     format: () => appFormatOf(context),
     currency: ref.read(invoicingBusinessProvider).currency,
     changed: _form.changed,
-    // the customer accepted a line of the quote, and a return takes back what was sold: at that price
-    keeps: (line) => _form.header.type == OrderType.returnOrder || _form.origins.containsKey(line.lineId),
   );
 
   /// Tells the screen of an edit; the configured prices are asked again when the document they depend on changed.
@@ -223,6 +222,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form.doc.takeLineIds(saved ?? const <StandaloneLine>[]);
         // the server chose the configured prices: they are shown, and said when they are not the ones shown before
         _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
+        if (read?.draft case final draft?) acceptPrices(_form.doc.lines, draft.acceptedLines);
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         _form.dates = read?.draft?.lineDates ?? _form.dates;

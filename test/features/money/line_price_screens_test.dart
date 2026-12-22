@@ -94,7 +94,12 @@ typedef _Setup = ({
 });
 
 /// Opens [screen] with a draft order-1 and a draft quote-1, each of twelve mugs at the configured 45.
-Future<_Setup> _open(WidgetTester tester, Widget screen) async {
+/// [before] runs on them before the screen reads them.
+Future<_Setup> _open(
+  WidgetTester tester,
+  Widget screen, {
+  Future<void> Function(String workspaceId, FakeCustomerOrderRepository orders, _Prices prices)? before,
+}) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -130,6 +135,7 @@ Future<_Setup> _open(WidgetTester tester, Widget screen) async {
   customers.seed(workspaceId, _lumi);
   await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', lines: const [_mugs], orderedOn: day));
   await quotes.saveDraft(workspaceId, input: QuoteDraftInput(subjectId: 'c-1', lines: const [_mugs], issuedOn: day));
+  await before?.call(workspaceId, orders, prices);
   container
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')))
@@ -270,6 +276,39 @@ void main() {
     expect(_fact(tester, 'quote-line-0-price-source'), _lessText(tester));
   });
 
+  testWidgets('an amendment keeps the confirmed price until the configured one is asked for', (tester) async {
+    final setup = await _open(
+      tester,
+      const CustomerOrderEditorScreen(orderId: 'order-1'),
+      before: (workspaceId, orders, prices) async {
+        final draft = (await orders.orderById(workspaceId, 'order-1')).draft!;
+        await orders.confirm(workspaceId, 'order-1', revision: 1, version: draft.draftVersion);
+        await orders.amend(workspaceId, 'order-1');
+        prices.answer = _list;
+      },
+    );
+    Future<StandaloneLine> stored() async =>
+        (await setup.orders.orderById(setup.workspaceId, 'order-1')).draft!.lines.single;
+    final save = find.byKey(const ValueKey('order-save-draft'));
+    final said = find.byKey(const ValueKey('order-said'));
+
+    await tester.enterText(_within('standalone-line-0-quantity', TextField), '20');
+    await _tap(tester, save);
+    expect(tester.widget<Text>(said).data, _en.quoteDraftSaved, reason: 'no price changed');
+    expect(num.parse(_price(tester).text), 45);
+    expect(((await stored()).quantity, (await stored()).unitPrice), ('20', '45'));
+
+    await _tap(tester, _reset);
+    expect(num.parse(_price(tester).text), 52);
+    expect(_reset, findsNothing, reason: 'the line has the configured price now');
+    await _tap(tester, save);
+    await _tap(tester, save);
+    expect(tester.widget<Text>(said).data, _en.quoteDraftSaved);
+    final line = await stored();
+    expect((num.parse(line.unitPrice), line.price?.source), (52, LinePriceSource.list));
+    expect(num.parse(_price(tester).text), 52);
+  });
+
   group('the questions', () {
     late PricedDocument document;
     late List<Completer<ConfiguredLinePrice>> open;
@@ -289,13 +328,13 @@ void main() {
         format: () => const AppFormat(locale: 'en', currencyCode: 'EUR'),
         currency: 'EUR',
         changed: () {},
-        keeps: (line) => line.lineId == 'accepted',
       );
     });
 
     StandaloneLineForm form(LinePrice price, {String? id}) {
       final f = StandaloneLineForm(from: _mugs.withPrice(price).withLineId(id));
       addTearDown(f.dispose);
+      acceptPrices([f], const {'accepted'});
       return f;
     }
 
@@ -310,6 +349,32 @@ void main() {
       pricing.documentChanged(lines);
       expect((asked.last.onDate, asked.last.currency), (DateTime(2026, 12), 'USD'));
       expect(asked, hasLength(2));
+    });
+
+    test('an accepted price comes back with the unit it was accepted for, until the configured one is taken', () async {
+      final line = form(_less.price, id: 'accepted');
+      final price = line.price.text;
+      line.goodsUnit = (code: 'box', label: 'box', un: '');
+      final box = pricing.ask(line);
+      line.goodsUnit = (code: 'piece', label: 'pc', un: 'C62');
+      await pricing.ask(line);
+      expect(asked.map((q) => q.unit), ['box'], reason: 'the piece has its accepted price');
+      open.single.complete(_list);
+      await box;
+      expect((line.price.text, line.priced?.source), (price, LinePriceSource.negotiatedDiscount));
+
+      final none = pricing.ask(line, replace: true);
+      open[1].complete(_nothing);
+      await none;
+      expect((line.price.text, line.priceProblem), (price, LinePriceProblem.nothingToTake));
+
+      final taken = pricing.ask(line, replace: true);
+      open[2].complete(_list);
+      await taken;
+      expect((num.parse(line.price.text), line.sellsAccepted), (52, false));
+      document = (memberId: 'c-2', onDate: document.onDate, currency: null);
+      pricing.documentChanged([line]);
+      expect(asked, hasLength(4), reason: 'it follows the document again');
     });
 
     test('in another currency the workspace amount leaves the field', () async {
@@ -338,7 +403,7 @@ void main() {
       await third;
       expect((line.price.text, line.priced?.source), ('47', LinePriceSource.manual));
 
-      final fourth = pricing.ask(line, replaceTyped: true);
+      final fourth = pricing.ask(line, replace: true);
       pricing.close();
       open[3].complete(_less);
       await fourth;

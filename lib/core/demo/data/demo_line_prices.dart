@@ -106,14 +106,16 @@ class DemoLinePrices implements LinePriceReader {
   static String _trimmed(String text) => text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
 }
 
-/// The document a line is priced for: its customer, its date, its currency (null: the business's) and the line the
-/// customer accepted for one of its lines, when there is one.
+/// The document a line is priced for: its customer, its date, its currency (null: the business's), the line of a quote or
+/// of an order returned the customer accepted for one of its lines, when there is one, and the lines of its own revision
+/// in force, which an amendment keeps the prices of.
 typedef DemoPricedDocument = ({
   String workspaceId,
   String memberId,
   DateTime on,
   String? currency,
   StandaloneLine? Function(StandaloneLine line) acceptedOf,
+  List<StandaloneLine> inForce,
 });
 
 /// The catalogue item or service of [line]; null for a line of neither.
@@ -121,14 +123,30 @@ String? _soldBy(StandaloneLine line) => line.itemId ?? line.serviceId;
 
 /// What of a line its price was given for, the price included: two lines with the same facts were priced alike.
 Object _facts(StandaloneLine l) =>
-    (l.itemId, l.variantId, l.serviceId, l.unitCode, l.unitPrice, l.grossPrice, l.baseQuantity);
+    (l.itemId, l.variantId, l.serviceId, l.unitCode, _number(l.unitPrice), l.grossPrice, _number(l.baseQuantity));
 
-/// The price of the line [line] repeats as the customer accepted it, when nothing of it changed since.
-LinePrice? _agreed(StandaloneLine line, LinePriceSource source, DemoPricedDocument document) {
-  final accepted = document.acceptedOf(line);
-  final price = accepted?.price;
-  return accepted != null && price?.source == source && _facts(accepted) == _facts(line) ? price : null;
+/// [text] as its number, so "45" and "45.00" are the same price as on the server; the text itself when it is none.
+Object _number(String text) => num.tryParse(text) ?? text;
+
+/// The price of the line [line] repeats as the customer accepted it, when nothing of it changed since. A line that is
+/// not [stored] in the draft is new, and repeats none of the revision in force.
+LinePrice? _agreed(StandaloneLine line, LinePriceSource source, DemoPricedDocument document, {bool stored = true}) {
+  final repeated = [
+    ?document.acceptedOf(line),
+    if (stored) ...document.inForce.where((l) => l.lineId == line.lineId),
+  ];
+  for (final accepted in repeated) {
+    if (accepted.price?.source == source && _facts(accepted) == _facts(line)) return accepted.price;
+  }
+  return null;
 }
+
+/// The identities of the draft's [lines] whose price the customer accepted, as the server's `accepted_lines`.
+List<String> demoAcceptedLines(List<StandaloneLine> lines, DemoPricedDocument document) => [
+  for (final line in lines)
+    if (line.price case final price? when price.source != LinePriceSource.manual && _soldBy(line) != null)
+      if (_agreed(line, price.source, document) != null) ?line.lineId,
+];
 
 /// The price configured now for [line] of [document].
 Future<ConfiguredLinePrice> _configured(
@@ -153,7 +171,8 @@ Future<ConfiguredLinePrice> _configured(
 
 /// The lines [sent] by a save, each with its price and where it comes from, as the server stores them; [stored] are the
 /// draft's lines before. A line that does not say where its price comes from keeps what was stored for it while nothing
-/// its price was given for changed, else its price counts as typed.
+/// its price was given for changed, else its price counts as typed. An accepted price is kept only while the draft still
+/// stores it: once a save replaced it, sending it again does not bring it back.
 Future<List<StandaloneLine>> demoLinesPriced(
   LinePriceReader? prices, {
   required List<StandaloneLine> sent,
@@ -164,14 +183,18 @@ Future<List<StandaloneLine>> demoLinesPriced(
   final out = <StandaloneLine>[];
   for (final line in sent) {
     final had = before[line.lineId];
-    final kept = had != null && _facts(had) == _facts(line) ? had.price : null;
+    final same = had != null && _facts(had) == _facts(line);
+    final kept = same ? had.price : null;
     final source = (line.price ?? kept ?? LinePrice.manual).source;
+    final accepted = had == null || kept?.source == source
+        ? _agreed(line, source, document, stored: had != null)
+        : null;
     if (_soldBy(line) == null) {
       out.add(line.withPrice(LinePrice.none));
     } else if (source == LinePriceSource.manual) {
       out.add(line.withPrice(LinePrice.manual));
-    } else if (_agreed(line, source, document) case final price?) {
-      out.add(line.withPrice(price));
+    } else if (accepted != null) {
+      out.add(line.withPrice(accepted));
     } else {
       final now = await _configured(prices, line, document);
       out.add(switch (now.unitPrice) {

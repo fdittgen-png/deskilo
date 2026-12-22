@@ -2,8 +2,8 @@
 //
 // The configured prices of a quotation's or an order's lines while they are edited: when one is asked for, and what is
 // done with the server's answer. The rules are the server's; the editor only asks again when something the price depends
-// on changes, never replaces a price typed by hand unless told to, and says a price it could not read. A standalone
-// invoice has no such pricing: its lines are filled in as before.
+// on changes, never replaces a price typed by hand or one the customer accepted unless told to, and says a price it could
+// not read. A standalone invoice has no such pricing: its lines are filled in as before.
 import 'dart:async';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show textToMinor;
@@ -27,8 +27,49 @@ enum LinePriceProblem {
   /// It could not be read.
   unread,
 
-  /// It was asked for in place of a typed one, and none is configured.
+  /// It was asked for in place of a typed or an accepted one, and none is configured.
   nothingToTake,
+}
+
+/// A price the customer accepted, as the line showed it: in the quote the line came from, in the confirmed revision an
+/// amendment changes, or in the order a return takes back from. [subject] is what the line sold at it.
+typedef AcceptedLinePrice = ({Object? subject, String text, bool gross, LinePrice? price});
+
+/// What of a line's form its configured price is for, and how that price is put into it.
+extension LinePriceFields on StandaloneLineForm {
+  /// What the line sells now: the item or service, the variant and the unit.
+  Object get subject => (itemId ?? serviceId, variantId, goodsUnit?.code ?? unit);
+
+  /// Whether the line still sells what the customer accepted its price for.
+  bool get sellsAccepted => sells && accepted?.subject == subject;
+
+  /// Remembers the price now in the field as the one the customer accepted, or, not [kept], that there is none.
+  void acceptPrice({required bool kept}) =>
+      accepted = kept ? (subject: subject, text: price.text, gross: gross, price: priced) : null;
+
+  /// Puts the configured [text] into the price field, with where it comes from and what it is for.
+  void takeConfiguredPrice(String text, {required bool gross, required LinePrice price, required Object? subject}) {
+    this.price.text = text;
+    this.gross = gross;
+    autoPrice = text;
+    priced = price;
+    pricedFor = subject;
+  }
+
+  /// Empties a price that was configured for something else: it is no price of what the line sells now.
+  void dropConfiguredPrice() {
+    if (price.text.trim() == autoPrice || (priced?.source.configured ?? false)) price.clear();
+    priced = LinePrice.none;
+    pricedFor = null;
+  }
+}
+
+/// Remembers which of [lines] keep a price the customer accepted: those the server names in [ids], as their forms show
+/// them. Called once the forms hold the draft as it is stored.
+void acceptPrices(List<StandaloneLineForm> lines, Set<String> ids) {
+  for (final line in lines) {
+    line.acceptPrice(kept: ids.contains(line.lineId));
+  }
 }
 
 /// Asks for the configured prices of one document's lines and puts them into their forms.
@@ -39,10 +80,7 @@ class LinePricing {
     required this.format,
     required this.currency,
     required this.changed,
-    this.keeps = _none,
   }) : _last = document();
-
-  static bool _none(StandaloneLineForm line) => false;
 
   /// Reads one configured price from the server.
   final Future<ConfiguredLinePrice> Function(LinePriceQuestion question) read;
@@ -59,9 +97,6 @@ class LinePricing {
   /// Told after a line changed.
   final VoidCallback changed;
 
-  /// Whether a line keeps its price when the document changes: one the customer already accepted.
-  final bool Function(StandaloneLineForm line) keeps;
-
   /// The document the prices were last asked for.
   PricedDocument _last;
   bool _closed = false;
@@ -72,35 +107,47 @@ class LinePricing {
   String get _currency => document().currency ?? currency;
 
   /// Asks again for every line of [lines] whose price is configured, when the customer, the date or the currency of the
-  /// document changed since the last time.
+  /// document changed since the last time. A price the customer accepted does not depend on them.
   void documentChanged(List<StandaloneLineForm> lines) {
     final now = document();
     if (now == _last) return;
     _last = now;
     for (final line in lines) {
-      if (line.sells && !keeps(line)) unawaited(ask(line));
+      if (line.sells && !line.sellsAccepted) unawaited(ask(line));
     }
   }
 
-  /// Puts the configured price of [line]'s item or service into it. A price typed by hand stays, unless [replaceTyped]:
-  /// then it is replaced, or kept with [LinePriceProblem.nothingToTake] when none is configured.
-  Future<void> ask(StandaloneLineForm line, {bool replaceTyped = false}) async {
+  /// Puts the configured price of [line]'s item or service into it. A price typed by hand stays, and a line that sells
+  /// again what the customer accepted a price for has that price again, unless [replace]: then either is replaced, or
+  /// kept with [LinePriceProblem.nothingToTake] when none is configured.
+  Future<void> ask(StandaloneLineForm line, {bool replace = false}) async {
     final item = line.itemId ?? line.serviceId;
     line.priceProblem = null;
     if (item == null) return;
     final typed = line.priced?.source == LinePriceSource.manual;
-    if (typed && !replaceTyped) return;
+    if (typed && !replace) return;
+    final accepted = line.sellsAccepted ? line.accepted : null;
+    if (accepted != null && !replace) {
+      // an answer still to come is for what the line sold a moment ago
+      line
+        ..priceRequest += 1
+        ..price.text = accepted.text
+        ..gross = accepted.gross
+        ..priced = accepted.price
+        ..pricedFor = accepted.subject;
+      changed();
+      return;
+    }
     final about = document();
-    final unit = line.goodsUnit?.code ?? line.unit;
     // what the price is for: another item, variant or unit makes the price in the field a wrong one
-    final subject = (item, line.variantId, unit);
+    final subject = line.subject;
     final request = ++line.priceRequest;
     ConfiguredLinePrice? answer;
     try {
       answer = await read(
         LinePriceQuestion(
           itemId: item,
-          unit: unit,
+          unit: line.goodsUnit?.code ?? line.unit,
           memberId: about.memberId,
           variantId: line.variantId,
           quantity: line.quantityField.text.trim(),
@@ -117,8 +164,11 @@ class LinePricing {
       line.priceProblem = LinePriceProblem.unread;
       if (!typed && line.pricedFor != subject) line.dropConfiguredPrice();
     } else if (answer.unitPrice case final price?) {
-      line.takeConfiguredPrice(_text(price), gross: answer.gross, price: answer.price, subject: subject);
-    } else if (typed) {
+      line
+        ..takeConfiguredPrice(_text(price), gross: answer.gross, price: answer.price, subject: subject)
+        // asked for in its place: the accepted price does not come back
+        ..accepted = replace ? null : line.accepted;
+    } else if (typed || accepted != null) {
       line.priceProblem = LinePriceProblem.nothingToTake;
     } else {
       line.dropConfiguredPrice();
@@ -251,8 +301,8 @@ String _amountText(String decimal, AppFormat format, String currency) =>
       null => decimal.isEmpty ? '–' : decimal,
     };
 
-/// Under a line's price: the way back from a typed price to the configured one, and what is wrong with reading it;
-/// nothing at all while the price is the configured one.
+/// Under a line's price: the way from a typed or an accepted price to the configured one, and what is wrong with reading
+/// it; nothing at all while the price is the configured one.
 class LinePriceNote extends StatelessWidget {
   const LinePriceNote({
     super.key,
@@ -271,7 +321,7 @@ class LinePriceNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final problem = line.priceProblem;
     final typed = line.priced?.source == LinePriceSource.manual;
-    if (!line.sells || (!typed && problem == null)) return const SizedBox.shrink();
+    if (!line.sells || (!typed && !line.sellsAccepted && problem == null)) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -288,7 +338,7 @@ class LinePriceNote extends StatelessWidget {
           ),
         TextButton.icon(
           key: ValueKey('standalone-line-$index-price-reset'),
-          onPressed: enabled ? () => unawaited(pricing.ask(line, replaceTyped: true)) : null,
+          onPressed: enabled ? () => unawaited(pricing.ask(line, replace: true)) : null,
           icon: const Icon(Icons.restart_alt),
           label: Text(l10n.linePriceReset),
         ),

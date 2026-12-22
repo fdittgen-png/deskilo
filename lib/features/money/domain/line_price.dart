@@ -104,6 +104,13 @@ Map<String, LinePrice> linePricesOf(JsonReader r) => switch (r.raw('line_prices'
   _ => const {},
 };
 
+/// The lines of a draft whose price the customer accepted, by identity, as `accepted_lines` names them; empty from a
+/// server before them, and for a revision that is no draft.
+Set<String> acceptedLinesOf(JsonReader r) => switch (r.raw('accepted_lines')) {
+  final List<Object?> ids => {for (final id in ids) if (id is String) id},
+  _ => const {},
+};
+
 /// What the configured price of a line depends on: who buys, what, in which unit, when and in which currency.
 @immutable
 class LinePriceQuestion {

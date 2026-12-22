@@ -216,6 +216,78 @@ void main() {
       expect((await orders.orderById(_ws, saved.orderId)).current!.lines.single.unitPrice, '52');
     });
 
+    group('an amendment', () {
+      late String id;
+
+      /// The lines of the open amendment, as price and source.
+      Future<List<(String, LinePriceSource?)>> prices() async => [
+        for (final l in (await orders.orderById(_ws, id)).draft!.lines) (l.unitPrice, l.price?.source),
+      ];
+
+      /// Saves the open amendment with its lines changed by [change].
+      Future<void> save(List<StandaloneLine> Function(List<StandaloneLine> lines) change) async {
+        final draft = (await orders.orderById(_ws, id)).draft!;
+        await orders.saveDraft(
+          _ws,
+          input: OrderDraftInput(subjectId: 'c-1', lines: change(draft.lines), orderedOn: _today),
+          orderId: id,
+          expectedVersion: draft.draftVersion,
+        );
+      }
+
+      /// Confirms the open revision.
+      Future<void> confirm() async {
+        final draft = (await orders.orderById(_ws, id)).draft!;
+        await orders.confirm(_ws, id, revision: draft.revision, version: draft.draftVersion);
+      }
+
+      setUp(() async {
+        final saved = await orders.saveDraft(
+          _ws,
+          input: OrderDraftInput(subjectId: 'c-1', lines: const [_mugs, _mugs], orderedOn: _today),
+        );
+        id = saved.orderId;
+        await confirm();
+        await orders.amend(_ws, id);
+        sources.list = 5200;
+      });
+
+      test('keeps each confirmed price, and prices a new line by the day', () async {
+        await save((l) => [l[0].copyWith(quantity: '20'), l[1], _mugs]);
+        const kept = ('50', LinePriceSource.list);
+        expect(await prices(), [kept, kept, ('52', LinePriceSource.list)]);
+        final draft = (await orders.orderById(_ws, id)).draft!;
+        expect(draft.acceptedLines, {draft.lines[0].lineId, draft.lines[1].lineId});
+        await confirm();
+        expect((await orders.orderById(_ws, id)).current!.lines.map((l) => l.unitPrice), ['50', '50', '52']);
+      });
+
+      test('a line priced again does not get its confirmed price back', () async {
+        await save((l) => [l[0], l[1].copyWith(unitPrice: '52')]);
+        await save((l) => [l[0], l[1].copyWith(quantity: '3')]);
+        expect([for (final p in await prices()) p.$1], ['50', '52']);
+        await save((l) => [l[0], l[1].copyWith(unitPrice: '50')]);
+        expect([for (final p in await prices()) p.$1], ['50', '52'], reason: 'a claim of the old price is overwritten');
+        sources.list = 5500;
+        await expectLater(
+          confirm(),
+          throwsA(isA<OrderRefusal>().having((r) => r.missing, 'missing', ['line_2_unit_price:52:55'])),
+        );
+        await save((l) => l);
+        await confirm();
+        expect((await orders.orderById(_ws, id)).current!.lines.map((l) => l.unitPrice), ['50', '55']);
+      });
+
+      test('another unit takes the price of the day, and a line taken out and sent again is a new one', () async {
+        final first = (await orders.orderById(_ws, id)).draft!.lines.first;
+        await save((l) => [l[0].copyWith(unit: (code: 'box', label: 'box', un: '')), l[1]]);
+        expect([for (final p in await prices()) p.$1], ['312', '50']);
+        await save((l) => [l[1]]);
+        await save((l) => [first, ...l]);
+        expect([for (final p in await prices()) p.$1], ['52', '50']);
+      });
+    });
+
     test('a quote is not sent at a price that moved', () async {
       final saved = await quotes.saveDraft(_ws, input: QuoteDraftInput(subjectId: 'c-1', lines: const [_mugs], issuedOn: _today));
       sources.promo = 4200;

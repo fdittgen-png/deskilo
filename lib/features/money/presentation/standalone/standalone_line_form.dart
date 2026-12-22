@@ -179,6 +179,9 @@ class StandaloneLineForm {
   /// What the configured price in the field is for: the item or service, the variant and the unit.
   Object? pricedFor;
 
+  /// The price the customer accepted for this line, which stays while the line sells the same; null when there is none.
+  AcceptedLinePrice? accepted;
+
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
 
@@ -190,22 +193,6 @@ class StandaloneLineForm {
     priceRequest++;
     priceProblem = null;
     priced = sells ? LinePrice.manual : LinePrice.none;
-  }
-
-  /// Puts the configured [text] into the price field, with where it comes from and what it is for.
-  void takeConfiguredPrice(String text, {required bool gross, required LinePrice price, required Object? subject}) {
-    this.price.text = text;
-    this.gross = gross;
-    autoPrice = text;
-    priced = price;
-    pricedFor = subject;
-  }
-
-  /// Empties a price that was configured for something else: it is no price of what the line sells now.
-  void dropConfiguredPrice() {
-    if (price.text.trim() == autoPrice || (priced?.source.configured ?? false)) price.clear();
-    priced = LinePrice.none;
-    pricedFor = null;
   }
 
   /// Makes the line sell [item] (or nothing from the stock): its unit becomes the item's, and an empty description
