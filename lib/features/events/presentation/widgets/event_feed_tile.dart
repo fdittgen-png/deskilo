@@ -16,6 +16,7 @@ import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
+import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
 import 'validation_trail.dart';

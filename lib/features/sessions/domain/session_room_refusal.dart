@@ -7,6 +7,8 @@ import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/trace/trace_logger.dart';
+
 /// Why a room reservation, its move or its cancelling, was refused.
 enum SessionRoomRefusalReason {
   /// The request is not one the server knows how to read.
@@ -72,18 +74,24 @@ class SessionRoomRefusal {
 
   /// The refusal the server's [details] name.
   factory SessionRoomRefusal.of(String? details) {
-    Object? decoded;
-    try {
-      decoded = jsonDecode(details ?? '');
-    } on FormatException {
-      decoded = null; // trace-exempt: a detail that is no JSON names no reason, which is said as such
-    }
-    final values = JsonReader.of(decoded is Map<String, Object?> ? decoded : const {}, context: 'session_room_refusal');
+    final values = JsonReader.of(_decoded(details), context: 'session_room_refusal');
     final wire = values.textOrAbsent('reason');
     return SessionRoomRefusal._(
       SessionRoomRefusalReason.values.where((r) => r.wire == wire).firstOrNull ?? SessionRoomRefusalReason.other,
       values,
     );
+  }
+
+  /// The object [details] holds; an empty one when there is none, which names no reason and is said as such.
+  static Map<String, Object?> _decoded(String? details) {
+    if (details == null || details.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(details);
+      return decoded is Map<String, Object?> ? decoded : const {};
+    } on FormatException catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'room refusal: the detail is no JSON', error: e, stackTrace: st);
+      return const {};
+    }
   }
 
   final SessionRoomRefusalReason reason;

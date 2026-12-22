@@ -16,8 +16,10 @@ import '../../../l10n/dictionary_labels.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../domain/action_confirmation.dart';
+import '../domain/room_reservation_target_from_json.dart';
 import '../providers/mcp_providers.dart';
 import 'mcp_operation_labels.dart';
+import 'mcp_room_reservation_text.dart';
 import 'mcp_setup_change_text.dart';
 
 /// #1619 — the one place a person confirms a high-impact action an
@@ -182,8 +184,7 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
       ].where((s) => s.isNotEmpty).join(' · '),
       McpTargetKind.member => '${target['name'] ?? ''}',
       McpTargetKind.event => '${target['type'] ?? ''}',
-      McpTargetKind.roomReservation => '${target['room'] ?? ''}',
-      _ => setup.subject(target) ?? _setupSubject(l10n, target),
+      _ => setup.subject(target) ?? _requestSubject(l10n, target),
     };
     final change = switch (McpOperationId.of(c.operation)) {
       McpOperationId.requestMemberStatusChange =>
@@ -210,8 +211,7 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
             : l10n.mcpConfirmRefuse,
       McpOperationId.requestInvoiceIssue =>
         l10n.mcpConfirmPeriod('${args['period']}'),
-      McpOperationId.reserveRoom => _roomReservation(l10n, format, target),
-      _ => setup.change(target) ?? _setupChange(l10n, c.operation, target),
+      _ => setup.change(target) ?? _requestChange(l10n, format, c.operation, target),
     };
     ListTile row(Key key, IconData icon, String title, String subtitle) =>
         ListTile(
@@ -251,17 +251,19 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
   }
 }
 
-/// What a setup request is about: the levels it sets, or the step.
-String _setupSubject(AppLocalizations l10n, Map<String, Object?> target) =>
+/// What a request with words of its own is about: the levels a setup request sets, the step, or the room asked for.
+String _requestSubject(AppLocalizations l10n, Map<String, Object?> target) =>
     switch (McpTargetKind.fromWire(target['kind'])) {
       McpTargetKind.setupLevels => _levelChanges(l10n, target['changes']),
       McpTargetKind.setupStep => l10n.setupStepTitle('${target['step']}'),
+      McpTargetKind.roomReservation => RoomReservationTarget.fromJson(target).room,
       _ => '',
     };
 
-/// What a setup request changes: the features, or the step's new state.
-String _setupChange(
+/// What such a request changes: the features, the step's new state, or when the room is held and what for.
+String _requestChange(
   AppLocalizations l10n,
+  AppFormat format,
   String operation,
   Map<String, Object?> target,
 ) => switch (McpOperationId.of(operation)) {
@@ -270,6 +272,7 @@ String _setupChange(
     target['marked'] == _stepDone
         ? l10n.mcpConfirmStepDone
         : l10n.mcpConfirmStepLater,
+  McpOperationId.reserveRoom => roomReservationText(l10n, format, RoomReservationTarget.fromJson(target)),
   _ => '',
 };
 
@@ -300,28 +303,6 @@ String _featureChanges(AppLocalizations l10n, Map<String, Object?> target) {
     if (off.isNotEmpty) l10n.mcpConfirmSwitchOff(off),
   ].join('\n');
 }
-
-/// When a room is asked for and what for. The server names the times as the business's wall clock shows them, so the
-/// person reads the same hours as in the planner, wherever their phone is.
-String _roomReservation(AppLocalizations l10n, AppFormat format, Map<String, Object?> target) {
-  final starts = DateTime.tryParse('${target['starts_local'] ?? ''}');
-  final ends = DateTime.tryParse('${target['ends_local'] ?? ''}');
-  String at(DateTime wall) => '${format.calendarDay(wall)} ${format.wallTime(wall)}';
-  return [
-    if (starts != null && ends != null)
-      if (DateUtils.isSameDay(starts, ends))
-        '${at(starts)}–${format.wallTime(ends)}'
-      else
-        '${at(starts)} – ${at(ends)}',
-    if (target['purpose'] == _purposeBusiness) l10n.mcpConfirmRoomForBusiness,
-    if (target['purpose'] == _purposeOwnWork) l10n.mcpConfirmRoomOwnWork,
-    if ('${target['note'] ?? ''}'.isNotEmpty) '${target['note']}',
-  ].join('\n');
-}
-
-/// The purposes a room is reserved for, as the server writes them.
-const _purposeBusiness = 'business';
-const _purposeOwnWork = 'own_work';
 
 /// A share the assistant asks for (a JSON number), as a rate in the member's format; anything else as it came.
 String _share(AppFormat format, Object? raw) => raw is num ? format.ratePercent(raw) : '$raw';
