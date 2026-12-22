@@ -15,4 +15,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     defaultOn: false,
     since: 1257,
   ),
+  // A practitioner reserves a room for a time, for the business's sessions or their own work; the reservation takes the
+  // room like a class does. Proposed by the studio kind; off by default elsewhere.
+  WorkspaceFeature.sessionRoomReservations: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionRoomReservations,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+    since: 1262,
+  ),
 };

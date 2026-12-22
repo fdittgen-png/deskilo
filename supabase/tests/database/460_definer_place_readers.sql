@@ -155,7 +155,9 @@ insert into listed (sig, tables, reason) values
   ('room_booked_spans(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
    'whoever manages the services: per placed class room, the times its place is booked; no member, no booking, no place (#4690)'),
   ('session_free_times_core(uuid,uuid,uuid,date)', 'reservations',
-   'service role only; returns free start times, never booking rows');
+   'service role only; returns free start times, never booking rows'),
+  ('session_room_hit(uuid,uuid,tstzrange)', 'reservations',
+   'service role only; what first holds a class room, by its kind and its times, for the refusal of a room reservation; no member, no booking, no place');
 
 -- a function that reads personal_export_tables (export_my_data, #4352) reads every table its rows name, by dynamic SQL
 -- the text scan cannot see: those tables count as read

@@ -33,6 +33,19 @@ begin
     raise exception 'the place holds a class then' using errcode = 'DKK37', detail = 'place_holds_class',
           hint = jsonb_build_object('class', v_hit.name, 'starts_at', v_hit.starts_at)::text;
   end if;
+  -- a practitioner's reservation, or a blocked room, holds the place as a class does
+  select x.starts_at into v_hit
+    from public.session_room_reservations x
+    join public.session_rooms rm on rm.workspace_id = x.workspace_id and rm.id = x.room_id
+   where x.workspace_id = new.workspace_id and x.state in ('requested', 'reserved') and rm.place_id is not null
+     and tstzrange(x.starts_at, x.ends_at, '[)') && tstzrange(new.starts_at, new.ends_at)
+     and public.places_meet(v_kind, v_node, rm.place_kind, rm.place_id)
+   order by x.starts_at
+   limit 1;
+  if found then
+    raise exception 'the room on this place is reserved then' using errcode = 'DKK37', detail = 'place_room_reserved',
+          hint = jsonb_build_object('class', '', 'starts_at', v_hit.starts_at)::text;
+  end if;
   return new;
 end;
 $function$

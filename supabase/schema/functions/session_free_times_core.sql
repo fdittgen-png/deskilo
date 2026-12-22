@@ -85,6 +85,7 @@ begin
                                 and not exists (select 1 from public.sessions o
                                                  where o.workspace_id = p_workspace_id and o.room_id = r.id
                                                    and public.session_state_occupies(o.state) and o.occupied && v_occ)
+                                and not public.session_room_held(p_workspace_id, r.id, p.id, v_occ)
                                 -- a shared room: no booking of its place, or of a place above or below it, meets the range
                                 and (r.place_id is null
                                      or not exists (select 1 from public.reservations b

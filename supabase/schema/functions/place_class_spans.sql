@@ -21,6 +21,13 @@ begin
      where s.workspace_id = p_workspace_id and rm.place_id is not null
        and public.session_state_occupies(s.state)
        and s.occupied && tstzrange(p_from, p_to)
-     order by lower(s.occupied);
+    union all
+    -- a reserved room is taken like a class's, without saying whose it is
+    select rm.place_kind, rm.place_id, x.starts_at, x.ends_at, ''::text
+      from public.session_room_reservations x
+      join public.session_rooms rm on rm.workspace_id = x.workspace_id and rm.id = x.room_id
+     where x.workspace_id = p_workspace_id and rm.place_id is not null and x.state in ('requested', 'reserved')
+       and tstzrange(x.starts_at, x.ends_at, '[)') && tstzrange(p_from, p_to)
+     order by 3;
 end;
 $function$

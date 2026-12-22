@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The words of the settings of the room reservations: whether a room is open to a practitioner's own work and when, how
+// far ahead, the notice, the shortest and longest time, cancelling and approval. Read by
+// `session_request_setting_words.dart` (so by `settings_labels.dart`) and by `setting_value_text.dart` for the
+// choices; a key that is not one of them goes on to the next reader.
+import '../../../l10n/app_localizations.dart';
+
+/// The name of the room reservation setting [key], else what [rest] says of it.
+String sessionRoomSettingLabel(
+  AppLocalizations l10n,
+  String key,
+  String Function(AppLocalizations, String) rest,
+) => switch (key) {
+  'sessions.room_reserve_own_work' => l10n.settingLabelSessionsRoomReserveOwnWork,
+  'sessions.room_reserve_from_minute' => l10n.settingLabelSessionsRoomReserveFromMinute,
+  'sessions.room_reserve_until_minute' => l10n.settingLabelSessionsRoomReserveUntilMinute,
+  'sessions.room_reserve_ahead_days' => l10n.settingLabelSessionsRoomReserveAheadDays,
+  'sessions.room_reserve_notice_minutes' => l10n.settingLabelSessionsRoomReserveNoticeMinutes,
+  'sessions.room_reserve_min_minutes' => l10n.settingLabelSessionsRoomReserveMinMinutes,
+  'sessions.room_reserve_max_minutes' => l10n.settingLabelSessionsRoomReserveMaxMinutes,
+  'sessions.room_reserve_cancel_hours' => l10n.settingLabelSessionsRoomReserveCancelHours,
+  'sessions.room_reserve_approval' => l10n.settingLabelSessionsRoomReserveApproval,
+  _ => rest(l10n, key),
+};
+
+/// The hint of the room reservation setting [key], else what [rest] says of it.
+String? sessionRoomSettingHint(
+  AppLocalizations l10n,
+  String key,
+  String? Function(AppLocalizations, String) rest,
+) => switch (key) {
+  'sessions.room_reserve_own_work' => l10n.settingHintSessionsRoomReserveOwnWork,
+  'sessions.room_reserve_from_minute' => l10n.settingHintSessionsRoomReserveFromMinute,
+  'sessions.room_reserve_until_minute' => l10n.settingHintSessionsRoomReserveUntilMinute,
+  'sessions.room_reserve_ahead_days' => l10n.settingHintSessionsRoomReserveAheadDays,
+  'sessions.room_reserve_notice_minutes' => l10n.settingHintSessionsRoomReserveNoticeMinutes,
+  'sessions.room_reserve_min_minutes' => l10n.settingHintSessionsRoomReserveMinMinutes,
+  'sessions.room_reserve_max_minutes' => l10n.settingHintSessionsRoomReserveMaxMinutes,
+  'sessions.room_reserve_cancel_hours' => l10n.settingHintSessionsRoomReserveCancelHours,
+  'sessions.room_reserve_approval' => l10n.settingHintSessionsRoomReserveApproval,
+  _ => rest(l10n, key),
+};
+
+/// The name of the choice [value] of the room reservation setting [key]; null when [key] is not one of them or the
+/// value is one this app does not name.
+String? sessionRoomChoiceLabel(AppLocalizations l10n, String key, String value) => switch ((key, value)) {
+  ('sessions.room_reserve_approval', 'none') => l10n.settingChoiceSessionsRoomReserveApprovalNone,
+  ('sessions.room_reserve_approval', 'own_work') => l10n.settingChoiceSessionsRoomReserveApprovalOwnWork,
+  ('sessions.room_reserve_approval', 'always') => l10n.settingChoiceSessionsRoomReserveApprovalAlways,
+  _ => null,
+};

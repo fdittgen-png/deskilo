@@ -1638,6 +1638,8 @@ jobs:
           bash scripts/twice_is_once_check.sh "$DB_URL"
           # #3631 — the timetable's run and an operator's edit of one entry at once: the edit waits, then applies one revision.
           bash scripts/session_timetable_race.sh "$DB_URL"
+          # Twenty reservations of one room and time, against each other, against classes and against bookings of its place: one holds it.
+          bash scripts/session_room_reservation_race.sh "$DB_URL"
 
       # #1329 — the feature-flag write compares its read-set and merges
       # under ONE row lock. Two real sessions prove there is no window
