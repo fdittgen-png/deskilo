@@ -8612,6 +8612,7 @@ const List<String> uiKeyPatterns = [
   '{}-empty',
   '{}-end',
   '{}-end-of-day',
+  '{}-explain',
   '{}-facet-{}-chips',
   '{}-facet-{}-search',
   '{}-failed',
