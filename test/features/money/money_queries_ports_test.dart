@@ -17,6 +17,9 @@ class _InvoiceReads implements InvoiceQueries {
   final calls = <String>[];
 
   @override
+  Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async => null;
+
+  @override
   Future<CommandReceipt> invoiceCommandOutcome({
     required String workspaceId,
     required String requestId,

@@ -388,7 +388,13 @@ void main() {
     expect(find.byKey(const ValueKey('order-record-payment')), findsNothing, reason: 'an invoiced order takes no advance');
     await tester.tap(find.text(_en.orderAssignAdvance('€10.00')));
     await _settle(tester);
-    expect(find.text(_en.moneyRecordPayment), findsWidgets, reason: 'the sheet that assigns any payment');
+    final assignSheet = find.byWidgetPredicate(
+      (w) => switch (w.key) {
+        ValueKey<String>(:final value) => value.startsWith('assign-payment-'),
+        _ => false,
+      },
+    );
+    expect(assignSheet, findsWidgets, reason: 'the sheet that assigns any payment');
   });
 
   testWidgets('the page of the order\'s invoice records a payment with the order\'s method', (tester) async {

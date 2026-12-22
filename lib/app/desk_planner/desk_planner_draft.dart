@@ -24,6 +24,7 @@ import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
 import 'desk_planner_booked.dart';
 import 'desk_planner_edits.dart';
+import 'planner_room_holds.dart';
 
 /// The key of the Publish button (the desk's panel and the phone's day).
 const Key deskPlannerPublishKey = ValueKey('planner-publish');
@@ -84,14 +85,24 @@ class PlannerDraftPanel extends ConsumerWidget {
       if (context.mounted) AppSnack.info(context, l10n.sessionPlannerNothingToCopy);
       return;
     }
-    final outcome = await ref.read(sessionPlanCommandsProvider).planAll(workspaceId, copies);
+    // a copy on a room held for somebody else is left out and counted: the server would leave it out in silence
+    final held = await changesOnHeldRooms(ref, workspaceId, copies);
+    final free = [for (final c in copies) if (!held.contains(c)) c];
+    if (free.isEmpty) {
+      if (context.mounted) AppSnack.info(context, l10n.sessionRoomCopyHeld(held.length));
+      return;
+    }
+    final outcome = await ref.read(sessionPlanCommandsProvider).planAll(workspaceId, free);
     ref.invalidate(sessionPlanDraftProvider(workspaceId));
     if (!context.mounted) return;
     switch (outcome.refusal) {
       case final refusal?:
         AppSnack.error(context, PlannerEdits.refusalWords(l10n, refusal));
       case null:
-        AppSnack.success(context, l10n.sessionPlannerCopied(copies.length));
+        AppSnack.success(context, [
+          l10n.sessionPlannerCopied(free.length),
+          if (held.isNotEmpty) l10n.sessionRoomCopyHeld(held.length),
+        ].join(' '));
     }
   }
 

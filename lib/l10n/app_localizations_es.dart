@@ -1539,6 +1539,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String assignPaymentCreditOn(String day) {
+    return 'Saldo a favor del $day';
+  }
+
+  @override
+  String assignPaymentCreditReceipt(String day) {
+    return 'Del pago recibido el $day';
+  }
+
+  @override
   String assignPaymentFull(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1591,6 +1601,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String assignPaymentReceivedOn(String day) {
+    return 'Recibido el $day';
+  }
+
+  @override
   String assignPaymentRowCaption(String date, String amount) {
     return 'Vence $date · pendiente $amount';
   }
@@ -1621,6 +1636,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String assignPaymentTickLabel(String number) {
     return 'Pagar la factura $number';
   }
+
+  @override
+  String get assignPaymentTitle => 'Asignar un pago existente';
 
   @override
   String assignPaymentUsedHead(String received, String assigned, String left) {
@@ -3225,6 +3243,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankAccountsTitle => 'Cuentas bancarias';
 
   @override
+  String bankAllocationsElsewhere(String amount) {
+    return '$amount ya no son saldo a favor: una factura posterior los descontó o se traspasaron a otro cliente.';
+  }
+
+  @override
+  String bankAllocationsReceived(String amount, String day) {
+    return '$amount recibidos el $day';
+  }
+
+  @override
+  String get bankAllocationsTitle => 'Adónde fue el dinero';
+
+  @override
   String get bankBasisAmount => 'mismo importe y pagador';
 
   @override
@@ -3503,6 +3534,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String bankImportedOriginalLost(String imported) {
     return '$imported El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.';
+  }
+
+  @override
+  String bankLineAllocated(int count, String allocated, String credit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+    );
+    return '$_temp0 · $allocated asignados · $credit a favor';
+  }
+
+  @override
+  String bankLineAllocatedPending(String allocation) {
+    return '$allocation: pendiente de aprobación';
   }
 
   @override
@@ -44036,6 +44083,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRoomAdd => 'Añadir una sala';
 
   @override
+  String get sessionRoomCancelAction => 'Cancelar la reserva';
+
+  @override
+  String sessionRoomCancelBody(String room, String when) {
+    return '$room, $when. La sala vuelve a quedar libre para todos.';
+  }
+
+  @override
+  String get sessionRoomCancelKeep => 'Mantenerla';
+
+  @override
+  String get sessionRoomCancelLost =>
+      'No llegó ninguna respuesta. Vuelva a cancelarla: nada se cancela dos veces.';
+
+  @override
+  String get sessionRoomCancelTitle => '¿Cancelar esta reserva?';
+
+  @override
+  String get sessionRoomCancelled =>
+      'La reserva está cancelada. La sala vuelve a estar libre.';
+
+  @override
+  String sessionRoomCancelledLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'La reserva está cancelada. $count sesiones previstas en ella siguen en el horario.',
+      one:
+          'La reserva está cancelada. $count sesión prevista en ella sigue en el horario.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomCapacity => 'Capacidad';
 
   @override
@@ -44060,27 +44142,55 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashReserved(String when) {
+    return '$when, mientras la sala está reservada';
+  }
+
+  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, durante $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Mueva o anule cada reserva, o la clase.';
+      'Mueva o anule cada reserva, o la clase o la reserva de la sala con la que coincide.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reservas coinciden con sus clases',
-      one: '1 reserva coincide con sus clases',
+      other: '$count reservas del espacio coinciden con sus clases o reservas',
+      one: '1 reserva del espacio coincide con sus clases o reservas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionRoomCopyHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases no se copiaron: su sala está reservada a esa hora.',
+      one: '$count clase no se copió: su sala está reservada a esa hora.',
     );
     return '$_temp0';
   }
 
   @override
   String get sessionRoomEdit => 'Editar la sala';
+
+  @override
+  String get sessionRoomHoldTaken => 'Ocupada';
+
+  @override
+  String get sessionRoomHoldWaits => 'Pendiente de aprobación';
+
+  @override
+  String get sessionRoomHoldsMine => 'Mis salas de esta semana';
+
+  @override
+  String get sessionRoomHoldsTitle => 'Salas reservadas';
 
   @override
   String get sessionRoomKind => 'Tipo de sala';
@@ -44090,7 +44200,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se compara con el tipo que pide un servicio; vacío para cualquiera.';
 
   @override
+  String get sessionRoomMoveAction => 'Mover la reserva';
+
+  @override
+  String get sessionRoomMoveSubmit => 'Mover';
+
+  @override
+  String get sessionRoomMoveWaits =>
+      'Esta reserva está pendiente de aprobación. Si la mueve, decide otra persona, no usted.';
+
+  @override
+  String sessionRoomMoved(String when) {
+    return 'La reserva se ha movido: $when.';
+  }
+
+  @override
+  String sessionRoomMovedWaits(String when) {
+    return 'La reserva se ha movido: $when. Ahora decide otra persona.';
+  }
+
+  @override
   String get sessionRoomNameTaken => 'Otra sala en uso ya tiene este nombre.';
+
+  @override
+  String get sessionRoomNeeded => 'Elija una sala libre.';
 
   @override
   String get sessionRoomNew => 'Nueva sala';
@@ -44104,6 +44237,92 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionRoomPlaceNotice =>
       'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
+
+  @override
+  String get sessionRoomPlanClass => 'Planificar una clase aquí';
+
+  @override
+  String get sessionRoomPlanClassHint =>
+      'Va al borrador de la planificación: los clientes no ven nada hasta que la publique.';
+
+  @override
+  String get sessionRoomPurposeBusiness => 'Sesiones de la empresa';
+
+  @override
+  String get sessionRoomPurposeNeeded => 'Elija para qué es la sala.';
+
+  @override
+  String get sessionRoomPurposeNotBookable => 'Limpieza o mantenimiento';
+
+  @override
+  String get sessionRoomPurposeOwnWork => 'Clientes propios del profesional';
+
+  @override
+  String get sessionRoomPurposeTitle => '¿Para qué es la sala?';
+
+  @override
+  String sessionRoomRequested(String when) {
+    return 'Solicitada: $when. La sala queda guardada hasta que se decida.';
+  }
+
+  @override
+  String get sessionRoomReserveAction => 'Reservar una sala';
+
+  @override
+  String get sessionRoomReserveDay => 'Día';
+
+  @override
+  String sessionRoomReserveEarlier(String when) {
+    return 'Su reserva anterior sí se hizo: $when. Pulse Reservar otra vez si también quiere esta.';
+  }
+
+  @override
+  String get sessionRoomReserveFailed =>
+      'No ha funcionado. No se ha cambiado nada.';
+
+  @override
+  String sessionRoomReserveFrom(String time) {
+    return 'Desde las $time';
+  }
+
+  @override
+  String get sessionRoomReserveLead =>
+      'Mientras está reservada, la sala está ocupada: nadie más recibe allí una clase, una cita ni una reserva.';
+
+  @override
+  String get sessionRoomReserveLost =>
+      'No llegó ninguna respuesta. Vuelva a pulsar el botón: se hace una sola vez.';
+
+  @override
+  String get sessionRoomReserveNoRooms =>
+      'Todavía no hay ninguna sala: añada una en Salas de sesiones.';
+
+  @override
+  String get sessionRoomReserveNote => 'Nota (opcional)';
+
+  @override
+  String get sessionRoomReserveNoteHelper =>
+      'La leen el profesional para quien es y quien gestiona los servicios.';
+
+  @override
+  String get sessionRoomReserveRoomsLater =>
+      'Elija para qué es la sala y la hora para ver las salas libres.';
+
+  @override
+  String get sessionRoomReserveSubmit => 'Reservar';
+
+  @override
+  String sessionRoomReserveUntil(String time) {
+    return 'Hasta las $time';
+  }
+
+  @override
+  String sessionRoomReserved(String when) {
+    return 'La sala está reservada: $when.';
+  }
+
+  @override
+  String get sessionRoomTimesOrder => 'El final es posterior al inicio.';
 
   @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';
