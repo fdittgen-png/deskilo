@@ -4,7 +4,7 @@
 // are called only by the gate (lib/core/ui/open_modal.dart) and the two
 // wrappers that own their kind (app_sheet.dart, app_date_picker.dart), and
 // there only through openModal, so a repeated tap, a double click or a held
-// Enter answers the modal already open instead of pushing another. A dialog is opened with showAppDialog, a sheet with
+// Enter finds the modal already open instead of pushing another. A dialog is opened with showAppDialog, a sheet with
 // showAppSheet (or showAppFormSheet, showTask), a picker with showAppDatePicker,
 // showAppDateRangePicker or showAppTimePicker, a row's menu with RowMenu. The
 // count stays at zero. A popup route of the app's own, or one of Flutter's
