@@ -420,6 +420,16 @@ create index session_room_hires_reservation on public.session_room_hires (worksp
 -- reservation itself is read by whoever manages the services
 select public.ensure_table_guards('public.session_room_hires', array['viewFinances']);
 
+-- who last gave the reservation another room or time, and the deadline that had already passed when its own practitioner
+-- moved it: it stays passed over their later moves, and a move by the business clears it
+-- audience: all row readers (whoever manages the services; neither says a price)
+alter table public.session_room_reservations
+  add column if not exists moved_by uuid,
+  add column if not exists hire_deadline_kept timestamptz;
+alter table public.session_room_reservations
+  add constraint session_room_reservations_moved_by_fkey foreign key (workspace_id, moved_by)
+    references public.members (workspace_id, id) on delete set null (moved_by);
+
 -- What practitioner [p_practitioner_id] pays for the room: null when nothing is hired (another purpose, the feature off, an
 -- employee on that day), else the price with all it was worked out from. Refuses when no price, no billing customer or no
 -- service to invoice it as is there.
@@ -461,6 +471,14 @@ $fn$;
 revoke execute on function public.session_room_hire_terms(uuid, uuid, text, uuid, timestamptz, timestamptz)
   from public, anon, authenticated;
 
+-- Whether member [p_me] is the practitioner themselves, whatever else they may do here; anyone else acts for the business.
+create or replace function public.session_room_hire_by_practitioner(p_workspace_id uuid, p_practitioner_id uuid, p_me uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.session_practitioners p
+                  where p.workspace_id = p_workspace_id and p.id = p_practitioner_id and p.member_id = p_me)
+$fn$;
+revoke execute on function public.session_room_hire_by_practitioner(uuid, uuid, uuid) from public, anon, authenticated;
+
 -- Whether the practitioner is an employee on the business's day of [p_at]: an employee is paid, and hires nothing.
 create or replace function public.session_room_hire_employed(p_workspace_id uuid, p_practitioner_id uuid, p_at timestamptz)
 returns boolean language sql stable security definer set search_path = public as $fn$
@@ -479,6 +497,63 @@ returns uuid language sql stable security definer set search_path = public as $f
      and s.id::text = public.setting_value(p_workspace_id, 'sessions.room_hire_service') #>> '{}'
 $fn$;
 revoke execute on function public.session_room_hire_service(uuid) from public, anon, authenticated;
+
+-- The deadline that stays passed when member [p_me] moves reservation [p_r]: the one its practitioner had already missed.
+-- Null while there is none, and always for a move by the business, which frees the practitioner. A request that still
+-- waits has no deadline to miss: it is withdrawn at any time.
+create or replace function public.session_room_hire_deadline_kept(p_r public.session_room_reservations, p_me uuid)
+returns timestamptz language sql stable security definer set search_path = public as $fn$
+  select coalesce(p_r.hire_deadline_kept,
+                  (select h.cancel_until from public.session_room_hires h
+                    where h.reservation_id = p_r.id and h.superseded_at is null and h.cancel_until < now()
+                      and p_r.state = 'reserved'))
+   where public.session_room_hire_by_practitioner(p_r.workspace_id, p_r.practitioner_id, p_me)
+$fn$;
+revoke execute on function public.session_room_hire_deadline_kept(public.session_room_reservations, uuid) from public, anon, authenticated;
+
+-- What is frozen when member [p_me] reserves the room for the practitioner or moves reservation [p_reservation_id] there:
+-- session_room_hire_terms, and who acts. The practitioner themselves, also one who manages the services, gets those terms,
+-- with a deadline they had missed before still missed. What the business does for them they may cancel for nothing until the
+-- start; and a time no longer than before then costs the lower of the old and the new amount, nothing if it cost nothing.
+create or replace function public.session_room_hire_terms_for(p_workspace_id uuid, p_room_id uuid, p_purpose text,
+  p_practitioner_id uuid, p_starts_at timestamptz, p_ends_at timestamptz, p_me uuid, p_reservation_id uuid default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_own boolean := public.session_room_hire_by_practitioner(p_workspace_id, p_practitioner_id, p_me);
+  v_r public.session_room_reservations;
+  v_old public.session_room_hires;
+  v_terms jsonb;
+  v_no_longer boolean;
+begin
+  select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
+  select * into v_old from public.session_room_hires h
+   where h.workspace_id = p_workspace_id and h.reservation_id = p_reservation_id and h.superseded_at is null;
+  v_no_longer := v_r.id is not null and p_ends_at - p_starts_at <= v_r.ends_at - v_r.starts_at;
+  if not v_own and v_no_longer and v_old.id is null then
+    return null;
+  end if;
+  v_terms := public.session_room_hire_terms(p_workspace_id, p_room_id, p_purpose, p_practitioner_id, p_starts_at, p_ends_at);
+  if v_terms is null then
+    return null;
+  elsif v_own then
+    -- least() passes over the null of a deadline not missed
+    return v_terms || jsonb_build_object('cancel_until',
+      least((v_terms ->> 'cancel_until')::timestamptz, public.session_room_hire_deadline_kept(v_r, p_me)));
+  end if;
+  v_terms := v_terms || jsonb_build_object('cancel_until', p_starts_at);
+  if v_no_longer and v_old.currency = v_terms ->> 'currency' and v_old.amount_minor < (v_terms ->> 'amount_minor')::bigint then
+    v_terms := v_terms || jsonb_build_object('line_id', v_old.price_line_id, 'owner_kind', v_old.owner_kind, 'unit', v_old.unit,
+      'units', v_old.units, 'amount_minor', v_old.amount_minor);
+    -- three hours paid for two are one amount on the invoice, not three hours
+    v_terms := v_terms || case when p_ends_at - p_starts_at = v_r.ends_at - v_r.starts_at
+      then jsonb_build_object('mode', v_old.mode, 'unit_price_minor', v_old.unit_price_minor)
+      else jsonb_build_object('mode', 'flat', 'unit_price_minor', v_old.amount_minor) end;
+  end if;
+  return v_terms;
+end;
+$fn$;
+revoke execute on function public.session_room_hire_terms_for(uuid, uuid, text, uuid, timestamptz, timestamptz, uuid, uuid)
+  from public, anon, authenticated;
 
 -- Puts [p_terms] in force for the reservation, after the ones it had, which are kept; null when nothing is hired now.
 create or replace function public.session_room_hire_freeze(p_workspace_id uuid, p_reservation_id uuid, p_terms jsonb)
@@ -595,7 +670,8 @@ declare
 begin
   select h.* into v_h from public.session_room_hires h join public.session_practitioners p on p.id = h.practitioner_id
    where h.reservation_id = p_r.id and h.superseded_at is null and p.member_id = p_me;
-  if v_h.id is null or p_r.state <> 'reserved' or now() <= v_h.cancel_until or not public.session_room_hire_on(p_r.workspace_id)
+  -- a request costs nothing to withdraw, unless it stood before and its practitioner moved it after the deadline
+  if v_h.id is null or (p_r.state <> 'reserved' and p_r.hire_deadline_kept is null) or now() <= v_h.cancel_until or not public.session_room_hire_on(p_r.workspace_id)
      or public.session_room_hire_employed(p_r.workspace_id, v_h.practitioner_id, v_h.starts_at) then
     return false;
   end if;
@@ -679,7 +755,7 @@ begin
   v_span := public.session_room_reservation_span(p_purpose, p_starts_at, p_ends_at, p_buffer_before, p_buffer_after);
   v_waits := public.session_room_reservation_check(p_workspace_id, p_room_id, p_purpose, p_starts_at, p_ends_at, v_span, v_any);
   -- what it costs, or why it cannot be hired, before the room is taken
-  v_hire := public.session_room_hire_terms(p_workspace_id, p_room_id, p_purpose, v_practitioner, p_starts_at, p_ends_at);
+  v_hire := public.session_room_hire_terms_for(p_workspace_id, p_room_id, p_purpose, v_practitioner, p_starts_at, p_ends_at, v_me);
 
   perform public.session_room_lock(p_workspace_id, array[p_room_id]);
   perform public.session_room_reservation_free(p_workspace_id, p_room_id, v_span, null);
@@ -751,13 +827,16 @@ begin
   -- only another time or room is quoted again: a change of the buffers alone keeps the price told
   v_requote := (v_room, p_starts_at, p_ends_at) is distinct from (v_r.room_id, v_r.starts_at, v_r.ends_at);
   if v_requote then
-    v_hire := public.session_room_hire_terms(p_workspace_id, v_room, v_r.purpose, v_r.practitioner_id, p_starts_at, p_ends_at);
+    v_hire := public.session_room_hire_terms_for(p_workspace_id, v_room, v_r.purpose, v_r.practitioner_id, p_starts_at, p_ends_at,
+                                                 v_me, v_r.id);
+    v_r.hire_deadline_kept := public.session_room_hire_deadline_kept(v_r, v_me);
+    v_r.moved_by := v_me;
   end if;
   perform public.session_room_reservation_free(p_workspace_id, v_room, v_span, v_r.id);
   update public.session_room_reservations
      set room_id = v_room, starts_at = p_starts_at, ends_at = p_ends_at, buffer_before_minutes = v_before,
          buffer_after_minutes = v_after, occupied = v_span, state = case when v_waits then 'requested' else 'reserved' end,
-         event_id = null
+         event_id = null, moved_by = v_r.moved_by, hire_deadline_kept = v_r.hire_deadline_kept
    where id = v_r.id;
   if v_requote then
     perform public.session_room_hire_freeze(p_workspace_id, v_r.id, v_hire);
@@ -872,7 +951,7 @@ begin
                  -- a manager who moves a request does not decide it
                  or (v_any and coalesce(v_moved.state = 'requested', false));
       if (v_room.id, p_starts_at, p_ends_at) is distinct from (v_moved.room_id, v_moved.starts_at, v_moved.ends_at) then
-        perform public.session_room_hire_terms(p_workspace_id, v_room.id, v_purpose, v_who, p_starts_at, p_ends_at);
+        perform public.session_room_hire_terms_for(p_workspace_id, v_room.id, v_purpose, v_who, p_starts_at, p_ends_at, v_me, v_moved.id);
       end if;
       perform public.session_room_reservation_free(p_workspace_id, v_room.id, v_span, v_moved.id);
       v_rooms := v_rooms || jsonb_build_object('room_id', v_room.id, 'name', v_room.name, 'free', true, 'waits', v_waits);
@@ -1145,14 +1224,19 @@ revoke execute on function public.session_room_hire_reads(uuid, uuid) from publi
 
 -- What the room would cost for own work at that time, before it is reserved: {charged: false} when nothing is hired, else
 -- {charged: true} with unit, mode, units, unit_price_minor, amount_minor, currency, cancel_until and late_share_percent,
--- or with {hidden: true} instead for whoever reserves for a practitioner without reading their price. Refuses as the
--- reservation would. Without [p_practitioner_id] it is the caller's own price.
+-- or with {hidden: true} instead for whoever reserves for a practitioner without reading their price. These are the terms
+-- the caller would freeze: what the business reserves or moves for a practitioner has its start as cancel_until, and a
+-- deadline the practitioner missed before a move of their own stays in the past. With [p_reservation_id] it is the price of
+-- moving that reservation there, else of a new one. Refuses as the reservation would. Without [p_practitioner_id] it is the
+-- caller's own price.
 create or replace function public.session_room_hire_quote_v1(p_workspace_id uuid, p_room_id uuid, p_starts_at timestamptz,
-                                                             p_ends_at timestamptz, p_practitioner_id uuid default null)
+                                                             p_ends_at timestamptz, p_practitioner_id uuid default null,
+                                                             p_reservation_id uuid default null)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_me uuid := public.session_caller_member(p_workspace_id);
   v_any boolean := public.has_permission(p_workspace_id, 'manageServices');
+  v_moved public.session_room_reservations;
   v_who public.session_practitioners;
   v_hire jsonb;
 begin
@@ -1160,19 +1244,34 @@ begin
      or not (v_any or public.has_permission(p_workspace_id, 'reserveRooms')) then
     perform public.refuse('DKN01', null, 'not allowed to reserve a room');
   end if;
+  if p_reservation_id is not null then
+    v_moved := public.session_room_reservation_of(p_workspace_id, p_reservation_id, v_me, v_any);
+    if v_moved.purpose <> 'own_work' then
+      return '{"charged": false}'::jsonb;
+    end if;
+  end if;
+  -- a reservation keeps its practitioner, also one retired since
   select * into v_who from public.session_practitioners p
-   where p.workspace_id = p_workspace_id and p.retired_at is null
-     and case when p_practitioner_id is null then p.member_id = v_me else p.id = p_practitioner_id end;
+   where p.workspace_id = p_workspace_id
+     and case when v_moved.id is not null then p.id = v_moved.practitioner_id
+              when p_practitioner_id is null then p.member_id = v_me and p.retired_at is null
+              else p.id = p_practitioner_id and p.retired_at is null end;
   if not v_any and v_who.member_id is distinct from v_me then
     perform public.refuse('DKO17', '{"reason": "not_own"}'::jsonb, 'a practitioner reserves a room for themselves only');
   elsif v_who.id is null then
     perform public.refuse('DKO17', '{"reason": "practitioner_unknown"}'::jsonb, 'no such practitioner');
-  elsif not exists (select 1 from public.session_rooms r where r.workspace_id = p_workspace_id and r.id = p_room_id and r.retired_at is null) then
+  elsif not exists (select 1 from public.session_rooms r where r.workspace_id = p_workspace_id and r.id = p_room_id
+                      and (r.retired_at is null or r.id = v_moved.room_id)) then
     perform public.refuse('DKO17', '{"reason": "room_unknown"}'::jsonb, 'no such room');
   end if;
   -- a time no reservation can have is refused as one, not for want of a price
   perform public.session_room_reservation_span('own_work', p_starts_at, p_ends_at, 0, 0);
-  v_hire := public.session_room_hire_terms(p_workspace_id, p_room_id, 'own_work', v_who.id, p_starts_at, p_ends_at);
+  if v_moved.id is not null and (p_room_id, p_starts_at, p_ends_at) = (v_moved.room_id, v_moved.starts_at, v_moved.ends_at) then
+    -- not a move: the price in force stays
+    select to_jsonb(h) into v_hire from public.session_room_hires h where h.reservation_id = v_moved.id and h.superseded_at is null;
+  else
+    v_hire := public.session_room_hire_terms_for(p_workspace_id, p_room_id, 'own_work', v_who.id, p_starts_at, p_ends_at, v_me, v_moved.id);
+  end if;
   if v_hire is null then
     return '{"charged": false}'::jsonb;
   elsif not public.session_room_hire_reads(p_workspace_id, v_who.id) then
@@ -1183,8 +1282,8 @@ begin
     'cancel_until', v_hire -> 'cancel_until', 'late_share_percent', v_hire -> 'late_share_percent');
 end;
 $fn$;
-revoke execute on function public.session_room_hire_quote_v1(uuid, uuid, timestamptz, timestamptz, uuid) from public, anon;
-grant execute on function public.session_room_hire_quote_v1(uuid, uuid, timestamptz, timestamptz, uuid) to authenticated;
+revoke execute on function public.session_room_hire_quote_v1(uuid, uuid, timestamptz, timestamptz, uuid, uuid) from public, anon;
+grant execute on function public.session_room_hire_quote_v1(uuid, uuid, timestamptz, timestamptz, uuid, uuid) to authenticated;
 
 -- The frozen price of a reservation, for its practitioner and for viewFinances: {prices: [...], charge: {...}}. The prices
 -- are newest first, the one in force without superseded_at; the charge is null while nothing is owed. It stays readable
@@ -1213,6 +1312,55 @@ end;
 $fn$;
 revoke execute on function public.session_room_hire_v1(uuid, uuid) from public, anon;
 grant execute on function public.session_room_hire_v1(uuid, uuid) to authenticated;
+
+-- Who made or moved a reservation: {name, business}, business unless it was its practitioner; null when nobody is named.
+create or replace function public.session_room_actor(p_practitioner_id uuid, p_member_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object('name', public.account_display_name(m.user_id),
+                            'business', not public.session_room_hire_by_practitioner(m.workspace_id, p_practitioner_id, m.id))
+    from public.members m where m.id = p_member_id
+$fn$;
+revoke execute on function public.session_room_actor(uuid, uuid) from public, anon, authenticated;
+
+-- As before, and to whoever may read a reservation whole also made_by and moved_by.
+-- restates 1267
+CREATE OR REPLACE FUNCTION public.session_room_reservations_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me uuid := public.session_caller_member(p_workspace_id);
+  v_any boolean := public.has_permission(p_workspace_id, 'manageServices');
+begin
+  if v_me is null or public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'sessions')
+     or not (v_any or public.has_permission(p_workspace_id, 'viewRoster') or public.has_permission(p_workspace_id, 'reserveRooms')
+             or exists (select 1 from public.session_practitioners p where p.workspace_id = p_workspace_id and p.member_id = v_me)) then
+    perform public.refuse('DKN01', null, 'not allowed to read the room reservations');
+  end if;
+  if p_from is null or p_to is null or p_to <= p_from or p_to - p_from > make_interval(days => 62) then
+    perform public.refuse('DKO17', '{"reason": "times"}'::jsonb, 'a window of at most 62 days');
+  end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('room_id', x.room_id, 'room', r.name, 'held_from', lower(x.occupied),
+                                        'held_until', upper(x.occupied), 'mine', o.mine)
+             || case when v_any or o.mine then jsonb_build_object('reservation_id', x.id, 'state', x.state,
+                  'purpose', x.purpose, 'practitioner_id', x.practitioner_id, 'practitioner', p.display_name,
+                  'starts_at', x.starts_at, 'ends_at', x.ends_at, 'buffer_before_minutes', x.buffer_before_minutes,
+                  'buffer_after_minutes', x.buffer_after_minutes, 'note', x.note,
+                  'made_by', public.session_room_actor(x.practitioner_id, x.reserved_by),
+                  'moved_by', public.session_room_actor(x.practitioner_id, x.moved_by))
+                else '{}'::jsonb end
+             order by lower(x.occupied), r.name, x.id)
+      from public.session_room_reservations x
+      join public.session_rooms r on r.workspace_id = x.workspace_id and r.id = x.room_id
+      left join public.session_practitioners p on p.workspace_id = x.workspace_id and p.id = x.practitioner_id
+      cross join lateral (select coalesce(p.member_id = v_me, false) as mine) o
+     where x.workspace_id = p_workspace_id and x.state in ('requested', 'reserved')
+       and x.occupied && tstzrange(p_from, p_to, '[)')), '[]'::jsonb);
+end;
+$function$;
 
 -- ── 9. the exports ──────────────────────────────────────────────────────────────────────────────────────────────────
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)

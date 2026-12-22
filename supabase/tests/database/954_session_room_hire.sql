@@ -130,7 +130,8 @@ begin
   update public.session_room_hires set cancel_until = cancel_until + (p_at - starts_at), starts_at = p_at, ends_at = ends_at + (p_at - starts_at)
    where reservation_id = pg_temp.rid(p_req) and superseded_at is null;
   update public.session_room_reservations set starts_at = p_at, ends_at = ends_at + (p_at - starts_at),
-         occupied = tstzrange(p_at, ends_at + (p_at - starts_at), '[)') where id = pg_temp.rid(p_req);
+         occupied = tstzrange(p_at - make_interval(mins => buffer_before_minutes),
+                              ends_at + (p_at - starts_at) + make_interval(mins => buffer_after_minutes), '[)') where id = pg_temp.rid(p_req);
   return pg_temp.state_of(p_req);
 end $f$;
 -- a wall time of day [p_day] of last month
