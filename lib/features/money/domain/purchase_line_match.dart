@@ -212,6 +212,66 @@ class BillComparison {
       : (line: line, quantity: converted, why: null);
 }
 
+/// What the bills of [of], [billId] aside, charge of each order line (by its number): the approved ones, a credit note
+/// taking its quantity off, and the ones awaiting approval.
+({Map<int, ExactQuantity> before, Map<int, ExactQuantity> pending}) _billedByLine(
+  OrderBills of, {
+  String? billId,
+  UnitStep? unitStep,
+}) {
+  final before = <int, ExactQuantity>{};
+  final pending = <int, ExactQuantity>{};
+  for (final b in of.bills) {
+    if (b.id == billId || !(b.approved || b.pending)) continue;
+    for (final l in b.lines) {
+      final a = _allocate(l, of.order.lines, unitStep: unitStep);
+      if (a.line == null) continue;
+      final into = b.approved ? before : pending;
+      into[a.line!.lineNo] = (into[a.line!.lineNo] ?? ExactQuantity.zero) + (b.credit ? -a.quantity : a.quantity);
+    }
+  }
+  return (before: before, pending: pending);
+}
+
+/// What a bill comes to, tax included, and the tax in it, in minor units.
+typedef BillAmounts = ({int grossCents, int taxCents});
+
+/// What charging [quantity] of [line] comes to at the ordered price, with the line's VAT.
+BillAmounts billAmountsOf(PurchaseOrderLine line, ExactQuantity quantity) {
+  final net = _at(quantity, line.unitPriceCents);
+  final tax = line.vatOn(net);
+  return (grossCents: net + tax, taxCents: tax);
+}
+
+/// What a new bill against the order of [of] starts at: what its accepted goods leave to charge, each line with its VAT.
+/// Never more in all than the accepted goods less every approved bill, which is what the server holds a bill against: an
+/// earlier bill that names no item lowers the start too, taken off the lines in their order. Null while nothing was
+/// accepted: the bill then starts at the order's total.
+BillAmounts? billStartOf(OrderBills of, {UnitStep? unitStep}) {
+  final lines = of.order.lines;
+  if (lines.every((l) => l.receivedQuantity.isZero)) return null;
+  final before = _billedByLine(of, unitStep: unitStep).before;
+  final nets = [
+    for (final l in lines) _at(_max0(l.receivedQuantity - (before[l.lineNo] ?? ExactQuantity.zero)), l.unitPriceCents),
+  ];
+  final left = expectedPayableCents(
+    acceptedCents: of.order.acceptedCents,
+    billedBeforeCents: of.bills
+        .where((b) => b.approved && !b.credit)
+        .fold(0, (s, b) => b.lines.fold(s, (t, l) => t + l.netCents)),
+  );
+  var over = nets.fold(0, (s, n) => s + n) - left;
+  var (gross, tax) = (0, 0);
+  for (final (i, l) in lines.indexed) {
+    final off = over <= 0 ? 0 : (over < nets[i] ? over : nets[i]);
+    over -= off;
+    final net = nets[i] - off;
+    tax += l.vatOn(net);
+    gross += net + l.vatOn(net);
+  }
+  return (grossCents: gross, taxCents: tax);
+}
+
 /// Compares the bill [billId] (its lines [proposed], in [billCurrency]) with its order of [bills]: the order's
 /// other approved bills count as billed before (a credit note takes its quantity off), its other pending bills as
 /// pending elsewhere. [returned] is what went back to the supplier of each order line (by its number).
@@ -226,17 +286,7 @@ BillComparison compareBill({
   if (of == null) return const BillComparison(whole: LineMatchSkip.noOrder);
   if (of.order.currency != billCurrency) return const BillComparison(whole: LineMatchSkip.otherCurrency);
   final lines = of.order.lines;
-  final before = <int, ExactQuantity>{};
-  final pending = <int, ExactQuantity>{};
-  for (final b in of.bills) {
-    if (b.id == billId || !(b.approved || b.pending)) continue;
-    for (final l in b.lines) {
-      final a = _allocate(l, lines, unitStep: unitStep);
-      if (a.line == null) continue;
-      final into = b.approved ? before : pending;
-      into[a.line!.lineNo] = (into[a.line!.lineNo] ?? ExactQuantity.zero) + (b.credit ? -a.quantity : a.quantity);
-    }
-  }
+  final (:before, :pending) = _billedByLine(of, billId: billId, unitStep: unitStep);
   final charged = <int, ({ExactQuantity q, int net})>{};
   final skipped = <({MatchBillLine line, LineMatchSkip why})>[];
   for (final l in proposed) {

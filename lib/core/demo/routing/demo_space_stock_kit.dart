@@ -23,7 +23,7 @@ import '../data/demo_stock_reversals.dart';
 import '../data/demo_stock_tags.dart';
 import '../data/money/demo_consumed_goods.dart';
 import '../demo_fixture.dart';
-import '../demo_space_orders.dart' show seedDemoOrderDelivery;
+import '../demo_space_orders.dart' show demoPromisedGoods, seedDemoOrderDelivery;
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
@@ -86,7 +86,16 @@ class DemoStock {
         requestId: request,
       ),
     );
-    reorder = DemoStockReorder(id, ledger, config);
+    reorder = DemoStockReorder(
+      id,
+      ledger,
+      config,
+      orders: fixture.stores.at(key).orders,
+      promised: () async {
+        await seeded; // what the seed delivers is no longer promised
+        return demoPromisedGoods(fixture, key, money, ledger);
+      },
+    );
     operations = DemoStockOperations(ledger);
     reversals = DemoStockReversals(ledger);
     itemGroups = DemoItemGroups(id, config, now);

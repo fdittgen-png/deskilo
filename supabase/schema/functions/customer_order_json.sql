@@ -56,11 +56,5 @@ AS $function$
     'ship_dates_version', o.ship_dates_version,
     'late', public.customer_order_late(o),
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
-      select 1 from public.customer_order_revisions r
-       cross join lateral jsonb_array_elements(r.lines) e
-       where r.order_id = o.id and r.status = 'confirmed' and r.superseded_at is null
-         and e ->> 'supply' = 'goods'
-         and (e ->> 'quantity')::numeric > coalesce((
-               select g.delivered from public.goods_delivered(o.workspace_id, 'order', o.id) g
-                where g.line_id::text = e ->> 'line_id'), 0)));
+      select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
 $function$

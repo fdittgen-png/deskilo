@@ -105,6 +105,9 @@ final _anchor = DateTime.utc(2026, 11);
 /// #4403 -- one movement to book on the ledger: the domain's own.
 typedef DemoStockPost = StockPost;
 
+/// What is left to deliver of one goods line of a customer order, in the line's own unit.
+typedef DemoPromisedLine = ({String itemId, String unit, ExactQuantity left});
+
 /// The in-memory goods ledger of the reference business: the domain's [StockLedger], seeded with the story and
 /// reading the places and units of the Demo's configuration.
 class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {

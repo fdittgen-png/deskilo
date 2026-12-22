@@ -56637,6 +56637,12 @@ abstract class AppLocalizations {
   /// **'its unit has no exact conversion to the order line\'s'**
   String get purchaseMatchSkipUnit;
 
+  /// Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead
+  ///
+  /// In en, this message translates to:
+  /// **'Take the accepted quantity'**
+  String get purchaseMatchTakeAccepted;
+
   /// #4964 bill line comparison
   ///
   /// In en, this message translates to:
@@ -79372,8 +79378,24 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'A draft order is made: nothing is ordered, priced or sent until you confirm it.'**
+  /// **'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.'**
   String get stockReorderDraftHelp;
+
+  /// Reorder page: what is on hand with its unit, what sent orders bring and what customers were promised, in the same unit
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · {onOrder} on order · {promised} promised'**
+  String stockReorderFigures(String onHand, String onOrder, String promised);
+
+  /// Reorder page: as the three figures, for an item with a reorder point at several sites; the orders are those of the whole business
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · for all places: {onOrder} on order, {promised} promised'**
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  );
 
   /// #4294 reorder: a label or a message
   ///
@@ -79386,6 +79408,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item}: {quantity} for {site}'**
   String stockReorderGroupLine(String item, String quantity, String site);
+
+  /// Reorder page: a quantity with its unit that stands in draft purchase orders
+  ///
+  /// In en, this message translates to:
+  /// **'{drafted} in draft orders'**
+  String stockReorderInDrafts(String drafted);
 
   /// #4294 reorder: a label or a message
   ///
@@ -79402,8 +79430,8 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'{site} · {onHand} on hand · reorder point {point}'**
-  String stockReorderLowRow(String site, String onHand, String point);
+  /// **'{site} · reorder point {point}'**
+  String stockReorderLowRow(String site, String point);
 
   /// #4294 reorder: a label or a message
   ///
@@ -79422,6 +79450,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier chosen'**
   String get stockReorderNoSupplierTitle;
+
+  /// Reorder page: in place of the order button, a sent order already brings the item
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get stockReorderOnItsWay;
+
+  /// Reorder page: button that opens the draft purchase order just made
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft order'**
+  String get stockReorderOpenDraft;
 
   /// #4294 reorder points: a label or a message
   ///
@@ -79536,6 +79576,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What to order'**
   String get stockReorderToOrderTitle;
+
+  /// Reorder page: how many open order lines could not be converted to the item unit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}'**
+  String stockReorderUnread(int count);
+
+  /// Reorder page: lines of the draft order just made that have no price yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line needs a price} other{{count} lines need a price}}'**
+  String stockReorderWithoutPrice(int count);
 
   /// #4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)
   ///
