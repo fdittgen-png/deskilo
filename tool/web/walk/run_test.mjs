@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, centsAfter, centsIn, esc, fileOf, serve } from '../app_driver.mjs';
-import { assertLocal, faultsOf, stackOf } from './guard.mjs';
+import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, wordsOf } from '../app_driver.mjs';
+import { assertLocal, failureReport, faultsOf, fixedWords, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
@@ -106,6 +106,57 @@ await test('an error of the page fails the step it came in, and only that one', 
   const owner = someone({});
   await assert.rejects(owner.step('books', async () => { owner.errors.push('page error: no'); }), /owner books: page error: no/);
   await owner.step('goes on', async () => {});
+});
+
+await test('the amount before a label is the last one before it', () => {
+  assert.equal(centsBefore('€177.60 already settled, €3,559.20 still owed', 'already settled'), 17760);
+  assert.equal(centsBefore('already settled, €3,559.20', 'already settled'), null);
+});
+
+/** A node of a page as the driver reads it, in view and in the row at [y]. */
+const node = (text, y, more = {}) => ({ text, y, x: 0, width: 100, height: 20, role: 'button', shown: true, whole: true, ...more });
+
+await test('a control is found by its whole name first, by the name of a field with its value, and in its row', () => {
+  const all = [node('Unit price', 0), node('Unit\npiece', 20), node('Unit', 40, { role: '' })];
+  assert.equal(controlOf(all, 'Unit')[0].y, 20);
+  const rows = [node('Sales', 0, { role: '', typed: true }), node('More', 0), node('Sales', 30, { role: 'cell' }), node('More', 30)];
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Sales' }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { nth: -1 }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Stock' }), []);
+});
+
+await test('a field is found by its whole name, then by a longer one, and by what stands in it only without a name', () => {
+  const all = [node('Price', 0, { role: 'field', typed: true }), node('Unit price', 20, { role: 'field' }), node('Price', 40, { role: 'field' })];
+  assert.deepEqual(fieldsOf(all, 'Price').map((n) => n.y), [40]);
+  assert.deepEqual(fieldsOf(all.slice(0, 2), 'Price').map((n) => n.y), [20]);
+  assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price').map((n) => n.y), [0]);
+});
+
+await test('a failed journey reports the words on each page, not what stands in a field or out of view', () => {
+  const words = wordsOf([node('Save', 40, { off: true }), node('Total\n120.00', 20, { role: '' }), node('a secret', 0, { typed: true }),
+    node('Below', 990, { shown: false }), node('Total 120.00 Save', 20, { whole: false })]);
+  assert.deepEqual(words, ['Total 120.00', 'button: Save (switched off)']);
+  assert.equal(failureReport('supply', 'no control "Send"', [{ who: 'seller', words }, { who: 'buyer', words: [] }]),
+    'supply: no control "Send"\n\nThe page of seller says:\n  Total 120.00\n  button: Save (switched off)\n'
+    + '\nThe page of buyer says:\n  (nothing)\n');
+});
+
+await test('a journey marked with an open issue is red when it passes, or fails at another step', () => {
+  const failure = { step: 'counts', text: 'owner counts: 10' };
+  const red = (journey, end) => verdictOf(journey, end).red;
+  assert.deepEqual([red({}, null), red({}, failure)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1 }, failure), red({ expectedToFail: 1 }, null)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1, failsAt: 'counts' }, failure), red({ expectedToFail: 1, failsAt: 'pays' }, failure)], [false, true]);
+  assert.equal(red({ expectedToFail: 1 }, { text: 'the walk itself failed' }), true);
+  assert.match(verdictOf({ expectedToFail: 1 }, null).note, /issue 1: take the mark off/);
+});
+
+await test('the words of the app are filled in, with their plural', () => {
+  const t = wordsFrom({ left: '{name}: {left, plural, one{1 session left} other{{left} sessions left}}', open: 'open of {total} · due {date}' });
+  assert.equal(t('left', { name: 'Pass', left: 9 }), 'Pass: 9 sessions left');
+  assert.equal(t('left', { name: 'Trial', left: 1 }), 'Trial: 1 session left');
+  assert.equal(fixedWords(t('open')), 'open of');
+  assert.throws(() => t('gone'), /no words "gone"/);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

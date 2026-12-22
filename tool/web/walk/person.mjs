@@ -10,6 +10,7 @@ export class StepFailure extends Error {
   constructor(who, step, reason) {
     super(who + ' ' + step + ': ' + reason);
     this.name = 'StepFailure';
+    this.step = step;
   }
 }
 
@@ -73,10 +74,10 @@ export class Person {
     }
   }
 
-  /** Reads the amount beside [label] and compares it with [cents], a figure worked out by hand. */
-  expectAmount(label, cents) {
+  /** Reads the amount beside [label] and compares it with [cents], a figure worked out by hand. [where]: app.amount. */
+  expectAmount(label, cents, where = {}) {
     return this.step('reads "' + label + '"', async (app) => {
-      const seen = await app.amount(label);
+      const seen = await app.amount(label, where);
       if (seen !== cents) throw new Error('expected ' + amountText(cents) + ', seen ' + amountText(seen));
     });
   }

@@ -35,3 +35,50 @@ export function faultsOf({ errors, calls }, announced = []) {
       .map((c) => c.method + ' ' + c.path + ' answered ' + c.status),
   ];
 }
+
+/**
+ * What the end of a journey means: whether it turns the run [red], and the [word] and [note] of its line. [failure] is
+ * null or {step, text}; a failure without a step is one of the walk itself. A journey marked with expectedToFail, the
+ * number of an open issue, is red when it passes, so that the mark goes with the fault; with failsAt, the words of a
+ * step, it is also red when another step fails, so that the mark hides nothing else.
+ */
+export function verdictOf({ expectedToFail, failsAt }, failure) {
+  if (!expectedToFail) return failure ? { red: true, word: 'FAIL', note: failure.text } : { red: false, word: 'ok  ', note: '' };
+  const mark = 'issue ' + expectedToFail;
+  if (!failure) return { red: true, word: 'FAIL', note: 'passes, but is marked to fail for ' + mark + ': take the mark off' };
+  if (!failure.step || (failsAt && failsAt !== failure.step)) {
+    return { red: true, word: 'FAIL', note: failure.text + ' (not what ' + mark + ' is about)' };
+  }
+  return { red: false, word: 'open', note: mark + ': ' + failure.text };
+}
+
+/** The report of a failed journey: the reason, then for each person the words their page showed at that moment. */
+export function failureReport(journey, reason, pages) {
+  const said = pages.map(({ who, words }) =>
+    '\nThe page of ' + who + ' says:\n' + (words.length ? words.map((line) => '  ' + line).join('\n') : '  (nothing)') + '\n');
+  return journey + ': ' + reason + '\n' + said.join('');
+}
+
+/**
+ * The words of the app: [arb] is its English file, and the answer is t(key, {name: value}), with the placeholders and
+ * the plural filled in. Without values the words stay as they are written.
+ */
+export function wordsFrom(arb) {
+  return (key, values = {}) => {
+    if (typeof arb[key] !== 'string') throw new Error('the app has no words "' + key + '"');
+    const names = Object.entries(values);
+    if (!names.length) return arb[key];
+    const plural = arb[key].replace(/\{(\w+), plural,((?:\s*(?:=\d+|zero|one|two|few|many|other)\{(?:[^{}]|\{\w+\})*\})+)\s*\}/g, (all, name, forms) => {
+      if (!(name in values)) return all;
+      const said = Object.fromEntries([...forms.matchAll(/(=\d+|\w+)\{((?:[^{}]|\{\w+\})*)\}/g)].map((m) => [m[1], m[2]]));
+      const n = Number(values[name]);
+      return said['=' + n] ?? (n === 1 ? said.one : undefined) ?? said.other;
+    });
+    return names.reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), plural);
+  };
+}
+
+/** The first words of [words] that no value changes: "open of" in "open of {total} · due {date}". */
+export function fixedWords(words) {
+  return words.split(/\{\w+\}/).map((s) => s.trim()).find((s) => /\p{L}/u.test(s));
+}
