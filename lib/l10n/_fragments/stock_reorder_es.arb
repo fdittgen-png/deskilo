@@ -3,11 +3,11 @@
   "stockReorderIntro": "Lo que está en su punto de reposición o por debajo, por sede, y qué pedir a quién. Aquí no se pide nada: un borrador espera su confirmación.",
   "stockReorderLowTitle": "Stock bajo",
   "stockReorderLowEmpty": "Nada está en su punto de reposición ni por debajo.",
-  "stockReorderLowRow": "{site} · {onHand} disponibles · punto de reposición {point}",
+  "stockReorderLowRow": "{site} · punto de reposición {point}",
   "stockReorderToOrderTitle": "Qué pedir",
   "stockReorderToOrderEmpty": "No hay nada que pedir.",
   "stockReorderGroupLine": "{item}: {quantity} para {site}",
-  "stockReorderDraftHelp": "Se crea un borrador de pedido: nada se pide, valora ni envía hasta que lo confirme.",
+  "stockReorderDraftHelp": "Se crea un borrador de pedido con los precios, las cantidades y el plazo de su proveedor: nada se pide ni se envía hasta que lo confirme.",
   "stockReorderCreateDraft": "Crear borrador de pedido",
   "stockReorderDraftCreated": "Borrador de pedido {number} creado. No se pidió ni se envió nada.",
   "stockReorderNoSupplierTitle": "Ningún proveedor elegido",
@@ -39,5 +39,12 @@
   "eventStockLow": "{item} está bajo en {site}: {onHand} en existencias, punto de reposición {point}",
   "eventStockLowEnded": "de nuevo por encima del punto",
   "eventStockLowItemFallback": "Un artículo",
-  "eventStockLowSiteFallback": "una sede"
+  "eventStockLowSiteFallback": "una sede",
+  "stockReorderFigures": "{onHand} disponibles · {onOrder} pedidos · {promised} comprometidos",
+  "stockReorderFiguresAllPlaces": "{onHand} disponibles · para todos los lugares: {onOrder} pedidos, {promised} comprometidos",
+  "stockReorderInDrafts": "{drafted} en borradores de pedido",
+  "stockReorderUnread": "{count, plural, =1{1 línea de pedido no se cuenta: su unidad no tiene conversión} other{{count} líneas de pedido no se cuentan: su unidad no tiene conversión}}",
+  "stockReorderOnItsWay": "En camino",
+  "stockReorderWithoutPrice": "{count, plural, =1{1 línea necesita un precio} other{{count} líneas necesitan un precio}}",
+  "stockReorderOpenDraft": "Abrir el borrador de pedido"
 }

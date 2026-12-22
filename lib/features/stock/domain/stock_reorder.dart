@@ -57,7 +57,39 @@ class StockReorderPoint {
   }
 }
 
-/// One item (or variant) at one site at or below its reorder point.
+/// What moves the stock of an item next, in its inventory unit: what sent orders still bring, what draft orders would
+/// order, and what is left to deliver of what customers ordered.
+class StockOutlook {
+  const StockOutlook({
+    required this.onOrder,
+    required this.inDrafts,
+    required this.promised,
+    this.unread = 0,
+    this.allPlaces = false,
+  });
+
+  /// The figures as they stand in a row [r] of the server's answer.
+  factory StockOutlook.fromRow(JsonReader r) => StockOutlook(
+    onOrder: ExactQuantity.parse(r.string('on_order')),
+    inDrafts: ExactQuantity.parse(r.string('in_drafts')),
+    promised: ExactQuantity.parse(r.string('promised')),
+    unread: r.integer('unread'),
+    allPlaces: r.boolOr('all_places', fallback: false),
+  );
+
+  final ExactQuantity onOrder;
+  final ExactQuantity inDrafts;
+  final ExactQuantity promised;
+
+  /// The open order lines in a unit with no factor to the inventory unit: they are in none of the figures.
+  final int unread;
+
+  /// The item has several reorder points: an order names no site, so the figures hold for all places together and the
+  /// proposal does not count them.
+  final bool allPlaces;
+}
+
+/// One item (or variant) at one site at or below its reorder point, on hand or once its orders are counted.
 class StockLowRow {
   const StockLowRow({
     required this.pointId,
@@ -68,6 +100,7 @@ class StockLowRow {
     required this.siteCode,
     required this.onHand,
     required this.reorderPoint,
+    required this.outlook,
     this.variantId,
     this.proposed,
     this.since,
@@ -82,6 +115,7 @@ class StockLowRow {
   final String siteCode;
   final ExactQuantity onHand;
   final ExactQuantity reorderPoint;
+  final StockOutlook outlook;
 
   /// What to order, in the inventory unit; null when the point names neither a quantity nor a target.
   final ExactQuantity? proposed;
@@ -102,6 +136,7 @@ class StockLowRow {
       siteCode: r.stringOr('site_code'),
       onHand: ExactQuantity.parse(r.string('on_hand')),
       reorderPoint: ExactQuantity.parse(r.string('reorder_point')),
+      outlook: StockOutlook.fromRow(r),
       proposed: proposed == null ? null : ExactQuantity.parse(proposed),
       since: r.dateTimeOrNull('since'),
     );
@@ -189,14 +224,46 @@ class ReplenishmentGap {
   }
 }
 
-/// The replenishment list: the groups by supplier, and what has no preferred supplier article.
+/// A low item with nothing left to propose: an order that was sent brings it.
+class ReplenishmentOnItsWay {
+  const ReplenishmentOnItsWay({
+    required this.pointId,
+    required this.itemName,
+    required this.siteCode,
+    required this.unit,
+    required this.onHand,
+    required this.outlook,
+  });
+
+  factory ReplenishmentOnItsWay.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'stock_replenishment_v1');
+    return ReplenishmentOnItsWay(
+      pointId: r.string('point_id'),
+      itemName: r.stringOr('item_name'),
+      siteCode: r.stringOr('site_code'),
+      unit: r.stringOr('unit'),
+      onHand: ExactQuantity.parse(r.string('on_hand')),
+      outlook: StockOutlook.fromRow(r),
+    );
+  }
+
+  final String pointId;
+  final String itemName;
+  final String siteCode;
+  final String unit;
+  final ExactQuantity onHand;
+  final StockOutlook outlook;
+}
+
+/// The replenishment list: the groups by supplier, what has no preferred supplier article, and what is on its way.
 class ReplenishmentList {
-  const ReplenishmentList({required this.groups, required this.noSupplier});
+  const ReplenishmentList({required this.groups, required this.noSupplier, this.onItsWay = const []});
 
   final List<ReplenishmentGroup> groups;
   final List<ReplenishmentGap> noSupplier;
+  final List<ReplenishmentOnItsWay> onItsWay;
 
-  bool get isEmpty => groups.isEmpty && noSupplier.isEmpty;
+  bool get isEmpty => groups.isEmpty && noSupplier.isEmpty && onItsWay.isEmpty;
 
   factory ReplenishmentList.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'stock_replenishment_v1');
@@ -213,12 +280,14 @@ class ReplenishmentList {
           }(),
       ],
       noSupplier: [for (final g in r.requiredList('no_supplier')) ReplenishmentGap.fromJson(g)],
+      onItsWay: [for (final g in r.requiredList('on_its_way')) ReplenishmentOnItsWay.fromJson(g)],
     );
   }
 }
 
-/// The draft purchase order a group became.
-typedef ReplenishmentDraft = ({String? orderId, String? number});
+/// The draft purchase order a group became; [withoutPrice] counts its lines whose article gives no price in the order's
+/// currency, which the person still has to price.
+typedef ReplenishmentDraft = ({String? orderId, String? number, int withoutPrice});
 
 /// The reads and the one command of the reorder screens.
 abstract interface class StockReorder {
@@ -241,8 +310,8 @@ abstract interface class StockReorder {
   /// What to order, by supplier.
   Future<ReplenishmentList> replenishment(String workspaceId, {String? siteId});
 
-  /// A DRAFT purchase order of [lines] from [supplierId]: nothing is ordered, priced or sent. A
-  /// request id answers once.
+  /// A DRAFT purchase order of [lines] from [supplierId], with the prices, quantities and day its
+  /// articles give: nothing is ordered or sent. A request id answers once.
   Future<ReplenishmentDraft> createDraft(
     String workspaceId, {
     required String supplierId,

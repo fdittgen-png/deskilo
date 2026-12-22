@@ -16,7 +16,6 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -27,13 +26,14 @@ import '../../domain/purchase_order.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../screens/money_view_data.dart';
-import 'purchase_bill_category_field.dart';
+import 'purchase_bill_accounting.dart';
 import 'purchase_bill_order_field.dart';
+import 'purchase_bill_start.dart';
+import 'purchase_bill_supplier_field.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_item_fields.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
-import 'purchase_place_field.dart';
 import 'supplier_order_defaults.dart';
 
 /// Captures a supplier bill as a draft and saves it. True once the server
@@ -65,13 +65,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final _tax = TextEditingController();
   final _itemChanged = ValueNotifier<int>(0);
   String? _supplierId;
-  String? _categoryId; // #5282
 
   /// #3307 — the order the bill charges, when one is picked.
   String? _orderId;
   PurchaseItemEntry _item = (itemId: null, quantity: '', unit: '');
-  var _purpose = 'unresolved';
-  PurchasePlace? _place;
+  BillAccounting _booked = (purpose: 'unresolved', place: null, categoryId: null);
   PurchaseCurrencyChoice _money = (currency: null, rate: null);
   DateRead _invoiceDate = (date: null, problem: null);
   DateRead _dueDate = (date: null, problem: null);
@@ -79,6 +77,9 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
 
   /// Bumped when the due date is proposed, so its field shows it.
   int _dueProposed = 0;
+
+  /// Bumped when the accepted quantity is taken, so the item's fields show it.
+  int _itemTaken = 0;
 
   // The entries of the last attempt and the id they were sent under.
   PurchaseBillDraft? _attempted;
@@ -180,13 +181,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       originalDate: _invoiceDate.date,
       dueOn: _dueDate.date,
       taxCents: tax,
-      recognitionKind: _purpose,
-      place: _place,
+      recognitionKind: _booked.purpose,
+      place: _booked.place,
       currency: _money.currency,
       exchangeRate: _money.rate,
       item: item,
       sourceBankLineId: widget.proposal?.lineId,
-      categoryId: _categoryId,
+      categoryId: _booked.categoryId,
     );
   }
 
@@ -202,7 +203,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       quantity: orderQuantityOf(_item.itemId == null ? 1 : _quantity ?? 0),
       unit: _item.unit.trim(),
       netCents: lineNetCents(grossCents: gross, taxCents: tax),
-      advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(_purpose)),
+      advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(_booked.purpose)),
     );
   }
 
@@ -239,17 +240,40 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     if (ok && mounted) navigator.pop(true);
   }
 
+  /// Puts [amounts] into the bill's amount and its tax.
+  void _putAmounts(BillAmounts amounts) {
+    _gross.text = centsToMajor(amounts.grossCents);
+    _tax.text = centsToMajor(amounts.taxCents);
+  }
+
   /// #3307 — takes the picked order's supplier and amounts; the bill's own
   /// figures stay editable, as the supplier wrote them.
   void _takeOrder(PurchaseOrder? order) {
     _orderId = order?.id;
     if (order == null) return;
-    _gross.text = centsToMajor(order.totalCents);
-    _tax.text = centsToMajor(order.vatCents);
+    _gross.clear();
+    _tax.clear();
+    unawaited(_startAmounts(order));
     if (_description.text.trim().isEmpty) {
       _description.text = context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order));
     }
     _pickSupplier(order.supplierId);
+  }
+
+  /// Starts the bill at what [order] has left to charge, unless an amount was typed meanwhile.
+  Future<void> _startAmounts(PurchaseOrder order) async {
+    final start = await readBillStart(ref, widget.workspaceId, order);
+    if (start != null && mounted && _orderId == order.id && _gross.text.isEmpty) _putAmounts(start);
+  }
+
+  /// Charges the accepted quantity of the order line of [c] in place of the one typed, at the ordered price.
+  void _takeAccepted(LineComparison c) {
+    setState(() {
+      _item = (itemId: c.line.serviceId, quantity: c.available.text, unit: c.line.unit);
+      _itemTaken++;
+    });
+    _putAmounts(billAmountsOf(c.line, c.available));
+    _itemChanged.value++;
   }
 
   void _pickSupplier(String? id) {
@@ -277,23 +301,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   /// The same entries: what the server would be sent is the same.
   static bool _same(PurchaseBillDraft a, PurchaseBillDraft b) => jsonEncode(a.toPayload()) == jsonEncode(b.toPayload());
 
-  // An order picked below sets the supplier: rebuilt with it.
-  Widget _supplierField(AppLocalizations l10n, List<Supplier> suppliers) =>
-    KeyedSubtree(
-      key: ValueKey('purchase-supplier-of-${_supplierId ?? ''}'),
-      // #4065 — as wide as its section; a long name is cut, not the field.
-      child: AppDropdownField<String?>(
-        key: const ValueKey('purchase-supplier'),
-        value: _supplierId,
-        label: l10n.purchaseBillOptional(l10n.purchasesSupplier),
-        items: [
-          (null, l10n.purchasesNoSupplier),
-          for (final s in suppliers) (s.id, '${s.number} · ${s.name}'),
-        ],
-        onChanged: _pickSupplier,
-      ),
-    );
-
   /// #4065 — what is in error, at the top: each field named, a link to it.
   List<Widget> _summary(AppLocalizations l10n) {
     if (!_invalid) return const [];
@@ -318,33 +325,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       ),
     ];
   }
-
-  /// #4065 — what the bill is for and where its cost belongs.
-  Widget _accounting(AppLocalizations l10n) => _section(l10n.purchaseBillSectionAccounting, [
-    // #2576 — what it is for, in plain words; no tax class or
-    // useful life is asked of whoever submits.
-    AppDropdownField<String>(
-      key: const ValueKey('purchase-purpose'),
-      value: _purpose,
-      label: l10n.purchasesPurpose,
-      items: [for (final p in PurchasePurpose.values) (p.wire, purchasePurposeLabel(l10n, p))],
-      onChanged: (v) => _purpose = v ?? _purpose,
-    ),
-    // #2573 — where its cost belongs.
-    PurchasePlaceField(
-      fieldKey: 'purchase-place',
-      workspaceId: widget.workspaceId,
-      value: _place,
-      onChanged: (p) => _place = p,
-    ),
-    // #5282 -- the expense category, proposed from the supplier's last bill.
-    PurchaseBillCategoryField(
-      workspaceId: widget.workspaceId,
-      supplierId: _supplierId,
-      // recorder-key-exempt: a data callback; the dropdown is keyed.
-      onChanged: (c) => _categoryId = c,
-    ),
-  ]);
 
   /// #4065 — one heading of the form and its fields, the kit's gap between.
   Widget _section(String title, List<Widget> fields) => FormSection(
@@ -379,7 +359,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           children: [
             ..._summary(l10n),
             _section(l10n.purchaseBillSectionSupplier, [
-              _supplierField(l10n, suppliers),
+              PurchaseBillSupplierField(
+                key: ValueKey('purchase-supplier-of-${_supplierId ?? ''}'), // an order picked below sets it: rebuilt with it
+                suppliers: suppliers,
+                supplierId: _supplierId,
+                // recorder-key-exempt: a data callback; the dropdown is keyed.
+                onChanged: _pickSupplier,
+              ),
               AppTextField(
                 key: const ValueKey('purchase-reference'),
                 controller: _reference,
@@ -412,6 +398,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                     orderId: order,
                     currency: _currency,
                     proposed: _proposedLine(),
+                    onTakeAccepted: _takeAccepted,
                   ),
                 ),
             ]),
@@ -459,7 +446,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                   ),
               ),
             ]),
-            _accounting(l10n),
+            PurchaseBillAccounting(
+              workspaceId: widget.workspaceId,
+              supplierId: _supplierId,
+              initial: _booked,
+              // recorder-key-exempt: a data callback; the fields are keyed.
+              onChanged: (c) => _booked = c,
+            ),
             _section(l10n.purchaseBillSectionDescription, [
               AppTextField(
                 key: const ValueKey('purchase-description'),
@@ -469,7 +462,9 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               ),
               // #3294 — the item the line bought, with the purchase figures on.
               PurchaseItemFields(
+                key: ValueKey('purchase-item-fields-$_itemTaken'),
                 workspaceId: widget.workspaceId,
+                initial: _item,
                 // recorder-key-exempt: a data callback; the fields are keyed.
                 onChanged: (entry) {
                   _item = entry;

@@ -91,6 +91,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   StandaloneInvoiceCommands? invoicing;
   final Set<String> _delivered = {};
 
+  /// Whether an invoice takes its order's goods out of the stock itself (deliveries are switched off); unset, never.
+  bool Function()? goodsLeaveWithInvoice;
+
+  /// Whether no goods of [o] are left to deliver: all were delivered, or they left with its invoice.
+  bool _settled(DemoOrderRow o) =>
+      _delivered.contains(o.id) || (o.invoice != null && (goodsLeaveWithInvoice?.call() ?? false));
+
+  /// The orders of [workspaceId] whose goods may still be owed: confirmed or invoiced, not a return, not settled.
+  Iterable<DemoOrderRow> owing(String workspaceId) => _of(workspaceId).where(
+    (o) =>
+        const {OrderStatus.confirmed, OrderStatus.invoiced}.contains(o.status) &&
+        o.kind.type != OrderType.returnOrder &&
+        !_settled(o),
+  );
+
   /// Marks the goods of [orderId] as all delivered.
   void markDelivered(String orderId) {
     _delivered.add(orderId);
@@ -220,7 +235,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o,
     currency: currency,
-    delivered: _delivered.contains(o.id),
+    delivered: _settled(o),
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it

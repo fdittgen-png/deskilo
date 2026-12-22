@@ -47372,6 +47372,10 @@
   "@purchaseMatchSkipUnit": {
     "description": "#4964 bill line comparison"
   },
+  "purchaseMatchTakeAccepted": "Take the accepted quantity",
+  "@purchaseMatchTakeAccepted": {
+    "description": "Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead"
+  },
   "purchaseMatchTitle": "Compared with the order",
   "@purchaseMatchTitle": {
     "description": "#4964 bill line comparison"
@@ -64800,9 +64804,39 @@
       }
     }
   },
-  "stockReorderDraftHelp": "A draft order is made: nothing is ordered, priced or sent until you confirm it.",
+  "stockReorderDraftHelp": "A draft order is made with your supplier's prices, quantities and lead time: nothing is ordered or sent until you confirm it.",
   "@stockReorderDraftHelp": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderFigures": "{onHand} on hand · {onOrder} on order · {promised} promised",
+  "@stockReorderFigures": {
+    "description": "Reorder page: what is on hand with its unit, what sent orders bring and what customers were promised, in the same unit",
+    "placeholders": {
+      "onHand": {
+        "type": "String"
+      },
+      "onOrder": {
+        "type": "String"
+      },
+      "promised": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReorderFiguresAllPlaces": "{onHand} on hand · for all places: {onOrder} on order, {promised} promised",
+  "@stockReorderFiguresAllPlaces": {
+    "description": "Reorder page: as the three figures, for an item with a reorder point at several sites; the orders are those of the whole business",
+    "placeholders": {
+      "onHand": {
+        "type": "String"
+      },
+      "onOrder": {
+        "type": "String"
+      },
+      "promised": {
+        "type": "String"
+      }
+    }
   },
   "stockReorderGapRow": "{site} · {quantity} proposed",
   "@stockReorderGapRow": {
@@ -64831,6 +64865,15 @@
       }
     }
   },
+  "stockReorderInDrafts": "{drafted} in draft orders",
+  "@stockReorderInDrafts": {
+    "description": "Reorder page: a quantity with its unit that stands in draft purchase orders",
+    "placeholders": {
+      "drafted": {
+        "type": "String"
+      }
+    }
+  },
   "stockReorderIntro": "What is at or below its reorder point, per site, and what to order from whom. Nothing is ordered here: a draft order waits for your confirmation.",
   "@stockReorderIntro": {
     "description": "#4294 reorder: a label or a message"
@@ -64839,14 +64882,11 @@
   "@stockReorderLowEmpty": {
     "description": "#4294 reorder: a label or a message"
   },
-  "stockReorderLowRow": "{site} · {onHand} on hand · reorder point {point}",
+  "stockReorderLowRow": "{site} · reorder point {point}",
   "@stockReorderLowRow": {
     "description": "#4294 reorder: a label or a message",
     "placeholders": {
       "site": {
-        "type": "String"
-      },
-      "onHand": {
         "type": "String"
       },
       "point": {
@@ -64865,6 +64905,14 @@
   "stockReorderNoSupplierTitle": "No supplier chosen",
   "@stockReorderNoSupplierTitle": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderOnItsWay": "On its way",
+  "@stockReorderOnItsWay": {
+    "description": "Reorder page: in place of the order button, a sent order already brings the item"
+  },
+  "stockReorderOpenDraft": "Open the draft order",
+  "@stockReorderOpenDraft": {
+    "description": "Reorder page: button that opens the draft purchase order just made"
   },
   "stockReorderPointActive": "In use",
   "@stockReorderPointActive": {
@@ -64967,6 +65015,24 @@
   "stockReorderToOrderTitle": "What to order",
   "@stockReorderToOrderTitle": {
     "description": "#4294 reorder: a label or a message"
+  },
+  "stockReorderUnread": "{count, plural, =1{1 order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}",
+  "@stockReorderUnread": {
+    "description": "Reorder page: how many open order lines could not be converted to the item unit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockReorderWithoutPrice": "{count, plural, =1{1 line needs a price} other{{count} lines need a price}}",
+  "@stockReorderWithoutPrice": {
+    "description": "Reorder page: lines of the draft order just made that have no price yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "stockRequiredArticle": "Enter the supplier's article reference.",
   "@stockRequiredArticle": {

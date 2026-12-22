@@ -3,11 +3,11 @@
   "stockReorderIntro": "Was auf oder unter seinem Meldebestand liegt, je Standort, und was bei wem zu bestellen ist. Hier wird nichts bestellt: Ein Entwurf wartet auf Ihre Bestätigung.",
   "stockReorderLowTitle": "Niedriger Bestand",
   "stockReorderLowEmpty": "Nichts liegt auf oder unter dem Meldebestand.",
-  "stockReorderLowRow": "{site} · {onHand} vorrätig · Meldebestand {point}",
+  "stockReorderLowRow": "{site} · Meldebestand {point}",
   "stockReorderToOrderTitle": "Was zu bestellen ist",
   "stockReorderToOrderEmpty": "Es gibt nichts zu bestellen.",
   "stockReorderGroupLine": "{item}: {quantity} für {site}",
-  "stockReorderDraftHelp": "Es wird ein Bestellentwurf erstellt: Nichts wird bestellt, bepreist oder gesendet, bis Sie ihn bestätigen.",
+  "stockReorderDraftHelp": "Es wird ein Bestellentwurf mit den Preisen, Mengen und der Lieferzeit Ihres Lieferanten erstellt: Nichts wird bestellt oder gesendet, bis Sie ihn bestätigen.",
   "stockReorderCreateDraft": "Bestellentwurf erstellen",
   "stockReorderDraftCreated": "Bestellentwurf {number} erstellt. Nichts wurde bestellt oder gesendet.",
   "stockReorderNoSupplierTitle": "Kein Lieferant gewählt",
@@ -39,5 +39,12 @@
   "eventStockLow": "{item} ist knapp bei {site}: {onHand} vorrätig, Meldebestand {point}",
   "eventStockLowEnded": "wieder über dem Meldebestand",
   "eventStockLowItemFallback": "Ein Artikel",
-  "eventStockLowSiteFallback": "einem Standort"
+  "eventStockLowSiteFallback": "einem Standort",
+  "stockReorderFigures": "{onHand} vorrätig · {onOrder} bestellt · {promised} zugesagt",
+  "stockReorderFiguresAllPlaces": "{onHand} vorrätig · für alle Orte: {onOrder} bestellt, {promised} zugesagt",
+  "stockReorderInDrafts": "{drafted} in Bestellentwürfen",
+  "stockReorderUnread": "{count, plural, =1{1 Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung} other{{count} Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung}}",
+  "stockReorderOnItsWay": "Unterwegs",
+  "stockReorderWithoutPrice": "{count, plural, =1{1 Zeile braucht einen Preis} other{{count} Zeilen brauchen einen Preis}}",
+  "stockReorderOpenDraft": "Bestellentwurf öffnen"
 }

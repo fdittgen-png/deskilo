@@ -3,11 +3,11 @@
   "stockReorderIntro": "Ciò che è al suo punto di riordino o sotto, per sede, e cosa ordinare a chi. Qui non si ordina nulla: una bozza attende la Sua conferma.",
   "stockReorderLowTitle": "Scorta bassa",
   "stockReorderLowEmpty": "Nulla è al punto di riordino o sotto.",
-  "stockReorderLowRow": "{site} · {onHand} disponibili · punto di riordino {point}",
+  "stockReorderLowRow": "{site} · punto di riordino {point}",
   "stockReorderToOrderTitle": "Cosa ordinare",
   "stockReorderToOrderEmpty": "Non c’è nulla da ordinare.",
   "stockReorderGroupLine": "{item}: {quantity} per {site}",
-  "stockReorderDraftHelp": "Viene creata una bozza d’ordine: nulla viene ordinato, valorizzato o inviato finché non la conferma.",
+  "stockReorderDraftHelp": "Viene creata una bozza d'ordine con i prezzi, le quantità e i tempi di consegna del fornitore: nulla viene ordinato o inviato finché non la conferma.",
   "stockReorderCreateDraft": "Crea bozza d’ordine",
   "stockReorderDraftCreated": "Bozza d’ordine {number} creata. Nulla è stato ordinato o inviato.",
   "stockReorderNoSupplierTitle": "Nessun fornitore scelto",
@@ -39,5 +39,12 @@
   "eventStockLow": "{item} è basso in {site}: {onHand} disponibili, punto di riordino {point}",
   "eventStockLowEnded": "di nuovo sopra il punto",
   "eventStockLowItemFallback": "Un articolo",
-  "eventStockLowSiteFallback": "una sede"
+  "eventStockLowSiteFallback": "una sede",
+  "stockReorderFigures": "{onHand} disponibili · {onOrder} in ordine · {promised} promessi",
+  "stockReorderFiguresAllPlaces": "{onHand} disponibili · per tutti i luoghi: {onOrder} in ordine, {promised} promessi",
+  "stockReorderInDrafts": "{drafted} in bozze d'ordine",
+  "stockReorderUnread": "{count, plural, =1{1 riga d'ordine non è contata: la sua unità non ha conversione} other{{count} righe d'ordine non sono contate: la loro unità non ha conversione}}",
+  "stockReorderOnItsWay": "In arrivo",
+  "stockReorderWithoutPrice": "{count, plural, =1{1 riga ha bisogno di un prezzo} other{{count} righe hanno bisogno di un prezzo}}",
+  "stockReorderOpenDraft": "Apri la bozza d'ordine"
 }

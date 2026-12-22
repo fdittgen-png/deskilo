@@ -20,21 +20,29 @@ import 'line_unit_picker.dart';
 typedef PurchaseItemEntry = ({String? itemId, String quantity, String unit});
 
 class PurchaseItemFields extends ConsumerStatefulWidget {
-  const PurchaseItemFields({super.key, required this.workspaceId, required this.onChanged});
+  const PurchaseItemFields({
+    super.key,
+    required this.workspaceId,
+    required this.onChanged,
+    this.initial = (itemId: null, quantity: '', unit: ''),
+  });
 
   /// The business whose units the line picks from (#4471).
   final String workspaceId;
 
   final ValueChanged<PurchaseItemEntry> onChanged;
 
+  /// What the fields hold when they are first shown.
+  final PurchaseItemEntry initial;
+
   @override
   ConsumerState<PurchaseItemFields> createState() => _PurchaseItemFieldsState();
 }
 
 class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
-  final _quantity = TextEditingController();
-  String _unit = '';
-  String? _itemId;
+  late final _quantity = TextEditingController(text: widget.initial.quantity);
+  late String _unit = widget.initial.unit;
+  late String? _itemId = widget.initial.itemId;
 
   @override
   void dispose() {

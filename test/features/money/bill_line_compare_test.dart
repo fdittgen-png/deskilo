@@ -7,14 +7,22 @@
 // against the same 6 the second is stopped when the first is approved. A further delivery, a return and a supplier
 // credit reconcile. A bill to no order, in another currency, an advance, freight and a unit with no conversion are
 // not compared, each with its reason; only whoever captures or decides purchases sees the comparison.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/features/money/application/purchase_bill_match.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_line_match_section.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -187,6 +195,103 @@ void main() {
     });
   });
 
+  group('what a new bill starts at', () {
+    test('nothing accepted: the order total, which the dialog takes', () async {
+      final f = await _tenAtFive();
+      expect(billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!), isNull);
+    });
+
+    test('the accepted goods, less what approved bills charged; nothing once all of it is billed', () async {
+      final f = await _tenAtFive();
+      Future<BillAmounts?> start() async => billStartOf((await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!);
+      await deliver(f, '6');
+      expect(await start(), (grossCents: 3000, taxCents: 0));
+      await _bill(f, 'waiting', 2, 1000);
+      expect(await start(), (grossCents: 3000, taxCents: 0), reason: 'a bill awaiting approval has charged nothing yet');
+      await _bill(f, 'b4', 4, 2000, state: PurchaseState.approved);
+      expect(await start(), (grossCents: 1000, taxCents: 0));
+      await _bill(f, 'b2', 2, 1000, state: PurchaseState.approved);
+      expect(await start(), (grossCents: 0, taxCents: 0));
+    });
+
+    test('an approved bill that names no item lowers it too', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await billOrder(f, 'plain', quantity: 1, netCents: 1200, state: PurchaseState.approved,
+          line: (kind: PurchaseKind.bill, item: null, unit: ''));
+      final of = (await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id))!;
+      expect(billStartOf(of), (grossCents: 1800, taxCents: 0));
+    });
+  });
+
+  testWidgets('8 ordered at EUR 25, 6 accepted: a bill against the order starts at EUR 150, and one entered for 8 takes '
+      'the accepted 6', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final f = await sentDemoOrder(8, unit: 'pcs', unitPriceCents: 2500);
+    await deliver(f, '6');
+    final order = await theOrder(f);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          purchaseOrderRepositoryProvider.overrideWithValue(f.orders),
+          purchaseRepositoryProvider.overrideWithValue(f.bills),
+          enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey, purchaseAnalyticsKey}),
+          servicesProvider.overrideWith((ref) async => const [
+            ServiceItem(id: 'demo-item-beans', workspaceId: 'ws-1', name: 'Goods', priceCents: 0, active: true),
+          ]),
+          suppliersProvider.overrideWith((ref, ws) async => [Supplier(id: f.supplierId, number: '401', name: 'Alpha')]),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                key: const ValueKey('open'),
+                onPressed: () => unawaited(showPurchaseBillDialog(context, 'ws-1')),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    Finder field(String key) => find.byKey(ValueKey(key));
+    String typed(String key) =>
+        tester.widget<EditableText>(find.descendant(of: field(key), matching: find.byType(EditableText))).controller.text;
+    await tester.tap(field('open'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(field('purchase-order-link'));
+    await tester.tap(field('purchase-order-link'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining(order.reference).last);
+    await tester.pumpAndSettle();
+    expect(typed('purchase-gross'), '150');
+
+    // the paper says 8: the comparison offers the 6 that were accepted
+    await tester.ensureVisible(field('purchase-item'));
+    await tester.tap(field('purchase-item'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Goods').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(field('purchase-quantity'), '6');
+    await tester.pumpAndSettle();
+    expect(field('purchase-match-take-1'), findsNothing, reason: 'the bill charges what was accepted');
+    await tester.enterText(field('purchase-quantity'), '8');
+    await tester.enterText(field('purchase-gross'), '200');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(field('purchase-match-take-1'));
+    await tester.tap(field('purchase-match-take-1'));
+    await tester.pumpAndSettle();
+    expect(typed('purchase-quantity'), '6');
+    expect(typed('purchase-gross'), '150');
+    expect(field('purchase-match-take-1'), findsNothing);
+    expect(field('purchase-match-ok'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('only whoever captures or decides purchases sees the comparison, at entry and at approval', (tester) async {
     final f = await _tenAtFive();
     await deliver(f, '6');
@@ -214,6 +319,7 @@ void main() {
     await pump(const PurchaseLineMatchSection(workspaceId: 'ws-1', bill: b8, canCapture: false, canDecide: true));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('purchase-match-unmatched-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-match-take-1')), findsNothing, reason: 'a saved bill stands as on paper');
     expect(find.byKey(const ValueKey('purchase-match-exposure')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-match-order')), findsOneWidget);
     expect(orders.reads, greaterThan(0));

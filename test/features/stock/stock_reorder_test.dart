@@ -26,7 +26,19 @@ import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
 
+ExactQuantity _q(String text) => ExactQuantity.parse(text);
+
+/// The figures of an item with nothing on its way and nothing promised, unless named.
+StockOutlook _outlook({String onOrder = '0', String inDrafts = '0', String promised = '0', int unread = 0, bool allPlaces = false}) =>
+    StockOutlook(onOrder: _q(onOrder), inDrafts: _q(inDrafts), promised: _q(promised), unread: unread, allPlaces: allPlaces);
+
 class _Reorder implements StockReorder {
+  /// The figures of the beans, and how many lines of a draft find no price.
+  StockOutlook beans = _outlook();
+  int withoutPrice = 0;
+
+  /// The beans are on their way: nothing is left to order of them.
+  bool beansCovered = false;
   final saved = <({Map<String, Object?> point, String? id, int? rev, String request})>[];
   StockConfigFailure? failSave;
   final points_ = <StockReorderPoint>[
@@ -70,10 +82,12 @@ class _Reorder implements StockReorder {
       StockLowRow(
         pointId: 'p-beans', itemId: 'i-beans', itemName: 'Coffee beans', unit: 'kg', siteId: 's-main', siteCode: 'MAIN',
         onHand: ExactQuantity.parse('12.5'), reorderPoint: ExactQuantity.parse('20'), proposed: ExactQuantity.parse('25'),
+        outlook: beans,
       ),
       StockLowRow(
         pointId: 'p-syrup', itemId: 'i-syrup', itemName: 'Syrup', unit: 'l', siteId: 's-main', siteCode: 'MAIN',
         onHand: ExactQuantity.parse('1'), reorderPoint: ExactQuantity.parse('5'), proposed: ExactQuantity.parse('19'),
+        outlook: _outlook(),
       ),
     ];
   }
@@ -82,8 +96,12 @@ class _Reorder implements StockReorder {
   Future<ReplenishmentList> replenishment(String workspaceId, {String? siteId}) async {
     if (failReads) throw StateError('unreachable');
     return ReplenishmentList(
+      onItsWay: [
+        if (beansCovered)
+          ReplenishmentOnItsWay(pointId: 'p-beans', itemName: 'Coffee beans', siteCode: 'MAIN', unit: 'kg', onHand: _q('4'), outlook: beans),
+      ],
       groups: [
-        ReplenishmentGroup(
+        if (!beansCovered) ReplenishmentGroup(
           supplierId: 'sup-1',
           supplierName: 'Café Import',
           lines: [
@@ -111,7 +129,7 @@ class _Reorder implements StockReorder {
   }) async {
     if (failDraft case final StockConfigFailure e) throw e;
     drafts.add((supplier: supplierId, items: [for (final l in lines) l.itemId], request: requestId));
-    return (orderId: 'o-1', number: 'DRAFT-7');
+    return (orderId: 'o-1', number: 'DRAFT-7', withoutPrice: withoutPrice);
   }
 }
 
@@ -182,9 +200,58 @@ void main() {
         final beans = tester.widget<ListTile>(find.byKey(const ValueKey('stock-low-p-beans')));
         expect(
           (beans.subtitle! as Text).data,
-          _en.stockReorderLowRow('MAIN', _en.stockQuantityWithUnit('12.5', 'kg'), _en.stockQuantityWithUnit('20', 'kg')),
+          '${_en.stockReorderLowRow('MAIN', _en.stockQuantityWithUnit('20', 'kg'))}\n'
+          '${_en.stockReorderFigures(_en.stockQuantityWithUnit('12.5', 'kg'), '0', '0')}',
         );
         expect(find.byKey(const ValueKey('stock-low-p-syrup')), findsOneWidget);
+      });
+
+      testWidgets('a low item says what is on order, promised, in drafts and not counted; for all places when it has several points',
+          (tester) async {
+        final reorder = _Reorder()..beans = _outlook(onOrder: '16', promised: '3', inDrafts: '5', unread: 2);
+        await _open(tester, reorder, size);
+        String said() => (tester.widget<ListTile>(find.byKey(const ValueKey('stock-low-p-beans'))).subtitle! as Text).data!;
+        final held = _en.stockQuantityWithUnit('12.5', 'kg');
+        expect(said().split('\n').skip(1), [
+          _en.stockReorderFigures(held, '16', '3'),
+          _en.stockReorderInDrafts(_en.stockQuantityWithUnit('5', 'kg')),
+          _en.stockReorderUnread(2),
+        ]);
+        reorder.beans = _outlook(onOrder: '16', promised: '3', allPlaces: true);
+        await tester.tap(find.byKey(const ValueKey('stock-reorder-reload')));
+        await _settle(tester);
+        expect(said().split('\n').last, _en.stockReorderFiguresAllPlaces(held, '16', '3'));
+      });
+
+      testWidgets('what an order already brings says "On its way" in place of the button', (tester) async {
+        await _open(tester, _Reorder()..beansCovered = true..beans = _outlook(onOrder: '16'), size);
+        final row = find.byKey(const ValueKey('stock-on-its-way-p-beans'));
+        await _reveal(tester, row);
+        expect(find.descendant(of: row, matching: find.text(_en.stockReorderOnItsWay)), findsOneWidget);
+        expect(find.descendant(of: row, matching: find.textContaining(_en.stockReorderFigures(_en.stockQuantityWithUnit('4', 'kg'), '16', '0'))), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-order-draft-sup-1')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a draft whose lines found no price says how many and links to it; a priced one says nothing', (tester) async {
+        final reorder = _Reorder()..withoutPrice = 2;
+        await _open(tester, reorder, size);
+        final (button, note, link) = (
+          find.byKey(const ValueKey('stock-order-draft-sup-1')),
+          find.byKey(const ValueKey('stock-order-unpriced-sup-1')),
+          find.byKey(const ValueKey('stock-order-open-draft-sup-1')),
+        );
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await _settle(tester);
+        expect(tester.widget<Text>(note).data, _en.stockReorderWithoutPrice(2));
+        expect(link, findsOneWidget);
+        reorder.withoutPrice = 0;
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await _settle(tester);
+        expect(note, findsNothing);
+        expect(link, findsNothing);
       });
 
       testWidgets('what to order is grouped by supplier, in the purchase unit, and the item with no supplier chosen is told',

@@ -10,8 +10,12 @@
 // for twenty aprons, accepted last week, became the order confirmed that day.
 // #4623 SO5 -- the Demo delivers from orders too: the telephone order's six
 // mugs leave the store on the Thursday of its week (seedDemoOrderDelivery).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+
+import '../../features/money/domain/goods_delivery.dart';
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
+import 'data/demo_stock_outlook.dart' show DemoPromisedLine;
 import 'data/fake_customer_orders.dart';
 import 'data/money/demo_goods_delivery.dart';
 import 'data/quotes/demo_quotes_domain.dart' show StandaloneLine;
@@ -34,6 +38,8 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
         ..quoteInvoiced = quotes.convertedByOrder
+        // with deliveries switched off, an invoice takes the goods out itself
+        ..goodsLeaveWithInvoice = (() => !money.standaloneInvoiceCommands.goodsOnDelivery())
         // a customer met once is made, edited and let go among the space's own customers
         ..oneTimeCustomers = fixture.stores.at(key).billingCustomers
         // a new order takes its customer's usual method, as the space's customers keep it
@@ -53,6 +59,31 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       return orders
         ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
     });
+
+/// The goods [key]'s space still owes its customers: what is left to deliver of each goods line of its confirmed and
+/// invoiced orders, returns aside. With deliveries switched off the invoice took the goods out, so it leaves none.
+Future<List<DemoPromisedLine>> demoPromisedGoods(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  DemoMoney money,
+  DemoInvoiceGoods goods,
+) async {
+  final orders = demoCustomerOrders(fixture, key);
+  final port = demoGoodsDeliveryOf(money, () => goods, money.clock);
+  final owed = <DemoPromisedLine>[];
+  for (final o in orders.owing(key.id)) {
+    final entered = orders.linesInForce(key.id, o.id);
+    final made = await port.deliveries(key.id, GoodsDeliverySource.order, o.id);
+    for (final open in deliverableLines(goodsLinesOfQuote(entered), made)) {
+      final line = entered.firstWhere((l) => l.lineId == open.lineId);
+      final left = open.left - (o.invoice == null ? ExactQuantity.zero : port.deliveredOf(o.invoice!.id, open.lineId));
+      if (line.itemId case final item? when !left.isZero && !left.isNegative) {
+        owed.add((itemId: item, unit: line.unitCode, left: left));
+      }
+    }
+  }
+  return owed;
+}
 
 /// The Monday of [now]'s week, the day the telephone order came in.
 DateTime _mondayOf(DateTime now) {
