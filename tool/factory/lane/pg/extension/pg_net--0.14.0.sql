@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
 create schema net;
 create domain net.http_method as text check (value ilike 'get' or value ilike 'post' or value ilike 'delete');
 create table net.http_request_queue (id bigserial, method net.http_method not null, url text not null, headers jsonb, body bytea, timeout_milliseconds int not null);

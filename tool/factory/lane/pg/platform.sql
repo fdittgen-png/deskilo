@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
 -- What the hosted platform provides before the first migration: roles, schemas, and the tables the migrations and tests use.
 create role anon nologin noinherit; create role authenticated nologin noinherit; create role service_role nologin noinherit bypassrls;
 create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator; grant anon, authenticated, service_role to postgres;
