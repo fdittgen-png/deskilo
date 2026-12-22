@@ -677,4 +677,4 @@ revoke execute on function public.admin_create_reservation_for(uuid, uuid, uuid,
 revoke execute on function public.assert_seat_not_blocked(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 revoke execute on function public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1272);
+select public.set_deskilo_schema_version(1273);
