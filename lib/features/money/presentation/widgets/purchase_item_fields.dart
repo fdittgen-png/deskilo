@@ -2,7 +2,7 @@
 //
 // #3294 — what a bill line bought: a catalogue item of the space, how many
 // of it and in what unit. Offered while the purchase figures are on; the
-// bill dialog reads the choice through [onChanged].
+// bill dialog reads the choice from the entry they share.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,38 +23,41 @@ class PurchaseItemFields extends ConsumerStatefulWidget {
   const PurchaseItemFields({
     super.key,
     required this.workspaceId,
-    required this.onChanged,
-    this.initial = (itemId: null, quantity: '', unit: ''),
+    required this.entry,
   });
 
   /// The business whose units the line picks from (#4471).
   final String workspaceId;
 
-  final ValueChanged<PurchaseItemEntry> onChanged;
-
-  /// What the fields hold when they are first shown.
-  final PurchaseItemEntry initial;
+  /// What the fields show and write; the bill dialog writes it too, when the accepted quantity is taken.
+  final ValueNotifier<PurchaseItemEntry> entry;
 
   @override
   ConsumerState<PurchaseItemFields> createState() => _PurchaseItemFieldsState();
 }
 
 class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
-  late final _quantity = TextEditingController(text: widget.initial.quantity);
-  late String _unit = widget.initial.unit;
-  late String? _itemId = widget.initial.itemId;
+  late final _quantity = TextEditingController(text: widget.entry.value.quantity);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.entry.addListener(_show);
+  }
 
   @override
   void dispose() {
+    widget.entry.removeListener(_show);
     _quantity.dispose();
     super.dispose();
   }
 
-  void _report() => widget.onChanged((
-    itemId: _itemId,
-    quantity: _quantity.text,
-    unit: _unit,
-  ));
+  /// Shows the entry as it now stands. A quantity typed here is in its field already: its cursor stays where it is.
+  void _show() {
+    final entry = widget.entry.value;
+    if (_quantity.text != entry.quantity) _quantity.text = entry.quantity;
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +68,7 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
     );
     if (!on) return const SizedBox.shrink();
     final l10n = context.l10n;
+    final (:itemId, :quantity, :unit) = widget.entry.value;
     final itemsRead = ref.watch(servicesProvider);
     // #3680 — the choices are offered only from a list that was read.
     final standIn = ReadsAnswer.of([itemsRead]).standIn(
@@ -80,14 +84,11 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
         AppDropdownField<String?>(
           key: const ValueKey('purchase-item'),
           label: l10n.purchasesItem,
-          value: _itemId,
+          value: itemId,
           items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
-          onChanged: (v) {
-            setState(() => _itemId = v);
-            _report();
-          },
+          onChanged: (v) => widget.entry.value = (itemId: v, quantity: quantity, unit: unit),
         ),
-        if (_itemId != null) ...[
+        if (itemId != null) ...[
           AppTextField(
             key: const ValueKey('purchase-quantity'),
             // #4065 — the bill form's summary moves the focus here.
@@ -95,18 +96,15 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
             controller: _quantity,
             label: l10n.purchasesQuantity,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: (_) => _report(),
+            onChanged: (text) => widget.entry.value = (itemId: itemId, quantity: text, unit: unit),
           ),
           // #4471 — the unit is one of the business's units of measure, never typed.
           LineUnitPicker(use: LineUnitUse.buy, 
             key: const ValueKey('purchase-unit'),
             workspaceId: widget.workspaceId,
-            value: _unit,
+            value: unit,
             label: l10n.purchasesUnit,
-            onChanged: (code) {
-              setState(() => _unit = code);
-              _report();
-            },
+            onChanged: (code) => widget.entry.value = (itemId: itemId, quantity: quantity, unit: code),
           ),
         ],
       ],

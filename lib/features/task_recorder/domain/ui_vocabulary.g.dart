@@ -7823,7 +7823,6 @@ const List<String> uiKeyPatterns = [
   'purchase-claim-release-{}',
   'purchase-claim-{}',
   'purchase-due-proposed-{}',
-  'purchase-item-fields-{}',
   'purchase-line-{}',
   'purchase-link-inbox-{}',
   'purchase-match-bill-{}',

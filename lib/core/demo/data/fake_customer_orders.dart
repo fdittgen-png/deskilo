@@ -25,8 +25,11 @@ import 'quotes/demo_quotes_domain.dart' show LinePriceReader, StandaloneDraft, S
 export 'fake_customer_order_rows.dart' show DemoOrderKind;
 export 'fake_customer_order_seams.dart';
 
+/// The lines of one order, as entered.
+typedef DemoOrderedLines = List<StandaloneLine>;
+
 /// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
-typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
+typedef DemoOrderLines = DemoOrderedLines Function(String workspaceId, String orderId);
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
   FakeCustomerOrderRepository({

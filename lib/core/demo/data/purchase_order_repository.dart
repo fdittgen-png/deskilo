@@ -25,7 +25,7 @@ import '../demo_table.dart';
 typedef DemoOpenOrderLine = ({String itemId, String unit, ExactQuantity left, bool draft});
 
 /// A line of what is low, as a draft order takes it from the supplier's article.
-typedef DemoReplenishedLine = ({String itemId, String description, String unit, double quantity, int unitPriceCents});
+typedef DemoReplenishedLine = ({String itemId, String description, String unit, ExactQuantity quantity, int unitPriceCents});
 
 class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   FakePurchaseOrderRepository({
@@ -91,7 +91,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
             PurchaseOrderLineDraft(
               serviceId: l.itemId,
               description: l.description,
-              quantity: l.quantity,
+              quantity: double.parse(l.quantity.text),
               unit: l.unit,
               unitPriceCents: l.unitPriceCents,
             ),

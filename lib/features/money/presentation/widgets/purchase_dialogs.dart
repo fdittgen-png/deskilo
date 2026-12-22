@@ -63,12 +63,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final _description = TextEditingController();
   final _gross = TextEditingController();
   final _tax = TextEditingController();
-  final _itemChanged = ValueNotifier<int>(0);
   String? _supplierId;
 
   /// #3307 — the order the bill charges, when one is picked.
   String? _orderId;
-  PurchaseItemEntry _item = (itemId: null, quantity: '', unit: '');
+  final _item = ValueNotifier<PurchaseItemEntry>((itemId: null, quantity: '', unit: ''));
   BillAccounting _booked = (purpose: 'unresolved', place: null, categoryId: null);
   PurchaseCurrencyChoice _money = (currency: null, rate: null);
   DateRead _invoiceDate = (date: null, problem: null);
@@ -77,9 +76,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
 
   /// Bumped when the due date is proposed, so its field shows it.
   int _dueProposed = 0;
-
-  /// Bumped when the accepted quantity is taken, so the item's fields show it.
-  int _itemTaken = 0;
 
   // The entries of the last attempt and the id they were sent under.
   PurchaseBillDraft? _attempted;
@@ -109,7 +105,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     for (final c in [_reference, _description, _gross, _tax]) {
       c.dispose();
     }
-    _itemChanged.dispose();
+    _item.dispose();
     for (final node in _focus.values) {
       node.dispose();
     }
@@ -120,7 +116,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   String get _currency => _money.currency ?? appFormatOf(context).currencyCode;
 
   double? get _quantity =>
-      parseDecimalInput(_item.quantity, grouping: false)?.toDouble();
+      parseDecimalInput(_item.value.quantity, grouping: false)?.toDouble();
 
   /// #4065 — the fields the bill is refused for, in the form's order: the
   /// summary names them, and nothing is saved while any remains.
@@ -142,7 +138,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         _Problem.tax,
       if (_dueDate.problem != null) _Problem.dueDate,
       // #3294 — an item is bought in a quantity above zero.
-      if (_item.itemId != null && !((_quantity ?? 0) > 0)) _Problem.quantity,
+      if (_item.value.itemId != null && !((_quantity ?? 0) > 0)) _Problem.quantity,
     ];
   }
 
@@ -165,11 +161,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     final tax = format
         .readAmount(_tax.text, currency: _currency, allowNegative: false)
         .minor;
-    final item = switch (_item.itemId) {
+    final item = switch (_item.value.itemId) {
       final id? => PurchaseItem(
         serviceId: id,
         quantity: _quantity!,
-        unit: _item.unit.trim(),
+        unit: _item.value.unit.trim(),
       ),
       null => null,
     };
@@ -198,10 +194,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     if (gross == null) return null;
     final tax = format.readAmount(_tax.text, currency: _currency, allowNegative: false).minor;
     return MatchBillLine(
-      serviceId: _item.itemId,
+      serviceId: _item.value.itemId,
       description: _description.text,
-      quantity: orderQuantityOf(_item.itemId == null ? 1 : _quantity ?? 0),
-      unit: _item.unit.trim(),
+      quantity: orderQuantityOf(_item.value.itemId == null ? 1 : _quantity ?? 0),
+      unit: _item.value.unit.trim(),
       netCents: lineNetCents(grossCents: gross, taxCents: tax),
       advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(_booked.purpose)),
     );
@@ -266,20 +262,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     if (start != null && mounted && _orderId == order.id && _gross.text.isEmpty) _putAmounts(start);
   }
 
-  /// Keeps the item as entered; the comparison reads it.
-  void _enterItem(PurchaseItemEntry entry) {
-    _item = entry;
-    _itemChanged.value++;
-  }
-
   /// Charges the accepted quantity of the order line of [c] in place of the one typed, at the ordered price.
   void _takeAccepted(LineComparison c) {
-    setState(() {
-      _item = (itemId: c.line.serviceId, quantity: c.available.text, unit: c.line.unit);
-      _itemTaken++;
-    });
+    _item.value = (itemId: c.line.serviceId, quantity: c.available.text, unit: c.line.unit);
     _putAmounts(billAmountsOf(c.line, c.available));
-    _itemChanged.value++;
   }
 
   void _pickSupplier(String? id) {
@@ -398,7 +384,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               // #4964 -- the bill as entered, compared with the order's lines.
               if (_orderId case final order?)
                 ListenableBuilder(
-                  listenable: Listenable.merge([_gross, _tax, _description, _itemChanged]),
+                  listenable: Listenable.merge([_gross, _tax, _description, _item]),
                   builder: (context, _) => PurchaseBillEntryMatch(
                     workspaceId: widget.workspaceId,
                     orderId: order,
@@ -467,13 +453,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 maxLength: TextLimits.purchaseLineDescription,
               ),
               // #3294 — the item the line bought, with the purchase figures on.
-              PurchaseItemFields(
-                key: ValueKey('purchase-item-fields-$_itemTaken'),
-                workspaceId: widget.workspaceId,
-                initial: _item,
-                // recorder-key-exempt: a data callback; the fields are keyed.
-                onChanged: _enterItem,
-              ),
+              PurchaseItemFields(workspaceId: widget.workspaceId, entry: _item),
             ]),
           ],
         ),

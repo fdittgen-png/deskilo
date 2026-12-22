@@ -55,13 +55,27 @@ class DemoStockOutlook {
 
 /// The preferred article of an item: its supplier, its reference and unit, and what an order takes from it. The price is
 /// per unit, in minor units of the currency.
-typedef _Article = ({String supplierId, String supplierName, String ref, String unit, int priceCents, String currency, int multiple, int leadDays});
+typedef _Article = ({
+  String supplierId,
+  String supplierName,
+  String ref,
+  String unit,
+  int priceCents,
+  String currency,
+  ExactQuantity multiple,
+  int leadDays,
+});
 
 /// The reorder points of a Demo business over its own ledger, and what they propose. Without [orders] (a test's bare
 /// ledger) nothing is on its way and a draft is only counted here.
 class DemoStockReorder implements StockReorder {
-  DemoStockReorder(this._workspaceId, this._ledger, this._config, {FakePurchaseOrderRepository? orders, DemoPromisedGoods? promised})
-    : _orders = orders,
+  DemoStockReorder(
+    this._workspaceId,
+    this._ledger,
+    this._config, {
+    FakePurchaseOrderRepository? orders,
+    DemoPromisedGoods? promised,
+  }) : _orders = orders,
       _outlook = DemoStockOutlook(_ledger, orders: orders, promised: promised);
 
   final FakePurchaseOrderRepository? _orders;
@@ -95,10 +109,10 @@ class DemoStockReorder implements StockReorder {
   int _next = 1;
 
   /// The preferred article of an item, by its id.
-  static const _preferred = <String, _Article>{
+  static final _preferred = <String, _Article>{
     'demo-item-beans': (
       supplierId: 'demo-supplier-2', supplierName: 'Café Import', ref: 'BEANS-5KG', unit: 'kg',
-      priceCents: 1650, currency: 'EUR', multiple: 5, leadDays: 3,
+      priceCents: 1650, currency: 'EUR', multiple: ExactQuantity.parse('5'), leadDays: 3,
     ),
   };
 
@@ -108,6 +122,12 @@ class DemoStockReorder implements StockReorder {
     final article = _preferred[itemId];
     if (article == null) return null;
     return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
+  }
+
+  /// [quantity] raised to the next whole multiple the article is ordered in.
+  static ExactQuantity _wholeMultiple(ExactQuantity quantity, ExactQuantity multiple) {
+    final over = quantity.micro % multiple.micro;
+    return over == BigInt.zero ? quantity : ExactQuantity.fromMicro(quantity.micro - over + multiple.micro);
   }
 
   final _drafts = <String, ReplenishmentDraft>{};
@@ -243,7 +263,12 @@ class DemoStockReorder implements StockReorder {
           if (r.proposed?.isZero ?? false)
             if (!r.outlook.onOrder.isZero)
               ReplenishmentOnItsWay(
-                pointId: r.pointId, itemName: r.itemName, siteCode: r.siteCode, unit: r.unit, onHand: r.onHand, outlook: r.outlook,
+                pointId: r.pointId,
+                itemName: r.itemName,
+                siteCode: r.siteCode,
+                unit: r.unit,
+                onHand: r.onHand,
+                outlook: r.outlook,
               ),
       ],
     );
@@ -263,7 +288,10 @@ class DemoStockReorder implements StockReorder {
     if (!known) throw const StockConfigRefused('lines', StockRefusal.mappingUnknown);
     final orders = _orders;
     if (orders == null) {
-      return _drafts.putIfAbsent(requestId, () => (orderId: null, number: 'DRAFT-${_drafts.length + 1}', withoutPrice: 0));
+      return _drafts.putIfAbsent(
+        requestId,
+        () => (orderId: null, number: 'DRAFT-${_drafts.length + 1}', withoutPrice: 0),
+      );
     }
     var (without, lead) = (0, 0);
     final drafted = <DemoReplenishedLine>[];
@@ -277,11 +305,17 @@ class DemoStockReorder implements StockReorder {
         itemId: l.itemId,
         description: '${article.ref} ${l.itemName}',
         unit: article.unit,
-        quantity: (double.parse(l.quantity.text) / article.multiple).ceilToDouble() * article.multiple,
+        quantity: _wholeMultiple(l.quantity, article.multiple),
         unitPriceCents: priced ? article.priceCents : 0,
       ));
     }
-    final saved = await orders.saveReplenishment(workspaceId, requestId, supplierId: supplierId, lines: drafted, leadDays: lead);
+    final saved = await orders.saveReplenishment(
+      workspaceId,
+      requestId,
+      supplierId: supplierId,
+      lines: drafted,
+      leadDays: lead,
+    );
     return (orderId: saved.id, number: saved.number, withoutPrice: without);
   }
 }

@@ -62,6 +62,7 @@ class _PurchaseBillAccountingState extends State<PurchaseBillAccounting> {
           fieldKey: 'purchase-place',
           workspaceId: widget.workspaceId,
           value: _now.place,
+          // recorder-key-exempt: a data callback; the field is keyed.
           onChanged: (p) => _tell((purpose: _now.purpose, place: p, categoryId: _now.categoryId)),
         ),
         const FormGap(),
