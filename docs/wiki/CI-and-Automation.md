@@ -241,6 +241,10 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 22 December 2026 | A lint preview started one job per shard and compiled every picked test file on its own | The picked tests run bundled in one or a few jobs: the same 325 files took 11.7 job-minutes instead of 20.6 |
 | 22 December 2026 | The longest jobs of a merge run ended minutes after the others: the test files were divided by their number, and one database job restored every old archive after its installation tests | The files are divided by their measured seconds, and the archives have a job of their own |
 | 22 December 2026 | Three checks waited for the one long test slot of the development machine, a single test file for ten minutes; a run that the memory guard had stopped began again with every file alone, 30 minutes instead of 6 | Smaller bundles, no lone second start, short runs first, and a check that finds the slot taken sends its tests to CI |
+| 22 December 2026 | The database tests shared one database, so those that lock or count ran alone after the others, and the two-session scripts ran one after another: 6 to 7 minutes each in every merge run | Every test file and every script has a copy of the replayed database to itself: 3.6 and 1.7 minutes. More copies are no faster, because the runner's processor is the limit |
+| 22 December 2026 | Two jobs in a row decided what a merge run has to do, and each waited for a free runner, 3.7 minutes in one run, before a database job could start | One job decides both |
+| 22 December 2026 | The slowest test job of a merge run ended two minutes after the others: its tests measured the whole code again in every file, compiled the same small tool for every start, and the longest files began last | Measured once in a process, compiled once from the second start on, the longest files first |
+| 22 December 2026 | The tests chosen for a branch followed imports and scripts only, so a test that reads a workflow or a document by its path ran first in the merge run, and was red there twice | The choice follows every file a test names |
 
 ## Scheduled health and maintenance
 
