@@ -24,6 +24,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values
   (pg_temp.u(101), 'Groups upgrade', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1)),
   (pg_temp.u(102), 'Groups elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4));
+insert into public.directory_people (id) select pg_temp.u(n) from generate_series(401, 403) n;
 set local session_replication_role = replica;
 insert into public.members (id, workspace_id, company_id, person_id, user_id, is_owner, is_admin, status, joined_at)
 select v.id, v.ws, v.ws, p.person_id, v.account, v.owner, v.owner, v.status, v.joined from (values
@@ -32,7 +33,6 @@ select v.id, v.ws, v.ws, p.person_id, v.account, v.owner, v.owner, v.status, v.j
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, 'exited', '2026-01-03'),
   (pg_temp.u(204), pg_temp.u(102), pg_temp.u(4), true, 'active', '2026-01-04')) v(id, ws, account, owner, status, joined)
   join public.profiles p on p.id = v.account;
-insert into public.directory_people (id) select pg_temp.u(n) from generate_series(401, 403) n;
 insert into public.members (id, workspace_id, company_id, person_id, status, customer_capacity, one_time, joined_at) values
   (pg_temp.u(211), pg_temp.u(101), pg_temp.u(101), pg_temp.u(401), 'customer', 'business', false, '2026-01-05'),
   (pg_temp.u(212), pg_temp.u(101), pg_temp.u(101), pg_temp.u(402), 'customer', null, true, '2026-01-06'),
