@@ -5,13 +5,12 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookPeriod;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesProvider;
 import '../application/generic_journal_export.dart';
 import '../domain/book_start.dart';
 import 'book_period_providers.dart';
 import 'book_profile_providers.dart';
 import 'money_providers.dart';
+import 'money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesProvider;
 
 /// The days the business's documents carry and the day its accounts apply
 /// from, worked out for the business and its day. A failed read of the closed periods fails this too: a start is
