@@ -9,11 +9,11 @@ AS $function$
 declare v_fence jsonb; v_ws jsonb; v_t jsonb; v_row jsonb; v_id uuid; v_seq public.number_sequences;
 begin
   if auth.uid() is null or not (public.has_permission(p_workspace_id, 'manageConfiguration') or public.has_permission(p_workspace_id, case (select environment from public.workspaces where id = p_workspace_id) when 'prod' then 'deployToProd' else 'deployToDev' end)) then
-    raise exception 'only an owner imports the configuration';
+    raise exception 'only an owner imports the configuration' using errcode = 'DKN01';
   end if;
-  if p_mode not in ('mirror', 'merge') then raise exception 'unknown import mode %', p_mode; end if;
+  if p_mode not in ('mirror', 'merge') then raise exception 'unknown import mode %', p_mode using errcode = 'DKN02', detail = 'import_mode'; end if;
   if p_configuration is null or jsonb_typeof(p_configuration) <> 'object' then
-    raise exception 'malformed configuration';
+    raise exception 'malformed configuration' using errcode = 'DKN02', detail = 'configuration';
   end if;
   -- #4028: what another currency or country cannot take is left out, and named
   v_fence := public.configuration_source_fence(p_workspace_id, p_configuration);
@@ -21,7 +21,7 @@ begin
   v_ws := coalesce(p_configuration->'workspace', '{}'::jsonb);
   v_t := coalesce(p_configuration->'tables', '{}'::jsonb);
   if jsonb_typeof(v_ws) <> 'object' or jsonb_typeof(v_t) <> 'object' then
-    raise exception 'malformed configuration';
+    raise exception 'malformed configuration' using errcode = 'DKN02', detail = 'configuration';
   end if;
 
   -- VAT rates first: everything else references them by label. Upsert by
@@ -248,9 +248,16 @@ begin
   end if;
 
   if v_t ? 'sites' then
-    if p_mode = 'mirror' then update public.sites set is_default = false where workspace_id = p_workspace_id; end if;
+    -- The default site stands for the business itself, so the file's default site is this business's, whatever the two are
+    -- called: a second one would take over its documents. Its country stays the business's. A merge leaves it alone when
+    -- the names differ: the file then speaks of another business's address.
     for v_row in select value from jsonb_array_elements(v_t->'sites') loop
-      select id into v_id from public.sites where workspace_id = p_workspace_id and name = v_row->>'name' order by created_at limit 1;
+      select id into v_id from public.sites
+       where workspace_id = p_workspace_id
+         and (name = v_row->>'name' or (is_default and coalesce((v_row->>'is_default')::boolean, false)))
+       order by (is_default and coalesce((v_row->>'is_default')::boolean, false)) desc, created_at limit 1;
+      continue when p_mode = 'merge'
+        and exists (select 1 from public.sites s where s.id = v_id and s.is_default and s.name <> v_row->>'name');
       if v_id is null then
         insert into public.sites (workspace_id, name, street, postal_code, city, country_code, legal_id, is_default, sort_order, vat_id, tax_exemption_reason, subdivision)
         values (p_workspace_id, v_row->>'name', coalesce(v_row->>'street', ''), coalesce(v_row->>'postal_code', ''), coalesce(v_row->>'city', ''),
@@ -258,10 +265,13 @@ begin
                 coalesce((v_row->>'sort_order')::int, 0), coalesce(v_row->>'vat_id', ''), coalesce(v_row->>'tax_exemption_reason', ''),
                 public.subdivision_code(v_row->>'subdivision'));
       else
-        update public.sites set street = coalesce(v_row->>'street', ''), postal_code = coalesce(v_row->>'postal_code', ''),
-               city = coalesce(v_row->>'city', ''), country_code = coalesce(v_row->>'country_code', ''),
+        update public.sites set name = v_row->>'name',
+               street = coalesce(v_row->>'street', ''), postal_code = coalesce(v_row->>'postal_code', ''),
+               city = coalesce(v_row->>'city', ''),
+               country_code = case when is_default and country_code <> '' then country_code
+                                   else coalesce(v_row->>'country_code', '') end,
                subdivision = public.subdivision_code(v_row->>'subdivision'),
-               legal_id = coalesce(v_row->>'legal_id', ''), is_default = coalesce((v_row->>'is_default')::boolean, false),
+               legal_id = coalesce(v_row->>'legal_id', ''),
                sort_order = coalesce((v_row->>'sort_order')::int, 0), vat_id = coalesce(v_row->>'vat_id', ''),
                tax_exemption_reason = coalesce(v_row->>'tax_exemption_reason', '')
          where id = v_id;
@@ -300,7 +310,8 @@ begin
       -- A pair that restarts more often than it prints its date would
       -- re-issue numbers in the target (#1320). Refused, never applied.
       if not public.number_sequence_pair_valid(v_row->>'date_part', v_row->>'reset') then
-        raise exception 'number series %: a series cannot restart more often than it prints its date', v_row->>'journal';
+        raise exception 'number series %: a series cannot restart more often than it prints its date', v_row->>'journal'
+          using errcode = 'DKN02', detail = 'number_series';
       end if;
       select * into v_seq from public.number_sequences
        where workspace_id = p_workspace_id and journal = v_row->>'journal';
@@ -316,7 +327,8 @@ begin
            and public.number_sequence_date_rank(coalesce(v_row->>'date_part', v_seq.date_part)) < public.number_sequence_date_rank(v_seq.date_part)
            and coalesce(v_row->>'prefix', v_seq.prefix) = v_seq.prefix
            and coalesce(v_row->>'suffix', v_seq.suffix) = v_seq.suffix then
-          raise exception 'number series %: removing the date from a series that already issued numbers could repeat one', v_row->>'journal';
+          raise exception 'number series %: removing the date from a series that already issued numbers could repeat one', v_row->>'journal'
+            using errcode = 'DKN02', detail = 'number_series';
         end if;
         -- Format only. period_key and next_value are the target's own.
         update public.number_sequences set

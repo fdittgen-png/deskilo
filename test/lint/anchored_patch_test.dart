@@ -670,7 +670,6 @@ const _overPatchCeiling = <String, int>{
   'deployable_entities': 7,
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,
-  'import_workspace_configuration': 21,
   'item_group_check_value': 5,
   'item_group_params': 3,
   'item_group_save_core': 3,

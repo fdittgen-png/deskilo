@@ -9,9 +9,10 @@
 --   * A document counts on the day of the business's time zone: 1 January 00:30 in Paris is the new year's.
 --   * A period closed while the books counted in UTC keeps its documents, also after it was reopened.
 --   * What no issuer answers for is counted and named, and is not among the entries.
+--   * A configuration copied from another business never moves the default site and never adds a second one.
 -- Rolled back.
 begin;
-select plan(35);
+select plan(39);
 
 -- ── people and helpers ──
 create function pg_temp.u(n int) returns uuid language sql as $$
@@ -275,6 +276,21 @@ end $$;
 reset role;
 select is((select string_agg(s.name, ',') from public.sites s where s.workspace_id = pg_temp.u(106) and s.is_default), 'Premier',
   'the first site becomes the default, the second does not');
+
+-- ── a configuration copied from another business ──
+select set_config('t.own', (select s.id::text from public.sites s where s.workspace_id = pg_temp.u(106) and s.is_default), true);
+select set_config('t.cfg', pg_temp.call(1, format('select public.export_workspace_configuration(%L)', pg_temp.u(103)))::text, true);
+select pg_temp.call(1, format('select public.import_workspace_configuration(%L, %L::jsonb, ''merge'')', pg_temp.u(106),
+  current_setting('t.cfg')));
+select is(pg_temp.sites(pg_temp.u(106)), 'Annexe:FR Premier:FR* Second:FR',
+  'merging adds the other business''s second address, not the site that stands for that business');
+select is((select s.street from public.sites s where s.id = pg_temp.id('own')), '1 rue A', 'and leaves the default site''s address');
+select pg_temp.call(1, format('select public.import_workspace_configuration(%L, %L::jsonb, ''mirror'')', pg_temp.u(106),
+  current_setting('t.cfg')));
+select is(pg_temp.sites(pg_temp.u(106)), 'Annexe:FR Moulin:FR* Second:FR',
+  'a mirror gives the default site the name and address of the file''s');
+select ok((select s.is_default from public.sites s where s.id = pg_temp.id('own')),
+  'and it is still the same site, so its documents keep their issuer');
 
 -- ── who may call the parts ──
 select ok(not has_function_privilege('authenticated', 'public.ensure_default_site(uuid)', 'execute'),

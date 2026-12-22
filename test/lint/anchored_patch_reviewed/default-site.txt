@@ -1,8 +1,9 @@
 # restates compute_postings (0590, patched by later files) from its snapshot (supabase/schema/functions), which carries those
 # patches: the days go through posting_day, the documents without an issuer are taken out and named, the rest is unchanged.
 # create_workspace_twin (0185) likewise, create_workspace (0202) and upsert_site (0789) with one call more each: the
-# default site. pgTAP 958 runs all four.
+# default site. import_workspace_configuration (0177) likewise: only its block of the sites is new. pgTAP 958 runs all five.
 compute_postings@1290
 create_workspace@1290
 create_workspace_twin@1290
+import_workspace_configuration@1290
 upsert_site@1290
