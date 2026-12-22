@@ -38,7 +38,10 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko06 => _bookedWords(l10n, details),
   // #3632 (1078): a booking refused, the reason naming why; a cancellation refused; a request id reused
   DkCode.dko08 => _bookingWords(l10n, details),
-  DkCode.dko09 => l10n.refusalSessionCancelUnknown,
+  // a request withdrawn once it was answered is said so; any other is unknown
+  DkCode.dko09 => SessionRefusal.of(DkCode.dko09, details).reason == SessionBookingRefusal.requestDecided
+      ? l10n.refusalSessionRequestDecided
+      : l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
   DkCode.dko11 => l10n.refusalSessionSubscriptionMoved,
   // #3635 (1097): a roster, a check-in or an attendance mark refused, the reason naming why
@@ -68,8 +71,30 @@ String _bookedWords(AppLocalizations l10n, String? details) => switch (details) 
 /// A booking refused (1078): the reason the detail names.
 String _bookingWords(AppLocalizations l10n, String? details) {
   final reason = SessionRefusal.of(DkCode.dko08, details).reason;
-  return _purchaseWords(l10n, reason, details) ?? _reassignWords(l10n, reason) ?? _placeWords(l10n, reason, details);
+  return _purchaseWords(l10n, reason, details) ??
+      _reassignWords(l10n, reason) ??
+      _requestWords(l10n, reason, details) ??
+      _placeWords(l10n, reason, details);
 }
+
+/// A class joined on request refused, sending, deciding or booking it, in the words the people involved read; null for
+/// any other reason.
+String? _requestWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {
+  SessionBookingRefusal.requestNeeded => l10n.refusalSessionRequestNeeded,
+  SessionBookingRefusal.requestDirect => l10n.refusalSessionRequestDirect,
+  SessionBookingRefusal.requestsClosed => l10n.refusalSessionRequestsClosed(
+    _detailNumber(details, 'hours') ?? SettingDefaults.sessionsRequestCloseHours,
+  ),
+  SessionBookingRefusal.alreadyBooked => l10n.refusalSessionRequestBooked,
+  SessionBookingRefusal.requestWaiting => l10n.refusalSessionRequestWaiting,
+  SessionBookingRefusal.messageTooLong => l10n.refusalSessionRequestMessageLong(
+    _detailNumber(details, 'max') ?? SettingDefaults.sessionsRequestMessageMax,
+  ),
+  SessionBookingRefusal.ownRequest => l10n.refusalSessionRequestOwn,
+  SessionBookingRefusal.requestDecided => l10n.refusalSessionRequestDecided,
+  SessionBookingRefusal.requestFull => l10n.refusalSessionRequestFull,
+  _ => null,
+};
 
 /// The desk's reassignment of an appointment refused: the practitioner does not give the service, is not free then, or
 /// no room is free then; null for any other reason. The desk's form names the practitioner and the time itself.

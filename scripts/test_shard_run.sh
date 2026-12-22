@@ -10,6 +10,9 @@
 #   TEST_COVERAGE=on|off   `--coverage` or not (off on train and check runs)
 #   TEST_BUNDLES=on|off    bundled entrypoints or every file alone (off on the
 #                          nightly and on a dispatch with bundle=off)
+#   TEST_CONCURRENCY=n     test processes at once (default one per core). A
+#                          runner has 16 GB, and a bundle with the demo
+#                          journeys peaks near 3 GB between two collections
 #   FLUTTER_TEST           the test command (default `flutter test`; on a
 #                          workstation, the guarded wrapper)
 #
@@ -28,6 +31,24 @@ cov=()
 [ "${TEST_COVERAGE:-on}" = "off" ] || cov=(--coverage)
 jobs=${TEST_CONCURRENCY:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}
 read -r -a tester <<< "${FLUTTER_TEST:-flutter test}"
+
+# A runner that runs out of memory dies with "The runner has received a
+# shutdown signal" and names no test. The lowest free memory seen so far is
+# printed whenever it falls below 4 GB, so the log says it before the end.
+if [ -r /proc/meminfo ]; then
+  (
+    low=4096
+    while sleep 5; do
+      free=$(awk '/^MemAvailable/ { print int($2 / 1024) }' /proc/meminfo)
+      if [ "$free" -lt "$low" ]; then
+        low=$free
+        echo "memory: $free MB free, the lowest of this shard so far"
+      fi
+    done
+  ) &
+  watch=$!
+  trap 'kill "$watch" 2>/dev/null' EXIT
+fi
 
 # flutter test over the files in list $1, stream to $2; prints the exit code.
 run_tests() {

@@ -62,13 +62,18 @@ final workspaceInvalidations = [
   // keeps the screen alive, so without this it kept its first answer.
   InvalidationContribution(
     const ['events', 'ledger_entries', 'invoices'],
-    [attentionProvider, overviewFigureProvider],
+    [attentionProvider, attentionMenuCountProvider, overviewFigureProvider],
   ),
   // What needs you also follows a payment the provider reversed, and the
   // setup still owed: the setup status and the readiness sections are read
   // again when the workspace row, its places or its services change, and the
   // list, which watches them, with them.
-  InvalidationContribution(const ['payment_intents'], [attentionProvider]),
+  // The menu's count is read again with the list: off the pages that keep
+  // the list live, these changes are how it learns of new work.
+  InvalidationContribution(
+    const ['payment_intents'],
+    [attentionProvider, attentionMenuCountProvider],
+  ),
   InvalidationContribution(
     const ['workspaces', 'levels', 'services'],
     [workspaceSetupStatusProvider, workspaceReadinessProvider],

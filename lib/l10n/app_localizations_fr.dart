@@ -15541,6 +15541,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un a annulé sa place dans votre séance après sa limite d’annulation : voir ses participants';
 
   @override
+  String eventSessionJoinRequestAccepted(String actor, String service) {
+    return '$actor a accepté une demande pour $service';
+  }
+
+  @override
+  String eventSessionJoinRequestDeclined(String actor, String service) {
+    return '$actor a refusé une demande pour $service';
+  }
+
+  @override
+  String eventSessionJoinRequestLapsed(String service) {
+    return 'Une demande pour $service a expiré sans réponse';
+  }
+
+  @override
   String eventSessionLateCheckInLine(String actor, String service) {
     return '$actor signale un pointage tardif à $service';
   }
@@ -15569,6 +15584,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get eventSessionReminder =>
       'Une séance que vous avez réservée commence bientôt';
+
+  @override
+  String get eventSessionRequestAccepted =>
+      'Votre demande est acceptée : votre place est réservée';
+
+  @override
+  String get eventSessionRequestAcceptedWaiting =>
+      'Votre demande est acceptée : vous êtes en liste d’attente';
+
+  @override
+  String get eventSessionRequestDeclined =>
+      'Votre demande n’a pas été acceptée';
+
+  @override
+  String eventSessionRequestDeclinedReason(String reason) {
+    return 'Votre demande n’a pas été acceptée : $reason';
+  }
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15757,6 +15789,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventTypeSessionCancelledLate => 'Annulation de dernière minute';
 
   @override
+  String get eventTypeSessionJoinRequest => 'Demande de participation';
+
+  @override
   String get eventTypeSessionLateCheckIn => 'Pointage tardif à un cours';
 
   @override
@@ -15770,6 +15805,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Rappel de séance';
+
+  @override
+  String get eventTypeSessionRequestAccepted => 'Demande acceptée';
+
+  @override
+  String get eventTypeSessionRequestDeclined => 'Demande refusée';
 
   @override
   String get eventTypeSessionSubstitute => 'Remplaçant pour une séance';
@@ -18049,6 +18090,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureSessionPassesTitle => 'Cartes de séances';
+
+  @override
+  String get featureSessionRequestsDesc =>
+      'Un cours ou une formation que l’on rejoint sur demande : la personne envoie une demande avec un message facultatif, et vous l’acceptez ou la refusez. Une demande acceptée réserve la place, ses règles et ce qui la paie étant vérifiés de nouveau. Une demande en attente ne retient aucune place. Désactivé : chaque cours se réserve directement.';
+
+  @override
+  String get featureSessionRequestsTitle => 'Cours sur demande';
 
   @override
   String get featureSessionsDesc =>
@@ -38532,8 +38580,58 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce cours vous est déjà réservé pendant le paiement de son abonnement. Reprenez cet achat.';
 
   @override
+  String get refusalSessionRequestBooked =>
+      'Cette personne a déjà une place dans ce cours.';
+
+  @override
+  String get refusalSessionRequestDecided =>
+      'Cette demande a déjà reçu une réponse ou a été retirée.';
+
+  @override
+  String get refusalSessionRequestDirect =>
+      'Ce cours se réserve directement — réservez une place';
+
+  @override
+  String get refusalSessionRequestFull =>
+      'Le cours est complet — votre demande n’a pas été acceptée';
+
+  @override
+  String refusalSessionRequestMessageLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Le message peut contenir au plus $max caractères.',
+      one: 'Le message peut contenir au plus $max caractère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRequestNeeded =>
+      'Ce cours se rejoint sur demande — envoyez une demande';
+
+  @override
+  String get refusalSessionRequestOwn =>
+      'Personne ne décide de sa propre demande : une autre personne de l’équipe en décide.';
+
+  @override
   String get refusalSessionRequestReused =>
       'Cette demande a déjà été envoyée pour autre chose. Recommencez.';
+
+  @override
+  String get refusalSessionRequestWaiting =>
+      'Votre demande est déjà en attente';
+
+  @override
+  String refusalSessionRequestsClosed(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Les demandes se clôturent $hours heures avant le début',
+      one: 'Les demandes se clôturent $hours heure avant le début',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionRoomPlaceBooked =>
@@ -42104,6 +42202,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get servicesInactive => 'Inactif';
 
   @override
+  String get servicesJoinMode => 'Manière de participer';
+
+  @override
+  String get servicesJoinModeBusiness => 'Comme le fixe l’entreprise';
+
+  @override
   String get servicesLevel => 'Niveau';
 
   @override
@@ -43624,6 +43728,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Caisse fiscale obligatoire';
 
   @override
+  String get settingChoiceSessionsJoinModeDirect => 'Réserver une place';
+
+  @override
+  String get settingChoiceSessionsJoinModeRequest => 'Sur demande';
+
+  @override
   String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
       'Annulé par un avoir, avec une indemnité d’annulation hors champ de la TVA';
 
@@ -43638,6 +43748,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingChoiceSessionsKeptDepositTreatmentReturned =>
       'Rendu par un avoir';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaff =>
+      'L’équipe qui réserve pour tous';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaffAndPractitioner =>
+      'L’équipe, et l’intervenant pour ses séances';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullRefuse =>
+      'Refuser l’acceptation';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullWaiting =>
+      'Mettre la personne en liste d’attente';
 
   @override
   String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
@@ -44236,6 +44362,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.';
 
   @override
+  String get settingHintSessionsJoinMode =>
+      'Comment une personne rejoint un cours ou une formation dont la prestation ne fixe pas sa propre manière : en réservant une place, ou en envoyant une demande que vous acceptez ou refusez. Une séance peut fixer la sienne.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Comment un acompte payé est traité quand le rendez-vous est annulé après l’annulation gratuite ou que la personne ne vient pas : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Tant que vous n’avez pas choisi, il est rendu. Confirmez ce choix avec votre comptable.';
 
@@ -44270,6 +44400,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.';
+
+  @override
+  String get settingHintSessionsRequestCloseHours =>
+      'Combien d’heures avant le début plus aucune demande n’est envoyée ; une demande encore en attente expire alors.';
+
+  @override
+  String get settingHintSessionsRequestDeciders =>
+      'Qui accepte ou refuse une demande : qui réserve pour n’importe qui, et si vous le souhaitez aussi l’intervenant de la séance, pour ses propres séances seulement. Personne ne décide de sa propre demande.';
+
+  @override
+  String get settingHintSessionsRequestMessageMax =>
+      'Combien de caractères peut contenir le message envoyé avec une demande. 0 n’envoie aucun message.';
+
+  @override
+  String get settingHintSessionsRequestWhenFull =>
+      'Ce que fait l’acceptation d’une demande quand le cours est complet : l’acceptation est refusée et la demande reste en attente, ou la personne passe en liste d’attente.';
 
   @override
   String get settingHintSessionsSelfCheckInMinutes =>
@@ -44885,6 +45031,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours : délai avant de réserver à nouveau un cours';
 
   @override
+  String get settingLabelSessionsJoinMode => 'Cours : manière de participer';
+
+  @override
   String get settingLabelSessionsKeptDepositTreatment =>
       'Rendez-vous : acompte conservé';
 
@@ -44919,6 +45068,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsReminderLeadMinutes =>
       'Cours : rappeler à qui a réservé';
+
+  @override
+  String get settingLabelSessionsRequestCloseHours =>
+      'Cours : clôture des demandes avant le début';
+
+  @override
+  String get settingLabelSessionsRequestDeciders =>
+      'Cours : qui décide d’une demande';
+
+  @override
+  String get settingLabelSessionsRequestMessageMax =>
+      'Cours : longueur du message d’une demande';
+
+  @override
+  String get settingLabelSessionsRequestWhenFull =>
+      'Cours : accepter une demande quand c’est complet';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>
