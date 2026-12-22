@@ -246,6 +246,7 @@
   "user.sessions.appointments": "Termin buchen",
   "user.members.client-records": "Die Kundenakte eines Kunden führen",
   "user.sessions.roster": "Teilnehmerliste",
+  "user.sessions.reserve-room": "Raum reservieren",
   "user.sessions.requests.decide": "Teilnahmeanfragen",
   "user.sessions.book-for-client": "Für einen Kunden buchen",
   "user.sessions.customers": "Kunden",

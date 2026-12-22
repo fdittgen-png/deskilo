@@ -246,6 +246,7 @@
   "user.sessions.appointments": "Reservar una cita",
   "user.members.client-records": "Llevar el expediente de un cliente",
   "user.sessions.roster": "Lista de asistencia",
+  "user.sessions.reserve-room": "Reservar una sala",
   "user.sessions.requests.decide": "Solicitudes para unirse",
   "user.sessions.book-for-client": "Reservar para un cliente",
   "user.sessions.customers": "Clientes",

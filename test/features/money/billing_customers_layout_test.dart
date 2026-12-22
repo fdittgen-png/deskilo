@@ -292,7 +292,8 @@ void main() {
 
   testWidgets('on a large window a row opens the record beside the table, '
       'with its groups and its doors, and the cross closes it', (tester) async {
-    await _open(tester, const Size(1440, 900), record: 'c-1');
+    // high enough that the whole record is built: its list builds only what is near the window
+    await _open(tester, const Size(1440, 1200), record: 'c-1');
     final header = find.byType(RecordsHeader<BillingParty>);
     expect(header, findsOneWidget);
     expect(

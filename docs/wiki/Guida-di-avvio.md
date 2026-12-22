@@ -1408,7 +1408,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Da sapere**
 
-- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore.
+- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Un pagamento che registra per qualcuno senza account attende invece i suoi validatori.
 - I membri che non usano le notifiche push trovano comunque tutto sotto **Eventi**.
 - Alla prima visita di Prenota, la scheda **Primi passi** mostra ai proprietari che cosa manca ancora. I membri hanno i loro brevi suggerimenti. Veda [La scheda Primi passi e i suggerimenti](Guida-utente#la-scheda-primi-passi-e-i-suggerimenti).
 

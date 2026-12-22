@@ -77,7 +77,7 @@ fi
 rm -rf build/test_bundles
 dart run tool/test_bundles.dart generate --files shard/files.txt --shard "$shard" \
   --bundles "$(( jobs * ${TEST_BUNDLES_PER_CORE:-2} ))" --dir build/test_bundles \
-  --manifest shard/bundles.json --args shard/bundled-args.txt \
+  --processes "$jobs" --manifest shard/bundles.json --args shard/bundled-args.txt \
   || { echo "::error::the bundle generator failed"; finish 1; }
 
 code=$(run_tests shard/bundled-args.txt shard/bundled.jsonl)

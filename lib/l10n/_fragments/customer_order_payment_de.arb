@@ -9,5 +9,10 @@
   "orderPaymentVoid": "Rechnung storniert",
   "billingCustomerPaymentMethod": "Übliche Zahlungsart",
   "billingCustomerPaymentMethodHelper": "Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.",
-  "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen."
+  "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen.",
+  "orderAdvanceReceived": "{amount} im Voraus erhalten: ein Guthaben auf dem Konto des Kunden",
+  "orderAdvancePending": "{amount} im Voraus erfasst, wartet auf Bestätigung",
+  "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
+  "orderAdvanceTooHigh": "Die Zahlungen eines Auftrags übersteigen nie seine Summe. {amount} können noch erfasst werden.",
+  "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern."
 }

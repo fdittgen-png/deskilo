@@ -10,9 +10,15 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
+import 'customer_address.dart';
+import 'customer_group.dart';
 import 'payment_method.dart';
+import 'sales_policy.dart';
 
-// a customer's usual method is part of what a billing party answers, so its readers need no second import for it
+// a customer's group and usual method are part of what a billing party answers, and its other addresses come with the same
+// repository, so its readers need no second import for them
+export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
+export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
 export 'payment_method.dart' show PaymentMethod;
 
 /// What a customer is billed under, and how to reach them.
@@ -76,6 +82,7 @@ class BillingParty {
     this.archived = false,
     this.paymentMethod,
     this.oneTime = false,
+    this.group,
   });
 
   /// The status of a subject that is billed and nothing else: no login, no
@@ -109,8 +116,15 @@ class BillingParty {
       archived: r.isTrue('archived'),
       paymentMethod: PaymentMethod.fromWire(r.stringOrNull('payment_method')),
       oneTime: r.isTrue('one_time'),
+      group: switch (r.raw('group')) {
+        final Map<Object?, Object?> group => CustomerGroup.fromJson(group),
+        _ => null,
+      },
     );
   }
+
+  /// The group the business sorts the customer into. Null: none (or a server before the groups).
+  final CustomerGroup? group;
 
   /// A customer an order made for someone met once: no picker offers it and the customer list leaves it out until
   /// the seller keeps it. False from a server before one-time customers.
@@ -226,6 +240,15 @@ class BillingDraftInvalid implements TypedRefusal {
 
 /// The seller's billing customers (RPCs of 0821).
 abstract class BillingCustomerRepository {
+  /// The groups the business sorts these customers into.
+  CustomerGroupRepository get groups;
+
+  /// The addresses kept for these customers beside the one each is billed at.
+  CustomerAddressRepository get addresses;
+
+  /// Whether these customers, their groups and the business allow partial deliveries.
+  SalesPolicyRepository get policies;
+
   /// The business's billing customers and the members that chose a billing
   /// identity; empty for a business that has none.
   ///

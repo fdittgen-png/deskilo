@@ -127,6 +127,10 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
     allowed: 4,
     reason: 'the Demo business\'s own names for its packaging units, master data and not interface text',
   ),
+  'lib/core/demo/seed/demo_billing_customer_seed.dart': (
+    allowed: 1,
+    reason: 'the Demo business\'s own name for a customer\'s second address, typed by the business and not interface text',
+  ),
   // #4522 -- the Demo business's own names for its payment-term profiles: master data a business names itself.
   'lib/features/money/data/in_memory_payment_term_profile_repository.dart': (
     allowed: 3, // #4051 net 10, net 30 and 45 days end of month

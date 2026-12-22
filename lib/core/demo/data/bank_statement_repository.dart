@@ -94,7 +94,8 @@ class FakeBankStatementRepository
         .map(withLineBill)
         .map(withPairCandidates)
         .map(withReturnCandidates)
-        .map(withExpectedCandidates))
+        .map(withExpectedCandidates)
+        .map((l) => demoWithAllocations(money, l, paymentsByLine[l.id] ?? l.declaredPayment?.id)))
       if (l.status != BankLineStatus.open)
         l
       else if (l.isMoneyIn)

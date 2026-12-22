@@ -246,6 +246,7 @@
   "user.sessions.appointments": "Prendre rendez-vous",
   "user.members.client-records": "Tenir le dossier client d’un client",
   "user.sessions.roster": "Liste d'appel",
+  "user.sessions.reserve-room": "Réserver une salle",
   "user.sessions.requests.decide": "Demandes de participation",
   "user.sessions.book-for-client": "Réserver pour un client",
   "user.sessions.customers": "Clientèle",

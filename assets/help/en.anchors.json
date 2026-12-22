@@ -246,6 +246,7 @@
   "user.sessions.appointments": "Book an appointment",
   "user.members.client-records": "Keep a customer's client record",
   "user.sessions.roster": "Roster",
+  "user.sessions.reserve-room": "Reserve a room",
   "user.sessions.requests.decide": "Requests to join",
   "user.sessions.book-for-client": "Book for a client",
   "user.sessions.customers": "Clients",

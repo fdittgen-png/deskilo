@@ -67,6 +67,17 @@ class CustomerOrderCommands {
     what: 'order ship days not set',
   );
 
+  /// Records money received before the order is invoiced; the same [requestId] records it once.
+  Future<CommandOutcome<String>> recordPayment(
+    String workspaceId,
+    String orderId, {
+    required OrderPaymentInput input,
+    required String requestId,
+  }) => runCommand(
+    () => _repository.recordPayment(workspaceId, orderId, input: input, requestId: requestId),
+    what: 'order payment not recorded',
+  );
+
   /// #4623 SO2 -- the order of an accepted quote; asking again answers the order it has.
   Future<CommandOutcome<OrderFromQuote>> fromQuote(String workspaceId, String quoteId) =>
       runCommand(() => _repository.fromQuote(workspaceId, quoteId), what: 'order not made from the quote');
