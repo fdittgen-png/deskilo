@@ -28303,8 +28303,8 @@
   "stockReorderTitle": "Riordino",
   "stockReorderToOrderEmpty": "Non c’è nulla da ordinare.",
   "stockReorderToOrderTitle": "Cosa ordinare",
-  "stockReorderUnread": "{count, plural, =1{1 riga d'ordine non è contata: la sua unità non ha conversione} other{{count} righe d'ordine non sono contate: la loro unità non ha conversione}}",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 riga ha bisogno di un prezzo} other{{count} righe hanno bisogno di un prezzo}}",
+  "stockReorderUnread": "{count, plural, one{{count} riga d'ordine non è contata: la sua unità non ha conversione} other{{count} righe d'ordine non sono contate: la loro unità non ha conversione}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} riga ha bisogno di un prezzo} other{{count} righe hanno bisogno di un prezzo}}",
   "stockRequiredArticle": "Inserire il riferimento articolo del fornitore.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"

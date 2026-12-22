@@ -28303,8 +28303,8 @@
   "stockReorderTitle": "Réapprovisionnement",
   "stockReorderToOrderEmpty": "Il n’y a rien à commander.",
   "stockReorderToOrderTitle": "Que commander",
-  "stockReorderUnread": "{count, plural, =1{1 ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
   "stockRequiredArticle": "Saisissez la référence d’article du fournisseur.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"

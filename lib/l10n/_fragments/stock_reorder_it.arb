@@ -43,8 +43,8 @@
   "stockReorderFigures": "{onHand} disponibili · {onOrder} in ordine · {promised} promessi",
   "stockReorderFiguresAllPlaces": "{onHand} disponibili · per tutti i luoghi: {onOrder} in ordine, {promised} promessi",
   "stockReorderInDrafts": "{drafted} in bozze d'ordine",
-  "stockReorderUnread": "{count, plural, =1{1 riga d'ordine non è contata: la sua unità non ha conversione} other{{count} righe d'ordine non sono contate: la loro unità non ha conversione}}",
+  "stockReorderUnread": "{count, plural, one{{count} riga d'ordine non è contata: la sua unità non ha conversione} other{{count} righe d'ordine non sono contate: la loro unità non ha conversione}}",
   "stockReorderOnItsWay": "In arrivo",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 riga ha bisogno di un prezzo} other{{count} righe hanno bisogno di un prezzo}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} riga ha bisogno di un prezzo} other{{count} righe hanno bisogno di un prezzo}}",
   "stockReorderOpenDraft": "Apri la bozza d'ordine"
 }

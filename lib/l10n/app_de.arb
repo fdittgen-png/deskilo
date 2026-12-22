@@ -28303,8 +28303,8 @@
   "stockReorderTitle": "Nachbestellen",
   "stockReorderToOrderEmpty": "Es gibt nichts zu bestellen.",
   "stockReorderToOrderTitle": "Was zu bestellen ist",
-  "stockReorderUnread": "{count, plural, =1{1 Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung} other{{count} Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung}}",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 Zeile braucht einen Preis} other{{count} Zeilen brauchen einen Preis}}",
+  "stockReorderUnread": "{count, plural, one{{count} Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung} other{{count} Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} Zeile braucht einen Preis} other{{count} Zeilen brauchen einen Preis}}",
   "stockRequiredArticle": "Geben Sie die Artikelnummer des Lieferanten ein.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"

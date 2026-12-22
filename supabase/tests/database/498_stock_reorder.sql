@@ -376,7 +376,7 @@ begin
     v_order ->> 'id', v_order ->> 'revision', gen_random_uuid()))::jsonb;
   perform pg_temp.arrives(v_order, '12');
   v_id := pg_temp.run_as(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)::text', pg_temp.u(103), gen_random_uuid(),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(403), 'original_reference', 'SYR-1', 'due_on', current_date + 30, 'payer_kind', 'unpaid',
+    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(403), 'original_reference', 'SYR-1', 'due_on', public.workspace_today(pg_temp.u(103)) + 30, 'payer_kind', 'unpaid',
       'lines', jsonb_build_array(jsonb_build_object('description', 'Syrup', 'net_cents', 6000, 'tax_cents', 1200, 'gross_cents', 7200, 'tax_rate_percent', 20)))))::jsonb ->> 'purchase_id';
   perform pg_temp.run_as(pg_temp.u(1), format('select public.link_purchase_to_order_v1(%L, %L, %L)::text', pg_temp.u(103), v_id, v_order ->> 'id'));
   perform pg_temp.run_as(pg_temp.u(1), format('select public.submit_purchase_v1(%L, %L, %s, %L)::text', pg_temp.u(103), v_id, pg_temp.rev(v_id), gen_random_uuid()));

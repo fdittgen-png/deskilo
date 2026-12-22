@@ -43,8 +43,8 @@
   "stockReorderFigures": "{onHand} vorrätig · {onOrder} bestellt · {promised} zugesagt",
   "stockReorderFiguresAllPlaces": "{onHand} vorrätig · für alle Orte: {onOrder} bestellt, {promised} zugesagt",
   "stockReorderInDrafts": "{drafted} in Bestellentwürfen",
-  "stockReorderUnread": "{count, plural, =1{1 Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung} other{{count} Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung}}",
+  "stockReorderUnread": "{count, plural, one{{count} Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung} other{{count} Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung}}",
   "stockReorderOnItsWay": "Unterwegs",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 Zeile braucht einen Preis} other{{count} Zeilen brauchen einen Preis}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} Zeile braucht einen Preis} other{{count} Zeilen brauchen einen Preis}}",
   "stockReorderOpenDraft": "Bestellentwurf öffnen"
 }

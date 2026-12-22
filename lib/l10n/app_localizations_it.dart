@@ -50493,7 +50493,8 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count righe d\'ordine non sono contate: la loro unità non ha conversione',
-      one: '1 riga d\'ordine non è contata: la sua unità non ha conversione',
+      one:
+          '$count riga d\'ordine non è contata: la sua unità non ha conversione',
     );
     return '$_temp0';
   }
@@ -50504,7 +50505,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count righe hanno bisogno di un prezzo',
-      one: '1 riga ha bisogno di un prezzo',
+      one: '$count riga ha bisogno di un prezzo',
     );
     return '$_temp0';
   }

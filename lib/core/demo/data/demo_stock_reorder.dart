@@ -5,9 +5,8 @@
 // milk above theirs. "Low" is read from the ONE Demo ledger, so a delivery put away or a movement
 // made on the Transfers page lifts or lowers it; the replenishment list groups what is low by the
 // supplier whose article is preferred (the beans), and the syrup has none ("no supplier chosen").
-// What is on its way and what was promised are read from the business's own orders (demo_stock_outlook.dart). A draft is
+// What is on its way and what was promised are read from the business's own orders (DemoStockOutlook). A draft is
 // saved among its purchase orders, once per request, at the article's price: nothing is ordered or sent.
-import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
@@ -16,8 +15,43 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
-import 'demo_stock_outlook.dart';
 import 'purchase_order_repository.dart';
+
+/// Reads the open goods lines of the business's customer orders.
+typedef DemoPromisedGoods = Future<List<DemoPromisedLine>> Function();
+
+/// The outlook of the items of [_ledger], from the business's purchase orders and what it promised, each line in the
+/// item's inventory unit. A business with neither (a test's bare ledger) expects and owes nothing.
+class DemoStockOutlook {
+  DemoStockOutlook(this._ledger, {this._orders, this._promised});
+
+  final DemoStockLedger _ledger;
+  final FakePurchaseOrderRepository? _orders;
+  final DemoPromisedGoods? _promised;
+
+  /// The figures of item [itemId]; [allPlaces] when it has several reorder points, which its orders are shared by.
+  Future<StockOutlook> of(String itemId, {required bool allPlaces}) async {
+    var (onOrder, inDrafts, promised) = (ExactQuantity.zero, ExactQuantity.zero, ExactQuantity.zero);
+    var unread = 0;
+    ExactQuantity counted(String unit, ExactQuantity quantity) {
+      if (unit.isEmpty || unit == _ledger.itemOf(itemId)?.unit) return quantity;
+      final converted = _ledger.inInventoryUnit(itemId, unit, quantity);
+      // a unit with no factor: said to be unread, never guessed
+      if (converted == null) unread++;
+      return converted ?? ExactQuantity.zero;
+    }
+
+    for (final l in _orders?.openLines ?? const <DemoOpenOrderLine>[]) {
+      if (l.itemId != itemId) continue;
+      final quantity = counted(l.unit, l.left);
+      l.draft ? inDrafts += quantity : onOrder += quantity;
+    }
+    for (final l in await _promised?.call() ?? const <DemoPromisedLine>[]) {
+      if (l.itemId == itemId && !l.left.isZero) promised += counted(l.unit, l.left);
+    }
+    return StockOutlook(onOrder: onOrder, inDrafts: inDrafts, promised: promised, unread: unread, allPlaces: allPlaces);
+  }
+}
 
 /// The preferred article of an item: its supplier, its reference and unit, and what an order takes from it. The price is
 /// per unit, in minor units of the currency.
@@ -73,8 +107,7 @@ class DemoStockReorder implements StockReorder {
   ({String id, String name})? _supplierOf(String itemId) {
     final article = _preferred[itemId];
     if (article == null) return null;
-    final last = _orders?.orders.where((o) => o.lines.any((l) => l.serviceId == itemId)).lastOrNull;
-    return last == null ? (id: article.supplierId, name: article.supplierName) : (id: last.supplierId, name: last.supplierName);
+    return _orders?.lastSupplierOf(itemId) ?? (id: article.supplierId, name: article.supplierName);
   }
 
   final _drafts = <String, ReplenishmentDraft>{};
@@ -232,30 +265,23 @@ class DemoStockReorder implements StockReorder {
     if (orders == null) {
       return _drafts.putIfAbsent(requestId, () => (orderId: null, number: 'DRAFT-${_drafts.length + 1}', withoutPrice: 0));
     }
-    final today = orders.now();
     var (without, lead) = (0, 0);
-    final drafted = <PurchaseOrderLineDraft>[];
+    final drafted = <DemoReplenishedLine>[];
     for (final l in lines) {
       final article = _preferred[l.itemId]!;
       // a price in another currency than the order's is never read as an amount of it
       final priced = article.currency == orders.currency;
       if (!priced) without++;
       if (article.leadDays > lead) lead = article.leadDays;
-      drafted.add(
-        PurchaseOrderLineDraft(
-          serviceId: l.itemId,
-          description: '${article.ref} ${l.itemName}',
-          quantity: (double.parse(l.quantity.text) / article.multiple).ceilToDouble() * article.multiple,
-          unit: article.unit,
-          unitPriceCents: priced ? article.priceCents : 0,
-        ),
-      );
+      drafted.add((
+        itemId: l.itemId,
+        description: '${article.ref} ${l.itemName}',
+        unit: article.unit,
+        quantity: (double.parse(l.quantity.text) / article.multiple).ceilToDouble() * article.multiple,
+        unitPriceCents: priced ? article.priceCents : 0,
+      ));
     }
-    final saved = await orders.save(
-      workspaceId,
-      requestId,
-      PurchaseOrderDraft(supplierId: supplierId, lines: drafted, expectedOn: DateTime(today.year, today.month, today.day + lead)),
-    );
-    return (orderId: saved.id, number: saved.reference, withoutPrice: without);
+    final saved = await orders.saveReplenishment(workspaceId, requestId, supplierId: supplierId, lines: drafted, leadDays: lead);
+    return (orderId: saved.id, number: saved.number, withoutPrice: without);
   }
 }

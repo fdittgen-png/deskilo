@@ -78590,13 +78590,13 @@ abstract class AppLocalizations {
   /// Reorder page: how many open order lines could not be converted to the item unit
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}'**
+  /// **'{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}'**
   String stockReorderUnread(int count);
 
   /// Reorder page: lines of the draft order just made that have no price yet
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 line needs a price} other{{count} lines need a price}}'**
+  /// **'{count, plural, one{{count} line needs a price} other{{count} lines need a price}}'**
   String stockReorderWithoutPrice(int count);
 
   /// #4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)

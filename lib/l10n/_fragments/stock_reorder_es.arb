@@ -43,8 +43,8 @@
   "stockReorderFigures": "{onHand} disponibles · {onOrder} pedidos · {promised} comprometidos",
   "stockReorderFiguresAllPlaces": "{onHand} disponibles · para todos los lugares: {onOrder} pedidos, {promised} comprometidos",
   "stockReorderInDrafts": "{drafted} en borradores de pedido",
-  "stockReorderUnread": "{count, plural, =1{1 línea de pedido no se cuenta: su unidad no tiene conversión} other{{count} líneas de pedido no se cuentan: su unidad no tiene conversión}}",
+  "stockReorderUnread": "{count, plural, one{{count} línea de pedido no se cuenta: su unidad no tiene conversión} other{{count} líneas de pedido no se cuentan: su unidad no tiene conversión}}",
   "stockReorderOnItsWay": "En camino",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 línea necesita un precio} other{{count} líneas necesitan un precio}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} línea necesita un precio} other{{count} líneas necesitan un precio}}",
   "stockReorderOpenDraft": "Abrir el borrador de pedido"
 }

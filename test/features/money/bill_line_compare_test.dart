@@ -261,30 +261,28 @@ void main() {
     Finder field(String key) => find.byKey(ValueKey(key));
     String typed(String key) =>
         tester.widget<EditableText>(find.descendant(of: field(key), matching: find.byType(EditableText))).controller.text;
-    await tester.tap(field('open'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(field('purchase-order-link'));
-    await tester.tap(field('purchase-order-link'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining(order.reference).last);
-    await tester.pumpAndSettle();
+    // taps what is found, then lets the menus and the reads of the order's bills finish
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(field('open'));
+    await tap(field('purchase-order-link'));
+    await tap(find.textContaining(order.reference).last);
     expect(typed('purchase-gross'), '150');
 
     // the paper says 8: the comparison offers the 6 that were accepted
-    await tester.ensureVisible(field('purchase-item'));
-    await tester.tap(field('purchase-item'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Goods').last);
-    await tester.pumpAndSettle();
+    await tap(field('purchase-item'));
+    await tap(find.text('Goods').last);
     await tester.enterText(field('purchase-quantity'), '6');
     await tester.pumpAndSettle();
     expect(field('purchase-match-take-1'), findsNothing, reason: 'the bill charges what was accepted');
     await tester.enterText(field('purchase-quantity'), '8');
     await tester.enterText(field('purchase-gross'), '200');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(field('purchase-match-take-1'));
-    await tester.tap(field('purchase-match-take-1'));
-    await tester.pumpAndSettle();
+    await tap(field('purchase-match-take-1'));
     expect(typed('purchase-quantity'), '6');
     expect(typed('purchase-gross'), '150');
     expect(field('purchase-match-take-1'), findsNothing);

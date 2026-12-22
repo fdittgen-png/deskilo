@@ -50022,7 +50022,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count order lines are not counted: their unit has no conversion',
-      one: '1 order line is not counted: its unit has no conversion',
+      one: '$count order line is not counted: its unit has no conversion',
     );
     return '$_temp0';
   }
@@ -50033,7 +50033,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count lines need a price',
-      one: '1 line needs a price',
+      one: '$count line needs a price',
     );
     return '$_temp0';
   }

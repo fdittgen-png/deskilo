@@ -50572,7 +50572,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other:
           '$count Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung',
       one:
-          '1 Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung',
+          '$count Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung',
     );
     return '$_temp0';
   }
@@ -50583,7 +50583,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Zeilen brauchen einen Preis',
-      one: '1 Zeile braucht einen Preis',
+      one: '$count Zeile braucht einen Preis',
     );
     return '$_temp0';
   }

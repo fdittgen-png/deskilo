@@ -141,6 +141,8 @@ begin
       from public.stock_low_rows(p_workspace_id, p_site_id) r), '[]'::jsonb));
 end;
 $function$;
+revoke execute on function public.stock_low_v1(uuid, uuid) from public, anon;
+grant execute on function public.stock_low_v1(uuid, uuid) to authenticated;
 
 -- What to order from whom, in the purchase unit of the preferred article: what is left to propose, and apart from it
 -- what is low but already on its way.
@@ -201,6 +203,8 @@ begin
   );
 end;
 $function$;
+revoke execute on function public.stock_replenishment_v1(uuid, uuid) from public, anon;
+grant execute on function public.stock_replenishment_v1(uuid, uuid) to authenticated;
 
 -- A draft purchase order of [p_lines] from [p_supplier_id], priced from the preferred articles. [without_price] in the
 -- answer counts the lines whose article has no price in the business's currency.
@@ -286,6 +290,8 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'replenishment_draft', v_digest, v_order);
 end;
 $function$;
+revoke execute on function public.create_replenishment_draft_v1(uuid, uuid, uuid, jsonb) from public, anon;
+grant execute on function public.create_replenishment_draft_v1(uuid, uuid, uuid, jsonb) to authenticated;
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$

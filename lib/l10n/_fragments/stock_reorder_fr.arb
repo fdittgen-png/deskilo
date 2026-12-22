@@ -43,8 +43,8 @@
   "stockReorderFigures": "{onHand} en stock · {onOrder} en commande · {promised} promis",
   "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
   "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
-  "stockReorderUnread": "{count, plural, =1{1 ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
   "stockReorderOnItsWay": "En route",
-  "stockReorderWithoutPrice": "{count, plural, =1{1 ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
   "stockReorderOpenDraft": "Ouvrir le brouillon de commande"
 }

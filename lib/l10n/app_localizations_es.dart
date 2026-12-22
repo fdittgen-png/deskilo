@@ -50416,7 +50416,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$count líneas de pedido no se cuentan: su unidad no tiene conversión',
-      one: '1 línea de pedido no se cuenta: su unidad no tiene conversión',
+      one: '$count línea de pedido no se cuenta: su unidad no tiene conversión',
     );
     return '$_temp0';
   }
@@ -50427,7 +50427,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count líneas necesitan un precio',
-      one: '1 línea necesita un precio',
+      one: '$count línea necesita un precio',
     );
     return '$_temp0';
   }

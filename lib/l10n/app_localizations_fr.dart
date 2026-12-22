@@ -50644,7 +50644,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count lignes de commande ne sont pas comptées : leur unité n\'a pas de conversion',
-      one: '1 ligne de commande n\'est pas comptée : son unité n\'a pas de conversion',
+      one:
+          '$count ligne de commande n\'est pas comptée : son unité n\'a pas de conversion',
     );
     return '$_temp0';
   }
@@ -50655,7 +50656,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count lignes ont besoin d’un prix',
-      one: '1 ligne a besoin d’un prix',
+      one: '$count ligne a besoin d’un prix',
     );
     return '$_temp0';
   }

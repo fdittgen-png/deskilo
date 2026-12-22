@@ -65016,7 +65016,7 @@
   "@stockReorderToOrderTitle": {
     "description": "#4294 reorder: a label or a message"
   },
-  "stockReorderUnread": "{count, plural, =1{1 order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}",
+  "stockReorderUnread": "{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}",
   "@stockReorderUnread": {
     "description": "Reorder page: how many open order lines could not be converted to the item unit",
     "placeholders": {
@@ -65025,7 +65025,7 @@
       }
     }
   },
-  "stockReorderWithoutPrice": "{count, plural, =1{1 line needs a price} other{{count} lines need a price}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} line needs a price} other{{count} lines need a price}}",
   "@stockReorderWithoutPrice": {
     "description": "Reorder page: lines of the draft order just made that have no price yet",
     "placeholders": {

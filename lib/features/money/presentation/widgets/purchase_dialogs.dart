@@ -266,6 +266,12 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     if (start != null && mounted && _orderId == order.id && _gross.text.isEmpty) _putAmounts(start);
   }
 
+  /// Keeps the item as entered; the comparison reads it.
+  void _enterItem(PurchaseItemEntry entry) {
+    _item = entry;
+    _itemChanged.value++;
+  }
+
   /// Charges the accepted quantity of the order line of [c] in place of the one typed, at the ordered price.
   void _takeAccepted(LineComparison c) {
     setState(() {
@@ -466,10 +472,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 workspaceId: widget.workspaceId,
                 initial: _item,
                 // recorder-key-exempt: a data callback; the fields are keyed.
-                onChanged: (entry) {
-                  _item = entry;
-                  _itemChanged.value++; // #4964: the comparison reads the item as entered
-                },
+                onChanged: _enterItem,
               ),
             ]),
           ],
