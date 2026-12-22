@@ -6,16 +6,18 @@ CREATE OR REPLACE FUNCTION public.purchase_approval_eligible(p_workspace_id uuid
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select d.id, d.created_datetime, d.revision,
-         (not maker.is_maker or totals.gross_cents < coalesce(
-           (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint),
-         not maker.is_maker, totals.gross_cents
-    from public.purchase_documents d
+  -- whether the member is the only one who can decide is asked once, not for every bill of theirs
+  with alone as materialized (
+    select coalesce(public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id) = 'sole', false) as sole)
+  select d.id, d.created_datetime, d.revision, rule.may_approve, not maker.is_maker or alone.sole, totals.gross_cents
+    from alone
+    cross join public.purchase_documents d
     cross join lateral (select coalesce(sum(l.gross_cents), 0)::bigint as gross_cents
                           from public.purchase_lines l where l.purchase_id = d.id) totals
     cross join lateral (select coalesce(d.submitter_member_id = p_member_id, false)
                                or coalesce(d.submitted_by_member_id = p_member_id, false) as is_maker) maker
-   where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending'
-     and (not maker.is_maker or totals.gross_cents < coalesce(
-       (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint)
+    cross join lateral (select case when not maker.is_maker or alone.sole then true
+                                    else public.may_decide_own(p_workspace_id, 'approveExpenses', p_member_id,
+                                                               totals.gross_cents) is not null end as may_approve) rule
+   where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending' and rule.may_approve
 $function$

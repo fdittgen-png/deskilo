@@ -20,7 +20,7 @@
   "@purchasesRejectReason": {
     "description": "#2574 supplier bills"
   },
-  "purchasesDecisionRefused": "No se registró. Debe decidir otra persona distinta de quien la envió, y la factura debe seguir pendiente.",
+  "purchasesDecisionRefused": "No se registró nada. La factura cambió entretanto, o tiene que decidirlo otra persona.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -48,7 +48,7 @@
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditRefused": "No se aplicó. Otra persona distinta de quien la registró debe aplicarla a una factura aprobada del mismo proveedor que aún deba al menos ese importe.",
+  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },

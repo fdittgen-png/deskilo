@@ -20,7 +20,4 @@ mixin DemoPurchaseMakerTracking {
 
   bool isDemoMaker(String id) =>
       billMaker[id] == actor() || billSubmitter[id] == actor();
-
-  /// #4968 -- the Demo's `purchase.single_approval_below_units`: below it, the maker may also release its own held bill.
-  int singleApprovalBelowUnits = 0;
 }

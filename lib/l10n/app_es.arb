@@ -6449,6 +6449,14 @@
     "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Adjuntar los PDF de las facturas y enlazarlos desde cada línea (Beleglink)",
+  "decideAllowLimit": "Permitírselo hasta un importe",
+  "decideAloneAction": "{action} (usted es la única persona que puede)",
+  "decideHistoryLine": "{what} · {amount}",
+  "decideHistoryTitle": "Decidido por la única persona que podía",
+  "decideNobody": "Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.",
+  "decidePeopleAnd": "{names} y {count, plural, one{1 persona más} other{{count} personas más}}",
+  "decidePeopleUnnamed": "{count, plural, one{1 otra persona} other{otras {count} personas}}",
+  "decideWaitingFor": "A la espera de: {who}",
   "decisionSurfaceEmpty": "Nada le espera",
   "@decisionSurfaceEmpty": {
     "description": "#1247: decisionSurfaceEmpty"
@@ -9101,6 +9109,7 @@
   },
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
+  "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
   "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
   "eventStockCountOverdue": "El recuento cíclico «{plan}» sigue abierto después de su fecha.",
@@ -9192,6 +9201,7 @@
   "eventTypeSessionRoomReservation": "Reserva de sala",
   "eventTypeSessionSubstitute": "Sustituto para una sesión",
   "eventTypeSettlementReview": "Liquidación por revisar",
+  "eventTypeSoleDecision": "Decidido a solas",
   "eventTypeSpaceReservation": "Reservas de espacios enteros",
   "eventTypeStockCountOverdue": "Recuento cíclico vencido",
   "eventTypeStockLow": "Existencias bajas",
@@ -20531,11 +20541,11 @@
       }
     }
   },
-  "purchasesCreditRefused": "No se aplicó. Otra persona distinta de quien la registró debe aplicarla a una factura aprobada del mismo proveedor que aún deba al menos ese importe.",
+  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesDecisionRefused": "No se registró. Debe decidir otra persona distinta de quien la envió, y la factura debe seguir pendiente.",
+  "purchasesDecisionRefused": "No se registró nada. La factura cambió entretanto, o tiene que decidirlo otra persona.",
   "@purchasesDecisionRefused": {
     "description": "#2574 supplier bills"
   },
@@ -21503,6 +21513,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
+  "refusalDecideOwn": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.",
+  "refusalDecideOwnWho": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: {who}.",
   "refusalExpenseCategory": "Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -21547,7 +21559,6 @@
   },
   "refusalPayableHeld": "Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.",
   "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
-  "refusalPayableReleaseSelf": "Otra persona libera una factura retenida que usted registró o envió a aprobación.",
   "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -25716,7 +25727,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Una factura de proveedor inferior a este importe puede ser aprobada por quien la redactó o la envió, si puede aprobar gastos. 0 mantiene la regla de que otra persona apruebe cada factura. Rechazar siempre requiere a otra persona.",
+  "settingHintPurchaseSingleApproval": "Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26094,7 +26105,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Facturas que una sola persona puede aprobar por debajo de (unidades monetarias)",
+  "settingLabelPurchaseSingleApproval": "Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -27344,6 +27355,7 @@
       }
     }
   },
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",

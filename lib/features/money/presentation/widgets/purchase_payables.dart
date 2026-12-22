@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -14,6 +15,7 @@ import '../../domain/purchase.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_balance_provider.dart';
+import '../own_decision_words.dart';
 import 'purchase_labels.dart';
 import 'purchase_offset_dialog.dart';
 import 'purchase_payment_dialogs.dart';
@@ -41,6 +43,9 @@ String claimStatusLabel(
     format.moneyIn(o.currency).formatMinor(o.remainingCents),
   );
 }
+
+/// Whether the next step on [o] waits for another person because it is a decision on the reader's own.
+bool payableWaits(PurchaseObligation o) => (o.payable || o.releasable) && !o.stepAllowed;
 
 /// The To-pay list: what the space still owes for approved purchases, one
 /// group per kind of creditor. A row opens the document behind it.
@@ -110,6 +115,7 @@ class PurchasePayablesView extends ConsumerWidget {
         ? ref.watch(payablesProvider(workspaceId))
         : AsyncValue.data(supplierRows!);
     final names = ref.watch(memberLabelsProvider);
+    final filming = ref.watch(recordingPrivacyProvider);
     final rows = payables.value;
     if (rows == null) {
       // A failed read is said, never shown as nothing owed.
@@ -150,6 +156,7 @@ class PurchasePayablesView extends ConsumerWidget {
                   purchaseKindLabel(l10n, r.purchase.kind),
                   if (r.purchase.category.isNotEmpty) r.purchase.category,
                   claimStatusLabel(l10n, r.obligation, appFormatOf(context)),
+                  if (payableWaits(r.obligation)) decisionWaitingText(l10n, r.obligation.own!.waits, filming: filming),
                 ].join(' · '),
               ),
               trailing: Row(
@@ -158,21 +165,21 @@ class PurchasePayablesView extends ConsumerWidget {
                   Text(
                     appFormatOf(context).moneyIn(r.obligation.currency).formatMinor(r.obligation.amountCents),
                   ),
-                  if (canPay && r.obligation.payable && !r.obligation.mine)
+                  if (canPay && r.obligation.payable && r.obligation.stepAllowed)
                     IconButton(
                       key: ValueKey('payable-pay-${r.obligation.id}'),
-                      tooltip: l10n.purchasesPayAction,
+                      tooltip: ownActionLabel(l10n, l10n.purchasesPayAction, r.obligation.own?.rule),
                       icon: const Icon(Icons.payments_outlined),
                       onPressed: () => _pay(context, ref, r.obligation),
                     ),
                   if (canPay &&
                       canOffset &&
                       r.obligation.payable &&
-                      !r.obligation.mine &&
+                      r.obligation.offsetAllowed &&
                       r.obligation.creditorKind == CreditorKind.member)
                     IconButton(
                       key: ValueKey('payable-offset-${r.obligation.id}'),
-                      tooltip: l10n.purchasesOffsetAction,
+                      tooltip: ownActionLabel(l10n, l10n.purchasesOffsetAction, r.obligation.own?.offsetRule),
                       icon: const Icon(Icons.swap_horiz),
                       onPressed: () => _offset(context, ref, r.obligation),
                     ),
