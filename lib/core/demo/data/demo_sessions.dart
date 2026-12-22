@@ -650,6 +650,13 @@ class DemoSessionBooking implements SessionBookingPort {
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko09, 'unknown');
     final (:booking, :memberId) = _bookings[i];
+    // as the server: a marked place keeps its record, and a class that has begun is no longer the person's to cancel
+    if (booking.state == SessionBookingState.attended || booking.state == SessionBookingState.noShow) {
+      throw _refused(DkCode.dko09, 'attendance_marked');
+    }
+    if (booking.state == SessionBookingState.booked && !_of(booking.sessionId).startsAt.isAfter(_now())) {
+      throw _refused(DkCode.dko09, SessionBookingRefusal.closed.wire);
+    }
     final late = booking.lateAt(_now());
     if (booking.state != SessionBookingState.cancelled) {
       final s = _of(booking.sessionId);

@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/business_cancel.dart';
+import '../domain/session_roster.dart';
 import 'in_memory_session_roster.dart';
 
 /// The [BusinessCancelPort] of the in-memory rosters.
@@ -35,6 +36,10 @@ class InMemoryBusinessCancel implements BusinessCancelPort {
   }) async {
     if (_answers[requestId] case final done?) return done;
     if (!_holds(bookingId)) throw _refused(DkCode.dko09, 'unknown');
+    // a marked place keeps its record until the attendance is corrected
+    if (_roster.placeOf(bookingId)?.state case RosterPlaceState.attended || RosterPlaceState.noShow) {
+      throw _refused(DkCode.dko09, 'attendance_marked');
+    }
     // no deposit is kept in memory: there are no arrhes to compensate
     if (compensationMinor != 0) throw _refused(DkCode.dko08, 'compensation');
     _roster.dropPlace(bookingId);
