@@ -9,12 +9,16 @@
 # side by side, RACE_JOBS at a time, each on a copy of the database that no other
 # script uses meanwhile (scripts/lib/db_copies.sh).
 #
+# One of the list has a single session: scripts/posted_documents_check.sh, two
+# minutes of work that would lengthen any job as a step of its own. Here it works
+# while the others wait.
+#
 #   scripts/races_run.sh <db-url>              every script
 #   scripts/races_run.sh <db-url> <name>...    these only, by file name in scripts/
 #
 # Exit 1 when one fails; the last lines name it and what it said. On GitHub the
 # full run writes a verdict for each row of the quality report as a step output:
-# concurrency, flags, mcp.
+# concurrency, flags, mcp, posted.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 . scripts/lib/db_copies.sh
@@ -24,6 +28,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 # what the database jobs run (tool/ci_classify/closure.dart), and a script that
 # is missing here fails test/tool/races_run_test.dart.
 ALL='
+scripts/posted_documents_check.sh
 scripts/stock_transfer_race.sh
 scripts/snapshot_concurrency_check.sh
 scripts/db_race_check.sh
@@ -88,14 +93,15 @@ for f in ${failed[@]+"${failed[@]}"}; do echo "::error::$f failed:"; tail -5 "$w
 echo "races: ${#names[@]} scripts in $SECONDS s, ${#failed[@]} failed"
 
 if [ $# -eq 0 ] && [ -n "${GITHUB_OUTPUT:-}" ]; then
-  flags=success mcp=success concurrency=success
+  flags=success mcp=success posted=success concurrency=success
   for f in ${failed[@]+"${failed[@]}"}; do
     case "$f" in
       feature_flags_race.sh) flags=failure ;;
       db_race_check.sh) mcp=failure ;;
+      posted_documents_check.sh) posted=failure ;;
       *) concurrency=failure ;;
     esac
   done
-  printf '%s\n' "concurrency=$concurrency" "flags=$flags" "mcp=$mcp" >> "$GITHUB_OUTPUT"
+  printf '%s\n' "concurrency=$concurrency" "flags=$flags" "mcp=$mcp" "posted=$posted" >> "$GITHUB_OUTPUT"
 fi
 [ ${#failed[@]} -eq 0 ]

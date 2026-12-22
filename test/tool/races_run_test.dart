@@ -80,7 +80,10 @@ void main() {
         ).allMatches(run.output),
         hasLength(_listed().length),
       );
-      expect(outputs, 'concurrency=success\nflags=success\nmcp=success\n');
+      expect(
+        outputs,
+        'concurrency=success\nflags=success\nmcp=success\nposted=success\n',
+      );
       expect(
         run.lastIndexOf('drop database if exists test_copy_6 '),
         isNot(-1),
@@ -92,12 +95,19 @@ void main() {
     for (final (script, rows) in [
       (
         'feature_flags_race.sh',
-        'concurrency=success\nflags=failure\nmcp=success\n',
+        'concurrency=success\nflags=failure\nmcp=success\nposted=success\n',
       ),
-      ('db_race_check.sh', 'concurrency=success\nflags=success\nmcp=failure\n'),
+      (
+        'db_race_check.sh',
+        'concurrency=success\nflags=success\nmcp=failure\nposted=success\n',
+      ),
       (
         'till_last_lot_race.sh',
-        'concurrency=failure\nflags=success\nmcp=success\n',
+        'concurrency=failure\nflags=success\nmcp=success\nposted=success\n',
+      ),
+      (
+        'posted_documents_check.sh',
+        'concurrency=success\nflags=success\nmcp=success\nposted=failure\n',
       ),
     ]) {
       final (:run, :outputs) = await _races(red: script);
