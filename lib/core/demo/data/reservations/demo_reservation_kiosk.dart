@@ -2,6 +2,7 @@
 //
 // #4718 -- the wall device: a badge identified, and the act it asks (kiosk_act, 0043/0050), validated through the same
 // booking contract as every other entry point (#637).
+import '../../../codes/dk_code.dart';
 import '../demo_booking_refusal.dart';
 import 'demo_reservation_book.dart';
 import 'demo_reservation_rules.dart';
@@ -59,10 +60,13 @@ class DemoReservationKiosk {
     return 'res-kiosk-${_b.kioskActs.length}';
   }
 
-  /// The sentinel token models an unknown/revoked badge (kiosk_act's pinned refusal, 0043).
+  /// The sentinel token models an unknown/revoked badge (the refusal of kiosk_act and kiosk_identify).
   void _refuseUnknown(String badgeToken) {
     if (badgeToken == 'bad-badge') {
-      throw demoBookingRefusal(message: 'badge not recognized');
+      throw demoBookingRefusal(
+        message: 'badge not recognized',
+        code: DkCode.dkk47,
+      );
     }
   }
 

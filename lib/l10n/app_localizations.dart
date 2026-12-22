@@ -17503,6 +17503,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Reminder shared for {number}} other{{count} reminders shared for {number}}}'**
   String customerStoryReminders(int count, String number);
 
+  /// the billing customer record: the button that links the customer to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Link to a supplier'**
+  String get customerSupplierLink;
+
+  /// the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'You owe this supplier: {amount}'**
+  String customerSupplierOwed(String amount);
+
+  /// the billing customer record: the title of the choice of supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Which supplier is this customer?'**
+  String get customerSupplierPickTitle;
+
+  /// the billing customer record: asks whether the customer is also a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Is this customer also one of your suppliers?'**
+  String get customerSupplierQuestion;
+
+  /// the billing customer record: why a supplier is offered first
+  ///
+  /// In en, this message translates to:
+  /// **'Same name as the customer'**
+  String get customerSupplierSuggested;
+
   /// Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with.
   ///
   /// In en, this message translates to:
@@ -22545,7 +22575,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The platform accepted the test document: this workspace issues invoices.'**
+  /// **'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.'**
   String get einvoiceTestAccepted;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22575,7 +22605,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
+  /// **'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.'**
   String get einvoiceTestIntro;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -22641,7 +22671,7 @@ abstract class AppLocalizations {
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
   /// In en, this message translates to:
-  /// **'Open issuing with a test document'**
+  /// **'Try the platform with a test document'**
   String get einvoiceTestTitle;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
@@ -48866,6 +48896,120 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
+  /// National e-invoicing channel: nationalChannelsAuthorised
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: recorded. Live invoices are issued.'**
+  String get nationalChannelsAuthorised;
+
+  /// National e-invoicing channel: nationalChannelsChanged
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.'**
+  String get nationalChannelsChanged;
+
+  /// National e-invoicing channel: nationalChannelsDay
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the authorisation'**
+  String get nationalChannelsDay;
+
+  /// National e-invoicing channel: nationalChannelsDayNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the day, today or earlier.'**
+  String get nationalChannelsDayNeeded;
+
+  /// National e-invoicing channel: nationalChannelsEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No business of this installation is connected to a national channel.'**
+  String get nationalChannelsEmpty;
+
+  /// National e-invoicing channel: nationalChannelsEvidence
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {reference}, {day}'**
+  String nationalChannelsEvidence(String reference, String day);
+
+  /// National e-invoicing channel: nationalChannelsFormIntro
+  ///
+  /// In en, this message translates to:
+  /// **'For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.'**
+  String nationalChannelsFormIntro(String name, String taxNumbers);
+
+  /// National e-invoicing channel: nationalChannelsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.'**
+  String get nationalChannelsIntro;
+
+  /// National e-invoicing channel: nationalChannelsKeptOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.'**
+  String get nationalChannelsKeptOpen;
+
+  /// National e-invoicing channel: nationalChannelsNotSaved
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded.'**
+  String get nationalChannelsNotSaved;
+
+  /// National e-invoicing channel: nationalChannelsNotTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: none accepted with the present settings.'**
+  String get nationalChannelsNotTested;
+
+  /// National e-invoicing channel: nationalChannelsRecord
+  ///
+  /// In en, this message translates to:
+  /// **'Record the authorisation'**
+  String get nationalChannelsRecord;
+
+  /// National e-invoicing channel: nationalChannelsReference
+  ///
+  /// In en, this message translates to:
+  /// **'Reference of the authorisation'**
+  String get nationalChannelsReference;
+
+  /// National e-invoicing channel: nationalChannelsReferenceHelper
+  ///
+  /// In en, this message translates to:
+  /// **'The number or file reference the authority gave. Never a password or a key.'**
+  String get nationalChannelsReferenceHelper;
+
+  /// National e-invoicing channel: nationalChannelsReferenceNeeded
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference.'**
+  String get nationalChannelsReferenceNeeded;
+
+  /// National e-invoicing channel: nationalChannelsRefused
+  ///
+  /// In en, this message translates to:
+  /// **'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.'**
+  String get nationalChannelsRefused;
+
+  /// National e-invoicing channel: nationalChannelsTested
+  ///
+  /// In en, this message translates to:
+  /// **'Test: accepted by the platform.'**
+  String get nationalChannelsTested;
+
+  /// National e-invoicing channel: nationalChannelsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'National e-invoicing channels'**
+  String get nationalChannelsTitle;
+
+  /// National e-invoicing channel: nationalChannelsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.'**
+  String get nationalChannelsWaiting;
+
   /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
@@ -72353,7 +72497,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowEinvoicingChannel
   ///
   /// In en, this message translates to:
-  /// **'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.'**
+  /// **'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.'**
   String get setupGrowEinvoicingChannel;
 
   /// #2875 setup grow steps: setupGrowEinvoicingIncomplete
@@ -81670,6 +81814,12 @@ abstract class AppLocalizations {
   /// **'Someone changed this link meanwhile; it is shown again as it is now.'**
   String get supplierPartyChanged;
 
+  /// the choice of whom a supplier is: the row is a billing customer, not a member
+  ///
+  /// In en, this message translates to:
+  /// **'Billing customer'**
+  String get supplierPartyCustomerTag;
+
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
@@ -81679,8 +81829,14 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'This supplier or member is no longer here.'**
+  /// **'This supplier, member or customer is no longer here.'**
   String get supplierPartyGone;
+
+  /// the supplier record: the billing customer it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a billing customer: {name}'**
+  String supplierPartyIsCustomer(String name);
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
@@ -81691,7 +81847,7 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Link to a member'**
+  /// **'Link to a member or customer'**
   String get supplierPartyLink;
 
   /// #3855/#4690 the supplier record: the member it also is
@@ -81709,19 +81865,19 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Linking a supplier to a member needs the purchases and billing customers rights.'**
+  /// **'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.'**
   String get supplierPartyNotAllowed;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Which member is this supplier?'**
+  /// **'Which member or billing customer is this supplier?'**
   String get supplierPartyPickTitle;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Is this supplier also one of your members?'**
+  /// **'Is this supplier also one of your members or billing customers?'**
   String get supplierPartyQuestion;
 
   /// #3855/#4690 the supplier record: the member it also is

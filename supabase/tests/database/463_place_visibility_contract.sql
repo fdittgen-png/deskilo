@@ -201,7 +201,7 @@ $$;
 select is(pg_temp.kiosk('place-outsider',kind,id),pg_temp.kiosk('place-outsider',kind,pg_temp.u(999)),
  'badge holder outside the audience: kiosk ' || kind || ' answers as unknown')
  from (values ('seat',pg_temp.u(332)),('level',pg_temp.u(302))) x(kind,id);
-select is(pg_temp.kiosk('place-outsider','seat',pg_temp.u(332)), 'ERR P0001 unknown seat', 'kiosk reaches the seat lookup');
+select is(pg_temp.kiosk('place-outsider','seat',pg_temp.u(332)), 'ERR DKK41 unknown seat', 'kiosk reaches the seat lookup');
 select is(pg_temp.kiosk('place-outsider','level',pg_temp.u(302)), 'ERR DKK22 level not bookable as a whole', 'kiosk reaches the level lookup');
 select ok(pg_temp.kiosk('place-audience','seat',pg_temp.u(332)) like '%reservation_id%', 'audience badge books the seat');
 create function pg_temp.cancel(n int, id uuid) returns text language sql as $$

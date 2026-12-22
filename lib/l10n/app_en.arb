@@ -15157,6 +15157,31 @@
       }
     }
   },
+  "customerSupplierLink": "Link to a supplier",
+  "@customerSupplierLink": {
+    "description": "the billing customer record: the button that links the customer to a supplier"
+  },
+  "customerSupplierOwed": "You owe this supplier: {amount}",
+  "@customerSupplierOwed": {
+    "description": "the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerSupplierPickTitle": "Which supplier is this customer?",
+  "@customerSupplierPickTitle": {
+    "description": "the billing customer record: the title of the choice of supplier"
+  },
+  "customerSupplierQuestion": "Is this customer also one of your suppliers?",
+  "@customerSupplierQuestion": {
+    "description": "the billing customer record: asks whether the customer is also a supplier"
+  },
+  "customerSupplierSuggested": "Same name as the customer",
+  "@customerSupplierSuggested": {
+    "description": "the billing customer record: why a supplier is offered first"
+  },
   "dashboardTrendDown": "Down",
   "@dashboardTrendDown": {
     "description": "Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with."
@@ -19235,7 +19260,7 @@
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
   },
-  "einvoiceTestAccepted": "The platform accepted the test document: this workspace issues invoices.",
+  "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19255,7 +19280,7 @@
   "@einvoiceTestFailed": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestIntro": "The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
+  "einvoiceTestIntro": "Send the national platform a test document to check the connection: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
   "@einvoiceTestIntro": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -19304,7 +19329,7 @@
   "@einvoiceTestSent": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestTitle": "Open issuing with a test document",
+  "einvoiceTestTitle": "Try the platform with a test document",
   "@einvoiceTestTitle": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -41326,6 +41351,98 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "nationalChannelsAuthorised": "Production authorisation: recorded. Live invoices are issued.",
+  "@nationalChannelsAuthorised": {
+    "description": "National e-invoicing channel: nationalChannelsAuthorised"
+  },
+  "nationalChannelsChanged": "Production authorisation: no longer valid. The connection changed since it was recorded; the installation's operator records it again.",
+  "@nationalChannelsChanged": {
+    "description": "National e-invoicing channel: nationalChannelsChanged"
+  },
+  "nationalChannelsDay": "Day of the authorisation",
+  "@nationalChannelsDay": {
+    "description": "National e-invoicing channel: nationalChannelsDay"
+  },
+  "nationalChannelsDayNeeded": "Enter the day, today or earlier.",
+  "@nationalChannelsDayNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsDayNeeded"
+  },
+  "nationalChannelsEmpty": "No business of this installation is connected to a national channel.",
+  "@nationalChannelsEmpty": {
+    "description": "National e-invoicing channel: nationalChannelsEmpty"
+  },
+  "nationalChannelsEvidence": "Reference {reference}, {day}",
+  "@nationalChannelsEvidence": {
+    "description": "National e-invoicing channel: nationalChannelsEvidence",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsFormIntro": "For {name} ({taxNumbers}) and its present connection. A new connection or other tax numbers need a new record.",
+  "@nationalChannelsFormIntro": {
+    "description": "National e-invoicing channel: nationalChannelsFormIntro",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "taxNumbers": {
+        "type": "String"
+      }
+    }
+  },
+  "nationalChannelsIntro": "Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.",
+  "@nationalChannelsIntro": {
+    "description": "National e-invoicing channel: nationalChannelsIntro"
+  },
+  "nationalChannelsKeptOpen": "Production authorisation: missing. Invoices are issued as before until the installation's operator records it.",
+  "@nationalChannelsKeptOpen": {
+    "description": "National e-invoicing channel: nationalChannelsKeptOpen"
+  },
+  "nationalChannelsNotSaved": "The authorisation was not recorded.",
+  "@nationalChannelsNotSaved": {
+    "description": "National e-invoicing channel: nationalChannelsNotSaved"
+  },
+  "nationalChannelsNotTested": "Test: none accepted with the present settings.",
+  "@nationalChannelsNotTested": {
+    "description": "National e-invoicing channel: nationalChannelsNotTested"
+  },
+  "nationalChannelsRecord": "Record the authorisation",
+  "@nationalChannelsRecord": {
+    "description": "National e-invoicing channel: nationalChannelsRecord"
+  },
+  "nationalChannelsReference": "Reference of the authorisation",
+  "@nationalChannelsReference": {
+    "description": "National e-invoicing channel: nationalChannelsReference"
+  },
+  "nationalChannelsReferenceHelper": "The number or file reference the authority gave. Never a password or a key.",
+  "@nationalChannelsReferenceHelper": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceHelper"
+  },
+  "nationalChannelsReferenceNeeded": "Enter the reference.",
+  "@nationalChannelsReferenceNeeded": {
+    "description": "National e-invoicing channel: nationalChannelsReferenceNeeded"
+  },
+  "nationalChannelsRefused": "The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.",
+  "@nationalChannelsRefused": {
+    "description": "National e-invoicing channel: nationalChannelsRefused"
+  },
+  "nationalChannelsTested": "Test: accepted by the platform.",
+  "@nationalChannelsTested": {
+    "description": "National e-invoicing channel: nationalChannelsTested"
+  },
+  "nationalChannelsTitle": "National e-invoicing channels",
+  "@nationalChannelsTitle": {
+    "description": "National e-invoicing channel: nationalChannelsTitle"
+  },
+  "nationalChannelsWaiting": "Production authorisation: missing. No live invoice is issued until the installation's operator records it.",
+  "@nationalChannelsWaiting": {
+    "description": "National e-invoicing channel: nationalChannelsWaiting"
+  },
   "navBookClass": "Book a class",
   "@navBookClass": {
     "description": "#4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same"
@@ -60251,7 +60368,7 @@
   "@setupGrowDocumentsSaved": {
     "description": "#2875 setup grow steps: setupGrowDocumentsSaved"
   },
-  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues invoices once the platform has accepted a document of this workspace.",
+  "setupGrowEinvoicingChannel": "Here every invoice goes through the country's national platform: the server issues live invoices once the installation's operator has recorded the production authorisation.",
   "@setupGrowEinvoicingChannel": {
     "description": "#2875 setup grow steps: setupGrowEinvoicingChannel"
   },
@@ -67788,13 +67905,26 @@
   "@supplierPartyChanged": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
+  "supplierPartyCustomerTag": "Billing customer",
+  "@supplierPartyCustomerTag": {
+    "description": "the choice of whom a supplier is: the row is a billing customer, not a member"
+  },
   "supplierPartyFailed": "The link could not be changed. Try again.",
   "@supplierPartyFailed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyGone": "This supplier or member is no longer here.",
+  "supplierPartyGone": "This supplier, member or customer is no longer here.",
   "@supplierPartyGone": {
     "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyIsCustomer": "Also a billing customer: {name}",
+  "@supplierPartyIsCustomer": {
+    "description": "the supplier record: the billing customer it also is",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "supplierPartyIsMember": "Also a member: {name}",
   "@supplierPartyIsMember": {
@@ -67803,7 +67933,7 @@
       "name": {}
     }
   },
-  "supplierPartyLink": "Link to a member",
+  "supplierPartyLink": "Link to a member or customer",
   "@supplierPartyLink": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
@@ -67815,15 +67945,15 @@
   "@supplierPartyNoNetting": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyNotAllowed": "Linking a supplier to a member needs the purchases and billing customers rights.",
+  "supplierPartyNotAllowed": "Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.",
   "@supplierPartyNotAllowed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyPickTitle": "Which member is this supplier?",
+  "supplierPartyPickTitle": "Which member or billing customer is this supplier?",
   "@supplierPartyPickTitle": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },
-  "supplierPartyQuestion": "Is this supplier also one of your members?",
+  "supplierPartyQuestion": "Is this supplier also one of your members or billing customers?",
   "@supplierPartyQuestion": {
     "description": "#3855/#4690 the supplier record: the member it also is"
   },

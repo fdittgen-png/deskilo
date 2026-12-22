@@ -11508,6 +11508,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Link to a supplier';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'You owe this supplier: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Which supplier is this customer?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Is this customer also one of your suppliers?';
+
+  @override
+  String get customerSupplierSuggested => 'Same name as the customer';
+
+  @override
   String get dashboardTrendDown => 'Down';
 
   @override
@@ -14594,7 +14612,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'The platform accepted the test document: this workspace issues invoices.';
+      'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14613,7 +14631,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
+      'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
 
   @override
   String get einvoiceTestMember => 'Member whose proforma is sent';
@@ -14654,7 +14672,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test document sent. Ask the platform for its verdict in a few minutes.';
 
   @override
-  String get einvoiceTestTitle => 'Open issuing with a test document';
+  String get einvoiceTestTitle => 'Try the platform with a test document';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -31233,6 +31251,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Production authorisation: recorded. Live invoices are issued.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.';
+
+  @override
+  String get nationalChannelsDay => 'Day of the authorisation';
+
+  @override
+  String get nationalChannelsDayNeeded => 'Enter the day, today or earlier.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'No business of this installation is connected to a national channel.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Reference $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'For $name ($taxNumbers) and its present connection. A new connection or other tax numbers need a new record.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.';
+
+  @override
+  String get nationalChannelsNotSaved => 'The authorisation was not recorded.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: none accepted with the present settings.';
+
+  @override
+  String get nationalChannelsRecord => 'Record the authorisation';
+
+  @override
+  String get nationalChannelsReference => 'Reference of the authorisation';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'The number or file reference the authority gave. Never a password or a key.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Enter the reference.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.';
+
+  @override
+  String get nationalChannelsTested => 'Test: accepted by the platform.';
+
+  @override
+  String get nationalChannelsTitle => 'National e-invoicing channels';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.';
+
+  @override
   String get navBookClass => 'Book a class';
 
   @override
@@ -46285,7 +46373,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.';
+      'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {
@@ -52035,10 +52123,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone changed this link meanwhile; it is shown again as it is now.';
 
   @override
+  String get supplierPartyCustomerTag => 'Billing customer';
+
+  @override
   String get supplierPartyFailed => 'The link could not be changed. Try again.';
 
   @override
-  String get supplierPartyGone => 'This supplier or member is no longer here.';
+  String get supplierPartyGone =>
+      'This supplier, member or customer is no longer here.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Also a billing customer: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -52046,7 +52143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Link to a member';
+  String get supplierPartyLink => 'Link to a member or customer';
 
   @override
   String get supplierPartyNoMember =>
@@ -52058,14 +52155,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Linking a supplier to a member needs the purchases and billing customers rights.';
+      'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.';
 
   @override
-  String get supplierPartyPickTitle => 'Which member is this supplier?';
+  String get supplierPartyPickTitle =>
+      'Which member or billing customer is this supplier?';
 
   @override
   String get supplierPartyQuestion =>
-      'Is this supplier also one of your members?';
+      'Is this supplier also one of your members or billing customers?';
 
   @override
   String get supplierPartySuggested => 'Same name as the supplier';

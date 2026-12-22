@@ -304,7 +304,10 @@ const Map<String, String> _notExported = {
   'national_channel_acceptances':
       '#3159 — the receipt of a national e-invoicing channel (SdI, Verifactu) that '
           'accepted a submission of the space: the channel issues and keeps it; it '
-          'only opens the issuing gate of this server',
+          'says a test passed, and marks who issued before the operator recorded evidence',
+  'national_channel_authorisations':
+      'the production authorisations the operator of this server recorded: an issuer, a digest of '
+          'its connection here and a reference; they hold for this server\'s connection only',
   'provider_payouts':
       '#2380 — the payouts a payment provider reported: the provider issues and keeps '
           'them; the payments they carried are exported as ledger rows',

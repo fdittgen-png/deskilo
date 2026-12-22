@@ -8,7 +8,7 @@
 --     open setup step (the migration does not grant it to a space where nobody
 --     books yet; that is the state the product already names);
 --   * a plain member and an admin (no 'admin' list: the defaults of
---     member_has_permission do not hold it) are refused, 42501 (a series DKN01, 1204), and nothing is
+--     member_has_permission do not hold it) are refused with DKN01, and nothing is
 --     written;
 --   * the owner books; an admin booking FOR someone (manageReservations) still
 --     works for a subject who lacks the right;
@@ -107,12 +107,12 @@ select pg_temp.ws(), r.id, m.id from r, public.members m
 
 -- 1. Empty matrix: the plain member is refused on every path.
 select pg_temp.act_as(pg_temp.u('a2'));
-select throws_ok($$ select pg_temp.book(9) $$, '42501', 'not allowed to make reservations',
+select throws_ok($$ select pg_temp.book(9) $$, 'DKN01', 'not allowed to make reservations',
                  'a plain member without the right cannot book');
-select throws_ok($$ select pg_temp.book_once(9) $$, '42501', 'not allowed to make reservations',
+select throws_ok($$ select pg_temp.book_once(9) $$, 'DKN01', 'not allowed to make reservations',
                  'nor through the idempotent booking');
 select throws_ok($$ select pg_temp.series(9) $$, 'DKN01', 'not allowed to make reservations',
-                 'nor a series (DKN01 from 1204, the same words)');
+                 'nor a series');
 reset role;
 select is((select count(*)::int from public.reservations where workspace_id = pg_temp.ws()), 0,
           'and nothing was written');
@@ -133,7 +133,7 @@ select is((select s->>'state' from jsonb_array_elements(public.workspace_setup_s
 
 -- 2. An admin: the 'admin' list is absent, its defaults do not hold the right.
 select pg_temp.act_as(pg_temp.u('a3'));
-select throws_ok($$ select pg_temp.book(10) $$, '42501', 'not allowed to make reservations',
+select throws_ok($$ select pg_temp.book(10) $$, 'DKN01', 'not allowed to make reservations',
                  'an admin on the defaults cannot book for themselves either');
 
 -- 3. The owner books; an admin booking FOR the member still works.
@@ -165,7 +165,7 @@ select pg_temp.act_as(pg_temp.u('a1'));
 select public.set_role_permission(pg_temp.ws(), 'member', 'makeReservations', false);
 reset role;
 select pg_temp.act_as(pg_temp.u('a2'));
-select throws_ok($$ select pg_temp.book(18) $$, '42501', 'not allowed to make reservations',
+select throws_ok($$ select pg_temp.book(18) $$, 'DKN01', 'not allowed to make reservations',
                  'once the right is taken back the member is refused again');
 
 -- 6. A custom role that carries the right is enough.
@@ -178,7 +178,7 @@ reset role;
 select pg_temp.act_as(pg_temp.u('a4'));
 select throws_ok(format($t$ select public.kiosk_act(%L, 'MR-A2', 'reserve', %L, %L, %L) $t$,
           pg_temp.ws(), pg_temp.seat(), pg_temp.slot_from(20), pg_temp.slot_to(20)),
-        '42501', 'not allowed to make reservations',
+        'DKN01', 'not allowed to make reservations',
         'at the kiosk the badge''s member needs the right to reserve');
 reset role;
 insert into public.reservations (workspace_id, member_id, seat_id, starts_at, ends_at, status)

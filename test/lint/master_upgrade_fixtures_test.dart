@@ -95,8 +95,11 @@ final class _Owed extends _Proof {
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
   // the customers and members from before keep their rows and start in no group
-  '1279_customer_groups_partial_delivery.sql': _Fixture(
+  '1281_customer_groups_partial_delivery.sql': _Fixture(
     'supabase/tests/database/884_upgrade_customer_groups.sql',
+  ),
+  '1280_national_channel_authorisation.sql': _Fixture(
+    'supabase/tests/database/955_national_channel_authorisation.sql',
   ),
   '1253_one_time_customer.sql': _NoOwnerRows(
     'a new column on the customers (one_time), false for every row that exists; its writes are the order\'s save, '

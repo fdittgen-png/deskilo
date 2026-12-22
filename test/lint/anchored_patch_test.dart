@@ -661,13 +661,11 @@ const _patchCeiling = 2;
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'admin_create_reservation_for': 7,
   'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
   'compute_postings': 5,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'create_reservation': 6,
   'create_sample_data': 3,
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
@@ -680,7 +678,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_save_core': 3,
   'join_by_invitation': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'kiosk_act': 6,
   'preview_my_erasure': 4,
   'save_purchase_order_v1': 3,
   'set_role_permissions': 3,

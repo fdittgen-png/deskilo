@@ -180,7 +180,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     return JsonReader.of(answer, context: 'set_order_ship_dates_v1').integer('ship_dates_version');
   }
 
-  /// Records a payment before the invoice through `record_order_payment_v1` (1281); the answer is the payment's event.
+  /// Records a payment before the invoice through `record_order_payment_v1` (1283); the answer is the payment's event.
   @override
   Future<String> recordPayment(
     String workspaceId,

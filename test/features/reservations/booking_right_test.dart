@@ -2,7 +2,7 @@
 //
 // #3269 (0661) -- a reservation is made only by someone who holds
 // makeReservations, on every path that books for the caller. The server
-// refuses 'not allowed to make reservations' (42501); the fake repository
+// refuses 'not allowed to make reservations' (DKN01); the fake repository
 // refuses the same way behind a hook; the Demo wires that hook to the
 // persona's real permissions, so taking the right away in the Demo refuses
 // the next booking in words, and giving it back books again. Check-out at the
@@ -76,6 +76,21 @@ void main() {
         ),
       );
       expect(_kindOf(series), ReservationRefusalKind.notAllowed);
+      expect(repo.reservations, isEmpty);
+    });
+
+    test('a booking for somebody who is no active member is refused, and writes nothing', () async {
+      repo.isActiveMember = (_) => false;
+      final e = await _refused(
+        () => repo.createFor(
+          workspaceId: 'ws-1',
+          subjectMemberId: 'm-gone',
+          seatId: 'seat-1',
+          startsAt: from,
+          endsAt: to,
+        ),
+      );
+      expect(e, isA<ReservationRefused>());
       expect(repo.reservations, isEmpty);
     });
 

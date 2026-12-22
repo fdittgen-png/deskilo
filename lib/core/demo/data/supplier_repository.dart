@@ -14,8 +14,8 @@ class FakeSupplierRepository implements SupplierRepository {
   final reviews = DemoTable<SupplierReview>((r) => r.id);
   final Map<String, List<SupplierBankRevision>> bank = {};
 
-  /// #3855 -- the suppliers that are a member of the business: supplier id to member id. The Demo's person of a
-  /// member is the member itself.
+  /// The suppliers that are a member or a billing customer of the business: supplier id to member or customer id. The
+  /// Demo's person of either is that member or customer itself.
   final Map<String, String> partyMembers = {};
 
   static String _personOf(String memberId) => 'demo-person-$memberId';

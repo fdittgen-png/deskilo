@@ -37,9 +37,13 @@ Page<void> recordPage(
 ) {
   final id = state.pathParameters['id'] ?? '';
   final last = _lastRecord;
-  final beside = taskOnScreen && last != null && last.key == state.pageKey
-      ? last.beside
-      : recordBesideList(context);
+  // opened over another page, its list is not under it to draw it beside itself
+  final over = state.extra == _overMark;
+  final beside =
+      !over &&
+      (taskOnScreen && last != null && last.key == state.pageKey
+          ? last.beside
+          : recordBesideList(context));
   _lastRecord = (key: state.pageKey, beside: beside);
   if (beside) return besidePage(state);
   return MaterialPage<void>(key: state.pageKey, child: page(id));
@@ -109,6 +113,16 @@ void openRecordFrom(BuildContext context, String address) {
     unawaited(context.push(address));
   }
 }
+
+/// What [openRecordOver] sends with the address: the record is a page of its own at every width. A reload keeps the
+/// address without it, and the record then opens beside its list.
+const _overMark = 'record-over';
+
+/// Opens the record at [address] as a page over the one the person is on, on a large window too: Back returns to
+/// that page as it was left. For a page that holds something its address does not say (an open record without an
+/// address of its own), which [openRecordFrom] would lose by leaving it.
+void openRecordOver(BuildContext context, String address) =>
+    unawaited(context.push(address, extra: _overMark));
 
 /// Shows [id] instead of the record open now (the arrow keys): no new entry.
 void moveToRecord(BuildContext context, String listPath, String id) =>
