@@ -21,7 +21,7 @@ begin
     when 'refund' then
       v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
                                     where r.invoice_id = (new.payload->>'invoice_id')::uuid), 0));
-      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
+      perform public.credit_note_refund_pay((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
         (new.payload->>'part_cents')::integer, (new.payload->>'day')::date, new.payload->>'way');
       if exists (select 1 from public.credit_note_refunds m
                   where m.invoice_id = (new.payload->>'invoice_id')::uuid

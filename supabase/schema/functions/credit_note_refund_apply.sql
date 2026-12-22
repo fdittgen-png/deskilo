@@ -11,23 +11,26 @@ declare
   v_number text;
 begin
   select * into strict v_r from public.credit_note_refunds r where r.id = p_refund_id for update;
-  if v_r.way = 'credit' and v_r.ledger_id is null then
+  if v_r.ledger_id is null then
     select i.number into v_number from public.invoices i where i.id = v_r.invoice_id;
-    -- explicit: it pays the invoice a person chooses, and is never taken off a monthly invoice by itself
+    -- a credit is explicit: it pays the invoice a person chooses, and is never taken off a monthly invoice by itself
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode)
     values
-      (v_r.workspace_id, v_r.member_id, 'credit', 'adjustment', v_r.amount_cents,
-       'Credit note ' || v_number || case when v_r.note = '' then '' else ' — ' || v_r.note end,
-       to_char(public.workspace_today(v_r.workspace_id), 'YYYY-MM'), 'explicit')
+      (v_r.workspace_id, v_r.member_id,
+       case when v_r.way = 'credit' then 'credit' else 'charge' end,
+       case when v_r.way = 'credit' then 'adjustment' else 'refund' end, v_r.amount_cents,
+       case when v_r.way = 'credit' then 'Credit note ' else 'Refund ' end || v_number
+         || case when v_r.note = '' then '' else ' — ' || v_r.note end,
+       to_char(public.book_local_day(v_r.workspace_id, v_r.paid_at), 'YYYY-MM'),
+       case when v_r.way = 'credit' then 'explicit' else 'legacy' end)
     returning id into v_r.ledger_id;
   end if;
   update public.credit_note_refunds set status = 'confirmed', ledger_id = v_r.ledger_id where id = v_r.id;
-  -- the first part's own match, which waited with it, is confirmed by the decision itself
-  if exists (select 1 from public.invoice_matches m
-              where m.invoice_id = v_r.invoice_id and m.event_id = v_r.event_id) then
-    return;
-  end if;
+  -- the first part's own match, which waited with it
+  update public.invoice_matches m set status = 'confirmed', credit_ledger_id = v_r.ledger_id
+   where m.invoice_id = v_r.invoice_id and m.event_id = v_r.event_id;
+  if found then return; end if;
   -- a further part is dated now, so the aggregate never moves inside a closed period; with several parts no single
   -- ledger entry says what the aggregate says
   update public.invoice_matches m

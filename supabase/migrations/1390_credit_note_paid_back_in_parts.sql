@@ -65,9 +65,11 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 ('credit_note_refunds', 'credit_note_refunds', 'member_id', 'member_in_workspace');
 -- END PERSONAL EXPORT ROWS
 
+-- audience: all row readers (whoever reads the credit note reads where its goods go, as it reads its lines)
 alter table public.invoices add column credit_goods jsonb;
 comment on column public.invoices.credit_goods is
   'Where the goods of a credit note go: {"to": "origin"}, {"to": "place", "location_id": uuid} or {"to": "customer"}. Null: back where they came from.';
+-- audience: all row readers (whoever reads the match reads what was paid and when the rest was given up)
 alter table public.invoice_matches add column writeoff_cents bigint;
 comment on column public.invoice_matches.writeoff_cents is
   'What was still due when the rest was given up. Null on a write-off made before the amount was kept.';
@@ -110,8 +112,8 @@ revoke execute on function public.credit_note_refund_guard() from public, anon, 
 create trigger credit_note_refund_guard before insert or update on public.credit_note_refunds
   for each row execute function public.credit_note_refund_guard();
 
--- A part that stands: its credit is written when it is kept for the next invoice, and it counts in the one aggregate of
--- its credit note. The caller holds the lock on the credit note.
+-- A part that stands: its ledger entry is written now, money paid out or, for the way credit, a credit for the next
+-- invoice, and it counts in the one aggregate of its credit note. The caller holds the lock on the credit note.
 create or replace function public.credit_note_refund_apply(p_refund_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
@@ -119,23 +121,26 @@ declare
   v_number text;
 begin
   select * into strict v_r from public.credit_note_refunds r where r.id = p_refund_id for update;
-  if v_r.way = 'credit' and v_r.ledger_id is null then
+  if v_r.ledger_id is null then
     select i.number into v_number from public.invoices i where i.id = v_r.invoice_id;
-    -- explicit: it pays the invoice a person chooses, and is never taken off a monthly invoice by itself
+    -- a credit is explicit: it pays the invoice a person chooses, and is never taken off a monthly invoice by itself
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode)
     values
-      (v_r.workspace_id, v_r.member_id, 'credit', 'adjustment', v_r.amount_cents,
-       'Credit note ' || v_number || case when v_r.note = '' then '' else ' — ' || v_r.note end,
-       to_char(public.workspace_today(v_r.workspace_id), 'YYYY-MM'), 'explicit')
+      (v_r.workspace_id, v_r.member_id,
+       case when v_r.way = 'credit' then 'credit' else 'charge' end,
+       case when v_r.way = 'credit' then 'adjustment' else 'refund' end, v_r.amount_cents,
+       case when v_r.way = 'credit' then 'Credit note ' else 'Refund ' end || v_number
+         || case when v_r.note = '' then '' else ' — ' || v_r.note end,
+       to_char(public.book_local_day(v_r.workspace_id, v_r.paid_at), 'YYYY-MM'),
+       case when v_r.way = 'credit' then 'explicit' else 'legacy' end)
     returning id into v_r.ledger_id;
   end if;
   update public.credit_note_refunds set status = 'confirmed', ledger_id = v_r.ledger_id where id = v_r.id;
-  -- the first part's own match, which waited with it, is confirmed by the decision itself
-  if exists (select 1 from public.invoice_matches m
-              where m.invoice_id = v_r.invoice_id and m.event_id = v_r.event_id) then
-    return;
-  end if;
+  -- the first part's own match, which waited with it
+  update public.invoice_matches m set status = 'confirmed', credit_ledger_id = v_r.ledger_id
+   where m.invoice_id = v_r.invoice_id and m.event_id = v_r.event_id;
+  if found then return; end if;
   -- a further part is dated now, so the aggregate never moves inside a closed period; with several parts no single
   -- ledger entry says what the aggregate says
   update public.invoice_matches m
@@ -154,7 +159,7 @@ $fn$;
 revoke execute on function public.credit_note_refund_apply(uuid) from public, anon, authenticated;
 
 -- The decision on a part that waited: approved, it counts, if it may still be paid back; refused, withdrawn or expired,
--- it goes, with its ledger entry.
+-- it goes. A part that waits has no ledger entry yet; one from before that has it is left to the release of its match.
 create or replace function public.credit_note_refund_decided()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
@@ -164,7 +169,7 @@ begin
   select * into v_r from public.credit_note_refunds r where r.event_id = new.id and r.status = 'pending';
   if v_r.id is null then return new; end if;
   if new.status <> 'confirmed' then
-    delete from public.ledger_entries where id = v_r.ledger_id;
+    if v_r.ledger_id is not null then return new; end if;
     delete from public.invoice_matches m where m.event_id = new.id and m.status = 'pending';
     delete from public.credit_note_refunds where id = v_r.id;
     return new;
@@ -208,16 +213,78 @@ returns bigint language sql stable security definer set search_path = public as 
   select coalesce(sum(p.amount_cents), 0)::bigint
     from public.invoice_match_payments p
     join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'
-    left join public.events e on e.id = p.event_id
-   where p.invoice_id = p_invoice_id and coalesce(e.status, 'confirmed') = 'confirmed';
+   where p.invoice_id = p_invoice_id
+     and public.invoice_match_event_status_at(p.event_id, 'infinity') is distinct from 'pending';
 $fn$;
 revoke execute on function public.invoice_paid_from_kept_credit_cents(uuid) from public, anon, authenticated;
 
--- Pays a credit note back: the whole amount still to be paid back, or the part p_amount_cents, on p_day (today when
--- null), the way p_way. The way credit pays nothing out: the part becomes credit for the customer's next invoice.
-drop function if exists public.settle_credit_invoice(uuid, text);
-create function public.settle_credit_invoice(p_invoice_id uuid, p_note text default '', p_amount_cents integer default null,
-                                             p_day date default null, p_way text default null)
+-- What a payout of a credit note is refused for, and the amount it pays: p_amount_cents, or all that is still to be paid
+-- back. It locks the credited invoice with its credit note, by id: a payment of it, or the payout of another of its
+-- credit notes, is counted before or after this one, never beside it.
+create or replace function public.credit_note_refund_check(p_invoice_id uuid, p_amount_cents integer, p_day date, p_way text)
+returns integer language plpgsql security definer set search_path = public as $fn$
+declare
+  v_note public.invoices;
+  v_due bigint;
+begin
+  perform 1 from public.invoices i
+   where i.id in (select unnest(array[x.id, x.credit_of_invoice_id]) from public.invoices x where x.id = p_invoice_id)
+   order by i.id for update;
+  select * into v_note from public.invoices where id = p_invoice_id;
+  if v_note.voided_at is not null then
+    raise exception 'invoice is voided' using errcode = 'DKI03';
+  end if;
+  if v_note.total_cents >= 0 then
+    raise exception 'not a credit note' using errcode = 'DKB02';
+  end if;
+  v_due := public.credit_note_refund_due_cents(p_invoice_id);
+  if exists (select 1 from public.invoice_matches m
+              where m.invoice_id = p_invoice_id and (v_due <= 0 or m.status <> 'confirmed' or m.resolution <> 'refunded'))
+     or exists (select 1 from public.credit_note_refunds r where r.invoice_id = p_invoice_id and r.status = 'pending') then
+    raise exception 'invoice already matched' using errcode = 'DKI06';
+  end if;
+  if v_due <= 0 then
+    raise exception 'nothing is to be paid back on this credit note' using errcode = 'DKI11';
+  end if;
+  if p_amount_cents <= 0 then
+    raise exception 'the amount to pay back is more than zero' using errcode = 'DKB02', detail = 'refund_amount';
+  end if;
+  if p_amount_cents > v_due then
+    raise exception 'more is to be paid back than is still due on this credit note' using errcode = 'DK409';
+  end if;
+  if p_way not in ('cash', 'transfer', 'card', 'other', 'credit') then
+    raise exception 'unknown way of paying back' using errcode = 'DKB02', detail = 'refund_way';
+  end if;
+  if p_day is not null then
+    perform public.credit_note_refund_day_check(p_invoice_id, p_day);
+  end if;
+  return coalesce(p_amount_cents, v_due);
+end
+$fn$;
+revoke execute on function public.credit_note_refund_check(uuid, integer, date, text) from public, anon, authenticated;
+
+-- Whether paying p_amount_cents back needs a second person. The limit of the rule counts the whole credit note: what
+-- was given back before, kept as credit included, and this part. A request that waits for its decision comes first.
+create or replace function public.credit_note_refund_needs_approval(p_invoice_id uuid, p_amount_cents integer)
+returns boolean language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_ws uuid := (select i.workspace_id from public.invoices i where i.id = p_invoice_id);
+begin
+  if exists (select 1 from public.events e
+              where e.workspace_id = v_ws and e.type = 'refund' and e.status = 'pending'
+                and e.payload ->> 'invoice_id' = p_invoice_id::text) then
+    raise exception 'invoice already matched' using errcode = 'DKI06';
+  end if;
+  return public.validation_requires(v_ws, 'refund', (p_amount_cents
+    + coalesce((select abs(m.paid_cents) from public.invoice_matches m where m.invoice_id = p_invoice_id), 0))::integer);
+end
+$fn$;
+revoke execute on function public.credit_note_refund_needs_approval(uuid, integer) from public, anon, authenticated;
+
+-- Pays a credit note back, whole or the part p_amount_cents, on p_day (today when null), the way p_way. The way credit
+-- pays nothing out: the part becomes credit for the customer's next invoice. Called once the rule for payouts is
+-- satisfied; the rule for payments of invoices may still make the part wait.
+create or replace function public.credit_note_refund_pay(p_invoice_id uuid, p_note text, p_amount_cents integer, p_day date, p_way text)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_invoice public.invoices;
@@ -225,69 +292,16 @@ declare
   v_actor_name text;
   v_note text := btrim(coalesce(p_note, ''));
   v_has_policy boolean;
-  v_first boolean;
   v_event_id uuid;
-  v_payout_id uuid;
   v_refund_id uuid;
-  v_due bigint;
   v_amount int;
-  v_at timestamptz;
 begin
   select * into v_invoice from public.invoices where id = p_invoice_id;
   -- An unknown document is refused in the words for another business's.
   v_actor := public.issuing_member(v_invoice.workspace_id);
-  -- The credited invoice is locked with its credit note, by id: a payment of it, or the payout of another of its credit
-  -- notes, is counted before or after this one, never beside it.
-  perform 1 from public.invoices i
-   where i.id in (p_invoice_id, v_invoice.credit_of_invoice_id) order by i.id for update;
-  select * into v_invoice from public.invoices where id = p_invoice_id;
-  if v_invoice.voided_at is not null then
-    raise exception 'invoice is voided' using errcode = 'DKI03';
-  end if;
-  if v_invoice.total_cents >= 0 then
-    raise exception 'not a credit note' using errcode = 'DKB02';
-  end if;
-  if p_way is not null and p_way not in ('cash', 'transfer', 'card', 'other', 'credit') then
-    raise exception 'unknown way of paying back' using errcode = 'DKB02', detail = 'refund_way';
-  end if;
-  if p_amount_cents <= 0 then
-    raise exception 'the amount to pay back is more than zero' using errcode = 'DKB02', detail = 'refund_amount';
-  end if;
-  v_first := not exists (select 1 from public.invoice_matches where invoice_id = p_invoice_id);
-  if exists (select 1 from public.invoice_matches
-              where invoice_id = p_invoice_id and (status <> 'confirmed' or resolution <> 'refunded'))
-     or exists (select 1 from public.credit_note_refunds where invoice_id = p_invoice_id and status = 'pending') then
-    raise exception 'invoice already matched' using errcode = 'DKI06';
-  end if;
-  v_due := public.credit_note_refund_due_cents(p_invoice_id);
-  if v_due <= 0 and not v_first then
-    raise exception 'invoice already matched' using errcode = 'DKI06';
-  end if;
-  if v_due <= 0 then
-    raise exception 'nothing is to be paid back on this credit note' using errcode = 'DKI11';
-  end if;
-  if p_amount_cents > v_due then
-    raise exception 'more is to be paid back than is still due on this credit note' using errcode = 'DK409';
-  end if;
-  v_amount := coalesce(p_amount_cents, v_due);
-  v_at := coalesce((p_day + time '12:00') at time zone (
-    select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = v_invoice.workspace_id), now());
+  v_amount := public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way);
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
-
-  -- money out; a part kept as credit gets its ledger credit once it stands
-  if p_way is distinct from 'credit' then
-    insert into public.ledger_entries
-      (workspace_id, member_id, kind, category, amount_cents,
-       description, period)
-    values
-      (v_invoice.workspace_id, v_invoice.member_id, 'charge',
-       'refund', v_amount,
-       'Refund ' || v_invoice.number
-         || case when v_note = '' then '' else ' — ' || v_note end,
-       to_char(coalesce(p_day, now()), 'YYYY-MM'))
-    returning id into v_payout_id;
-  end if;
 
   v_has_policy := exists (
     select 1 from public.validation_policies vp
@@ -313,22 +327,42 @@ begin
   returning id into v_event_id;
 
   insert into public.credit_note_refunds
-    (workspace_id, invoice_id, member_id, amount_cents, paid_at, way, note, status, event_id, ledger_id, by_name)
+    (workspace_id, invoice_id, member_id, amount_cents, paid_at, way, note, status, event_id, by_name)
   values
-    (v_invoice.workspace_id, p_invoice_id, v_invoice.member_id, v_amount, v_at, p_way, v_note, 'pending', v_event_id,
-     v_payout_id, coalesce(v_actor_name, ''))
+    (v_invoice.workspace_id, p_invoice_id, v_invoice.member_id, v_amount,
+     coalesce((p_day + time '12:00') at time zone (
+       select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = v_invoice.workspace_id), now()),
+     p_way, v_note, 'pending', v_event_id, coalesce(v_actor_name, ''))
   returning id into v_refund_id;
   if not v_has_policy then
     perform public.credit_note_refund_apply(v_refund_id);
-  elsif v_first and p_way is distinct from 'credit' then
+  elsif p_way is distinct from 'credit'
+        and not exists (select 1 from public.invoice_matches where invoice_id = p_invoice_id) then
     -- the first payout waits as a match; a further part, or one kept as credit, waits as its row alone
     insert into public.invoice_matches
-      (workspace_id, invoice_id, paid_cents, resolution, note, status,
-       event_id, credit_ledger_id, by_name)
+      (workspace_id, invoice_id, paid_cents, resolution, note, status, event_id, by_name)
     values
-      (v_invoice.workspace_id, p_invoice_id, v_amount, 'refunded',
-       v_note, 'pending', v_event_id, v_payout_id, v_actor_name);
+      (v_invoice.workspace_id, p_invoice_id, v_amount, 'refunded', v_note, 'pending', v_event_id, v_actor_name);
   end if;
+end;
+$fn$;
+revoke execute on function public.credit_note_refund_pay(uuid, text, integer, date, text) from public, anon, authenticated;
+
+-- Pays a credit note back at once. It answers nothing, so where the rule for payouts asks for a second person it is
+-- refused, and request_refund makes the request.
+drop function if exists public.settle_credit_invoice(uuid, text);
+create function public.settle_credit_invoice(p_invoice_id uuid, p_note text default '', p_amount_cents integer default null,
+                                             p_day date default null, p_way text default null)
+returns void language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid := (select i.workspace_id from public.invoices i where i.id = p_invoice_id);
+begin
+  perform public.issuing_member(v_ws);
+  if public.credit_note_refund_needs_approval(p_invoice_id,
+       public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way)) then
+    raise exception 'this payout waits for a second person' using errcode = 'DKI01', detail = 'approval_required';
+  end if;
+  perform public.credit_note_refund_pay(p_invoice_id, p_note, p_amount_cents, p_day, p_way);
 end;
 $fn$;
 revoke execute on function public.settle_credit_invoice(uuid, text, integer, date, text) from public, anon;
@@ -339,54 +373,22 @@ drop function if exists public.request_refund(uuid, text);
 create function public.request_refund(p_invoice_id uuid, p_note text default '', p_amount_cents integer default null,
                                       p_day date default null, p_way text default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
-declare v_inv public.invoices; v_actor public.members; v_id uuid; v_payload jsonb; v_amount int; v_due bigint;
+declare v_inv public.invoices; v_actor public.members; v_id uuid; v_payload jsonb; v_amount int;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
   -- An unknown document is refused in the words for another business's.
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to refund' using errcode = 'DKN01'; end if;
-  -- The payout below pays the amount the rule was asked about: nothing moves the invoice or its credit note in between.
-  perform 1 from public.invoices i
-   where i.id in (p_invoice_id, v_inv.credit_of_invoice_id) order by i.id for update;
-  select * into v_inv from public.invoices where id = p_invoice_id;
-  v_amount := abs(v_inv.total_cents);
-  -- Whoever approves reads what will be paid out, and is not asked about nothing, nor about a part that would be refused
-  -- anyway. A cancelled credit note is refused by the payout itself, in its own words.
-  if v_inv.total_cents < 0 and v_inv.voided_at is null then
-    v_due := public.credit_note_refund_due_cents(p_invoice_id);
-    if exists (select 1 from public.invoice_matches m
-                where m.invoice_id = p_invoice_id and (v_due <= 0 or m.status <> 'confirmed' or m.resolution <> 'refunded'))
-       or exists (select 1 from public.credit_note_refunds r where r.invoice_id = p_invoice_id and r.status = 'pending')
-       or exists (select 1 from public.events e
-                   where e.workspace_id = v_inv.workspace_id and e.type = 'refund' and e.status = 'pending'
-                     and e.payload ->> 'invoice_id' = p_invoice_id::text) then
-      raise exception 'invoice already matched' using errcode = 'DKI06';
-    end if;
-    if v_due <= 0 then
-      raise exception 'nothing is to be paid back on this credit note' using errcode = 'DKI11';
-    end if;
-    if p_amount_cents <= 0 then
-      raise exception 'the amount to pay back is more than zero' using errcode = 'DKB02', detail = 'refund_amount';
-    end if;
-    if p_amount_cents > v_due then
-      raise exception 'more is to be paid back than is still due on this credit note' using errcode = 'DK409';
-    end if;
-    if p_way is not null and p_way not in ('cash', 'transfer', 'card', 'other', 'credit') then
-      raise exception 'unknown way of paying back' using errcode = 'DKB02', detail = 'refund_way';
-    end if;
-    if p_day is not null then
-      perform public.credit_note_refund_day_check(p_invoice_id, p_day);
-    end if;
-    v_amount := coalesce(p_amount_cents, v_due);
-  end if;
+  -- The payout below pays the amount the rule was asked about: the check holds the invoice and its credit note.
+  v_amount := public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way);
   v_payload := jsonb_build_object('invoice_id', p_invoice_id, 'number', v_inv.number, 'amount_cents', v_amount, 'note', left(coalesce(p_note, ''), 300))
     || jsonb_strip_nulls(jsonb_build_object('part_cents', p_amount_cents, 'day', p_day, 'way', p_way));
-  if public.validation_requires(v_inv.workspace_id, 'refund', v_amount) then
+  if public.credit_note_refund_needs_approval(p_invoice_id, v_amount) then
     insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
     values (v_inv.workspace_id, 'refund', 'submitted', v_actor.id, v_inv.member_id, v_payload, 'pending') returning id into v_id;
     return jsonb_build_object('pending', true, 'event_id', v_id);
   end if;
-  perform public.settle_credit_invoice(p_invoice_id, p_note, p_amount_cents, p_day, p_way);
+  perform public.credit_note_refund_pay(p_invoice_id, p_note, p_amount_cents, p_day, p_way);
   perform public.record_applied_event(v_inv.workspace_id, 'refund', v_actor.id, v_inv.member_id, v_payload);
   return jsonb_build_object('pending', false);
 end $fn$;
@@ -500,7 +502,7 @@ begin
     $o$perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''));$o$,
     $n$v_term := to_jsonb(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
                                     where r.invoice_id = (new.payload->>'invoice_id')::uuid), 0));
-      perform public.settle_credit_invoice((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
+      perform public.credit_note_refund_pay((new.payload->>'invoice_id')::uuid, coalesce(new.payload->>'note', ''),
         (new.payload->>'part_cents')::integer, (new.payload->>'day')::date, new.payload->>'way');$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$if exists (select 1 from public.invoice_matches m$o$,
@@ -652,22 +654,68 @@ begin
     raise exception 'an anchor of invoice_credit_goods_return is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
+end
+$patch$;
 
-  -- a credit note keeps its reason beside its parties, where a corrected invoice keeps its own, and where its goods go
-  v_def := pg_get_functiondef('public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members)'::regprocedure);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$p_lines jsonb, p_actor members)$o$,
-    $n$p_lines jsonb, p_actor members, p_reason text DEFAULT NULL::text, p_goods jsonb DEFAULT NULL::jsonb)$n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$convert_to(jsonb_build_object($o$,
-    $n$convert_to((jsonb_build_object($n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$'lines', coalesce(p_lines, 'null'::jsonb))::text$o$,
-    $n$'lines', coalesce(p_lines, 'null'::jsonb))
-    || jsonb_strip_nulls(jsonb_build_object('reason', nullif(btrim(p_reason), ''), 'goods', p_goods)))::text$n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$  if jsonb_typeof(p_lines) is distinct from 'array'$o$,
-    $n$  if p_goods is not null then
+-- Issues the credit note of some quantities of an invoice's lines. It keeps its reason beside its parties, where a
+-- corrected invoice keeps its own, so the signature covers it, and where its goods go.
+drop function if exists public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members);
+-- restates 0: 0 of 0 lines change
+create or replace function public.invoice_credit_note_lines_core(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb, p_actor members, p_reason text DEFAULT NULL::text, p_goods jsonb DEFAULT NULL::jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_digest text;
+  v_id uuid;
+  v_number text;
+  v_inv public.invoices;
+  v_ws public.workspaces;
+  v_missing text[] := '{}';
+  v_seen text[] := '{}';
+  v_idx integer := 0;
+  v_req jsonb;
+  v_orig jsonb;
+  v_line text;
+  v_qty numeric;
+  v_orig_qty numeric;
+  v_before numeric;
+  v_out jsonb;
+  v_new jsonb;
+  v_prev record;
+  v_net bigint;
+  v_tax bigint;
+  v_gross bigint;
+  v_lines jsonb := '[]'::jsonb;
+  v_total bigint := 0;
+  v_seller_country text;
+  v_vat_totals jsonb;
+  v_issuer_name text;
+  v_today date;
+  v_signature text;
+  v_issued timestamptz := now();
+  v_dec constant text := '^[0-9]{1,12}(\.[0-9]{1,6})?$';
+begin
+  v_digest := encode(sha256(convert_to((jsonb_build_object(
+    'invoice_id', p_invoice_id, 'lines', coalesce(p_lines, 'null'::jsonb))
+    || jsonb_strip_nulls(jsonb_build_object('reason', nullif(btrim(p_reason), ''), 'goods', p_goods)))::text, 'UTF8')), 'hex');
+  v_id := public.financial_receipt_replay_v1(p_workspace_id, p_actor.id, p_request_id, 'invoice_credit_note', v_digest);
+  if v_id is not null then
+    select number into v_number from public.invoices where id = v_id;
+    return jsonb_build_object('invoice_id', v_id, 'number', v_number, 'replayed', true);
+  end if;
+  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+  select * into v_inv from public.invoices i
+   where i.id = p_invoice_id and i.workspace_id = p_workspace_id for update;
+  if v_inv.id is null or v_inv.source <> 'standalone' or v_inv.total_cents <= 0 or v_inv.credit_of_invoice_id is not null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'not_creditable';
+  end if;
+  if v_inv.voided_at is not null then
+    raise exception 'invoice already voided' using errcode = 'DKI03', detail = '{"reason": "voided"}';
+  end if;
+  if p_goods is not null then
     if coalesce(p_goods ->> 'to', '') not in ('origin', 'place', 'customer') then
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods';
     end if;
@@ -687,20 +735,153 @@ begin
   if p_reason is not null then
     v_inv.parties := coalesce(v_inv.parties, '{}'::jsonb) || jsonb_build_object('correction_reason', p_reason);
   end if;
-  if jsonb_typeof(p_lines) is distinct from 'array'$n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$due_on, credit_of_invoice_id, issued_at)$o$,
-    $n$due_on, credit_of_invoice_id, issued_at, credit_goods)$n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$v_today, p_invoice_id, v_issued);$o$,
-    $n$v_today, p_invoice_id, v_issued, p_goods);$n$);
-  if v_def is null then
-    raise exception 'an anchor of invoice_credit_note_lines_core is not found exactly once' using errcode = 'P0001';
+  if jsonb_typeof(p_lines) is distinct from 'array' or jsonb_array_length(p_lines) = 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'lines';
   end if;
-  drop function public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members);
-  execute v_def;
-end
-$patch$;
+  if jsonb_array_length(p_lines) > 100 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'lines_too_many';
+  end if;
+  select * into v_ws from public.workspaces where id = p_workspace_id;
+  v_seller_country := coalesce(nullif(v_inv.parties #>> '{seller,country}', ''), v_ws.country_code, '');
+
+  for v_req in select e from jsonb_array_elements(p_lines) e loop
+    v_idx := v_idx + 1;
+    v_line := case when jsonb_typeof(v_req) = 'object' then v_req ->> 'line_id' end;
+    select l into v_orig from jsonb_array_elements(v_inv.lines) l where l #>> '{commercial,line_id}' = v_line;
+    if v_orig is null or v_line = any (v_seen) then
+      v_missing := v_missing || ('line_' || v_idx || '_unknown');
+      continue;
+    end if;
+    v_seen := v_seen || v_line;
+    if coalesce(btrim(v_req ->> 'quantity'), '') !~ v_dec or (v_req ->> 'quantity')::numeric <= 0 then
+      v_missing := v_missing || ('line_' || v_idx || '_quantity');
+      continue;
+    end if;
+    v_qty := (v_req ->> 'quantity')::numeric;
+    v_orig_qty := (v_orig #>> '{commercial,quantity}')::numeric;
+    -- what the live credit notes of this invoice took from the line before, quantity and amounts
+    select coalesce(sum((cl #>> '{commercial,quantity}')::numeric), 0) as qty,
+           coalesce(sum((cl #>> '{commercial,amounts,net_minor}')::bigint), 0) as net,
+           coalesce(sum((cl #>> '{commercial,amounts,tax_minor}')::bigint), 0) as tax,
+           coalesce(sum((cl #>> '{commercial,amounts,gross_minor}')::bigint), 0) as gross
+      into v_prev
+      from public.invoices ci, jsonb_array_elements(ci.lines) cl
+     where ci.workspace_id = p_workspace_id and ci.credit_of_invoice_id = p_invoice_id and ci.voided_at is null
+       and cl #>> '{commercial,credits_line_id}' = v_line;
+    v_before := v_prev.qty;
+    if v_qty > v_orig_qty - v_before then
+      v_missing := v_missing || ('line_' || v_idx || '_quantity_over');
+      continue;
+    end if;
+    if v_qty = v_orig_qty - v_before then
+      -- the last of the line: exactly what is left of its amounts (the credits are negative)
+      v_net := (v_orig #>> '{commercial,amounts,net_minor}')::bigint + v_prev.net;
+      v_tax := (v_orig #>> '{commercial,amounts,tax_minor}')::bigint + v_prev.tax;
+      v_gross := (v_orig #>> '{commercial,amounts,gross_minor}')::bigint + v_prev.gross;
+    else
+      -- the same line rule as the issue, at the credited quantity, with the invoice's price, basis, rate and category
+      v_out := public.standalone_invoice_line_v1(jsonb_build_object(
+          'description', v_orig ->> 'label',
+          'quantity', trim_scale(v_qty)::text,
+          'unit_price', v_orig #>> '{commercial,unit_price,amount}',
+          'base_quantity', v_orig #>> '{commercial,unit_price,base_quantity}',
+          'basis', v_orig #>> '{commercial,unit_price,basis}',
+          'supply', case when v_orig ->> 'supply' = 'property' then 'property' else 'general' end,
+          'unit', v_orig #> '{commercial,unit}',
+          'line_id', v_line),
+        v_idx, v_inv.currency, (v_orig ->> 'vat_percent')::numeric, v_orig ->> 'vat_category',
+        (v_orig #>> '{commercial,tax_facts,tax_point}')::date);
+      if jsonb_array_length(v_out -> 'missing') > 0 then
+        v_missing := v_missing || ('line_' || v_idx || '_quantity');
+        continue;
+      end if;
+      v_net := (v_out #>> '{line,commercial,amounts,net_minor}')::bigint;
+      v_tax := (v_out #>> '{line,commercial,amounts,tax_minor}')::bigint;
+      v_gross := (v_out #>> '{line,commercial,amounts,gross_minor}')::bigint;
+    end if;
+    -- the credit line: the invoice's line at the credited quantity, negated, naming the line it credits
+    v_new := v_orig
+      || jsonb_build_object('amount_cents', -v_gross)
+      || jsonb_build_object('commercial', (v_orig -> 'commercial')
+           || jsonb_build_object(
+                'line_id', md5('invoice_credit_line:' || p_request_id::text || ':' || v_line)::uuid,
+                'credits_line_id', v_line,
+                'quantity', trim_scale(v_qty)::text,
+                'amounts', (v_orig #> '{commercial,amounts}') || jsonb_build_object(
+                  'net_minor', (-v_net)::text, 'tax_minor', (-v_tax)::text, 'gross_minor', (-v_gross)::text)));
+    v_lines := v_lines || jsonb_build_array(v_new);
+    v_total := v_total - v_gross;
+  end loop;
+  if cardinality(v_missing) > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_missing, ',');
+  end if;
+
+  -- the breakdown is the sum of the credit's lines per rate and category, with the invoice's own exemption wording
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'percent', g.pct, 'category', g.cat,
+           'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net)
+         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net,
+           coalesce((v_inv.lines #>> '{0,commercial,tax_facts,tax_point}')::date, v_inv.service_date))
+         || coalesce((select jsonb_build_object('exemption_reason', t ->> 'exemption_reason')
+                        from jsonb_array_elements(v_inv.vat_totals) t
+                       where (t ->> 'percent')::numeric = g.pct and t ->> 'category' = g.cat
+                         and coalesce(t ->> 'exemption_reason', '') <> '' limit 1), '{}'::jsonb)
+         order by g.pct desc, g.cat), '[]'::jsonb)
+    into v_vat_totals
+    from (
+      select (l ->> 'vat_percent')::numeric as pct, l ->> 'vat_category' as cat,
+             sum((l #>> '{commercial,amounts,gross_minor}')::bigint)::int as gross,
+             sum((l #>> '{commercial,amounts,net_minor}')::bigint)::int as net
+        from jsonb_array_elements(v_lines) l group by 1, 2) g;
+
+  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
+  -- no profile behind the acting record (a guest's purchase): the business's name as the corrected invoice froze it
+  if not found then
+    v_issuer_name := v_inv.workspace_name;
+  end if;
+  -- #2356's rule: a credit note takes the series the owner set up for it
+  v_number := public.next_document_number(p_workspace_id,
+    case when public.feature_effective(p_workspace_id, 'numberSequences')
+              and exists (select 1 from public.number_sequences s
+                           where s.workspace_id = p_workspace_id and s.journal = 'credit_note')
+         then 'credit_note' else 'invoice' end);
+  v_id := gen_random_uuid();
+  v_today := public.workspace_today(p_workspace_id);
+  -- #4162: each credit line's legacy label states its own measure, in the credit note's own frozen locale (0753)
+  v_lines := public.invoice_legacy_line_labels(v_lines,
+    public.invoice_issue_format_locale(p_workspace_id, v_inv.member_id, v_inv.parties, v_issued));
+  -- algorithm 7, over the facts verify_invoice_signature reads back
+  v_signature := encode(extensions.digest(convert_to(concat_ws('|',
+      v_id::text, v_number, p_workspace_id::text, v_inv.member_id::text,
+      v_inv.member_name, v_inv.member_address, v_inv.workspace_name,
+      coalesce(v_inv.workspace_address, ''), v_issuer_name,
+      null::text, v_lines::text, v_total::text, v_inv.currency,
+      v_issued::date::text, '', '', '',
+      v_inv.parties::text, v_vat_totals::text, 'full'),
+      'UTF8'), 'sha256'), 'hex');
+
+  insert into public.invoices
+    (id, workspace_id, member_id, issuer_member_id, number, period, title,
+     lines, total_cents, currency, member_name, member_address,
+     workspace_name, workspace_address, issuer_name, signature,
+     replaces_invoice_id, replaces_number, details, parties, vat_totals,
+     kind, signature_algo, source, service_date, due_on, credit_of_invoice_id, issued_at, credit_goods)
+  values
+    (v_id, p_workspace_id, v_inv.member_id, p_actor.id, v_number, null,
+     v_inv.title, v_lines, v_total::int, v_inv.currency,
+     v_inv.member_name, v_inv.member_address, v_inv.workspace_name,
+     v_inv.workspace_address, v_issuer_name, v_signature,
+     null, '', null, v_inv.parties, v_vat_totals,
+     'full', 7, 'standalone', v_inv.service_date, v_today, p_invoice_id, v_issued, p_goods);
+
+  perform public.invoice_credit_goods_return(p_workspace_id, p_actor.id, p_invoice_id, v_id);
+
+  insert into public.financial_command_receipts
+    (workspace_id, actor_member_id, request_id, command_kind, payload_digest, state, invoice_id, subject_invoice_id)
+  values (p_workspace_id, p_actor.id, p_request_id, 'invoice_credit_note', v_digest, 'applied', v_id, p_invoice_id);
+  return jsonb_build_object('invoice_id', v_id, 'number', v_number, 'replayed', false);
+end;
+$function$;
 revoke execute on function public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members, text, jsonb)
   from public, anon, authenticated;
 

@@ -44,6 +44,8 @@ insert into listed (sig, reason) values
    'returns only the caller''s own events, none of a restricted type'),
   ('invoice_payment_received(uuid)',
    'callable by the service role only'),
+  ('credit_note_refund_needs_approval(uuid,integer)',
+   'callable by the service role only'),
   ('invoice_still_due_cents(uuid)',
    'callable by the service role only'),
   ('join_workspace(text)',

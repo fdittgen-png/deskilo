@@ -13,7 +13,7 @@ begin
   select * into v_r from public.credit_note_refunds r where r.event_id = new.id and r.status = 'pending';
   if v_r.id is null then return new; end if;
   if new.status <> 'confirmed' then
-    delete from public.ledger_entries where id = v_r.ledger_id;
+    if v_r.ledger_id is not null then return new; end if;
     delete from public.invoice_matches m where m.event_id = new.id and m.status = 'pending';
     delete from public.credit_note_refunds where id = v_r.id;
     return new;

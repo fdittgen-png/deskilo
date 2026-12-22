@@ -24,7 +24,7 @@ create temporary table invoicing_raises on commit drop as
          regexp_matches(p.prosrc, '(raise exception ''(?:[^'']|'''')*''[^;]*;)', 'g') m
    where n.nspname = 'public'
      and p.proname in ('respond_to_event', 'match_einvoice', 'reject_einvoice', 'apply_supplier_credit_note_v1',
-                       'void_invoice', 'record_invoice_reminder', 'settle_credit_invoice', 'create_invoice',
+                       'void_invoice', 'record_invoice_reminder', 'credit_note_refund_check', 'create_invoice',
                        'match_invoice');
 
 select is((select string_agg(proname || ': ' || left(stmt, 80), E'\n') from invoicing_raises
