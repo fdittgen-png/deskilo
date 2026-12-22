@@ -70,8 +70,11 @@ class ActiveWorkspaceId extends _$ActiveWorkspaceId {
   /// business is never on this installation's list.
   bool _isGone(AsyncValue<List<Workspace>> list) {
     final chosen = _chosen;
-    if (chosen == null || chosen.source != null || list.isLoading || list.hasError) return false;
-    return !(list.value ?? const []).any((w) => w.id == chosen.workspaceId);
+    if (chosen == null || chosen.source != null) return false;
+    return switch (list) {
+      AsyncData(:final value, isLoading: false) => !value.any((w) => w.id == chosen.workspaceId),
+      _ => false,
+    };
   }
 
   /// Selects a workspace of this installation for this session only (a tapped
