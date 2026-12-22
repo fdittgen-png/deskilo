@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The groups a business sorts its billing customers into (1277): customer_groups, written and read only by its functions,
+-- The groups a business sorts its billing customers into (1279): customer_groups, written and read only by its functions,
 -- and the group of each customer. A code is unique in its business whatever its case; a group is edited and archived at
 -- the revision it was read; only a customer of the business has a group, one of the same business; an archived group
 -- stays on its customers and is given to no other. Another business reads and writes nothing of them. Rolled back.
