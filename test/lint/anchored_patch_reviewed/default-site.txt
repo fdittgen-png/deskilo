@@ -2,8 +2,8 @@
 # patches: the days go through posting_day, the documents without an issuer are taken out and named, the rest is unchanged.
 # create_workspace_twin (0185) likewise, create_workspace (0202) and upsert_site (0789) with one call more each: the
 # default site. import_workspace_configuration (0177) likewise: only its block of the sites is new. pgTAP 958 runs all five.
-compute_postings@1286
-create_workspace@1286
-create_workspace_twin@1286
-import_workspace_configuration@1286
-upsert_site@1286
+compute_postings@1287
+create_workspace@1287
+create_workspace_twin@1287
+import_workspace_configuration@1287
+upsert_site@1287
