@@ -29,6 +29,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import 'tax_base.dart';
+
 /// The longest source (cheque or invoice number) the format takes.
 const int _sourceLength = 20;
 
@@ -91,7 +93,9 @@ bool _isTax(PostingLine l) =>
 /// The roles whose lines are the taxable base of a tax line of the same group.
 const Set<BookRole> _baseRoles = {
   BookRole.revenue,
+  BookRole.revenueGoods,
   BookRole.expenses,
+  BookRole.purchasesGoods,
   BookRole.fixedAssets,
   BookRole.stock,
   BookRole.prepayments,
@@ -120,9 +124,10 @@ List<String> _taxLines(Posting p, Sage50CaTaxSplit split) {
   }
   final details = <String>[];
   for (final line in taxLines) {
-    var base = 0;
+    final own = ownTaxBaseOf(p, line);
+    var base = own == null ? 0 : _net(own);
     for (final b in p.lines) {
-      if (_baseRoles.contains(b.role) && b.qualifier == line.qualifier) {
+      if (own == null && _baseRoles.contains(b.role) && b.qualifier == line.qualifier) {
         base += _net(b);
       }
     }

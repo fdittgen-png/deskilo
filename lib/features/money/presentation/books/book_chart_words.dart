@@ -28,6 +28,8 @@ String bookRoleLabel(AppLocalizations l10n, BookRole r) => switch (r) {
   BookRole.stock => l10n.bookRoleStock,
   BookRole.prepayments => l10n.bookRolePrepayments,
   BookRole.deposits => l10n.bookRoleDeposits,
+  BookRole.revenueGoods => l10n.bookRoleRevenueGoods,
+  BookRole.purchasesGoods => l10n.bookRolePurchasesGoods,
 };
 
 /// The entry kind [role] of the rate group [qualifier] (`reduced` → "Reduced"), named in words.

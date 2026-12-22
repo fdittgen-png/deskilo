@@ -48,6 +48,8 @@
   "bookRoleCashDiscount": "Sconti concessi",
   "bookRoleClearing": "Fornitore di pagamenti (in transito)",
   "bookRoleFees": "Commissioni del fornitore di pagamenti",
+  "bookRoleRevenueGoods": "Vendita di merci",
+  "bookRolePurchasesGoods": "Acquisto di merci per la rivendita",
   "bookRoleFixedAssets": "Immobilizzazioni (attrezzature)",
   "bookRoleStock": "Rimanenze (merci)",
   "bookRolePrepayments": "Risconti attivi",

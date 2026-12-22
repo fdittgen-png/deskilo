@@ -8125,7 +8125,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookRolePrepayments => 'Prepaid expenses';
 
   @override
+  String get bookRolePurchasesGoods => 'Purchase of goods for resale';
+
+  @override
   String get bookRoleRevenue => 'Revenue';
+
+  @override
+  String get bookRoleRevenueGoods => 'Sale of goods';
 
   @override
   String get bookRoleStock => 'Stock (goods for resale)';

@@ -215,6 +215,8 @@ void main() {
         ('445712', AccountType.liability, BookRole.vatOutput, 'intermediate'),
         ('445713', AccountType.liability, BookRole.vatOutput, 'reduced'),
         ('445740', AccountType.liability, BookRole.vatPending, null),
+        ('707000', AccountType.income, BookRole.revenueGoods, null),
+        ('607000', AccountType.expense, BookRole.purchasesGoods, null),
         ('517100', AccountType.asset, BookRole.clearing, 'stripe'),
         ('517101', AccountType.asset, BookRole.clearing, 'paypal'),
         ('517102', AccountType.asset, BookRole.clearing, 'mollie'),

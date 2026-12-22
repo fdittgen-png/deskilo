@@ -12286,11 +12286,23 @@ abstract class AppLocalizations {
   /// **'Prepaid expenses'**
   String get bookRolePrepayments;
 
+  /// Kind of entry of the books: a purchase line bought for resale, apart from running costs
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase of goods for resale'**
+  String get bookRolePurchasesGoods;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Revenue'**
   String get bookRoleRevenue;
+
+  /// Kind of entry of the books: an invoice line that sells goods, apart from services
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of goods'**
+  String get bookRoleRevenueGoods;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
