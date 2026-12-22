@@ -432,12 +432,18 @@ class _MasterDataFieldState extends State<MasterDataField> {
           onSaved: (_) => _settleTyped(),
         ),
       ),
-      optionsViewBuilder: (context, onSelected, options) => MasterDataOfferList(
-        key: _listKey,
-        options: options,
-        marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
-        onSelected: onSelected,
-      ),
+      optionsViewBuilder: (context, onSelected, options) {
+        final field = _focus.context;
+        // A list whose field is scrolled away would hang over what the person
+        // scrolled to, the form's Save among it; it is back with the field.
+        if (field != null && !isInSight(field)) return const SizedBox.shrink();
+        return MasterDataOfferList(
+          key: _listKey,
+          options: options,
+          marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
+          onSelected: onSelected,
+        );
+      },
     );
   }
 }

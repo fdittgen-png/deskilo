@@ -3,6 +3,7 @@
 // The values a master-data field offers, and the open list that shows them:
 // the entry a keyboard would take is marked and kept in view.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 /// One valid value: its code and its name in the reader's language.
 class MasterDataOption {
@@ -13,6 +14,16 @@ class MasterDataOption {
 
   /// "France · FR".
   String get label => name == code ? code : '$name · $code';
+}
+
+/// Whether a part of [field] shows in the scrolling area around it.
+bool isInSight(BuildContext field) {
+  final box = field.findRenderObject();
+  if (box is! RenderBox || !box.hasSize) return true;
+  final Object? area = RenderAbstractViewport.maybeOf(box);
+  if (area is! RenderBox) return true;
+  final shown = MatrixUtils.transformRect(box.getTransformTo(area), Offset.zero & box.size);
+  return shown.overlaps(Offset.zero & area.size);
 }
 
 /// The open list, under the field or above it: where there is more room.

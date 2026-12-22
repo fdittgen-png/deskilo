@@ -478,6 +478,47 @@ void main() {
     });
   }
 
+  testWidgets('the open list goes with its field when it is scrolled away, and comes back with it', (tester) async {
+    final controller = TextEditingController();
+    final scroll = ScrollController();
+    addTearDown(controller.dispose);
+    addTearDown(scroll.dispose);
+    var saved = 0;
+    await tester.pumpWidget(
+      _host(
+        Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                controller: scroll,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 300),
+                    CountryField(textKey: _key, controller: controller),
+                    const SizedBox(height: 1200),
+                  ],
+                ),
+              ),
+            ),
+            TextButton(key: _next, onPressed: () => saved++, child: const Text('Save')),
+          ],
+        ),
+      ),
+    );
+    await _type(tester, 'Fr');
+    expect(find.byType(ListTile), findsWidgets);
+    scroll.jumpTo(900);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNothing);
+    scroll.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsWidgets);
+    scroll.jumpTo(900);
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(_next));
+    expect(saved, 1);
+  });
+
   testWidgets('no overflow at 320 px', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
