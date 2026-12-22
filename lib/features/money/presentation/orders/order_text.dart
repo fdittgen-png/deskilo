@@ -12,7 +12,6 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/customer_order.dart';
-import '../../domain/order_discount.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show linePricesRefusalText;

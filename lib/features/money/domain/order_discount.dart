@@ -2,8 +2,6 @@
 //
 // The discount on a whole order, in percent: what is one, how it is written, and the most the business allows. What it
 // makes of each line's price is the server's to say.
-import 'package:meta/meta.dart';
-
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 
