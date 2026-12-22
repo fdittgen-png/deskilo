@@ -5,32 +5,18 @@
 // the subscriptions of the one before: a graph that grows save by save makes
 // every later frame slower. This reads the subscription counts on the three
 // providers at the root of that graph, through the standard test overrides.
-// ignore_for_file: invalid_use_of_internal_member, implementation_imports
+import 'package:deskilo/core/backend/connection_outcome.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';
 import 'package:deskilo/features/workspace/providers/operation_context_providers.dart';
-import 'package:flutter_riverpod/src/internals.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-
-/// How many subscriptions [provider] holds in [container]: those on it
-/// (its dependents, paused ones included) and those it holds on others.
-///
-/// Riverpod has no public reading of these; the element is internal.
-({int dependents, int paused, int subscriptions}) _countsOf(
-  ProviderContainer container,
-  $ProviderBaseImpl<Object?> provider,
-) {
-  final element = container.readProviderElement(provider);
-  final dependents = element.dependents ?? const [];
-  return (
-    dependents: dependents.length,
-    paused: dependents.where((s) => s.isPaused || !s.impl.active).length,
-    subscriptions: element.subscriptions?.length ?? 0,
-  );
-}
+import '../../helpers/subscription_counts.dart';
+import '../../helpers/test_workspace_context.dart';
 
 void main() {
   // The bundled settings registry is read through the asset bundle.
@@ -58,9 +44,9 @@ void main() {
     }
 
     Map<String, Object> counts() => {
-      'client': _countsOf(container, selectedWorkspaceClientProvider),
-      'context': _countsOf(container, workspaceContextProvider),
-      'clients': _countsOf(container, contextClientsProvider),
+      'client': subscriptionCountsOf(container, selectedWorkspaceClientProvider),
+      'context': subscriptionCountsOf(container, workspaceContextProvider),
+      'clients': subscriptionCountsOf(container, contextClientsProvider),
     };
 
     await save();
@@ -74,6 +60,69 @@ void main() {
       container.read(selectedWorkspaceClientProvider),
       isNotNull,
       reason: "the workspace's client holds a value, as in the app",
+    );
+  });
+
+  test('twenty changes of a refused workspace leave the subscriptions as they '
+      'were after the first', () async {
+    const source = 'https://refused.example';
+    final container = ProviderContainer(
+      overrides: [
+        testContextClients(),
+        sessionStateProvider.overrideWith((ref) => Stream.value('person-1')),
+        // The context of a connected workspace whose installation refuses
+        // the account: it watches the clients, as the app's does.
+        workspaceContextProvider.overrideWith((ref) async {
+          ref.watch(contextClientsProvider);
+          await Future<void>.delayed(Duration.zero);
+          throw ConnectionFailure(source, ConnectionFailureReason.denied);
+        }),
+      ],
+    );
+    addTearDown(container.dispose);
+    // A selection belongs to a signed-in person: the session is known first.
+    container.listen(sessionStateProvider, (_, _) {});
+    await container.read(sessionStateProvider.future);
+    container
+        .read(selectedWorkspaceHostProvider.notifier)
+        .select('ws-1', source);
+    container.listen(businessKindRepositoryProvider, (_, _) {}, onError: (_, _) {});
+
+    /// One change: the context is asked for again and refused again.
+    Future<void> change() async {
+      container.invalidate(workspaceContextProvider);
+      await expectLater(
+        container.read(workspaceContextProvider.future),
+        throwsA(isA<ConnectionFailure>()),
+      );
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    Map<String, Object> counts() => {
+      'client': subscriptionCountsOf(
+        container,
+        selectedWorkspaceClientProvider,
+      ),
+      'context': subscriptionCountsOf(container, workspaceContextProvider),
+      'clients': subscriptionCountsOf(container, contextClientsProvider),
+    };
+
+    await change();
+    final first = counts();
+    for (var n = 2; n <= 20; n++) {
+      await change();
+      expect(counts(), first, reason: 'after change $n');
+    }
+    // Refused where it is used, with the installation's own reason.
+    expect(
+      () => container.read(selectedWorkspaceClientProvider).rest,
+      throwsA(
+        isA<ConnectionFailure>().having(
+          (f) => f.reason,
+          'reason',
+          ConnectionFailureReason.denied,
+        ),
+      ),
     );
   });
 }
