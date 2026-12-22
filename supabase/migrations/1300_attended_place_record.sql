@@ -18,6 +18,7 @@
 
 -- ── 1. the cancellation ─────────────────────────────────────────────────────────────────────────────────────────────
 -- Cancels place [p_booking_id] under [p_request_id] and frees it for the next person; the caller checked who may.
+-- restates 1238: the two refusals, and nothing given back to the person after the start
 create or replace function public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -81,6 +82,7 @@ revoke execute on function public.session_cancel_core(uuid, uuid, uuid) from pub
 -- invoice: the person who cancels holds no such right. A credit note that cannot be written (credit notes switched off,
 -- a part credited before) never stops a cancellation: the invoice then stands for the business to credit, and the answer
 -- says so.
+-- restates 1297: which place has its invoice credited
 create or replace function public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
