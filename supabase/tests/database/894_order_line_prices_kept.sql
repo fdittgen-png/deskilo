@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Where a line's price comes from (1265), saved with a quote or an order: the server writes the configured price over
+-- Where a line's price comes from (1266), saved with a quote or an order: the server writes the configured price over
 -- whatever a client claims; a typed price stays until it is given back; an app that does not know the key loses
 -- nothing; a price that changed since the save stops the confirmation and the sending, naming the line; and an order
 -- keeps the prices its customer accepted on the quote. Rolled back.

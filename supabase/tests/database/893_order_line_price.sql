@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The configured price of a catalogue item for a customer (1265), as the editor of a quote or an order asks for it: the
+-- The configured price of a catalogue item for a customer (1266), as the editor of a quote or an order asks for it: the
 -- list price, the price or the percentage of the negotiation in force on the document's date, the promotion when it is
 -- lower, a unit's own price, a variant's, a service's; none without an item, in another currency or in a unit without
 -- a conversion; and nobody prices against another business's negotiation. Rolled back.

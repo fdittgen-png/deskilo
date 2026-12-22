@@ -60,9 +60,7 @@ begin
   -- the new practitioner works then and holds nothing else over the time, buffers included; the next free time is
   -- theirs alone, so the desk can offer it
   if not public.session_practitioner_works(p_workspace_id, p_practitioner_id, v_s.starts_at, v_s.ends_at)
-     or exists (select 1 from public.sessions o
-                 where o.workspace_id = p_workspace_id and o.id <> v_s.id and o.practitioner_id = p_practitioner_id
-                   and public.session_state_occupies(o.state) and o.occupied && v_s.occupied) then
+     or public.session_practitioner_taken(p_workspace_id, p_practitioner_id, v_s.occupied, v_s.id) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'practitioner_busy',
       'next', public.session_next_free_times(p_workspace_id, v_s.service_id, p_practitioner_id, v_s.starts_at, 1)),
       'this practitioner is not free then');
