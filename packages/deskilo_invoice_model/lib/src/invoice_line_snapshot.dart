@@ -25,7 +25,7 @@ InvoiceLine invoiceLineFromSnapshot(Map<Object?, Object?> line) => InvoiceLine(
     );
 
 /// One annex activity row as the server froze it (`details.ledger`).
-InvoiceDetailEntry invoiceDetailFromSnapshot(Map<Object?, Object?> entry) =>
+InvoiceDetailEntry _detailEntryFromSnapshot(Map<Object?, Object?> entry) =>
     InvoiceDetailEntry(
       on: entry['on'] as String? ?? '',
       category: entry['category'] as String? ?? '',
@@ -49,3 +49,8 @@ String? _commercialDescription(Object? commercial) => switch (commercial) {
       {'description': final String d} when d.isNotEmpty => d,
       _ => null,
     };
+
+/// The annex activity rows an invoice [row] of the archive froze.
+List<InvoiceDetailEntry> invoiceDetailLedgerOf(Map<String, Object?> row) => [
+  for (final entry in ((row['details'] as Map?)?['ledger'] as List? ?? const [])) _detailEntryFromSnapshot(entry as Map),
+];

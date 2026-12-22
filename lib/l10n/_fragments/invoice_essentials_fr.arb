@@ -105,9 +105,17 @@
   "vatAnswerPrints": "Sans TVA, vos factures indiquent : {text}",
   "vatAnswerOtherText": "Utiliser un autre texte",
   "legalIdentityLegalIdNamed": "Numéro d’immatriculation ({name})",
-  "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : ouvrez l’identité légale et choisissez l’une des trois réponses",
+  "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : une réponse à choisir parmi trois",
   "vatAnswerQuestion": "Facturez-vous la TVA ?",
   "vatAnswerOutside": "Notre activité est hors du champ de la TVA (association, organisme public)",
   "vatAnswerSmall": "Nous sommes sous le seuil des petites entreprises (franchise en base)",
-  "vatAnswerCharges": "Nous facturons la TVA"
+  "vatAnswerCharges": "Nous facturons la TVA",
+  "sellerFactsTitle": "Ce que vos factures doivent indiquer",
+  "sellerFactsIntro": "Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.",
+  "sellerFactsEnter": "Le saisir maintenant",
+  "sellerFactsOwner": "Un propriétaire, ou une autre personne qui peut modifier les réglages de l’entreprise, peut le saisir.",
+  "sellerFactsRequired": "Vos factures doivent l’indiquer.",
+  "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
+  "sellerFactsVatIdFormat": "Cela ne ressemble pas à un numéro de TVA : vérifiez les lettres et les chiffres.",
+  "sellerFactsRegistrationIfAny": "Laissez vide si votre organisation n’a pas de numéro."
 }

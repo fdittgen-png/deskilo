@@ -23561,7 +23561,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMissingSellerRegime =>
-      'How the business stands towards VAT: open the legal identity and choose one of the three answers';
+      'How the business stands towards VAT: one of three answers to choose';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -42417,6 +42417,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Seat $seat today';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Choose one of the three answers.';
+
+  @override
+  String get sellerFactsEnter => 'Enter it now';
+
+  @override
+  String get sellerFactsIntro =>
+      'Only what is still missing is asked. Save it, and you are back in your document.';
+
+  @override
+  String get sellerFactsOwner =>
+      'An owner, or another person who may change the settings of the business, can enter this.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Leave it empty if your organisation has no number.';
+
+  @override
+  String get sellerFactsRequired => 'Your invoices must state this.';
+
+  @override
+  String get sellerFactsTitle => 'What your invoices must state';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'This does not look like a VAT number: check its letters and digits.';
 
   @override
   String seriesBookedCount(int count) {

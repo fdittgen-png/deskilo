@@ -162,6 +162,27 @@ bool _statesTaxIdentity(InvoiceParty seller) =>
     sellerTaxRegistrationOf(seller).isNotEmpty ||
     (seller.taxRepresentative?.vatId ?? '').isNotEmpty;
 
+/// What the [seller]'s own identity lacks under its [regime]: a number that
+/// names it, and the reason why it charges no VAT where the norm wants one.
+/// [rules] are the national rules of the account the document names.
+List<EInvoiceGap> _sellerIdentityGaps(
+  InvoiceParty seller,
+  VatRegime regime,
+  NationalInvoiceRules rules,
+) {
+  final hasExemptionReason = seller.taxExemptionReason.isNotEmpty ||
+      regime.exemptionReasonCode(seller.country, rules: rules).isNotEmpty;
+  return [
+    if (regime.requiresVatId && seller.vatId.isEmpty)
+      EInvoiceGap.missingVatId,
+    if (regime.forbidsVatId && seller.legalId.isEmpty ||
+        regime.acceptsTaxRegistration && !_statesTaxIdentity(seller))
+      EInvoiceGap.missingLegalId,
+    if (regime == VatRegime.exempt && !hasExemptionReason)
+      EInvoiceGap.missingExemptionReason,
+  ];
+}
+
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -174,20 +195,12 @@ EInvoiceReadiness checkEInvoiceReadiness({
   required TaxReferenceSet reference,
 }) {
   final regime = vatRegimeFromWire(seller.vatRegime);
-  final hasExemptionReason = seller.taxExemptionReason.isNotEmpty ||
-      regime.exemptionReasonCode(seller.country, rules: account.national).isNotEmpty;
   return EInvoiceReadiness([
     // A VAT-charging seller must show tax. With the breakdown present the
     // document is as valid as any other — that is the whole point of 0072.
     if (regime == VatRegime.vatRegistered && invoice.vatCents == 0)
       EInvoiceGap.vatNotSupported,
-    if (regime.requiresVatId && seller.vatId.isEmpty)
-      EInvoiceGap.missingVatId,
-    if (regime.forbidsVatId && seller.legalId.isEmpty ||
-        regime.acceptsTaxRegistration && !_statesTaxIdentity(seller))
-      EInvoiceGap.missingLegalId,
-    if (regime == VatRegime.exempt && !hasExemptionReason)
-      EInvoiceGap.missingExemptionReason,
+    ..._sellerIdentityGaps(seller, regime, account.national),
     if (seller.country.isEmpty) EInvoiceGap.missingSellerCountry,
     if (buyer.country.isEmpty) EInvoiceGap.missingBuyerCountry,
     if (buyer.vatId.isNotEmpty && !looksLikeEuVatId(buyer.vatId, reference: reference))

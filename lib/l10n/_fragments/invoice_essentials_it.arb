@@ -105,9 +105,17 @@
   "vatAnswerPrints": "Senza IVA, le Sue fatture riportano: {text}",
   "vatAnswerOtherText": "Usare un altro testo",
   "legalIdentityLegalIdNamed": "Numero di registrazione dell’impresa ({name})",
-  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: apra l’identità legale e scelga una delle tre risposte",
+  "invoiceMissingSellerRegime": "La posizione dell’impresa rispetto all’IVA: una di tre risposte da scegliere",
   "vatAnswerQuestion": "Addebita l’IVA?",
   "vatAnswerOutside": "La nostra attività è fuori campo IVA (associazione, ente pubblico)",
   "vatAnswerSmall": "Siamo sotto il limite delle piccole imprese",
-  "vatAnswerCharges": "Addebitiamo l’IVA"
+  "vatAnswerCharges": "Addebitiamo l’IVA",
+  "sellerFactsTitle": "Che cosa devono indicare le Sue fatture",
+  "sellerFactsIntro": "Viene chiesto solo ciò che manca ancora. Salvi e tornerà al Suo documento.",
+  "sellerFactsEnter": "Inserirlo ora",
+  "sellerFactsOwner": "Può inserirlo un proprietario o un’altra persona che può modificare le impostazioni dell’impresa.",
+  "sellerFactsRequired": "Le Sue fatture devono indicarlo.",
+  "sellerFactsAnswerRequired": "Scelga una delle tre risposte.",
+  "sellerFactsVatIdFormat": "Non sembra una partita IVA: controlli le lettere e le cifre.",
+  "sellerFactsRegistrationIfAny": "Lo lasci vuoto se la Sua organizzazione non ha un numero."
 }

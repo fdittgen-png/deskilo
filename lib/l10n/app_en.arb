@@ -31010,7 +31010,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
-  "invoiceMissingSellerRegime": "How the business stands towards VAT: open the legal identity and choose one of the three answers",
+  "invoiceMissingSellerRegime": "How the business stands towards VAT: one of three answers to choose",
   "@invoiceMissingSellerRegime": {
     "description": "The question about VAT on the legal identity form: invoiceMissingSellerRegime"
   },
@@ -55610,6 +55610,38 @@
         "type": "String"
       }
     }
+  },
+  "sellerFactsAnswerRequired": "Choose one of the three answers.",
+  "@sellerFactsAnswerRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired"
+  },
+  "sellerFactsEnter": "Enter it now",
+  "@sellerFactsEnter": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsEnter"
+  },
+  "sellerFactsIntro": "Only what is still missing is asked. Save it, and you are back in your document.",
+  "@sellerFactsIntro": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsIntro"
+  },
+  "sellerFactsOwner": "An owner, or another person who may change the settings of the business, can enter this.",
+  "@sellerFactsOwner": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsOwner"
+  },
+  "sellerFactsRegistrationIfAny": "Leave it empty if your organisation has no number.",
+  "@sellerFactsRegistrationIfAny": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny"
+  },
+  "sellerFactsRequired": "Your invoices must state this.",
+  "@sellerFactsRequired": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsRequired"
+  },
+  "sellerFactsTitle": "What your invoices must state",
+  "@sellerFactsTitle": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsTitle"
+  },
+  "sellerFactsVatIdFormat": "This does not look like a VAT number: check its letters and digits.",
+  "@sellerFactsVatIdFormat": {
+    "description": "The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat"
   },
   "seriesBookedCount": "{count, plural, one{1 booking created} other{{count} bookings created}}",
   "@seriesBookedCount": {

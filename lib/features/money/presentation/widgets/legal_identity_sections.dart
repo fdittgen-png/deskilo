@@ -85,6 +85,7 @@ class LegalAddressFields extends StatelessWidget {
         AppTextField(
           key: const ValueKey('legal-identity-street'),
           controller: street,
+          fieldKey: 'street',
           label: l10n.siteStreet,
           autofillHints: const [AutofillHints.streetAddressLine1],
         ),
@@ -95,12 +96,14 @@ class LegalAddressFields extends StatelessWidget {
           first: AppTextField(
             key: const ValueKey('legal-identity-postal-code'),
             controller: postalCode,
+            fieldKey: 'postalCode',
             label: l10n.legalIdentityPostalCode,
             autofillHints: const [AutofillHints.postalCode],
           ),
           second: AppTextField(
             key: const ValueKey('legal-identity-city'),
             controller: city,
+            fieldKey: 'city',
             label: l10n.legalIdentityCity,
             autofillHints: const [AutofillHints.addressCity],
           ),

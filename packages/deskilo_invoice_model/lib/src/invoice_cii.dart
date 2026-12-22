@@ -292,12 +292,15 @@ class _CiiWriter {
       }
       final showVat =
           p.vatId.isNotEmpty && (!isSeller || !totals.regime.forbidsVatId);
-      if (showVat) taxRegistration(p.vatId, 'VA');
+      if (showVat) vatNumber(p.vatId);
       // BT-32 — the registration number of an exempt seller without a VAT number.
       final registration = isSeller ? sellerTaxRegistrationOf(p) : '';
       if (registration.isNotEmpty) taxRegistration(registration, 'FC');
     });
   }
+
+  /// The VAT number of a party.
+  void vatNumber(String id) => taxRegistration(id, 'VA');
 
   /// One tax identifier of a party: `VA` a VAT number, `FC` a tax registration.
   void taxRegistration(String id, String scheme) {
@@ -316,7 +319,7 @@ class _CiiWriter {
       builder.element('ram:PostalTradeAddress', nest: () {
         ram('CountryID', representative.country.toUpperCase());
       });
-      taxRegistration(representative.vatId, 'VA');
+      vatNumber(representative.vatId);
     });
   }
 

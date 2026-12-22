@@ -13214,7 +13214,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
-  "invoiceMissingSellerRegime": "La situación de la empresa respecto al IVA: abra la identidad legal y elija una de las tres respuestas",
+  "invoiceMissingSellerRegime": "La situación de la empresa respecto al IVA: una de tres respuestas",
   "invoiceMissingSellerRegion": "La región de la dirección de la empresa: la provincia en Italia, el distrito en Rumanía, el estado o la provincia de un vendedor en Estados Unidos o Canadá — indíquela en la identidad legal, en «Dirección de facturación electrónica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -24199,6 +24199,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Elija una de las tres respuestas.",
+  "sellerFactsEnter": "Introducirlo ahora",
+  "sellerFactsIntro": "Solo se pide lo que aún falta. Guárdelo y volverá a su documento.",
+  "sellerFactsOwner": "Puede introducirlo un propietario u otra persona que pueda cambiar los ajustes de la empresa.",
+  "sellerFactsRegistrationIfAny": "Déjelo vacío si su organización no tiene número.",
+  "sellerFactsRequired": "Sus facturas deben indicarlo.",
+  "sellerFactsTitle": "Lo que sus facturas deben indicar",
+  "sellerFactsVatIdFormat": "Esto no parece un número de IVA: compruebe las letras y las cifras.",
   "seriesBookedCount": "{count, plural, one{1 reserva creada} other{{count} reservas creadas}}",
   "seriesPreviewAllowanceBasis": "Cada fecha se descuenta del bono de su propio mes.",
   "seriesPreviewBookOthers": "{count, plural, one{Reservar la otra fecha} other{Reservar las otras {count} fechas}}",

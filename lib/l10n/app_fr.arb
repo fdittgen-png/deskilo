@@ -13214,7 +13214,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
-  "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : ouvrez l’identité légale et choisissez l’une des trois réponses",
+  "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : une réponse à choisir parmi trois",
   "invoiceMissingSellerRegion": "La région de l'adresse de l'entreprise : la province en Italie, le județ en Roumanie, l'État ou la province d'un vendeur aux États-Unis ou au Canada — à saisir dans l'identité légale, sous « Adresse de facturation électronique »",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -24199,6 +24199,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
+  "sellerFactsEnter": "Le saisir maintenant",
+  "sellerFactsIntro": "Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.",
+  "sellerFactsOwner": "Un propriétaire, ou une autre personne qui peut modifier les réglages de l’entreprise, peut le saisir.",
+  "sellerFactsRegistrationIfAny": "Laissez vide si votre organisation n’a pas de numéro.",
+  "sellerFactsRequired": "Vos factures doivent l’indiquer.",
+  "sellerFactsTitle": "Ce que vos factures doivent indiquer",
+  "sellerFactsVatIdFormat": "Cela ne ressemble pas à un numéro de TVA : vérifiez les lettres et les chiffres.",
   "seriesBookedCount": "{count, plural, one{{count} réservation créée} other{{count} réservations créées}}",
   "seriesPreviewAllowanceBasis": "Chaque date est décomptée du forfait de son propre mois.",
   "seriesPreviewBookOthers": "{count, plural, =0{Réserver les {count} autres dates} one{Réserver l'autre date} other{Réserver les {count} autres dates}}",

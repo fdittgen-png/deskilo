@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_choice_controls.dart' show FieldProblem;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -36,7 +37,9 @@ class VatAnswerFields extends StatefulWidget {
 
   /// Tells the page's controls apart from the guide's, for the recorder and the tests.
   final String keyPrefix;
-  final VatRegime value;
+
+  /// The answer given; null while nobody chose one.
+  final VatRegime? value;
   final ValueChanged<VatRegime> onChanged;
   final String country;
 
@@ -52,6 +55,9 @@ class VatAnswerFields extends StatefulWidget {
 }
 
 class _VatAnswerFieldsState extends State<VatAnswerFields> {
+  /// The name a form gives the question when no answer is chosen.
+  static const _fieldKey = 'vatRegime';
+
   /// Whether the person asked for a text of their own.
   bool _ownText = false;
 
@@ -62,13 +68,14 @@ class _VatAnswerFieldsState extends State<VatAnswerFields> {
       widget.reason?.clear();
       _ownText = false;
     }
+    FormErrorsScope.maybeOf(context)?.onEdit(_fieldKey);
     widget.onChanged(picked);
   }
 
   /// The text the law gives this answer in the business's country, empty while the rows are read.
-  String get _legalText => switch (widget.reference) {
-    final reference? => defaultExemptionMention(widget.country, widget.value, reference: reference),
-    null => '',
+  String get _legalText => switch ((widget.reference, widget.value)) {
+    (final reference?, final value?) => defaultExemptionMention(widget.country, value, reference: reference),
+    _ => '',
   };
 
   @override
@@ -101,7 +108,8 @@ class _VatAnswerFieldsState extends State<VatAnswerFields> {
             ],
           ),
         ),
-        if (widget.value != VatRegime.vatRegistered) ...[
+        const FieldProblem(fieldKey: _fieldKey),
+        if (widget.value case final value? when value != VatRegime.vatRegistered) ...[
           const FormGap.small(),
           if (!own && _legalText.isNotEmpty)
             Text(l10n.vatAnswerPrints(_legalText), key: ValueKey('${widget.keyPrefix}-legal-text')),
@@ -129,8 +137,8 @@ class _VatAnswerFieldsState extends State<VatAnswerFields> {
   }
 }
 
-/// The registration number and the VAT number of a business. Both always have their field: a change of the answer about
-/// VAT must not lose a number.
+/// The registration number and the VAT number of a business. A page that keeps both shows both: a change of the answer
+/// about VAT must not lose a number. The short sheet shows the one that is missing.
 class SellerNumberFields extends StatelessWidget {
   const SellerNumberFields({
     super.key,
@@ -139,6 +147,8 @@ class SellerNumberFields extends StatelessWidget {
     required this.legalId,
     required this.vatId,
     this.showLegalId = true,
+    this.showVatId = true,
+    this.legalIdHelper,
   });
 
   final String keyPrefix;
@@ -148,6 +158,12 @@ class SellerNumberFields extends StatelessWidget {
 
   /// False where the country's own fields already ask for this number under another name.
   final bool showLegalId;
+
+  /// False where only the registration number is asked.
+  final bool showVatId;
+
+  /// What the registration number's field says when it may stay empty.
+  final String? legalIdHelper;
 
   @override
   Widget build(BuildContext context) {
@@ -160,18 +176,22 @@ class SellerNumberFields extends StatelessWidget {
           AppTextField(
             key: ValueKey('$keyPrefix-legal-id'),
             controller: legalId,
+            fieldKey: 'legalId',
+            helper: legalIdHelper,
             label: name.isEmpty ? l10n.legalIdentityLegalId : l10n.legalIdentityLegalIdNamed(name),
             help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalLegalId),
           ),
-          const FormGap(),
+          if (showVatId) const FormGap(),
         ],
-        AppTextField(
-          key: ValueKey('$keyPrefix-vat-id'),
-          controller: vatId,
-          textCapitalization: TextCapitalization.characters,
-          label: l10n.legalIdentityVatId,
-          help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
-        ),
+        if (showVatId)
+          AppTextField(
+            key: ValueKey('$keyPrefix-vat-id'),
+            controller: vatId,
+            fieldKey: 'vatId',
+            textCapitalization: TextCapitalization.characters,
+            label: l10n.legalIdentityVatId,
+            help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
+          ),
       ],
     );
   }

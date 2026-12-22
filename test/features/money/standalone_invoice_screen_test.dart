@@ -151,6 +151,39 @@ void main() {
     expect(issue.onPressed, isNull);
   });
 
+  testWidgets("the business's missing address is entered from the refused check, which then runs again", (tester) async {
+    await open(tester, const Size(1440, 900));
+    fixture.money.invoiceMissing = const ['seller_address'];
+    // the owner's rights, as the app holds them long before an invoice is written
+    await tester.runAsync(() => container.read(myMemberProvider.future));
+    expect(container.read(mayChangeLegalIdentityProvider), isTrue);
+    await chooseCustomer(tester);
+    await fillLine(tester, quantity: '1');
+    await tapVisible(tester, 'standalone-check');
+    final banner = await reveal(tester, 'standalone-missing');
+    await tester.tap(find.descendant(of: banner, matching: find.byKey(const ValueKey('inline-banner-action'))));
+    await settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-street')), '4 rue des Lilas');
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-postal-code')), '34120');
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-city')), 'Pézenas');
+    // the Demo business charges VAT and never confirmed it: the answer is asked along, and its number
+    await tester.enterText(find.byKey(const ValueKey('seller-facts-vat-id')), 'FR12812345678');
+    fixture.money.invoiceMissing = const [];
+    await tester.tap(find.byKey(const ValueKey('seller-facts-save')));
+    // the save and the check after it answer on the Demo's real timers
+    String street() => container.read(currentWorkspaceProvider).value?.street ?? '';
+    bool judged() => find.byKey(const ValueKey('standalone-preview')).evaluate().isNotEmpty;
+    for (var i = 0; i < 40 && !(judged() && street() == '4 rue des Lilas'); i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await settle(tester);
+    expect(find.byKey(const ValueKey('seller-facts-save')), findsNothing);
+    expect(street(), '4 rue des Lilas');
+    expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
+    expect(find.byKey(const ValueKey('standalone-missing')), findsNothing);
+  });
+
   testWidgets('an edit after the check withdraws the preview: the checked revision is the issued one', (tester) async {
     await open(tester, const Size(390, 844));
     await chooseCustomer(tester);

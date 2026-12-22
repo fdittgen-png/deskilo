@@ -41,6 +41,7 @@ import '../../application/issue_invoice.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../domain/invoicing_wizard.dart';
+import '../../domain/seller_facts.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNamesProvider;
 import '../invoice_original_document.dart';
@@ -49,6 +50,7 @@ import '../issue_judgement.dart';
 import '../period_label.dart';
 import '../widgets/e_invoice_sheet.dart';
 import '../widgets/einvoice_gaps_warning.dart';
+import '../widgets/seller_facts_sheet.dart';
 import 'invoice_month_parts.dart';
 import 'invoice_month_result.dart';
 import 'invoice_month_state.dart';
@@ -187,8 +189,9 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       ? Text(l10n.invoiceMonthNotChecked, key: ValueKey('invoice-month-unchecked-$memberId'))
       : _gapsCaption(l10n, memberId);
 
-  Future<void> _fixBusiness() async {
-    await widget.onFixBusiness();
+  /// The facts the short sheet can ask are entered here, over the flow; the others on their own page.
+  Future<void> _fixBusiness(List<String> missing) async {
+    await (sellerFactsCanAnswer(missing) ? showSellerFactsSheet(context, ref, missing) : widget.onFixBusiness());
     if (mounted) await _read([for (final e in widget.entries) e.memberId]);
   }
 
@@ -354,7 +357,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                     monthMissingWords(l10n, business),
                   ),
                   fixLabel: l10n.invoiceMonthFix,
-                  onFix: _state.busy ? null : _fixBusiness,
+                  onFix: _state.busy ? null : () => _fixBusiness(business),
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],

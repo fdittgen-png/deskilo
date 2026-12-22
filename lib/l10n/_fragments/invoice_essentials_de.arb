@@ -105,9 +105,17 @@
   "vatAnswerPrints": "Ohne Umsatzsteuer steht auf Ihren Rechnungen: {text}",
   "vatAnswerOtherText": "Anderen Text verwenden",
   "legalIdentityLegalIdNamed": "Registernummer des Unternehmens ({name})",
-  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten",
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten",
   "vatAnswerQuestion": "Berechnen Sie Umsatzsteuer?",
   "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",
   "vatAnswerSmall": "Wir liegen unter der Grenze für Kleinunternehmer",
-  "vatAnswerCharges": "Wir berechnen Umsatzsteuer"
+  "vatAnswerCharges": "Wir berechnen Umsatzsteuer",
+  "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
+  "sellerFactsIntro": "Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.",
+  "sellerFactsEnter": "Jetzt eintragen",
+  "sellerFactsOwner": "Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.",
+  "sellerFactsRequired": "Ihre Rechnungen müssen das angeben.",
+  "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
+  "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
+  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat."
 }

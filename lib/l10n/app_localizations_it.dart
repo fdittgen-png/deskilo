@@ -23768,7 +23768,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceMissingSellerRegime =>
-      'La posizione dell’impresa rispetto all’IVA: apra l’identità legale e scelga una delle tre risposte';
+      'La posizione dell’impresa rispetto all’IVA: una di tre risposte da scegliere';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -42797,6 +42797,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Postazione $seat oggi';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Scelga una delle tre risposte.';
+
+  @override
+  String get sellerFactsEnter => 'Inserirlo ora';
+
+  @override
+  String get sellerFactsIntro =>
+      'Viene chiesto solo ciò che manca ancora. Salvi e tornerà al Suo documento.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Può inserirlo un proprietario o un’altra persona che può modificare le impostazioni dell’impresa.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Lo lasci vuoto se la Sua organizzazione non ha un numero.';
+
+  @override
+  String get sellerFactsRequired => 'Le Sue fatture devono indicarlo.';
+
+  @override
+  String get sellerFactsTitle => 'Che cosa devono indicare le Sue fatture';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Non sembra una partita IVA: controlli le lettere e le cifre.';
 
   @override
   String seriesBookedCount(int count) {

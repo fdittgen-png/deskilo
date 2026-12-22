@@ -23732,7 +23732,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMissingSellerRegime =>
-      'La situación de la empresa respecto al IVA: abra la identidad legal y elija una de las tres respuestas';
+      'La situación de la empresa respecto al IVA: una de tres respuestas';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -42718,6 +42718,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Plaza $seat hoy';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Elija una de las tres respuestas.';
+
+  @override
+  String get sellerFactsEnter => 'Introducirlo ahora';
+
+  @override
+  String get sellerFactsIntro =>
+      'Solo se pide lo que aún falta. Guárdelo y volverá a su documento.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Puede introducirlo un propietario u otra persona que pueda cambiar los ajustes de la empresa.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Déjelo vacío si su organización no tiene número.';
+
+  @override
+  String get sellerFactsRequired => 'Sus facturas deben indicarlo.';
+
+  @override
+  String get sellerFactsTitle => 'Lo que sus facturas deben indicar';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Esto no parece un número de IVA: compruebe las letras y las cifras.';
 
   @override
   String seriesBookedCount(int count) {

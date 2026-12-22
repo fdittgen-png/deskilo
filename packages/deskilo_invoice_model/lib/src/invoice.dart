@@ -10,6 +10,7 @@ import 'invoice_line_snapshot.dart';
 import 'invoice_maturity.dart';
 import 'line_track.dart';
 import 'match_resolution.dart';
+import 'tax_representative.dart';
 import 'vat_rate.dart';
 
 part 'invoice.freezed.dart';
@@ -212,8 +213,7 @@ sealed class InvoiceParty with _$InvoiceParty {
     /// county a CIUS-RO address must name ('RO-B'), the Italian province.
     @Default('') String subdivision,
 
-    /// BG-11 — who answers for the seller's VAT in the country it sells in;
-    /// null when it has nobody. Seller only.
+    /// BG-11 — who answers for the seller's VAT abroad; null: nobody.
     TaxRepresentative? taxRepresentative,
   }) = _InvoiceParty;
 
@@ -243,23 +243,9 @@ sealed class InvoiceParty with _$InvoiceParty {
     endpointId: JsonReader.of(json).stringOr('endpoint_id'),
     endpointScheme: JsonReader.of(json).stringOr('endpoint_scheme'),
     subdivision: JsonReader.of(json).stringOr('subdivision'),
-    taxRepresentative: _representativeOf(json['tax_representative']),
+    taxRepresentative: taxRepresentativeFromSnapshot(json['tax_representative']),
   );
 }
-
-/// The seller's tax representative (BG-11): its name (BT-62), its VAT number
-/// (BT-63) and the country of its address (BT-69), the three facts the norm
-/// makes mandatory.
-typedef TaxRepresentative = ({String name, String vatId, String country});
-
-/// The representative a frozen party names; null when it names none.
-TaxRepresentative? _representativeOf(Object? json) => json is! Map
-    ? null
-    : (
-        name: json['name'] as String? ?? '',
-        vatId: json['vat_id'] as String? ?? '',
-        country: json['country'] as String? ?? '',
-      );
 
 /// One invoice folded into a settlement (#804), snapshotted when it was
 /// regrouped — number, period, kind, total AND its positions, so the
@@ -485,7 +471,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     source: row['source'] as String? ?? 'monthly',
     creditOfInvoiceId: row['credit_of_invoice_id'] as String?,
     detailed: row['details'] != null,
-    detailLedger: _detailLedgerOf(row),
+    detailLedger: invoiceDetailLedgerOf(row),
     vatTotals: [
       for (final total in (row['vat_totals'] as List? ?? const []))
         InvoiceVatTotal.fromJson(total as Map),
@@ -527,9 +513,3 @@ List<InvoiceVatTotal> vatBreakdownOf(
         for (final l in invoice.lines)
           (amountCents: l.amountCents, vatPercent: l.vatPercent),
       ], zeroCategory: zeroCategory, reference: reference);
-
-List<InvoiceDetailEntry> _detailLedgerOf(Map<String, Object?> row) => [
-  for (final entry
-      in ((row['details'] as Map?)?['ledger'] as List? ?? const []))
-    invoiceDetailFromSnapshot(entry as Map),
-];

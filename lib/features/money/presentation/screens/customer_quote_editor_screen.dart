@@ -13,7 +13,6 @@
 // #4795 -- a long task (LongTaskPage): the form in its column and, at the desk,
 // what the lines come to beside it; on a phone that summary follows the fields.
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,12 +40,14 @@ import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../quotes/draft_lines_summary.dart';
+import '../quotes/quote_editor_form.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../widgets/document_handover_field.dart';
+import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
@@ -59,104 +60,8 @@ class CustomerQuoteEditorScreen extends ConsumerStatefulWidget {
   ConsumerState<CustomerQuoteEditorScreen> createState() => _EditorState();
 }
 
-/// What the editor holds: the fields of the working draft, the quote and draft
-/// version it edits (null until the first save of a new quote) and where the
-/// save stands. A change tells its listeners; the screen rebuilds from it.
-class _QuoteForm extends ChangeNotifier {
-  _QuoteForm(this.quoteId);
-
-  final doc = CommercialDocumentDraft();
-
-  /// The day the customer wants the whole quote by; null: each line may have its own.
-  DateTime? wantedOn;
-
-  /// How the goods change hands and where they go.
-  DocumentHandover handover = const DocumentHandover();
-  String? quoteId;
-  int? version;
-  int? revision;
-  bool loaded = false;
-  bool busy = false;
-  String? said;
-
-  /// Tells the screen something changed.
-  void changed() => notifyListeners();
-
-  /// Takes the working draft of [quote] into the form (once), without telling
-  /// anyone: it runs while the screen builds.
-  void load(CustomerQuote quote) {
-    loaded = true;
-    final draft = quote.draft;
-    if (draft == null) return;
-    doc
-      ..subject = quote.subjectId
-      ..startDate = draft.issuedOn
-      ..endDate = draft.validUntil
-      ..termsProfileId = draft.paymentTermProfileId;
-    wantedOn = draft.header.requestedOn;
-    handover = draft.header.handover;
-    doc.reference.text = draft.buyerReference;
-    doc.order.text = draft.purchaseOrder;
-    doc.notes.text = draft.notes;
-    version = draft.draftVersion;
-    revision = draft.revision;
-    doc.replaceLines(draft.lines);
-    // #4996 -- the lines read in the order of their numbers; a line without one is numbered
-    if (doc.numberStep case final step?) doc.startNumbering(step);
-  }
-
-  /// The draft as the server takes it; [namesTerms] while the business keeps payment-term profiles (#4712).
-  QuoteDraftInput? input(BuildContext context, {required bool namesTerms}) {
-    final subject = doc.subject;
-    if (subject == null) return null;
-    return QuoteDraftInput(
-      subjectId: subject,
-      issuedOn: doc.startDate,
-      validUntil: doc.endDate,
-      buyerReference: doc.referenceText,
-      purchaseOrder: doc.orderText,
-      notes: doc.notesText,
-      lines: doc.toLines(context),
-      terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
-      header: QuoteHeader(requestedOn: wantedOn, handover: handover),
-    );
-  }
-
-  /// #4817 -- what the form held when it was last loaded or saved: leaving with anything else asks first.
-  String _clean = '';
-
-  /// The draft as it stands, to compare (a line's identity, which a save hands out, is not an edit).
-  String _print(BuildContext context) {
-    final i = input(context, namesTerms: true);
-    if (i == null) return '';
-    return jsonEncode({
-      'subject': i.subjectId,
-      'issued': i.issuedOn?.toIso8601String(),
-      'until': i.validUntil?.toIso8601String(),
-      'reference': i.buyerReference,
-      'order': i.purchaseOrder,
-      'notes': i.notes,
-      'terms': i.terms?.profileId,
-      'header': i.header?.toWire(),
-      'lines': [for (final l in i.lines) {...l.toDatedWire()}..remove('line_id')],
-    });
-  }
-
-  /// The form as it stands is what was loaded or saved.
-  void markClean(BuildContext context) => _clean = _print(context);
-
-  /// The form holds edits that were never saved.
-  bool dirty(BuildContext context) => _print(context) != _clean;
-
-  @override
-  void dispose() {
-    doc.dispose();
-    super.dispose();
-  }
-}
-
 class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
-  late final _QuoteForm _form = _QuoteForm(_isNew ? null : widget.quoteId);
+  late final QuoteEditorForm _form = QuoteEditorForm(_isNew ? null : widget.quoteId);
 
   bool get _isNew => widget.quoteId == newQuoteId;
 
@@ -224,22 +129,15 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         ref.invalidate(customerQuotesProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
-        _form
-          ..said = quoteRefusalText(l10n, refusal)
-          ..changed();
+        _form.refused(quoteRefusalText(l10n, refusal), quoteMissingFacts(refusal));
       case _:
-        _form
-          ..said = l10n.quoteUnreached
-          ..changed();
+        _form.refused(l10n.quoteUnreached, const []);
     }
     return false;
   }
 
   Future<void> _saveDraft(String workspaceId) async {
-    _form
-      ..busy = true
-      ..said = null
-      ..changed();
+    _form.start();
     final ok = await _save(workspaceId);
     if (!mounted) return;
     _form
@@ -249,10 +147,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   }
 
   Future<void> _send(String workspaceId) async {
-    _form
-      ..busy = true
-      ..said = null
-      ..changed();
+    _form.start();
     final ok = await _save(workspaceId);
     final id = _form.quoteId;
     final revision = _form.revision;
@@ -283,15 +178,9 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       case CommandDone():
         context.go(Routes.moneyQuote(id));
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
-        _form
-          ..busy = false
-          ..said = quoteRefusalText(l10n, refusal, format: appFormatOf(context))
-          ..changed();
+        _form.refused(quoteRefusalText(l10n, refusal, format: appFormatOf(context)), quoteMissingFacts(refusal));
       case _:
-        _form
-          ..busy = false
-          ..said = l10n.quoteUnreached
-          ..changed();
+        _form.refused(l10n.quoteUnreached, const []);
     }
   }
 
@@ -374,7 +263,15 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         if (_form.said case final said?)
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
-            child: Text(said, key: const ValueKey('quote-said')),
+            child: RefusalWithSellerFacts(
+              said: said,
+              saidKey: const ValueKey('quote-said'),
+              missing: _form.missing,
+              // entered: the refusal no longer holds, and the quote can be sent again
+              onFilled: () {
+                if (mounted) _form.settled();
+              },
+            ),
           ),
         BottomActionBar(
           actions: [

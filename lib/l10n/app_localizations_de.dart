@@ -23814,7 +23814,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceMissingSellerRegime =>
-      'Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten';
+      'Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -42857,6 +42857,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Platz $seat heute';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Wählen Sie eine der drei Antworten.';
+
+  @override
+  String get sellerFactsEnter => 'Jetzt eintragen';
+
+  @override
+  String get sellerFactsIntro =>
+      'Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.';
+
+  @override
+  String get sellerFactsRequired => 'Ihre Rechnungen müssen das angeben.';
+
+  @override
+  String get sellerFactsTitle => 'Was Ihre Rechnungen angeben müssen';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.';
 
   @override
   String seriesBookedCount(int count) {

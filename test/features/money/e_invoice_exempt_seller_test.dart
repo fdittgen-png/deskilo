@@ -12,7 +12,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
-import '../../helpers/installed_reference_shims.dart';
 
 /// A French small business under article 293 B, with its SIREN as people write it and no VAT number.
 const _seller = InvoiceParty(

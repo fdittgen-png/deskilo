@@ -36770,7 +36770,7 @@ abstract class AppLocalizations {
   /// The question about VAT on the legal identity form: invoiceMissingSellerRegime
   ///
   /// In en, this message translates to:
-  /// **'How the business stands towards VAT: open the legal identity and choose one of the three answers'**
+  /// **'How the business stands towards VAT: one of three answers to choose'**
   String get invoiceMissingSellerRegime;
 
   /// #4105 a missing essential: the seller's region, which the country's invoices require
@@ -66544,6 +66544,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsAnswerRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the three answers.'**
+  String get sellerFactsAnswerRequired;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsEnter
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it now'**
+  String get sellerFactsEnter;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsIntro
+  ///
+  /// In en, this message translates to:
+  /// **'Only what is still missing is asked. Save it, and you are back in your document.'**
+  String get sellerFactsIntro;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsOwner
+  ///
+  /// In en, this message translates to:
+  /// **'An owner, or another person who may change the settings of the business, can enter this.'**
+  String get sellerFactsOwner;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty if your organisation has no number.'**
+  String get sellerFactsRegistrationIfAny;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Your invoices must state this.'**
+  String get sellerFactsRequired;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What your invoices must state'**
+  String get sellerFactsTitle;
+
+  /// The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a VAT number: check its letters and digits.'**
+  String get sellerFactsVatIdFormat;
 
   /// Title of the series result dialog
   ///

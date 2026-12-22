@@ -13214,7 +13214,7 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
-  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: Öffnen Sie die rechtlichen Angaben und wählen Sie eine der drei Antworten",
+  "invoiceMissingSellerRegime": "Wie das Unternehmen zur Umsatzsteuer steht: eine von drei Antworten",
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
@@ -24199,6 +24199,14 @@
       }
     }
   },
+  "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
+  "sellerFactsEnter": "Jetzt eintragen",
+  "sellerFactsIntro": "Gefragt wird nur, was noch fehlt. Nach dem Speichern sind Sie wieder in Ihrem Dokument.",
+  "sellerFactsOwner": "Das kann ein Inhaber eintragen oder eine andere Person, die die Einstellungen des Unternehmens ändern darf.",
+  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.",
+  "sellerFactsRequired": "Ihre Rechnungen müssen das angeben.",
+  "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
+  "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
   "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
