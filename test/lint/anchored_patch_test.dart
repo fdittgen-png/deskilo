@@ -566,6 +566,12 @@ const _reviewed = {
   // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
   // pgTAP 475 and 640 prove the body.
   'who_can_access_me@1034',
+  // 1270 restates create_replenishment_draft_v1 and stock_replenishment_v1 (0856, patched by 1012) from their snapshots
+  // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry the patch (the unit of the
+  // article); against them the change is what the draft takes from the article (price, description, minimum, multiple,
+  // day) and, in the list, the figures and what is already on its way. pgTAP 498 and 617 run both.
+  'create_replenishment_draft_v1@1270',
+  'stock_replenishment_v1@1270',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`
