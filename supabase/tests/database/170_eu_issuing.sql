@@ -160,7 +160,8 @@ insert into public.platform_admins (user_id) values (auth.uid()) on conflict do 
 select set_config('request.jwt.claims',
   json_build_object('sub', auth.uid(), 'role', 'authenticated', 'aal', 'aal2')::text, true);
 select lives_ok($$select public.instance_national_channel_authorise_v1(current_setting('eu.ws')::uuid, 'IT', 'IT12345678901',
-  'RSSMRA80A01H501U', public.national_channel_connection(current_setting('eu.ws')::uuid, 'it_sdi'), 'AUT-170', current_date - 1)$$,
+  'RSSMRA80A01H501U', public.national_channel_connection(current_setting('eu.ws')::uuid, 'it_sdi'), 'AUT-170',
+  public.workspace_today(current_setting('eu.ws')::uuid) - 1)$$,
   'the operator records the production authorisation');
 select lives_ok($$select public.create_invoice(current_setting('eu.ws')::uuid, current_setting('eu.live')::uuid, '2026-09')$$,
   'and the first live invoice is issued');

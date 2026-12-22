@@ -105,6 +105,7 @@ do $$ begin perform pg_temp.accept((select n from it), 'sandbox'); end $$;
 select ok(not pg_temp.can_issue((select n from it)), 'a new test over a marked row does not carry the mark to a new connection');
 
 -- the operator, and nobody else
+-- utc-date: days off the edge on purpose, so the day of the business and the UTC day give the same answer
 create function pg_temp.authorise(n int, p_connection text default null, p_reference text default 'AUT-1', p_day date default current_date - 1)
 returns text language plpgsql as $$
 declare v_detail text; v_code text; w public.workspaces;
@@ -127,6 +128,7 @@ select is(pg_temp.authorise(20), 'refused', 'nor the operator without the second
 select pg_temp.act(91);
 select is(pg_temp.authorise(20, repeat('0', 64)), 'connection_changed', 'a connection other than the one shown is refused');
 select is(pg_temp.authorise(20, null, ' '), 'reference', 'evidence without its reference is refused');
+-- utc-date: days off the edge on purpose, so the day of the business and the UTC day give the same answer
 select is(pg_temp.authorise(20, null, 'AUT-1', current_date + 3), 'day', 'nor a day to come');
 select is(pg_temp.authorise((select n from rule_before where cc = 'PL' and env = 'sandbox' and not connected)), 'connection_missing',
           'nor a business without a connection');

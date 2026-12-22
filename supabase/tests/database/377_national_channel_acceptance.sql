@@ -209,7 +209,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000003
 select ok(pg_temp.refused('b1','c1','IT'), 'a tested seller with a live connection is refused without the evidence');
 select lives_ok($$select public.instance_national_channel_authorise_v1('00000000-0000-4000-8000-0000003159b1', 'IT',
     'IT01234567890', '', public.national_channel_connection('00000000-0000-4000-8000-0000003159b1', 'it_sdi'),
-    'SDI-ACCREDITAMENTO-1', current_date - 2)$$, 'the operator records the production authorisation');
+    'SDI-ACCREDITAMENTO-1', public.workspace_today('00000000-0000-4000-8000-0000003159b1') - 2)$$, 'the operator records the production authorisation');
 select ok(not pg_temp.refused('b1','c1','IT'), 'it opens the first live invoice');
 
 select * from finish();

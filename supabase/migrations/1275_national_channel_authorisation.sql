@@ -118,6 +118,7 @@ comment on table public.national_channel_authorisations is
   'The production authorisations the installation''s operator recorded, never edited: the issuer, the connection as a digest, the reference, the day and the person. No credential is kept here.';
 
 -- ── 3. who issues today keeps issuing ───────────────────────────────────────────────────────────────────────────────
+-- audience: all row readers
 alter table public.national_channel_acceptances
   add column kept_open_binding text,
   add column kept_open_issuers text[],
@@ -175,11 +176,13 @@ $fn$;
 revoke execute on function public.national_channel_issuing_open(uuid, text, text, text) from public, anon, authenticated;
 
 -- The same question for the business's own tax numbers: what the acceptance recorder answers as gate_open.
+-- restates 0719
 create or replace function public.national_channel_accepted(p_workspace_id uuid, p_country text)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select coalesce((select public.national_channel_issuing_open(w.id, p_country, w.vat_id, w.legal_id)
                      from public.workspaces w where w.id = p_workspace_id), false)
 $fn$;
+revoke execute on function public.national_channel_accepted(uuid, text) from public, anon, authenticated;
 
 do $patch$
 declare
