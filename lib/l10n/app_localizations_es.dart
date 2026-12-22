@@ -37217,9 +37217,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderReceive => 'Registrar una entrega';
 
   @override
-  String purchaseOrderReceiveLine(String description, String left) {
-    return '$description ($left por llegar)';
+  String purchaseOrderReceiveAccepted(String accepted) {
+    return '$accepted aceptado';
   }
+
+  @override
+  String get purchaseOrderReceiveArrived => 'Llegado';
+
+  @override
+  String get purchaseOrderReceiveDifferent => 'Algo es diferente';
 
   @override
   String get purchaseOrderReceiveNote => 'Nota (opcional)';
@@ -37229,14 +37235,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique lo que llegó de al menos una línea';
 
   @override
-  String purchaseOrderReceiveRejected(String description) {
-    return '$description: rechazados';
+  String purchaseOrderReceiveOrdered(String ordered, String left) {
+    return '$ordered pedido, $left por llegar';
   }
 
   @override
-  String purchaseOrderReceiveRejectedIn(String description, String unit) {
-    return '$description: rechazado, en $unit';
-  }
+  String get purchaseOrderReceiveRejected => 'Rechazado';
+
+  @override
+  String get purchaseOrderReceiveRejectedTooMany => 'Más rechazado que llegado';
 
   @override
   String get purchaseOrderReceiveRejectionReason => 'Motivo del rechazo';
@@ -37246,12 +37253,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique por qué se rechazan estas mercancías';
 
   @override
+  String get purchaseOrderReceiveSubmit => 'Registrar la entrega';
+
+  @override
   String purchaseOrderReceiveTitle(String reference) {
     return 'Entrega de $reference';
   }
 
   @override
   String get purchaseOrderReceiveTooMany => 'Más de lo que queda de esta línea';
+
+  @override
+  String get purchaseOrderReceiveUsual => 'Todo llegó como se pidió';
 
   @override
   String get purchaseOrderReceivedOn => 'Llegó el';
@@ -51243,16 +51256,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vacío: todo lo que esta entrega trae de esta línea.';
 
   @override
-  String get stockPutAwayAlso => 'Colocar también en existencias';
+  String get stockPutAwayAlso => 'Poner la mercancía en existencias';
 
   @override
   String get stockPutAwayCheck => 'Comprobar';
 
   @override
-  String get stockPutAwayCost => 'Coste de estas mercancías';
+  String get stockPutAwayCost => 'Lo que cuesta la mercancía, sin IVA';
 
   @override
   String get stockPutAwayCostEntered => 'Un total que introduzco';
+
+  @override
+  String stockPutAwayCostForeign(String orderCurrency, String currency) {
+    return 'El pedido está en $orderCurrency: introduzca el total en $currency.';
+  }
 
   @override
   String get stockPutAwayCostOrder => 'El precio del pedido';
@@ -51267,6 +51285,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockPutAwayCostUnknown => 'Desconocido';
+
+  @override
+  String get stockPutAwayDifferent => 'Otro lugar, lote o coste';
 
   @override
   String get stockPutAwayDone => 'Colocado.';
@@ -51288,6 +51309,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'No queda nada por colocar.';
+
+  @override
+  String get stockPutAwayOwnPlaces => 'Cada artículo a su lugar';
 
   @override
   String stockPutAwayPieceProblem(int piece, String problem) {
@@ -51372,7 +51396,24 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stockPutAwayUsual(String where, String place, String cost) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'one': 'a $place',
+      'own': 'cada artículo a su lugar',
+      'other': 'elija un lugar',
+    });
+    String _temp1 = intl.Intl.selectLogic(cost, {
+      'order': 'al precio del pedido',
+      'other': 'coste desconocido',
+    });
+    return 'Todo llegó como se pidió · $_temp0 · $_temp1';
+  }
+
+  @override
   String get stockPutAwayVariant => 'Variante';
+
+  @override
+  String get stockPutAwayWholePlace => 'Lugar para toda la entrega';
 
   @override
   String stockQuantityPieces(int count, String quantity) {

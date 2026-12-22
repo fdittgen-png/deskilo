@@ -441,6 +441,30 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
 
+<!-- anchor: user.money.purchases.delivery -->
+### Registrar una entrega
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en existencias.
+
+**Pasos**
+
+1. Abra el pedido enviado y toque **Registrar una entrega**.
+2. Si todo llegó como se pidió, compruebe el día en **Llegó el** y toque **Registrar la entrega**. Eso es todo.
+3. Si no, toque **Algo es diferente**. Cada línea muestra lo que se pidió; introduzca en **Llegado** lo que llegó y en **Rechazado** lo que rechazó de ello, con el motivo.
+4. Para otro lugar, un lote u otro coste de una línea, toque **Otro lugar, lote o coste**.
+
+**Conviene saber**
+
+- Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
+- **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
+- **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
+- Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
+- Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
+
+**Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
 

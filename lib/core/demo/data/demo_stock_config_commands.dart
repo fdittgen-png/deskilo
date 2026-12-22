@@ -336,6 +336,23 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   Future<List<StockDimension>> dimensions(String workspaceId) async =>
       _mine(workspaceId) ? _dimensions.values.toList() : const [];
 
+  /// Item id -> the place it belongs at: the eye-level shelf of the sales floor, the back room,
+  /// the store's shelf A where the mugs are kept (#5061); the syrup has none yet.
+  final Map<String, String?> homePlaces = {
+    'demo-item-beans': DemoStockPlace.eyeShelf,
+    'demo-item-milk': DemoStockPlace.back,
+    'demo-item-mugs': DemoStockPlace.shelf,
+  };
+
+  @override
+  Future<StockHomes> homes(String workspaceId, List<String> itemIds) async => (
+    items: {
+      if (_mine(workspaceId))
+        for (final id in itemIds) id: ?homePlaces[id],
+    },
+    variants: const <String, String>{},
+  );
+
   @override
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async =>
       _mine(workspaceId) ? (_variants[itemId] ?? const []) : const [];

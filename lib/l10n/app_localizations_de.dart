@@ -37341,9 +37341,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderReceive => 'Wareneingang erfassen';
 
   @override
-  String purchaseOrderReceiveLine(String description, String left) {
-    return '$description (noch $left offen)';
+  String purchaseOrderReceiveAccepted(String accepted) {
+    return '$accepted angenommen';
   }
+
+  @override
+  String get purchaseOrderReceiveArrived => 'Angekommen';
+
+  @override
+  String get purchaseOrderReceiveDifferent => 'Etwas ist anders';
 
   @override
   String get purchaseOrderReceiveNote => 'Notiz (optional)';
@@ -37353,14 +37359,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie an, was von mindestens einer Position angekommen ist';
 
   @override
-  String purchaseOrderReceiveRejected(String description) {
-    return '$description: abgelehnt';
+  String purchaseOrderReceiveOrdered(String ordered, String left) {
+    return '$ordered bestellt, $left noch offen';
   }
 
   @override
-  String purchaseOrderReceiveRejectedIn(String description, String unit) {
-    return '$description: abgelehnt, in $unit';
-  }
+  String get purchaseOrderReceiveRejected => 'Abgelehnt';
+
+  @override
+  String get purchaseOrderReceiveRejectedTooMany =>
+      'Mehr abgelehnt als angekommen';
 
   @override
   String get purchaseOrderReceiveRejectionReason => 'Grund der Ablehnung';
@@ -37370,6 +37378,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie an, warum diese Ware abgelehnt wird';
 
   @override
+  String get purchaseOrderReceiveSubmit => 'Lieferung erfassen';
+
+  @override
   String purchaseOrderReceiveTitle(String reference) {
     return 'Lieferung zu $reference';
   }
@@ -37377,6 +37388,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseOrderReceiveTooMany =>
       'Mehr als von dieser Position noch aussteht';
+
+  @override
+  String get purchaseOrderReceiveUsual => 'Alles kam wie bestellt an';
 
   @override
   String get purchaseOrderReceivedOn => 'Angekommen am';
@@ -51394,16 +51408,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Leer gelassen: alles, was diese Lieferung von dieser Zeile bringt.';
 
   @override
-  String get stockPutAwayAlso => 'Auch ins Lager einlagern';
+  String get stockPutAwayAlso => 'Ware ins Lager legen';
 
   @override
   String get stockPutAwayCheck => 'Prüfen';
 
   @override
-  String get stockPutAwayCost => 'Kosten dieser Waren';
+  String get stockPutAwayCost => 'Was die Ware kostet, ohne MwSt.';
 
   @override
   String get stockPutAwayCostEntered => 'Eine Gesamtsumme, die ich eingebe';
+
+  @override
+  String stockPutAwayCostForeign(String orderCurrency, String currency) {
+    return 'Die Bestellung lautet auf $orderCurrency: Geben Sie den Gesamtbetrag in $currency ein.';
+  }
 
   @override
   String get stockPutAwayCostOrder => 'Der Bestellpreis';
@@ -51418,6 +51437,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPutAwayCostUnknown => 'Unbekannt';
+
+  @override
+  String get stockPutAwayDifferent =>
+      'Anderer Platz, andere Charge oder Kosten';
 
   @override
   String get stockPutAwayDone => 'Eingelagert.';
@@ -51439,6 +51462,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Es ist nichts mehr einzulagern.';
+
+  @override
+  String get stockPutAwayOwnPlaces => 'Jeder Artikel an seinen eigenen Platz';
 
   @override
   String stockPutAwayPieceProblem(int piece, String problem) {
@@ -51523,7 +51549,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockPutAwayUsual(String where, String place, String cost) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'one': 'nach $place',
+      'own': 'jeder Artikel an seinen eigenen Platz',
+      'other': 'Platz wählen',
+    });
+    String _temp1 = intl.Intl.selectLogic(cost, {
+      'order': 'zum Preis der Bestellung',
+      'other': 'Kosten nicht bekannt',
+    });
+    return 'Alles kam wie bestellt an · $_temp0 · $_temp1';
+  }
+
+  @override
   String get stockPutAwayVariant => 'Variante';
+
+  @override
+  String get stockPutAwayWholePlace => 'Platz für die ganze Lieferung';
 
   @override
   String stockQuantityPieces(int count, String quantity) {

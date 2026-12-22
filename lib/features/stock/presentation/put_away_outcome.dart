@@ -11,7 +11,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
-import '../../money/presentation/widgets/purchase_labels.dart';
+import '../../money/presentation/widgets/delivery_outcome_check.dart';
 import '../../money/providers/purchase_order_providers.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_receiving.dart';
@@ -94,9 +94,8 @@ class DeliveryPutAwayProgress extends ConsumerWidget {
   }
 }
 
-/// "Check", in a form whose put-away may be saved: reads the order again and shows what the server holds of it. The form
-/// stays open with its request id, so sending it once more never records the delivery twice.
-class PutAwayOutcomeCheck extends ConsumerStatefulWidget {
+/// "Check", in a form whose put-away may be saved: the order read again, with what is put away of each delivery.
+class PutAwayOutcomeCheck extends StatelessWidget {
   const PutAwayOutcomeCheck({required this.workspaceId, required this.order, super.key});
 
   final String workspaceId;
@@ -105,49 +104,12 @@ class PutAwayOutcomeCheck extends ConsumerStatefulWidget {
   final PurchaseOrder order;
 
   @override
-  ConsumerState<PutAwayOutcomeCheck> createState() => _PutAwayOutcomeCheckState();
-}
-
-class _PutAwayOutcomeCheckState extends ConsumerState<PutAwayOutcomeCheck> {
-  /// Whether the person asked: before that nothing here claims to be current.
-  bool _asked = false;
-
-  /// Reads the order, its deliveries, their put-away and the linked goods again.
-  void _check() {
-    ref
-      ..invalidate(purchaseOrdersProvider(widget.workspaceId))
-      ..invalidate(purchaseOrderReceiptsProvider(widget.workspaceId));
-    readPutAwayAgain(ProviderScope.containerOf(context, listen: false), workspaceId: widget.workspaceId, orderId: widget.order.id);
-    setState(() => _asked = true);
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      OutlinedButton.icon(
-        key: const ValueKey('putaway-check'),
-        onPressed: _check,
-        icon: const Icon(Icons.fact_check_outlined),
-        label: Text(context.l10n.stockPutAwayCheck),
-      ),
-      if (_asked) ..._found(context),
-    ],
+  Widget build(BuildContext context) => DeliveryOutcomeCheck(
+    keyName: 'putaway-check',
+    workspaceId: workspaceId,
+    order: order,
+    readAgain: () =>
+        readPutAwayAgain(ProviderScope.containerOf(context, listen: false), workspaceId: workspaceId, orderId: order.id),
+    more: (order) => DeliveryPutAwayProgress(workspaceId: workspaceId, order: order, keyName: 'putaway-check'),
   );
-
-  /// What was found: what arrived of each line, and what is put away of each delivery.
-  List<Widget> _found(BuildContext context) {
-    final orders = ref.watch(purchaseOrdersProvider(widget.workspaceId));
-    if (orders.error case final error?) return [StockReadFailed(keyName: 'putaway-check-order', error: error, onRetry: _check)];
-    final order = orders.value?.where((o) => o.id == widget.order.id).firstOrNull;
-    if (orders.isLoading || order == null) return const [LinearProgressIndicator()];
-    return [
-      for (final l in order.lines)
-        Text(
-          purchaseOrderReceivedText(context.l10n, appFormatOf(context), l),
-          key: ValueKey('putaway-check-received-${l.lineNo}'),
-        ),
-      DeliveryPutAwayProgress(workspaceId: widget.workspaceId, order: order, keyName: 'putaway-check'),
-    ];
-  }
 }

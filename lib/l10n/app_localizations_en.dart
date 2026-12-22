@@ -36960,9 +36960,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderReceive => 'Record a delivery';
 
   @override
-  String purchaseOrderReceiveLine(String description, String left) {
-    return '$description ($left to come)';
+  String purchaseOrderReceiveAccepted(String accepted) {
+    return '$accepted accepted';
   }
+
+  @override
+  String get purchaseOrderReceiveArrived => 'Arrived';
+
+  @override
+  String get purchaseOrderReceiveDifferent => 'Something is different';
 
   @override
   String get purchaseOrderReceiveNote => 'Note (optional)';
@@ -36972,14 +36978,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter what arrived of at least one line';
 
   @override
-  String purchaseOrderReceiveRejected(String description) {
-    return '$description: rejected';
+  String purchaseOrderReceiveOrdered(String ordered, String left) {
+    return '$ordered ordered, $left to come';
   }
 
   @override
-  String purchaseOrderReceiveRejectedIn(String description, String unit) {
-    return '$description: rejected, in $unit';
-  }
+  String get purchaseOrderReceiveRejected => 'Rejected';
+
+  @override
+  String get purchaseOrderReceiveRejectedTooMany =>
+      'More rejected than arrived';
 
   @override
   String get purchaseOrderReceiveRejectionReason => 'Why rejected';
@@ -36989,6 +36997,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Say why these goods are rejected';
 
   @override
+  String get purchaseOrderReceiveSubmit => 'Record the delivery';
+
+  @override
   String purchaseOrderReceiveTitle(String reference) {
     return 'Delivery of $reference';
   }
@@ -36996,6 +37007,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderReceiveTooMany =>
       'More than what is left of this line';
+
+  @override
+  String get purchaseOrderReceiveUsual => 'Everything arrived as ordered';
 
   @override
   String get purchaseOrderReceivedOn => 'Arrived on';
@@ -50850,16 +50864,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Left empty: everything this delivery brings of this line.';
 
   @override
-  String get stockPutAwayAlso => 'Also put it away into stock';
+  String get stockPutAwayAlso => 'Put the goods into stock';
 
   @override
   String get stockPutAwayCheck => 'Check';
 
   @override
-  String get stockPutAwayCost => 'Cost of these goods';
+  String get stockPutAwayCost => 'What the goods cost, before VAT';
 
   @override
   String get stockPutAwayCostEntered => 'A total I enter';
+
+  @override
+  String stockPutAwayCostForeign(String orderCurrency, String currency) {
+    return 'The order is in $orderCurrency: enter the total in $currency.';
+  }
 
   @override
   String get stockPutAwayCostOrder => 'The order price';
@@ -50874,6 +50893,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayCostUnknown => 'Not known';
+
+  @override
+  String get stockPutAwayDifferent => 'Different place, lot or cost';
 
   @override
   String get stockPutAwayDone => 'Put away.';
@@ -50895,6 +50917,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Nothing is left to put away.';
+
+  @override
+  String get stockPutAwayOwnPlaces => 'Each item into its own place';
 
   @override
   String stockPutAwayPieceProblem(int piece, String problem) {
@@ -50979,7 +51004,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String stockPutAwayUsual(String where, String place, String cost) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'one': 'into $place',
+      'own': 'each item into its own place',
+      'other': 'choose a place',
+    });
+    String _temp1 = intl.Intl.selectLogic(cost, {
+      'order': 'at the order\'s price',
+      'other': 'cost not known',
+    });
+    return 'Everything arrived as ordered · $_temp0 · $_temp1';
+  }
+
+  @override
   String get stockPutAwayVariant => 'Variant';
+
+  @override
+  String get stockPutAwayWholePlace => 'Place for the whole delivery';
 
   @override
   String stockQuantityPieces(int count, String quantity) {

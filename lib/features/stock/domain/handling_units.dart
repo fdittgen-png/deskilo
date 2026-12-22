@@ -6,6 +6,8 @@
 // of quantity: a unit is a claim on loose stock, and the server refuses what the ledger cannot honour.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'exact_quantity_read.dart';
+
 /// What a unit is.
 enum HandlingUnitKind {
   pallet,
@@ -124,7 +126,7 @@ class HandlingUnitLine {
       lotId: r.stringOrNull('lot_id'),
       lotCode: r.stringOr('lot_code'),
       expiresOn: expires == null ? null : DateTime.parse(expires),
-      quantity: ExactQuantity.parse(r.string('quantity')),
+      quantity: r.exactQuantity('quantity'),
       unit: r.stringOr('unit'),
       pieces: [
         for (final p in r.requiredList('pieces'))

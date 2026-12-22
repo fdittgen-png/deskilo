@@ -57917,11 +57917,23 @@ abstract class AppLocalizations {
   /// **'Record a delivery'**
   String get purchaseOrderReceive;
 
-  /// #3307 goods receipts
+  /// Arrived less rejected; accepted is a formatted quantity with its unit, such as 15 kg
   ///
   /// In en, this message translates to:
-  /// **'{description} ({left} to come)'**
-  String purchaseOrderReceiveLine(String description, String left);
+  /// **'{accepted} accepted'**
+  String purchaseOrderReceiveAccepted(String accepted);
+
+  /// Field: how much of the line arrived, rejected goods included
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get purchaseOrderReceiveArrived;
+
+  /// Button that opens the lines of a delivery, to change what arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Something is different'**
+  String get purchaseOrderReceiveDifferent;
 
   /// #3307 goods receipts
   ///
@@ -57935,17 +57947,23 @@ abstract class AppLocalizations {
   /// **'Enter what arrived of at least one line'**
   String get purchaseOrderReceiveNothing;
 
-  /// #4968 purchase controls
+  /// Under the item of a delivery line; both are formatted quantities with their unit, such as 20 kg
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected'**
-  String purchaseOrderReceiveRejected(String description);
+  /// **'{ordered} ordered, {left} to come'**
+  String purchaseOrderReceiveOrdered(String ordered, String left);
 
-  /// #5226 the field of what a delivery line rejects, with the line's unit
+  /// Field: how much of what arrived was refused at the door
   ///
   /// In en, this message translates to:
-  /// **'{description}: rejected, in {unit}'**
-  String purchaseOrderReceiveRejectedIn(String description, String unit);
+  /// **'Rejected'**
+  String get purchaseOrderReceiveRejected;
+
+  /// Problem under the field Rejected
+  ///
+  /// In en, this message translates to:
+  /// **'More rejected than arrived'**
+  String get purchaseOrderReceiveRejectedTooMany;
 
   /// #4968 purchase controls
   ///
@@ -57959,6 +57977,12 @@ abstract class AppLocalizations {
   /// **'Say why these goods are rejected'**
   String get purchaseOrderReceiveRejectionReasonNeeded;
 
+  /// Button that records the delivery of an order as entered
+  ///
+  /// In en, this message translates to:
+  /// **'Record the delivery'**
+  String get purchaseOrderReceiveSubmit;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -57970,6 +57994,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than what is left of this line'**
   String get purchaseOrderReceiveTooMany;
+
+  /// What the delivery form opens with when no goods go into stock
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered'**
+  String get purchaseOrderReceiveUsual;
 
   /// #3307 goods receipts
   ///
@@ -79723,10 +79753,10 @@ abstract class AppLocalizations {
   /// **'Left empty: everything this delivery brings of this line.'**
   String get stockPutAwayAll;
 
-  /// #4171 receiving into stock: a label or message
+  /// Switch in the delivery form: the goods of the delivery go into stock with it
   ///
   /// In en, this message translates to:
-  /// **'Also put it away into stock'**
+  /// **'Put the goods into stock'**
   String get stockPutAwayAlso;
 
   /// Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds
@@ -79735,10 +79765,10 @@ abstract class AppLocalizations {
   /// **'Check'**
   String get stockPutAwayCheck;
 
-  /// #4171 receiving into stock: a label or message
+  /// Heading above the choice of the cost of a line that is put into stock
   ///
   /// In en, this message translates to:
-  /// **'Cost of these goods'**
+  /// **'What the goods cost, before VAT'**
   String get stockPutAwayCost;
 
   /// #4171 receiving into stock: a label or message
@@ -79746,6 +79776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A total I enter'**
   String get stockPutAwayCostEntered;
+
+  /// Both are currency codes: the one of the order, then the one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'The order is in {orderCurrency}: enter the total in {currency}.'**
+  String stockPutAwayCostForeign(String orderCurrency, String currency);
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79770,6 +79806,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not known'**
   String get stockPutAwayCostUnknown;
+
+  /// Button that opens the fields of one delivery line
+  ///
+  /// In en, this message translates to:
+  /// **'Different place, lot or cost'**
+  String get stockPutAwayDifferent;
 
   /// #4171 receiving into stock: a label or message
   ///
@@ -79806,6 +79848,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
+
+  /// Hint of the place field when the lines go to different places
+  ///
+  /// In en, this message translates to:
+  /// **'Each item into its own place'**
+  String get stockPutAwayOwnPlaces;
 
   /// #4379 G13b put-away by piece [not a count: piece] -- the piece's place among the line's tags
   ///
@@ -79879,11 +79927,23 @@ abstract class AppLocalizations {
   /// **'Put away {order}'**
   String stockPutAwayTitle(String order);
 
+  /// What the delivery form opens with; place is the code of a place; where: one, own, other; cost: order, other
+  ///
+  /// In en, this message translates to:
+  /// **'Everything arrived as ordered · {where, select, one{into {place}} own{each item into its own place} other{choose a place}} · {cost, select, order{at the order\'s price} other{cost not known}}'**
+  String stockPutAwayUsual(String where, String place, String cost);
+
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
   /// **'Variant'**
   String get stockPutAwayVariant;
+
+  /// Field: the place every line of the delivery goes to
+  ///
+  /// In en, this message translates to:
+  /// **'Place for the whole delivery'**
+  String get stockPutAwayWholePlace;
 
   /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
   ///
