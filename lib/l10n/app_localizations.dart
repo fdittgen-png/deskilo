@@ -6330,7 +6330,7 @@ abstract class AppLocalizations {
   /// **'Undo {amount} on {number}?'**
   String bankUndoPartTitle(String amount, String number);
 
-  /// Tooltip of the undo button beside one invoice a movement paid. number is the invoice's number.
+  /// Tooltip of the undo button beside one invoice a movement paid. number is the invoice's own reference, shown as it is.
   ///
   /// In en, this message translates to:
   /// **'Undo what was paid on {number}'**

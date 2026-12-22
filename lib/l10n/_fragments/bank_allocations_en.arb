@@ -67,7 +67,7 @@
   },
   "bankUndoPartTooltip": "Undo what was paid on {number}",
   "@bankUndoPartTooltip": {
-    "description": "Tooltip of the undo button beside one invoice a movement paid. number is the invoice's number.",
+    "description": "Tooltip of the undo button beside one invoice a movement paid. number is the invoice's own reference, shown as it is.",
     "placeholders": {
       "number": {
         "type": "String"
