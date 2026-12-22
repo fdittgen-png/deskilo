@@ -78,6 +78,11 @@ String? currentAccountId(Ref ref) => ref.watch(authStateProvider).hasValue
     ? ref.watch(authStateProvider).value
     : ref.watch(authRepositoryProvider).currentUserId;
 
+/// Whether the sign-in has answered with an account. [currentAccountId] may
+/// name one before, from the stored session; [DefaultWorkspaceId] reads only
+/// once this holds.
+bool signInAnswered(Ref ref) => ref.read(authStateProvider).value != null;
+
 /// Session state that belongs to one workspace (the floor browsed, a wizard
 /// under way) starts over when the person moves from one workspace to
 /// another, so nothing chosen in one is ever shown in the other. Call it
@@ -132,11 +137,15 @@ class DefaultWorkspaceId extends _$DefaultWorkspaceId {
     await _write(workspaceId);
   }
 
+  /// Writes [next] on the profile row, then in the cache of the account that
+  /// asked: one that signed in while it was written keeps its own default.
   Future<void> _write(String? next) async {
+    final account = ref.read(currentAccountIdProvider);
     await ref
         .read(workspaceListRepositoryProvider)
         .setDefaultWorkspaceId(next);
-    if (ref.read(currentAccountIdProvider) case final account?) await ref.read(defaultWorkspaceStoreProvider).write(account, next);
+    if (account != null) await ref.read(defaultWorkspaceStoreProvider).write(account, next);
+    if (!ref.mounted || ref.read(currentAccountIdProvider) != account) return;
     state = AsyncData(next);
   }
 }
