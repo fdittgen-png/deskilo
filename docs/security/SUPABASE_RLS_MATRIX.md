@@ -231,9 +231,12 @@ no times ever transit the distributor; the client localizes.
 
 | Operation | anon | user | worker | admin | owner | Mechanism |
 |---|---|---|---|---|---|---|
-| validate one's OWN event | — | ✗ | ✗ | ✗ | ✗ | the #107 solo escape hatch is removed — the actor is refused unconditionally |
+| validate one's OWN event | — | ✗ | ✗ | ✗ | only while nobody else can, under a rule for one person | `request_decided_alone` (1299); recorded once by `record_sole_decision`; never through an assistant |
+| withdraw one's OWN undecided event | — | ✓ | ✓ | ✓ | ✓ | `withdraw_event_v1` (1299): the actor only, an active member, never through an assistant |
 
-Owner rule (#434): only another person validates. The subject-as-
-fallback path stays (the subject of someone ELSE's action is another
-person). A pool that collapses to the actor leaves the event pending
-until it expires: never granted silently, never self-granted.
+Owner rule (#434): another person validates whenever there is one. The
+subject-as-fallback path stays (the subject of someone ELSE's action is
+another person). A pool that collapses to an owner leaves the event to
+that owner's own explicit decision, recorded as taken alone; a pool that
+collapses to anybody else, or a rule for two people that is short, leaves
+it pending until it expires: never granted silently.

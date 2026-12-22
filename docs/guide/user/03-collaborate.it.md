@@ -126,7 +126,9 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Da sapere**
 
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
-- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola ([regole di convalida](help:user.validation.overview)).
+- Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](help:user.validation.overview)).
+- La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. **Ritira** la riprende finché non è decisa: non cambia nulla e nessuno viene più interpellato.
+- Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
 - Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
@@ -176,7 +178,8 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 - Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, sostituti per una sessione, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
-- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
+- Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**. Un proprietario che è l'unica persona a poter decidere lo fa, e viene registrato.
+- Ogni scheda dice chi può decidere ora: **Possono decidere ora:** con i nomi, oppure **Solo Lei: decide sul proprio**. Una regola che chiede più persone di quante ne ha resta come l'ha scritta, e la sua scheda lo dice, per esempio «2 approvazioni, ma solo 1 persona può approvare».
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [La matrice dei ruoli](help:user.roles.matrix)
@@ -254,7 +257,7 @@ Per alcuni atti l'approvazione di un amministratore da sola non basta.
 
 **Destinatari:** Proprietario
 
-Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
+Altri potrebbero decidere e Lei, come proprietario, vuole comunque risolvere le proprie richieste. Se è solo nel Suo spazio non serve alcun interruttore: la richiesta offre **Decidere da sé**.
 
 <p><img src="images/user-validation-owner-self.it.jpg" width="280"></p>
 
@@ -266,7 +269,7 @@ Gestisce da solo uno spazio e deve poter risolvere le proprie richieste.
 
 **Da sapere**
 
-- Disattivato, la richiesta di un proprietario attende qualcun altro. Attivato, il proprietario la risolve.
+- Disattivato, la richiesta di un proprietario attende qualcun altro, a meno che nessun altro possa deciderla e la regola chieda una sola persona: allora la decide il proprietario, e viene registrato. Attivato, il proprietario la risolve anche quando qualcun altro potrebbe farlo.
 - È un'eccezione del solo proprietario: un amministratore non convalida mai il proprio atto.
 - L'interruttore compare quando il suo spazio di lavoro ha attivato la funzione della catena di convalida.
 

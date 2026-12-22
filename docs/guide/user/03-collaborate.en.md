@@ -126,7 +126,9 @@ Somebody asked you to confirm something, and you want to answer.
 **Good to know**
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
-- Nobody confirms their own request: it waits for another person, or for the rule's exception ([validation rules](help:user.validation.overview)).
+- Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
+- Your own waiting request says what was proposed and **Waiting for:** with the names. **Withdraw** takes it back as long as it is undecided: nothing changes, and nobody is asked any more.
+- If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
@@ -176,7 +178,8 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 - A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
-- The banner on top applies to every rule: **Nobody validates their own**.
+- The banner on top applies to every rule: **Nobody validates their own**. An owner who is the only person able to decide does so, and it is recorded.
+- Each card says who can decide under it now: **Can decide now:** with the names, or **Only you: you decide your own**. A rule that asks for more people than you have stays as you wrote it, and its card says so, for example "2 approvals, but only 1 person can approve".
 - You need the permission to configure validation policies; owners always have it.
 
 **See also:** [Required validations](help:user.validation.required-count) · [The role matrix](help:user.roles.matrix)
@@ -254,7 +257,7 @@ For some acts an administrator's approval alone is not enough.
 
 **Audience:** Owner
 
-You run a space on your own and need to be able to settle your own requests.
+Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers **Decide it yourself**.
 
 <p><img src="images/user-validation-owner-self.en.jpg" width="280"></p>
 
@@ -266,7 +269,7 @@ You run a space on your own and need to be able to settle your own requests.
 
 **Good to know**
 
-- Off, an owner's own request waits for someone else. On, the owner settles it.
+- Off, an owner's own request waits for someone else, unless nobody else can decide it and the rule asks for one person: then the owner decides it, and it is recorded. On, the owner settles it even while somebody else could.
 - This is the owner's exception alone: an administrator never validates their own act.
 - The switch appears when your workspace has the validation chain feature on.
 

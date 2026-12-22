@@ -106,6 +106,7 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Finché il pagamento attende, dice **In attesa di:** con i nomi, e **Ritira** lo riprende.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Avvisi finanziari](help:user.money.alerts)

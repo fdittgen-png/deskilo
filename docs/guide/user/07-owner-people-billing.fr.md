@@ -289,6 +289,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Un champ laissé vide conserve le tarif.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
+- Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 
 **Voir aussi:** [Paliers tarifaires](help:user.money.billing.fee-bands)
