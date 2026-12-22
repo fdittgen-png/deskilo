@@ -123,6 +123,8 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(rows, 'More', { beside: 'Sales' }).map((n) => n.y), [30]);
   assert.deepEqual(controlOf(rows, 'More', { nth: -1 }).map((n) => n.y), [30]);
   assert.deepEqual(controlOf(rows, 'More', { beside: 'Stock' }), []);
+  const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
+  assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
 });
 
 await test('a field is found by its whole name, then by a longer one, and by what stands in it only without a name', () => {

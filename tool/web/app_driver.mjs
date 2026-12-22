@@ -94,8 +94,8 @@ export function controlOf(all, words, { beside, nth } = {}) {
   const found = saying(all, words).filter((n) => CONTROLS.has(n.role) || n.taps).sort((a, b) => rank(a) - rank(b));
   if (!beside) return nth == null || !found.length ? found : pick(found.filter((n) => rank(n) === rank(found[0])), nth);
   for (const row of saying(all, beside).filter((n) => !n.typed)) {
-    const middle = row.y + row.height / 2;
-    const there = found.filter((n) => n.y <= middle && n.y + n.height >= middle);
+    // the middle of the control lies in the row: a row may be much higher than its button
+    const there = found.filter((n) => n.y + n.height / 2 >= row.y && n.y + n.height / 2 <= row.y + row.height);
     if (there.length) return there;
   }
   return [];
