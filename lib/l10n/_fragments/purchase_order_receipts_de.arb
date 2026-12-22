@@ -29,6 +29,5 @@
   "purchaseOrderColumnInStock": "Im Lager",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
   "purchaseOrderColumnTotal": "Summe vor MwSt.",
-  "purchaseOrderPieces": "{count, plural, one{{shown} Stück} other{{shown} Stück}}",
   "purchaseOrderRecordBill": "Lieferantenrechnung erfassen"
 }

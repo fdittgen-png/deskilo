@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, exactQuantityScale;
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
-import '../../domain/standalone_invoice.dart' show lineUnitPiece;
 import '../quotes/quote_text.dart' show composerUnitQuantity;
 import '../standalone/line_unit_text.dart';
 
@@ -63,14 +62,13 @@ String purchaseOrderHeading(AppLocalizations l10n, AppFormat format, PurchaseOrd
 /// number alone.
 String purchaseQuantityInUnit(AppLocalizations l10n, AppFormat format, ExactQuantity quantity, String unit) {
   final shown = format.quantity(quantity);
-  // the number only picks the word: what is shown stays exact
-  final count = double.parse(quantity.text);
-  return switch (unit) {
-    '' => shown,
-    lineUnitPiece => l10n.purchaseOrderPieces(count, shown),
-    _ => composerUnitQuantity(l10n, unit, count) ?? l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit)),
-  };
+  if (unit.isEmpty) return shown;
+  return composerUnitQuantity(l10n, unit, quantity.micro / _oneInMicro) ??
+      l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
 }
+
+/// One whole unit in the millionths a quantity is kept in.
+final BigInt _oneInMicro = BigInt.from(10).pow(exactQuantityScale);
 
 /// What arrived of [line] against what was ordered, each with its unit ("Coffee beans: 20 kg of 40 kg received").
 String purchaseOrderReceivedText(AppLocalizations l10n, AppFormat format, PurchaseOrderLine line) =>

@@ -280,7 +280,7 @@ void main() {
           expect(_inStock(line, quantity), findsOneWidget);
         }
         expect(find.text(_en.stockOrderNothingInStock), findsNothing);
-        expect(find.text(_en.stockPutAwayRemaining), findsNothing, reason: 'nothing is left to put away');
+        expect(find.textContaining(_en.stockPutAwayRemainingOf('')), findsNothing, reason: 'nothing is left to put away');
       });
 
       testWidgets('a failed read of what is put away says so with "Try again", and offers no put-away until it is read', (tester) async {

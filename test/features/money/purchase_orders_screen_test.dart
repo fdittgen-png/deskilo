@@ -4,6 +4,7 @@
 // new order through the form (each problem under its field first), marks a
 // draft sent and cancels it with a reason; a finance reader sees the same
 // list and its print, nothing else.
+import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
@@ -747,7 +748,10 @@ void main() {
       _wide(tester);
       final (orders, app) = await _app(
         {WorkspacePermission.managePurchases},
-        extra: [purchaseRepositoryProvider.overrideWithValue(FakePurchaseRepository())],
+        extra: [
+          purchaseRepositoryProvider.overrideWithValue(FakePurchaseRepository()),
+          enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+        ],
       );
       var bills = const <MatchBill>[];
       orders.orderBills = (_, _) => bills;
@@ -765,7 +769,7 @@ void main() {
       await tester.pumpAndSettle();
       final order = find.byKey(const ValueKey('purchase-order-link'));
       expect(find.descendant(of: order, matching: find.textContaining('· Alpha')), findsOneWidget, reason: 'the order is chosen');
-      expect(find.widgetWithText(EditableText, '18.00'), findsOneWidget, reason: 'the amount starts at what was accepted');
+      expect(find.byWidgetPredicate((w) => w is EditableText && w.controller.text == '18'), findsOneWidget, reason: 'the amount starts at what was accepted');
 
       for (final (withdrawn, offered) in [(false, findsNothing), (true, findsOneWidget)]) {
         bills = [MatchBill(id: 'b', lines: const [], withdrawn: withdrawn)];

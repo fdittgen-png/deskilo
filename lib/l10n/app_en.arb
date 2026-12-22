@@ -48497,18 +48497,6 @@
   "@purchaseOrderPickDate": {
     "description": "#3307 purchase orders"
   },
-  "purchaseOrderPieces": "{count, plural, one{{shown} piece} other{{shown} pieces}}",
-  "@purchaseOrderPieces": {
-    "description": "A quantity counted in pieces; count picks the word, shown is the formatted quantity",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "shown": {
-        "type": "String"
-      }
-    }
-  },
   "purchaseOrderPriceElsewhere": "The supplier's price is {price}. This order is in {currency}: the price is not converted.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -66014,13 +66002,9 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Put away what remains",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
   "stockPutAwayRemainingOf": "Put away what remains of {day}",
   "@stockPutAwayRemainingOf": {
-    "description": "Button for one of several deliveries of an order; day is the day it arrived",
+    "description": "Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived",
     "placeholders": {
       "day": {
         "type": "String"

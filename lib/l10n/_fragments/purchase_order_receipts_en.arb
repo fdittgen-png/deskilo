@@ -180,18 +180,6 @@
   "@purchaseOrderColumnTotal": {
     "description": "Column of an order's lines: the total of the line before VAT"
   },
-  "purchaseOrderPieces": "{count, plural, one{{shown} piece} other{{shown} pieces}}",
-  "@purchaseOrderPieces": {
-    "description": "A quantity counted in pieces; count picks the word, shown is the formatted quantity",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "shown": {
-        "type": "String"
-      }
-    }
-  },
   "purchaseOrderRecordBill": "Record the supplier's bill",
   "@purchaseOrderRecordBill": {
     "description": "Button on an order whose goods were accepted and that no bill names yet"

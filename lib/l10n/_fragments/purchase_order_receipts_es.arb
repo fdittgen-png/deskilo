@@ -29,6 +29,5 @@
   "purchaseOrderColumnInStock": "En existencias",
   "purchaseOrderColumnPrice": "Precio sin IVA",
   "purchaseOrderColumnTotal": "Total sin IVA",
-  "purchaseOrderPieces": "{count, plural, one{{shown} pieza} other{{shown} piezas}}",
   "purchaseOrderRecordBill": "Registrar la factura del proveedor"
 }

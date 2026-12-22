@@ -37125,17 +37125,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderPickDate => 'Erwartetes Lieferdatum wählen';
 
   @override
-  String purchaseOrderPieces(num count, String shown) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$shown Stück',
-      one: '$shown Stück',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
     return 'Der Preis des Lieferanten ist $price. Diese Bestellung lautet auf $currency: Der Preis wird nicht umgerechnet.';
   }
@@ -51230,9 +51219,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockPutAwayQuantity(String unit) {
     return 'Einzulagernde Menge ($unit)';
   }
-
-  @override
-  String get stockPutAwayRemaining => 'Rest einlagern';
 
   @override
   String stockPutAwayRemainingOf(String day) {

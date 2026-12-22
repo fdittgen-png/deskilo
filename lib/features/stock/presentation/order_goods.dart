@@ -78,7 +78,7 @@ OrderGoods readOrderGoods(
   );
 }
 
-/// A button for each delivery of [order] with goods of the stock still to put away; with several, each names its day.
+/// A button for each delivery of [order] with goods of the stock still to put away, naming the day it arrived.
 List<Widget> _remaining(
   BuildContext context,
   PurchaseOrder order,
@@ -102,9 +102,7 @@ List<Widget> _remaining(
         key: ValueKey('purchase-order-putaway-${order.reference}-${delivery.id}'),
         onPressed: () => onPutAway(delivery, lines),
         icon: const Icon(Icons.move_to_inbox_outlined),
-        label: Text(
-          open.length == 1 ? l10n.stockPutAwayRemaining : l10n.stockPutAwayRemainingOf(format.calendarDay(delivery.receivedOn)),
-        ),
+        label: Text(l10n.stockPutAwayRemainingOf(format.calendarDay(delivery.receivedOn))),
       ),
   ];
 }

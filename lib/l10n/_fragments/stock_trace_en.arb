@@ -232,7 +232,7 @@
   },
   "stockPutAwayRemainingOf": "Put away what remains of {day}",
   "@stockPutAwayRemainingOf": {
-    "description": "Button for one of several deliveries of an order; day is the day it arrived",
+    "description": "Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived",
     "placeholders": {
       "day": {
         "type": "String"

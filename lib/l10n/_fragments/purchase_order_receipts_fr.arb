@@ -29,6 +29,5 @@
   "purchaseOrderColumnInStock": "En stock",
   "purchaseOrderColumnPrice": "Prix hors TVA",
   "purchaseOrderColumnTotal": "Total hors TVA",
-  "purchaseOrderPieces": "{count, plural, one{{shown} pièce} other{{shown} pièces}}",
   "purchaseOrderRecordBill": "Saisir la facture du fournisseur"
 }

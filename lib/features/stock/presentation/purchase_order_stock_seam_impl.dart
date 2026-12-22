@@ -76,6 +76,28 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
     );
   }
 
+  /// Opens the put-away of what remains of [delivery], and reads again what the order's page shows once it is recorded.
+  Future<void> _putAwayRemaining(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required PurchaseOrder order,
+    required PurchaseOrderReceipt delivery,
+    required List<DeliveredLineProgress> lines,
+  }) async {
+    // the app's providers: the page under the sheet may be built again while it is open
+    final providers = ProviderScope.containerOf(context, listen: false);
+    final recorded = await showPutAwaySheet(
+      context,
+      _services(ref),
+      workspaceId: workspaceId,
+      order: order,
+      receipt: delivery,
+      lines: lines,
+    );
+    if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
+  }
+
   @override
   Widget? goodsOfDocument(
     BuildContext context,
@@ -195,26 +217,4 @@ class _ReceiptPutAway implements ReceiptPutAway {
 
   @override
   void dispose() => _draft.dispose();
-}
-
-/// Opens the put-away of what remains of [delivery], and reads again what the order's page shows once it is recorded.
-Future<void> _putAwayRemaining(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required PurchaseOrder order,
-  required PurchaseOrderReceipt delivery,
-  required List<DeliveredLineProgress> lines,
-}) async {
-  // the app's providers: the page under the sheet may be built again while it is open
-  final providers = ProviderScope.containerOf(context, listen: false);
-  final recorded = await showPutAwaySheet(
-    context,
-    _services(ref),
-    workspaceId: workspaceId,
-    order: order,
-    receipt: delivery,
-    lines: lines,
-  );
-  if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
 }

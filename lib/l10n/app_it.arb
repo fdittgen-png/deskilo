@@ -20294,7 +20294,6 @@
   "purchaseOrderNoDay": "nessun giorno indicato",
   "purchaseOrderNote": "Nota per il fornitore",
   "purchaseOrderPickDate": "Scegli la data di consegna prevista",
-  "purchaseOrderPieces": "{count, plural, one{{shown} pezzo} other{{shown} pezzi}}",
   "purchaseOrderPriceElsewhere": "Il prezzo del fornitore è {price}. Questo ordine è in {currency}: il prezzo non viene convertito.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -28409,10 +28408,6 @@
         "type": "String"
       }
     }
-  },
-  "stockPutAwayRemaining": "Collocare il resto",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
   },
   "stockPutAwayRemainingOf": "Collocare il resto del {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{L'unico pezzo di questa riga ({needed}) ha già un tag.} other{Tutti i {needed} pezzi di questa riga hanno già un tag.}}",

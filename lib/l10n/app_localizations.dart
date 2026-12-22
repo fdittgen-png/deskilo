@@ -57605,12 +57605,6 @@ abstract class AppLocalizations {
   /// **'Pick the expected delivery date'**
   String get purchaseOrderPickDate;
 
-  /// A quantity counted in pieces; count picks the word, shown is the formatted quantity
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{shown} piece} other{{shown} pieces}}'**
-  String purchaseOrderPieces(num count, String shown);
-
   /// #4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)
   ///
   /// In en, this message translates to:
@@ -79495,13 +79489,7 @@ abstract class AppLocalizations {
   /// **'Quantity to put away ({unit})'**
   String stockPutAwayQuantity(String unit);
 
-  /// #4171 receiving into stock: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Put away what remains'**
-  String get stockPutAwayRemaining;
-
-  /// Button for one of several deliveries of an order; day is the day it arrived
+  /// Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived
   ///
   /// In en, this message translates to:
   /// **'Put away what remains of {day}'**
