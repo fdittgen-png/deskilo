@@ -60,7 +60,7 @@ begin
     end if;
   end if;
   if o.revision <> coalesce(p_revision, 0) then
-    perform public.refuse('DK409', jsonb_build_object('revision', o.revision), 'stale revision');
+    raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', o.revision)::text;
   end if;
   if coalesce(p_amount_cents, 0) <= 0 then
     perform public.refuse('DKG11', '{"field": "amount", "reason": "not_positive"}'::jsonb, 'the amount must be positive');

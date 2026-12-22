@@ -377,7 +377,7 @@ begin
     perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'only a purchase awaiting approval is decided');
   end if;
   if d.revision <> coalesce(p_revision, 0) then
-    perform public.refuse('DK409', jsonb_build_object('revision', d.revision), 'stale revision');
+    raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', d.revision)::text;
   end if;
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
@@ -658,7 +658,7 @@ begin
     end if;
   end if;
   if o.revision <> coalesce(p_revision, 0) then
-    perform public.refuse('DK409', jsonb_build_object('revision', o.revision), 'stale revision');
+    raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', o.revision)::text;
   end if;
   if coalesce(p_amount_cents, 0) <= 0 then
     perform public.refuse('DKG11', '{"field": "amount", "reason": "not_positive"}'::jsonb, 'the amount must be positive');
@@ -768,5 +768,19 @@ begin
 end;
 $function$;
 revoke execute on function public.purchase_obligation_json(public.purchase_obligations) from public, anon, authenticated;
+
+-- An event of a project that is no longer there when it is turned into time: refused with its own code. refuse() takes
+-- the lettered codes only, so this one is raised as the other refusals of a stale record are.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.project_work_v1(uuid, text, jsonb)'::regprocedure);
+begin
+  v_def := pg_temp.place_replace(v_def, $p$perform\s+public\.refuse\(\s*'DK409'\s*,\s*'\{"reason":\s*"event_changed"\}'::jsonb\s*,\s*'the\s+event\s+changed'\s*\)\s*;$p$, $n$raise exception 'the event changed' using errcode = 'DK409', detail = '{"reason": "event_changed"}';$n$);
+  if v_def is null then raise exception 'project_work_v1: a place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end;
+$patch$;
+revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
+grant execute on function public.project_work_v1(uuid, text, jsonb) to authenticated;
 
 select public.set_deskilo_schema_version(1290);

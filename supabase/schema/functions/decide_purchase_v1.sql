@@ -54,7 +54,7 @@ begin
     perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'only a purchase awaiting approval is decided');
   end if;
   if d.revision <> coalesce(p_revision, 0) then
-    perform public.refuse('DK409', jsonb_build_object('revision', d.revision), 'stale revision');
+    raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', d.revision)::text;
   end if;
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
