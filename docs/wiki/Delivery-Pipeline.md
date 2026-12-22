@@ -167,6 +167,8 @@ Start four agent sessions in the root checkout, each with a stable name so the o
 
 ## Restarting a session
 
+The line to paste into each session is on [Session skills](Session-Skills). What follows is what the sessions do then.
+
 **The Lead**, after a restart or context compaction:
 
 1. Read the project rules ([CLAUDE.md](https://github.com/fdittgen-png/deskilo/blob/master/CLAUDE.md), [AGENT_RULES.md](https://github.com/fdittgen-png/deskilo/blob/master/docs/AGENT_RULES.md)) and this page.
