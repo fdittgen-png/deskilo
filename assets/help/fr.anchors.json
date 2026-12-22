@@ -240,6 +240,7 @@
   "user.sessions.booking": "Cours",
   "user.sessions.requests": "Demander à participer à un cours",
   "user.sessions.held": "Mes cartes et abonnements",
+  "user.sessions.withdrawal": "Se rétracter d’un abonnement acheté en ligne",
   "user.sessions.notices": "Avis que je reçois",
   "user.sessions.appointments": "Prendre rendez-vous",
   "user.members.client-records": "Tenir le dossier client d’un client",

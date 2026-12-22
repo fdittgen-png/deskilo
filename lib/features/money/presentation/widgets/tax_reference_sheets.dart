@@ -29,6 +29,7 @@ import 'tax_reference_paper_fields.dart';
 import 'tax_reference_postal_fields.dart';
 import 'tax_reference_sales_fields.dart';
 import 'tax_reference_threshold_fields.dart';
+import 'tax_reference_withdrawal_fields.dart';
 import 'vat_exemption_field.dart';
 
 export 'tax_reference_labels.dart';
@@ -62,7 +63,7 @@ class _VersionForm {
             _ => '',
           },
           ...taxReferenceExtraTexts(from?.value),
-          ...documentLanguageTexts(from?.value), ...documentPaperTexts(from?.value), ...postalTexts(from?.value),
+          ...documentLanguageTexts(from?.value), ...documentPaperTexts(from?.value), ...postalTexts(from?.value), ...withdrawalTexts(from?.value),
           'tax_code': switch (from?.value) {
             AccountMapValue(:final taxCode) => taxCode,
             _ => '',
@@ -135,6 +136,7 @@ class _VersionForm {
         'national_channel_required':
             v is IssuingGateValue && v.nationalChannelRequired,
         'customer_language': v is DocumentLanguageValue && v.customerLanguage,
+        datedClassSwitch: v is! WithdrawalPeriodValue || v.datedClassExcepted,
       };
 
   List<String> _groupList(String k) => [
@@ -163,6 +165,7 @@ class _VersionForm {
         TaxDomain.documentLanguage => documentLanguageValueOf(fields, flag),
         TaxDomain.documentPaper => documentPaperValueOf(fields, choice),
         TaxDomain.postalCountry || TaxDomain.subdivision => postalValueOf(domain, fields), // #4536
+        TaxDomain.withdrawalPeriod => withdrawalValueOf(fields, flag),
         _ => RetentionValue(years: int.tryParse(fields.text('years')) ?? 0, from: choice['start']!),
       };
 
@@ -183,7 +186,7 @@ class _VersionForm {
             cashBackstop: choice['cash_backstop']!,
           ),
         TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper ||
-            TaxDomain.postalCountry || TaxDomain.subdivision => _pairedValue(),
+            TaxDomain.postalCountry || TaxDomain.subdivision || TaxDomain.withdrawalPeriod => _pairedValue(),
         TaxDomain.issuingGate => IssuingGateValue(
             supported: flag['supported']!,
             requiresTaxNumber: flag['requires_tax_number']!,
@@ -264,6 +267,7 @@ class _VersionForm {
       if (domain == TaxDomain.documentLanguage) ...documentLanguageFieldErrors(l10n, fields),
       if (domain == TaxDomain.documentPaper) ...documentPaperFieldErrors(l10n, fields, choice),
       ...postalFieldErrors(l10n, domain, fields), // #4536
+      if (domain == TaxDomain.withdrawalPeriod) ...withdrawalFieldErrors(l10n, fields),
       if (domain == TaxDomain.mandate &&
           !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(fields.text('from')))
         'from': l10n.taxRefInvalidDate,
@@ -386,6 +390,8 @@ class _VersionForm {
           ],
         TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _codeOrText('papers', l10n.taxRefPapers)],
         TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _codeOrText(f.key, f.label)],
+        TaxDomain.withdrawalPeriod => [for (final f in withdrawalFieldsOf(l10n)) _codeOrText(f.key, f.label),
+            _switch(datedClassSwitch, l10n.taxRefDatedClassExcepted, refresh)],
         TaxDomain.documentLanguage => [_codeOrText('languages', l10n.taxRefLanguages),
             _switch('customer_language', l10n.taxRefCustomerLanguage, refresh), _codeOrText('required_languages', l10n.taxRefRequiredLanguages)],
         TaxDomain.rateComponent => [

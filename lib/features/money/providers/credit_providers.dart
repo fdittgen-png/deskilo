@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -76,6 +77,12 @@ typedef InvoicingBusiness = ({
   String currency,
   String country,
   DateTime Function(DateTime instant) dayOf,
+});
+
+/// Whether the open business charges VAT, so a line has a rate to pick; true while the business is not read yet.
+final businessChargesVatProvider = Provider.autoDispose<bool>((ref) {
+  final regime = ref.watch(currentWorkspaceProvider).value?.vatRegime;
+  return regime == null || vatRegimeFromWire(regime) == VatRegime.vatRegistered;
 });
 
 /// #3587 — the [InvoicingBusiness] in scope.

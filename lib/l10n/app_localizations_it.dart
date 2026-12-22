@@ -8477,6 +8477,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bootSlowTitle => 'L\'avvio richiede più tempo del solito';
 
   @override
+  String get boughtPassesTitle => 'Abbonamenti acquistati online';
+
+  @override
   String brandColorRefused(String color, String pair) {
     return 'Il colore $color non è stato applicato: $pair sarebbe illeggibile.';
   }
@@ -13549,6 +13552,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'la vendita è esente';
+
+  @override
+  String get documentNoVatExport => 'il cliente è fuori dall\'UE';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'Senza IVA: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject => 'l\'azienda non è soggetta all\'IVA';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'inversione contabile, l\'imposta è a carico del cliente';
+
+  @override
+  String get documentNoVatZeroRate => 'l\'aliquota è dello 0 %';
+
+  @override
   String get documentTermsCustomer => 'Condizioni del cliente';
 
   @override
@@ -13557,6 +13581,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Condizioni di pagamento';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'IVA $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Aggiungi un documento';
@@ -39143,6 +39172,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un reso segue la vendita o la consegna da cui proviene; questo movimento non lo è, o non si corregge qui.';
 
   @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have presenti, $asked richiesti. Non è stato spostato nulla.';
+  }
+
+  @override
   String get refusalStockStale =>
       'Qualcun altro lo ha modificato da quando lo ha aperto. Lo rilegga e rifaccia la sua modifica.';
 
@@ -39205,6 +39239,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalVatReturn =>
       'Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.';
+
+  @override
+  String get refusalWithdrawClosed =>
+      'L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.';
+
+  @override
+  String get refusalWithdrawEnded =>
+      'Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.';
 
   @override
   String get regionalClock => 'Orologio';
@@ -54312,6 +54354,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taxRefConfirmed => 'Confermato';
 
   @override
+  String get taxRefConfirmedBy => 'Confermato da';
+
+  @override
+  String get taxRefConfirmedOn => 'Confermato il (AAAA-MM-GG)';
+
+  @override
   String get taxRefCouldNotSave => 'Impossibile salvare la versione';
 
   @override
@@ -54323,6 +54371,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get taxRefCustomerLanguage =>
       'Una fattura può essere nella lingua del suo cliente';
+
+  @override
+  String get taxRefDatedClassExcepted =>
+      'Una sola lezione a data fissa è esclusa';
 
   @override
   String get taxRefDomainAccountMap => 'Conti e codici di esportazione';
@@ -54386,6 +54438,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taxRefDomainVatIdPattern => 'Formati di partita IVA';
+
+  @override
+  String get taxRefDomainWithdrawalPeriod =>
+      'Periodo di recesso, abbonamenti acquistati online';
 
   @override
   String get taxRefDuty => 'Obbligo';
@@ -54619,6 +54675,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get taxRefWithdrawReason =>
       'Motivo del ritiro di questa versione prevista';
+
+  @override
+  String get taxRefWithdrawalDays => 'Giorni dopo l’acquisto';
+
+  @override
+  String get taxRefWithdrawalNoName => 'Indichi chi l’ha confermato';
 
   @override
   String get taxRefYears => 'Anni di conservazione';
@@ -59524,6 +59586,200 @@ class AppLocalizationsIt extends AppLocalizations {
   String windowTitleNoBusiness(String place, String app) {
     return '$place — $app';
   }
+
+  @override
+  String get withdrawAction => 'Recedere da questo acquisto';
+
+  @override
+  String get withdrawBeforeDated =>
+      'Questo paga una sola lezione a data fissa: qui non si può inviare un avviso di recesso. Può comunque annullare la lezione come indicato sopra.';
+
+  @override
+  String get withdrawBeforeNone =>
+      'Qui non è registrato alcun periodo di recesso per questo acquisto. Può comunque inviare un avviso dopo l’acquisto; decide l’azienda.';
+
+  @override
+  String withdrawBeforeOpen(String date) {
+    return 'Se cambia idea, può inviare un avviso qui fino al $date. Ciò che non ha usato viene allora accreditato.';
+  }
+
+  @override
+  String withdrawByHand(String note) {
+    return 'Definito dall’azienda: $note';
+  }
+
+  @override
+  String get withdrawConfirmDecided =>
+      'L’azienda legge il suo avviso e decide. Fino ad allora il suo abbonamento resta com’è.';
+
+  @override
+  String get withdrawConfirmEnds =>
+      'Il suo abbonamento termina appena invia l’avviso.';
+
+  @override
+  String withdrawConfirmUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lezioni prenotate pagate da questo abbonamento vengono annullate.',
+      one:
+          'Una lezione prenotata pagata da questo abbonamento viene annullata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawConfirmUsed =>
+      'Le lezioni frequentate, mancate o annullate troppo tardi restano usate, secondo le regole dell’azienda. Il resto viene accreditato.';
+
+  @override
+  String get withdrawCreditOpen =>
+      'Ancora aperto: l’azienda definisce l’accredito.';
+
+  @override
+  String withdrawCredited(String amount, String number) {
+    return '$amount accreditati, nota di credito $number.';
+  }
+
+  @override
+  String get withdrawDated =>
+      'Una sola lezione a data fissa: qui non si può inviare un avviso di recesso.';
+
+  @override
+  String withdrawDeclined(String note) {
+    return 'Rifiutato dall’azienda: $note';
+  }
+
+  @override
+  String withdrawGivenBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni prenotate sono state annullate e restituite.',
+      one: 'Una lezione prenotata è stata annullata e restituita.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawKept => 'L’azienda ha tenuto la somma come suo credito.';
+
+  @override
+  String get withdrawNoPeriod =>
+      'Qui non è registrato alcun periodo di recesso. L’azienda decide sull’avviso che invia.';
+
+  @override
+  String get withdrawNotSent =>
+      'Non è stato possibile inviare l’avviso. Riprovi.';
+
+  @override
+  String get withdrawNothingDue =>
+      'Tutte le lezioni sono state usate: non viene accreditato nulla.';
+
+  @override
+  String withdrawOver(String date) {
+    return 'Un avviso di recesso poteva essere inviato qui fino al $date.';
+  }
+
+  @override
+  String get withdrawReasonCredited =>
+      'La fattura ha già una nota di credito. Verifichi quanto resta e segni come definito.';
+
+  @override
+  String get withdrawReasonFailed =>
+      'Non è stato possibile emettere la nota di credito. Riprovi o la definisca lei.';
+
+  @override
+  String get withdrawReasonMembership =>
+      'L’abbonamento è stato usato. Decida quanto accreditare, emetta la nota di credito sulla fattura e segni come definito.';
+
+  @override
+  String withdrawReceived(
+    String date,
+    String time,
+    String pass,
+    String number,
+  ) {
+    return 'Avviso di recesso ricevuto il $date alle $time: $pass, fattura $number.';
+  }
+
+  @override
+  String get withdrawReceivedTitle => 'Avviso ricevuto';
+
+  @override
+  String get withdrawRefundOpen =>
+      'Ancora aperto: l’azienda regola la somma accreditata.';
+
+  @override
+  String get withdrawRefunded =>
+      'L’azienda ha segnato la somma come rimborsata.';
+
+  @override
+  String get withdrawReleased => 'Il posto non pagato è stato liberato.';
+
+  @override
+  String get withdrawSend => 'Invia avviso';
+
+  @override
+  String withdrawStatement(String text) {
+    return 'Messaggio: $text';
+  }
+
+  @override
+  String get withdrawToDecide => 'Ancora aperto: l’azienda decide sull’avviso.';
+
+  @override
+  String withdrawUntil(String date) {
+    return 'Un avviso di recesso può essere inviato qui fino al $date.';
+  }
+
+  @override
+  String withdrawUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni restano usate.',
+      one: 'Una lezione resta usata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withdrawWords => 'Il suo messaggio (facoltativo)';
+
+  @override
+  String get withdrawalAccept => 'Accetta';
+
+  @override
+  String get withdrawalByHand => 'Segna come definito';
+
+  @override
+  String get withdrawalDecline => 'Rifiuta';
+
+  @override
+  String get withdrawalNeedsIssuer =>
+      'Accettare un avviso o riprovare l’accredito spetta a chi emette le fatture.';
+
+  @override
+  String get withdrawalNotUpdated =>
+      'Non è stato possibile aggiornare l’avviso. Riprovi.';
+
+  @override
+  String get withdrawalNote => 'Che cosa leggerà la persona';
+
+  @override
+  String get withdrawalRetry => 'Riprova l’accredito';
+
+  @override
+  String get withdrawalUpdated => 'Avviso aggiornato.';
+
+  @override
+  String get withdrawalsIntro =>
+      'Avvisi sugli abbonamenti acquistati online. I rimborsi avvengono fuori dall’app; indichi qui che cosa ne è stato della somma.';
+
+  @override
+  String get withdrawalsTitle => 'Avvisi di recesso';
 
   @override
   String get wizardBack => 'Indietro';

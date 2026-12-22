@@ -39,9 +39,10 @@ begin
     (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, payment_term_profile_id,
      header)
   values (v_o.id, p_workspace_id, 1, public.workspace_today(p_workspace_id),
-          -- the quote's day wanted, unless it is already past on the order's date
+          -- the quote's day wanted, unless it is already past on the order's date or beyond the limit from it
           (select d from (select public.document_day(v_rev.header ->> 'requested_on') d) x
-            where x.d >= public.workspace_today(p_workspace_id)),
+            where x.d between public.workspace_today(p_workspace_id)
+                          and public.document_day_latest(public.workspace_today(p_workspace_id))),
           coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes,
           public.document_lines_past_dropped(public.customer_order_lines_from_quote(v_rev), public.workspace_today(p_workspace_id)),
           v_rev.payment_term_profile_id,

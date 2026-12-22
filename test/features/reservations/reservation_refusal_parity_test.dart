@@ -8,7 +8,6 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/features/reservations/data/supabase_reservation_repository.dart';
@@ -76,7 +75,7 @@ void main() {
     final real = await _caught(
       () => _adapter(
         (r) async => http.Response(
-          jsonEncode({'code': PgCode.raiseException, 'message': 'badge not recognized', 'details': null, 'hint': null}),
+          jsonEncode({'code': DkCode.dkk47, 'message': 'badge not recognized', 'details': null, 'hint': null}),
           400,
           request: r,
           headers: {'content-type': 'application/json'},

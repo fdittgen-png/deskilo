@@ -81,6 +81,14 @@ void main() {
     expect(bundles.expand((b) => b), files);
   });
 
+  test('what is expected to run longest starts first; equals keep their order', () {
+    expect(
+      longestFirst({'a': 1000, 'bundle_0': 90000, 'long': 90000, 'b': 1000, 'c': 7000}),
+      ['bundle_0', 'long', 'c', 'a', 'b'],
+    );
+    expect(longestFirst(const {}), isEmpty);
+  });
+
   test('the committed table can be read', () {
     final lines = File('tool/test_bundles/seconds.txt').readAsLinesSync();
     final listed = lines.where((l) => !l.startsWith('#'));
