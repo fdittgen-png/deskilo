@@ -12,6 +12,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/decision_waits_labels.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/trace/guarded.dart';
@@ -216,11 +217,11 @@ class WaitingPriceDeal extends ConsumerWidget {
     // the page has said that prices wait: a feed that cannot be read adds nothing to it
     final event = ref
         .watch(eventsProvider)
-        .value
+        .settled
         ?.where((e) => e.isPending && e.type == EventType.priceNegotiation && e.subjectMemberId == memberId)
         .firstOrNull;
     if (event == null) return const SizedBox.shrink();
-    final names = ref.watch(eventNamesProvider).value ?? const {}; // empty-ok: a name not read is said as unknown
+    final names = ref.watch(eventNamesProvider).settled ?? const {}; // empty-ok: a name not read is said as unknown
     return WaitingRequest(
       event: event,
       line: eventLine(context.l10n, event, names, const {}, currency, format: ref.watch(appFormatProvider)),

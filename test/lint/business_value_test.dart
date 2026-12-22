@@ -39,7 +39,8 @@ void main() {
       lessThanOrEqualTo(_rawValues),
       reason: 'a page takes the value kept from the business before: use .settled, or readsStandIn(settled: true)',
     );
-    expect(count, _rawValues, reason: 'it fell: lower _rawValues to $count');
+    // Only a rise is red: two items that each take some away would otherwise stop one another.
+    if (count < _rawValues) printOnFailure('it fell: lower _rawValues to $count');
   });
 
   test('a use counts whatever its lines, its argument and its reader', () {

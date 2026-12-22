@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -76,7 +77,7 @@ class MoneyViewData {
         member?.id ?? '',
         invoices.value ?? const [], // empty-ok: shown only when `reads` answered
         matches.value ?? const {}, // empty-ok: shown only when `reads` answered
-        currency: ref.watch(currentWorkspaceProvider).value?.currencyCode,
+        currency: ref.watch(currentWorkspaceProvider).settled?.currencyCode,
       ),
       ledger: ledger.value ?? const <LedgerEntry>[], // empty-ok: shown only when `reads` answered
       pendingEvents: events.value ?? const [], // empty-ok: shown only when `reads` answered
@@ -125,7 +126,7 @@ class MoneyViewData {
 
   /// The country a new customer or supplier starts in: the business's own, or '' while it is not read. For a button that
   /// opens the form; nothing is watched.
-  static String homeCountry(WidgetRef ref) => ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
+  static String homeCountry(WidgetRef ref) => ref.read(currentWorkspaceProvider).settled?.countryCode ?? '';
 
   final Workspace? workspace;
   final Member? member;

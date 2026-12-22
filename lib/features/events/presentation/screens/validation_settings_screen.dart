@@ -215,11 +215,11 @@ class ValidationSettingsScreen extends ConsumerWidget {
   /// is a control a person changes, and a lazily built list would drop the rows Tab passes.
   Widget _rules(BuildContext context, WidgetRef ref, List<ValidationPolicy> policies, String workspaceId) {
     final l10n = context.l10n;
-    final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: whoever has no name read is counted
-    final me = ref.watch(myMemberProvider).value?.id;
+    final names = ref.watch(memberNamesProvider).settled ?? const {}; // empty-ok: whoever has no name read is counted
+    final me = ref.watch(myMemberProvider).settled?.id;
     final filming = ref.watch(recordingPrivacyProvider);
     // somebody invited who has not joined, or kept without a login, decides nothing
-    final people = switch (ref.watch(workspaceMembersProvider).value) {
+    final people = switch (ref.watch(workspaceMembersProvider).settled) {
       final members? => [
         for (final m in members)
           if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin),
