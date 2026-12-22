@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _paid = 'Rosalind Vasseur';
 const _declared = 'Bertrand Quillon';
 const _offered = 'Colette Marchand';
+const _refunded = 'Philippe Garance';
 
 /// A movement of 250.00 as the server sends it, with [more] of its facts.
 StoredBankLine _line(String id, int position, String status, Map<String, Object?> more) => StoredBankLine.fromJson({
@@ -30,13 +31,18 @@ Map<String, Object?> _payment(String id, String payer) => {
   'id': id, 'member_id': 'member-of-$id', 'payer': payer, 'amount_cents': 25000, 'invoice_numbers': ['2026-001'],
 };
 
-/// The server's lines: a customer's payment, one attached to a declared payment, and one a declared payment is offered for.
+/// The server's lines: a customer's payment, one attached to a declared payment, and one a declared payment is offered for,
+/// and money out a refund is offered for.
 class _Bank implements BankStatementRepository {
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
     _line('l1', 1, 'recorded', {'payment_member_id': 'member-7', 'payment_member_name': _paid}),
     _line('l2', 2, 'matched', {'declared_payment': _payment('p1', _declared)}),
     _line('l3', 3, 'open', {'declared_candidates': [_payment('p2', _offered)]}),
+    _line('l4', 4, 'open', {
+      'amount_cents': -7900,
+      'refund_candidates': [{'id': 'cn-1', 'number': 'CN-1', 'customer': _refunded, 'amount_cents': 7900}],
+    }),
   ];
 
   @override
@@ -71,8 +77,8 @@ void main() {
                 currency: 'EUR',
                 from: DateTime.utc(2026, 10),
                 to: DateTime.utc(2026, 10, 31),
-                lineCount: 3,
-                openCount: 1,
+                lineCount: 4,
+                openCount: 2,
               ),
               canMatch: true,
               canReconcile: true,
@@ -93,7 +99,7 @@ void main() {
   testWidgets('recording: neither the lines nor their decisions hold a real name', (tester) async {
     await pump(tester, recording: true);
     void hidden() {
-      for (final real in [_paid, _declared, _offered]) {
+      for (final real in [_paid, _declared, _offered, _refunded]) {
         expect(find.textContaining(real), findsNothing, reason: real);
       }
     }
@@ -107,7 +113,7 @@ void main() {
     hidden();
   });
 
-  for (final (id, real) in [('l2', _declared), ('l3', _offered)]) {
+  for (final (id, real) in [('l2', _declared), ('l3', _offered), ('l4', _refunded)]) {
     testWidgets('recording: the decision on the line $id holds no real name', (tester) async {
       await pump(tester, recording: true);
       await decide(tester, id);
@@ -123,6 +129,12 @@ void main() {
     expect(find.descendant(of: find.byType(AlertDialog), matching: find.textContaining(_paid)), findsWidgets);
   });
 
+  testWidgets('not recording: the refund offered for money out names its customer', (tester) async {
+    await pump(tester, recording: false);
+    await decide(tester, 'l4');
+    expect(find.textContaining(_refunded), findsWidgets);
+  });
+
   test('a recording leaves an empty name empty, and every other fact of the line as it was', () async {
     final container = ProviderContainer(overrides: [
       recordingPrivacyProvider.overrideWithValue(true),
@@ -130,9 +142,12 @@ void main() {
     ]);
     addTearDown(container.dispose);
     final lines = await container.read(bankStatementLinesProvider('s1').future);
-    expect(lines.last.paymentMemberName, isEmpty);
-    expect(lines.last.declaredCandidates.single.payer, recordingName('member-of-p2', _offered));
+    expect(lines[2].paymentMemberName, isEmpty);
+    expect(lines[2].declaredCandidates.single.payer, recordingName('member-of-p2', _offered));
     expect(lines[1].declaredPayment!.invoiceNumbers, ['2026-001']);
     expect(lines[1].amountCents, 25000);
+    final refund = lines.last.refundCandidates.single;
+    expect(refund.customer, recordingName('cn-1', _refunded));
+    expect((refund.number, refund.amountCents), ('CN-1', 7900));
   });
 }

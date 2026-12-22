@@ -260,6 +260,15 @@ class RefundCandidate {
     );
   }
 
+  /// This refund with its customer shown as [customer].
+  RefundCandidate withCustomer(String customer) => RefundCandidate(
+    invoiceId: invoiceId,
+    number: number,
+    customer: customer,
+    amountCents: amountCents,
+    refundedOn: refundedOn,
+  );
+
   /// The credit note (invoices.id).
   final String invoiceId;
   final String number;
