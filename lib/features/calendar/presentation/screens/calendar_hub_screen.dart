@@ -332,16 +332,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       _ => const LoadingView(),
     };
 
-    final viewBar = viewsOn ? _viewBar(alertsOffered) : null;
-    if ((widget.deskAlerts ?? _alerts) && alertsOffered) {
-      // The Alerts view: the switcher stays, the alert feed fills the rest.
-      return Scaffold(
-        body: Column(children: [
-          ?viewBar ?? _backFromAlerts(l10n),
-          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
-        ]),
-      );
-    }
+    if (alertsOffered && _alertsShown) return _alertsPage(l10n);
     if (!viewsOn) {
       return Scaffold(
         body: ControlsFeedBody(feed: feed, controls: [
@@ -355,7 +346,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       );
     }
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
-      ?viewBar,
+      ?_viewBar(alertsOffered),
       Wrap(children: [?widget.agendaFor?.call(_selection.anchor)]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
@@ -373,6 +364,17 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       ]),
     );
   }
+
+  /// Whether the alerts are chosen: by the desk's header, or here.
+  bool get _alertsShown => widget.deskAlerts ?? _alerts;
+
+  /// The Alerts view: the way back to the calendar stays, the alert feed fills the rest.
+  Widget _alertsPage(AppLocalizations l10n) => Scaffold(
+        body: Column(children: [
+          ?_viewsOn ? _viewBar(true) : _backFromAlerts(l10n),
+          const Expanded(child: InboxFace(key: ValueKey('calendar-alerts-view'))),
+        ]),
+      );
 
   /// The way back from the alerts where no view bar offers one; none at the
   /// desk, whose header does.
