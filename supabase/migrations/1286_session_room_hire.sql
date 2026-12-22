@@ -1384,4 +1384,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1285);
+select public.set_deskilo_schema_version(1286);
