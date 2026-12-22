@@ -6988,12 +6988,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerConsumer => 'Particular';
 
   @override
-  String get billingCustomerCountry => 'Código de país';
-
-  @override
-  String get billingCustomerCountryHint => 'Dos letras, por ejemplo ES';
-
-  @override
   String get billingCustomerCountryInvalid => 'Use dos letras, por ejemplo ES.';
 
   @override
@@ -49530,9 +49524,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteCity => 'Ciudad';
 
   @override
-  String get siteCountry => 'País (código)';
-
-  @override
   String get siteDelete => 'Eliminar esta sede';
 
   @override
@@ -53758,9 +53749,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contacto';
-
-  @override
-  String get suppliersFieldCountry => 'País (2 letras)';
 
   @override
   String get suppliersFieldGroup => 'Es un identificador de grupo de IVA';

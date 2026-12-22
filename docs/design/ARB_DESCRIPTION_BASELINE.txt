@@ -275,7 +275,6 @@ regionalFormatLocaleAuto
 regionalFormatsTitle
 repartitionRuleNotSaved
 siteCity
-siteCountry
 siteDelete
 siteDeleteHint
 siteLegalId
@@ -318,7 +317,6 @@ suppliersEdit
 suppliersEmpty
 suppliersFieldCity
 suppliersFieldContact
-suppliersFieldCountry
 suppliersFieldGroup
 suppliersFieldName
 suppliersFieldNumber

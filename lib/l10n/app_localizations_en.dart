@@ -6938,12 +6938,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerConsumer => 'Person';
 
   @override
-  String get billingCustomerCountry => 'Country code';
-
-  @override
-  String get billingCustomerCountryHint => 'Two letters, for example FR';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Use two letters, for example FR.';
 
@@ -49155,9 +49149,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteCity => 'City';
 
   @override
-  String get siteCountry => 'Country (code)';
-
-  @override
   String get siteDelete => 'Delete this site';
 
   @override
@@ -53345,9 +53336,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Contact';
-
-  @override
-  String get suppliersFieldCountry => 'Country (2 letters)';
 
   @override
   String get suppliersFieldGroup => 'This is a VAT-group identifier';

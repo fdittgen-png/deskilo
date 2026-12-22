@@ -21,8 +21,6 @@
   "billingCustomerIdentity": "Identità",
   "billingCustomerLinkSection": "Collegamento aziendale",
   "billingCustomerManage": "Gestire",
-  "billingCustomerCountry": "Codice paese",
-  "billingCustomerCountryHint": "Due lettere, per esempio IT",
   "billingCustomerVatId": "Partita IVA",
   "billingCustomerLegalId": "Numero di iscrizione al registro",
   "billingCustomerEmail": "E-mail per le fatture",

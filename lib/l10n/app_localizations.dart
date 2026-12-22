@@ -10417,18 +10417,6 @@ abstract class AppLocalizations {
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Country code'**
-  String get billingCustomerCountry;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
-  /// **'Two letters, for example FR'**
-  String get billingCustomerCountryHint;
-
-  /// the billing customers screen and editor (#4164)
-  ///
-  /// In en, this message translates to:
   /// **'Use two letters, for example FR.'**
   String get billingCustomerCountryInvalid;
 
@@ -76831,12 +76819,6 @@ abstract class AppLocalizations {
   /// **'City'**
   String get siteCity;
 
-  /// #945 sites: siteCountry
-  ///
-  /// In en, this message translates to:
-  /// **'Country (code)'**
-  String get siteCountry;
-
   /// #945 sites: siteDelete
   ///
   /// In en, this message translates to:
@@ -83583,12 +83565,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact'**
   String get suppliersFieldContact;
-
-  /// #2567 suppliers
-  ///
-  /// In en, this message translates to:
-  /// **'Country (2 letters)'**
-  String get suppliersFieldCountry;
 
   /// #2567 suppliers
   ///

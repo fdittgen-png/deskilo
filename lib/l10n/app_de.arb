@@ -3767,8 +3767,6 @@
   "billingCustomerCity": "Ort",
   "billingCustomerCompany": "Firma",
   "billingCustomerConsumer": "Privatperson",
-  "billingCustomerCountry": "Ländercode",
-  "billingCustomerCountryHint": "Zwei Buchstaben, zum Beispiel DE",
   "billingCustomerCountryInvalid": "Verwenden Sie zwei Buchstaben, zum Beispiel DE.",
   "billingCustomerCourtesy": "Anrede",
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
@@ -27272,10 +27270,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Land (Code)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteDelete": "Diesen Standort löschen",
   "@siteDelete": {
     "description": "#945 sites: siteDelete"
@@ -30033,10 +30027,6 @@
   },
   "suppliersFieldContact": "Kontakt",
   "@suppliersFieldContact": {
-    "description": "#2567 suppliers"
-  },
-  "suppliersFieldCountry": "Land (2 Buchstaben)",
-  "@suppliersFieldCountry": {
     "description": "#2567 suppliers"
   },
   "suppliersFieldGroup": "Das ist eine Umsatzsteuer-Gruppennummer",

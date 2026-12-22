@@ -7007,12 +7007,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerConsumer => 'Privatperson';
 
   @override
-  String get billingCustomerCountry => 'Ländercode';
-
-  @override
-  String get billingCustomerCountryHint => 'Zwei Buchstaben, zum Beispiel DE';
-
-  @override
   String get billingCustomerCountryInvalid =>
       'Verwenden Sie zwei Buchstaben, zum Beispiel DE.';
 
@@ -49671,9 +49665,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteCity => 'Ort';
 
   @override
-  String get siteCountry => 'Land (Code)';
-
-  @override
   String get siteDelete => 'Diesen Standort löschen';
 
   @override
@@ -53926,9 +53917,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersFieldContact => 'Kontakt';
-
-  @override
-  String get suppliersFieldCountry => 'Land (2 Buchstaben)';
 
   @override
   String get suppliersFieldGroup => 'Das ist eine Umsatzsteuer-Gruppennummer';

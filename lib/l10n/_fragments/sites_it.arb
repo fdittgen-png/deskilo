@@ -44,10 +44,6 @@
   "@siteCity": {
     "description": "#945 sites: siteCity"
   },
-  "siteCountry": "Paese (codice)",
-  "@siteCountry": {
-    "description": "#945 sites: siteCountry"
-  },
   "siteLegalId": "Registrazione dell'unità locale",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
