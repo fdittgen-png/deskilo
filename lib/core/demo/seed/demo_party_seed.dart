@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 -- the Demo's people in two roles at the studio: its member Bruno Kessler (member-2) sells it its mats, and its
+// The Demo's people in two roles at the studio: its member Bruno Kessler (member-2) sells it its mats, and its
 // billing customer Atelier Lumi, which rents its rooms, repairs its lamps. Each supplier is linked to who it also is.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 

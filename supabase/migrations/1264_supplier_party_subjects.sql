@@ -17,6 +17,7 @@
 
 -- Which present subjects each linked supplier of [p_workspace_id] is, with the link's person (the commands' expected
 -- link): for those who read the suppliers. A person id leaves the server only beside its supplier, never alone.
+-- restates 1107
 create or replace function public.supplier_party_members_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
