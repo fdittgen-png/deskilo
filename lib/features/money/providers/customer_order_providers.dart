@@ -39,6 +39,27 @@ final customerOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
   retry: (_, _) => null,
 );
 
+/// What the order list shows: the orders, or what is left to deliver of them.
+enum OrderListView { orders, remaining }
+
+/// The view of the order list; forgotten when the list closes, so it opens on the orders.
+final orderListViewProvider = NotifierProvider.autoDispose<OrderListViewChoice, OrderListView>(OrderListViewChoice.new);
+
+/// The view the person chose above the order list.
+class OrderListViewChoice extends Notifier<OrderListView> {
+  @override
+  OrderListView build() => OrderListView.orders;
+
+  /// Shows [view].
+  void choose(OrderListView view) => state = view;
+}
+
+/// Every line of the orders of one workspace with something left to deliver. A refusal stays an error the view words.
+final orderBacklogProvider = FutureProvider.autoDispose.family<List<OrderBacklogLine>, String>(
+  (ref, workspaceId) => ref.watch(customerOrderRepositoryProvider).backlog(workspaceId),
+  retry: (_, _) => null,
+);
+
 /// Every order of one workspace, whatever the list shows: the orders the editor
 /// offers a return order to name.
 final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderList, String>(

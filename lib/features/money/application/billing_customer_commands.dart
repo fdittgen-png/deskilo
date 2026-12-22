@@ -10,6 +10,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/billing_customer.dart';
 import 'customer_group_commands.dart';
+import 'sales_policy_commands.dart';
 
 /// What one open editor keeps across its saves: a request id per content it
 /// asked to create. The same content keeps its id, so a create sent again
@@ -29,6 +30,9 @@ class BillingCustomerCommands {
 
   /// The groups of these customers, and putting a customer in one.
   CustomerGroupCommands get groups => CustomerGroupCommands(_repository.groups);
+
+  /// Whether one of these customers may be delivered in parts.
+  SalesPolicyCommands get policies => SalesPolicyCommands(_repository.policies);
 
   /// The rules a form shows under its fields.
   Map<String, BillingPartyProblem> check(BillingPartyDraft draft) =>

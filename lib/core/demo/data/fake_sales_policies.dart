@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The partial delivery of the Demo's businesses, groups and customers in memory, with the server's own rules: the most
+// specific level that says something wins, only a billing customer has a word of its own, and whoever manages the
+// customers sets it. A refusal carries the server's code.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../features/money/domain/sales_policy.dart';
+import '../../codes/dk_code.dart';
+
+/// What the policies ask of the customers they belong to.
+typedef SalesPolicyParties = ({
+  bool Function() mayManage,
+  bool Function(String workspaceId, String subjectId) isCustomer,
+  // the group a customer is in; null: none
+  String? Function(String workspaceId, String subjectId) groupIdOf,
+});
+
+/// The partial delivery policies of the Demo's businesses.
+class FakeSalesPolicyRepository implements SalesPolicyRepository {
+  FakeSalesPolicyRepository(this._parties);
+
+  final SalesPolicyParties _parties;
+  final Map<(SalesPolicyScope, String), bool> _said = {};
+
+  /// What the business itself says; null: the default holds.
+  bool? Function() business = () => null;
+
+  /// An error the next call raises, once (a refusal or a transport failure).
+  Object? failNext;
+
+  /// Lets the group or the customer [id] say [allowed], or inherit (null), as a seed or a test sets it.
+  void say(SalesPolicyScope scope, String id, {required bool? allowed}) {
+    if (allowed == null) {
+      _said.remove((scope, id));
+    } else {
+      _said[(scope, id)] = allowed;
+    }
+  }
+
+  /// What holds for the group or the customer [id] of [workspaceId], or for the business.
+  PartialDelivery holds(String workspaceId, SalesPolicyScope scope, String? id) {
+    final ofBusiness = PartialDelivery.standard.under(SalesPolicySource.workspace, own: business());
+    final inherited = PartialDelivery(allowed: ofBusiness.allowed, source: ofBusiness.source);
+    if (scope == SalesPolicyScope.workspace || id == null) return inherited;
+    if (scope == SalesPolicyScope.group) return inherited.under(SalesPolicySource.group, own: _said[(scope, id)]);
+    if (!_parties.isCustomer(workspaceId, id)) return inherited;
+    final group = holds(workspaceId, SalesPolicyScope.group, _parties.groupIdOf(workspaceId, id));
+    return PartialDelivery(allowed: group.allowed, source: group.source)
+        .under(SalesPolicySource.customer, own: _said[(scope, id)]);
+  }
+
+  void _check() {
+    final failure = failNext;
+    failNext = null;
+    if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+  }
+
+  @override
+  Future<PartialDelivery> partialDelivery(String workspaceId, SalesPolicyScope scope, String? id) async {
+    _check();
+    return holds(workspaceId, scope, id);
+  }
+
+  @override
+  Future<void> setPartialDelivery(
+    String workspaceId,
+    SalesPolicyScope scope,
+    String id, {
+    required bool? allowed,
+  }) async {
+    _check();
+    if (!_parties.mayManage()) throw const PostgrestException(message: 'refused', code: DkCode.dkn01);
+    if (scope == SalesPolicyScope.customer && !_parties.isCustomer(workspaceId, id)) {
+      throw const PostgrestException(message: 'refused', code: DkCode.dku04);
+    }
+    say(scope, id, allowed: allowed);
+  }
+}

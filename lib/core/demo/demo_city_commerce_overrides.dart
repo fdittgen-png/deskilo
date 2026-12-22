@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../features/money/domain/sales_policy_setting.dart' show partialDeliveryOfBusiness;
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
@@ -27,6 +28,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_orders_domain.dart' show orderDiscountMost;
+import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
@@ -96,7 +98,9 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ...demoPurchasingOverrides(buying.home, spaces: buying),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.billingCustomers)),
+      (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
+        // whether orders may be delivered in parts, as the space's settings say
+        ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider))),
     ),
     // the persons known at the customers: one store, keyed by the space, empty until the visitor adds one
     customerContactRepositoryProvider.overrideWith((ref) => InMemoryCustomerContacts()),

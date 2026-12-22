@@ -9,10 +9,12 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
+import '../../../features/money/domain/sales_policy.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_document_dates.dart';
 import 'demo_line_prices.dart';
+import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
@@ -100,9 +102,34 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Whether an invoice takes its order's goods out of the stock itself (deliveries are switched off); unset, never.
   bool Function()? goodsLeaveWithInvoice;
 
+  /// What the space's deliveries took out of an order's lines; unset, nothing left yet.
+  DemoDeliveredOf deliveredOf = (_, _) => const {};
+
+  /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
+  PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
+
   /// Whether no goods of [o] are left to deliver: all were delivered, or they left with its invoice.
   bool _settled(DemoOrderRow o) =>
       _delivered.contains(o.id) || (o.invoice != null && (goodsLeaveWithInvoice?.call() ?? false));
+
+  /// What [o] delivered and what is left; none while the space delivers no goods.
+  OrderDelivery? _delivery(DemoOrderRow o) => (goodsLeaveWithInvoice?.call() ?? false)
+      ? null
+      : demoOrderDelivery(
+          o,
+          taken: deliveredOf(o.id, o.invoice?.id),
+          settled: _settled(o),
+          customer: partialDeliveryOf(_spaceOf(o), o.subjectId),
+        );
+
+  /// What the order [orderId] delivered and what is left: what its next delivery is held to.
+  OrderDelivery? deliveryOf(String workspaceId, String orderId) => _delivery(_find(workspaceId, orderId));
+
+  @override
+  Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
+    _check('backlog');
+    return demoOrderBacklog([for (final o in _of(workspaceId)) (order: o, delivery: _delivery(o))]);
+  }
 
   /// The orders of [workspaceId] whose goods may still be owed: confirmed or invoiced, not a return, not settled.
   Iterable<DemoOrderRow> owing(String workspaceId) => _of(workspaceId).where(
@@ -241,7 +268,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o,
     currency: currency,
-    delivered: _settled(o),
+    delivered: _settled(o) || _delivery(o)?.state == OrderDeliveryState.complete,
+    delivery: _delivery(o),
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it

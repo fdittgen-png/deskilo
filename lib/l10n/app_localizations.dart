@@ -10504,6 +10504,12 @@ abstract class AppLocalizations {
   /// **'You may not manage billing customers here. Nothing was saved.'**
   String get billingCustomerNotAllowed;
 
+  /// the customer form: the partial delivery could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its partial delivery. Save again.'**
+  String get billingCustomerPartialDeliveryNotSaved;
+
   /// the label of the customer editor's field that says how the customer usually pays
   ///
   /// In en, this message translates to:
@@ -17136,6 +17142,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New customer group'**
   String get customerGroupNewTitle;
+
+  /// the customer group form: the partial delivery could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The group was saved, but not its partial delivery. Save again.'**
+  String get customerGroupPartialDeliveryNotSaved;
 
   /// the page of the customer groups: a label, a hint or a refusal
   ///
@@ -30665,6 +30677,12 @@ abstract class AppLocalizations {
   /// **'Delivered.'**
   String get goodsDeliverDone;
 
+  /// the box that takes a line delivered whole into this delivery or leaves it for a later one
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver now: {line}'**
+  String goodsDeliverLineNow(String line);
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -30707,6 +30725,12 @@ abstract class AppLocalizations {
   /// **'Deliveries'**
   String get goodsDeliveriesTitle;
 
+  /// the refusal of a part of a line that may not leave in parts
+  ///
+  /// In en, this message translates to:
+  /// **'A line of this order may not be delivered in parts: deliver all that is left of it.'**
+  String get goodsDeliveryRefusalLineWhole;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -30724,6 +30748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods deliveries are off in this business: the invoice took its goods out when it was issued.'**
   String get goodsDeliveryRefusalOff;
+
+  /// the refusal of a delivery that leaves a line of a stopped order behind
+  ///
+  /// In en, this message translates to:
+  /// **'This order leaves in one delivery: a line still to deliver is missing.'**
+  String get goodsDeliveryRefusalOrderWhole;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -30748,6 +30778,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{left} of {ordered} left to deliver'**
   String goodsLineLeft(String left, String ordered);
+
+  /// a goods line of which no part may be delivered, and which level says so
+  ///
+  /// In en, this message translates to:
+  /// **'delivered whole ({source})'**
+  String goodsLineWhole(String source);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -49934,6 +49970,24 @@ abstract class AppLocalizations {
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
 
+  /// the column of the order list that says how much of the goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get orderDeliveryColumn;
+
+  /// an order whose goods were all delivered
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderDeliveryComplete;
+
+  /// an order of which a part of the goods was delivered; a chip and a filter of the order list
+  ///
+  /// In en, this message translates to:
+  /// **'Partly delivered'**
+  String get orderDeliveryPartial;
+
   /// under the order discount field: the percentage typed is above the largest one the business allows
   ///
   /// In en, this message translates to:
@@ -50449,6 +50503,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New order'**
   String get ordersNew;
+
+  /// the view of what is left to deliver, when there is nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to deliver.'**
+  String get ordersRemainingEmpty;
+
+  /// the column with the quantity left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get ordersRemainingLeft;
+
+  /// the column with the description of the order line
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get ordersRemainingLine;
+
+  /// what is left to deliver of what was ordered, with the unit
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered}'**
+  String ordersRemainingOf(String left, String ordered);
+
+  /// the view of the order list with every line that has something left to deliver
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining to deliver'**
+  String get ordersRemainingToDeliver;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -51084,6 +51168,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpin {title}'**
   String overviewUnpinTile(String title);
+
+  /// partial deliveries are allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get partialDeliveryAllow;
+
+  /// the control that allows or stops partial deliveries, on a line, an order, a customer and a customer group
+  ///
+  /// In en, this message translates to:
+  /// **'Partial delivery'**
+  String get partialDeliveryField;
+
+  /// the first choice of the partial delivery control while what it inherits is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited'**
+  String get partialDeliveryInherit;
+
+  /// the first choice of the partial delivery control: the level above allows it, and which one that is
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: allowed ({source})'**
+  String partialDeliveryInheritedAllowed(String source);
+
+  /// the first choice of the partial delivery control: the level above stops it, and which one that is
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: stopped ({source})'**
+  String partialDeliveryInheritedStopped(String source);
+
+  /// the level that decides on partial delivery: the customer
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get partialDeliverySourceCustomer;
+
+  /// nobody decided on partial delivery: the default holds
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get partialDeliverySourceDefault;
+
+  /// the level that decides on partial delivery: the group of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'customer group'**
+  String get partialDeliverySourceGroup;
+
+  /// the level that decides on partial delivery: the order line
+  ///
+  /// In en, this message translates to:
+  /// **'this line'**
+  String get partialDeliverySourceLine;
+
+  /// the level that decides on partial delivery: the order
+  ///
+  /// In en, this message translates to:
+  /// **'order'**
+  String get partialDeliverySourceOrder;
+
+  /// the level that decides on partial delivery: the setting of the business
+  ///
+  /// In en, this message translates to:
+  /// **'business'**
+  String get partialDeliverySourceWorkspace;
+
+  /// partial deliveries are stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: delivered whole'**
+  String get partialDeliveryStop;
 
   /// A link another business asked; {host} is that business's name, {name} its supplier's name.
   ///
@@ -69506,11 +69662,23 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// what the setting sales.delivery_charges does
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is charged by it yet.'**
+  String get settingHintSalesDeliveryCharges;
+
   /// what the setting sales.max_order_discount_percent does
   ///
   /// In en, this message translates to:
   /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
   String get settingHintSalesMaxOrderDiscount;
+
+  /// what the setting sales.partial_delivery does
+  ///
+  /// In en, this message translates to:
+  /// **'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.'**
+  String get settingHintSalesPartialDelivery;
 
   /// Shown as a text in settings labels (workspace).
   ///
@@ -70622,11 +70790,23 @@ abstract class AppLocalizations {
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
 
+  /// the name of the setting sales.delivery_charges
+  ///
+  /// In en, this message translates to:
+  /// **'Charge for delivery'**
+  String get settingLabelSalesDeliveryCharges;
+
   /// the name of the setting sales.max_order_discount_percent
   ///
   /// In en, this message translates to:
   /// **'Largest discount on an order (%)'**
   String get settingLabelSalesMaxOrderDiscount;
+
+  /// the name of the setting sales.partial_delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver orders in parts'**
+  String get settingLabelSalesPartialDelivery;
 
   /// Shown as a text in settings labels (workspace).
   ///

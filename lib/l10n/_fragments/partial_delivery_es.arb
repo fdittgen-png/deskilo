@@ -1,0 +1,76 @@
+{
+  "@@locale": "es",
+  "partialDeliveryField": "Entrega parcial",
+  "partialDeliveryInherit": "Heredado",
+  "partialDeliveryInheritedAllowed": "Heredado: permitida ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Heredado: no permitida ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryAllow": "Permitida",
+  "partialDeliveryStop": "No permitida: entrega completa",
+  "partialDeliverySourceLine": "esta línea",
+  "partialDeliverySourceOrder": "pedido",
+  "partialDeliverySourceCustomer": "cliente",
+  "partialDeliverySourceGroup": "grupo de clientes",
+  "partialDeliverySourceWorkspace": "empresa",
+  "partialDeliverySourceDefault": "valor predeterminado",
+  "goodsLineWhole": "se entrega entera ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLineNow": "Entregar ahora: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalLineWhole": "Una línea de este pedido no se puede entregar por partes: entregue todo lo que queda.",
+  "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
+  "orderDeliveryColumn": "Entrega",
+  "orderDeliveryPartial": "Entregado en parte",
+  "orderDeliveryComplete": "Entregado",
+  "ordersRemainingToDeliver": "Pendiente de entrega",
+  "ordersRemainingEmpty": "No queda nada por entregar.",
+  "ordersRemainingLine": "Línea",
+  "ordersRemainingLeft": "Queda",
+  "ordersRemainingOf": "{left} de {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCustomerPartialDeliveryNotSaved": "El cliente se guardó, pero no su entrega parcial. Guarde de nuevo.",
+  "customerGroupPartialDeliveryNotSaved": "El grupo se guardó, pero no su entrega parcial. Guarde de nuevo.",
+  "settingLabelSalesPartialDelivery": "Entregar los pedidos por partes",
+  "settingHintSalesPartialDelivery": "Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.",
+  "settingLabelSalesDeliveryCharges": "Cobrar la entrega",
+  "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste."
+}

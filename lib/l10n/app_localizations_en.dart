@@ -6965,6 +6965,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'You may not manage billing customers here. Nothing was saved.';
 
   @override
+  String get billingCustomerPartialDeliveryNotSaved =>
+      'The customer was saved, but not its partial delivery. Save again.';
+
+  @override
   String get billingCustomerPaymentMethod => 'Usual payment method';
 
   @override
@@ -11260,6 +11264,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerGroupNewTitle => 'New customer group';
+
+  @override
+  String get customerGroupPartialDeliveryNotSaved =>
+      'The group was saved, but not its partial delivery. Save again.';
 
   @override
   String get customerGroupSaveFailed =>
@@ -19513,6 +19521,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverDone => 'Delivered.';
 
   @override
+  String goodsDeliverLineNow(String line) {
+    return 'Deliver now: $line';
+  }
+
+  @override
   String get goodsDeliverMalformed => 'Type a quantity, such as 2 or 1.5.';
 
   @override
@@ -19536,6 +19549,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override
+  String get goodsDeliveryRefusalLineWhole =>
+      'A line of this order may not be delivered in parts: deliver all that is left of it.';
+
+  @override
   String get goodsDeliveryRefusalMoreThanLeft =>
       'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.';
 
@@ -19546,6 +19563,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalOff =>
       'Goods deliveries are off in this business: the invoice took its goods out when it was issued.';
+
+  @override
+  String get goodsDeliveryRefusalOrderWhole =>
+      'This order leaves in one delivery: a line still to deliver is missing.';
 
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
@@ -19568,6 +19589,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String goodsLineLeft(String left, String ordered) {
     return '$left of $ordered left to deliver';
+  }
+
+  @override
+  String goodsLineWhole(String source) {
+    return 'delivered whole ($source)';
   }
 
   @override
@@ -31816,6 +31842,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderDeliveryColumn => 'Delivery';
+
+  @override
+  String get orderDeliveryComplete => 'Delivered';
+
+  @override
+  String get orderDeliveryPartial => 'Partly delivered';
+
+  @override
   String orderDiscountAboveMost(String percent) {
     return 'At most $percent is allowed on an order.';
   }
@@ -32138,6 +32173,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersNew => 'New order';
+
+  @override
+  String get ordersRemainingEmpty => 'Nothing is left to deliver.';
+
+  @override
+  String get ordersRemainingLeft => 'Left';
+
+  @override
+  String get ordersRemainingLine => 'Line';
+
+  @override
+  String ordersRemainingOf(String left, String ordered) {
+    return '$left of $ordered';
+  }
+
+  @override
+  String get ordersRemainingToDeliver => 'Remaining to deliver';
 
   @override
   String get ordersTitle => 'Sales orders';
@@ -32555,6 +32607,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Unpin $title';
   }
+
+  @override
+  String get partialDeliveryAllow => 'Allowed';
+
+  @override
+  String get partialDeliveryField => 'Partial delivery';
+
+  @override
+  String get partialDeliveryInherit => 'Inherited';
+
+  @override
+  String partialDeliveryInheritedAllowed(String source) {
+    return 'Inherited: allowed ($source)';
+  }
+
+  @override
+  String partialDeliveryInheritedStopped(String source) {
+    return 'Inherited: stopped ($source)';
+  }
+
+  @override
+  String get partialDeliverySourceCustomer => 'customer';
+
+  @override
+  String get partialDeliverySourceDefault => 'default';
+
+  @override
+  String get partialDeliverySourceGroup => 'customer group';
+
+  @override
+  String get partialDeliverySourceLine => 'this line';
+
+  @override
+  String get partialDeliverySourceOrder => 'order';
+
+  @override
+  String get partialDeliverySourceWorkspace => 'business';
+
+  @override
+  String get partialDeliveryStop => 'Stopped: delivered whole';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -44412,8 +44504,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
+
+  @override
   String get settingHintSalesMaxOrderDiscount =>
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
+
+  @override
+  String get settingHintSalesPartialDelivery =>
+      'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
   @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
@@ -45101,8 +45200,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record retention, US state (years)';
 
   @override
+  String get settingLabelSalesDeliveryCharges => 'Charge for delivery';
+
+  @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order (%)';
+
+  @override
+  String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>

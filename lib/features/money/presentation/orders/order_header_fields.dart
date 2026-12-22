@@ -30,6 +30,7 @@ import '../screens/money_view_data.dart';
 import 'order_contact_field.dart';
 import 'order_discount_field.dart';
 import 'order_text.dart';
+import 'partial_delivery_field.dart';
 
 /// What a header field may need beside the header: the business, the customer
 /// chosen (null before one is), the order being edited (null for a new one) and
@@ -57,6 +58,7 @@ const List<_OrderHeaderField> _fields = [
   _OrderCurrencyField(),
   _OrderPaymentMethodField(),
   _OrderDiscountField(),
+  _OrderPartialDeliveryField(),
   _OrderContactField(),
 ];
 
@@ -271,6 +273,33 @@ class _OrderDiscountField implements _OrderHeaderField {
   }) =>
       // recorder-key-exempt: hands the callback on; the field inside carries its key
       OrderDiscountInput(header: header, onChanged: onChanged, locked: locked, confirmedBefore: scope.typeFixed);
+}
+
+/// Whether the order may be delivered in parts, where goods leave on deliveries; a return order delivers none. A draft may
+/// change it whenever it is edited; a confirmed revision keeps what it was confirmed with.
+class _OrderPartialDeliveryField implements _OrderHeaderField {
+  const _OrderPartialDeliveryField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) => Consumer(
+    builder: (context, ref, _) => header.type == OrderType.returnOrder || !MoneyViewData.gates(ref).goodsDeliveryOn
+        ? const SizedBox.shrink()
+        // recorder-key-exempt: hands the callback on; the menu inside carries its key
+        : OrderPartialDeliveryField(
+            workspaceId: scope.workspaceId,
+            subjectId: scope.subjectId,
+            own: header.policies.partialDelivery,
+            onChanged: locked
+                ? null
+                : (allowed) => onChanged(header.withPolicies(header.policies.withPartialDelivery(allowed: allowed))),
+          ),
+  );
 }
 
 /// The person the order names to talk to at its customer: one of the persons suggested for that customer, a person

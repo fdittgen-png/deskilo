@@ -3782,6 +3782,7 @@
   "billingCustomerNameNeeded": "Saisissez une société ou un nom.",
   "billingCustomerNewTitle": "Nouveau client facturé",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
+  "billingCustomerPartialDeliveryNotSaved": "Le client est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
   "billingCustomerPaymentMethod": "Moyen de paiement habituel",
   "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
   "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez.",
@@ -6112,6 +6113,7 @@
   "customerGroupName": "Nom",
   "customerGroupNameInvalid": "Donnez au groupe un nom de {max} caractères au plus.",
   "customerGroupNewTitle": "Nouveau groupe de clients",
+  "customerGroupPartialDeliveryNotSaved": "Le groupe est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
   "customerGroupSaveFailed": "Le groupe de clients n’a pas pu être enregistré. Réessayez.",
   "customerGroupStale": "Ce groupe de clients a changé depuis que vous l’avez ouvert. Fermez-le et rouvrez-le ; rien n’a été enregistré.",
   "customerGroupUnknown": "Ce groupe de clients ne fait plus partie des vôtres.",
@@ -11245,6 +11247,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Livrer maintenant : {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Saisissez une quantité, par exemple 2 ou 1,5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11278,6 +11289,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "Une ligne de cette commande ne se livre pas en partie : livrez tout ce qu’il en reste.",
   "goodsDeliveryRefusalMoreThanLeft": "Plus que ce qui reste à livrer sur une ligne, peut-être livré entre-temps : relisez les lignes.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11290,6 +11302,7 @@
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
   "goodsDeliveryRefusalPiecesWhole": "Une ligne dont les pièces sont nommées se livre en entier.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -11318,6 +11331,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "à livrer en entier ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -17976,6 +17998,9 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDeliveryColumn": "Livraison",
+  "orderDeliveryComplete": "Livrée",
+  "orderDeliveryPartial": "Livrée en partie",
   "orderDiscountAboveMost": "Une commande admet au plus {percent}.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18174,6 +18199,22 @@
     "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
   },
   "ordersNew": "Nouvelle commande",
+  "ordersRemainingEmpty": "Il ne reste rien à livrer.",
+  "ordersRemainingLeft": "Reste",
+  "ordersRemainingLine": "Ligne",
+  "ordersRemainingOf": "{left} sur {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Reste à livrer",
   "ordersTitle": "Commandes clients",
   "ordersToDeliver": "À livrer",
   "@ordersToDeliver": {
@@ -18364,6 +18405,34 @@
       }
     }
   },
+  "partialDeliveryAllow": "Autorisée",
+  "partialDeliveryField": "Livraison partielle",
+  "partialDeliveryInherit": "Hérité",
+  "partialDeliveryInheritedAllowed": "Hérité : autorisée ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Hérité : interdite ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "client",
+  "partialDeliverySourceDefault": "valeur par défaut",
+  "partialDeliverySourceGroup": "groupe de clients",
+  "partialDeliverySourceLine": "cette ligne",
+  "partialDeliverySourceOrder": "commande",
+  "partialDeliverySourceWorkspace": "entreprise",
+  "partialDeliveryStop": "Interdite : livraison complète",
   "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
   "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
   "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
@@ -25215,10 +25284,12 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
   },
+  "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeLockoutFailures": "Nombre d'essais de code PIN erronés autorisés sur un badge pendant la durée de verrouillage. Peut seulement être diminué.",
@@ -25587,10 +25658,12 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Facturer la livraison",
   "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
+  "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",
   "settingLabelSecurityBadgeLockoutFailures": "Essais de code PIN du badge avant verrouillage",

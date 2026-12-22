@@ -1,0 +1,76 @@
+{
+  "@@locale": "it",
+  "partialDeliveryField": "Consegna parziale",
+  "partialDeliveryInherit": "Ereditato",
+  "partialDeliveryInheritedAllowed": "Ereditato: consentita ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Ereditato: non consentita ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryAllow": "Consentita",
+  "partialDeliveryStop": "Non consentita: consegna completa",
+  "partialDeliverySourceLine": "questa riga",
+  "partialDeliverySourceOrder": "ordine",
+  "partialDeliverySourceCustomer": "cliente",
+  "partialDeliverySourceGroup": "gruppo di clienti",
+  "partialDeliverySourceWorkspace": "azienda",
+  "partialDeliverySourceDefault": "valore predefinito",
+  "goodsLineWhole": "da consegnare per intero ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLineNow": "Consegna ora: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalLineWhole": "Una riga di questo ordine non si può consegnare in parte: consegnate tutto ciò che resta.",
+  "goodsDeliveryRefusalOrderWhole": "Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.",
+  "orderDeliveryColumn": "Consegna",
+  "orderDeliveryPartial": "Consegnato in parte",
+  "orderDeliveryComplete": "Consegnato",
+  "ordersRemainingToDeliver": "Ancora da consegnare",
+  "ordersRemainingEmpty": "Non resta nulla da consegnare.",
+  "ordersRemainingLine": "Riga",
+  "ordersRemainingLeft": "Resta",
+  "ordersRemainingOf": "{left} di {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCustomerPartialDeliveryNotSaved": "Il cliente è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.",
+  "customerGroupPartialDeliveryNotSaved": "Il gruppo è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.",
+  "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
+  "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
+  "settingLabelSalesDeliveryCharges": "Addebitare la consegna",
+  "settingHintSalesDeliveryCharges": "Per ora non viene addebitato nulla."
+}

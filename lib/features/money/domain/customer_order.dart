@@ -18,6 +18,7 @@ import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'order_dates.dart';
+import 'order_delivery.dart';
 import 'order_line_origin.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
@@ -34,6 +35,7 @@ export 'customer_order_status.dart';
 export 'customer_order_type.dart';
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
+export 'order_delivery.dart';
 export 'order_discount.dart';
 export 'order_line_origin.dart';
 // what a save, a confirmation or a conversion answers
@@ -176,6 +178,7 @@ class CustomerOrder {
     this.projectTitle,
     this.payment = OrderPayment.none,
     this.ship = OrderShipDates.none,
+    this.delivery,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -202,6 +205,7 @@ class CustomerOrder {
       projectTitle: r.stringOrNull('project_title'),
       payment: OrderPayment.fromJson(r.objectOrNull('payment')),
       ship: OrderShipDates.fromJson(r),
+      delivery: OrderDelivery.fromJson(r.objectOrNull('delivery')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -255,6 +259,9 @@ class CustomerOrder {
 
   /// The order's own ship day, the version a change of it names, and whether the order is late.
   final OrderShipDates ship;
+
+  /// What the order delivered and what is left, line by line; null when it delivers no goods.
+  final OrderDelivery? delivery;
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.
@@ -388,6 +395,9 @@ abstract interface class CustomerOrderRepository implements OrderShipDatesWriter
   Future<List<OrderEvent>> history(String workspaceId, String orderId);
 
   Future<CustomerOrder> orderById(String workspaceId, String orderId);
+
+  /// Every line of the business's orders with something left to deliver, the earliest day wanted first.
+  Future<List<OrderBacklogLine>> backlog(String workspaceId);
 
   /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
   Future<OrderSaved> saveDraft(

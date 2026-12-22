@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
 import 'customer_group.dart';
 import 'payment_method.dart';
+import 'sales_policy.dart';
 
 // a customer's group and usual method are part of what a billing party answers, so its readers need no second import for them
 export 'customer_group.dart' show CustomerGroup;
@@ -238,6 +239,9 @@ class BillingDraftInvalid implements TypedRefusal {
 abstract class BillingCustomerRepository {
   /// The groups the business sorts these customers into.
   CustomerGroupRepository get groups;
+
+  /// Whether these customers, their groups and the business allow partial deliveries.
+  SalesPolicyRepository get policies;
 
   /// The business's billing customers and the members that chose a billing
   /// identity; empty for a business that has none.

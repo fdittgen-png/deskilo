@@ -1,0 +1,151 @@
+{
+  "@@locale": "en",
+  "partialDeliveryField": "Partial delivery",
+  "@partialDeliveryField": {
+    "description": "the control that allows or stops partial deliveries, on a line, an order, a customer and a customer group"
+  },
+  "partialDeliveryInherit": "Inherited",
+  "@partialDeliveryInherit": {
+    "description": "the first choice of the partial delivery control while what it inherits is not known"
+  },
+  "partialDeliveryInheritedAllowed": "Inherited: allowed ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Inherited: stopped ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryAllow": "Allowed",
+  "@partialDeliveryAllow": {
+    "description": "partial deliveries are allowed"
+  },
+  "partialDeliveryStop": "Stopped: delivered whole",
+  "@partialDeliveryStop": {
+    "description": "partial deliveries are stopped"
+  },
+  "partialDeliverySourceLine": "this line",
+  "@partialDeliverySourceLine": {
+    "description": "the level that decides on partial delivery: the order line"
+  },
+  "partialDeliverySourceOrder": "order",
+  "@partialDeliverySourceOrder": {
+    "description": "the level that decides on partial delivery: the order"
+  },
+  "partialDeliverySourceCustomer": "customer",
+  "@partialDeliverySourceCustomer": {
+    "description": "the level that decides on partial delivery: the customer"
+  },
+  "partialDeliverySourceGroup": "customer group",
+  "@partialDeliverySourceGroup": {
+    "description": "the level that decides on partial delivery: the group of the customer"
+  },
+  "partialDeliverySourceWorkspace": "business",
+  "@partialDeliverySourceWorkspace": {
+    "description": "the level that decides on partial delivery: the setting of the business"
+  },
+  "partialDeliverySourceDefault": "default",
+  "@partialDeliverySourceDefault": {
+    "description": "nobody decided on partial delivery: the default holds"
+  },
+  "goodsLineWhole": "delivered whole ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLineNow": "Deliver now: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalLineWhole": "A line of this order may not be delivered in parts: deliver all that is left of it.",
+  "@goodsDeliveryRefusalLineWhole": {
+    "description": "the refusal of a part of a line that may not leave in parts"
+  },
+  "goodsDeliveryRefusalOrderWhole": "This order leaves in one delivery: a line still to deliver is missing.",
+  "@goodsDeliveryRefusalOrderWhole": {
+    "description": "the refusal of a delivery that leaves a line of a stopped order behind"
+  },
+  "orderDeliveryColumn": "Delivery",
+  "@orderDeliveryColumn": {
+    "description": "the column of the order list that says how much of the goods left"
+  },
+  "orderDeliveryPartial": "Partly delivered",
+  "@orderDeliveryPartial": {
+    "description": "an order of which a part of the goods was delivered; a chip and a filter of the order list"
+  },
+  "orderDeliveryComplete": "Delivered",
+  "@orderDeliveryComplete": {
+    "description": "an order whose goods were all delivered"
+  },
+  "ordersRemainingToDeliver": "Remaining to deliver",
+  "@ordersRemainingToDeliver": {
+    "description": "the view of the order list with every line that has something left to deliver"
+  },
+  "ordersRemainingEmpty": "Nothing is left to deliver.",
+  "@ordersRemainingEmpty": {
+    "description": "the view of what is left to deliver, when there is nothing"
+  },
+  "ordersRemainingLine": "Line",
+  "@ordersRemainingLine": {
+    "description": "the column with the description of the order line"
+  },
+  "ordersRemainingLeft": "Left",
+  "@ordersRemainingLeft": {
+    "description": "the column with the quantity left to deliver"
+  },
+  "ordersRemainingOf": "{left} of {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCustomerPartialDeliveryNotSaved": "The customer was saved, but not its partial delivery. Save again.",
+  "@billingCustomerPartialDeliveryNotSaved": {
+    "description": "the customer form: the partial delivery could not be saved"
+  },
+  "customerGroupPartialDeliveryNotSaved": "The group was saved, but not its partial delivery. Save again.",
+  "@customerGroupPartialDeliveryNotSaved": {
+    "description": "the customer group form: the partial delivery could not be saved"
+  },
+  "settingLabelSalesPartialDelivery": "Deliver orders in parts",
+  "@settingLabelSalesPartialDelivery": {
+    "description": "the name of the setting sales.partial_delivery"
+  },
+  "settingHintSalesPartialDelivery": "Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.",
+  "@settingHintSalesPartialDelivery": {
+    "description": "what the setting sales.partial_delivery does"
+  },
+  "settingLabelSalesDeliveryCharges": "Charge for delivery",
+  "@settingLabelSalesDeliveryCharges": {
+    "description": "the name of the setting sales.delivery_charges"
+  },
+  "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
+  "@settingHintSalesDeliveryCharges": {
+    "description": "what the setting sales.delivery_charges does"
+  }
+}

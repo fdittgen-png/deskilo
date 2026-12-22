@@ -7026,6 +7026,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.';
 
   @override
+  String get billingCustomerPartialDeliveryNotSaved =>
+      'Il cliente è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.';
+
+  @override
   String get billingCustomerPaymentMethod => 'Metodo di pagamento abituale';
 
   @override
@@ -11347,6 +11351,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get customerGroupNewTitle => 'Nuovo gruppo di clienti';
+
+  @override
+  String get customerGroupPartialDeliveryNotSaved =>
+      'Il gruppo è stato salvato, ma non la sua consegna parziale. Salvate di nuovo.';
 
   @override
   String get customerGroupSaveFailed =>
@@ -19682,6 +19690,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverDone => 'Consegnato.';
 
   @override
+  String goodsDeliverLineNow(String line) {
+    return 'Consegna ora: $line';
+  }
+
+  @override
   String get goodsDeliverMalformed => 'Inserisca una quantità, come 2 o 1,5.';
 
   @override
@@ -19706,6 +19719,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Consegne';
 
   @override
+  String get goodsDeliveryRefusalLineWhole =>
+      'Una riga di questo ordine non si può consegnare in parte: consegnate tutto ciò che resta.';
+
+  @override
   String get goodsDeliveryRefusalMoreThanLeft =>
       'Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.';
 
@@ -19716,6 +19733,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalOff =>
       'Le consegne di merci sono disattivate in questa attività: la fattura ha scaricato le merci all\'emissione.';
+
+  @override
+  String get goodsDeliveryRefusalOrderWhole =>
+      'Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.';
 
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
@@ -19738,6 +19759,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String goodsLineLeft(String left, String ordered) {
     return '$left di $ordered ancora da consegnare';
+  }
+
+  @override
+  String goodsLineWhole(String source) {
+    return 'da consegnare per intero ($source)';
   }
 
   @override
@@ -32102,6 +32128,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get orderDeliveryColumn => 'Consegna';
+
+  @override
+  String get orderDeliveryComplete => 'Consegnato';
+
+  @override
+  String get orderDeliveryPartial => 'Consegnato in parte';
+
+  @override
   String orderDiscountAboveMost(String percent) {
     return 'Su un ordine è consentito al massimo $percent.';
   }
@@ -32427,6 +32462,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ordersNew => 'Nuovo ordine';
+
+  @override
+  String get ordersRemainingEmpty => 'Non resta nulla da consegnare.';
+
+  @override
+  String get ordersRemainingLeft => 'Resta';
+
+  @override
+  String get ordersRemainingLine => 'Riga';
+
+  @override
+  String ordersRemainingOf(String left, String ordered) {
+    return '$left di $ordered';
+  }
+
+  @override
+  String get ordersRemainingToDeliver => 'Ancora da consegnare';
 
   @override
   String get ordersTitle => 'Ordini clienti';
@@ -32846,6 +32898,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Sblocchi $title';
   }
+
+  @override
+  String get partialDeliveryAllow => 'Consentita';
+
+  @override
+  String get partialDeliveryField => 'Consegna parziale';
+
+  @override
+  String get partialDeliveryInherit => 'Ereditato';
+
+  @override
+  String partialDeliveryInheritedAllowed(String source) {
+    return 'Ereditato: consentita ($source)';
+  }
+
+  @override
+  String partialDeliveryInheritedStopped(String source) {
+    return 'Ereditato: non consentita ($source)';
+  }
+
+  @override
+  String get partialDeliverySourceCustomer => 'cliente';
+
+  @override
+  String get partialDeliverySourceDefault => 'valore predefinito';
+
+  @override
+  String get partialDeliverySourceGroup => 'gruppo di clienti';
+
+  @override
+  String get partialDeliverySourceLine => 'questa riga';
+
+  @override
+  String get partialDeliverySourceOrder => 'ordine';
+
+  @override
+  String get partialDeliverySourceWorkspace => 'azienda';
+
+  @override
+  String get partialDeliveryStop => 'Non consentita: consegna completa';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -44800,8 +44892,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Anni per cui uno spazio statunitense conserva i documenti quando il suo stato chiede più della regola federale. Un periodo più lungo vale per tutti i documenti; uno più breve non cambia nulla. 0 significa che vale la regola di conservazione. Non è consulenza legale: verifichi il termine del Suo stato.';
 
   @override
+  String get settingHintSalesDeliveryCharges =>
+      'Per ora non viene addebitato nulla.';
+
+  @override
   String get settingHintSalesMaxOrderDiscount =>
       'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
+
+  @override
+  String get settingHintSalesPartialDelivery =>
+      'Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.';
 
   @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
@@ -45517,8 +45617,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Conservazione negli USA, stato (anni)';
 
   @override
+  String get settingLabelSalesDeliveryCharges => 'Addebitare la consegna';
+
+  @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Sconto massimo su un ordine (%)';
+
+  @override
+  String get settingLabelSalesPartialDelivery =>
+      'Consegnare gli ordini in più volte';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>

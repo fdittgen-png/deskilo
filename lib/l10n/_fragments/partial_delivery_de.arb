@@ -1,0 +1,76 @@
+{
+  "@@locale": "de",
+  "partialDeliveryField": "Teillieferung",
+  "partialDeliveryInherit": "Übernommen",
+  "partialDeliveryInheritedAllowed": "Übernommen: erlaubt ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Übernommen: gesperrt ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryAllow": "Erlaubt",
+  "partialDeliveryStop": "Gesperrt: nur vollständig",
+  "partialDeliverySourceLine": "diese Zeile",
+  "partialDeliverySourceOrder": "Auftrag",
+  "partialDeliverySourceCustomer": "Kunde",
+  "partialDeliverySourceGroup": "Kundengruppe",
+  "partialDeliverySourceWorkspace": "Unternehmen",
+  "partialDeliverySourceDefault": "Standard",
+  "goodsLineWhole": "nur vollständig ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLineNow": "Jetzt liefern: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalLineWhole": "Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.",
+  "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
+  "orderDeliveryColumn": "Lieferung",
+  "orderDeliveryPartial": "Teilweise geliefert",
+  "orderDeliveryComplete": "Geliefert",
+  "ordersRemainingToDeliver": "Noch zu liefern",
+  "ordersRemainingEmpty": "Es ist nichts mehr zu liefern.",
+  "ordersRemainingLine": "Zeile",
+  "ordersRemainingLeft": "Offen",
+  "ordersRemainingOf": "{left} von {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCustomerPartialDeliveryNotSaved": "Der Kunde wurde gespeichert, seine Teillieferung nicht. Speichern Sie noch einmal.",
+  "customerGroupPartialDeliveryNotSaved": "Die Gruppe wurde gespeichert, ihre Teillieferung nicht. Speichern Sie noch einmal.",
+  "settingLabelSalesPartialDelivery": "Aufträge in Teilen liefern",
+  "settingHintSalesPartialDelivery": "Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.",
+  "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
+  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet."
+}

@@ -7,7 +7,8 @@
 // total per currency. A list that could not be read says so: it is never shown
 // as "no orders". The right to issue invoices opens the New order door. A
 // picker above the table shows one kind of order only (the server filters, and
-// its counts then count that kind).
+// its counts then count that kind). Where goods leave on deliveries the same
+// list also shows what is left to deliver, line by line (order_backlog_view.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,10 +27,12 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/view_toggle.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart' show QuoteTotals;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../orders/order_backlog_view.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
 import 'customer_order_screen.dart';
@@ -96,8 +99,8 @@ class _Body extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final orders = ref.watch(customerOrdersProvider(workspaceId));
-    final type = ref.watch(orderListTypeProvider);
+    final deliveriesOn = MoneyViewData.gates(ref).goodsDeliveryOn;
+    final remaining = deliveriesOn && ref.watch(orderListViewProvider) == OrderListView.remaining;
     final names = quoteCustomerNames(
       // an order may be of a customer met once, whom the customer list leaves out
       ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
@@ -115,45 +118,92 @@ class _Body extends ConsumerWidget {
             ),
           ),
         ),
-        // one kind of order only, or every kind
         Padding(
           padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: AppCompactDropdown<OrderType?>(
-              key: const ValueKey('orders-type-filter'),
-              semanticLabel: l10n.orderTypeField,
-              value: type,
-              items: [
-                (null, l10n.orderTypeAll),
-                for (final t in OrderType.values) (t, orderTypeLabel(l10n, t)),
-              ],
-              itemKey: (t) => ValueKey('orders-type-${t?.wire ?? 'all'}'),
-              onChanged: (t) => ref.read(orderListTypeProvider.notifier).choose(t),
-            ),
-          ),
+          child: _ListChoices(deliveriesOn: deliveriesOn, remaining: remaining),
         ),
         Expanded(
-          child: switch (orders) {
-            // A typed refusal keeps its own words, which the table's plain failure does not carry.
-            AsyncError(:final error) => Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: ReadFailureBanner(
-                error: error,
-                refusal: error is OrderRefusal ? orderRefusalText(l10n, error) : null,
-                retryKey: const ValueKey('orders-retry'),
-                onRetry: () => ref.invalidate(customerOrdersProvider(workspaceId)),
-              ),
-            ),
-            _ => _OrdersTable(
-              orders: orders.value?.orders ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
-              counts: orders.value?.counts,
-              state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
-              names: names,
-              deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
-            ),
-          },
+          child: remaining
+              ? OrderBacklogView(workspaceId: workspaceId, names: names)
+              : _orders(context, ref, names, deliveriesOn: deliveriesOn),
         ),
+      ],
+    );
+  }
+
+  /// The orders themselves, or why they could not be read.
+  Widget _orders(BuildContext context, WidgetRef ref, Map<String, String> names, {required bool deliveriesOn}) {
+    final orders = ref.watch(customerOrdersProvider(workspaceId));
+    return switch (orders) {
+      // A typed refusal keeps its own words, which the table's plain failure does not carry.
+      AsyncError(:final error) => Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: ReadFailureBanner(
+          error: error,
+          refusal: error is OrderRefusal ? orderRefusalText(context.l10n, error) : null,
+          retryKey: const ValueKey('orders-retry'),
+          onRetry: () => ref.invalidate(customerOrdersProvider(workspaceId)),
+        ),
+      ),
+      _ => _OrdersTable(
+        orders: orders.value?.orders ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
+        counts: orders.value?.counts,
+        state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
+        names: names,
+        deliveriesOn: deliveriesOn,
+      ),
+    };
+  }
+}
+
+/// What stands above the list: where goods leave on deliveries, the orders or what is left to deliver of them; and, over
+/// the orders, one kind of order only or every kind.
+class _ListChoices extends ConsumerWidget {
+  const _ListChoices({required this.deliveriesOn, required this.remaining});
+
+  final bool deliveriesOn;
+
+  /// Whether what is left to deliver is shown.
+  final bool remaining;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: AppSpacing.md,
+      runSpacing: AppSpacing.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (deliveriesOn)
+          ViewToggle<OrderListView>(
+            key: const ValueKey('orders-view'),
+            options: [
+              ViewToggleOption(
+                value: OrderListView.orders,
+                icon: Icons.shopping_bag_outlined,
+                label: l10n.ordersTitle,
+              ),
+              ViewToggleOption(
+                value: OrderListView.remaining,
+                icon: Icons.local_shipping_outlined,
+                label: l10n.ordersRemainingToDeliver,
+              ),
+            ],
+            selected: remaining ? OrderListView.remaining : OrderListView.orders,
+            onChanged: (view) => ref.read(orderListViewProvider.notifier).choose(view),
+          ),
+        if (!remaining)
+          AppCompactDropdown<OrderType?>(
+            key: const ValueKey('orders-type-filter'),
+            semanticLabel: l10n.orderTypeField,
+            value: ref.watch(orderListTypeProvider),
+            items: [
+              (null, l10n.orderTypeAll),
+              for (final t in OrderType.values) (t, orderTypeLabel(l10n, t)),
+            ],
+            itemKey: (t) => ValueKey('orders-type-${t?.wire ?? 'all'}'),
+            onChanged: (t) => ref.read(orderListTypeProvider.notifier).choose(t),
+          ),
       ],
     );
   }
@@ -208,6 +258,12 @@ class _OrdersTable extends StatelessWidget {
             total: counts?.of(status),
           ),
         if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
+        if (deliveriesOn)
+          RecordChip(
+            id: 'part-delivered',
+            label: l10n.orderDeliveryPartial,
+            keeps: (o) => o.delivery?.state == OrderDeliveryState.partial,
+          ),
         // goods left to deliver past their day, as the server reads it for each order
         RecordChip(id: 'late', label: l10n.ordersLate, keeps: (o) => o.ship.late),
       ],
@@ -248,6 +304,19 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.status.index,
           cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o)),
         ),
+        // how much of its goods left; empty for an order that delivers none
+        if (deliveriesOn)
+          RecordColumn(
+            id: 'delivery',
+            label: l10n.orderDeliveryColumn,
+            staysBeside: false,
+            flex: 3,
+            sortKey: (o) => o.delivery?.state.index ?? -1,
+            cell: (_, o) => Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: orderDeliveryChip(l10n, o) ?? const SizedBox.shrink(),
+            ),
+          ),
         // whether the order's invoice was paid, read from the invoice; empty before there is one
         RecordColumn(
           id: 'payment',
@@ -297,13 +366,13 @@ class _OrdersTable extends StatelessWidget {
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: switch ((wanted(o), orderPaymentChip(context, o))) {
-            ('', null) => null,
-            (final day, final paid) => Wrap(
+          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn ? orderDeliveryChip(l10n, o) : null)) {
+            ('', null, null) => null,
+            (final day, final paid, final delivered) => Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.xs,
               crossAxisAlignment: WrapCrossAlignment.center,
-              children: [if (day.isNotEmpty) Text(l10n.orderWantedBy(day)), ?paid],
+              children: [if (day.isNotEmpty) Text(l10n.orderWantedBy(day)), ?delivered, ?paid],
             ),
           },
           trailing: Column(

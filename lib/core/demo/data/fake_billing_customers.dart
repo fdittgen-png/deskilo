@@ -7,6 +7,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 
 import 'fake_customer_groups.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+import 'fake_sales_policies.dart';
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
   FakeBillingCustomerRepository({this.mayManage = _always});
@@ -25,6 +26,14 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     isCustomer: (workspaceId, subjectId) =>
         of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
   );
+
+  /// Whether these customers and their groups allow partial deliveries.
+  @override
+  late final FakeSalesPolicyRepository policies = FakeSalesPolicyRepository((
+    mayManage: () => mayManage(),
+    isCustomer: groups.isCustomer,
+    groupIdOf: (workspaceId, subjectId) => groups.groupOf(workspaceId, subjectId)?.id,
+  ));
   int _next = 1;
 
   /// An error the next call raises, once (a refusal or a transport failure).

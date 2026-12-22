@@ -61,6 +61,14 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   );
 
   @override
+  Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
+    final rows = await _asRefusal(
+      () => _client.rpc<Object?>('order_backlog_v1', params: {'p_workspace_id': workspaceId}),
+    );
+    return rows is List ? [for (final row in rows) OrderBacklogLine.fromJson(row)] : const [];
+  }
+
+  @override
   Future<OrderSaved> saveDraft(
     String workspaceId, {
     required OrderDraftInput input,

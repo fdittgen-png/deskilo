@@ -38,13 +38,13 @@ import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../orders/order_dates_parts.dart';
 import '../orders/order_header_fields.dart';
+import '../orders/order_line_fields.dart';
 import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart';
-import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import 'money_view_data.dart';
@@ -447,13 +447,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           onChanged: () => _edited(workspaceId),
           pricing: _pricesOf(workspaceId),
           lineFacts: (line) => _lineFacts(l10n, line),
-          // the day each line is wanted by, locked while the order's own day is set
-          lineFields: (i, line) => LineWantedField(
-            key: ValueKey('order-line-$i-wanted-by'),
+          // the day each line is wanted by, and whether a part of it may be delivered
+          lineFields: (i, line) => OrderLineFields(
+            index: i,
             line: line,
-            fieldKey: 'order-line-$i-wanted-by-field',
-            documentDay: doc.endDate,
-            lockedReason: l10n.orderLineDateSetByOrder,
+            workspaceId: workspaceId,
+            order: (subjectId: doc.subject, wantedOn: doc.endDate, header: _form.header),
             locked: _form.busy,
             onChanged: _form.changed,
           ),

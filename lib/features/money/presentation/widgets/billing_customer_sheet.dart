@@ -16,7 +16,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_group.dart';
+import '../../domain/sales_policy.dart';
 import '../customer_group_words.dart';
+import '../orders/partial_delivery_field.dart';
 import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
 
@@ -24,13 +26,14 @@ import 'billing_party_fields.dart';
 /// null creates one. [may] says what else the sheet offers: `capacity` the
 /// business/person choice, which needs the right to issue invoices,
 /// `paymentMethod` how the customer usually pays, which only an order reads
-/// (sales orders on), and `groups` the customer groups of the business. Returns true when something was saved.
+/// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
+/// `groups` the customer groups of the business. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required String workspaceId,
   BillingParty? existing,
-  required ({bool capacity, bool paymentMethod, List<CustomerGroup> groups}) may,
+  required ({bool capacity, bool paymentMethod, bool partialDelivery, List<CustomerGroup> groups}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
@@ -38,6 +41,8 @@ Future<bool> showBillingCustomerSheet(
     existing,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
+    offersPartialDelivery: may.partialDelivery,
+    workspaceId: workspaceId,
     groups: may.groups,
     onStale: onStale,
   );
@@ -60,7 +65,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.groups, this.onStale})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.groups, this.onStale})
     : party = BillingPartyFields(existing?.draft),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
@@ -93,6 +98,13 @@ class _BillingCustomerForm {
     for (final g in groups)
       if (!g.archived || g.id == existing?.group?.id) g,
   ];
+
+  /// The business the customer is of.
+  final String workspaceId;
+
+  /// Whether the editor offers the partial delivery of the customer's orders, and what was chosen there.
+  final bool offersPartialDelivery;
+  final partialDelivery = PartialDeliveryChoice();
 
   /// A member that chose a billing identity is no customer of a group, and a business without groups has no choice.
   bool get _canSetGroup => (existing?.isCustomerOnly ?? true) && _choices.isNotEmpty;
@@ -135,6 +147,13 @@ class _BillingCustomerForm {
       if (problem != null) return l10n.billingCustomerGroupNotSaved(customerGroupProblemText(l10n, problem));
       _groupChanged = false;
     }
+    // and so is whether it may be delivered in parts
+    if (outcome case CommandDone(value: final subjectId) when partialDelivery.touched) {
+      final kept = await commands.policies
+          .setPartialDelivery(workspaceId, SalesPolicyScope.customer, subjectId, allowed: partialDelivery.own);
+      if (!kept) return l10n.billingCustomerPartialDeliveryNotSaved;
+      partialDelivery.saved();
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
@@ -154,6 +173,15 @@ class _BillingCustomerForm {
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
     if (_canSetGroup) ..._groupChoice(l10n, refresh),
+    // a member that chose a billing identity has no word of its own: its orders follow the business
+    if (offersPartialDelivery && (existing?.isCustomerOnly ?? true))
+      PartyPartialDeliveryField(
+        workspaceId: workspaceId,
+        party: (scope: SalesPolicyScope.customer, id: existing?.subjectId),
+        above: SalesPolicyScope.aboveCustomer(groupId),
+        choice: partialDelivery,
+        onChanged: refresh,
+      ),
   ];
 
   /// The group the customer is sorted into: one of the business's, or none. An archived one is marked.

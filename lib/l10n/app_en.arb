@@ -9140,6 +9140,10 @@
   "@billingCustomerNotAllowed": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerPartialDeliveryNotSaved": "The customer was saved, but not its partial delivery. Save again.",
+  "@billingCustomerPartialDeliveryNotSaved": {
+    "description": "the customer form: the partial delivery could not be saved"
+  },
   "billingCustomerPaymentMethod": "Usual payment method",
   "@billingCustomerPaymentMethod": {
     "description": "the label of the customer editor's field that says how the customer usually pays"
@@ -14820,6 +14824,10 @@
   "customerGroupNewTitle": "New customer group",
   "@customerGroupNewTitle": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupPartialDeliveryNotSaved": "The group was saved, but not its partial delivery. Save again.",
+  "@customerGroupPartialDeliveryNotSaved": {
+    "description": "the customer group form: the partial delivery could not be saved"
   },
   "customerGroupSaveFailed": "The customer group could not be saved. Try again.",
   "@customerGroupSaveFailed": {
@@ -25794,6 +25802,15 @@
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverLineNow": "Deliver now: {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverMalformed": "Type a quantity, such as 2 or 1.5.",
   "@goodsDeliverMalformed": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -25827,6 +25844,10 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalLineWhole": "A line of this order may not be delivered in parts: deliver all that is left of it.",
+  "@goodsDeliveryRefusalLineWhole": {
+    "description": "the refusal of a part of a line that may not leave in parts"
+  },
   "goodsDeliveryRefusalMoreThanLeft": "More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.",
   "@goodsDeliveryRefusalMoreThanLeft": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -25838,6 +25859,10 @@
   "goodsDeliveryRefusalOff": "Goods deliveries are off in this business: the invoice took its goods out when it was issued.",
   "@goodsDeliveryRefusalOff": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOrderWhole": "This order leaves in one delivery: a line still to deliver is missing.",
+  "@goodsDeliveryRefusalOrderWhole": {
+    "description": "the refusal of a delivery that leaves a line of a stopped order behind"
   },
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
@@ -25867,6 +25892,15 @@
         "type": "String"
       },
       "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "delivered whole ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
         "type": "String"
       }
     }
@@ -42063,6 +42097,18 @@
       }
     }
   },
+  "orderDeliveryColumn": "Delivery",
+  "@orderDeliveryColumn": {
+    "description": "the column of the order list that says how much of the goods left"
+  },
+  "orderDeliveryComplete": "Delivered",
+  "@orderDeliveryComplete": {
+    "description": "an order whose goods were all delivered"
+  },
+  "orderDeliveryPartial": "Partly delivered",
+  "@orderDeliveryPartial": {
+    "description": "an order of which a part of the goods was delivered; a chip and a filter of the order list"
+  },
   "orderDiscountAboveMost": "At most {percent} is allowed on an order.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -42517,6 +42563,34 @@
   "ordersNew": "New order",
   "@ordersNew": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersRemainingEmpty": "Nothing is left to deliver.",
+  "@ordersRemainingEmpty": {
+    "description": "the view of what is left to deliver, when there is nothing"
+  },
+  "ordersRemainingLeft": "Left",
+  "@ordersRemainingLeft": {
+    "description": "the column with the quantity left to deliver"
+  },
+  "ordersRemainingLine": "Line",
+  "@ordersRemainingLine": {
+    "description": "the column with the description of the order line"
+  },
+  "ordersRemainingOf": "{left} of {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Remaining to deliver",
+  "@ordersRemainingToDeliver": {
+    "description": "the view of the order list with every line that has something left to deliver"
   },
   "ordersTitle": "Sales orders",
   "@ordersTitle": {
@@ -43066,6 +43140,64 @@
         "type": "String"
       }
     }
+  },
+  "partialDeliveryAllow": "Allowed",
+  "@partialDeliveryAllow": {
+    "description": "partial deliveries are allowed"
+  },
+  "partialDeliveryField": "Partial delivery",
+  "@partialDeliveryField": {
+    "description": "the control that allows or stops partial deliveries, on a line, an order, a customer and a customer group"
+  },
+  "partialDeliveryInherit": "Inherited",
+  "@partialDeliveryInherit": {
+    "description": "the first choice of the partial delivery control while what it inherits is not known"
+  },
+  "partialDeliveryInheritedAllowed": "Inherited: allowed ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Inherited: stopped ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliverySourceCustomer": "customer",
+  "@partialDeliverySourceCustomer": {
+    "description": "the level that decides on partial delivery: the customer"
+  },
+  "partialDeliverySourceDefault": "default",
+  "@partialDeliverySourceDefault": {
+    "description": "nobody decided on partial delivery: the default holds"
+  },
+  "partialDeliverySourceGroup": "customer group",
+  "@partialDeliverySourceGroup": {
+    "description": "the level that decides on partial delivery: the group of the customer"
+  },
+  "partialDeliverySourceLine": "this line",
+  "@partialDeliverySourceLine": {
+    "description": "the level that decides on partial delivery: the order line"
+  },
+  "partialDeliverySourceOrder": "order",
+  "@partialDeliverySourceOrder": {
+    "description": "the level that decides on partial delivery: the order"
+  },
+  "partialDeliverySourceWorkspace": "business",
+  "@partialDeliverySourceWorkspace": {
+    "description": "the level that decides on partial delivery: the setting of the business"
+  },
+  "partialDeliveryStop": "Stopped: delivered whole",
+  "@partialDeliveryStop": {
+    "description": "partial deliveries are stopped"
   },
   "partyLinkAskedSupplier": "{host} asks to link its supplier {name} to this business",
   "@partyLinkAskedSupplier": {
@@ -58043,9 +58175,17 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
+  "@settingHintSalesDeliveryCharges": {
+    "description": "what the setting sales.delivery_charges does"
+  },
   "settingHintSalesMaxOrderDiscount": "The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
+  },
+  "settingHintSalesPartialDelivery": "Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.",
+  "@settingHintSalesPartialDelivery": {
+    "description": "what the setting sales.partial_delivery does"
   },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.",
   "@settingHintSecurityBadgeIdentifyPerSourceLimit": {
@@ -58792,9 +58932,17 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDeliveryCharges": "Charge for delivery",
+  "@settingLabelSalesDeliveryCharges": {
+    "description": "the name of the setting sales.delivery_charges"
+  },
   "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
+  },
+  "settingLabelSalesPartialDelivery": "Deliver orders in parts",
+  "@settingLabelSalesPartialDelivery": {
+    "description": "the name of the setting sales.partial_delivery"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans from one place",
   "@settingLabelSecurityBadgeIdentifyPerSourceLimit": {

@@ -301,6 +301,13 @@ class _Content extends ConsumerWidget {
             canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
             sourceNumber: order.reference ?? '',
             customer: (name: names[order.subjectId] ?? '', address: ''),
+            delivery: order.delivery,
+            // the list, the backlog and the order say what is left
+            onClosed: () => ref
+              ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: order.id)))
+              ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: order.id)))
+              ..invalidate(customerOrdersProvider(workspaceId))
+              ..invalidate(orderBacklogProvider(workspaceId)),
           ),
         ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],

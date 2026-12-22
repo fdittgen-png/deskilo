@@ -26,26 +26,28 @@ class CustomerGroupCommands {
   );
 
   /// Makes a group, or edits [existing] at the revision it was read. The rules are checked first; nothing is sent for a
-  /// code or a name that breaks one. [requestId] stays the same while the same content is sent again.
+  /// code or a name that breaks one. [requestId] stays the same while the same content is sent again. [onSaved]
+  /// takes the group as it was saved.
   Future<CustomerGroupProblem?> save(
     String workspaceId, {
     CustomerGroup? existing,
     required String code,
     required String name,
     String? requestId,
+    void Function(CustomerGroup saved)? onSaved,
   }) async {
     final broken = validateCustomerGroup(code: code, name: name).values;
     if (broken.isNotEmpty) return broken.first;
-    return _do(
-      'save customer group failed',
-      () => _repository.save(
+    return _do('save customer group failed', () async {
+      final saved = await _repository.save(
         workspaceId,
         existing: existing,
         code: code,
         name: name,
         requestId: requestId ?? newRequestId(),
-      ),
-    );
+      );
+      onSaved?.call(saved);
+    });
   }
 
   /// Archives [group], or takes it back.

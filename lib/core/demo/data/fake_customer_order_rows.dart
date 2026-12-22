@@ -11,6 +11,7 @@
 import 'package:meta/meta.dart';
 
 import 'demo_line_prices.dart' show demoLinePricesJson;
+import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 import 'quotes/demo_frozen_line.dart' show demoFrozenVatTotals;
@@ -172,14 +173,15 @@ class DemoOrderKind {
 
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
 /// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
-/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day
-/// and [acceptedLines] names the lines of a draft whose price the customer accepted.
+/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day,
+/// [delivery] what was delivered and what is left, and [acceptedLines] names the lines of a draft whose price the customer accepted.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
   required bool delivered,
   required String? Function(String id) referenceOf,
   bool late = false,
+  OrderDelivery? delivery,
   List<String> Function(DemoOrderRevision draft)? acceptedLines,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
@@ -196,6 +198,7 @@ CustomerOrder demoOrderView(
   'goods_to_deliver': o.kind.type != OrderType.returnOrder && o.status != OrderStatus.cancelled &&
       !delivered &&
       o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
+  'delivery': demoOrderDeliveryJson(delivery),
   // as the server reads it from the invoice: the Demo's orders follow no payment of their invoice
   'payment': o.paymentJson,
   // the seller's ship day, moved without a revision, and whether goods are left past their day
