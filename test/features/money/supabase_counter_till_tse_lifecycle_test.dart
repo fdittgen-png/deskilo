@@ -17,6 +17,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/until_true.dart';
+
 const _ws = '00000000-0000-4000-8000-000000000101';
 const _receipt = '00000000-0000-4000-8000-000000000301';
 
@@ -70,7 +72,7 @@ void main() {
   test('a draft that names its transaction has it synced at the TSE, the draft answered as it came', () async {
     final s = _server([(body: _draft(), status: 200)]);
     final draft = await _change(SupabaseCounterTill(s.client));
-    await pumpEventQueue();
+    await untilTrue(() => s.asked.isNotEmpty, reason: 'the TSE was never asked');
     expect(draft.revision, 2);
     expect(s.asked, [
       {'workspace_id': _ws, 'lifecycle': {'receipt_id': _receipt, 'action': 'sync'}},
@@ -133,7 +135,7 @@ void main() {
       sessionId: '00000000-0000-4000-8000-000000000701',
       count: const DrawerCount(countedMinor: 0, bankedMinor: 0),
     );
-    await pumpEventQueue();
+    await untilTrue(() => s.asked.isNotEmpty, reason: 'the sweep was never sent');
     expect(s.asked, [
       {'workspace_id': _ws, 'sweep': <String, Object?>{}},
     ]);
