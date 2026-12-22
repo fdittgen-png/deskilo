@@ -20,6 +20,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
 import '../order_print.dart';
 import '../payment_method_labels.dart';
+import '../quotes/document_vat_lines.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
@@ -68,6 +69,7 @@ class OrderSummaryCard extends StatelessWidget {
               ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
           ),
+          if (shown?.totals case final totals?) DocumentVatLines(totals: totals),
           if (shown != null) ...[
             Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),
             if (shown.requestedOn case final day?)

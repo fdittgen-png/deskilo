@@ -88,6 +88,32 @@ Future<void> _pump(
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
+      testWidgets('each field starts with what is left, selected; a line cleared stays', (tester) async {
+        final port = _FakePort();
+        await _pump(tester, port, size);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+        await tester.pumpAndSettle();
+        TextEditingController field(String id) => tester
+            .widget<EditableText>(
+              find.descendant(of: find.byKey(ValueKey('goods-deliver-$id')), matching: find.byType(EditableText)),
+            )
+            .controller;
+        expect((field('l1').text, field('l2').text), ('5', '2'));
+
+        await tester.tap(find.byKey(const ValueKey('goods-deliver-l1')));
+        await tester.pump();
+        expect(field('l1').selection, const TextSelection(baseOffset: 0, extentOffset: 1), reason: 'typing replaces it');
+
+        await tester.enterText(
+          find.descendant(of: find.byKey(const ValueKey('goods-deliver-l2')), matching: find.byType(EditableText)),
+          '',
+        );
+        await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+        await tester.pumpAndSettle();
+        expect(port.sent.single.$1, {'l1': '5'});
+      });
+
       testWidgets(
         'what is left, a quantity above it refused under its field, a delivery within it sent once',
         (tester) async {
@@ -147,6 +173,12 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const ValueKey('goods-deliver')));
           await tester.pumpAndSettle();
+          for (final id in ['l1', 'l2']) {
+            await tester.enterText(
+              find.descendant(of: find.byKey(ValueKey('goods-deliver-$id')), matching: find.byType(EditableText)),
+              '',
+            );
+          }
           await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
           await tester.pumpAndSettle();
           expect(find.text(_en.goodsDeliverNothing), findsOneWidget);

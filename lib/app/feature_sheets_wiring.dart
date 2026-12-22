@@ -210,11 +210,16 @@ final List<Override> featureSheetsFromApp = [
   }),
   // #4479 — the price of one unit of an item sold on a quote or an invoice: its own, else the item's price times its factor.
   itemUnitPriceProvider.overrideWith((ref, key) async {
-    final config = await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.itemId);
-    final item = (await ref.watch(servicesProvider.future)).where((s) => s.id == key.itemId).firstOrNull;
+    // everything is watched before the first await, as the units of the item are
+    final commands = ref.watch(stockConfigCommandsProvider);
+    final servicesRead = ref.watch(servicesProvider.future)..ignore();
+    final generalRead = ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future)..ignore();
+    final groupRead = _groupUnits(ref, key.workspaceId, key.itemId)..ignore();
+    final config = await commands.item(key.workspaceId, key.itemId);
+    final item = (await servicesRead).where((s) => s.id == key.itemId).firstOrNull;
     if (config == null || item == null) return null;
-    final general = await ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future);
-    final group = await _groupUnits(ref, key.workspaceId, key.itemId);
+    final general = await generalRead;
+    final group = await groupRead;
     return group.priceOf(key.unit, config.units) ??
         unitPriceCents(
           itemPriceCents: item.priceCents,

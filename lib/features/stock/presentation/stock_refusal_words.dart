@@ -25,6 +25,9 @@ String? _stockWords(AppLocalizations l10n, String code, String? details) {
         ? l10n.refusalMainStoreExpired(main.held, main.asked)
         : l10n.refusalMainStoreShort(main.held, main.asked);
   }
+  if (_shortPlaceOf(code, details) case final short?) {
+    return l10n.refusalStockShortAt(short.place, short.have, short.asked);
+  }
   return switch (code) {
     DkCode.dkg01 => l10n.refusalStockOff,
     DkCode.dkg02 => l10n.refusalStockUnit,
@@ -69,6 +72,29 @@ String? _stockLink(String code, String? details) {
   return main == null
       ? null
       : '/stock?item=${Uri.encodeQueryComponent(main.itemId)}';
+}
+
+/// Which place is short of an item, what it has and what was asked (DKG03 of the stock ledger or of a delivery); null for a
+/// server that says no place, whose refusal keeps the general words.
+({String place, String have, String asked})? _shortPlaceOf(String code, String? details) {
+  if (code != DkCode.dkg03 || details == null) return null;
+  try {
+    final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg03);
+    final place = r.stringOrNull('place');
+    if (place == null) return null;
+    final have = r.stringOrNull('have');
+    final asked = r.stringOrNull('asked');
+    return have == null || asked == null ? null : (place: place, have: have, asked: asked);
+  } on Object catch (e, st) {
+    TraceLogger.instance.log(
+      TraceLevel.debug,
+      'stock',
+      'a short stock detail was not read',
+      error: e,
+      stackTrace: st,
+    );
+    return null;
+  }
 }
 
 /// What the main store holds, when a sale's confirmation was refused for it

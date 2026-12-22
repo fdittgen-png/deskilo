@@ -13406,6 +13406,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get documentNoVatExempt => 'the sale is exempt';
+
+  @override
+  String get documentNoVatExport => 'the customer is outside the EU';
+
+  @override
+  String documentNoVatLine(String reason) {
+    return 'No VAT: $reason';
+  }
+
+  @override
+  String get documentNoVatNotSubject => 'the business is not subject to VAT';
+
+  @override
+  String get documentNoVatReverseCharge =>
+      'reverse charge, the customer accounts for it';
+
+  @override
+  String get documentNoVatZeroRate => 'the rate is 0 %';
+
+  @override
   String get documentTermsCustomer => 'The customer\'s terms';
 
   @override
@@ -13414,6 +13435,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Payment terms';
+
+  @override
+  String documentVatRateLine(String rate, String amount) {
+    return 'VAT $rate: $amount';
+  }
 
   @override
   String get documentsAdd => 'Add a document';
@@ -38581,6 +38607,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalStockReturnSource =>
       'A return follows the sale or the delivery it comes from; this movement is not one, or is not corrected here.';
+
+  @override
+  String refusalStockShortAt(String place, String have, String asked) {
+    return '$place: $have there, $asked asked. Nothing was moved.';
+  }
 
   @override
   String get refusalStockStale =>

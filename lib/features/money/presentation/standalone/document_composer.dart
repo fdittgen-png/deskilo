@@ -18,7 +18,7 @@ import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../domain/vat_rates_in_force.dart';
+import '../../domain/vat_rates_in_force.dart';import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
@@ -207,6 +207,7 @@ class DocumentComposer extends ConsumerWidget {
     // #4658 -- the rates in force, and a switched-off one a line already charges
     final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
         .inForceOr(draft.lines.map((line) => line.rateId));
+    final chargesVat = ref.watch(businessChargesVatProvider);
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
     final goods = featureOn(keys, 'stockManagement', byDefault: false)
@@ -312,7 +313,8 @@ class DocumentComposer extends ConsumerWidget {
             key: ValueKey('$p-line-editor-$i'),
             index: i,
             form: line,
-            rates: rates,
+            // a business that charges no VAT has no rate to pick: the server would drop it
+            rates: chargesVat ? rates : const [],
             goods: goods,
             services: services,
             pieces: namesPieces,

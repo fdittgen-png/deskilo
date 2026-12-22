@@ -5,6 +5,7 @@
 import '../demo_document_dates.dart';
 import '../demo_line_prices.dart' show demoLinePricesJson;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
+import 'demo_frozen_line.dart' show demoFrozenVatTotals;
 import 'demo_quote_records.dart';
 import 'demo_quotes_domain.dart';
 
@@ -43,7 +44,11 @@ CustomerQuote demoQuoteView(
           'notes': r.notes,
           'lines': r.sent ? r.frozen : [for (final l in r.lines) l.toDatedWire()],
           'totals': r.sent
-              ? {'total_cents': r.totalCents, 'currency': currency}
+              ? {
+                  'total_cents': r.totalCents,
+                  'currency': currency,
+                  'vat_totals': demoFrozenVatTotals(r.frozen),
+                }
               : null,
           'content_digest': r.sent ? 'demo-${q.id}-${r.revision}' : '',
           'superseded': r.superseded,

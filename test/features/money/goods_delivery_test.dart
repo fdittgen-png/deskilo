@@ -2,11 +2,14 @@
 //
 // #4561 -- what is left to deliver per goods line, and what a typed delivery may send: a blank or zero line is left out,
 // a line above what is left, negative or not a number is that line's problem, decimals in either notation are read.
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/domain/goods_delivery.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 ExactQuantity q(String t) => ExactQuantity.parse(t);
 
@@ -14,6 +17,21 @@ final _beans = (lineId: 'l1', label: 'Beans 1 kg', quantity: q('5'));
 final _cups = (lineId: 'l2', label: 'Cups', quantity: q('2.5'));
 
 void main() {
+  test('a short stock says the place, what it has and what was asked; without a place, the general words', () {
+    final en = AppLocalizationsEn();
+    PostgrestException refusal(String? details) =>
+        PostgrestException(message: 'not enough in stock', code: 'DKG03', details: details);
+    expect(
+      knownRefusalText(
+        en,
+        refusal('{"item": "Mugs", "item_id": "i-1", "place": "Main store", "location_id": "p-1", "have": "4", "asked": "12"}'),
+      ),
+      'Main store: 4 there, 12 asked. Nothing was moved.',
+    );
+    expect(knownRefusalText(en, refusal('5b0c0a7e-0000-4000-8000-000000000001')), en.refusalStockNotEnough);
+    expect(knownRefusalText(en, refusal(null)), en.refusalStockNotEnough);
+  });
+
   test('what is left adds every delivery of a line, never below zero', () {
     final lines = deliverableLines(
       [_beans, _cups],
