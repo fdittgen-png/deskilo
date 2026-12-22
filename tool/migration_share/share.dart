@@ -3,7 +3,12 @@
 // #4397 part 4, #4563 -- the share line a long restatement carries: `-- restates NNNN: K of N lines change`, N the lines
 // of the definition in the migration, K those not in the newest earlier definition (an earlier migration of the branch
 // that restates the function, else its snapshot at the merge base with master). One counting, read by the lint
-// (test/lint/migration_review_classes_test.dart) and printed by tool/migration_predict.sh, so the two never disagree.
+// (test/lint/migration_review_classes_test.dart) and printed by tool/migration_predict.sh.
+//
+// K is what the author counted when writing the migration, and is not compared again. The definition it counts against
+// moves without anybody touching the migration: a lower migration patches the function first, or the previous batch
+// reaches master with such a patch. N depends on the migration alone, so it is checked. A patch lost by a restatement is
+// what test/lint/anchored_patch_test.dart refuses.
 
 /// The first migration whose long restatements state their share of changed lines.
 const String shareFrom = '1048';
@@ -70,7 +75,7 @@ String? shareWanted(String sql, String fn, String previous) {
 
 /// What the restatement of [fn] in [sql] must say, given the newest earlier definition [previous] (from migration
 /// [restates], when known): a message when its definition is longer than [shareOver] lines and the share line is missing
-/// or wrong, else null.
+/// or counts another body, else null. How many lines change is the author's statement (see the top of this file).
 String? shareFault(String sql, String fn, String previous, {String? restates}) {
   final want = shareWanted(sql, fn, previous);
   if (want == null) return null;
@@ -79,8 +84,8 @@ String? shareFault(String sql, String fn, String previous, {String? restates}) {
   final said = _restatesShare.firstMatch(near);
   final lines = int.parse(want.split(' ')[2]);
   if (said == null) return '$fn: say `-- restates ${restates ?? 'NNNN'}: $want` ($lines lines restated whole)';
-  if ('${said.group(2)} of ${said.group(3)} lines change' != want) {
-    return '$fn: says ${said.group(2)} of ${said.group(3)}, the newest earlier definition gives $want';
+  if (int.parse(said.group(3)!) != lines) {
+    return '$fn: says ${said.group(2)} of ${said.group(3)}, but its body has $lines lines: $want';
   }
   return null;
 }
