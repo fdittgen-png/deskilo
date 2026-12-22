@@ -2076,6 +2076,7 @@ Map<String, _Getter> _part3() => {
   'recordedPaymentsEmpty': (l) => l.recordedPaymentsEmpty,
   'refFilterReset': (l) => l.refFilterReset,
   'refusalAlreadyDecided': (l) => l.refusalAlreadyDecided,
+  'refusalNothingToRefund': (l) => l.refusalNothingToRefund,
   'refusalSessionAlreadyCopied': (l) => l.refusalSessionAlreadyCopied,
   'refusalSessionBookingPaymentNeeded': (l) => l.refusalSessionBookingPaymentNeeded,
   'refusalSessionCompensation': (l) => l.refusalSessionCompensation,

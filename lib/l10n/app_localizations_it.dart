@@ -39251,6 +39251,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.';
 
   @override
+  String get refusalNothingToRefund =>
+      'Non c\'è nulla da rimborsare su questa nota di credito: riduce quanto resta dovuto sulla sua fattura.';
+
+  @override
   String get refusalOpenStock => 'Aprire il magazzino';
 
   @override

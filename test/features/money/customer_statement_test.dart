@@ -5,9 +5,22 @@
 // still due counts a credit note negative, the balance is still due −
 // unapplied, and nothing is added across currencies.
 import 'package:deskilo/features/money/domain/customer_statement.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('reads that the credit notes of an invoice cover what is left of it', () {
+    final line = StatementLine.fromJson(JsonReader(const {
+      'invoice_id': 'a',
+      'number': 'N-1',
+      'total_cents': 373680,
+      'still_due_cents': 17760,
+      'state': 'partly_paid',
+      'credited': true,
+    }, context: 'statement line'));
+    expect((line.stillDueCents, line.credited), (17760, true));
+  });
+
   test('reads the server answer: lines, parts, waiting parts and credits', () {
     final s = CustomerStatement.fromJson({
       'member_id': 'm',
@@ -55,6 +68,7 @@ void main() {
     expect(eur.balanceCents, 6500);
     final line = eur.lines.single;
     expect(line.state, StatementLineState.awaitingApproval);
+    expect(line.credited, isFalse, reason: 'a server that does not say it');
     expect(line.dueOn, isNull);
     expect(line.allocations.single.awaitingApproval, isTrue);
     expect(eur.credits.single.leftCents, 1000);

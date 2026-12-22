@@ -61103,6 +61103,12 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
+  String get refusalNothingToRefund;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
