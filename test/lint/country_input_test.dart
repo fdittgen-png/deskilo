@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A person gives a country in one way only: the country lookup
-// (`CountryField`), over the operating list for the business and its sites
-// and the postal list for parties and addresses. The telephone prefix is the
+// (`CountryField`), over the operating list for the business and its sites,
+// the postal list for parties and addresses, and the installed filings for a
+// VAT filing profile. The telephone prefix is the
 // one exception, with its own field. Two rules hold that shape for every file
 // under lib/:
 //
@@ -11,7 +12,9 @@
 //    `CountryCatalog.countries`, `CountryCatalog.addressCodes` or
 //    `PostalGeography.countries` is a second country input that drifts from
 //    the first (its own order, its own names, its own handling of a stored
-//    value the list does not hold).
+//    value the list does not hold). A screen that lists the countries of
+//    the installed VAT filings (`installedVatFilings`) is the same second
+//    input, reading no catalogue at all.
 // 2. A text controller whose name says it holds a country is handed to
 //    `CountryField` (as its `controller`) or to `PhoneField` (as its
 //    `country`): a controller that reaches any other widget is a free-text
@@ -48,6 +51,20 @@ final _optionsFromCatalogue = RegExp(
   r'|(?:CountryCatalog|PostalGeography)\s*\.\s*countries\s*\.\s*(?:map|where|expand|toList|followedBy)\s*\('
   r'|CountryCatalog\s*\.\s*addressCodes\s*\(',
 );
+
+/// A list built from the installed VAT filings: a loop over them or a call
+/// that maps, filters or expands them. Counted in presentation files only,
+/// where a list is an input; the application layer reads the filings to
+/// resolve, write and measure, which builds no option. Reading one entry
+/// (`first`) builds nothing and is not counted.
+final _optionsFromFilings = RegExp(
+  r'for\s*\(\s*(?:final|var)\s+\w+\s+in\s+installedVatFilings\b'
+  r'|installedVatFilings\s*\.\s*(?:map|where|expand|toList|followedBy)\s*\(',
+);
+
+/// Whether [path] holds widgets: the files where a list of countries is an
+/// input.
+bool _isPresentation(String path) => path.contains('/presentation/');
 
 /// A text controller declared under a name that holds a country: a field or
 /// a local (`_country = TextEditingController(`, `TextEditingController
@@ -170,6 +187,24 @@ void main() {
     );
   });
 
+  test('no screen builds country options from the installed VAT filings '
+      '(ceiling 0)', () {
+    final found = [
+      for (final s in sources)
+        if (_isPresentation(s.path))
+          for (final m in _optionsFromFilings.allMatches(s.code))
+            '${s.path}:${'\n'.allMatches(s.code.substring(0, m.start)).length + 1}: '
+                '${m.group(0)!.replaceAll(RegExp(r'\s+'), ' ')}',
+    ];
+    expect(
+      found,
+      isEmpty,
+      reason:
+          'the country of a VAT filing is chosen in CountryField with '
+          'CountryList.filing:\n${found.join('\n')}',
+    );
+  });
+
   test('every country text controller is handed to CountryField or the '
       "phone field's country (ceiling 0)", () {
     final found = [
@@ -207,6 +242,32 @@ void main() {
     expect(_optionsFromCatalogue.hasMatch(picker), isTrue);
     expect(
       _optionsFromCatalogue.hasMatch('CountryCatalog.countries.first'),
+      isFalse,
+    );
+    const filingPicker =
+        'items: [for (final f in installedVatFilings) '
+        '(f.descriptor.country, f.descriptor.country)]';
+    expect(_optionsFromFilings.hasMatch(filingPicker), isTrue);
+    expect(
+      _optionsFromFilings.hasMatch(
+        'installedVatFilings.map((f) => f.descriptor.country)',
+      ),
+      isTrue,
+    );
+    expect(
+      _optionsFromFilings.hasMatch('installedVatFilings.first.descriptor'),
+      isFalse,
+    );
+    expect(
+      _isPresentation(
+        'lib/features/money/presentation/screens/vat_filing_profiles_screen.dart',
+      ),
+      isTrue,
+    );
+    expect(
+      _isPresentation(
+        'lib/features/money/application/jurisdiction/installed_coverage.dart',
+      ),
       isFalse,
     );
     const bag =

@@ -87,7 +87,7 @@ Where the country needs its own file or document, write it as a contribution:
 
 | capability | contribution | composition list | contract version |
 |---|---|---|---|
-| VAT filing | `VatFilingContribution` | `lib/features/money/application/jurisdiction/installed_vat_filings.dart` | `jurisdictionContractVersion` |
+| VAT filing | `VatFilingContribution` | `lib/core/jurisdiction/installed_vat_filings.dart` | `jurisdictionContractVersion` |
 | invoice profile | `InvoiceProfileContribution` | `lib/features/money/application/jurisdiction/installed_invoice_profiles.dart` | `invoiceProfileContractVersion` |
 | invoice mentions, legal forms | `InvoiceMentionsContribution` | `lib/core/jurisdiction/installed_invoice_mentions.dart` | `invoiceMentionsContractVersion` |
 | archive | `ArchiveContribution` | `lib/core/jurisdiction/installed_archives.dart` | `archiveContractVersion` |
