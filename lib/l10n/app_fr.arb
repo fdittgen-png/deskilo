@@ -17763,6 +17763,10 @@
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
   "orderFieldRequestedOn": "Souhaitée pour le",
+  "orderFieldShipsOn": "Expédition le",
+  "@orderFieldShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship, as a field label and a column of the orders list"
+  },
   "orderFromQuote": "Issue du devis {reference}",
   "@orderFromQuote": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
@@ -17799,6 +17803,14 @@
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
   },
+  "orderLateLine": "En retard : des marchandises restent à livrer après leur date",
+  "@orderLateLine": {
+    "description": "#5077 sales orders: an order with goods left to deliver past their day (the ship day promised, else the day wanted)"
+  },
+  "orderLineDateSetByOrder": "Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne",
+  "@orderLineDateSetByOrder": {
+    "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
+  },
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
@@ -17823,6 +17835,49 @@
   "orderReturnsField": "Commande retournée",
   "orderReturnsLine": "Retour de {reference}",
   "orderReturnsNone": "Ce client n'a aucune commande confirmée dont reprendre des marchandises.",
+  "orderShipDayLine": "{line} : expédition le",
+  "@orderShipDayLine": {
+    "description": "#5077 sales orders: the field of one line's ship day, named by the line's description",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipDayWholeOrder": "Expédition le (toute la commande)",
+  "@orderShipDayWholeOrder": {
+    "description": "#5077 sales orders: the field of the ship day of the whole order; while it is set every line takes it"
+  },
+  "orderShipDaysNone": "Aucune date d'expédition promise pour l'instant",
+  "@orderShipDaysNone": {
+    "description": "#5077 sales orders: no ship day was promised yet for the order or any of its lines"
+  },
+  "orderShipDaysSet": "Fixer les dates d'expédition",
+  "@orderShipDaysSet": {
+    "description": "#5077 sales orders: the button that opens the ship days, and the sheet's save button"
+  },
+  "orderShipDaysTitle": "Dates d'expédition",
+  "@orderShipDaysTitle": {
+    "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
+  },
+  "orderShipsAfterWanted": "Expédition le {date}, après la date souhaitée",
+  "@orderShipsAfterWanted": {
+    "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipsOn": "Expédition le {date}",
+  "@orderShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship an order or one of its lines",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
@@ -17845,6 +17900,10 @@
   "orderWantedBy": "Souhaitée pour le {date}",
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
   "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
+  "ordersLate": "En retard",
+  "@ordersLate": {
+    "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
+  },
   "ordersNew": "Nouvelle commande",
   "ordersTitle": "Commandes clients",
   "ordersToDeliver": "À livrer",
@@ -21094,6 +21153,7 @@
   "refusalSessionRequestMessageLong": "{max, plural, one{Le message peut contenir au plus {max} caractère.} other{Le message peut contenir au plus {max} caractères.}}",
   "refusalSessionRequestNeeded": "Ce cours se rejoint sur demande — envoyez une demande",
   "refusalSessionRequestOwn": "Personne ne décide de sa propre demande : une autre personne de l’équipe en décide.",
+  "refusalSessionRequestReasonLong": "{max, plural, one{Le motif peut contenir au plus {max} caractère.} other{Le motif peut contenir au plus {max} caractères.}}",
   "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
@@ -24156,6 +24216,9 @@
   "sessionHoursUntilEndOfDay": "Jusqu'à la fin de la journée",
   "sessionHoursWeekday": "Jour",
   "sessionHoursWeekly": "Horaires de la semaine",
+  "sessionJoinModeFollows": "Comme le prévoit sa prestation ({mode})",
+  "sessionJoinModeSaved": "Manière de participer : {mode}",
+  "sessionJoinModeSession": "Manière de participer à cette séance",
   "sessionNameRequired": "Donnez-lui un nom.",
   "sessionNoteEdit": "Modifier la note",
   "sessionNoteField": "Contenu de la note",
@@ -24264,6 +24327,30 @@
   "sessionProductsEmpty": "Pas encore de carte ni d’abonnement.",
   "sessionProductsSubtitle": "Ce que l’entreprise vend pour payer ses séances. Une modification vaut pour la prochaine vente ; ce qu’une personne détient déjà garde les conditions de sa vente.",
   "sessionProductsTitle": "Cartes et abonnements",
+  "sessionRequestAccept": "Accepter",
+  "sessionRequestAcceptedBooked": "{person} est inscrit·e",
+  "sessionRequestAcceptedWaiting": "{person} est sur la liste d’attente",
+  "sessionRequestAsk": "Demander à participer",
+  "sessionRequestDecline": "Refuser",
+  "sessionRequestDeclineReasonHelp": "La personne le lit avec la réponse.",
+  "sessionRequestDeclineSubmit": "Refuser la demande",
+  "sessionRequestDeclineTitle": "Refuser la demande de {person}",
+  "sessionRequestDeclinedDone": "La demande de {person} a été refusée",
+  "sessionRequestKeep": "La garder",
+  "sessionRequestLapses": "Expire le {when} sans réponse",
+  "sessionRequestMessage": "Message (facultatif)",
+  "sessionRequestMessageHelp": "{max, plural, one{{max} caractère au plus, lu par la personne qui décide.} other{{max} caractères au plus, lus par la personne qui décide.}}",
+  "sessionRequestOnRequest": "Sur demande",
+  "sessionRequestSend": "Envoyer la demande",
+  "sessionRequestSent": "Votre demande a été envoyée : le studio y répondra",
+  "sessionRequestSheetBody": "Le studio accepte ou refuse votre demande. Tant qu’elle attend, elle ne réserve aucune place : votre place n’est réservée qu’une fois la demande acceptée.",
+  "sessionRequestSheetTitle": "Demander à participer à {service}",
+  "sessionRequestWaiting": "En attente du studio",
+  "sessionRequestWithdraw": "Retirer",
+  "sessionRequestWithdrawBody": "{target} : le studio ne verra plus votre demande.",
+  "sessionRequestWithdrawTitle": "Retirer votre demande ?",
+  "sessionRequestWithdrawn": "Votre demande a été retirée",
+  "sessionRequestsTitle": "Demandes de participation",
   "sessionResourceChanged": "Quelqu’un d’autre l’a modifié entre-temps ; rien n’a été enregistré. Fermez-le et rouvrez-le pour voir ce qu’il contient maintenant.",
   "sessionRestore": "Rétablir",
   "sessionRetire": "Retirer",

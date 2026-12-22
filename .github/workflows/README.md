@@ -145,11 +145,12 @@ cancel only a superseded pull request; caches hold dependencies keyed on
 a lockfile. `test/lint/workflow_source_identity_test.dart` reads the YAML
 and holds that shape (#1446 C4, `docs/ci/CI_BASELINE.md`).
 
-The database work runs as two parallel jobs, each with a stack of its own:
-`quality · database` (the replay, pgTAP, policies, contract, races, payments,
-restore drill, MCP) and `quality · database lifecycle` (install/resume/upgrade,
-the populated upgrade, the physical topology). One classifier verdict stands
-both down; `quality · report` needs both and is red unless both succeeded.
+The database work runs as three parallel jobs, each with a stack of its own:
+`quality · database` (the replay, pgTAP, policies, contract, payments, restore
+drill, MCP), `quality · database races` (every script that needs two real
+sessions) and `quality · database lifecycle` (install/resume/upgrade, the
+populated upgrade, the physical topology). One classifier verdict stands them
+all down; `quality · report` needs all three and is red unless each succeeded.
 Each job starts its local Supabase stack **once**, through
 `.github/actions/local-stack` — the migration replay from empty (images from GHCR as the job, #3144), with the
 database address as its output — and every discipline after it attaches

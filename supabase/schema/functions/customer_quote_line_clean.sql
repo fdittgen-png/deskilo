@@ -54,6 +54,10 @@ begin
   elsif (p_line ->> 'service_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_service := (p_line ->> 'service_id')::uuid;
   else v_missing := v_missing || (v_pre || 'service'); end if;
   if v_service is not null and v_supply = 'goods' then v_missing := v_missing || (v_pre || 'service'); end if;
+  -- the day the line is wanted by, a calendar day; the document's save judges it against the document's date
+  if coalesce(btrim(p_line ->> 'requested_on'), '') <> '' and public.document_day(p_line ->> 'requested_on') is null then
+    v_missing := v_missing || (v_pre || 'requested_on');
+  end if;
   if cardinality(v_missing) > 0 then
     return jsonb_build_object('line', null, 'missing', to_jsonb(v_missing));
   end if;
@@ -68,6 +72,7 @@ begin
     'item_id', case when v_supply = 'goods' then p_line ->> 'item_id' end,
     'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end,
     -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it
-    'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''))));
+    'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''),
+    'requested_on', public.document_day(p_line ->> 'requested_on'))));
 end
 $function$

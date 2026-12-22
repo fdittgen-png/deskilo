@@ -13,7 +13,7 @@ import 'demo_business_shell.dart';
 import 'demo_session_seed.dart' show demoStudioDaliaMemberId;
 
 /// The business as its owner set it up: British, in pounds, on London's clock, configured through its kind (#3641: the
-/// studio's profile, its sessions and passes), with its appointments on.
+/// studio's profile, its sessions and passes), with its appointments and its classes on request on.
 DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   id: demoStudioSpaceId,
   name: 'Studio Brighton',
@@ -29,7 +29,11 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
     'symbol_color': '#7C3AED',
   },
   registered: null,
-), {...demoKindProfile('studio'), 'sessionAppointments': true}); // #5348: the desk's appointments, handed over
+), {
+  ...demoKindProfile('studio'),
+  'sessionAppointments': true, // #5348: the desk's appointments, handed over
+  'sessionRequests': true, // Advanced inversions is joined on request
+});
 
 /// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer. #4352: Dalia, who
 /// teaches here, is a member too, the employee her engagement names.

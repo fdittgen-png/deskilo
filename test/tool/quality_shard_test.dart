@@ -113,6 +113,13 @@ void main() {
       expect(shardOf('test/ux/a_test.dart'), gate2Shard);
       expect(shardOf('test/ux/sub/b_test.dart'), gate2Shard);
       expect(shardOf('test/ux_extra/a_test.dart'), gateShard);
+      // The desk page guards run beside the lighter shards, by path prefix; a
+      // new one follows its prefix and every other walk stays in UX.
+      expect(shardOf('test/ux/desk_guard_money_pages_test.dart'), moneyShard);
+      expect(shardOf('test/ux/desk_guard_money_pages_99_test.dart'), moneyShard);
+      expect(shardOf('test/ux/desk_guard_rest_pages_7_test.dart'), reservationsShard);
+      expect(shardOf('test/ux/desk_guard_settings_pages_test.dart'), reservationsShard);
+      expect(shardOf('test/ux/desk_guard_more_pages_2_test.dart'), gate2Shard);
       // #3166 — money is split by the first character under it.
       expect(shardOf('test/features/money/a_test.dart'), moneyShard);
       expect(shardOf('test/features/money/domain/a_test.dart'), moneyShard);

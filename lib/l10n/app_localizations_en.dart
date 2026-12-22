@@ -31630,6 +31630,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderFieldRequestedOn => 'Wanted by';
 
   @override
+  String get orderFieldShipsOn => 'Ships on';
+
+  @override
   String orderFromQuote(String reference) {
     return 'From quote $reference';
   }
@@ -31661,6 +31664,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.';
+
+  @override
+  String get orderLateLine => 'Late: goods are left to deliver past their day';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Set by the order\'s day: clear that day to give each line its own';
 
   @override
   String get orderNoCustomers =>
@@ -31758,6 +31768,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer has no confirmed order to take goods back from.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: ships on';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Ships on (the whole order)';
+
+  @override
+  String get orderShipDaysNone => 'No ship day promised yet';
+
+  @override
+  String get orderShipDaysSet => 'Set ship days';
+
+  @override
+  String get orderShipDaysTitle => 'Ship days';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Ships on $date, after the day wanted';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Ships on $date';
+  }
+
+  @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
 
@@ -31831,6 +31868,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ordersIntro =>
       'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.';
+
+  @override
+  String get ordersLate => 'Late';
 
   @override
   String get ordersNew => 'New order';
@@ -38163,6 +38203,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nobody decides their own request: another person of the team decides it.';
 
   @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The reason may hold at most $max characters.',
+      one: 'The reason may hold at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionRequestReused =>
       'This request was already sent for something else. Start again.';
 
@@ -42234,6 +42285,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHoursWeekly => 'Weekly hours';
 
   @override
+  String sessionJoinModeFollows(String mode) {
+    return 'As its service sets it ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Way to join: $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Way to join this class';
+
+  @override
   String get sessionNameRequired => 'Give it a name.';
 
   @override
@@ -42686,6 +42750,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Passes and memberships';
+
+  @override
+  String get sessionRequestAccept => 'Accept';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person is booked';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person is on the waiting list';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Ask to join';
+
+  @override
+  String get sessionRequestDecline => 'Decline';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'The person reads it with the answer.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Decline the request';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Decline $person’s request';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return '$person’s request was declined';
+  }
+
+  @override
+  String get sessionRequestKeep => 'Keep it';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Lapses $when unless answered';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Message (optional)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'At most $max characters, read by whoever decides.',
+      one: 'At most $max character, read by whoever decides.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Joined on request';
+
+  @override
+  String get sessionRequestSend => 'Send the request';
+
+  @override
+  String get sessionRequestSent =>
+      'Your request was sent: the studio will answer it';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Ask to join $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'Waiting for the studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Withdraw';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target: the studio will no longer see your request.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Withdraw your request?';
+
+  @override
+  String get sessionRequestWithdrawn => 'Your request was withdrawn';
+
+  @override
+  String get sessionRequestsTitle => 'Requests to join';
 
   @override
   String get sessionResourceChanged =>

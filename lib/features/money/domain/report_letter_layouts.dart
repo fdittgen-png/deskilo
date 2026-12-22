@@ -51,6 +51,7 @@ class LetterStrings {
     this.order = 'Order confirmation',
     this.orderedOn = 'Ordered on',
     this.wantedBy = 'Wanted by',
+    this.shipsOn = 'Ships on',
     this.fromQuote = 'Quote',
     this.deliveryNote = 'Delivery note',
     this.deliveredOn = 'Delivered on',
@@ -71,7 +72,7 @@ class LetterStrings {
       balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
       purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
       // #4623 — the order confirmation
-      order, orderedOn, wantedBy, fromQuote,
+      order, orderedOn, wantedBy, shipsOn, fromQuote,
       // #4892 — what an invoice still owes once something was paid or credited
       invoiceTotal, paidSoFar, credited, remaining,
       // the status report's net figure, never a balance due
@@ -410,13 +411,14 @@ $_quotePaymentClauses
     <text>${_esc(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
 
-/// #4623 — the body of an order confirmation: its reference, the day it was taken and the day it is wanted by, the
+/// #4623 — the body of an order confirmation: its reference, the day it was taken, the day it is wanted by and the day
+/// it ships, the
 /// customer's own reference and the quote it came from, the lines, the net, the VAT per rate, the total, the notes, the
 /// payment clauses of the terms it names and the regards.
 String _orderBody(LetterStrings s, String title, String linesTable) =>
     '''
     <text style="heading">$title {{ number }}</text>
-    <text style="small">${_esc(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${_esc(s.wantedBy)} {{ wanted }}{% endif %}</text>
+    <text style="small">${_esc(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${_esc(s.wantedBy)} {{ wanted }}{% endif %}{% if shipped != "" %} · ${_esc(s.shipsOn)} {{ shipped }}{% endif %}</text>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if origin_quote != "" %}<text style="small">${_esc(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
     <spacer size="4mm"/>

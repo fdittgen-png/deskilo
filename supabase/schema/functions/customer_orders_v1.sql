@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.customer_orders_v1(p_workspace_id uuid, p_status text DEFAULT NULL::text, p_counts boolean DEFAULT false, p_type text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.customer_orders_v1(p_workspace_id uuid, p_status text DEFAULT NULL::text, p_counts boolean DEFAULT false, p_type text DEFAULT NULL::text, p_late boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -21,7 +21,9 @@ begin
   v_orders := coalesce((select jsonb_agg(public.customer_order_json(o) order by o.created_datetime desc, o.id)
                           from public.customer_orders o
                          where o.workspace_id = p_workspace_id and (p_status is null or o.status = p_status)
-                           and (p_type is null or o.order_type = p_type)),
+                           and (p_type is null or o.order_type = p_type)
+                           -- goods left to deliver past their day
+                           and (p_late is not true or public.customer_order_late(o))),
                        '[]'::jsonb);
   if p_counts is not true then
     return v_orders;

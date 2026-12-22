@@ -5024,6 +5024,30 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 - Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
 - Un corso si prenota intero: tutte le sue sessioni, o nessuna.
 
+<!-- anchor: user.sessions.requests -->
+### Chiedere di partecipare a una lezione
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o rifiuta.
+
+**Passaggi**
+
+1. Apra **Lezioni**. Una lezione su richiesta mostra **Su richiesta** sotto i suoi posti, e il suo pulsante è **Chiedi di partecipare**.
+2. Tocchi **Chiedi di partecipare**, scriva un **Messaggio (facoltativo)** per chi decide e tocchi **Invia la richiesta**.
+3. La lezione mostra ora **In attesa dello studio**. Per ritirare la richiesta, tocchi **Ritira** e confermi con **Ritira**; **Tenerla** non cambia nulla.
+
+**Da sapere**
+
+- Una richiesta in attesa non tiene alcun posto. Accettata, il suo posto è prenotato verificando di nuovo le regole della lezione e ciò che la paga, e lei ne è informato. Se la lezione è piena in quel momento, l’accettazione è rifiutata e la richiesta continua ad attendere, oppure lei passa in lista d’attesa, come imposta l’attività (**Corsi: accettare una richiesta quando è pieno**).
+- Le richieste si chiudono 24 ore prima dell’inizio, salvo diversa impostazione (**Corsi: chiusura delle richieste prima dell’inizio**); una richiesta ancora in attesa scade allora.
+- Il messaggio contiene al massimo 280 caratteri, salvo diversa impostazione (**Corsi: lunghezza del messaggio di una richiesta**); con 0 non è offerto alcun messaggio.
+- Una richiesta non accettata lo indica sulla lezione, con il motivo se è stato dato; può chiedere di nuovo.
+- Un corso si chiede una volta, per tutte le sue sessioni.
+- Se la risposta non arriva, invii di nuovo: la richiesta non è mai inviata due volte.
+
+**Vedi anche:** [Lezioni](#lezioni)
+
 <!-- anchor: user.sessions.held -->
 ### I miei carnet e abbonamenti
 
@@ -5146,6 +5170,31 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
+
+<!-- anchor: user.sessions.requests.decide -->
+### Richieste di partecipazione
+
+**Destinatari:** Amministratore · Proprietario
+
+Accetti o rifiuti le richieste di partecipare a una lezione che attendono una decisione, e imposti come si partecipa a una sessione.
+
+**Passaggi**
+
+1. Apra **Elenco presenze**. Finché ci sono richieste in attesa, **Richieste di partecipazione** compare sopra il giorno: ciascuna nomina la persona, la lezione e il suo orario, il suo messaggio e quando scade. Le richieste di una sessione compaiono anche sopra le sue persone.
+2. Tocchi **Accetta**: la persona è prenotata.
+3. Oppure tocchi **Rifiuta**, scriva un **Motivo (facoltativo)** che la persona leggerà e tocchi **Rifiuta la richiesta**.
+4. Per impostare come si partecipa a una sessione, apra le sue persone e scelga **Modo di partecipare a questa sessione**: **Come lo imposta il suo servizio**, **Prenotare un posto** o **Su richiesta**. La scelta è salvata subito.
+
+**Da sapere**
+
+- Decide chi prenota per chiunque. Il professionista della sessione decide anche le proprie sessioni quando **Corsi: chi decide una richiesta** è **Lo staff, e il professionista per le proprie sessioni**. Nessuno decide la propria richiesta.
+- Accettare prenota il posto verificando di nuovo le regole della lezione e ciò che la paga. Una lezione piena rifiuta l’accettazione e la richiesta continua ad attendere, a meno che **Corsi: accettare una richiesta quando è pieno** metta la persona in lista d’attesa.
+- Un motivo contiene al massimo 500 caratteri; uno più lungo è segnalato sotto il campo.
+- Quando due persone accettano insieme l’ultimo posto, un’accettazione passa e all’altra è detto che la lezione è piena.
+- Una richiesta senza risposta scade quando le richieste si chiudono prima dell’inizio. La persona è informata di ogni decisione.
+- Il modo di partecipare di un servizio si imposta sul servizio (**Modo di partecipare**), quello dell’attività in **Corsi: modo di partecipare**. Solo chi gestisce i servizi imposta quello di una sessione.
+
+**Vedi anche:** [Elenco presenze](#elenco-presenze)
 
 <!-- anchor: user.sessions.book-for-client -->
 ### Prenotare per un cliente

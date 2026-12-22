@@ -44,7 +44,7 @@ Widget _dialog(String title) => AlertDialog(
 );
 
 void main() {
-  testWidgets('a double tap opens the dialog once, and both taps hear its answer', (tester) async {
+  testWidgets('a double tap opens the dialog once, and the first tap alone hears its answer', (tester) async {
     final answers = <Future<String?>>[];
     await tester.pumpWidget(
       _page((context) => answers.add(showAppDialog<String>(context: context, builder: (_) => _dialog('room')))),
@@ -56,10 +56,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(answers, hasLength(2));
-    expect(identical(answers[0], answers[1]), isTrue);
     await tester.tap(find.byKey(const ValueKey('room-close')));
     await tester.pumpAndSettle();
-    expect(await answers[1], 'closed');
+    expect(await answers[0], 'closed');
+    // the second tap hears null: a caller that writes after a yes would otherwise write twice for one yes
+    expect(await answers[1], isNull);
   });
 
   testWidgets('a double click of a mouse on the web opens the dialog once', (tester) async {
@@ -159,6 +160,58 @@ void main() {
       await openModal<void>(context, () async => ran = true, id: 'x');
     });
     expect(ran, isTrue);
+  });
+
+  testWidgets('an opener that asks for itself before its first await opens once', (tester) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    var opened = 0;
+    String? inner = 'unset';
+    Future<String?> open() async {
+      opened++;
+      // guarded, so a gate that records too late fails the count instead of recursing for ever
+      if (opened < 3) inner = await openModal<String>(context, open, id: 'self');
+      return 'answer';
+    }
+
+    expect(await openModal<String>(context, open, id: 'self'), 'answer');
+    expect(opened, 1);
+    expect(inner, isNull);
+  });
+
+  testWidgets('an opener that throws before it returns frees its identity', (tester) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    expect(() => openModal<void>(context, () => throw StateError('no room'), id: 'y'), throwsStateError);
+    expect(await openModal<bool>(context, () async => true, id: 'y'), isTrue);
+  });
+
+  testWidgets('a repeat hears null when the modal closes, a failure included', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.text('Open'));
+    for (final fails in [false, true]) {
+      final modal = Completer<String?>();
+      Future<String?> ask() => openModal<String>(context, () => modal.future, id: 'z');
+      final first = ask();
+      var heard = false;
+      final second = ask().then((answer) {
+        heard = true;
+        return answer;
+      });
+      await tester.pump();
+      expect(heard, isFalse);
+      if (fails) {
+        final failure = expectLater(first, throwsStateError);
+        modal.completeError(StateError('no room'));
+        await failure;
+      } else {
+        modal.complete('yes');
+        expect(await first, 'yes');
+      }
+      expect(await second, isNull);
+    }
   });
 
   testWidgets('an opener that reads before it shows, tapped twice, shows one sheet (a class room)', (tester) async {

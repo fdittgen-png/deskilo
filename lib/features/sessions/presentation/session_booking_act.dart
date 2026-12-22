@@ -9,6 +9,9 @@
 //
 // #4951 -- each act names its class to a screen reader (the class, its day and time, its room and teacher) while the
 // button keeps its short word, and keyboard focus comes back to the class's act once its answer is shown.
+//
+// A class joined on request is asked for instead of booked; while the request waits the class says so and offers to
+// withdraw it (session_join_request_acts.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,8 +27,10 @@ import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_join_requests.dart';
 import '../providers/session_booking_providers.dart';
 import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
+import 'session_join_request_acts.dart';
 
 /// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
 String sessionSpokenName(AppFormat format, BookableSession session, String? teacher) => [
@@ -41,8 +46,9 @@ String sessionPlacesText(AppLocalizations l10n, BookableSession session) => sess
     ? l10n.sessionBookingPlacesLeft(session.placesLeft)
     : l10n.sessionBookingFull(session.waiting);
 
-/// Where the class stands for the person who holds [mine]: in, waiting, a place held; null when they hold nothing.
-String? sessionMineText(BuildContext context, BookableSession session, MySessionBooking? mine) {
+/// Where the class stands for the person who holds [mine]: in, waiting, a place held; without a place, where their
+/// latest [request] stands; null when there is nothing to say.
+String? sessionMineText(BuildContext context, BookableSession session, MySessionBooking? mine, {JoinRequest? request}) {
   final l10n = context.l10n;
   return switch (mine?.state) {
     SessionBookingState.booked || SessionBookingState.held => l10n.sessionBookingYouAreIn,
@@ -50,7 +56,7 @@ String? sessionMineText(BuildContext context, BookableSession session, MySession
     SessionBookingState.offered => l10n.sessionBookingHeldForYou(
       businessClockFormatOf(context).time(mine?.offeredUntil ?? session.startsAt),
     ),
-    _ => null,
+    _ => joinRequestText(l10n, request),
   };
 }
 
@@ -60,13 +66,21 @@ enum SessionActKind {
   joinList,
   takePlace,
   cancel,
-  leaveList;
+  leaveList,
 
-  /// The act of [session] for the person who holds [mine] in it.
-  static SessionActKind of(BookableSession session, MySessionBooking? mine) => switch (mine?.state) {
+  /// A class joined on request: a request is sent; while it waits, it is withdrawn.
+  ask,
+  withdraw;
+
+  /// The act of [session] for the person who holds [mine] in it: where the class is joined on request ([onRequest]) and
+  /// they hold no place, the request they may send or the waiting [request] they may withdraw.
+  static SessionActKind of(BookableSession session, MySessionBooking? mine,
+      {bool onRequest = false, JoinRequest? request}) => switch (mine?.state) {
     SessionBookingState.booked || SessionBookingState.held => cancel,
     SessionBookingState.waiting => leaveList,
     SessionBookingState.offered => takePlace,
+    _ when request?.waits ?? false => withdraw,
+    _ when onRequest => ask,
     _ => session.placesLeft > 0 ? book : joinList,
   };
 
@@ -77,10 +91,13 @@ enum SessionActKind {
     takePlace => l10n.sessionBookingTakePlace,
     cancel => l10n.sessionBookingCancel,
     leaveList => l10n.sessionBookingLeaveList,
+    ask => l10n.sessionRequestAsk,
+    withdraw => l10n.sessionRequestWithdraw,
   };
 
-  /// Whether the act gives up what the person holds (a place, a turn on the list): asked first, said as destructive.
-  bool get givesUp => this == cancel || this == leaveList;
+  /// Whether the act gives up what the person holds (a place, a turn on the list, a request): asked first, said as
+  /// destructive.
+  bool get givesUp => this == cancel || this == leaveList || this == withdraw;
 
   /// The act's id in its row's menu, as in its button's key `session-<id>-<session id>` (book and joinList share `book`,
   /// cancel and leaveList `cancel`).
@@ -88,6 +105,8 @@ enum SessionActKind {
     book || joinList => 'book',
     takePlace => 'take',
     cancel || leaveList => 'cancel',
+    ask => 'ask',
+    withdraw => 'withdraw',
   };
 }
 
@@ -101,9 +120,14 @@ class SessionActs {
   final String workspaceId;
   final String memberId;
 
-  /// Runs the act [kind] on [session], which the person holds as [mine]; [spoken] names the class in a question.
-  Future<void> run(SessionActKind kind, BookableSession session, MySessionBooking? mine, String spoken) => switch (kind) {
+  /// Runs the act [kind] on [session], which the person holds as [mine] (or asked for as [request]); [spoken] names the
+  /// class in a question.
+  Future<void> run(SessionActKind kind, BookableSession session, MySessionBooking? mine, String spoken,
+      {JoinRequest? request}) => switch (kind) {
     SessionActKind.cancel || SessionActKind.leaveList => _cancel(mine!, spoken),
+    SessionActKind.ask => JoinRequestActs.ask(context, workspaceId: workspaceId, memberId: memberId, session: session),
+    SessionActKind.withdraw => JoinRequestActs.withdraw(context, ref, workspaceId: workspaceId, memberId: memberId,
+        request: request!, spoken: spoken),
     _ => _run(() => ref.read(sessionBookingCommandsProvider).book(workspaceId, sessionId: session.id, memberId: memberId)),
   };
 
@@ -181,10 +205,18 @@ class SessionBookingAct extends ConsumerStatefulWidget {
     required this.workspaceId,
     required this.memberId,
     this.teacher,
+    this.onRequest = false,
+    this.request,
   });
 
   final BookableSession session;
   final MySessionBooking? mine;
+
+  /// The class is joined on request: it is asked for, never booked.
+  final bool onRequest;
+
+  /// The person's latest request for the class, if any.
+  final JoinRequest? request;
   final String workspaceId;
   final String memberId;
 
@@ -209,7 +241,7 @@ class _SessionBookingActState extends ConsumerState<SessionBookingAct> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final session = widget.session;
-    final kind = SessionActKind.of(session, widget.mine);
+    final kind = SessionActKind.of(session, widget.mine, onRequest: widget.onRequest, request: widget.request);
     final spoken = sessionSpokenName(businessClockFormatOf(context), session, widget.teacher);
     final word = kind.word(l10n);
     // the short word on the button, the class it acts on for a screen reader
@@ -224,10 +256,12 @@ class _SessionBookingActState extends ConsumerState<SessionBookingAct> {
       SessionActKind.book || SessionActKind.joinList => ValueKey('session-book-${session.id}'),
       SessionActKind.takePlace => ValueKey('session-take-${session.id}'),
       SessionActKind.cancel || SessionActKind.leaveList => ValueKey('session-cancel-${session.id}'),
+      SessionActKind.ask => ValueKey('session-ask-${session.id}'),
+      SessionActKind.withdraw => ValueKey('session-withdraw-${session.id}'),
     };
     void onPressed() => _act(kind, spoken);
     final button = switch (kind) {
-      SessionActKind.cancel || SessionActKind.leaveList =>
+      SessionActKind.cancel || SessionActKind.leaveList || SessionActKind.withdraw =>
         TextButton(key: key, focusNode: _focus, onPressed: onPressed, child: label),
       SessionActKind.takePlace => FilledButton(key: key, focusNode: _focus, onPressed: onPressed, child: label),
       _ => FilledButton.tonal(key: key, focusNode: _focus, onPressed: onPressed, child: label),
@@ -254,7 +288,7 @@ class _SessionBookingActState extends ConsumerState<SessionBookingAct> {
   Future<void> _act(SessionActKind kind, String spoken) async {
     final focused = _focus.hasFocus;
     await SessionActs(context, ref, workspaceId: widget.workspaceId, memberId: widget.memberId)
-        .run(kind, widget.session, widget.mine, spoken);
+        .run(kind, widget.session, widget.mine, spoken, request: widget.request);
     // the button the class now shows is another one: the keyboard comes back to it
     if (focused && mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

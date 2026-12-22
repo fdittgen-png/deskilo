@@ -32001,6 +32001,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderFieldRequestedOn => 'Souhaitée pour le';
 
   @override
+  String get orderFieldShipsOn => 'Expédition le';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Issue du devis $reference';
   }
@@ -32032,6 +32035,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l\'avoir examinée.';
+
+  @override
+  String get orderLateLine =>
+      'En retard : des marchandises restent à livrer après leur date';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
   String get orderNoCustomers =>
@@ -32131,6 +32142,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce client n\'a aucune commande confirmée dont reprendre des marchandises.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line : expédition le';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Expédition le (toute la commande)';
+
+  @override
+  String get orderShipDaysNone =>
+      'Aucune date d\'expédition promise pour l\'instant';
+
+  @override
+  String get orderShipDaysSet => 'Fixer les dates d\'expédition';
+
+  @override
+  String get orderShipDaysTitle => 'Dates d\'expédition';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Expédition le $date, après la date souhaitée';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Expédition le $date';
+  }
+
+  @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
 
@@ -32205,6 +32244,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Ce que vos clients facturés ont commandé, entre l\'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n\'est pas une facture : rien n\'est dû avant que vous la facturiez.';
+
+  @override
+  String get ordersLate => 'En retard';
 
   @override
   String get ordersNew => 'Nouvelle commande';
@@ -38606,6 +38648,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Personne ne décide de sa propre demande : une autre personne de l’équipe en décide.';
 
   @override
+  String refusalSessionRequestReasonLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Le motif peut contenir au plus $max caractères.',
+      one: 'Le motif peut contenir au plus $max caractère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionRequestReused =>
       'Cette demande a déjà été envoyée pour autre chose. Recommencez.';
 
@@ -42733,6 +42786,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionHoursWeekly => 'Horaires de la semaine';
 
   @override
+  String sessionJoinModeFollows(String mode) {
+    return 'Comme le prévoit sa prestation ($mode)';
+  }
+
+  @override
+  String sessionJoinModeSaved(String mode) {
+    return 'Manière de participer : $mode';
+  }
+
+  @override
+  String get sessionJoinModeSession => 'Manière de participer à cette séance';
+
+  @override
   String get sessionNameRequired => 'Donnez-lui un nom.';
 
   @override
@@ -43190,6 +43256,103 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionProductsTitle => 'Cartes et abonnements';
+
+  @override
+  String get sessionRequestAccept => 'Accepter';
+
+  @override
+  String sessionRequestAcceptedBooked(String person) {
+    return '$person est inscrit·e';
+  }
+
+  @override
+  String sessionRequestAcceptedWaiting(String person) {
+    return '$person est sur la liste d’attente';
+  }
+
+  @override
+  String get sessionRequestAsk => 'Demander à participer';
+
+  @override
+  String get sessionRequestDecline => 'Refuser';
+
+  @override
+  String get sessionRequestDeclineReasonHelp =>
+      'La personne le lit avec la réponse.';
+
+  @override
+  String get sessionRequestDeclineSubmit => 'Refuser la demande';
+
+  @override
+  String sessionRequestDeclineTitle(String person) {
+    return 'Refuser la demande de $person';
+  }
+
+  @override
+  String sessionRequestDeclinedDone(String person) {
+    return 'La demande de $person a été refusée';
+  }
+
+  @override
+  String get sessionRequestKeep => 'La garder';
+
+  @override
+  String sessionRequestLapses(String when) {
+    return 'Expire le $when sans réponse';
+  }
+
+  @override
+  String get sessionRequestMessage => 'Message (facultatif)';
+
+  @override
+  String sessionRequestMessageHelp(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères au plus, lus par la personne qui décide.',
+      one: '$max caractère au plus, lu par la personne qui décide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionRequestOnRequest => 'Sur demande';
+
+  @override
+  String get sessionRequestSend => 'Envoyer la demande';
+
+  @override
+  String get sessionRequestSent =>
+      'Votre demande a été envoyée : le studio y répondra';
+
+  @override
+  String get sessionRequestSheetBody =>
+      'Le studio accepte ou refuse votre demande. Tant qu’elle attend, elle ne réserve aucune place : votre place n’est réservée qu’une fois la demande acceptée.';
+
+  @override
+  String sessionRequestSheetTitle(String service) {
+    return 'Demander à participer à $service';
+  }
+
+  @override
+  String get sessionRequestWaiting => 'En attente du studio';
+
+  @override
+  String get sessionRequestWithdraw => 'Retirer';
+
+  @override
+  String sessionRequestWithdrawBody(String target) {
+    return '$target : le studio ne verra plus votre demande.';
+  }
+
+  @override
+  String get sessionRequestWithdrawTitle => 'Retirer votre demande ?';
+
+  @override
+  String get sessionRequestWithdrawn => 'Votre demande a été retirée';
+
+  @override
+  String get sessionRequestsTitle => 'Demandes de participation';
 
   @override
   String get sessionResourceChanged =>

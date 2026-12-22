@@ -5,6 +5,8 @@
 // reference), built from the in-memory repository instead of a resolved
 // host, so the calendar providers that now read the context see the fake's
 // open days, hours and closures.
+import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/core/settings/settings_capture.dart';
@@ -12,13 +14,81 @@ import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/core/vat/tax_reference_snapshot.dart';
+import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/workspace/domain/booking_rules_repository.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/widgets.dart' show BuildContext, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
+
+/// A Supabase client for widget tests that never reaches a server: any use
+/// of it throws [TestHasNoBackend], naming the call a test made by mistake.
+///
+/// It stands where the app's process-wide client stands, so the providers
+/// built on a client (the selected workspace's client, the repositories)
+/// hold a value as they do in the app, instead of an error.
+class TestNoBackendClient implements SupabaseClient {
+  /// The one refusing client; it has no state.
+  const TestNoBackendClient();
+
+  @override
+  Object? noSuchMethod(Invocation invocation) =>
+      throw TestHasNoBackend(invocation.memberName);
+}
+
+/// What [TestNoBackendClient] throws: a widget test asked a server for
+/// something, where it should have used a fake repository.
+///
+/// An [Error], not an exception, as the uninitialised `Supabase.instance`
+/// it replaces was: a mistake in the test, which Riverpod does not retry,
+/// so a provider that reaches it fails at once instead of backing off for
+/// over a minute.
+class TestHasNoBackend extends Error {
+  /// The refusal of a call to [member].
+  TestHasNoBackend(this.member);
+
+  /// The member of the client the test called.
+  final Symbol member;
+
+  @override
+  String toString() => 'TestHasNoBackend: a widget test called $member on '
+      'the Supabase client; override the repository with a fake';
+}
+
+/// The context clients of a widget test: the personal and the workspace
+/// client are both [client], else [TestNoBackendClient], as one installation
+/// serves both in a combined deployment.
+///
+/// Why an override at all: the real provider reads `Supabase.instance`,
+/// which a test never initialises, so without it every provider that
+/// watches a client stays in error. A provider whose build throws keeps the
+/// subscriptions of its earlier builds paused (Riverpod 3.4.3 and 3.5.0), so
+/// each save of the business then left more of them behind.
+Override testContextClients({SupabaseClient? client}) =>
+    contextClientsProvider.overrideWith(
+      (ref) => ContextClients(client ?? const TestNoBackendClient()),
+    );
+
+/// A `MaterialApp.builder` that listens to the session, as the app's root
+/// does for as long as it runs.
+///
+/// Riverpod pauses a stream nobody listens to. A test that pumps one button
+/// and reads the business's settings when it is tapped has no such listener,
+/// so the session would never answer and the tap would wait for ever.
+Widget sessionListened(BuildContext context, Widget? child) => Consumer(
+  builder: (context, ref, _) {
+    ref.watch(authStateProvider);
+    return child!;
+  },
+);
 
 /// Overrides [workspaceContextProvider] with a context over [rules], on
 /// [installationId]. The tax reference is the snapshot the test runs on.
+///
+/// Like the app's context, it registers the client of its installation on
+/// the context clients before it answers, so the selected workspace's client
+/// is that client and not the refusal of an unverified installation.
 Override testWorkspaceContext(
   BookingRulesRepository rules, {
   required String installationId,
@@ -26,9 +96,13 @@ Override testWorkspaceContext(
     workspaceContextProvider.overrideWith((ref) async {
       final personalAnswer = ref.watch(personalContextProvider.future);
       final workspaceAnswer = ref.watch(currentWorkspaceProvider.future);
+      final clients = ref.watch(contextClientsProvider);
       final person = await personalAnswer;
       final workspace = await workspaceAnswer;
       if (person == null || workspace == null) return null;
+      // A combined deployment: the workspace's host is the installation the
+      // app is signed in to, so its client is the process-wide one.
+      clients.registerWorkspace(installationId, clients.legacyActive);
       return WorkspaceContext(
         identity: person.identity,
         target: WorkspaceTarget.local(
