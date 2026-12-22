@@ -33,6 +33,7 @@ scripts/hmrc_recovery_race.sh
 scripts/invoice_goods_race.sh
 scripts/invoice_twice_race.sh
 scripts/session_timetable_race.sh
+scripts/session_room_reservation_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/reimbursement_offset_race.sh

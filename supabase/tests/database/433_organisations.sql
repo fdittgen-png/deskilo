@@ -8,7 +8,7 @@
 -- leaves last; removing a house leaves its data as it was. An assistant's
 -- token is refused. Rolled back.
 begin;
-select plan(28);
+select plan(30);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -175,6 +175,13 @@ select is((select name from public.organisations where id = pg_temp.id('org')), 
 reset role;
 
 -- ── leaving (the feature still off: a house always leaves) ──
+select pg_temp.as_user('outsider');
+set local role authenticated;
+select throws_ok(format('select public.remove_business_from_organisation(%L)', pg_temp.id('w2')),
+  'DKN01', 'only an owner of this business may do this', 'someone outside takes no business out of its organisation');
+select throws_ok(format('select public.remove_business_from_organisation(%L)', gen_random_uuid()),
+  'DKN01', 'only an owner of this business may do this', 'and is told the same of any other id');
+reset role;
 select pg_temp.as_user('owner_a');
 set local role authenticated;
 select throws_ok(format('select public.remove_business_from_organisation(%L)', pg_temp.id('w1')),

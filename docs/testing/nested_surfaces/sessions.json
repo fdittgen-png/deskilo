@@ -8,8 +8,6 @@
     "lib/features/sessions/presentation/session_booking_act.dart::showAppDialog>inline": 1,
     "lib/features/sessions/presentation/session_notices_dialog.dart::showAppDialog>SessionNoticesDialog": 1,
     "lib/features/sessions/presentation/session_product_sheet.dart::showScopedFormSheet>inline": 1,
-    "lib/features/sessions/presentation/session_timetable_editor.dart::showScopedFormSheet>TimetableBookedNote": 1,
-    "lib/features/sessions/presentation/session_timetable_editor.dart::showScopedFormSheet>inline": 1,
     "lib/features/sessions/presentation/session_timetable_fields.dart::showAppTimePicker>inline": 1
   },
   "excluded": {}

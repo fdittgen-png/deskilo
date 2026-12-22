@@ -90,6 +90,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('send_workspace_application_message(uuid,text,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on, after can_discuss_workspace_application, which applies the rule'),
+  ('session_room_reservation_release(uuid,uuid,boolean)',
+   'callable by the service role only; locks the approval a reservation waits for and returns the reservation, no event'),
   ('stock_low_rows(uuid,uuid)',
    'callable by the service role only; the reorder points at or below their level, from the ledger: no event'),
   ('stock_reorder_check(uuid)',
@@ -156,7 +158,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 45, 'the list holds 45 reasoned exceptions');
+select ok((select count(*) from listed) = 46, 'the list holds 46 reasoned exceptions');
 
 select * from finish();
 rollback;

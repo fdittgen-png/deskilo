@@ -58,7 +58,8 @@ begin
                   or exists (select 1 from public.session_rooms r
                               where r.workspace_id = p_workspace_id and r.retired_at is null
                                 and (v_service.room_kind is null or lower(btrim(r.kind)) = lower(btrim(v_service.room_kind)))
-                                and not public.session_room_taken(p_workspace_id, r.id, v_occ))) then
+                                and not public.session_room_taken(p_workspace_id, r.id, v_occ, null, p.id,
+                                                                     tstzrange(w.instant, v_end, '[)')))) then
             practitioner_id := p.id;
             starts_at := w.instant;
             ends_at := v_end;

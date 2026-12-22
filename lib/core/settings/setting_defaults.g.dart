@@ -228,6 +228,8 @@ abstract final class SettingDefaults {
   static const int reportsDesignImportMaxBytes = 2097152;
   /// `retention.us_years`
   static const int retentionUsYears = 0;
+  /// `sales.max_order_discount_percent`
+  static const int salesMaxOrderDiscountPercent = 100;
   /// `security.badge_identify_per_source_limit`
   static const int securityBadgeIdentifyPerSourceLimit = 30;
   /// `security.badge_identify_per_tag_limit`
@@ -300,6 +302,24 @@ abstract final class SettingDefaults {
   static const int sessionsRequestMessageMax = 280;
   /// `sessions.request_when_full`
   static const String sessionsRequestWhenFull = 'refuse';
+  /// `sessions.room_reserve_ahead_days`
+  static const int sessionsRoomReserveAheadDays = 60;
+  /// `sessions.room_reserve_approval`
+  static const String sessionsRoomReserveApproval = 'none';
+  /// `sessions.room_reserve_cancel_hours`
+  static const int sessionsRoomReserveCancelHours = 24;
+  /// `sessions.room_reserve_from_minute`
+  static const int sessionsRoomReserveFromMinute = 480;
+  /// `sessions.room_reserve_max_minutes`
+  static const int sessionsRoomReserveMaxMinutes = 480;
+  /// `sessions.room_reserve_min_minutes`
+  static const int sessionsRoomReserveMinMinutes = 30;
+  /// `sessions.room_reserve_notice_minutes`
+  static const int sessionsRoomReserveNoticeMinutes = 120;
+  /// `sessions.room_reserve_own_work`
+  static const bool sessionsRoomReserveOwnWork = false;
+  /// `sessions.room_reserve_until_minute`
+  static const int sessionsRoomReserveUntilMinute = 1200;
   /// `sessions.self_check_in_minutes`
   static const int sessionsSelfCheckInMinutes = 15;
   /// `sessions.waiting_list`

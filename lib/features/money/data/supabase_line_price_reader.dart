@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The configured price of a quotation or an order line over the RPC of 1262. A failed read passes through untouched:
+// The configured price of a quotation or an order line over the RPC of 1266. A failed read passes through untouched:
 // the editor says it, and never takes it for a line without a configured price.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -28,6 +28,11 @@ class SupabaseLinePriceReader implements LinePriceReader {
             'p_quantity': num.tryParse(question.quantity ?? ''),
             'p_on_date': question.onDate == null ? null : isoDay(question.onDate!),
             'p_currency': question.currency,
+            // named only when there is one, so a quotation asks a server without order discounts as before
+            'p_discount_percent': ?switch (question.orderDiscount) {
+              final percent? => num.parse(percent),
+              null => null,
+            },
           },
         ),
       );
