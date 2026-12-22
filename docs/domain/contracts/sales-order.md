@@ -155,7 +155,9 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 
 How the goods of a quote and an order change hands is the header key `delivery_mode`: `as_is` (they stay where they are),
 `counter`, `pickup` or `delivered`. In `delivered` the header key `addresses` holds two copies: `invoice`, the customer's
-own address, and `delivery`, the one the goods go to. A revision without the keys says nothing of it.
+own address, and `delivery`, the one the goods go to. A revision without the keys says nothing of it. A goods line may hold
+an address of its own under the line key `delivery_address`, which wins over the order's; the readers give it beside the
+lines as `line_addresses`.
 
 | Rule | Enforcement |
 |---|---|
@@ -163,11 +165,15 @@ own address, and `delivery`, the one the goods go to. A revision without the key
 | A caller chooses an address and never writes one: the customer's own, or a saved one that is the customer's and not archived; without a choice the customer's default delivery address, else its own | `document_handover_clean` (DKQ06 `delivery_mode`, `addresses`), `document_addresses_set` (DKQ06 `delivery_address`) |
 | The addresses are copied as they stand when they are taken and stay until somebody chooses again; a copy sent back as it was read changes nothing; a draft without one takes one at its next save | `document_addresses_set` |
 | Every mode but `delivered` stores no address | `document_addresses_set` |
-| An order with goods lines in `delivered` is confirmed only with an address, while the business delivers goods | `confirm_customer_order_v1` (DKQ15) |
+| A line's address is chosen and copied as the order's is, and is kept on goods lines in `delivered` only; a line that does not name the key keeps the one it has, null takes it away | `document_address_choice_valid`, `document_line_addresses_set` (DKQ06 `line_<n>_delivery_address`) |
+| An order with goods lines in `delivered` is confirmed only with an address for each of them, its own or the order's, while the business delivers goods | `confirm_customer_order_v1` (DKQ15) |
 | Mode and addresses are frozen with the header at the confirmation; an amendment copies them, and the order of a quote takes them over as the quote holds them | `confirm_customer_order_v1`, `amend_customer_order_v1`, `create_order_from_quote_v1` |
-| The VAT follows the customer, never the place of delivery. When the goods go to another country than the customer's, the revision says `tax_place_warning`, and the page shows it | `document_tax_place_warning`, read by `customer_order_json` and `customer_quote_json` |
+| The VAT follows the customer, never the place of delivery. When goods of any line go to another country than the customer's, the revision says `tax_place_warning`, and the page shows it | `document_tax_place_warning`, read by `customer_order_json` and `customer_quote_json` |
 | The order confirmation prints mode and address of an order with goods; the invoice names the customer's own address | `orderReportData`, `standalone_invoice_buyer` |
-| The copies are part of the document, as its contact is: they leave with the business's records export and stay when the customer's saved addresses are erased | `export_tables` (the revisions), `customer_addresses_erase` |
+| One delivery goes to one address: lines to different ones are refused together. The delivery keeps the mode and the address as the revision in force confirmed them (`delivery_mode`, `ship_to`), whatever the customer's record says later; one from an invoice takes those of its order or its quote; a delivery from before has neither | `goods_delivery_destination`, called by `deliver_goods_v1` (DKJ07, the lines) |
+| The carrier's name (up to 80 characters) and the tracking code (up to 64) are said once the goods have left, by whoever may write orders; a blank takes the word away, the same said again changes nothing, and the order's history shows the newest change as `tracked` | `set_delivery_tracking_v1` (DKJ08 `carrier_name`, `tracking_code`; DKJ09), `customer_order_events` |
+| The delivery note prints the address, the carrier and the code of its delivery | `deliveryNoteReportData` |
+| The copies, on a revision, a line and a delivery, are part of the document, as its contact is: they leave with the business's records export and stay when the customer's saved addresses are erased | `export_tables` (the revisions, the deliveries), `customer_addresses_erase` |
 
 ## Partial delivery
 
@@ -186,7 +192,7 @@ list that says something wins; nothing said anywhere is allowed.
 |---|---|
 | The level that wins is named with the answer: `line`, `order`, `customer`, `group`, `workspace` or `default` | `sales_policy_effective` |
 | A stopped line leaves with all that is left of it, or not at all | `order_delivery_policy_check`, called by `deliver_goods_v1` (DKJ05 `<line>:<left>`) |
-| When the order's own value, said by itself or inherited, is stop, one delivery takes every goods line with something left, except the lines that allow parts themselves | `order_delivery_policy_check` (DKJ06, the lines missing) |
+| When the order's own value, said by itself or inherited, is stop, one delivery takes every goods line with something left, except the lines that allow parts themselves and those that go to another address, which leave whole on a delivery of their own | `order_delivery_policy_check` (DKJ06, the lines missing) |
 | The check reads what is left under the order's row lock, so two deliveries of one order take turns; the same request sent again gives the first answer | `deliver_goods_v1` |
 | The rule holds for deliveries of an order only: a quote and an invoice deliver as before | `deliver_goods_v1` |
 | A policy is on, off or not said; another key or value is refused, and an empty one is removed | `customer_order_header_clean` (DKQ06 `policies`), `customer_quote_line_clean` (`line_<n>_policies`) |
@@ -239,6 +245,8 @@ list that says something wins; nothing said anywhere is allowed.
   once through saves, amendments and confirmations, its rounding, shape and maximum, the totals and the invoice.
 - `supabase/tests/database/960_order_handover_address.sql`: the defaults, the address copied and kept, the confirmation
   refused without one, the warning with the VAT as it was, and a quote that gives both to its order.
+- `supabase/tests/database/961_line_delivery_address.sql`: the address of a line, one delivery per address, the address a
+  delivery keeps, an order that leaves whole to two addresses, and who says the carrier.
 - `supabase/tests/database/895_partial_delivery.sql`: the policy at its five levels, the stopped line and the stopped
   order, a delivery sent again, what is left, the backlog and who may read and set a policy.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
