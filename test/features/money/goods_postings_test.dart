@@ -157,7 +157,6 @@ List<Posting> _bill(PurchasePurpose purpose, PostingBook book) => purchasePostin
         ),
       ],
       sources: const [],
-      obligations: const [],
     ),
   ],
   book: book,

@@ -65,6 +65,7 @@ class BookStepsLayout extends StatelessWidget {
       final steps = SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [for (final s in BookStep.values) _tile(context, s)]),
       );
+      // content-fit: the list of steps and the open step side by side
       if (box.maxWidth >= _twoColumns) {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,

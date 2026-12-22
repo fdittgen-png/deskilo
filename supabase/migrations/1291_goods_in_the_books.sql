@@ -17,6 +17,7 @@ alter table public.book_mappings drop constraint if exists book_mappings_role_ch
 alter table public.book_mappings add constraint book_mappings_role_check check (role ~
   '^(customers|suppliers|revenue|revenue_goods|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$');
 
+-- restates 0587: the two kinds, revenue_goods and purchases_goods
 create or replace function public.book_role_account_type(p_role text)
 returns text language sql immutable set search_path = public as $$
   select case when p_role ~ '^[a-z_]+(:[A-Za-z0-9_.-]{1,40})?$' then
@@ -42,6 +43,7 @@ returns text language sql immutable set search_path = public as $$
     end
   end;
 $$;
+revoke execute on function public.book_role_account_type(text) from public, anon;
 
 -- The kind of entry goods book to on a day: `p_role` where the book has an account for it, else `p_fallback`. It
 -- answers for a kind nobody has to map, so an account that takes no posting is read as none at all.

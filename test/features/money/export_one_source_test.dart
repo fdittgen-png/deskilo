@@ -372,8 +372,11 @@ void main() {
     final fec = _source(
       'lib/features/money/presentation/accounting_export_fec.dart',
     );
-    // The one reader, once.
-    expect('accountingExportSourceProvider'.allMatches(run), hasLength(1));
+    // The one reader: it reads once, and once more only says which formats
+    // the books stop, before one is picked.
+    expect('accountingExportSourceProvider'.allMatches(run), hasLength(2));
+    expect(RegExp(r'accountingExportSourceProvider\)\s*\.read\(').allMatches(run), hasLength(1));
+    expect(RegExp(r'accountingExportSourceProvider\)\s*\.check\(').allMatches(run), hasLength(1));
     for (final text in [run, journal, fec]) {
       for (final forbidden in [
         'invoiceMatchesProvider',

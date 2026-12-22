@@ -11,13 +11,13 @@ import 'book_profile_providers.dart';
 import 'money_providers.dart';
 
 /// The business and its day: what the start of the books is worked out for.
-typedef BookStartScope = ({String workspaceId, DateTime today});
+typedef _BookStartScope = ({String workspaceId, DateTime today});
 
 /// The days the business's documents carry and the day its accounts apply
 /// from. A failed read of the closed periods fails this too: a start is
 /// never guessed over a closed period.
 final bookStartProvider = FutureProvider.autoDispose
-    .family<({DateTime start, List<DateTime> documentDays}), BookStartScope>((ref, scope) async {
+    .family<({DateTime start, List<DateTime> documentDays}), _BookStartScope>((ref, scope) async {
   final invoices = await ref.watch(invoicesProvider.future);
   final profiles = await ref.watch(bookProfilesProvider.future);
   final days = [for (final i in invoices) i.issuedAt];
