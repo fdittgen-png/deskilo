@@ -15,6 +15,7 @@ import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/presence/presence_rules.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../domain/member.dart';
@@ -23,7 +24,28 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
-/// member id → display name for the active workspace.
+/// The sources of names the features add for members whose own row carries none (each is given the open business and
+/// answers member id → name), wired by the app; none until it does.
+final memberNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(Ref ref, String workspaceId)>>(
+  (ref) => const [],
+);
+
+/// What [source] answers for [workspaceId]; nothing, and a trace, when it cannot be read: the members keep their names.
+Future<Map<String, String>> _namesFrom(
+  Future<Map<String, String>> Function(Ref ref, String workspaceId) source,
+  Ref ref,
+  String workspaceId,
+) async {
+  try {
+    return await source(ref, workspaceId);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('members', 'a source of member names could not be read: $e', stackTrace: st);
+    return const {};
+  }
+}
+
+/// member id → display name for the active workspace: the member's own name,
+/// else the one a wired source knows it by.
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> memberNames(Ref ref) async {
   // #1514 — the seam. Every name the plan, the calendar, the week grid
@@ -32,9 +54,21 @@ Future<Map<String, String>> memberNames(Ref ref) async {
   final recording = ref.watch(recordingPrivacyProvider);
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   if (workspace == null) return const {};
-  final names = await ref
-      .watch(workspaceRepositoryProvider)
-      .fetchMemberNames(workspace.id);
+  // asked beside the members, not after them: the names wait for the slower read only
+  final added = [
+    for (final source in ref.watch(memberNameSourcesProvider)) _namesFrom(source, ref, workspace.id),
+  ];
+  final names = {
+    ...await ref
+        .watch(workspaceRepositoryProvider)
+        .fetchMemberNames(workspace.id),
+  };
+  for (final more in await Future.wait(added)) {
+    for (final MapEntry(:key, :value) in more.entries) {
+      // a source fills a gap; the name a member goes by stands
+      if ((names[key] ?? '').trim().isEmpty && value.trim().isNotEmpty) names[key] = value;
+    }
+  }
   if (!recording) return names;
   return {
     for (final entry in names.entries)
