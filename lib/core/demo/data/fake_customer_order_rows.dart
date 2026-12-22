@@ -35,6 +35,9 @@ class DemoOrderRow {
 
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
   String? draft;
+
+  /// The revision of [draft] as it was last prepared: preparing it again edits that one.
+  int? draftRevision;
   String digest = '';
 
   /// What was paid on the order's invoice, in minor units: the Demo follows no payment of an invoice, so only a seed

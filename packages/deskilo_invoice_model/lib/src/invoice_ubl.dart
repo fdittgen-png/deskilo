@@ -9,6 +9,7 @@ import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
 import 'line_track.dart';
+import 'payment_means.dart';
 import 'subdivision.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_rate.dart';
@@ -278,24 +279,12 @@ class _UblWriter {
     });
   }
 
-  /// BT-81/83/84 — where to pay, with which reference, (30 = credit transfer) and on what terms.
+  /// BT-81/83/84 — how to pay, where and with which reference for a transfer, and on what terms.
   void payment() {
-    final iban = input.iban;
-    if (iban.isNotEmpty) {
+    if (paymentMeansOf(input, profile: profile) case final means?) {
       builder.element('cac:PaymentMeans', nest: () {
-        cbc('PaymentMeansCode', '30');
-        // BT-83 — the reference the payer quotes with the transfer.
-        final reference = paymentReferenceFor(
-          account: iban,
-          invoiceNumber: invoice.number,
-          creditNote: invoice.totalCents < 0,
-          legalSnapshot: invoice.legalSnapshot,
-          rules: input.paymentReferenceRules,
-        );
-        if (reference.isNotEmpty) cbc('PaymentID', reference);
-        builder.element('cac:PayeeFinancialAccount', nest: () {
-          cbc('ID', iban.replaceAll(' ', ''));
-        });
+        cbc('PaymentMeansCode', means.code);
+        if (means == PaymentMeans.creditTransfer) payeeAccount();
       });
     }
     if (profiled && input.paymentTerms.isNotEmpty) {
@@ -303,6 +292,22 @@ class _UblWriter {
         cbc('Note', input.paymentTerms);
       });
     }
+  }
+
+  /// BT-83 and BT-84 — the reference the payer quotes with a transfer, and the account it goes to.
+  void payeeAccount() {
+    final iban = input.iban;
+    final reference = paymentReferenceFor(
+      account: iban,
+      invoiceNumber: invoice.number,
+      creditNote: invoice.totalCents < 0,
+      legalSnapshot: invoice.legalSnapshot,
+      rules: input.paymentReferenceRules,
+    );
+    if (reference.isNotEmpty) cbc('PaymentID', reference);
+    builder.element('cac:PayeeFinancialAccount', nest: () {
+      cbc('ID', iban.replaceAll(' ', ''));
+    });
   }
 
   int get netCents =>

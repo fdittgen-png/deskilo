@@ -247,7 +247,7 @@ begin
      lines, total_cents, currency, member_name, member_address,
      workspace_name, workspace_address, issuer_name, signature,
      replaces_invoice_id, replaces_number, details, parties, vat_totals,
-     kind, signature_algo, source, service_date, due_on)
+     kind, signature_algo, source, service_date, due_on, payment_method)
   values
     (v_id, p_workspace_id, v_subject.id, p_actor.id, v_number, null,
      p_draft.service_date::text, v_lines, v_total::int, v_ws.currency_code,
@@ -256,7 +256,7 @@ begin
           then btrim(v_site.street || ', ' || v_site.postal_code || ' ' || v_site.city, ', ')
           else coalesce(v_ws.address, '') end, v_issuer_name, v_signature,
      null, '', null, v_parties, v_vat_totals,
-     'full', 7, 'standalone', p_draft.service_date, p_draft.due_on);
+     'full', 7, 'standalone', p_draft.service_date, p_draft.due_on, p_draft.payment_method);
   perform set_config('deskilo.document_terms', '', true);
   update public.standalone_invoice_drafts
      set status = 'issued', issued_invoice_id = v_id
