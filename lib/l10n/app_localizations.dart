@@ -31932,6 +31932,84 @@ abstract class AppLocalizations {
   /// **'Voided'**
   String get handoffVoided;
 
+  /// The choice of the address the customer is billed at.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s own address'**
+  String get handoverAddressCustomer;
+
+  /// Label of the choice of the address the goods go to; also names that field in a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get handoverAddressField;
+
+  /// On the page and the printed confirmation: the address the goods go to, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address: {address}'**
+  String handoverAddressLine(String address);
+
+  /// On the page of a draft whose goods are delivered and that has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery address yet. An order is confirmed only with one.'**
+  String get handoverAddressMissing;
+
+  /// Under the choice of the address while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a choice, the customer’s default delivery address is taken, else its own address.'**
+  String get handoverAddressUnsaid;
+
+  /// Label of the choice how the goods of a quote or an order change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'How the goods change hands'**
+  String get handoverField;
+
+  /// On the page and the printed confirmation: how the goods change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods: {mode}'**
+  String handoverLine(String mode);
+
+  /// The goods stay where they are; the customer takes them over there as they stand.
+  ///
+  /// In en, this message translates to:
+  /// **'As they stand, where they are'**
+  String get handoverModeAsIs;
+
+  /// The goods are handed over at the counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over at the counter'**
+  String get handoverModeCounter;
+
+  /// The goods are brought to an address.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to an address'**
+  String get handoverModeDelivered;
+
+  /// The customer collects the goods.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected by the customer'**
+  String get handoverModePickup;
+
+  /// Under the choice while nothing is chosen for a new document: what the document takes then.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a choice: {mode}'**
+  String handoverModeUnsaid(String mode);
+
+  /// A warning on the page: the delivery address is in another country than the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
+  String get handoverTaxPlaceWarning;
+
   /// Shown when no class was held in the month chosen.
   ///
   /// In en, this message translates to:
@@ -50227,6 +50305,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
+
+  /// The confirmation of an order was refused: its goods are delivered and it has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.'**
+  String get orderAddressRefused;
 
   /// at the top of the form that records a payment received before the order is invoiced
   ///
@@ -70424,6 +70508,12 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// Hint of that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.'**
+  String get settingHintSalesDefaultDeliveryMode;
+
   /// what the setting sales.delivery_charges does
   ///
   /// In en, this message translates to:
@@ -71569,6 +71659,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
+
+  /// Name of the setting: how the goods of a new quote or order change hands.
+  ///
+  /// In en, this message translates to:
+  /// **'How goods of new quotes and orders change hands'**
+  String get settingLabelSalesDefaultDeliveryMode;
 
   /// the name of the setting sales.delivery_charges
   ///

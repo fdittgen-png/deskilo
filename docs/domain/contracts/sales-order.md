@@ -155,6 +155,24 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - The return orders of one order are checked one after the other: each check takes the returned order's row lock.
 - Each command takes the order's row lock first, so two commands on one order run one after the other.
 
+## Handover and delivery address
+
+How the goods of a quote and an order change hands is the header key `delivery_mode`: `as_is` (they stay where they are),
+`counter`, `pickup` or `delivered`. In `delivered` the header key `addresses` holds two copies: `invoice`, the customer's
+own address, and `delivery`, the one the goods go to. A revision without the keys says nothing of it.
+
+| Rule | Enforcement |
+|---|---|
+| A new quote or order that names no mode takes the setting `sales.default_delivery_mode` where the business delivers goods (`goodsDelivery`); a retail order takes `counter`, a return order none; a mode named as null stays unsaid | `document_handover_defaults` |
+| A caller chooses an address and never writes one: the customer's own, or a saved one that is the customer's and not archived; without a choice the customer's default delivery address, else its own | `document_handover_clean` (DKQ06 `delivery_mode`, `addresses`), `document_addresses_set` (DKQ06 `delivery_address`) |
+| The addresses are copied as they stand when they are taken and stay until somebody chooses again; a copy sent back as it was read changes nothing; a draft without one takes one at its next save | `document_addresses_set` |
+| Every mode but `delivered` stores no address | `document_addresses_set` |
+| An order with goods lines in `delivered` is confirmed only with an address, while the business delivers goods | `confirm_customer_order_v1` (DKQ15) |
+| Mode and addresses are frozen with the header at the confirmation; an amendment copies them, and the order of a quote takes them over as the quote holds them | `confirm_customer_order_v1`, `amend_customer_order_v1`, `create_order_from_quote_v1` |
+| The VAT follows the customer, never the place of delivery. When the goods go to another country than the customer's, the revision says `tax_place_warning`, and the page shows it | `document_tax_place_warning`, read by `customer_order_json` and `customer_quote_json` |
+| The order confirmation prints mode and address of an order with goods; the invoice names the customer's own address | `orderReportData`, `standalone_invoice_buyer` |
+| The copies are part of the document, as its contact is: they leave with the business's records export and stay when the customer's saved addresses are erased | `export_tables` (the revisions), `customer_addresses_erase` |
+
 ## Partial delivery
 
 Whether a part of an order line may leave is one policy, `partial_delivery`, said at five levels. The first level of this
@@ -225,6 +243,8 @@ list that says something wins; nothing said anywhere is allowed.
   amendment keeps, and the confirmation and sending refused when one moved.
 - `supabase/tests/database/896_order_discount.sql`: the discount on the order in place of the negotiated price, taken off
   once through saves, amendments and confirmations, its rounding, shape and maximum, the totals and the invoice.
+- `supabase/tests/database/960_order_handover_address.sql`: the defaults, the address copied and kept, the confirmation
+  refused without one, the warning with the VAT as it was, and a quote that gives both to its order.
 - `supabase/tests/database/895_partial_delivery.sql`: the policy at its five levels, the stopped line and the stopped
   order, a delivery sent again, what is left, the backlog and who may read and set a policy.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.

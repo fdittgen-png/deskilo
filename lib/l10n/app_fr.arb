@@ -11603,6 +11603,19 @@
   "handoffTransfersQuoted": "Le rapport reprend la liste des transferts de l'année : {files, plural, one{{files} fichier remis} other{{files} fichiers remis}} et {deliveries, plural, one{{deliveries} document transmis} other{{deliveries} documents transmis}} à une connexion, chacun avec son SHA-256",
   "handoffUnsupportedCurrency": "{number} : sa devise n’a pas de nombre de décimales vérifié",
   "handoffVoided": "Annulées",
+  "handoverAddressCustomer": "L’adresse du client",
+  "handoverAddressField": "Adresse de livraison",
+  "handoverAddressLine": "Adresse de livraison : {address}",
+  "handoverAddressMissing": "Pas encore d’adresse de livraison. Une commande n’est confirmée qu’avec une adresse.",
+  "handoverAddressUnsaid": "Sans choix, l’adresse de livraison par défaut du client est prise, sinon son adresse.",
+  "handoverField": "Remise de la marchandise",
+  "handoverLine": "Marchandise : {mode}",
+  "handoverModeAsIs": "En l’état, là où elles se trouvent",
+  "handoverModeCounter": "Remise au comptoir",
+  "handoverModeDelivered": "Livraison à une adresse",
+  "handoverModePickup": "Retrait par le client",
+  "handoverModeUnsaid": "Sans choix : {mode}",
+  "handoverTaxPlaceWarning": "La marchandise part dans un autre pays que celui du client. La TVA reste celle du client : vérifiez qu’elle est juste.",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
   "heldClassesTitle": "Cours donnés pour ce client",
   "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout",
@@ -18043,6 +18056,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
   "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
@@ -25429,6 +25443,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir.",
   "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25806,6 +25821,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Remise de la marchandise des nouveaux devis et commandes",
   "settingLabelSalesDeliveryCharges": "Facturer la livraison",
   "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
   "@settingLabelSalesMaxOrderDiscount": {

@@ -20560,6 +20560,54 @@ class AppLocalizationsIt extends AppLocalizations {
   String get handoffVoided => 'Annullate';
 
   @override
+  String get handoverAddressCustomer => 'L’indirizzo del cliente';
+
+  @override
+  String get handoverAddressField => 'Indirizzo di consegna';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Indirizzo di consegna: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'Ancora nessun indirizzo di consegna. Un ordine si conferma solo con uno.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Senza scelta vale l’indirizzo di consegna predefinito del cliente, altrimenti il suo.';
+
+  @override
+  String get handoverField => 'Come viene consegnata la merce';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Merce: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'Così come sono, dove si trovano';
+
+  @override
+  String get handoverModeCounter => 'Consegna al banco';
+
+  @override
+  String get handoverModeDelivered => 'Spedizione a un indirizzo';
+
+  @override
+  String get handoverModePickup => 'Ritiro da parte del cliente';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Senza scelta: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.';
+
+  @override
   String get heldClassesNone => 'Nessuna lezione tenuta in questo mese.';
 
   @override
@@ -32325,6 +32373,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get onboardingWithTwinHint =>
       'Due spazi con lo stesso nome: uno per provare, uno reale. Entrambi appartengono a Lei.';
+
+  @override
+  String get orderAddressRefused =>
+      'La merce viene spedita, ma l’ordine non ha un indirizzo di consegna. Sceglierne uno nell’ordine, o un altro modo di consegna.';
 
   @override
   String get orderAdvanceHint =>
@@ -45429,6 +45481,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Anni per cui uno spazio statunitense conserva i documenti quando il suo stato chiede più della regola federale. Un periodo più lungo vale per tutti i documenti; uno più breve non cambia nulla. 0 significa che vale la regola di conservazione. Non è consulenza legale: verifichi il termine del Suo stato.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Vale per un nuovo preventivo o ordine che non lo indica. La merce di un ordine al banco è consegnata al banco.';
+
+  @override
   String get settingHintSalesDeliveryCharges =>
       'Per ora non viene addebitato nulla.';
 
@@ -46164,6 +46220,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Conservazione negli USA, stato (anni)';
+
+  @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'Consegna della merce nei nuovi preventivi e ordini';
 
   @override
   String get settingLabelSalesDeliveryCharges => 'Addebitare la consegna';

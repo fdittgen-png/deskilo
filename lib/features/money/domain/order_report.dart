@@ -3,7 +3,7 @@
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
 // by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, the
-// discount on the whole order, its lines and
+// discount on the whole order, how its goods change hands and where they go, its lines and
 // what they come to as the issuer froze them at the confirmation, each with its own
 // days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
@@ -62,6 +62,13 @@ Map<String, Object?> orderReportData(
     'note': revision.notes,
     for (final key in quotePaymentClauseKeys) key: '',
   };
+}
+
+/// How the goods of [revision] change hands and where they go, as [words] say it on the paper; an order without goods says
+/// neither.
+Map<String, Object?> orderHandoverData(OrderRevision revision, ({String mode, String address}) words) {
+  final holdsGoods = revision.lines.any((line) => line.suppliesGoods);
+  return {'handover': holdsGoods ? words.mode : '', 'ship_to': holdsGoods ? words.address : ''};
 }
 
 /// [day] as the print writes it; empty when there is none.

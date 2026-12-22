@@ -26952,6 +26952,76 @@
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
   },
+  "handoverAddressCustomer": "The customer’s own address",
+  "@handoverAddressCustomer": {
+    "description": "The choice of the address the customer is billed at."
+  },
+  "handoverAddressField": "Delivery address",
+  "@handoverAddressField": {
+    "description": "Label of the choice of the address the goods go to; also names that field in a refusal."
+  },
+  "handoverAddressLine": "Delivery address: {address}",
+  "@handoverAddressLine": {
+    "description": "On the page and the printed confirmation: the address the goods go to, in one line.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
+  "handoverAddressMissing": "No delivery address yet. An order is confirmed only with one.",
+  "@handoverAddressMissing": {
+    "description": "On the page of a draft whose goods are delivered and that has no address."
+  },
+  "handoverAddressUnsaid": "Without a choice, the customer’s default delivery address is taken, else its own address.",
+  "@handoverAddressUnsaid": {
+    "description": "Under the choice of the address while none is chosen."
+  },
+  "handoverField": "How the goods change hands",
+  "@handoverField": {
+    "description": "Label of the choice how the goods of a quote or an order change hands."
+  },
+  "handoverLine": "Goods: {mode}",
+  "@handoverLine": {
+    "description": "On the page and the printed confirmation: how the goods change hands.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverModeAsIs": "As they stand, where they are",
+  "@handoverModeAsIs": {
+    "description": "The goods stay where they are; the customer takes them over there as they stand."
+  },
+  "handoverModeCounter": "Handed over at the counter",
+  "@handoverModeCounter": {
+    "description": "The goods are handed over at the counter."
+  },
+  "handoverModeDelivered": "Delivered to an address",
+  "@handoverModeDelivered": {
+    "description": "The goods are brought to an address."
+  },
+  "handoverModePickup": "Collected by the customer",
+  "@handoverModePickup": {
+    "description": "The customer collects the goods."
+  },
+  "handoverModeUnsaid": "Without a choice: {mode}",
+  "@handoverModeUnsaid": {
+    "description": "Under the choice while nothing is chosen for a new document: what the document takes then.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
+  "@handoverTaxPlaceWarning": {
+    "description": "A warning on the page: the delivery address is in another country than the customer."
+  },
   "heldClassesNone": "No class held in this month.",
   "@heldClassesNone": {
     "description": "Shown when no class was held in the month chosen."
@@ -42365,6 +42435,10 @@
   "onboardingWithTwinHint": "Two workspaces with the same name: one to try things out, one that is real. You own both.",
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
+  },
+  "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
+  "@orderAddressRefused": {
+    "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
   },
   "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
   "@orderAdvanceHint": {
@@ -58902,6 +58976,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.",
+  "@settingHintSalesDefaultDeliveryMode": {
+    "description": "Hint of that setting."
+  },
   "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
@@ -59670,6 +59748,10 @@
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesDefaultDeliveryMode": "How goods of new quotes and orders change hands",
+  "@settingLabelSalesDefaultDeliveryMode": {
+    "description": "Name of the setting: how the goods of a new quote or order change hands."
   },
   "settingLabelSalesDeliveryCharges": "Charge for delivery",
   "@settingLabelSalesDeliveryCharges": {

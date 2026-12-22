@@ -90,6 +90,8 @@ String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
       (SalesDocumentFact.requestedOn, _) => l.orderFieldRequestedOn,
       (SalesDocumentFact.shipConfirmedOn, _) => l.orderFieldShipsOn,
       (SalesDocumentFact.decidedOn, _) => l.quoteFieldDecidedOn,
+      (SalesDocumentFact.deliveryMode, _) => l.handoverField,
+      (SalesDocumentFact.addresses || SalesDocumentFact.deliveryAddress, _) => l.handoverAddressField,
       (_, final line?) => l.documentLineIncomplete(line),
       _ => _text(l, k),
     },

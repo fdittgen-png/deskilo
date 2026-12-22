@@ -19,7 +19,9 @@ begin
      and (jsonb_typeof(p_header -> 'requested_on') <> 'string' or public.document_day(p_header ->> 'requested_on') is null) then
     raise exception 'the day the goods are wanted by is a calendar day' using errcode = 'DKQ06', detail = 'requested_on';
   end if;
-  for v_key in select jsonb_object_keys(p_header - 'requested_on') loop
+  -- how the goods change hands and where they go
+  p_header := public.document_handover_clean(p_header);
+  for v_key in select jsonb_object_keys(p_header - 'requested_on' - 'delivery_mode' - 'addresses') loop
     raise exception 'this quote header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   if coalesce(p_header -> 'requested_on', 'null'::jsonb) <> 'null'::jsonb then

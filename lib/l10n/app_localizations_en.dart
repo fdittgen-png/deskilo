@@ -20386,6 +20386,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handoffVoided => 'Voided';
 
   @override
+  String get handoverAddressCustomer => 'The customer’s own address';
+
+  @override
+  String get handoverAddressField => 'Delivery address';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Delivery address: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'No delivery address yet. An order is confirmed only with one.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Without a choice, the customer’s default delivery address is taken, else its own address.';
+
+  @override
+  String get handoverField => 'How the goods change hands';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Goods: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'As they stand, where they are';
+
+  @override
+  String get handoverModeCounter => 'Handed over at the counter';
+
+  @override
+  String get handoverModeDelivered => 'Delivered to an address';
+
+  @override
+  String get handoverModePickup => 'Collected by the customer';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Without a choice: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
+
+  @override
   String get heldClassesNone => 'No class held in this month.';
 
   @override
@@ -32037,6 +32085,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingWithTwinHint =>
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
+
+  @override
+  String get orderAddressRefused =>
+      'The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.';
 
   @override
   String get orderAdvanceHint =>
@@ -45036,6 +45088,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.';
+
+  @override
   String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
 
   @override
@@ -45742,6 +45798,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Record retention, US state (years)';
+
+  @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'How goods of new quotes and orders change hands';
 
   @override
   String get settingLabelSalesDeliveryCharges => 'Charge for delivery';
