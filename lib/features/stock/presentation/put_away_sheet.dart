@@ -13,8 +13,7 @@ import '../../money/domain/purchase_order_receipt.dart';
 import '../domain/put_away_progress.dart';
 import 'purchase_order_putaway.dart';
 
-/// "Put away what remains" of one delivery, in its own sheet; [onDone] is
-/// called after a put-away that was recorded.
+/// "Put away what remains" of one delivery, in its own sheet; true when a put-away was recorded.
 Future<bool> showPutAwaySheet(
   BuildContext context,
   PutAwayServices services, {
@@ -22,7 +21,6 @@ Future<bool> showPutAwaySheet(
   required PurchaseOrder order,
   required PurchaseOrderReceipt receipt,
   required List<DeliveredLineProgress> lines,
-  required VoidCallback onDone,
 }) async {
   final l10n = context.l10n;
   final loaded = await loadPutAwayContext(context, services, workspaceId: workspaceId, lines: lines);
@@ -33,7 +31,7 @@ Future<bool> showPutAwaySheet(
     return false;
   }
   draft.listen(ProviderScope.containerOf(context), workspaceId: workspaceId, places: loaded.places);
-  final saved = await showAppFormSheet(
+  return showAppFormSheet(
     context,
     AppFormSheet(
       title: l10n.stockPutAwayTitle(order.reference),
@@ -45,6 +43,4 @@ Future<bool> showPutAwaySheet(
       builder: draft.build,
     ),
   );
-  if (saved) onDone();
-  return saved;
 }

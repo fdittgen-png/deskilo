@@ -178,18 +178,18 @@ class _DeliveryActions extends ConsumerWidget {
     workspaceId: workspaceId,
     order: order,
     keyName: 'purchase-order-putaway',
-    onPutAway: (delivery, lines) {
+    onPutAway: (delivery, lines) async {
       // the app's providers: the page under the sheet may be built again while it is open
       final providers = ProviderScope.containerOf(context, listen: false);
-      showPutAwaySheet(
+      final recorded = await showPutAwaySheet(
         context,
         _services(ref),
         workspaceId: workspaceId,
         order: order,
         receipt: delivery,
         lines: lines,
-        onDone: () => readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id),
       );
+      if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
     },
   );
 }
