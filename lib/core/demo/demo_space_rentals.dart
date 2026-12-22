@@ -13,6 +13,7 @@ import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_space_seed.dart';
+import 'seed/demo_studio_hire_seed.dart' show demoStudioRates;
 
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
@@ -38,6 +39,10 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
             seats: DemoSpace.studioSeats,
           ),
         );
+      }
+      if (key.id == demoStudioSpaceId) {
+        // the rooms the studio hires out to the practitioners who give their own classes there
+        rentals.prices.addAll([for (final line in demoStudioRates) (workspaceId: key.id, line: line)]);
       }
       return rentals;
     });

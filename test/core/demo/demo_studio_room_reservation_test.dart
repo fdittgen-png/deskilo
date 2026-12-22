@@ -89,7 +89,7 @@ void main() {
     final outer = await enterDemoStudio(tester);
     final ada = await pumpDemoStudio(tester, outer);
     expect(ada.read(currentWorkspaceProvider).value?.id, demoStudioSpaceId);
-    final kept = (ada.read(sessionRoomReservationPortProvider) as InMemorySessionRoomReservations).store;
+    final kept = (ada.read(sessionRoomReservationPortProvider) as InMemorySessionRoomHire).reservations.store;
 
     // Emil, on his phone, asks the same studio
     _size(tester, const Size(390, 844));

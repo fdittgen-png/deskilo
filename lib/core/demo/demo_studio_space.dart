@@ -17,6 +17,7 @@ import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
+import 'seed/demo_studio_hire_seed.dart';
 import 'seed/demo_studio_seed.dart';
 
 class DemoStudioData with DemoOwnStores {
@@ -60,7 +61,9 @@ class DemoStudioData with DemoOwnStores {
     money.services
       ..clear()
       ..addAll(demoBrightonClasses)
-      ..addAll(demoBrightonAppointments);
+      ..addAll(demoBrightonAppointments)
+      ..add(demoBrightonRoomHire);
+    seedStudioRoomHire(money, now); // the rooms Emil hired last month, on one invoice
     seedStudioClosure(space, now);
     money.accountQueries.statementSource = demoStatementSource(
       space,

@@ -113,8 +113,6 @@ class _Business {
 PriceRuleLine _hourly(int minor) => PriceRuleLine(
   place: (kind: RentalPlaceKind.sessionRoom, id: 't'),
   unit: PriceUnit.hour,
-  mode: PriceLineMode.perUnit,
-  fromUnits: 1,
   priceMinor: minor,
 );
 
