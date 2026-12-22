@@ -5,16 +5,23 @@
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_lines.dart';
+import 'package:deskilo/features/events/presentation/event_person_name.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('nobody is unknown before the names are read, and whoever left is', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    expect(eventPersonName(l10n, const {}, 'gone'), '…');
+    expect(eventPersonName(l10n, const {'here': 'Mara'}, 'gone'), l10n.eventPersonUnknown);
+  });
+
   const forWords = {'en': 'for', 'de': 'für', 'fr': 'pour', 'es': 'para', 'it': 'per'};
   for (final MapEntry(key: code, value: word) in forWords.entries) {
     test('$code: no line of any kind ends at "$word" or starts with a gap', () {
       final l10n = lookupAppLocalizations(Locale(code));
-      for (final names in [<String, String>{}, {'actor': '', 'subject': ' '}]) {
+      for (final names in [<String, String>{}, {'actor': '', 'subject': ' '}, {'somebody else': 'Mara'}]) {
         for (final type in EventType.values) {
           for (final action in EventAction.values) {
             final line = eventLine(

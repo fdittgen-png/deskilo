@@ -347,7 +347,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           actionLabel: way.label,
           onAction: way.open,
         ),
-      if (preview != null && preview.ready) 
+      if (preview != null && preview.ready)
         PreviewedDocumentCard(
           key: const ValueKey('standalone-preview'),
           preview: preview,

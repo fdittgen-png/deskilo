@@ -5,8 +5,11 @@
 import '../../../l10n/app_localizations.dart';
 
 /// The name [names] has for the member [id]; for one listed without a name, that the customer has none; for one the
-/// names do not hold (left since, or not read), that the person is not known.
+/// names do not hold (left since), that the person is not known. While no names are read at all it is an ellipsis:
+/// nobody is said to be unknown before the list has come.
 String eventPersonName(AppLocalizations l10n, Map<String, String> names, String? id) {
+  // a business always has a member, so an empty map is one that is not read
+  if (names.isEmpty) return '…';
   final name = names[id];
   if (name == null) return l10n.eventPersonUnknown;
   return name.trim().isEmpty ? l10n.customerWithoutName : name;
