@@ -45,9 +45,9 @@ typedef DemoRoomRates = RoomRates;
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
 /// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
-/// hired out at its [roomRates].
+/// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
-    Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates Function(Ref ref) roomRates) => [
+    Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
@@ -169,7 +169,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
 List<Override> _demoRoomOverrides(
   DemoMoney Function(Ref ref) money,
   String? Function(Ref ref) zone,
-  DemoRoomRates Function(Ref ref) rates,
+  DemoRoomRates rates,
 ) => [
   // the rooms reserved, beside the classes of the same timetable
   sessionRoomReservationPortProvider.overrideWith((ref) => demoRoomHire(
@@ -189,7 +189,7 @@ List<Override> _demoRoomOverrides(
       terms: (_) => ref.read(roomsHiredOutProvider)
           ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
           : null,
-      lines: rates(ref),
+      lines: rates,
       finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
       kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
     ),

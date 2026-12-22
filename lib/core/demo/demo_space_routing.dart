@@ -194,7 +194,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     invoiceIssueDraftsProvider.overrideWith(
       (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider)),
     ),
-    ...demoMoneyPortOverrides(money, stocks, (ref) => demoSpaceRentals(fixture, demoOpenSpace(ref)).lines),
+    ...demoMoneyPortOverrides(money, stocks, (ws) => demoSpaceRentals(fixture, DemoSpaceKey.of(ws)).lines(ws)),
     ...demoStockPortOverrides(stocks),
     // #2585
     invoiceActionCommandsProvider.overrideWith(

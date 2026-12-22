@@ -23,7 +23,7 @@ import 'demo_withdrawals.dart';
 List<Override> demoMoneyPortOverrides(
   DemoMoney Function(Ref ref) money,
   DemoStocks stocks,
-  DemoRoomRates Function(Ref ref) roomRates,
+  DemoRoomRates roomRates,
 ) => [
   memberAccountQueriesProvider.overrideWith((ref) => money(ref).accountQueries),
   memberAccountCommandsProvider.overrideWith(
