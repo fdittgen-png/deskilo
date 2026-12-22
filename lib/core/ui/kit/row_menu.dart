@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 
 import '../../trace/trace_logger.dart';
 import '../mouse_presence.dart';
+import '../open_modal.dart';
 import 'kit_metrics.dart';
 
 /// One entry of a row's menu.
@@ -127,7 +128,8 @@ class RowMenuState extends State<RowMenu> {
   }
 
   /// Opens the menu: under [at] (a global position) for a click or a
-  /// press, over [anchor] for the button or a key.
+  /// press, over [anchor] for the button or a key. Asked twice at once it
+  /// opens once, and the chosen action runs once.
   Future<void> open({Offset? at, BuildContext? anchor}) async {
     if (widget.actions.isEmpty) return;
     final navigator = Navigator.of(context);
@@ -139,10 +141,13 @@ class RowMenuState extends State<RowMenu> {
       final box = (anchor ?? context).findRenderObject()! as RenderBox;
       rect = box.localToGlobal(Offset.zero, ancestor: overlay) & box.size;
     }
-    final chosen = await showMenu<RowAction>(
-      context: context,
-      position: RelativeRect.fromRect(rect, Offset.zero & overlay.size),
-      items: [for (final action in widget.actions) _entry(action)],
+    final chosen = await openModal<RowAction>(
+      context, kind: ModalKind.menu, shareAnswer: false,
+      () => showMenu<RowAction>(
+        context: context,
+        position: RelativeRect.fromRect(rect, Offset.zero & overlay.size),
+        items: [for (final action in widget.actions) _entry(action)],
+      ),
     );
     if (chosen == null || !chosen.enabled) return;
     await _run(chosen);
