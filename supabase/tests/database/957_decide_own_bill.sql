@@ -164,7 +164,7 @@ select is(pg_temp.rule('c1', null, true), 'nobody lifts it', 'an assistant actin
 select ok(not has_function_privilege('authenticated', 'public.may_decide_own(uuid,text,uuid,bigint,text,text)', 'execute')
       and not has_function_privilege('authenticated', 'public.decision_holders(uuid,text,uuid,text)', 'execute')
       and not has_function_privilege('authenticated', 'public.decision_waits_for(uuid,text,uuid,text)', 'execute')
-      and not has_function_privilege('authenticated', 'public.record_sole_decision(uuid,uuid,text,bigint,text,uuid)', 'execute'),
+      and not has_function_privilege('authenticated', 'public.record_sole_decision(uuid,uuid,text,bigint,text,uuid,uuid)', 'execute'),
   'no client asks these functions itself');
 
 -- ── 3. a second person joins ────────────────────────────────────────────
