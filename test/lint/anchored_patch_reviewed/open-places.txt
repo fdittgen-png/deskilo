@@ -1,0 +1,4 @@
+# restates session_book_core from 1293's body, which carries the patches made since 1236; the change is the last parameter
+# (the desk and the door may leave a place open), what takes the pass, and the refusal for a priced class with the passes
+# off, which holds for everybody else as before (7 lines). pgTAP 679, 814, 947, 958 and 959 run it.
+session_book_core@1294
