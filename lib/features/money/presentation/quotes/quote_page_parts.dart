@@ -18,8 +18,8 @@ import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
-import 'quote_decision_sheet.dart';
 import 'document_vat_lines.dart';
+import 'quote_decision_sheet.dart';
 import 'quote_text.dart';
 
 /// Who the offer is for, how much it comes to once sent, and where it

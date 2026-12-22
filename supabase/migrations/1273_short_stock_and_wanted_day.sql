@@ -36,6 +36,7 @@ revoke execute on function public.document_day_latest(date) from public, anon, a
 
 -- [p_lines] without the days wanted before [p_from] or beyond its limit: the lines of a quote as an order dated [p_from]
 -- takes them.
+-- restates 1258: 4 of 9 lines change
 create or replace function public.document_lines_past_dropped(p_lines jsonb, p_from date)
 returns jsonb language sql immutable set search_path = public as $$
   select case when jsonb_typeof(p_lines) <> 'array' then p_lines else (
