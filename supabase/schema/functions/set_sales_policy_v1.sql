@@ -10,7 +10,7 @@ begin
   perform public.billing_manage_guard(p_workspace_id);
   if p_scope is null or p_scope not in ('group', 'customer') or p_policy is null
      or p_policy not in ('partial_delivery', 'delivery_charges') then
-    raise exception 'a known sales policy is set on a group or a customer' using errcode = '22023';
+    raise exception 'a known sales policy is set on a group or a customer' using errcode = 'DKQ06', detail = 'policies';
   end if;
   -- the group or the customer is the lock: two changes of one policy take turns
   if p_scope = 'group' then
