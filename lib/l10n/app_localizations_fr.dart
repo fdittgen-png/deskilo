@@ -8484,6 +8484,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'Ce lieu se trouve à un étage que l\'entreprise loue et n\'est pas ouvert à cette réservation. Choisissez un autre lieu ou un autre moment.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c\'est donc l\'entreprise qui le loue qui la modifie.';
 
@@ -50030,6 +50034,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Tarifs de location';
 
   @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place se trouve à un étage que vous louez à quelqu’un d’autre, et aucun bail actif n’est enregistré.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'Vous louez cet étage à quelqu’un d’autre : mettez ses salles en location une par une, pas l’étage entier.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Votre bail pour $place se termine le $date. Choisissez une fin au plus tard ce jour.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Votre bail pour $place ne couvre pas cette location.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Votre bail pour $place commence le $date. Choisissez un début à partir de ce jour.';
+  }
+
+  @override
   String get spaceRentalLength => 'Durée';
 
   @override
@@ -50075,6 +50103,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'La location d’espaces est désactivée dans cette entreprise.';
 
   @override
+  String get spaceRentalOwnFloor => 'Cet étage est à nous';
+
+  @override
   String get spaceRentalPerHalfDay => 'Par demi-journée';
 
   @override
@@ -50094,10 +50125,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas.';
 
   @override
+  String get spaceRentalRecordLease => 'Enregistrer le bail';
+
+  @override
   String get spaceRentalRemoveLine => 'Retirer ce tarif';
 
   @override
   String get spaceRentalRentOut => 'Louer';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place se trouve à un étage que vous louez à quelqu’un d’autre, et seuls les membres peuvent réserver ce lieu. Il ne peut pas être loué à un client.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Fixer le tarif';
 
   @override
   String get spaceRentalTaken =>

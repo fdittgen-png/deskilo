@@ -16,7 +16,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// The codes 0739 issues (DKK14 and DKK24 are not issued), DKK37 that 1105 issues (#4690: the place holds a class), and
 /// DKK38 to DKK41 that 1110 issues (#4690: renting a space out), and DKK43 to DKK46 that a move of a booking issues
-/// (move_reservation: a started booking, a pending decision, a whole space that needs an approval, a rented booking).
+/// (move_reservation: a started booking, a pending decision, a whole space that needs an approval, a rented booking), and
+/// DKK48 that the guard of a rented floor issues, with a reason for each of its rules.
 final _codes = [
   for (var i = 1; i <= 36; i++)
     if (i != 14 && i != 24) 'DKK${i.toString().padLeft(2, '0')}',
@@ -29,6 +30,7 @@ final _codes = [
   DkCode.dkk44,
   DkCode.dkk45,
   DkCode.dkk46,
+  DkCode.dkk48,
 ];
 
 const _languages = ['en', 'fr', 'de', 'es', 'it'];

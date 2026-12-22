@@ -8462,6 +8462,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'Questo posto si trova su un piano che l\'azienda prende in affitto e non è aperto a questa prenotazione. Scelga un altro posto o un altro momento.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l\'azienda che lo affitta.';
 
@@ -49875,6 +49879,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Tariffe d’affitto';
 
   @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place si trova su un piano che Lei prende in affitto da altri, e non è registrato alcun contratto attivo.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'Lei prende questo piano in affitto da altri: affitti le sue sale una per una, non il piano intero.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Il Suo contratto per $place termina il $date. Scelga una fine entro quel giorno.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Il Suo contratto per $place non copre questo affitto.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Il Suo contratto per $place inizia il $date. Scelga un inizio a partire da quel giorno.';
+  }
+
+  @override
   String get spaceRentalLength => 'Durata';
 
   @override
@@ -49920,6 +49948,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’affitto di spazi è disattivato in questa attività.';
 
   @override
+  String get spaceRentalOwnFloor => 'Il piano è nostro';
+
+  @override
   String get spaceRentalPerHalfDay => 'Per mezza giornata';
 
   @override
@@ -49939,10 +49970,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso.';
 
   @override
+  String get spaceRentalRecordLease => 'Registrare il contratto';
+
+  @override
   String get spaceRentalRemoveLine => 'Rimuovi questo prezzo';
 
   @override
   String get spaceRentalRentOut => 'Affitta';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Fissare la tariffa';
 
   @override
   String get spaceRentalTaken =>

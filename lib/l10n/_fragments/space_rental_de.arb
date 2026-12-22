@@ -47,5 +47,14 @@
   "spaceRentalChargedOf": "Berechnet {amount}: {line}, nach den Preisen des Platzes, zu dem er gehört",
   "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
   "spaceRentalWholeSite": "Ganzer Standort",
-  "spaceRentalPlaceToRent": "Mietobjekt"
+  "spaceRentalPlaceToRent": "Mietobjekt",
+  "spaceRentalSetPrice": "Preis festlegen",
+  "spaceRentalFloorNotLeased": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und es ist kein aktiver Mietvertrag erfasst.",
+  "spaceRentalRecordLease": "Mietvertrag erfassen",
+  "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
+  "spaceRentalFloorWhole": "Sie mieten diese Etage von jemand anderem: Vermieten Sie ihre Räume einzeln, nicht die ganze Etage.",
+  "spaceRentalLeaseStarts": "Ihr Mietvertrag für {place} beginnt am {date}. Wählen Sie einen Beginn ab diesem Tag.",
+  "spaceRentalLeaseEnds": "Ihr Mietvertrag für {place} endet am {date}. Wählen Sie ein Ende bis zu diesem Tag.",
+  "spaceRentalRoomMembersOnly": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.",
+  "spaceRentalLeaseRefuses": "Ihr Mietvertrag für {place} deckt diese Vermietung nicht ab."
 }
