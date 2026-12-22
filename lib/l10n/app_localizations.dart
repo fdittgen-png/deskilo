@@ -43664,6 +43664,12 @@ abstract class AppLocalizations {
   /// **'Refund an invoice'**
   String get mcpOpRefund;
 
+  /// #2394 generated from contracts/mcp/operations.json (request_to_join_session)
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request to join a class'**
+  String get mcpOpRequestToJoinSession;
+
   /// #2394 generated from contracts/mcp/operations.json (request_reservation_deletion)
   ///
   /// In en, this message translates to:
@@ -43783,6 +43789,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change your reservations'**
   String get mcpOpUpdateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (withdraw_join_request)
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request to join a class'**
+  String get mcpOpWithdrawJoinRequest;
 
   /// #1625 MCP status: mcpOverviewTitle
   ///
