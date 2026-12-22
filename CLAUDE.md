@@ -8,6 +8,13 @@ identity form, one-branch-at-a-time). This file indexes the skills and execution
 
 | Skill | Use it when |
 |---|---|
+| `deskilo-coordinator` | the Coordinator session starts, resumes or decides what a session does next |
+| `deskilo-lead` | the Lead session (Dev1) starts, or the queue or a batch needs a hand |
+| `deskilo-lane` | an implementing session (`/deskilo-lane Dev2`) starts or takes its next package: agent brief, one check, READY |
+| `deskilo-red-run` | a run is red, has no verdict (exit 4, 6, 75, 99), or an item is blocked |
+| `deskilo-mac-limits` | a job over 1 GB, memory or disk is short, after a crash of the machine |
+| `deskilo-efficiency-cycle` | the 3-hour measurement, and before changing a script, workflow or rule of the process |
+| `deskilo-handoff` | before a restart, a `/compact` or a reboot, or a context over 150k tokens |
 | `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → push refs/ready (the check's evidence in the READY note); the merge queue trains it and autopilot batches it |
 | `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at the atomic READY push, db.py on this machine (replay, pgTAP, writes contract, policies and functions), then check.sh |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not the code |

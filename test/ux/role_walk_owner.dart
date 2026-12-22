@@ -53,7 +53,7 @@ final ownerWalks = [
   ),
   SurfaceWalk(
     'a site with its address',
-    row: 'lib/features/workspace/presentation/screens/sites_screen.dart::SitesScreen._editSite::showAppDialog>SiteEditDialog',
+    row: 'lib/features/workspace/presentation/widgets/site_edit_dialog.dart::showSiteForm::showAppFormSheet>-',
     page: '/settings/sites',
     taps: const ['records-row-demo-site-studio|site-demo-site-studio'],
     facts: (app) async {
@@ -61,7 +61,7 @@ final ownerWalks = [
       return [app.workspace.name, s.name, s.street, s.postalCode, s.city];
     },
     last: 'site-save',
-    leave: 'sites-cancel',
+    leave: 'form-sheet-cancel',
     store: _sites,
   ),
   SurfaceWalk(

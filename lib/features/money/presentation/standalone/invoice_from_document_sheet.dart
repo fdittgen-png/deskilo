@@ -16,10 +16,11 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_attempt.dart';
 import '../../domain/payment_term_profile.dart';
@@ -108,16 +109,15 @@ class InvoiceFromDocument {
   final void Function(WidgetRef ref) settled;
 }
 
-/// Opens the sheet over [source]; true when the document was invoiced.
+/// Opens the form over [source], as every form opens: a sheet on a phone, a dialog on a tablet, a side panel at the desk.
+/// True when the document was invoiced and its invoice opened from here.
 Future<bool> showInvoiceFromDocument(
   BuildContext context,
   InvoiceFromDocument source,
 ) async =>
-    await showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
+    await showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _InvoiceFromDocumentSheet(source: source),
     ) ??
     false;
@@ -269,6 +269,8 @@ class _InvoiceFromDocumentState
     _source.settled(ref);
     switch (outcome) {
       case CommandDone(:final value):
+        // the invoice exists: nothing entered here is lost any more
+        TaskSession.maybeOf(context)?.completed();
         _set(_state.value.copy(issued: value));
       case CommandHeld():
         AppSnack.info(context, context.l10n.validationSentForApproval);
@@ -286,9 +288,8 @@ class _InvoiceFromDocumentState
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<_Invoicing>(
     valueListenable: _state,
-    builder: (context, s, _) => ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      shrinkWrap: true,
+    builder: (context, s, _) => SheetShell(
+      title: _source.words(context.l10n).title,
       children: s.issued == null
           ? _steps(context, s)
           : _done(context, s.issued!),
@@ -301,7 +302,6 @@ class _InvoiceFromDocumentState
     final said = _said(l10n, words);
     final prep = _attempt.basis;
     return [
-      Text(words.title, style: Theme.of(context).textTheme.titleMedium),
       const FormGap(),
       Text(words.intro),
       const FormGap(),
@@ -382,14 +382,13 @@ class _InvoiceFromDocumentState
       if (prep.contextChanged) ...[
         const FormGap(),
         Text(words.differs, key: _key('differs')),
-        CheckboxListTile(
+        AppCheckbox(
           key: _key('reviewed'),
-          contentPadding: EdgeInsets.zero,
           value: s.reviewed,
-          title: Text(l10n.quoteConvertReviewed),
+          title: l10n.quoteConvertReviewed,
           onChanged: _attempt.busy
               ? null
-              : (v) => _set(s.copy(reviewed: v ?? false)),
+              : (v) => _set(s.copy(reviewed: v)),
         ),
       ],
       const FormGap(),
@@ -405,6 +404,7 @@ class _InvoiceFromDocumentState
     final l10n = context.l10n;
     final number = done.number;
     return [
+      const FormGap(),
       Text(
         number == null || number.isEmpty
             ? l10n.quoteStatusConverted

@@ -5,10 +5,12 @@
 // the workspace's address; a level or a member with no site means it.
 import 'dart:async';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceLegal;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -16,11 +18,21 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../domain/site.dart';
+import '../../domain/workspace.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/site_edit_dialog.dart';
+
+/// The address [workspace] keeps for the business, where a new site starts. Its region is kept with the legal mentions
+/// of its invoices.
+PostalAddress _addressOf(Workspace workspace) => (
+  street: workspace.street,
+  postalCode: workspace.postalCode,
+  city: workspace.city,
+  country: workspace.countryCode,
+  subdivision: InvoiceLegal.fromJson(workspace.invoiceLegal).subdivision,
+);
 
 class SitesScreen extends ConsumerWidget {
   const SitesScreen({super.key});
@@ -91,13 +103,11 @@ class SitesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final result = await showAppDialog<SiteEditResult>(
-      context: context,
-      builder: (_) => SiteEditDialog(
-        site: site,
-        workspaceId: workspace.id,
-        workspaceCountry: workspace.countryCode,
-      ),
+    final result = await showSiteForm(
+      context,
+      site: site,
+      workspaceId: workspace.id,
+      home: _addressOf(workspace),
     );
     if (result == null || !context.mounted) return;
     final repo = ref.read(workspaceRepositoryProvider);

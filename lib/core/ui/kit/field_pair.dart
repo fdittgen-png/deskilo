@@ -23,6 +23,7 @@ class FieldPair extends StatelessWidget {
     this.firstFlex = 1,
     this.secondFlex = 1,
     this.labels,
+    this.minRoom = 0,
     super.key,
   });
 
@@ -33,6 +34,10 @@ class FieldPair extends StatelessWidget {
 
   /// The two fields' labels: the pair stands side by side only where both are read whole.
   final (String, String)? labels;
+
+  /// The room a pair with [labels] asks for beside whole labels: a form that is one column on a phone gives
+  /// [FieldPairMetrics.pairMinWidth].
+  final double minRoom;
 
   // content-fit: the room a field's own padding takes from its label, on both sides
   static const double _labelInset = 2 * AppSpacing.md;
@@ -53,6 +58,7 @@ class FieldPair extends StatelessWidget {
   bool _paired(BuildContext context, double room) {
     final labels = this.labels;
     if (labels == null) return room >= FieldPairMetrics.pairMinWidth;
+    if (room < minRoom) return false;
     final part = (room - AppSpacing.md) / (firstFlex + secondFlex);
     return _whole(context, labels.$1, part * firstFlex) && _whole(context, labels.$2, part * secondFlex);
   }
