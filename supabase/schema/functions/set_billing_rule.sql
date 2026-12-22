@@ -16,14 +16,12 @@ begin
   if p_key !~ '^[a-z][a-z0-9_]{0,63}$' then
     raise exception 'unknown billing rule %', p_key;
   end if;
-  -- `members_subscription_pct_check` is 1..100, so a stored zero could
-  -- never be applied to anybody. #1279 S1 is what makes zero legal, and
-  -- the "no subscription cannot be pay-as-you-go" pairing belongs there.
+  -- 0 is "No plan", as members_subscription_pct_check allows it
   if p_key = 'new_member_defaults'
      and (p_value->>'subscription_pct') is not null
-     and ((p_value->>'subscription_pct')::int < 1
+     and ((p_value->>'subscription_pct')::int < 0
           or (p_value->>'subscription_pct')::int > 100) then
-    raise exception 'a new member''s subscription is a percentage between 1 and 100';
+    raise exception 'a new member''s subscription is a percentage between 0 and 100';
   end if;
   update public.workspaces
      set billing_rules = jsonb_set(

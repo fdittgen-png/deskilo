@@ -61,8 +61,8 @@ begin
 
   -- the head's other owners, once, as co-owners: a copy at birth, not a mirror
   with added as (
-    insert into public.members (workspace_id, user_id, is_owner, is_admin, co_owner, status)
-    select v_house, m.user_id, false, true, 'active', 'active'
+    insert into public.members (workspace_id, user_id, is_owner, is_admin, co_owner, status, subscription_pct)
+    select v_house, m.user_id, false, true, 'active', 'active', 0
       from public.members m
      where m.workspace_id = v_head.id and m.status = 'active'
        and (m.is_owner or m.co_owner = 'active')

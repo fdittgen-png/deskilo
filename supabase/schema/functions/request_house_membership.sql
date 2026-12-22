@@ -12,7 +12,7 @@ declare
   v_member public.members;
   v_head uuid;
   v_welcome boolean;
-  v_defaults jsonb;
+  v_share int;
   v_id uuid;
   v_status text;
 begin
@@ -45,8 +45,7 @@ begin
                               'from_workspace_id', v_from.id);
   end if;
 
-  select coalesce(billing_rules->'new_member_defaults', '{}'::jsonb)
-    into v_defaults from public.workspaces where id = p_house;
+  v_share := public.new_member_share(p_house);
   if v_member.id is not null then
     -- an exited member returns as a new member would, never with the role
     -- or the terms they had, and the house decides: its welcome is for
@@ -59,8 +58,7 @@ begin
     insert into public.members (workspace_id, user_id, is_admin, status, origin,
                                 subscription_pct, overage_policy)
     values (p_house, auth.uid(), false, v_status, 'invited',
-            coalesce((v_defaults->>'subscription_pct')::int, 100),
-            coalesce(v_defaults->>'overage_policy', 'blocked'))
+            v_share, public.new_member_overage(p_house, v_share))
     returning id into v_id;
   end if;
   update public.members set member_number = public.next_document_number(p_house, 'member')

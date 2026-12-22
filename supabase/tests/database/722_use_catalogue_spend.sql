@@ -113,6 +113,16 @@ select is(pg_temp.left_on('p2b_probe', 'granted'), 0, 'past the carnets, the pas
 select ok(exists (select 1 from public.session_entitlement_uses u
                    where u.reservation_id = pg_temp.booking(8) and u.legacy is null and u.state = 'used'),
   'its use is the catalogue''s alone');
+-- a member's rule: an owner without a plan has no allowance to use up (966)
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('00000000-0000-4000-8000-000000004719', '00000000-0000-0000-0000-000000000000',
+        'authenticated', 'authenticated', 'catalogue-owner@deskilo.test', '', now(), now(), now());
+insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
+values (pg_temp.ws(), '00000000-0000-4000-8000-000000004719', true, true, 'active');
+update public.members set is_owner = false, is_admin = true where id = pg_temp.me();
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb)
+       || '{"admin": ["makeReservations"], "member": ["makeReservations"]}'
+ where id = pg_temp.ws();
 select pg_temp.act_as('00000000-0000-4000-8000-000000004718');
 select throws_ok($$ select pg_temp.book(9) $$, 'half-day quota exceeded — request additional half-days',
   'with nothing left, the booking is refused as before');
@@ -121,6 +131,7 @@ reset role;
 select is(pg_temp.left_on('p2b_probe', 'granted'), 1, 'its cancelled booking gives the half-day back to the pass');
 
 -- 12. the share covers the bookings again: every use goes back
+update public.members set is_owner = true where id = pg_temp.me();
 update public.members set subscription_pct = 100 where id = pg_temp.me();
 select is((select count(*)::int from public.session_entitlement_uses u
              join public.reservations r on r.id = u.reservation_id

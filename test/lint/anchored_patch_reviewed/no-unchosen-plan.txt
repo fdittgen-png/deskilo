@@ -1,0 +1,12 @@
+# restates these functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carry every patch made before 1307; against the snapshots the change is the starting share alone: what a joiner gets
+# (join_workspace), what the desk gives (create_managed_member, with its new parameter), what a founder gets
+# (create_workspace, create_workspace_twin), the 0 the billing rules accept, and the owner without a plan who has no
+# allowance to use up (assert_member_quota). pgTAP 25, 35, 86, 890 and 966 run them.
+assert_member_quota@1307
+create_managed_member@1307
+create_workspace@1307
+create_workspace_twin@1307
+join_workspace@1307
+set_billing_rule@1307
+set_billing_rules@1307
