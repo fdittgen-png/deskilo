@@ -6043,7 +6043,7 @@ routine public.reminder_email_target_v1(p_workspace_id uuid, p_invoice_id uuid) 
 routine public.reminder_email_targets_v1(p_workspace_id uuid, p_invoice_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8d24dc83294e
 routine public.reminder_queue_push(p_intent_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:service_role | body:1423564acaf2
 routine public.remove_account_group_member(p_group uuid, p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:54961220ca5d
-routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:fcf4a27fca49
+routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:06dbf45f67d2
 routine public.remove_conversation_participant(p_conversation_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:695b1773b84f
 routine public.remove_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:06705ab617d9
 routine public.rename_administrator_role(p_workspace_id uuid, p_names jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:43ea7b4c414c
