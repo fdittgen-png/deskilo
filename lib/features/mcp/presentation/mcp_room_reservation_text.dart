@@ -22,6 +22,7 @@ String roomReservationText(AppLocalizations l10n, AppFormat format, RoomReservat
       RoomAskedFor.ownWork => l10n.mcpConfirmRoomOwnWork,
       null => null,
     },
+    if (asked.price case final price?) l10n.mcpConfirmRoomPrice(format.money(price.minor, currency: price.currency)),
     if (asked.note.isNotEmpty) asked.note,
   ].join('\n');
 }

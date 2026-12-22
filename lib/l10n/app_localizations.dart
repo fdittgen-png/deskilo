@@ -28561,6 +28561,18 @@ abstract class AppLocalizations {
   /// **'Classes on request'**
   String get featureSessionRequestsTitle;
 
+  /// description of the feature: a practitioner pays for a room reserved for their own work
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.'**
+  String get featureSessionRoomHireDesc;
+
+  /// name of the feature: a practitioner pays for a room
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire'**
+  String get featureSessionRoomHireTitle;
+
   /// description of the feature: a practitioner reserves a room
   ///
   /// In en, this message translates to:
@@ -43093,6 +43105,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For your own work'**
   String get mcpConfirmRoomOwnWork;
+
+  /// a room an assistant asks to reserve: what it costs the person who confirms
+  ///
+  /// In en, this message translates to:
+  /// **'Costs {price}'**
+  String mcpConfirmRoomPrice(String price);
 
   /// #3937 mcp_confirmation: the share and the day it applies from
   ///
@@ -59603,6 +59621,18 @@ abstract class AppLocalizations {
   /// **'Quotes'**
   String get quotesTitle;
 
+  /// rate card of a studio room: the field that says whose price it is
+  ///
+  /// In en, this message translates to:
+  /// **'Price for'**
+  String get rateCardFor;
+
+  /// rate card of a studio room: the price of everyone without one of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Every practitioner'**
+  String get rateCardForEveryone;
+
   /// #3061 shared read-failure messages: connectivity and denied access
   ///
   /// In en, this message translates to:
@@ -61079,6 +61109,36 @@ abstract class AppLocalizations {
   /// **'{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}'**
   String refusalSessionRequestsClosed(int hours);
 
+  /// linking a customer to a practitioner refused
+  ///
+  /// In en, this message translates to:
+  /// **'This customer cannot be invoiced here'**
+  String get refusalSessionRoomCustomerUnknown;
+
+  /// invoicing a room reservation refused: nothing is owed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is owed for this reservation, or not yet'**
+  String get refusalSessionRoomHireNotDue;
+
+  /// a room reservation refused: nobody to invoice it to
+  ///
+  /// In en, this message translates to:
+  /// **'Link a billing customer first'**
+  String get refusalSessionRoomNoBillingCustomer;
+
+  /// a room reservation refused: the room has no price
+  ///
+  /// In en, this message translates to:
+  /// **'No hire price is set for this room, ask the business'**
+  String get refusalSessionRoomNoHirePrice;
+
+  /// a room reservation refused: no service to invoice it as
+  ///
+  /// In en, this message translates to:
+  /// **'The business has not chosen the service room hire is invoiced as'**
+  String get refusalSessionRoomNoHireService;
+
   /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then
   ///
   /// In en, this message translates to:
@@ -61222,6 +61282,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The room is reserved then'**
   String get refusalSessionRoomReserved;
+
+  /// choosing the service room hire is invoiced as refused
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not on offer here'**
+  String get refusalSessionRoomServiceUnknown;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
   ///
@@ -69518,6 +69584,18 @@ abstract class AppLocalizations {
   /// **'Put the person on the waiting list'**
   String get settingChoiceSessionsRequestWhenFullWaiting;
 
+  /// choice of sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'One invoice per month'**
+  String get settingChoiceSessionsRoomHireInvoicingMonth;
+
+  /// choice of sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'One invoice per reservation'**
+  String get settingChoiceSessionsRoomHireInvoicingReservation;
+
   /// choice of sessions.room_reserve_approval
   ///
   /// In en, this message translates to:
@@ -70561,6 +70639,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.'**
   String get settingHintSessionsRequestWhenFull;
+
+  /// hint of the setting sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.'**
+  String get settingHintSessionsRoomHireInvoicing;
+
+  /// hint of the setting sessions.room_hire_late_share
+  ///
+  /// In en, this message translates to:
+  /// **'The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.'**
+  String get settingHintSessionsRoomHireLateShare;
+
+  /// hint of the setting sessions.room_hire_service
+  ///
+  /// In en, this message translates to:
+  /// **'The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.'**
+  String get settingHintSessionsRoomHireService;
 
   /// hint of the setting sessions.room_reserve_ahead_days
   ///
@@ -71690,6 +71786,24 @@ abstract class AppLocalizations {
   /// **'Classes: accepting a request when full'**
   String get settingLabelSessionsRequestWhenFull;
 
+  /// label of the setting sessions.room_hire_invoicing
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: invoicing'**
+  String get settingLabelSessionsRoomHireInvoicing;
+
+  /// label of the setting sessions.room_hire_late_share
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: late cancellation'**
+  String get settingLabelSessionsRoomHireLateShare;
+
+  /// label of the setting sessions.room_hire_service
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire: service on the invoice'**
+  String get settingLabelSessionsRoomHireService;
+
   /// label of the setting sessions.room_reserve_ahead_days
   ///
   /// In en, this message translates to:
@@ -72019,6 +72133,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setting saved'**
   String get settingSaved;
+
+  /// a setting that names a service: the one chosen is gone
+  ///
+  /// In en, this message translates to:
+  /// **'The service chosen is no longer on offer. Choose another.'**
+  String get settingServiceGone;
+
+  /// a setting that names a service: none is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No service chosen'**
+  String get settingServiceNone;
+
+  /// a setting that names a service: the field to pick it
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service'**
+  String get settingServicePick;
 
   /// #2485 settings: Unit.
   ///
