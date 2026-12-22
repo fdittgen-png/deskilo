@@ -4195,7 +4195,8 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung wie gewählt zum niedrigsten Gesamtpreis der Zeilen des Platzes.
 - Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
-- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden.
+- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
+- Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 
 ### Einen Platz einrichten
 

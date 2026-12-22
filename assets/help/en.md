@@ -4195,7 +4195,8 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
-- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.
+- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 
 ### Set up a seat
 
