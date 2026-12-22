@@ -261,7 +261,8 @@ void main() {
       _en.purchaseOrderColumnPrice,
       _en.purchaseOrderColumnTotal,
     ]) {
-      expect(find.text(heading), findsOneWidget, reason: heading);
+      final lines = find.byKey(const ValueKey('purchase-order-lines-2026-0001'));
+      expect(find.descendant(of: lines, matching: find.text(heading)), findsOneWidget, reason: heading);
     }
     expect(_inStock(1, '40 kg'), findsOneWidget);
     expect(_ofLine(2, '–'), findsOneWidget, reason: 'paper towels are not stock');
