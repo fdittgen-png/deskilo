@@ -36550,6 +36550,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'son unité n\'a pas de conversion exacte vers celle de la ligne de commande';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Reprendre la quantité acceptée';
+
+  @override
   String get purchaseMatchTitle => 'Comparaison avec la commande';
 
   @override
@@ -51085,7 +51088,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.';
+      'Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n\'est commandé ni envoyé tant que vous ne le confirmez pas.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand en stock · $onOrder en commande · $promised promis';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand en stock · pour tous les lieux : $onOrder en commande, $promised promis';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -51098,6 +51115,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted dans des brouillons de commande';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.';
 
@@ -51106,8 +51128,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n’est au niveau de son seuil ou en dessous.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand en stock · seuil $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · seuil $point';
   }
 
   @override
@@ -51119,6 +51141,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Aucun fournisseur choisi';
+
+  @override
+  String get stockReorderOnItsWay => 'En route';
+
+  @override
+  String get stockReorderOpenDraft => 'Ouvrir le brouillon de commande';
 
   @override
   String get stockReorderPointActive => 'Utilisé';
@@ -51185,6 +51213,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Que commander';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lignes de commande ne sont pas comptées : leur unité n\'a pas de conversion',
+      one:
+          '$count ligne de commande n\'est pas comptée : son unité n\'a pas de conversion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ont besoin d’un prix',
+      one: '$count ligne a besoin d’un prix',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>

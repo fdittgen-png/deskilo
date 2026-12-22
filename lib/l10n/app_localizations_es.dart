@@ -36377,6 +36377,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'su unidad no tiene una conversión exacta a la de la línea del pedido';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Tomar la cantidad aceptada';
+
+  @override
   String get purchaseMatchTitle => 'Comparación con el pedido';
 
   @override
@@ -50854,7 +50857,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Se crea un borrador de pedido: nada se pide, valora ni envía hasta que lo confirme.';
+      'Se crea un borrador de pedido con los precios, las cantidades y el plazo de su proveedor: nada se pide ni se envía hasta que lo confirme.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand disponibles · $onOrder pedidos · $promised comprometidos';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand disponibles · para todos los lugares: $onOrder pedidos, $promised comprometidos';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50867,6 +50884,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted en borradores de pedido';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Lo que está en su punto de reposición o por debajo, por sede, y qué pedir a quién. Aquí no se pide nada: un borrador espera su confirmación.';
 
@@ -50875,8 +50897,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nada está en su punto de reposición ni por debajo.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand disponibles · punto de reposición $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · punto de reposición $point';
   }
 
   @override
@@ -50888,6 +50910,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Ningún proveedor elegido';
+
+  @override
+  String get stockReorderOnItsWay => 'En camino';
+
+  @override
+  String get stockReorderOpenDraft => 'Abrir el borrador de pedido';
 
   @override
   String get stockReorderPointActive => 'En uso';
@@ -50954,6 +50982,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Qué pedir';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count líneas de pedido no se cuentan: su unidad no tiene conversión',
+      one: '$count línea de pedido no se cuenta: su unidad no tiene conversión',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas necesitan un precio',
+      one: '$count línea necesita un precio',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>

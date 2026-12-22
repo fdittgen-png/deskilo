@@ -36450,6 +36450,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'la sua unità non ha una conversione esatta in quella della riga d\'ordine';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Usa la quantità accettata';
+
+  @override
   String get purchaseMatchTitle => 'Confronto con l\'ordine';
 
   @override
@@ -50932,7 +50935,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Viene creata una bozza d’ordine: nulla viene ordinato, valorizzato o inviato finché non la conferma.';
+      'Viene creata una bozza d\'ordine con i prezzi, le quantità e i tempi di consegna del fornitore: nulla viene ordinato o inviato finché non la conferma.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand disponibili · $onOrder in ordine · $promised promessi';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand disponibili · per tutti i luoghi: $onOrder in ordine, $promised promessi';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -50945,6 +50962,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in bozze d\'ordine';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Ciò che è al suo punto di riordino o sotto, per sede, e cosa ordinare a chi. Qui non si ordina nulla: una bozza attende la Sua conferma.';
 
@@ -50952,8 +50974,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReorderLowEmpty => 'Nulla è al punto di riordino o sotto.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand disponibili · punto di riordino $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · punto di riordino $point';
   }
 
   @override
@@ -50965,6 +50987,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Nessun fornitore scelto';
+
+  @override
+  String get stockReorderOnItsWay => 'In arrivo';
+
+  @override
+  String get stockReorderOpenDraft => 'Apri la bozza d\'ordine';
 
   @override
   String get stockReorderPointActive => 'In uso';
@@ -51031,6 +51059,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Cosa ordinare';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count righe d\'ordine non sono contate: la loro unità non ha conversione',
+      one:
+          '$count riga d\'ordine non è contata: la sua unità non ha conversione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe hanno bisogno di un prezzo',
+      one: '$count riga ha bisogno di un prezzo',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>

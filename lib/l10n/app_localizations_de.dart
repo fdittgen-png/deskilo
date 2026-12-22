@@ -36501,6 +36501,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'ihre Einheit lässt sich nicht exakt in die der Bestellzeile umrechnen';
 
   @override
+  String get purchaseMatchTakeAccepted => 'Angenommene Menge übernehmen';
+
+  @override
   String get purchaseMatchTitle => 'Abgleich mit der Bestellung';
 
   @override
@@ -51014,7 +51017,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReorderDraftHelp =>
-      'Es wird ein Bestellentwurf erstellt: Nichts wird bestellt, bepreist oder gesendet, bis Sie ihn bestätigen.';
+      'Es wird ein Bestellentwurf mit den Preisen, Mengen und der Lieferzeit Ihres Lieferanten erstellt: Nichts wird bestellt oder gesendet, bis Sie ihn bestätigen.';
+
+  @override
+  String stockReorderFigures(String onHand, String onOrder, String promised) {
+    return '$onHand vorrätig · $onOrder bestellt · $promised zugesagt';
+  }
+
+  @override
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  ) {
+    return '$onHand vorrätig · für alle Orte: $onOrder bestellt, $promised zugesagt';
+  }
 
   @override
   String stockReorderGapRow(String site, String quantity) {
@@ -51027,6 +51044,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockReorderInDrafts(String drafted) {
+    return '$drafted in Bestellentwürfen';
+  }
+
+  @override
   String get stockReorderIntro =>
       'Was auf oder unter seinem Meldebestand liegt, je Standort, und was bei wem zu bestellen ist. Hier wird nichts bestellt: Ein Entwurf wartet auf Ihre Bestätigung.';
 
@@ -51035,8 +51057,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nichts liegt auf oder unter dem Meldebestand.';
 
   @override
-  String stockReorderLowRow(String site, String onHand, String point) {
-    return '$site · $onHand vorrätig · Meldebestand $point';
+  String stockReorderLowRow(String site, String point) {
+    return '$site · Meldebestand $point';
   }
 
   @override
@@ -51048,6 +51070,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReorderNoSupplierTitle => 'Kein Lieferant gewählt';
+
+  @override
+  String get stockReorderOnItsWay => 'Unterwegs';
+
+  @override
+  String get stockReorderOpenDraft => 'Bestellentwurf öffnen';
 
   @override
   String get stockReorderPointActive => 'In Gebrauch';
@@ -51114,6 +51142,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReorderToOrderTitle => 'Was zu bestellen ist';
+
+  @override
+  String stockReorderUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Bestellzeilen sind nicht gezählt: Ihre Einheit hat keine Umrechnung',
+      one:
+          '$count Bestellzeile ist nicht gezählt: Ihre Einheit hat keine Umrechnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockReorderWithoutPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen brauchen einen Preis',
+      one: '$count Zeile braucht einen Preis',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockRequiredArticle =>

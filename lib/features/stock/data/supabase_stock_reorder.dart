@@ -88,6 +88,6 @@ class SupabaseStockReorder implements StockReorder {
       },
     );
     final r = JsonReader.of(answer, context: 'create_replenishment_draft_v1');
-    return (orderId: r.stringOrNull('id'), number: r.stringOrNull('number'));
+    return (orderId: r.stringOrNull('id'), number: r.stringOrNull('number'), withoutPrice: r.integer('without_price'));
   }
 }
