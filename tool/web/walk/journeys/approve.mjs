@@ -59,8 +59,9 @@ async function openPayments(app, t) {
 
 /**
  * Gives the administrators what the partner needs: the requests, the calendar they stand in, and the own account. A new
- * business gives them none of these. The finances they do have, until the first right is ticked here; then only what is
- * ticked counts, so that one is asked for as well.
+ * business gives them none of these. The finances and the members they do have, until the first right is ticked here;
+ * then only what is ticked counts (#5490), so these are asked for as well. Without the members a request says how many
+ * people it waits for, but not who they are.
  */
 async function equipAdministrators(owner, t) {
   await owner.step('opens the rights of the administrators', async (app) => {
@@ -69,7 +70,8 @@ async function equipAdministrators(owner, t) {
     // The page opens on the owner, who has every right: a box ticked there would prove nothing.
     await gone(app, t('rolesYourRole'));
   });
-  for (const right of ['permUseMessages', 'permViewCalendar', 'permViewMyMoney', 'permViewFinances']) {
+  for (const right of ['permUseMessages', 'permViewCalendar', 'permViewMyMoney', 'permViewFinances',
+    'permViewDirectory']) {
     await owner.step('gives them "' + t(right) + '"', (app) => app.set(t(right), true));
   }
 }
@@ -185,7 +187,7 @@ export default {
       await gone(app, waiting, ARRIVES);
     });
     await partner.expectAmount(paymentOf(partner, t), PAID_CENTS);
-    // This page was read before the owner accepted; what it lists now came to it without a reload.
+    // With live updates this page was read before the owner accepted, and nobody loaded it again since.
     await partner.step('opens the own payments', (app) => openPayments(app, t));
     await partner.expectAmount(NOTE, PAID_CENTS);
   },
