@@ -165,7 +165,7 @@ select is((select count(*)::int from public.sales_policy_overrides), 0, 'and not
 select is(pg_temp.code(pg_temp.policy(1, pg_temp.u(101), 'customer', pg_temp.u(202)::text, false)), 'DKU04',
   'a member who is no customer has no policy');
 select is(pg_temp.code(pg_temp.policy(1, pg_temp.u(101), 'group', pg_temp.u(999)::text, false)), 'DKU12', 'nor an unknown group');
-select is(pg_temp.code(pg_temp.policy(1, pg_temp.u(101), 'group', current_setting('g.id'), false, 'free_lunch')), '22023',
+select is(pg_temp.code(pg_temp.policy(1, pg_temp.u(101), 'group', current_setting('g.id'), false, 'free_lunch')), 'DKQ06',
   'there is no third policy');
 select is(pg_temp.code(pg_temp.policy(3, pg_temp.u(101), 'group', current_setting('g.id'), false)), 'DKN01',
   'who may issue but not manage customers sets none');

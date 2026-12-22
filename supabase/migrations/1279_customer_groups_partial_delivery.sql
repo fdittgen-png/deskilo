@@ -434,7 +434,7 @@ begin
     raise exception 'reading the sales policies needs the right to read customers or orders' using errcode = 'DKN01';
   end if;
   if p_scope is null or p_scope not in ('workspace', 'group', 'customer') then
-    raise exception 'a sales policy is the business''s, a group''s or a customer''s' using errcode = '22023';
+    raise exception 'a sales policy is the business''s, a group''s or a customer''s' using errcode = 'DKQ06', detail = 'scope';
   end if;
   if p_scope = 'group' and not exists (select 1 from public.customer_groups g
                                         where g.id = p_id and g.workspace_id = p_workspace_id) then
@@ -460,7 +460,7 @@ begin
   perform public.billing_manage_guard(p_workspace_id);
   if p_scope is null or p_scope not in ('group', 'customer') or p_policy is null
      or p_policy not in ('partial_delivery', 'delivery_charges') then
-    raise exception 'a known sales policy is set on a group or a customer' using errcode = '22023';
+    raise exception 'a known sales policy is set on a group or a customer' using errcode = 'DKQ06', detail = 'policies';
   end if;
   -- the group or the customer is the lock: two changes of one policy take turns
   if p_scope = 'group' then
