@@ -939,7 +939,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 **Passaggi**
 
-1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e offre **Le mie** solo se tiene una sala. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
 4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.

@@ -5161,7 +5161,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose pas **Les miennes**. Les flèches passent à un autre jour.
+1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose **Les miennes** que si vous gardez une salle. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
 4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.

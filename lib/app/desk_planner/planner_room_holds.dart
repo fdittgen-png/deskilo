@@ -101,7 +101,7 @@ class _HoldBlock extends StatelessWidget {
                 maxHeight: double.infinity,
                 child: Text(
                   [
-                    source == PlanColumnSource.rooms ? roomHoldTitle(l10n, hold) : hold.room,
+                    if (source == PlanColumnSource.rooms) roomHoldTitle(l10n, hold) else hold.room,
                     hours,
                     ...roomHoldLines(l10n, hold),
                   ].join('\n'),

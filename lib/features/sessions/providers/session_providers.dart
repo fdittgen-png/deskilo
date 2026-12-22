@@ -31,10 +31,10 @@ export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // 
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
 export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
-// #3635 -- the roster's fake and its values, for the Demo through the same one import
-export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_room_reservations.dart'
     show InMemorySessionRoomReservations, KeptRoomReservation, RoomCaller, RoomClass, RoomReservationStore, RoomReserveRules;
+// #3635 -- the roster's fake and its values, for the Demo through the same one import
+export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
@@ -51,8 +51,8 @@ export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answ
 export '../domain/session_desk_customers.dart';
 export '../domain/session_join_requests.dart'; // the Demo's requests to join a class answer the same port
 export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
-// #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
+// #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_room_reservations.dart'
     show RoomHoldDetails, RoomPurpose, RoomReservationState, RoomReserveRequest, SessionRoomReservationPort;

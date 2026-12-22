@@ -25,7 +25,7 @@ class _Server implements SessionRoomReservationPort {
     ids.add(id);
     await Future<void>.delayed(Duration.zero);
     if (makes) made.add(id);
-    if (fails case final e?) throw e;
+    if (fails case final e?) return Future.error(e);
     return _answer;
   }
 

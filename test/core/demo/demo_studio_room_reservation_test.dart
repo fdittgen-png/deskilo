@@ -6,14 +6,12 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
-import 'package:deskilo/features/sessions/data/in_memory_session_room_reservations.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
