@@ -76,7 +76,7 @@ create function pg_temp.can_issue(n int, p_vat text default null) returns boolea
 select is((select count(*)::int from rule_before where issues), 17, 'the earlier rule let the sixteen and the changed production one issue');
 select is((select count(*)::int from cases where pg_temp.can_issue(n)), 0, 'without the update nobody would issue');
 
--- BEGIN UPGRADE 1278
+-- BEGIN UPGRADE 1278_national_channel_authorisation.sql
 update public.national_channel_acceptances a
    set kept_open_binding = case when a.environment = 'production' then '*'
                                 else public.national_channel_binding(a.workspace_id, a.channel) end,

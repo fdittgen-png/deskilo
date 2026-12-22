@@ -5,7 +5,12 @@
 // what is recorded names the issuer and the connection that were shown.
 import 'package:deskilo/core/instance/national_channels.dart';
 import 'package:deskilo/core/instance/national_channels_providers.dart';
+import 'package:deskilo/features/auth/domain/second_factor.dart';
+import 'package:deskilo/features/mcp/application/eligibility_review.dart';
+import 'package:deskilo/features/mcp/domain/mcp_context.dart';
 import 'package:deskilo/features/mcp/presentation/national_channels_sheet.dart';
+import 'package:deskilo/features/mcp/presentation/widgets/second_factor_sheet.dart';
+import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,7 +36,57 @@ class _Channels implements NationalChannelAuthorisations {
       recorded.add((issuer, reference, authorisedOn));
 }
 
+/// An operator with an authenticator app whose session has no second factor
+/// yet: the code 123456 is the right one.
+class _Review extends Fake implements EligibilityReview {
+  bool _verified = false;
+
+  @override
+  Future<SecondFactorState> secondFactor([McpScope? scope]) async =>
+      SecondFactorState(aal2: _verified, verifiedTotpId: 'factor');
+
+  @override
+  Future<void> verify(String factorId, String code, [McpScope? scope]) async {
+    if (code != '123456') throw StateError('wrong code');
+    _verified = true;
+  }
+}
+
+/// Opens the screen for that operator and presses "Record the authorisation".
+Future<void> _askToRecord(WidgetTester tester) async {
+  await pumpApp(tester, const NationalChannelsScreen(), overrides: [
+    ...standardTestOverrides(),
+    nationalChannelAuthorisationsProvider.overrideWithValue(_Channels()),
+    eligibilityReviewProvider.overrideWithValue(_Review()),
+  ]);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('national-channel-record-w1')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('without a second factor the form does not open', (tester) async {
+    await _askToRecord(tester);
+    expect(find.byKey(const ValueKey('national-channel-save')), findsNothing);
+    Navigator.of(tester.element(find.byType(SecondFactorSheet))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(SecondFactorSheet), findsNothing);
+    expect(find.byKey(const ValueKey('national-channel-save')), findsNothing);
+  });
+
+  testWidgets('a wrong code opens nothing, the right one opens the form', (tester) async {
+    await _askToRecord(tester);
+    await tester.enterText(find.byKey(const ValueKey('mfa-code')), '000000');
+    await tester.tap(find.byKey(const ValueKey('mfa-verify')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SecondFactorSheet), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('mfa-code')), '123456');
+    await tester.tap(find.byKey(const ValueKey('mfa-verify')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SecondFactorSheet), findsNothing);
+    expect(find.byKey(const ValueKey('national-channel-save')), findsOneWidget);
+  });
+
   testWidgets('who issues without evidence is said, and only a connected issuer is recordable', (tester) async {
     await pumpApp(tester, const NationalChannelsScreen(), overrides: [
       ...standardTestOverrides(),
