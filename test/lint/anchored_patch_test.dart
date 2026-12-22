@@ -29,11 +29,6 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1262 restates save_customer_order_draft_v1 (1261, itself a whole restatement that no migration patched since) from
-  // that text; against it the change is the configured prices of the lines, worked out once the draft's currency is set,
-  // for a new order and a later save alike. pgTAP 894 runs it; 850 to 853, 857, 872 to 882 and 890 to 899 keep their
-  // answers.
-  'save_customer_order_draft_v1@1262',
   // 1261 restates save_customer_order_draft_v1 (1253, patched by 1256 and 1258) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the line origins, the line
   // days); against it the change is the answer naming the draft's currency (3 lines). pgTAP 857 runs it; 850, 851,
@@ -566,6 +561,11 @@ const _reviewed = {
   // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
   // pgTAP 475 and 640 prove the body.
   'who_can_access_me@1034',
+  // 1265 restates save_customer_order_draft_v1 (1261, itself a whole restatement that no migration patched since) from
+  // that text; against it the change is the configured prices of the lines, worked out once the draft's currency is set,
+  // for a new order and a later save alike. pgTAP 894 runs it; 850 to 853, 857, 872 to 882 and 890 to 899 keep their
+  // answers.
+  'save_customer_order_draft_v1@1265',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`

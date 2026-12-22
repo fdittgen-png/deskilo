@@ -317,6 +317,8 @@ List<Override> standardTestOverrides({
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
   SessionBookingPort? sessionBooking,
   SessionRosterPort? sessionRoster,
+  // the requests to join a class: the Demo's over the book above, decided by nobody unless a test gives its own
+  SessionJoinRequestPort? sessionJoinRequests,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -468,6 +470,18 @@ List<Override> standardTestOverrides({
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    // no test reaches the server's requests by accident
+    sessionJoinRequestPortProvider.overrideWith(
+      (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
+        switch (ref.watch(sessionBookingPortProvider)) {
+          final DemoSessionBooking book => book,
+          _ => DemoSessionBooking(() => kTestNow),
+        },
+        me: () => ref.read(myMemberProvider).value?.id ?? '',
+        decides: () => false,
+        now: () => kTestNow,
+      ),
+    ),
     // #3635 — no test reaches the server's roster by accident
     sessionRosterPortProvider.overrideWith(
       (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),

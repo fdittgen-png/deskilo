@@ -611,7 +611,7 @@ $o$,
     $n$    'requested_on', public.document_day(p_line ->> 'requested_on'),
     'price_source', nullif(p_line ->> 'price_source', ''))));
 $n$);
-  if v_def is null then raise exception '1262: customer_quote_line_clean anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: customer_quote_line_clean anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the quote's save: the same rule on the quote's date, in the business's currency
@@ -624,7 +624,7 @@ $o$,
   v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb),
                                           v_on, null, null, null);
 $n$);
-  if v_def is null then raise exception '1262: save_customer_quote_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: save_customer_quote_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the confirmation and the sending: a price that moved since the draft was saved is seen before it is binding
@@ -636,7 +636,7 @@ $o$,
                                          v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
 $n$);
-  if v_def is null then raise exception '1262: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -646,7 +646,7 @@ $o$,
     $n$  perform public.document_prices_current(p_workspace_id, v_q.subject_member_id, v_rev.lines, v_rev.issued_on, null, null, null);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_q.subject_member_id,
 $n$);
-  if v_def is null then raise exception '1262: send_customer_quote_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: send_customer_quote_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the readers: where each line's price comes from, read from the lines as entered, which every revision keeps
@@ -662,7 +662,7 @@ $o$,
           then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,
                                               public.customer_order_revision_currency(r)) else '[]'::jsonb end,
 $n$);
-  if v_def is null then raise exception '1262: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -673,11 +673,11 @@ $o$,
         -- where each line's price comes from, its list price and the percentage taken off it
         'line_prices', public.document_line_prices(r.lines),
 $n$);
-  if v_def is null then raise exception '1262: customer_quote_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1265: customer_quote_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1262);
+select public.set_deskilo_schema_version(1265);

@@ -1259,7 +1259,7 @@ constraint export_tables.export_tables_required_permission_check CHECK (((requir
 constraint export_tables.export_tables_table_name_check CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))
 constraint export_tables.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint feature_registry_entries.feature_registry_entries_check CHECK (((parent IS NULL) OR (parent <> feature_key)))
-constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR ((cardinality(countries) > 0) AND country_codes_ok(countries)))) NOT VALID
+constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR ((cardinality(countries) > 0) AND country_codes_ok(array_remove(countries, '@eu'::text)))))
 constraint feature_registry_entries.feature_registry_entries_feature_key_check CHECK ((feature_key ~ '^[A-Za-z][A-Za-z0-9]*$'::text))
 constraint feature_registry_entries.feature_registry_entries_pkey PRIMARY KEY (feature_key)
 constraint feature_registry_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -5015,6 +5015,7 @@ routine public.feature_effective_in(p_flags jsonb, p_key text) -> boolean | func
 routine public.feature_operation_allowed(p_workspace uuid, p_feature text, p_operation text) -> boolean | function | definer | stable | exec:service_role | body:084f4cf0e3a0
 routine public.feature_raw(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:e938037b749d
 routine public.feature_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:6949425d71dd
+routine public.feature_registry_countries_repair() -> integer | function | invoker | volatile | exec:service_role | body:f7111a2ee3bd
 routine public.federation_answer_wait() -> interval | function | definer | stable | exec: | body:ecc7c683d6e9
 routine public.federation_envelope_headers(p_purpose text, p_target uuid, p_event uuid, p_path text, p_body jsonb) -> jsonb | function | definer | volatile | exec: | body:dc4baaa18342
 routine public.federation_inbox_accept(p_method text, p_path text, p_headers jsonb, p_body_b64 text) -> jsonb | function | definer | volatile | exec:service_role | body:9eb383212bb9
@@ -5667,6 +5668,7 @@ routine public.national_channel_from_transmission() -> trigger | function | defi
 routine public.national_channel_from_verifactu() -> trigger | function | definer | volatile | exec:service_role | body:70ca77cbb29e
 routine public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e312e7b3d14a
 routine public.next_document_number(p_workspace_id uuid, p_journal text) -> text | function | definer | volatile | exec:service_role | body:fd6010808751
+routine public.normalized_country_codes(p_codes text[]) -> text[] | function | invoker | stable | exec:service_role | body:cc902bbc03c7
 routine public.note_push_mentions(p_note uuid) -> uuid[] | function | definer | stable | exec:service_role | body:323630271acb
 routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:c29f35cbeacb
 routine public.notify_pending_event() -> trigger | function | definer | volatile | exec:service_role | body:eec44d3ce2d5

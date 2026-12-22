@@ -27,7 +27,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking, DemoSessionJoinRequests;
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -1838,6 +1838,39 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         return booked.booking.state == SessionBookingState.held && booked.booking.deposit?.amountMinor == 1500 &&
             nextFreeTimesOf(e.details).isNotEmpty;
       }
+    },
+  ),
+  // Classes on request: Advanced inversions (Dalia, Saturday, six places) is joined on request; one request was accepted,
+  // one declined with a reason, one waits and one lapsed the Saturday before. Bruno asks to join, Ada accepts, and
+  // Bruno's Me shows the class booked.
+  WorkspaceFeature.sessionRequests: _action(
+    _member,
+    'Bruno asks to join Saturday\'s Advanced inversions with Dalia, a class of six places joined on request, and his '
+        'request waits for the studio beside Tom\'s; Ada accepts it and Bruno\'s Me shows the class booked. Ellie\'s '
+        'request was accepted, Priya\'s declined with a reason, and Sam\'s lapsed unanswered the Saturday before',
+    (w) async {
+      final book = DemoSessionBooking(w.f.money.clock);
+      var me = 'member-2';
+      var decides = false;
+      final requests = DemoSessionJoinRequests(book, me: () => me, decides: () => decides, now: w.f.money.clock);
+      final seeded = {for (final r in requests.all) r.person: r};
+      const id = DemoSessionBooking.demoInversionsId;
+      final sent = await requests.send(demoFirstSpaceId, requestId: 'r-bruno', sessionId: id, memberId: me,
+          message: 'I hold a headstand.');
+      final waits = (await requests.mine(demoFirstSpaceId)).single.waits;
+      (me, decides) = ('member-1', true);
+      final open = await requests.waiting(demoFirstSpaceId);
+      final accepted = await requests.decide(demoFirstSpaceId, requestId: 'r-ada',
+          joinRequestId: open.singleWhere((r) => r.memberId == 'member-2').id, accept: true);
+      final mine = book.mineOf('member-2', workspaceId: demoFirstSpaceId, workspaceName: 'Atelier du Marché');
+      final s = book.sessionOf(id)!;
+      return s.join == SessionJoinMode.request && s.capacity == 6 && s.startsAt.weekday == DateTime.saturday &&
+          seeded['Ellie Hughes']?.state == JoinRequestState.accepted &&
+          (seeded['Priya Shah']?.reason ?? '').isNotEmpty && seeded['Tom Ellis']?.waits == true &&
+          seeded['Sam Carter']?.state == JoinRequestState.lapsed &&
+          sent.state == JoinRequestState.requested && waits && open.length == 2 &&
+          accepted.outcome == JoinRequestOutcome.booked && s.taken == 2 &&
+          mine.any((m) => m.sessionId == id && m.state == SessionBookingState.booked);
     },
   ),
   // #4620 — the main activity first: Ada puts the classes first for the members; the staff keep the calendar first.

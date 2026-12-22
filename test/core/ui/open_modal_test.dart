@@ -44,7 +44,7 @@ Widget _dialog(String title) => AlertDialog(
 );
 
 void main() {
-  testWidgets('a double tap opens the dialog once, and both taps hear its answer', (tester) async {
+  testWidgets('a double tap opens the dialog once, and the first tap alone hears its answer', (tester) async {
     final answers = <Future<String?>>[];
     await tester.pumpWidget(
       _page((context) => answers.add(showAppDialog<String>(context: context, builder: (_) => _dialog('room')))),
@@ -56,10 +56,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(answers, hasLength(2));
-    expect(identical(answers[0], answers[1]), isTrue);
     await tester.tap(find.byKey(const ValueKey('room-close')));
     await tester.pumpAndSettle();
-    expect(await answers[1], 'closed');
+    expect(await answers[0], 'closed');
+    // the second tap hears null: a caller that writes after a yes would otherwise write twice for one yes
+    expect(await answers[1], isNull);
   });
 
   testWidgets('a double click of a mouse on the web opens the dialog once', (tester) async {
@@ -185,14 +186,14 @@ void main() {
     expect(await openModal<bool>(context, () async => true, id: 'y'), isTrue);
   });
 
-  testWidgets('a repeat that does not share the answer hears null when the modal closes, a failure included', (
+  testWidgets('a repeat hears null when the modal closes, a failure included', (
     tester,
   ) async {
     await tester.pumpWidget(_page((_) {}));
     final context = tester.element(find.text('Open'));
     for (final fails in [false, true]) {
       final modal = Completer<String?>();
-      Future<String?> ask() => openModal<String>(context, () => modal.future, id: 'z', shareAnswer: false);
+      Future<String?> ask() => openModal<String>(context, () => modal.future, id: 'z');
       final first = ask();
       var heard = false;
       final second = ask().then((answer) {
