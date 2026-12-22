@@ -32169,6 +32169,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderDeliveryPartial => 'Consegnato in parte';
 
   @override
+  String orderDeliveryUnknown(String word) {
+    return 'Stato della consegna sconosciuto: $word';
+  }
+
+  @override
   String orderDiscountAboveMost(String percent) {
     return 'Su un ordine è consentito al massimo $percent.';
   }
@@ -32969,6 +32974,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partialDeliverySourceOrder => 'ordine';
+
+  @override
+  String partialDeliverySourceUnknown(String word) {
+    return 'livello sconosciuto: $word';
+  }
 
   @override
   String get partialDeliverySourceWorkspace => 'azienda';

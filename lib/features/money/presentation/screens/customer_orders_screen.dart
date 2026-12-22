@@ -261,7 +261,7 @@ class _OrdersTable extends StatelessWidget {
       sortKey: (o) => o.delivery?.state.index ?? -1,
       cell: (_, o) => Align(
         alignment: AlignmentDirectional.centerStart,
-        child: orderDeliveryChip(l10n, o) ?? const SizedBox.shrink(),
+        child: orderDeliveryChip(l10n, o.delivery) ?? const SizedBox.shrink(),
       ),
     );
 
@@ -371,7 +371,7 @@ class _OrdersTable extends StatelessWidget {
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn ? orderDeliveryChip(l10n, o) : null)) {
+          subtitle: switch ((wanted(o), orderPaymentChip(context, o), deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null)) {
             ('', null, null) => null,
             (final day, final paid, final delivered) => Wrap(
               spacing: AppSpacing.sm,

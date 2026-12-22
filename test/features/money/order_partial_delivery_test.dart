@@ -8,8 +8,10 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/sales_policy.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
+import 'package:deskilo/features/money/presentation/goods_delivery_sheet.dart';
+import 'package:deskilo/features/money/presentation/orders/order_backlog_view.dart';
+import 'package:deskilo/features/money/presentation/orders/partial_delivery_field.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_groups_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
@@ -20,7 +22,7 @@ import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -152,6 +154,13 @@ class _Port implements GoodsDeliveryPort {
 
 /// Opens the delivery sheet of an order whose lines the server answered with [delivery].
 Future<_Port> _sheet(WidgetTester tester, OrderDelivery delivery) async {
+  final port = await _section(tester, delivery);
+  await _tap(tester, const ValueKey('goods-deliver'));
+  return port;
+}
+
+/// Shows the goods of an order whose lines the server answered with [delivery].
+Future<_Port> _section(WidgetTester tester, OrderDelivery delivery) async {
   final port = _Port();
   await pumpApp(
     tester,
@@ -171,9 +180,18 @@ Future<_Port> _sheet(WidgetTester tester, OrderDelivery delivery) async {
     overrides: [...standardTestOverrides(), goodsDeliveryPortProvider.overrideWithValue(port)],
   );
   await tester.pumpAndSettle();
-  await _tap(tester, const ValueKey('goods-deliver'));
   return port;
 }
+
+/// The delivery of an order with one line of 5 beans, as a server says it with the words [state] and [source].
+OrderDelivery _answered({String? state, String? source}) => OrderDelivery.fromJson(
+  JsonReader({
+    'state': ?state,
+    'lines': [
+      {'line_id': 'l1', 'ordered': '5', 'delivered': '0', 'left': '5', 'allowed': false, 'source': ?source, 'together': false},
+    ],
+  }),
+)!;
 
 EditableText _field(WidgetTester tester, String line) => tester.widget<EditableText>(
   find.descendant(of: find.byKey(ValueKey('goods-deliver-$line')), matching: find.byType(EditableText)),
@@ -244,6 +262,59 @@ void main() {
     expect(port.sent, [
       {'l1': '2'},
     ]);
+  });
+
+  test('the policies of an order keep every yes and no, also of a word this app does not know', () {
+    final policies = SalesPolicies.fromJson(const {'partial_delivery': false, 'gift_wrap': true, 'note': 'x', 'none': null});
+    expect(policies.toWire(), {'partial_delivery': false, 'gift_wrap': true});
+    expect(policies.withPartialDelivery(allowed: null).toWire(), {'gift_wrap': true});
+    for (final raw in [null, 'x', 3, const [true]]) {
+      expect(SalesPolicies.fromJson(raw).toWire(), isNull, reason: '$raw is no object');
+    }
+  });
+
+  test('a level or a state the server does not name is the default; one this app does not know keeps its word', () {
+    final silent = _answered();
+    expect((silent.state, silent.lines.single.partial.source), (OrderDeliveryState.none, SalesPolicySource.standard));
+    final held = _answered(state: 'on_hold', source: 'region');
+    expect((held.state, held.stateWord), (OrderDeliveryState.unknown, 'on_hold'));
+    final partial = held.lines.single.partial;
+    expect((partial.source, partial.sourceWord, partial.allowed), (SalesPolicySource.unknown, 'region', false));
+    expect(partialDeliverySourceText(_en, partial), _en.partialDeliverySourceUnknown('region'));
+    expect(orderDeliveryChip(_en, held)!.label, _en.orderDeliveryUnknown('on_hold'));
+    final customer = PartialDelivery.fromPolicies(const {
+      'partial_delivery': {'allowed': false, 'source': 'region', 'own': false},
+    });
+    expect((customer.source, customer.sourceWord, customer.own), (SalesPolicySource.unknown, 'region', false));
+  });
+
+  testWidgets('a delivery state this app does not know is said, and no delivery is offered on it', (tester) async {
+    await _section(tester, _answered(state: 'on_hold', source: 'line'));
+    expect(find.text(_en.orderDeliveryUnknown('on_hold')), findsOneWidget);
+    expect(find.byKey(const ValueKey('goods-deliver')), findsNothing);
+  });
+
+  testWidgets('the delivery sheet names a level this app does not know by its word, and the line stays locked', (tester) async {
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showGoodsDeliverySheet(
+            context,
+            document: (workspaceId: _ws, source: GoodsDeliverySource.order, sourceId: 'order-1'),
+            open: [DeliverableLine(lineId: 'l1', label: 'Beans', ordered: _q('5'), delivered: ExactQuantity.zero)],
+            delivery: _answered(state: 'none', source: 'region'),
+          ),
+          child: const Text('open'),
+        ),
+      ),
+      size: const Size(390, 844),
+      overrides: [...standardTestOverrides(), goodsDeliveryPortProvider.overrideWithValue(_Port())],
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect((_field(tester, 'l1').readOnly, _field(tester, 'l1').controller.text), (true, '5'));
+    expect(find.textContaining(_en.goodsLineWhole(_en.partialDeliverySourceUnknown('region'))), findsWidgets);
   });
 
   testWidgets('the list filters the orders delivered in part and shows what is left to deliver', (tester) async {

@@ -18007,6 +18007,15 @@
   "orderDeliveryColumn": "Lieferung",
   "orderDeliveryComplete": "Geliefert",
   "orderDeliveryPartial": "Teilweise geliefert",
+  "orderDeliveryUnknown": "Unbekannter Lieferstatus: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "orderDiscountAboveMost": "Auf einen Auftrag sind höchstens {percent} erlaubt.",
   "@orderDiscountAboveMost": {
     "description": "under the order discount field: the percentage typed is above the largest one the business allows",
@@ -18439,6 +18448,15 @@
   "partialDeliverySourceGroup": "Kundengruppe",
   "partialDeliverySourceLine": "diese Zeile",
   "partialDeliverySourceOrder": "Auftrag",
+  "partialDeliverySourceUnknown": "unbekannte Ebene: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "partialDeliverySourceWorkspace": "Unternehmen",
   "partialDeliveryStop": "Gesperrt: nur vollständig",
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",

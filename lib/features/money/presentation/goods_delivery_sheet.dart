@@ -121,7 +121,7 @@ class _DeliveryForm {
           label: '${r.label} · ${l10n.goodsDeliverQuantity}',
           helper: stopped == null
               ? left
-              : '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, stopped.partial.source))}',
+              : '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, stopped.partial))}',
           readOnly: stopped != null,
           // a tap places the cursor and so drops the selection: the first one into a field selects it again
           onTap: () {

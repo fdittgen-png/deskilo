@@ -15,39 +15,52 @@ enum SalesPolicySource {
   workspace('workspace'),
 
   /// Nobody said anything: the default of the app.
-  standard('default');
+  standard('default'),
+
+  /// A level this app does not know: [PartialDelivery.sourceWord] keeps the server's word for it.
+  unknown('');
 
   const SalesPolicySource(this.wire);
 
   /// The server's word.
   final String wire;
 
-  /// The level [wire] names; [standard] for a word this app does not know.
-  static SalesPolicySource of(String? wire) =>
-      values.firstWhere((s) => s.wire == wire, orElse: () => standard);
+  /// The level [wire] names: [standard] when the server names none, [unknown] for a word this app does not know.
+  static SalesPolicySource of(String? wire) => wire == null
+      ? standard
+      : values.where((s) => s != unknown && s.wire == wire).firstOrNull ?? unknown;
 }
 
 /// What holds at one level: whether partial delivery is [allowed], which level says so, and what the level itself says
 /// ([own]; null when it inherits).
 @immutable
 class PartialDelivery {
-  const PartialDelivery({required this.allowed, required this.source, this.own});
+  const PartialDelivery({required this.allowed, required this.source, this.sourceWord, this.own});
 
-  /// Reads the partial delivery of `sales_policies_v1`'s answer.
-  factory PartialDelivery.fromPolicies(Object? raw) {
-    final r = JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.partialDeliveryKey);
+  /// Reads `allowed`, `source` and `own` of [r]; an absent object says what holds before any level says something.
+  factory PartialDelivery.fromJson(JsonReader? r) {
+    final word = r?.stringOrNull('source');
     return PartialDelivery(
       allowed: r?.boolOr('allowed', fallback: true) ?? true,
-      source: SalesPolicySource.of(r?.stringOrNull('source')),
+      source: SalesPolicySource.of(word),
+      sourceWord: word,
       own: switch (r?.raw('own')) { final bool said => said, _ => null },
     );
   }
+
+  /// Reads the partial delivery of `sales_policies_v1`'s answer.
+  factory PartialDelivery.fromPolicies(Object? raw) => PartialDelivery.fromJson(
+    JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.partialDeliveryKey),
+  );
 
   /// What holds before any level says something.
   static const standard = PartialDelivery(allowed: true, source: SalesPolicySource.standard);
 
   final bool allowed;
   final SalesPolicySource source;
+
+  /// The server's own word for [source], which says what an unknown level is; null when it was not read from a server.
+  final String? sourceWord;
   final bool? own;
 
   /// What holds one level below this one, where [own] is said by [source]; this answer when it says nothing.
@@ -62,12 +75,13 @@ class SalesPolicies {
   const SalesPolicies([this._said = const {}]);
 
   /// Reads the `policies` of a header or a line; nothing for anything that is no object.
-  factory SalesPolicies.fromJson(Object? raw) => raw is Map
-      ? SalesPolicies({
-          for (final MapEntry(:key, :value) in raw.entries)
-            if (value is bool) '$key': value,
-        })
-      : const SalesPolicies();
+  factory SalesPolicies.fromJson(Object? raw) {
+    final r = JsonReader.orEmpty(raw, context: key);
+    return SalesPolicies({
+      for (final policy in r.json.keys)
+        if (r.raw(policy) case final bool said) policy: said,
+    });
+  }
 
   /// The key an order's header and a line hold their policies under.
   static const key = 'policies';

@@ -28,6 +28,15 @@
   "partialDeliverySourceGroup": "groupe de clients",
   "partialDeliverySourceWorkspace": "entreprise",
   "partialDeliverySourceDefault": "valeur par défaut",
+  "partialDeliverySourceUnknown": "niveau inconnu : {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "goodsLineWhole": "à livrer en entier ({source})",
   "@goodsLineWhole": {
     "description": "a goods line of which no part may be delivered, and which level says so",
@@ -51,6 +60,15 @@
   "orderDeliveryColumn": "Livraison",
   "orderDeliveryPartial": "Livrée en partie",
   "orderDeliveryComplete": "Livrée",
+  "orderDeliveryUnknown": "État de livraison inconnu : {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "ordersRemainingToDeliver": "Reste à livrer",
   "ordersRemainingEmpty": "Il ne reste rien à livrer.",
   "ordersRemainingLine": "Ligne",

@@ -58,6 +58,15 @@
   "@partialDeliverySourceDefault": {
     "description": "nobody decided on partial delivery: the default holds"
   },
+  "partialDeliverySourceUnknown": "unknown level: {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "goodsLineWhole": "delivered whole ({source})",
   "@goodsLineWhole": {
     "description": "a goods line of which no part may be delivered, and which level says so",
@@ -95,6 +104,15 @@
   "orderDeliveryComplete": "Delivered",
   "@orderDeliveryComplete": {
     "description": "an order whose goods were all delivered"
+  },
+  "orderDeliveryUnknown": "Unknown delivery state: {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   },
   "ordersRemainingToDeliver": "Remaining to deliver",
   "@ordersRemainingToDeliver": {
