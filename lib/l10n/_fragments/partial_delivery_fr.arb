@@ -1,0 +1,94 @@
+{
+  "@@locale": "fr",
+  "partialDeliveryField": "Livraison partielle",
+  "partialDeliveryInherit": "Hérité",
+  "partialDeliveryInheritedAllowed": "Hérité : autorisée ({source})",
+  "@partialDeliveryInheritedAllowed": {
+    "description": "the first choice of the partial delivery control: the level above allows it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryInheritedStopped": "Hérité : interdite ({source})",
+  "@partialDeliveryInheritedStopped": {
+    "description": "the first choice of the partial delivery control: the level above stops it, and which one that is",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "partialDeliveryAllow": "Autorisée",
+  "partialDeliveryStop": "Interdite : livraison complète",
+  "partialDeliverySourceLine": "cette ligne",
+  "partialDeliverySourceOrder": "commande",
+  "partialDeliverySourceCustomer": "client",
+  "partialDeliverySourceGroup": "groupe de clients",
+  "partialDeliverySourceWorkspace": "entreprise",
+  "partialDeliverySourceDefault": "valeur par défaut",
+  "partialDeliverySourceUnknown": "niveau inconnu : {word}",
+  "@partialDeliverySourceUnknown": {
+    "description": "the level that decides on partial delivery, when this version of the app does not know it: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineWhole": "à livrer en entier ({source})",
+  "@goodsLineWhole": {
+    "description": "a goods line of which no part may be delivered, and which level says so",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLineNow": "Livrer maintenant : {line}",
+  "@goodsDeliverLineNow": {
+    "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalLineWhole": "Une ligne de cette commande ne se livre pas en partie : livrez tout ce qu’il en reste.",
+  "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
+  "orderDeliveryColumn": "Livraison",
+  "orderDeliveryPartial": "Livrée en partie",
+  "orderDeliveryComplete": "Livrée",
+  "orderDeliveryUnknown": "État de livraison inconnu : {word}",
+  "@orderDeliveryUnknown": {
+    "description": "how much of an order's goods left, when this version of the app does not know the state: the server's own word",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersRemainingToDeliver": "Reste à livrer",
+  "ordersRemainingEmpty": "Il ne reste rien à livrer.",
+  "ordersRemainingLine": "Ligne",
+  "ordersRemainingLeft": "Reste",
+  "ordersRemainingOf": "{left} sur {ordered}",
+  "@ordersRemainingOf": {
+    "description": "what is left to deliver of what was ordered, with the unit",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCustomerPartialDeliveryNotSaved": "Le client est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
+  "customerGroupPartialDeliveryNotSaved": "Le groupe est enregistré, mais pas sa livraison partielle. Enregistrez à nouveau.",
+  "settingLabelSalesPartialDelivery": "Livrer les commandes en plusieurs fois",
+  "settingHintSalesPartialDelivery": "Désactivé : une commande part en une livraison avec tout ce qu’il en reste, sauf si le groupe de clients, le client, la commande ou une ligne dit autre chose.",
+  "settingLabelSalesDeliveryCharges": "Facturer la livraison",
+  "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage."
+}

@@ -293,11 +293,11 @@
       }
     }
   },
-  "einvoiceTestTitle": "Die Ausstellung mit einem Testdokument öffnen",
-  "einvoiceTestIntro": "Die nationale Plattform muss ein Dokument dieses Bereichs annehmen, bevor er hier Rechnungen ausstellt. Senden Sie ihr ein Testdokument: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.",
+  "einvoiceTestTitle": "Die Plattform mit einem Testdokument prüfen",
+  "einvoiceTestIntro": "Senden Sie der nationalen Plattform ein Testdokument, um die Verbindung zu prüfen: die Proforma des laufenden Monats eines Mitglieds mit einer Testnummer, an die Testumgebung der Plattform. Nichts wird ausgestellt, nummeriert oder gebucht.",
   "einvoiceTestNone": "Es wurde noch kein Testdokument gesendet.",
   "einvoiceTestAwaiting": "Ein Testdokument wartet auf das Urteil der Plattform. Fragen Sie in einigen Minuten erneut nach.",
-  "einvoiceTestAccepted": "Die Plattform hat das Testdokument angenommen: Dieser Bereich stellt Rechnungen aus.",
+  "einvoiceTestAccepted": "Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.",
   "einvoiceTestRejected": "Die Plattform hat das Testdokument abgelehnt. Prüfen Sie die Angaben des Mitglieds und des Bereichs und senden Sie dann ein neues.",
   "einvoiceTestMember": "Mitglied, dessen Proforma gesendet wird",
   "einvoiceTestSend": "Testdokument senden",

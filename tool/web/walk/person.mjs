@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// One person of a journey: an account of their own in a browser context of their own. Every step they take is checked
+// for errors of the page, refused or failed calls and a page that stays loading.
+import { amountText } from '../app_driver.mjs';
+import { faultsOf } from './guard.mjs';
+
+/** A step that went wrong, with who took it and the words of the step. */
+export class StepFailure extends Error {
+  constructor(who, step, reason) {
+    super(who + ' ' + step + ': ' + reason);
+    this.name = 'StepFailure';
+  }
+}
+
+export class Person {
+  /** [app] is the driver of this person's page (tool/web/app_driver.mjs). */
+  constructor({ who, email, password, app }) {
+    Object.assign(this, { who, email, password, app });
+    this.step_ = null;
+    this.errors = [];
+    this.calls = [];
+    this.pending = 0;
+    this.since = Date.now();
+  }
+
+  /**
+   * Listens to [page]; calls to [api] are kept without their query and without any header. [live] is whether this
+   * server has live updates: one without them refuses the connection the app opens for them.
+   */
+  listen(page, api, { live = true } = {}) {
+    const started = new Map();
+    const ours = (request) => request.url().startsWith(api);
+    const done = (request, status) => {
+      if (!started.has(request)) return;
+      const from = started.get(request);
+      started.delete(request);
+      this.pending--;
+      this.calls.push({
+        step: this.step_, at: from - this.since, ms: Date.now() - from, method: request.method(),
+        path: new URL(request.url()).pathname, status,
+      });
+    };
+    page.on('request', (r) => { if (ours(r)) { started.set(r, Date.now()); this.pending++; } });
+    page.on('response', (r) => { if (ours(r.request())) done(r.request(), r.status()); });
+    // status 0: no answer; a page that is left behind ends its calls this way, so it is kept and not judged
+    page.on('requestfailed', (r) => { if (ours(r)) done(r, 0); });
+    page.on('pageerror', (e) => this.errors.push('page error: ' + e.message.split('\n')[0]));
+    page.on('console', (m) => {
+      // the browser repeats every refused call here; the call itself is judged by its status
+      const text = m.text().split('\n')[0].replace(/\?[^\s']*/g, ''); // an address without its query: it may hold a key
+      if (m.type() !== 'error' || text.startsWith('Failed to load resource')) return;
+      if (!live && text.includes('/realtime/v1/websocket')) return;
+      this.errors.push('console error: ' + text);
+    });
+  }
+
+  /**
+   * Takes one step, named in the words of the person ("signs in"). [announce] lists refusals the step is about, such
+   * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step.
+   */
+  async step(words, act, { announce = [] } = {}) {
+    this.step_ = words;
+    const met = { errors: this.errors.length, calls: this.calls.length };
+    try {
+      const result = await act(this.app);
+      await this.app.idle({ pending: () => this.pending });
+      const faults = faultsOf({ errors: this.errors.slice(met.errors), calls: this.calls.slice(met.calls) }, announce);
+      if (faults.length) throw new Error([...new Set(faults)].join('; '));
+      return result;
+    } catch (e) {
+      throw new StepFailure(this.who, words, e.message.split('\n')[0]);
+    }
+  }
+
+  /** Reads the amount beside [label] and compares it with [cents], a figure worked out by hand. */
+  expectAmount(label, cents) {
+    return this.step('reads "' + label + '"', async (app) => {
+      const seen = await app.amount(label);
+      if (seen !== cents) throw new Error('expected ' + amountText(cents) + ', seen ' + amountText(seen));
+    });
+  }
+}

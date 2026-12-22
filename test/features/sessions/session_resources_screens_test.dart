@@ -218,6 +218,16 @@ void main() {
           className: 'Yoga',
           classStartsAt: DateTime.utc(2030, 3, 5, 9, 30),
         ),
+      if (room.place?.id == 'of-1')
+        RoomPlaceClash(
+          reservationId: 'res-9',
+          person: 'Bruno Kessler',
+          place: 'Seat 2',
+          startsAt: DateTime.utc(2030, 3, 6, 9),
+          endsAt: DateTime.utc(2030, 3, 6, 10),
+          className: '',
+          classStartsAt: DateTime.utc(2030, 3, 6, 9, 30),
+        ),
     ]);
     await tester.tap(_key('session-room-add'));
     await _frames(tester);
@@ -230,9 +240,10 @@ void main() {
     final room = (await resources.rooms('ws-1')).single;
     expect(room.place, (kind: 'office', id: 'of-1'), reason: 'saved although a seat in it is booked during a class');
     expect(_key('session-room-clashes-${room.id}'), findsOneWidget);
-    expect(find.text('1 booking meets its classes'), findsOneWidget);
+    expect(find.text('2 bookings meet its classes or reservations'), findsOneWidget);
     expect(find.text('Bruno Kessler · Seat 1'), findsOneWidget);
     expect(find.textContaining('during Yoga'), findsOneWidget);
+    expect(find.textContaining('while the room is reserved'), findsOneWidget, reason: 'a reservation has no class to name');
     expect(_key('session-room-clash-${room.id}-res-9'), findsOneWidget, reason: 'each booking opens where it is moved');
   });
 

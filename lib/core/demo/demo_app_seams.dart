@@ -7,7 +7,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/feature_sheets_wiring.dart' show clientRecordsFromDemo;
-import '../../app/session_wiring.dart' show placeClassSpansFromDemo, sessionRoomPlacesFromApp;
+import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
 import '../../app/till_wiring.dart'
     show
         cashReasonsEditableFromApp,
@@ -31,6 +31,7 @@ final List<Override> demoAppSeams = [
   sessionRoomPlacesFromApp, // #4690 the places a class room may be
   // #4690 1b in place of placeClassSpansFromApp: the classes on placed rooms from the Demo's own timetable
   placeClassSpansFromDemo,
+  planClassInRoomFromApp, // a class planned inside a room's reservation
   // #4182 in place of clientRecordsFromApp: the client records in memory; the feature stays off (demoFeaturesLeftOff)
   clientRecordsFromDemo,
   tillSessionsFromApp,

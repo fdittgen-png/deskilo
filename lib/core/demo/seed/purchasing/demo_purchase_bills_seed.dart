@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../data/purchase_repository.dart';
 import '../../demo_names.dart';
+import '../demo_party_seed.dart' show demoCustomerSupplier;
 import 'demo_purchase_documents.dart';
 import 'demo_purchase_suppliers.dart';
 import 'demo_purchasing_domain.dart';
@@ -196,6 +197,17 @@ void _seedOwed(FakePurchaseRepository purchases, _Days d) {
         [demoBought(1, 'Internet and phone, month', 4790, 20)],
       ),
       'demo-supplier-telecom',
+    )
+    // Owed to a billing customer that also supplies: what it owes for its rooms is its own invoices, never this bill.
+    ..addApprovedBill(
+      demoPurchaseDocument(
+        'demo-bill-lamps',
+        _bill,
+        _draft,
+        demoMeta('AL-0093', d.ago(7), supplier: demoCustomerSupplier, dueOn: d.inDays(23)),
+        [demoBought(1, 'Lamp repair, meeting room', 9600, 20)],
+      ),
+      demoCustomerSupplier.id,
     )
     // Captured by Chiara and sent for approval: the owner decides it.
     ..addPendingBill(

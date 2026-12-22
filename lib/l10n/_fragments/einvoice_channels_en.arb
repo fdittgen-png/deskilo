@@ -296,11 +296,11 @@
       }
     }
   },
-  "einvoiceTestTitle": "Open issuing with a test document",
+  "einvoiceTestTitle": "Try the platform with a test document",
   "@einvoiceTestTitle": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestIntro": "The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
+  "einvoiceTestIntro": "Send the national platform a test document to check the connection: the proforma of a member's current month with a test number, to the platform's test environment. Nothing is issued, numbered or booked.",
   "@einvoiceTestIntro": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
@@ -312,7 +312,7 @@
   "@einvoiceTestAwaiting": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },
-  "einvoiceTestAccepted": "The platform accepted the test document: this workspace issues invoices.",
+  "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
     "description": "#3883 the sandbox test document that opens a national channel's issuing gate"
   },

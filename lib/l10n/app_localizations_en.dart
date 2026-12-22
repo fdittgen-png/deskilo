@@ -6965,6 +6965,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer is no longer one of yours. Nothing was saved.';
 
   @override
+  String get billingCustomerGroup => 'Customer group';
+
+  @override
+  String billingCustomerGroupArchived(String name) {
+    return '$name (archived)';
+  }
+
+  @override
+  String get billingCustomerGroupNone => 'No group';
+
+  @override
+  String billingCustomerGroupNotSaved(String reason) {
+    return 'The customer was saved, but not its group. $reason';
+  }
+
+  @override
   String get billingCustomerIdentity => 'Identity';
 
   @override
@@ -7028,6 +7044,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'You may not manage billing customers here. Nothing was saved.';
+
+  @override
+  String get billingCustomerPartialDeliveryNotSaved =>
+      'The customer was saved, but not its partial delivery. Save again.';
 
   @override
   String get billingCustomerPaymentMethod => 'Usual payment method';
@@ -11293,6 +11313,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerContactsNone => 'No contact yet.';
 
   @override
+  String get customerGroupAdd => 'New group';
+
+  @override
+  String get customerGroupArchivedRefused =>
+      'This customer group is archived: no other customer can be put in it.';
+
+  @override
+  String get customerGroupCode => 'Code';
+
+  @override
+  String get customerGroupCodeHint =>
+      'A short code of your own, for example RESALE';
+
+  @override
+  String customerGroupCodeInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Give the group a code of at most $max characters.',
+      one: 'Give the group a code of at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupCodeTaken =>
+      'Another customer group already has this code.';
+
+  @override
+  String get customerGroupEditTitle => 'Edit customer group';
+
+  @override
+  String get customerGroupName => 'Name';
+
+  @override
+  String customerGroupNameInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Give the group a name of at most $max characters.',
+      one: 'Give the group a name of at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerGroupNewTitle => 'New customer group';
+
+  @override
+  String get customerGroupPartialDeliveryNotSaved =>
+      'The group was saved, but not its partial delivery. Save again.';
+
+  @override
+  String get customerGroupSaveFailed =>
+      'The customer group could not be saved. Try again.';
+
+  @override
+  String get customerGroupStale =>
+      'This customer group changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get customerGroupUnknown =>
+      'This customer group is no longer one of yours.';
+
+  @override
+  String get customerGroupsEmpty => 'No customer groups yet.';
+
+  @override
+  String get customerGroupsSubtitle =>
+      'The groups you sort your billing customers into';
+
+  @override
+  String get customerGroupsTitle => 'Customer groups';
+
+  @override
   String get customerLinksColumnAsked => 'Asked on';
 
   @override
@@ -11475,6 +11570,24 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get customerSupplierLink => 'Link to a supplier';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'You owe this supplier: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Which supplier is this customer?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Is this customer also one of your suppliers?';
+
+  @override
+  String get customerSupplierSuggested => 'Same name as the customer';
 
   @override
   String get dashboardTrendDown => 'Down';
@@ -14563,7 +14676,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestAccepted =>
-      'The platform accepted the test document: this workspace issues invoices.';
+      'The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.';
 
   @override
   String get einvoiceTestAwaiting =>
@@ -14582,7 +14695,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceTestIntro =>
-      'The national platform must accept one document of this workspace before it issues invoices here. Send it a test document: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
+      'Send the national platform a test document to check the connection: the proforma of a member\'s current month with a test number, to the platform\'s test environment. Nothing is issued, numbered or booked.';
 
   @override
   String get einvoiceTestMember => 'Member whose proforma is sent';
@@ -14623,7 +14736,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test document sent. Ask the platform for its verdict in a few minutes.';
 
   @override
-  String get einvoiceTestTitle => 'Open issuing with a test document';
+  String get einvoiceTestTitle => 'Try the platform with a test document';
 
   @override
   String get einvoiceTestUnavailable =>
@@ -19522,6 +19635,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverDone => 'Delivered.';
 
   @override
+  String goodsDeliverLineNow(String line) {
+    return 'Deliver now: $line';
+  }
+
+  @override
   String get goodsDeliverMalformed => 'Type a quantity, such as 2 or 1.5.';
 
   @override
@@ -19545,6 +19663,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override
+  String get goodsDeliveryRefusalLineWhole =>
+      'A line of this order may not be delivered in parts: deliver all that is left of it.';
+
+  @override
   String get goodsDeliveryRefusalMoreThanLeft =>
       'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.';
 
@@ -19555,6 +19677,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalOff =>
       'Goods deliveries are off in this business: the invoice took its goods out when it was issued.';
+
+  @override
+  String get goodsDeliveryRefusalOrderWhole =>
+      'This order leaves in one delivery: a line still to deliver is missing.';
 
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
@@ -19577,6 +19703,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String goodsLineLeft(String left, String ordered) {
     return '$left of $ordered left to deliver';
+  }
+
+  @override
+  String goodsLineWhole(String source) {
+    return 'delivered whole ($source)';
   }
 
   @override
@@ -31179,6 +31310,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
+  String get nationalChannelsAuthorised =>
+      'Production authorisation: recorded. Live invoices are issued.';
+
+  @override
+  String get nationalChannelsChanged =>
+      'Production authorisation: no longer valid. The connection changed since it was recorded; the installation\'s operator records it again.';
+
+  @override
+  String get nationalChannelsDay => 'Day of the authorisation';
+
+  @override
+  String get nationalChannelsDayNeeded => 'Enter the day, today or earlier.';
+
+  @override
+  String get nationalChannelsEmpty =>
+      'No business of this installation is connected to a national channel.';
+
+  @override
+  String nationalChannelsEvidence(String reference, String day) {
+    return 'Reference $reference, $day';
+  }
+
+  @override
+  String nationalChannelsFormIntro(String name, String taxNumbers) {
+    return 'For $name ($taxNumbers) and its present connection. A new connection or other tax numbers need a new record.';
+  }
+
+  @override
+  String get nationalChannelsIntro =>
+      'Where the law sends every invoice through a national platform, a business issues live invoices once you record its production authorisation. A test the platform accepted does not open live issuing.';
+
+  @override
+  String get nationalChannelsKeptOpen =>
+      'Production authorisation: missing. Invoices are issued as before until the installation\'s operator records it.';
+
+  @override
+  String get nationalChannelsNotSaved => 'The authorisation was not recorded.';
+
+  @override
+  String get nationalChannelsNotTested =>
+      'Test: none accepted with the present settings.';
+
+  @override
+  String get nationalChannelsRecord => 'Record the authorisation';
+
+  @override
+  String get nationalChannelsReference => 'Reference of the authorisation';
+
+  @override
+  String get nationalChannelsReferenceHelper =>
+      'The number or file reference the authority gave. Never a password or a key.';
+
+  @override
+  String get nationalChannelsReferenceNeeded => 'Enter the reference.';
+
+  @override
+  String get nationalChannelsRefused =>
+      'The authorisation was not recorded: the issuer or its connection changed, or the reference or the day is not valid. Open the list again.';
+
+  @override
+  String get nationalChannelsTested => 'Test: accepted by the platform.';
+
+  @override
+  String get nationalChannelsTitle => 'National e-invoicing channels';
+
+  @override
+  String get nationalChannelsWaiting =>
+      'Production authorisation: missing. No live invoice is issued until the installation\'s operator records it.';
+
+  @override
   String get navBookClass => 'Book a class';
 
   @override
@@ -31825,6 +32026,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderDeliveryColumn => 'Delivery';
+
+  @override
+  String get orderDeliveryComplete => 'Delivered';
+
+  @override
+  String get orderDeliveryPartial => 'Partly delivered';
+
+  @override
+  String orderDeliveryUnknown(String word) {
+    return 'Unknown delivery state: $word';
+  }
+
+  @override
   String orderDiscountAboveMost(String percent) {
     return 'At most $percent is allowed on an order.';
   }
@@ -32153,6 +32368,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersNew => 'New order';
+
+  @override
+  String get ordersRemainingEmpty => 'Nothing is left to deliver.';
+
+  @override
+  String get ordersRemainingLeft => 'Left';
+
+  @override
+  String get ordersRemainingLine => 'Line';
+
+  @override
+  String ordersRemainingOf(String left, String ordered) {
+    return '$left of $ordered';
+  }
+
+  @override
+  String get ordersRemainingToDeliver => 'Remaining to deliver';
 
   @override
   String get ordersTitle => 'Sales orders';
@@ -32569,6 +32801,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Unpin $title';
   }
+
+  @override
+  String get partialDeliveryAllow => 'Allowed';
+
+  @override
+  String get partialDeliveryField => 'Partial delivery';
+
+  @override
+  String get partialDeliveryInherit => 'Inherited';
+
+  @override
+  String partialDeliveryInheritedAllowed(String source) {
+    return 'Inherited: allowed ($source)';
+  }
+
+  @override
+  String partialDeliveryInheritedStopped(String source) {
+    return 'Inherited: stopped ($source)';
+  }
+
+  @override
+  String get partialDeliverySourceCustomer => 'customer';
+
+  @override
+  String get partialDeliverySourceDefault => 'default';
+
+  @override
+  String get partialDeliverySourceGroup => 'customer group';
+
+  @override
+  String get partialDeliverySourceLine => 'this line';
+
+  @override
+  String get partialDeliverySourceOrder => 'order';
+
+  @override
+  String partialDeliverySourceUnknown(String word) {
+    return 'unknown level: $word';
+  }
+
+  @override
+  String get partialDeliverySourceWorkspace => 'business';
+
+  @override
+  String get partialDeliveryStop => 'Stopped: delivered whole';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -43363,6 +43640,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomAdd => 'Add a room';
 
   @override
+  String get sessionRoomCancelAction => 'Cancel the reservation';
+
+  @override
+  String sessionRoomCancelBody(String room, String when) {
+    return '$room, $when. The room is free again for everyone.';
+  }
+
+  @override
+  String get sessionRoomCancelKeep => 'Keep it';
+
+  @override
+  String get sessionRoomCancelLost =>
+      'No answer came. Cancel it again: nothing is cancelled twice.';
+
+  @override
+  String get sessionRoomCancelTitle => 'Cancel this reservation?';
+
+  @override
+  String get sessionRoomCancelled =>
+      'The reservation is cancelled. The room is free again.';
+
+  @override
+  String sessionRoomCancelledLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The reservation is cancelled. $count sessions planned in it stay on the timetable.',
+      one:
+          'The reservation is cancelled. $count session planned in it stays on the timetable.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomCapacity => 'Capacity';
 
   @override
@@ -43387,27 +43699,55 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashReserved(String when) {
+    return '$when, while the room is reserved';
+  }
+
+  @override
   String sessionRoomClashWhen(String when, String className) {
     return '$when, during $className';
   }
 
   @override
   String get sessionRoomClashesHint =>
-      'Move or cancel each booking, or the class.';
+      'Move or cancel each booking, or the class or reservation it meets.';
 
   @override
   String sessionRoomClashesTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bookings meet its classes',
-      one: '1 booking meets its classes',
+      other: '$count bookings meet its classes or reservations',
+      one: '1 booking meets its classes or reservations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionRoomCopyHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes were not copied: their room is reserved then.',
+      one: '$count class was not copied: its room is reserved then.',
     );
     return '$_temp0';
   }
 
   @override
   String get sessionRoomEdit => 'Edit the room';
+
+  @override
+  String get sessionRoomHoldTaken => 'Taken';
+
+  @override
+  String get sessionRoomHoldWaits => 'Waits for an approval';
+
+  @override
+  String get sessionRoomHoldsMine => 'My rooms this week';
+
+  @override
+  String get sessionRoomHoldsTitle => 'Rooms reserved';
 
   @override
   String get sessionRoomKind => 'Kind of room';
@@ -43417,8 +43757,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'Matched with the kind a service asks for; leave empty for any.';
 
   @override
+  String get sessionRoomMoveAction => 'Move the reservation';
+
+  @override
+  String get sessionRoomMoveSubmit => 'Move';
+
+  @override
+  String get sessionRoomMoveWaits =>
+      'This reservation waits for an approval. Once you move it, somebody else than you decides on it.';
+
+  @override
+  String sessionRoomMoved(String when) {
+    return 'The reservation is moved: $when.';
+  }
+
+  @override
+  String sessionRoomMovedWaits(String when) {
+    return 'The reservation is moved: $when. Somebody else now decides on it.';
+  }
+
+  @override
   String get sessionRoomNameTaken =>
       'Another room in use already has this name.';
+
+  @override
+  String get sessionRoomNeeded => 'Choose a room that is free.';
 
   @override
   String get sessionRoomNew => 'New room';
@@ -43432,6 +43795,92 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionRoomPlaceNotice =>
       'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
+
+  @override
+  String get sessionRoomPlanClass => 'Plan a class here';
+
+  @override
+  String get sessionRoomPlanClassHint =>
+      'It goes into the planner’s draft: customers see nothing until you publish it.';
+
+  @override
+  String get sessionRoomPurposeBusiness => 'Sessions of the business';
+
+  @override
+  String get sessionRoomPurposeNeeded => 'Choose what the room is for.';
+
+  @override
+  String get sessionRoomPurposeNotBookable => 'Cleaning or maintenance';
+
+  @override
+  String get sessionRoomPurposeOwnWork => 'The practitioner’s own clients';
+
+  @override
+  String get sessionRoomPurposeTitle => 'What is the room for?';
+
+  @override
+  String sessionRoomRequested(String when) {
+    return 'Asked for: $when. The room is kept for you until it is decided.';
+  }
+
+  @override
+  String get sessionRoomReserveAction => 'Reserve a room';
+
+  @override
+  String get sessionRoomReserveDay => 'Day';
+
+  @override
+  String sessionRoomReserveEarlier(String when) {
+    return 'Your reservation from before was made after all: $when. Tap Reserve again if you want this one too.';
+  }
+
+  @override
+  String get sessionRoomReserveFailed =>
+      'That did not work. Nothing was changed.';
+
+  @override
+  String sessionRoomReserveFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String get sessionRoomReserveLead =>
+      'While it is reserved, the room is taken: nobody else is given a class, an appointment or a booking there.';
+
+  @override
+  String get sessionRoomReserveLost =>
+      'No answer came. Tap the button again: it is made only once.';
+
+  @override
+  String get sessionRoomReserveNoRooms =>
+      'There is no room yet: add one under Session rooms.';
+
+  @override
+  String get sessionRoomReserveNote => 'Note (optional)';
+
+  @override
+  String get sessionRoomReserveNoteHelper =>
+      'Read by the practitioner it is for and by whoever manages the services.';
+
+  @override
+  String get sessionRoomReserveRoomsLater =>
+      'Choose what the room is for and the time to see which rooms are free.';
+
+  @override
+  String get sessionRoomReserveSubmit => 'Reserve';
+
+  @override
+  String sessionRoomReserveUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String sessionRoomReserved(String when) {
+    return 'The room is reserved: $when.';
+  }
+
+  @override
+  String get sessionRoomTimesOrder => 'The end comes after the start.';
 
   @override
   String get sessionRoomsEmpty => 'No room yet.';
@@ -44434,8 +44883,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
+
+  @override
   String get settingHintSalesMaxOrderDiscount =>
       'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
+
+  @override
+  String get settingHintSalesPartialDelivery =>
+      'Off: an order leaves in one delivery with all that is left of it, unless its customer group, its customer, the order or one of its lines says otherwise.';
 
   @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
@@ -45123,8 +45579,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record retention, US state (years)';
 
   @override
+  String get settingLabelSalesDeliveryCharges => 'Charge for delivery';
+
+  @override
   String get settingLabelSalesMaxOrderDiscount =>
       'Largest discount on an order (%)';
+
+  @override
+  String get settingLabelSalesPartialDelivery => 'Deliver orders in parts';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
@@ -46126,7 +46588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGrowEinvoicingChannel =>
-      'Here every invoice goes through the country\'s national platform: the server issues invoices once the platform has accepted a document of this workspace.';
+      'Here every invoice goes through the country\'s national platform: the server issues live invoices once the installation\'s operator has recorded the production authorisation.';
 
   @override
   String setupGrowEinvoicingIncomplete(String provider) {
@@ -51876,10 +52338,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone changed this link meanwhile; it is shown again as it is now.';
 
   @override
+  String get supplierPartyCustomerTag => 'Billing customer';
+
+  @override
   String get supplierPartyFailed => 'The link could not be changed. Try again.';
 
   @override
-  String get supplierPartyGone => 'This supplier or member is no longer here.';
+  String get supplierPartyGone =>
+      'This supplier, member or customer is no longer here.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Also a billing customer: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -51887,7 +52358,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Link to a member';
+  String get supplierPartyLink => 'Link to a member or customer';
 
   @override
   String get supplierPartyNoMember =>
@@ -51899,14 +52370,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Linking a supplier to a member needs the purchases and billing customers rights.';
+      'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.';
 
   @override
-  String get supplierPartyPickTitle => 'Which member is this supplier?';
+  String get supplierPartyPickTitle =>
+      'Which member or billing customer is this supplier?';
 
   @override
   String get supplierPartyQuestion =>
-      'Is this supplier also one of your members?';
+      'Is this supplier also one of your members or billing customers?';
 
   @override
   String get supplierPartySuggested => 'Same name as the supplier';

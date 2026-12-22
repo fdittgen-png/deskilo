@@ -24,6 +24,11 @@ void main() {
     expect(_route('/money/suppliers'), MoneyToolRights.suppliers);
   });
 
+  test('a supplier\'s page and the billing customers ask at their route what a link to them asks', () {
+    expect(_route('/money/suppliers/:id'), MoneyToolRights.supplierRecord);
+    expect(_route('/money/customers'), MoneyToolRights.billingCustomers);
+  });
+
   test('the status asks what its server function asks: the right to see the '
       'finances, nothing a member holds for their own money', () {
     expect(MoneyToolRights.status, {'viewFinances'});

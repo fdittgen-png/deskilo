@@ -27,12 +27,13 @@ final suppliersProvider = FutureProvider.autoDispose
           ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId),
     );
 
-/// The source records waiting for a person to pick their supplier.
-/// #3855 -- which active member each linked supplier of a business is.
+/// Which present members and billing customers each linked supplier of a business is: one row for each of them, a row
+/// without a member when the person has left.
 final supplierPartyMembersProvider = FutureProvider.autoDispose.family<List<SupplierPartyMember>, String>(
   (ref, workspaceId) => ref.watch(supplierRepositoryProvider).fetchPartyMembers(workspaceId),
 );
 
+/// The source records waiting for a person to pick their supplier.
 final supplierReviewsProvider = FutureProvider.autoDispose
     .family<List<SupplierReview>, String>(
       (ref, workspaceId) =>
