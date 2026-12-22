@@ -36,8 +36,6 @@ final _walks = <String, List<SurfaceWalk>>{
 
 /// The surfaces a walk was tried on and cannot pass, with the reason.
 const _blocked = <String, String>{
-  'lib/features/money/presentation/screens/suppliers_desk.dart::SuppliersDesk._table::RecordsTable>-':
-      'opening a supplier beside the table, at 1366x768 and 1920x1080, overflows: the amounts owed do not scroll',
   'lib/features/money/presentation/counter_receipt_view.dart::showCounterReceiptSheet::showAppSheet>_CounterReceiptSheet':
       'opened from the receipts of the till, the Demo shows "no longer an open draft" instead of the issued receipt',
   'lib/core/files/file_saver_io.dart::_pickWithFileSelector::getSaveLocation>-':

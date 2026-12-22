@@ -3,6 +3,7 @@
 // The surfaces whoever keeps the money opens. The administrator walks, who holds the finance rights without being the owner.
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 
 import 'role_walk_kit.dart';
@@ -21,10 +22,15 @@ Future<List<String>> _lease(RoleApp app) async => [
     for (final t in l.terms) '${t.id} ${t.amountCents} ${t.effectiveFrom}',
 ];
 
+/// The bills the landlord of the Demo is owed for, in the order its record lists them.
+Future<List<String>> _owed(RoleApp app) async {
+  final page = await app.app
+      .read(supplierBalanceRepositoryProvider)
+      .fetchPayables(app.workspace.id, 'demo-supplier-landlord');
+  return [for (final r in page.rows) r.obligation.id];
+}
+
 /// What the role walks.
-///
-/// On the desk a supplier is edited from the menu of its row, not from the record beside the table: that record overflows,
-/// and the coverage record names it as blocked.
 final financeWalks = [
   SurfaceWalk(
     'a new supplier',
@@ -49,6 +55,20 @@ final financeWalks = [
     },
     last: 'supplier-save',
     leave: 'supplier-cancel',
+    store: _suppliers,
+  ),
+  SurfaceWalk(
+    'a supplier beside the table',
+    row: 'lib/features/money/presentation/screens/suppliers_desk.dart::SuppliersDesk._table::RecordsTable>-',
+    page: '/money/suppliers',
+    taps: const ['records-row-demo-supplier-landlord'],
+    beside: 'supplier-panel-demo-supplier-landlord',
+    facts: (app) async => ['SCI Les Remparts', for (final id in await _owed(app)) 'key:payable-$id'],
+    // the bills are listed by id, so the last of the past rents is the highest of these the Demo has reached
+    last: [for (var k = 9; k >= 5; k--) 'payable-demo-payable-demo-bill-rent-$k'].join('|'),
+    leave: 'supplier-close',
+    sizes: deskSizes,
+    sizesReason: 'below the desk a supplier opens on a page of its own',
     store: _suppliers,
   ),
   SurfaceWalk(
