@@ -35,6 +35,10 @@ class InMemoryBusinessCancel implements BusinessCancelPort {
   }) async {
     if (_answers[requestId] case final done?) return done;
     if (!_holds(bookingId)) throw _refused(DkCode.dko09, 'unknown');
+    // a marked place keeps its record until the attendance is corrected
+    if (_roster.placeOf(bookingId)?.state case RosterPlaceState.attended || RosterPlaceState.noShow) {
+      throw _refused(DkCode.dko09, 'attendance_marked');
+    }
     // no deposit is kept in memory: there are no arrhes to compensate
     if (compensationMinor != 0) throw _refused(DkCode.dko08, 'compensation');
     _roster.dropPlace(bookingId);
