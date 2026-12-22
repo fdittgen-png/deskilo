@@ -10,11 +10,14 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
+import 'customer_address.dart';
 import 'customer_group.dart';
 import 'payment_method.dart';
 import 'sales_policy.dart';
 
-// a customer's group and usual method are part of what a billing party answers, so its readers need no second import for them
+// a customer's group and usual method are part of what a billing party answers, and its other addresses come with the same
+// repository, so its readers need no second import for them
+export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
 export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
 export 'payment_method.dart' show PaymentMethod;
 
@@ -239,6 +242,9 @@ class BillingDraftInvalid implements TypedRefusal {
 abstract class BillingCustomerRepository {
   /// The groups the business sorts these customers into.
   CustomerGroupRepository get groups;
+
+  /// The addresses kept for these customers beside the one each is billed at.
+  CustomerAddressRepository get addresses;
 
   /// Whether these customers, their groups and the business allow partial deliveries.
   SalesPolicyRepository get policies;

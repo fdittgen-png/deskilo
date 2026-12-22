@@ -11318,6 +11318,75 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditMoveTitle => 'Mover este pago';
 
   @override
+  String get customerAddressAdd => 'Nueva dirección';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'Una dirección archivada no puede ser la predeterminada. Recupérela primero.';
+
+  @override
+  String get customerAddressCountryUnknown => 'Elija un país de la lista.';
+
+  @override
+  String get customerAddressDefault => 'Predeterminada para entregas';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'Sustituye a la predeterminada que este cliente tiene ahora.';
+
+  @override
+  String get customerAddressEditTitle => 'Editar la dirección';
+
+  @override
+  String get customerAddressLabel => 'Nombre de la dirección';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Su propia palabra, por ejemplo Almacén';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Dé a la dirección un nombre de $max caracteres como máximo.',
+      one: 'Dé a la dirección un nombre de $max carácter como máximo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'Nueva dirección del cliente';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Indique una calle, un código postal o una ciudad.';
+
+  @override
+  String get customerAddressRecipient => 'Destinatario';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'La dirección no se ha guardado. Inténtelo de nuevo.';
+
+  @override
+  String get customerAddressStale =>
+      'Alguien ha cambiado esta dirección entretanto. Ciérrela y ábrala de nuevo.';
+
+  @override
+  String get customerAddressTooLong => 'Este texto es demasiado largo.';
+
+  @override
+  String get customerAddressUnknown =>
+      'Esta dirección ya no es del cliente. No se ha guardado nada.';
+
+  @override
+  String get customerAddressesNone => 'Todavía no hay otra dirección.';
+
+  @override
+  String get customerAddressesTitle => 'Otras direcciones';
+
+  @override
   String get customerCapacityBusiness => 'Empresa';
 
   @override
@@ -25398,7 +25467,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos.';
+      'Nada que hacer — salvo que el espacio registrara el pago por él: entonces lo confirma en Eventos, si tiene cuenta.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25597,6 +25666,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Pago conciliado — a la espera de la decisión de los validadores';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'Se registró un pago de $amount: espera la confirmación de los validadores';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -32164,8 +32238,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos espacios con el mismo nombre: uno para probar, otro que es real. Ambos son suyos.';
 
   @override
+  String get orderAdvanceHint =>
+      'Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount registrados por adelantado, a la espera de confirmación';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount recibidos por adelantado: un saldo a favor en la cuenta del cliente';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'Los pagos de un pedido nunca superan su total. Aún se pueden registrar $amount.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Los importes se calculan al confirmar el pedido, según su propia configuración fiscal.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Asignar $amount a esta factura';
+  }
 
   @override
   String get orderCancelAction => 'Cancelar el pedido';
@@ -39569,7 +39667,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: el socio lo confirma y luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';

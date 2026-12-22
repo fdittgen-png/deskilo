@@ -17077,6 +17077,114 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get customerAddressAdd;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'An archived address is not the default. Take it back first.'**
+  String get customerAddressArchivedRefused;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list.'**
+  String get customerAddressCountryUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Default for delivery'**
+  String get customerAddressDefault;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'It replaces the default this customer has now.'**
+  String get customerAddressDefaultHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the address'**
+  String get customerAddressEditTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the address'**
+  String get customerAddressLabel;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own word for it, for example Warehouse'**
+  String get customerAddressLabelHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}'**
+  String customerAddressLabelInvalid(int max);
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address of the customer'**
+  String get customerAddressNewTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give a street, a postal code or a city.'**
+  String get customerAddressPlaceMissing;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get customerAddressRecipient;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The address was not saved. Try again.'**
+  String get customerAddressSaveFailed;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this address meanwhile. Close it and open it again.'**
+  String get customerAddressStale;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long.'**
+  String get customerAddressTooLong;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This address is no longer one of the customer’s. Nothing was saved.'**
+  String get customerAddressUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No other address yet.'**
+  String get customerAddressesNone;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Other addresses'**
+  String get customerAddressesTitle;
+
   /// #1916 invoice clauses: customerCapacityBusiness
   ///
   /// In en, this message translates to:
@@ -39180,7 +39288,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.'**
+  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.'**
   String get journeyHowConfirmationMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -39452,6 +39560,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment matched — awaiting the validators\' decision'**
   String get journeyValidatorsMatch;
+
+  /// the next step of an invoice whose customer has no login: a payment was recorded for them and the validators confirm it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of {amount} was recorded — awaiting the validators\' confirmation'**
+  String journeyValidatorsPayment(String amount);
 
   /// Shown as a text in invoice journey view (money).
   ///
@@ -50090,11 +50204,41 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// at the top of the form that records a payment received before the order is invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  String get orderAdvanceHint;
+
+  /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded in advance, awaiting confirmation'**
+  String orderAdvancePending(String amount);
+
+  /// on an order's page: what was received before the invoice, is confirmed and not used yet; the amount arrives formatted, such as €40.00
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received in advance: a credit on the customer\'s account'**
+  String orderAdvanceReceived(String amount);
+
+  /// the payment recorded from an order was refused because the order's payments would pass its total; the amount that can still be recorded arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
+  String orderAdvanceTooHigh(String amount);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
   /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
   String get orderAmountsOnConfirm;
+
+  /// the button on the page of an invoiced order that opens the assignment of a payment received in advance; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {amount} to this invoice'**
+  String orderAssignAdvance(String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -61598,7 +61742,7 @@ abstract class AppLocalizations {
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).

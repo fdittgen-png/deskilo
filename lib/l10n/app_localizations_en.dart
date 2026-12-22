@@ -11251,6 +11251,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditMoveTitle => 'Move this payment';
 
   @override
+  String get customerAddressAdd => 'New address';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'An archived address is not the default. Take it back first.';
+
+  @override
+  String get customerAddressCountryUnknown => 'Choose a country from the list.';
+
+  @override
+  String get customerAddressDefault => 'Default for delivery';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'It replaces the default this customer has now.';
+
+  @override
+  String get customerAddressEditTitle => 'Edit the address';
+
+  @override
+  String get customerAddressLabel => 'Name of the address';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Your own word for it, for example Warehouse';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Give the address a name of at most $max characters.',
+      one: 'Give the address a name of at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'New address of the customer';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Give a street, a postal code or a city.';
+
+  @override
+  String get customerAddressRecipient => 'Recipient';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'The address was not saved. Try again.';
+
+  @override
+  String get customerAddressStale =>
+      'Someone changed this address meanwhile. Close it and open it again.';
+
+  @override
+  String get customerAddressTooLong => 'This text is too long.';
+
+  @override
+  String get customerAddressUnknown =>
+      'This address is no longer one of the customer’s. Nothing was saved.';
+
+  @override
+  String get customerAddressesNone => 'No other address yet.';
+
+  @override
+  String get customerAddressesTitle => 'Other addresses';
+
+  @override
   String get customerCapacityBusiness => 'Business';
 
   @override
@@ -25225,7 +25294,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events.';
+      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -25422,6 +25491,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyValidatorsMatch =>
       'Payment matched — awaiting the validators\' decision';
+
+  @override
+  String journeyValidatorsPayment(String amount) {
+    return 'A payment of $amount was recorded — awaiting the validators\' confirmation';
+  }
 
   @override
   String get journeyValidatorsWriteoff =>
@@ -31948,8 +32022,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAdvanceHint =>
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+
+  @override
+  String orderAdvancePending(String amount) {
+    return '$amount recorded in advance, awaiting confirmation';
+  }
+
+  @override
+  String orderAdvanceReceived(String amount) {
+    return '$amount received in advance: a credit on the customer\'s account';
+  }
+
+  @override
+  String orderAdvanceTooHigh(String amount) {
+    return 'The payments of an order never pass its total. $amount can still be recorded.';
+  }
+
+  @override
   String get orderAmountsOnConfirm =>
       'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String orderAssignAdvance(String amount) {
+    return 'Assign $amount to this invoice';
+  }
 
   @override
   String get orderCancelAction => 'Cancel the order';
@@ -39296,7 +39394,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
