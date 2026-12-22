@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3159 (0701, 0702, 1275): what the national channel accepts is recorded, and
+-- #3159 (0701, 0702, 1278): what the national channel accepts is recorded, and
 -- opens nothing by itself: an Italian or Spanish seller stays refused
 -- (`seller_country_unsupported`) after an accepted test, until the operator
 -- records the production authorisation. No client may write the receipt:

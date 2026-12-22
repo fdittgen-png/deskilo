@@ -131,7 +131,7 @@ comment on column public.national_channel_acceptances.kept_open_issuers is
 
 -- The condition is the one the gate asked until now, row by row. The binding is the current one: a mark never follows a
 -- later acceptance written over the same row.
--- BEGIN UPGRADE 1275
+-- BEGIN UPGRADE 1278
 update public.national_channel_acceptances a
    set kept_open_binding = case when a.environment = 'production' then '*'
                                 else public.national_channel_binding(a.workspace_id, a.channel) end,
@@ -145,7 +145,7 @@ update public.national_channel_acceptances a
 -- How many, never which: this output may be read in a public log. The operator reads the list in the app.
 do $list$
 begin
-  raise notice '1275: % businesses keep issuing until the operator records their authorisation',
+  raise notice '1278: % businesses keep issuing until the operator records their authorisation',
     (select count(distinct a.workspace_id) from public.national_channel_acceptances a where a.kept_open_binding is not null);
 end
 $list$;
@@ -323,4 +323,4 @@ grant execute on function public.instance_national_channel_authorise_v1(uuid, te
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1275);
+select public.set_deskilo_schema_version(1278);
