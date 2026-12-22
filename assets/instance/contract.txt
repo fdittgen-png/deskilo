@@ -4521,6 +4521,7 @@ routine public.bank_line_facts(p_workspace_id uuid, p_invoice_id uuid) -> jsonb 
 routine public.bank_line_hash(p_account text, p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:7a38c4adb37d
 routine public.bank_line_is_unmapped(l bank_statement_lines) -> boolean | function | definer | stable | exec:service_role | body:a59d9af489dc
 routine public.bank_line_left_cents(l bank_statement_lines) -> bigint | function | definer | stable | exec:service_role | body:78a7943a4f77
+routine public.bank_line_money_in(l bank_statement_lines) -> jsonb | function | invoker | stable | exec:service_role | body:6f579add5b53
 routine public.bank_line_out_facts(p_workspace_id uuid, p_payment_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fbd984ba5b4f
 routine public.bank_line_pairable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:a8c62900311d
 routine public.bank_line_returnable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:d6c43945c150
@@ -4531,7 +4532,7 @@ routine public.bank_original_access(p_workspace_id uuid, p_write boolean) -> boo
 routine public.bank_original_imported(p_name text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:2f8318b4a884
 routine public.bank_original_workspace(p_name text) -> uuid | function | invoker | immutable | exec:authenticated,service_role | body:3c7a058ad2d5
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
-routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a91911c9e576
+routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6dc87b9e1d9b
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:331c0898f9fd
@@ -5797,6 +5798,7 @@ routine public.payment_intent_claim_open(p_intent payment_intents) -> boolean | 
 routine public.payment_intent_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:4b749f1c49cc
 routine public.payment_intents_ledger_matches() -> trigger | function | invoker | volatile | exec:service_role | body:ce5bc360638e
 routine public.payment_invoice_capacity_v1(p_workspace_id uuid, p_payment_ledger_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:da0308457e66
+routine public.payment_left_cents(p_ledger_id uuid) -> bigint | function | invoker | stable | exec:service_role | body:a6ff7b8b207b
 routine public.payment_method_ids() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:16d4b94cdd61
 routine public.payment_open_lifetime(p_provider text) -> interval | function | invoker | immutable | exec:service_role | body:2aa434e6b827
 routine public.payment_open_lifetime_mollie() -> interval | function | invoker | immutable | exec:service_role | body:30d4790a530b
