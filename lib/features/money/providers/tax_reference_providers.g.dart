@@ -115,13 +115,15 @@ String _$taxReferenceCommandsHash() =>
     r'6ab7ddb069673161fc2277636a7164009f1cfe77';
 
 /// The store, falling back to the copy bundled with the app when the
-/// installation cannot answer.
+/// installation cannot answer, and completed from it where a country's rule of
+/// when the tax falls due is missing.
 
 @ProviderFor(taxReferenceSource)
 final taxReferenceSourceProvider = TaxReferenceSourceProvider._();
 
 /// The store, falling back to the copy bundled with the app when the
-/// installation cannot answer.
+/// installation cannot answer, and completed from it where a country's rule of
+/// when the tax falls due is missing.
 
 final class TaxReferenceSourceProvider
     extends
@@ -132,7 +134,8 @@ final class TaxReferenceSourceProvider
         >
     with $Provider<TaxReferenceSource> {
   /// The store, falling back to the copy bundled with the app when the
-  /// installation cannot answer.
+  /// installation cannot answer, and completed from it where a country's rule of
+  /// when the tax falls due is missing.
   TaxReferenceSourceProvider._()
     : super(
         from: null,
@@ -168,7 +171,7 @@ final class TaxReferenceSourceProvider
 }
 
 String _$taxReferenceSourceHash() =>
-    r'19ebcf8a687b3955d9160c7cf9d7633a5eb54952';
+    r'a411eeaa3718f8bb0a95a6b83de5e9d4deb71a86';
 
 /// Every version of every reference value, for the signed-in person on the
 /// installation they are connected to. A different person re-reads it (the

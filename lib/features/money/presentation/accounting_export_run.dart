@@ -26,6 +26,7 @@ import '../domain/document_numbering.dart';
 import '../domain/export_year.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../domain/vat_account.dart';
 import '../providers/accounting_connection_providers.dart';
 import '../providers/book_period_providers.dart';
@@ -221,7 +222,7 @@ class AccountingExportRun {
         await auditTrailExport();
       case ExportKind.bookReport:
         await fecActions.bookReport(format.id, posted, letterhead: {'workspace': workspace.name,
-            'workspace_address': workspace.address, 'currency': workspace.currencyCode, ...legalMentionData(words, workspace, reference: taxReference)});
+            'workspace_address': sellerAddressOf(workspace: workspace), 'currency': workspace.currencyCode, ...legalMentionData(words, workspace, reference: taxReference)});
       case ExportKind.saftFinancial:
         await safTFinancialExport();
       case ExportKind.genericJournal:

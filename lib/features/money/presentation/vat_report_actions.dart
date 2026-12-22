@@ -22,6 +22,7 @@ import '../../../core/ui/print_or_retry.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/accounting_view.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../domain/vat_report.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart';
@@ -100,7 +101,7 @@ Map<String, Object?> _vatReportData(
       '${dateFormat.format(report.periodEnd)}';
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': '',
     'number': '',
     'period': periodLabel,
