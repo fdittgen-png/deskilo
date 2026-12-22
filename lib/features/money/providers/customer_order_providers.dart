@@ -64,8 +64,8 @@ final customerOrderProvider = FutureProvider.autoDispose
 /// Who moved one order and when, newest first, a page at a time. A refusal of the first page stays an error the card
 /// words; it is never read as an order nothing happened to.
 final customerOrderHistoryProvider = AsyncNotifierProvider.autoDispose
-    .family<OrderHistoryWalk, OrderHistoryShown, ({String workspaceId, String orderId})>(
-      OrderHistoryWalk.new,
+    .family<_OrderHistoryWalk, OrderHistoryShown, ({String workspaceId, String orderId})>(
+      _OrderHistoryWalk.new,
       retry: (_, _) => null,
     );
 
@@ -88,8 +88,8 @@ class OrderHistoryShown {
 }
 
 /// Reads one order's history: its newest page, then an earlier one each time [showEarlier] is asked.
-class OrderHistoryWalk extends AsyncNotifier<OrderHistoryShown> {
-  OrderHistoryWalk(this.key);
+class _OrderHistoryWalk extends AsyncNotifier<OrderHistoryShown> {
+  _OrderHistoryWalk(this.key);
 
   /// The order, and the business that holds it.
   final ({String workspaceId, String orderId}) key;
