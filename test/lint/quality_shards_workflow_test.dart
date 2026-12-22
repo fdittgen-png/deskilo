@@ -4,6 +4,7 @@
 // required context aggregates every shard whatever happened to it, each
 // shard runs the selection the tool derives (never a list in the
 // workflow), and every shard leaves the artifact the aggregate reads.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -515,6 +516,23 @@ void main() {
           ...selected(crosscut: true, part: i, parts: 4),
       ];
       expect(parts..sort(), whole);
+    });
+
+    // A list one number short would leave out a sixth of the files, and the
+    // run would be green.
+    test('every number of parts it offers starts all of them', () {
+      final tests = jobs['tests'] as YamlMap;
+      final matrix = ((tests['strategy'] as YamlMap)['matrix'] as YamlMap);
+      final lists = jsonDecode(
+        RegExp(r"fromJSON\('([^']+)'\)\[inputs\.parts\]")
+            .firstMatch('${matrix['part']}')![1]!,
+      ) as Map<String, dynamic>;
+      final offered = (inputs['parts'] as YamlMap)['options'] as YamlList;
+      expect(lists.keys, offered);
+      expect(offered, contains((inputs['parts'] as YamlMap)['default']));
+      for (final n in offered) {
+        expect(lists[n], [for (var i = 1; i <= int.parse('$n'); i++) i]);
+      }
     });
 
     test('refuses a path outside test/, one that climbs and one that is not '

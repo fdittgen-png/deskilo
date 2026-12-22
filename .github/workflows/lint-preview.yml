@@ -31,10 +31,10 @@ on:
         type: boolean
         default: false
       parts:
-        description: On how many runners the tests run. One takes about 300 test files in five minutes.
+        description: On how many runners the tests run. One takes about 170 test files in the time the gates need.
         type: choice
-        options: ['1', '2', '3', '4']
-        default: '1'
+        options: ['1', '2', '3', '4', '5', '6']
+        default: '2'
       paths:
         description: Test folders or files to run alone (space separated), without everything above and without the gates.
         required: false
@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(inputs.parts == '4' && '[1,2,3,4]' || inputs.parts == '3' && '[1,2,3]' || inputs.parts == '2' && '[1,2]' || '[1]') }}
+        part: ${{ fromJSON('{"1":[1],"2":[1,2],"3":[1,2,3],"4":[1,2,3,4],"5":[1,2,3,4,5],"6":[1,2,3,4,5,6]}')[inputs.parts] }}
     steps:
       # The commit history too: the test that compares restated migrations with master skips itself without it.
       - uses: actions/checkout@v4
