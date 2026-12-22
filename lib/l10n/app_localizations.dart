@@ -77335,6 +77335,23 @@ abstract class AppLocalizations {
   /// **'Add a price'**
   String get spaceRentalAddLine;
 
+  /// The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String spaceRentalAmount(String line, String amount);
+
+  /// The price of a rental, VAT inside, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency, rate the VAT rate, formatted with its percent sign, net the total without VAT, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount} incl. VAT {rate} (net {net})'**
+  String spaceRentalAmountVat(
+    String line,
+    String amount,
+    String rate,
+    String net,
+  );
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
@@ -77371,17 +77388,11 @@ abstract class AppLocalizations {
   /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
   String get spaceRentalBandsOverlap;
 
-  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  /// Problem under the place field of the rent-out form when nothing is chosen
   ///
   /// In en, this message translates to:
-  /// **'Charged {amount}: {line}'**
-  String spaceRentalCharged(String amount, String line);
-
-  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
-  ///
-  /// In en, this message translates to:
-  /// **'Charged {amount}: {line}, by the prices of the place it belongs to'**
-  String spaceRentalChargedOf(String amount, String line);
+  /// **'Choose what you rent out.'**
+  String get spaceRentalChoosePlace;
 
   /// #4690 renting out a space
   ///
@@ -77394,6 +77405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rented to {customer}; the price is charged to their account.'**
   String spaceRentalDone(String customer);
+
+  /// Problem under the field Until of the rent-out form
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an end after the start.'**
+  String get spaceRentalEndNotAfterStart;
 
   /// #4720 a place's rate card
   ///
@@ -77424,6 +77441,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rental prices'**
   String get spaceRentalFeesTitle;
+
+  /// Renting out a whole site: one of its floors has no price for this length
+  ///
+  /// In en, this message translates to:
+  /// **'{floor} has no rental price for this length.'**
+  String spaceRentalFloorNoPrice(String floor);
 
   /// Refusal: the place is on a floor the business rents itself and no active lease is recorded
   ///
@@ -77464,14 +77487,20 @@ abstract class AppLocalizations {
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'As picked'**
-  String get spaceRentalLengthAsPicked;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
   /// **'How many'**
   String get spaceRentalLengthCount;
+
+  /// Problem under the field How many of the rent-out form: nothing, zero, or a length that is too long
+  ///
+  /// In en, this message translates to:
+  /// **'This length is not possible. Enter a whole number from 1.'**
+  String get spaceRentalLengthInvalid;
+
+  /// First choice of the field Length in the rent-out form: no length, the rental ends at the time in the field Until
+  ///
+  /// In en, this message translates to:
+  /// **'Until a time'**
+  String get spaceRentalLengthUntil;
 
   /// #4720 a place's rate card
   ///
@@ -77521,11 +77550,29 @@ abstract class AppLocalizations {
   /// **'In all'**
   String get spaceRentalModeWhole;
 
+  /// Button under the customer field of the rent-out form: opens the form of a new billing customer
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get spaceRentalNewCustomer;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
   /// **'This place has no rental price for this length. Set its rental prices first.'**
   String get spaceRentalNoFee;
+
+  /// Shown when the search finds nothing in the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'No place with this name.'**
+  String get spaceRentalNoMatch;
+
+  /// Shown in the rent-out form when the business has no floor plan yet
+  ///
+  /// In en, this message translates to:
+  /// **'You have no place to rent out yet. Add a floor to your plan first.'**
+  String get spaceRentalNoPlaces;
 
   /// #4690 renting out a space
   ///
@@ -77539,17 +77586,47 @@ abstract class AppLocalizations {
   /// **'It is our own floor'**
   String get spaceRentalOwnFloor;
 
+  /// Page of renting out: what its Rent out button does
+  ///
+  /// In en, this message translates to:
+  /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
+  String get spaceRentalPageHint;
+
+  /// Problem under the day of the rent-out form when it lies before today
+  ///
+  /// In en, this message translates to:
+  /// **'Choose today or a later day.'**
+  String get spaceRentalPastDay;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// Label of the search box over the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get spaceRentalPlaceSearch;
+
   /// #4994 the label of the rental form field choosing the place or site a business rents out.
   ///
   /// In en, this message translates to:
   /// **'Space to rent out'**
   String get spaceRentalPlaceToRent;
+
+  /// Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed in the meantime. Check the new price, then rent it out.'**
+  String get spaceRentalPriceChanged;
+
+  /// Shown above the Rent out button while the place or the time is still missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place and a time to see the price.'**
+  String get spaceRentalPriceWaits;
 
   /// #4690 renting out a space
   ///
@@ -77563,10 +77640,16 @@ abstract class AppLocalizations {
   /// **'Charged at the lowest total of these prices for the time chosen.'**
   String get spaceRentalPricesHint;
 
+  /// Under the price of a rental: the place has no prices of its own and is charged by those of the place it belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'By the prices of the place it belongs to.'**
+  String get spaceRentalPricesOfParent;
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.'**
+  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.'**
   String get spaceRentalRateCardHint;
 
   /// Button after that refusal: opens the rented rooms, where the lease of the room is recorded
@@ -77598,6 +77681,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set the price'**
   String get spaceRentalSetPrice;
+
+  /// Switch under the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'Show places without a price'**
+  String get spaceRentalShowUnpriced;
 
   /// #4690 renting out a space
   ///
@@ -77653,11 +77742,23 @@ abstract class AppLocalizations {
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
 
+  /// Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself
+  ///
+  /// In en, this message translates to:
+  /// **'The whole floor'**
+  String get spaceRentalWholeFloor;
+
   /// #4994 a choice of the rental form: the whole site with all its levels, before the site name.
   ///
   /// In en, this message translates to:
   /// **'Whole site'**
   String get spaceRentalWholeSite;
+
+  /// Heading in the list of places to rent out, above those that have no price
+  ///
+  /// In en, this message translates to:
+  /// **'Without a price'**
+  String get spaceRentalWithoutPrice;
 
   /// #3545 F: who runs a space, plain text under its address
   ///

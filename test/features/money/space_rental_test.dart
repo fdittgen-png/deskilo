@@ -120,7 +120,7 @@ void main() {
     await tester.tap(_key('open'));
     await _frames(tester);
     expect(find.text(_en.spaceRentalTaskTitle('Studio')), findsOneWidget);
-    expect(find.text(_en.spaceRentalCharged('€150.00', '1 × day · €150.00')), findsOneWidget);
+    expect(find.text(_en.spaceRentalAmount('1 × day · €150.00', '€150.00')), findsOneWidget);
     await tester.tap(_key('space-rent-out-confirm'));
     await _frames(tester);
     expect(rentals.rentals, isEmpty, reason: 'no customer chosen yet');
@@ -151,7 +151,7 @@ void main() {
     await _frames(tester);
     await tester.enterText(_key('space-rent-out-count'), '6');
     await _frames(tester);
-    expect(find.text(_en.spaceRentalCharged('€240.00', '6 × day · €40.00')), findsOneWidget,
+    expect(find.text(_en.spaceRentalAmount('6 × day · €40.00', '€240.00')), findsOneWidget,
         reason: 'six days fall in the second band');
     await _pickCustomer(tester);
     await tester.tap(_key('space-rent-out-confirm'));

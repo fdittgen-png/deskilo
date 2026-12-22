@@ -64493,6 +64493,36 @@
   "@spaceRentalAddLine": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalAmount": "{line} = {amount}",
+  "@spaceRentalAmount": {
+    "description": "The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalAmountVat": "{line} = {amount} incl. VAT {rate} (net {net})",
+  "@spaceRentalAmountVat": {
+    "description": "The price of a rental, VAT inside, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency, rate the VAT rate, formatted with its percent sign, net the total without VAT, formatted",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalBadBand": "A band starts at 1 or more and ends at or after its start.",
   "@spaceRentalBadBand": {
     "description": "#4720 a place's rate card"
@@ -64530,29 +64560,9 @@
   "@spaceRentalBandsOverlap": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalCharged": "Charged {amount}: {line}",
-  "@spaceRentalCharged": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
-  },
-  "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
-  "@spaceRentalChargedOf": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
+  "spaceRentalChoosePlace": "Choose what you rent out.",
+  "@spaceRentalChoosePlace": {
+    "description": "Problem under the place field of the rent-out form when nothing is chosen"
   },
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
@@ -64566,6 +64576,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalEndNotAfterStart": "Choose an end after the start.",
+  "@spaceRentalEndNotAfterStart": {
+    "description": "Problem under the field Until of the rent-out form"
   },
   "spaceRentalEnds": "Ends {when}",
   "@spaceRentalEnds": {
@@ -64596,6 +64610,15 @@
   "spaceRentalFeesTitle": "Rental prices",
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalFloorNoPrice": "{floor} has no rental price for this length.",
+  "@spaceRentalFloorNoPrice": {
+    "description": "Renting out a whole site: one of its floors has no price for this length",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
   },
   "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
   "@spaceRentalFloorNotLeased": {
@@ -64647,13 +64670,17 @@
   "@spaceRentalLength": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalLengthAsPicked": "As picked",
-  "@spaceRentalLengthAsPicked": {
-    "description": "#4720 a place's rate card"
-  },
   "spaceRentalLengthCount": "How many",
   "@spaceRentalLengthCount": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLengthInvalid": "This length is not possible. Enter a whole number from 1.",
+  "@spaceRentalLengthInvalid": {
+    "description": "Problem under the field How many of the rent-out form: nothing, zero, or a length that is too long"
+  },
+  "spaceRentalLengthUntil": "Until a time",
+  "@spaceRentalLengthUntil": {
+    "description": "First choice of the field Length in the rent-out form: no length, the rental ends at the time in the field Until"
   },
   "spaceRentalLineEach": "{unit} {band}: {price} each",
   "@spaceRentalLineEach": {
@@ -64709,9 +64736,21 @@
   "@spaceRentalModeWhole": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalNewCustomer": "New customer",
+  "@spaceRentalNewCustomer": {
+    "description": "Button under the customer field of the rent-out form: opens the form of a new billing customer"
+  },
   "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
   "@spaceRentalNoFee": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalNoMatch": "No place with this name.",
+  "@spaceRentalNoMatch": {
+    "description": "Shown when the search finds nothing in the list of places to rent out"
+  },
+  "spaceRentalNoPlaces": "You have no place to rent out yet. Add a floor to your plan first.",
+  "@spaceRentalNoPlaces": {
+    "description": "Shown in the rent-out form when the business has no floor plan yet"
   },
   "spaceRentalOff": "Renting out spaces is switched off in this business.",
   "@spaceRentalOff": {
@@ -64721,13 +64760,33 @@
   "@spaceRentalOwnFloor": {
     "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
   },
+  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer, and see the price before you confirm.",
+  "@spaceRentalPageHint": {
+    "description": "Page of renting out: what its Rent out button does"
+  },
+  "spaceRentalPastDay": "Choose today or a later day.",
+  "@spaceRentalPastDay": {
+    "description": "Problem under the day of the rent-out form when it lies before today"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceSearch": "Search for a place",
+  "@spaceRentalPlaceSearch": {
+    "description": "Label of the search box over the list of places to rent out"
+  },
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalPriceChanged": "The price has changed in the meantime. Check the new price, then rent it out.",
+  "@spaceRentalPriceChanged": {
+    "description": "Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it"
+  },
+  "spaceRentalPriceWaits": "Choose a place and a time to see the price.",
+  "@spaceRentalPriceWaits": {
+    "description": "Shown above the Rent out button while the place or the time is still missing"
   },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
@@ -64742,7 +64801,11 @@
   "@spaceRentalPricesHint": {
     "description": "#4690 renting out a space"
   },
-  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.",
+  "spaceRentalPricesOfParent": "By the prices of the place it belongs to.",
+  "@spaceRentalPricesOfParent": {
+    "description": "Under the price of a rental: the place has no prices of its own and is charged by those of the place it belongs to"
+  },
+  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.",
   "@spaceRentalRateCardHint": {
     "description": "#4720 a place's rate card"
   },
@@ -64770,6 +64833,10 @@
   "spaceRentalSetPrice": "Set the price",
   "@spaceRentalSetPrice": {
     "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
+  },
+  "spaceRentalShowUnpriced": "Show places without a price",
+  "@spaceRentalShowUnpriced": {
+    "description": "Switch under the list of places to rent out"
   },
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {
@@ -64817,9 +64884,17 @@
       }
     }
   },
+  "spaceRentalWholeFloor": "The whole floor",
+  "@spaceRentalWholeFloor": {
+    "description": "Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself"
+  },
   "spaceRentalWholeSite": "Whole site",
   "@spaceRentalWholeSite": {
     "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
+  },
+  "spaceRentalWithoutPrice": "Without a price",
+  "@spaceRentalWithoutPrice": {
+    "description": "Heading in the list of places to rent out, above those that have no price"
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {

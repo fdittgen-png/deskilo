@@ -54,6 +54,15 @@ String priceUnitLabel(AppLocalizations l10n, PriceUnit unit) => switch (unit) {
   PriceUnit.session => l10n.spaceRentalUnitSession,
 };
 
+/// What a [quote] counts: "2 × hour · €24.00", or "3 × day" for a price in all.
+String rentalQuoteLine(AppLocalizations l10n, MoneyFormat money, RentalQuote quote) {
+  final counted = '${quote.units} × ${priceUnitLabel(l10n, quote.unit)}';
+  return switch (quote.mode) {
+    PriceLineMode.perUnit => '$counted · ${money.formatMinor(quote.unitPriceMinor)}',
+    PriceLineMode.flat => counted,
+  };
+}
+
 /// One line as it reads: "day 1–4: €120.00 each", "week from 1: €450.00 each".
 String priceLineText(AppLocalizations l10n, MoneyFormat money, PriceRuleLine line) {
   final band = line.toUnits == null
