@@ -3397,6 +3397,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
 - Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl **Einheit** bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste **Umrechnung hinzufügen…**: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..
+- Fehlt die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer Ihres Unternehmens, öffnet **Jetzt eintragen** das Blatt **Was Ihre Rechnungen angeben müssen**. Es fragt nur danach; tippen Sie auf **Speichern**, und Sie sind wieder in der Rechnung.
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Rechnungen ohne Monat bezahlen](#rechnungen-ohne-monat-bezahlen)
 
@@ -7102,15 +7103,15 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 **Schritte**
 
 1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Wählen Sie beim **Steuerregime** **Nicht der Umsatzsteuer unterliegend**, **Umsatzsteuerfrei (Kleinunternehmerregelung)** oder **Umsatzsteuerpflichtig (berechnet USt.)**.
+2. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
-- Steuerfrei oder steuerpflichtig: Ihre Umsatzsteuer-ID wird verlangt.
+- Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, unter dem Regime „umsatzsteuerpflichtig“ oder „außerhalb des Anwendungsbereichs“. Rechnungen unter dem Regime „steuerfrei“ werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
 
 **Siehe auch:** [Umsatzsteuer-ID](#umsatzsteuer-id) · [Registernummer](#registernummer)
 

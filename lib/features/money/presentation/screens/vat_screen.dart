@@ -267,7 +267,6 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ref
             .watch(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.vatDeclarations);
-    final mayChangeIdentity = ref.watch(mayChangeLegalIdentityProvider);
     final changes = Listenable.merge([for (final draft in _drafts) draft.changes]);
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
@@ -277,16 +276,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
       body: SectionedPage(
         id: 'vat',
         header: [
-          if (regime != VatRegime.vatRegistered)
-            InlineBanner(
-              key: const ValueKey('vat-regime-hint'),
-              icon: Icons.info_outline,
-              severity: InlineBannerSeverity.info,
-              text: l10n.vatRegimeHint,
-              // The page behind the link is open to those who may change it.
-              actionLabel: mayChangeIdentity ? l10n.invoiceEInvoiceGapsOpenIdentity : null,
-              onAction: mayChangeIdentity ? () => context.push(Routes.legalIdentity) : null,
-            ),
+          if (regime != VatRegime.vatRegistered) _regimeHint(),
         ],
         sections: [
           PageSection(
@@ -408,6 +398,20 @@ class _VatScreenState extends ConsumerState<VatScreen> {
   bool get _readsDeclarations =>
       (ref.watch(myMemberProvider).value?.actsAsOwner ?? false) ||
       ref.watch(mayViewFinancesProvider);
+
+  /// Why the invoices show no VAT, with the way to the page that changes it for a person who may open that page.
+  Widget _regimeHint() {
+    final l10n = context.l10n;
+    final mayChange = ref.watch(mayChangeLegalIdentityProvider);
+    return InlineBanner(
+      key: const ValueKey('vat-regime-hint'),
+      icon: Icons.info_outline,
+      severity: InlineBannerSeverity.info,
+      text: l10n.vatRegimeHint,
+      actionLabel: mayChange ? l10n.invoiceEInvoiceGapsOpenIdentity : null,
+      onAction: mayChange ? () => context.push(Routes.legalIdentity) : null,
+    );
+  }
 
   Widget _declarationsButton() {
     final l10n = context.l10n;

@@ -2420,7 +2420,7 @@
 </tr>
 <tr>
 <td>3. Rechnungen von DesKilo</td>
-<td>Sie sind in Frankreich oder Deutschland und entweder umsatzsteuerpflichtig oder nicht steuerbar (zum Beispiel als Verein)</td>
+<td>Sie sind in Frankreich oder Deutschland und wissen, ob Sie Umsatzsteuer berechnen</td>
 <td>DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht.</td>
 </tr>
 </tbody>
@@ -2434,8 +2434,8 @@
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Rechnungen in der App auszustellen ist heute für einen Workspace in <strong>Frankreich</strong> oder <strong>Deutschland</strong> möglich. In jedem anderen Land nehmen Sie Weg 2; die Kontoauszüge bleiben verfügbar.</li>
-<li>Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste <strong>Vor der Ausstellung bitte ergänzen</strong> nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge, Ausfuhren und umsatzsteuerfreie Rechnungen müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.</li>
-<li>Wer unter die Kleinunternehmerregelung fällt (§ 19 UStG; in Frankreich „franchise en base“), kann in der App keine Rechnungen ausstellen: Der Server lehnt die Steuerkategorie „steuerfrei“ ab. Bleiben Sie bei Weg 2 und stellen Sie diese Rechnungen anderswo aus.</li>
+<li>Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste <strong>Vor der Ausstellung bitte ergänzen</strong> nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge und Ausfuhren müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.</li>
+<li>Auch ein Kleinunternehmen, das keine Umsatzsteuer berechnet (§ 19 UStG; in Frankreich „franchise en base“), stellt seine Rechnungen hier aus: Statt der Umsatzsteuer steht der gesetzliche Hinweis darauf.</li>
 <li>Eine Funktion auszuschalten stoppt neue Vorgänge dieser Art; gelöscht wird nichts.</li>
 <li>Sie können dauerhaft bei Weg 2 bleiben. Viele Vereine tun das.</li>
 </ul>
@@ -2555,7 +2555,7 @@
 <p>Der Bildschirm heißt <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Rechtliche Identität &amp; E-Rechnung</a>. Halten Sie bereit:</p>
 <ul>
 <li>Ihre Organisationsform: Unternehmen oder gemeinnütziger Verein;</li>
-<li>Ihr Steuerregime: nicht der Umsatzsteuer unterliegend, umsatzsteuerfrei (Kleinunternehmerregelung) oder umsatzsteuerpflichtig. Die App kann nur für den ersten und den letzten Fall Rechnungen ausstellen; bei der Kleinunternehmerregelung hält der Bildschirm Ihren Status fest, die Rechnungen müssen aber anderswo ausgestellt werden (Weg 2);</li>
+<li>Ihre Antwort auf <strong>Berechnen Sie Umsatzsteuer?</strong>: <strong>Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)</strong>, <strong>Wir liegen unter der Grenze für Kleinunternehmer</strong> oder <strong>Wir berechnen Umsatzsteuer</strong>. DesKilo stellt in allen drei Fällen Rechnungen aus;</li>
 <li>Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;</li>
 <li>Ihre Postanschrift, wie sie in Ihrer Eintragung steht;</li>
 <li>den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.</li>
@@ -2564,7 +2564,7 @@
 </blockquote>
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
-<li>Öffnen Sie <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Rechtliche Identität &amp; E-Rechnung</a> und arbeiten Sie von oben nach unten: zuerst das <strong>Steuerregime</strong>, dann die Kennungen, die Adresse und die <strong>Rechnungsangaben</strong>.</li>
+<li>Öffnen Sie <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Rechtliche Identität &amp; E-Rechnung</a> und arbeiten Sie von oben nach unten: zuerst die Antwort auf <strong>Berechnen Sie Umsatzsteuer?</strong>, dann die Kennungen, die Adresse und die <strong>Rechnungsangaben</strong>.</li>
 <li>Tragen Sie die Zahlungsbedingungen, die Hinweise zum Zahlungsverzug und die weiteren Angaben ein, die Ihr Land verlangt (siehe <a href="de.html">Ihre rechtliche Identität</a>).</li>
 <li>Tippen Sie auf <strong>Speichern</strong> und lesen Sie die Rechnungsvorlage einmal gemeinsam mit Ihrem Steuerberater durch (siehe <a href="de.html#user.money.reports.invoice-template">Die PDF-Vorlage der Rechnung</a>).</li>
 </ol>
@@ -2586,6 +2586,10 @@
 <li>Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden; eine Änderung gilt für die nächsten.</li>
 <li>Nur ein Inhaber oder ein aktiver Mitinhaber kann diesen Bildschirm öffnen, und die Funktion <strong>Rechnungen</strong> muss eingeschaltet sein.</li>
 <li>Ein Space, der aus einer Vorlage entsteht, übernimmt Ihre Identität nicht: Tragen Sie sie neu ein. Ein Deployment zwischen den beiden Seiten eines Paars übernimmt sie.</li>
+<li>Sie können die Antwort später ändern: Ihre Umsatzsteuer-Identifikationsnummer und Ihre Registernummer bleiben beide erhalten.</li>
+<li>Hat das Unternehmen noch keinen Steuersatz, trägt das Speichern der Antwort die üblichen Sätze Ihres Landes ein, auch wenn Sie keine Umsatzsteuer berechnen: Sie kaufen trotzdem mit Umsatzsteuer ein.</li>
+<li>Die erste Rechnung wartet, bis die Frage beantwortet ist. Fehlt einer Rechnung, einem Monat oder einem Angebot eine Angabe von Ihnen, öffnet <strong>Jetzt eintragen</strong> das Blatt <strong>Was Ihre Rechnungen angeben müssen</strong>. Es fragt nur, was fehlt: die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer. Tippen Sie auf <strong>Speichern</strong>, und Sie sind wieder in Ihrem Dokument.</li>
+<li>Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="de.html#user.money.vat.regime">Steuerregime</a> · <a href="de.html#user.money.einvoice.overview">Die E-Rechnungs-Plattform</a> · <a href="de.html#user.money.legal.seller-kind">Art der Organisation</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-legal--top.de.b8fa17aa9.jpg" alt="Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen"></div><button class="zoom" type="button" aria-label="Screenshot vergrößern: Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen">⤢</button></figure></div></article><article class="section no-media" id="setup.money.invoicing" data-roles="owner billing"><header><h3>Rechnungen von Hand oder automatisch <a class="permalink" href="#setup.money.invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span><span class="role role-billing">Abrechnungsadministrator:in</span></div></header><div class="body"><p>Sie entscheiden, ob jemand jeden Monat die Knöpfe drückt oder DesKilo das übernimmt.</p>

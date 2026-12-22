@@ -2420,7 +2420,7 @@
 </tr>
 <tr>
 <td>3. Fatture emesse da DesKilo</td>
-<td>Si trova in Francia o in Germania ed è soggetto a IVA oppure fuori campo IVA (un'associazione, per esempio)</td>
+<td>Si trova in Francia o in Germania ed sa se addebita l'IVA</td>
 <td>DesKilo produce fatture firmate e numerate a partire dalle prenotazioni, con la Sua identità legale stampata.</td>
 </tr>
 </tbody>
@@ -2434,8 +2434,8 @@
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>L'emissione di fatture nell'app esiste oggi per uno spazio in <strong>Francia</strong> o in <strong>Germania</strong>. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili.</li>
-<li>Il server rifiuta di emettere, e l'elenco <strong>Completi questi dati prima dell'emissione</strong> ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile, esportazioni e fatture esenti da IVA vanno verificate ed emesse fuori dall'app con il Suo commercialista.</li>
-<li>Un venditore in regime di franchigia per le piccole imprese (franchise en base, Kleinunternehmer) non può emettere fatture nell'app: il server rifiuta la categoria IVA esente. Resti sul percorso 2 ed emetta quelle fatture altrove.</li>
+<li>Il server rifiuta di emettere, e l'elenco <strong>Completi questi dati prima dell'emissione</strong> ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.</li>
+<li>Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.</li>
 <li>Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.</li>
 <li>Può restare sul percorso 2 per sempre. Molte associazioni lo fanno.</li>
 </ul>
@@ -2555,7 +2555,7 @@
 <p>La schermata è <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identità legale e fatturazione elettronica</a>. Tenga pronti:</p>
 <ul>
 <li>il tipo di organizzazione: un'impresa oppure un'associazione senza scopo di lucro;</li>
-<li>il Suo regime IVA: fuori campo IVA, esente da IVA (regime delle piccole imprese) oppure soggetto a IVA. L'app può emettere fatture solo per il primo e per l'ultimo; con la franchigia per le piccole imprese la schermata registra il Suo stato, ma le fatture vanno emesse altrove (percorso 2);</li>
+<li>la Sua risposta a <strong>Addebita l’IVA?</strong>: <strong>La nostra attività è fuori campo IVA (associazione, ente pubblico)</strong>, <strong>Siamo sotto il limite delle piccole imprese</strong> oppure <strong>Addebitiamo l’IVA</strong>. DesKilo emette fatture in tutti e tre i casi;</li>
 <li>il numero di registrazione e, se ne ha uno, il numero di partita IVA;</li>
 <li>il Suo indirizzo postale, come figura nella registrazione;</li>
 <li>il motivo per cui non viene applicata l'IVA, se non ne applica.</li>
@@ -2564,7 +2564,7 @@
 </blockquote>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identità legale e fatturazione elettronica</a> e proceda dall'alto: prima il <strong>Regime IVA</strong>, poi gli identificativi, l'indirizzo e le <strong>Menzioni di fatturazione</strong>.</li>
+<li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identità legale e fatturazione elettronica</a> e proceda dall'alto: prima la risposta a <strong>Addebita l’IVA?</strong>, poi gli identificativi, l'indirizzo e le <strong>Menzioni di fatturazione</strong>.</li>
 <li>Compili le condizioni di pagamento, le menzioni sui ritardi di pagamento e le altre menzioni richieste dal Suo paese (vedi <a href="it.html">La Sua identità legale</a>).</li>
 <li>Tocchi <strong>Salva</strong>, poi legga una volta il modello di fattura insieme al commercialista (vedi <a href="it.html#user.money.reports.invoice-template">Il modello PDF della fattura</a>).</li>
 </ol>
@@ -2586,6 +2586,10 @@
 <li>Le fatture già emesse conservano l'identità con cui sono state firmate; una modifica vale per le successive.</li>
 <li>Solo un proprietario o un comproprietario attivo può aprire questa schermata, e la funzione <strong>Fatture</strong> deve essere attiva.</li>
 <li>Uno spazio creato da un modello non porta con sé la Sua identità: la inserisca di nuovo. Un trasferimento tra i due lati di una coppia la include.</li>
+<li>Può cambiare la risposta in seguito: la partita IVA e il numero di registrazione restano entrambi conservati.</li>
+<li>Se l'impresa non ha ancora nessuna aliquota IVA, salvando la risposta si aggiungono le aliquote abituali del Suo paese, anche se non addebita l'IVA: Lei acquista comunque con IVA.</li>
+<li>La prima fattura attende la risposta alla domanda. Quando a una fattura, a un mese o a un preventivo manca un Suo dato, <strong>Inserirlo ora</strong> apre <strong>Che cosa devono indicare le Sue fatture</strong>. Viene chiesto solo ciò che manca: l'indirizzo, la risposta sull'IVA o un numero. Tocchi <strong>Salva</strong> e tornerà al Suo documento.</li>
+<li>Chi non può modificare le impostazioni dell'impresa legge che cosa manca e chi può inserirlo.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.money.vat.regime">Regime IVA</a> · <a href="it.html#user.money.einvoice.overview">La piattaforma di fatturazione elettronica</a> · <a href="it.html#user.money.legal.seller-kind">Tipo di organizzazione</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-legal--top.it.b8fa17aa9.jpg" alt="La Sua identità legale e che cosa chiedere al commercialista"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: La Sua identità legale e che cosa chiedere al commercialista">⤢</button></figure></div></article><article class="section no-media" id="setup.money.invoicing" data-roles="owner billing"><header><h3>Fatturare a mano o in automatico <a class="permalink" href="#setup.money.invoicing" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Decide se una persona preme i pulsanti ogni mese o se ci pensa DesKilo.</p>

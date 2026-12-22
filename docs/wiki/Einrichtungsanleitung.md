@@ -1448,7 +1448,7 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 |---|---|---|
 | 1. Kein Geld | Der Space ist kostenlos, oder die Mitglieder sind Freunde, die die Miete außerhalb der App teilen | Sie lassen die Geldfunktionen aus. Mitglieder buchen; niemand wird abgerechnet. |
 | 2. Kontoauszüge und Zahlungen, Rechnungen außerhalb | Sie haben schon einen Steuerberater oder ein Rechnungsprogramm, oder Sie arbeiten in einem Land, für das DesKilo keine Rechnungen ausstellen kann | Mitglieder haben einen Monatsauszug, Sie erfassen die eingegangenen Zahlungen und exportieren die Zahlen für Ihren Steuerberater. Die rechtsgültigen Rechnungen entstehen anderswo. |
-| 3. Rechnungen von DesKilo | Sie sind in Frankreich oder Deutschland und entweder umsatzsteuerpflichtig oder nicht steuerbar (zum Beispiel als Verein) | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
+| 3. Rechnungen von DesKilo | Sie sind in Frankreich oder Deutschland und wissen, ob Sie Umsatzsteuer berechnen | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
 
 **Schritte**
 
@@ -1459,8 +1459,8 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 **Gut zu wissen**
 
 - Rechnungen in der App auszustellen ist heute für einen Workspace in **Frankreich** oder **Deutschland** möglich. In jedem anderen Land nehmen Sie Weg 2; die Kontoauszüge bleiben verfügbar.
-- Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge, Ausfuhren und umsatzsteuerfreie Rechnungen müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.
-- Wer unter die Kleinunternehmerregelung fällt (§ 19 UStG; in Frankreich „franchise en base“), kann in der App keine Rechnungen ausstellen: Der Server lehnt die Steuerkategorie „steuerfrei“ ab. Bleiben Sie bei Weg 2 und stellen Sie diese Rechnungen anderswo aus.
+- Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge und Ausfuhren müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.
+- Auch ein Kleinunternehmen, das keine Umsatzsteuer berechnet (§ 19 UStG; in Frankreich „franchise en base“), stellt seine Rechnungen hier aus: Statt der Umsatzsteuer steht der gesetzliche Hinweis darauf.
 - Eine Funktion auszuschalten stoppt neue Vorgänge dieser Art; gelöscht wird nichts.
 - Sie können dauerhaft bei Weg 2 bleiben. Viele Vereine tun das.
 
@@ -1603,7 +1603,7 @@ Sie teilen DesKilo mit, wer verkauft, damit jede Rechnung Sie korrekt benennt. D
 Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity). Halten Sie bereit:
 
 - Ihre Organisationsform: Unternehmen oder gemeinnütziger Verein;
-- Ihr Steuerregime: nicht der Umsatzsteuer unterliegend, umsatzsteuerfrei (Kleinunternehmerregelung) oder umsatzsteuerpflichtig. Die App kann nur für den ersten und den letzten Fall Rechnungen ausstellen; bei der Kleinunternehmerregelung hält der Bildschirm Ihren Status fest, die Rechnungen müssen aber anderswo ausgestellt werden (Weg 2);
+- Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
 - den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
@@ -1612,7 +1612,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 
 **Schritte**
 
-1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) und arbeiten Sie von oben nach unten: zuerst das **Steuerregime**, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) und arbeiten Sie von oben nach unten: zuerst die Antwort auf **Berechnen Sie Umsatzsteuer?**, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 2. Tragen Sie die Zahlungsbedingungen, die Hinweise zum Zahlungsverzug und die weiteren Angaben ein, die Ihr Land verlangt (siehe [Ihre rechtliche Identität](Benutzerhandbuch#ihre-rechtliche-identität)).
 3. Tippen Sie auf **Speichern** und lesen Sie die Rechnungsvorlage einmal gemeinsam mit Ihrem Steuerberater durch (siehe [Die PDF-Vorlage der Rechnung](Benutzerhandbuch#die-pdf-vorlage-der-rechnung)).
 
@@ -1632,6 +1632,10 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 - Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden; eine Änderung gilt für die nächsten.
 - Nur ein Inhaber oder ein aktiver Mitinhaber kann diesen Bildschirm öffnen, und die Funktion **Rechnungen** muss eingeschaltet sein.
 - Ein Space, der aus einer Vorlage entsteht, übernimmt Ihre Identität nicht: Tragen Sie sie neu ein. Ein Deployment zwischen den beiden Seiten eines Paars übernimmt sie.
+- Sie können die Antwort später ändern: Ihre Umsatzsteuer-Identifikationsnummer und Ihre Registernummer bleiben beide erhalten.
+- Hat das Unternehmen noch keinen Steuersatz, trägt das Speichern der Antwort die üblichen Sätze Ihres Landes ein, auch wenn Sie keine Umsatzsteuer berechnen: Sie kaufen trotzdem mit Umsatzsteuer ein.
+- Die erste Rechnung wartet, bis die Frage beantwortet ist. Fehlt einer Rechnung, einem Monat oder einem Angebot eine Angabe von Ihnen, öffnet **Jetzt eintragen** das Blatt **Was Ihre Rechnungen angeben müssen**. Es fragt nur, was fehlt: die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer. Tippen Sie auf **Speichern**, und Sie sind wieder in Ihrem Dokument.
+- Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.
 
 **Siehe auch:** [Steuerregime](Benutzerhandbuch#steuerregime) · [Die E-Rechnungs-Plattform](Benutzerhandbuch#die-e-rechnungs-plattform) · [Art der Organisation](Benutzerhandbuch#art-der-organisation)
 

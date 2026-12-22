@@ -3397,6 +3397,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
 - Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
 - Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
+- Quando manca l'indirizzo, la risposta sull'IVA o un numero della Sua impresa, **Inserirlo ora** apre **Che cosa devono indicare le Sue fatture**. Viene chiesto solo quello; tocchi **Salva** e tornerà alla fattura.
 
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Pagare fatture senza mese](#pagare-fatture-senza-mese)
 
@@ -7102,15 +7103,15 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. In **Regime IVA**, scelga **Fuori dal campo di applicazione dell'IVA**, **Esente IVA (regime forfettario)** o **Soggetto IVA (applica IVA)**.
+2. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
-- Esente o soggetto IVA: viene richiesta la Sua partita IVA.
+- Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, con il regime di soggetto IVA o fuori campo. Le fatture con il regime esente si emettono fuori dall'app con il Suo commercialista.
+- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
 
 **Vedi anche:** [Partita IVA](#partita-iva) · [Numero di registrazione](#numero-di-registrazione)
 

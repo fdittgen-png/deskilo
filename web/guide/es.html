@@ -2462,6 +2462,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a <strong>Emitir la factura</strong> no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.</li>
 <li>Cambiar después el catálogo o el cliente nunca modifica una factura emitida.</li>
 <li>Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector <strong>Unidad</strong> ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene <strong>Añadir una conversión…</strong> al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..</li>
+<li>Cuando falta la dirección, la respuesta sobre el IVA o un número de su empresa, <strong>Introducirlo ahora</strong> abre <strong>Lo que sus facturas deben indicar</strong>. Solo pide eso; pulse <strong>Guardar</strong> y volverá a la factura.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.customers.billing">Clientes facturados</a> · <a href="#user.money.finances.standalone">Pagar facturas sin mes</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.goods" data-roles="admin owner"><header><h3>Bienes en una factura <a class="permalink" href="#user.money.invoices.goods" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Una línea marcada <strong>Vendido de las existencias</strong> en una factura sin mes (o en un presupuesto aceptado que usted factura) vende un artículo que guarda en existencias. Las existencias siguen a la factura.</p>
@@ -4902,15 +4903,15 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identidad legal y facturación electrónica</a>.</li>
-<li>En <strong>Régimen de IVA</strong>, elija <strong>Fuera del ámbito del IVA</strong>, <strong>Exento de IVA (régimen de franquicia)</strong> o <strong>Sujeto a IVA (cobra IVA)</strong>.</li>
+<li>En <strong>¿Cobra IVA?</strong>, elija <strong>Nuestra actividad está fuera del IVA (asociación, organismo público)</strong>, <strong>Estamos por debajo del límite de las pequeñas empresas</strong> o <strong>Cobramos IVA</strong>.</li>
 <li>Pulse <strong>Guardar</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.</li>
-<li>Exento o sujeto: se le pide su número de IVA.</li>
+<li>Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.</li>
 <li>Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.</li>
-<li>En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, bajo el régimen de sujeto a IVA o fuera del ámbito del IVA. Las facturas bajo el régimen exento se emiten fuera de la aplicación con su gestor.</li>
+<li>En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#n%C3%BAmero-de-iva">Número de IVA</a> · <a href="#n%C3%BAmero-de-registro">Número de registro</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-regime--f.es.b8fa17aa9.jpg" alt="Régimen de IVA"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Régimen de IVA">⤢</button></figure></div></article><article class="section" id="user.money.vat.reverse-charge" data-roles="owner"><header><h3>Inversión del sujeto pasivo para empresas de la UE <a class="permalink" href="#user.money.vat.reverse-charge" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Cuando cobra IVA y factura a una empresa de otro país de la UE, el impuesto puede correr a cargo del cliente.</p>
