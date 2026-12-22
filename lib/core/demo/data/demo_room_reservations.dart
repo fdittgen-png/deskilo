@@ -6,17 +6,21 @@
 // work, the other rooms are not. The other businesses start with nothing reserved. Kept in memory for the session, and
 // made only once the studio is opened.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:timezone/timezone.dart' as tz;
 
-import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../../time/workspace_calendar.dart' show workspaceLocationOf;
+import '../demo_clock.dart' show demoDateOf;
 import '../demo_space_ids.dart';
 import '../seed/demo_session_seed.dart';
 
-/// The rooms of the Demo's businesses, reserved by [caller] on the clock [now]; [classes] are those already given there.
+/// The rooms of the Demo's businesses, reserved by [caller] on the clock [now]; [classes] are those already given there,
+/// and [store] what was reserved before, when somebody else asks.
 InMemorySessionRoomReservations demoRoomReservations({
   required RoomCaller Function(String workspaceId) caller,
   required DateTime Function() now,
   required DateTime Function(DateTime instant) wall,
   Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
+  RoomReservationStore? store,
 }) => InMemorySessionRoomReservations(
   rooms: (ws) async => demoSessionRooms[ws] ?? const [],
   practitioners: (ws) async => {for (final p in _practitioners(ws)) p.id: p.displayName},
@@ -25,6 +29,7 @@ InMemorySessionRoomReservations demoRoomReservations({
   wall: wall,
   rules: (roomId) => RoomReserveRules(ownWork: roomId == demoTreatmentRoomId),
   classes: classes,
+  store: store,
   seed: (ws) => ws == demoStudioSpaceId ? demoStudioRoomsHeld(now()) : const [],
 );
 
@@ -38,11 +43,15 @@ List<SessionPractitioner> _practitioners(String workspaceId) => demoSessionPract
 /// What Studio Brighton starts with, seen on the day of [now].
 List<KeptRoomReservation> demoStudioRoomsHeld(DateTime now) {
   final saturday = demoStudioMovedSaturday(demoDateOf(now));
+  // the hours of the studio's own clock, in Brighton
+  final location = workspaceLocationOf(demoStudioZone);
+  DateTime at(int days, int hour) =>
+      tz.TZDateTime(location, saturday.year, saturday.month, saturday.day + days, hour).toUtc();
   KeptRoomReservation held(
     String id,
     String roomId,
     RoomPurpose purpose,
-    ({int day, int from, int until}) at, {
+    ({int day, int from, int until}) time, {
     ({String id, String name})? by,
     String note = '',
   }) => (
@@ -52,8 +61,8 @@ List<KeptRoomReservation> demoStudioRoomsHeld(DateTime now) {
       reservationId: 'demo-room-reservation-$id',
       state: RoomReservationState.reserved,
       purpose: purpose,
-      startsAt: demoAt(saturday.year, saturday.month, saturday.day + at.day, at.from),
-      endsAt: demoAt(saturday.year, saturday.month, saturday.day + at.day, at.until),
+      startsAt: at(time.day, time.from),
+      endsAt: at(time.day, time.until),
       practitionerId: by?.id,
       practitioner: by?.name ?? '',
       note: note,

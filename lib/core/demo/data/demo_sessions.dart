@@ -163,6 +163,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     now: money(ref).clock,
     wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
     classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
+    store: _roomsReserved[money(ref)] ??= RoomReservationStore(),
   )),
   // #3639 -- the notices the Demo's person gets: every one, until they turn one off
   // the reference business sells session passes: the end of one is offered too
@@ -173,6 +174,9 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
   }),
 ];
+
+/// The rooms reserved in one Demo business, by its money: kept while a visitor changes whom they look through.
+final _roomsReserved = Expando<RoomReservationStore>('demo rooms reserved');
 
 /// The classes of [plan] that take a room of the business between [from] and [to]: one started up to a day before may
 /// still be going on.

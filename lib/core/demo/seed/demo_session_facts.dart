@@ -38,6 +38,9 @@ const demoStudioDaliaMemberId = 'brighton-teacher-dalia';
 /// The member Emil is in Studio Brighton: who reserves the Treatment room for his own clients.
 const demoStudioEmilMemberId = 'brighton-teacher-emil';
 
+/// The clock Studio Brighton keeps.
+const demoStudioZone = 'Europe/London';
+
 /// Studio Brighton's two rooms: where its classes are given, and where Emil gives his massages.
 const demoStudioARoomId = 'demo-studio-room-a';
 const demoTreatmentRoomId = 'demo-studio-room-treatment';

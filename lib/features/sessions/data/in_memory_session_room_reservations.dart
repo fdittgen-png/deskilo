@@ -48,7 +48,7 @@ typedef KeptRoomReservation = ({String workspaceId, String roomId, RoomHoldDetai
 
 /// What is kept, whoever asks: the reservations, the answer to each request already answered with what it asked, the
 /// businesses already opened, and the number of the last reservation made.
-class _RoomReservationStore {
+class RoomReservationStore {
   final List<KeptRoomReservation> kept = [];
   final Map<String, ({String asked, RoomReservationAnswer answer})> answers = {};
   final Set<String> opened = {};
@@ -66,21 +66,8 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     this._rules,
     this._classes,
     this._seed,
-  }) : _store = _RoomReservationStore();
-
-  /// The same reservations, asked for by [caller]: what one person makes, the other sees as far as they may.
-  InMemorySessionRoomReservations seenBy(RoomCaller Function(String workspaceId) caller) =>
-      InMemorySessionRoomReservations._over(this, caller);
-
-  InMemorySessionRoomReservations._over(InMemorySessionRoomReservations other, this._caller)
-    : _rooms = other._rooms,
-      _now = other._now,
-      _wall = other._wall,
-      _practitioners = other._practitioners,
-      _rules = other._rules,
-      _classes = other._classes,
-      _seed = other._seed,
-      _store = other._store;
+    RoomReservationStore? store,
+  }) : store = store ?? RoomReservationStore();
 
   final Future<List<SessionRoom>> Function(String workspaceId) _rooms;
   final RoomCaller Function(String workspaceId) _caller;
@@ -101,10 +88,11 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
   /// What a business starts with, asked for the first time that business is opened; nothing when not given.
   final Iterable<KeptRoomReservation> Function(String workspaceId)? _seed;
 
-  final _RoomReservationStore _store;
+  /// What is kept. Given to another one asked by somebody else, what one person makes the other sees as far as they may.
+  final RoomReservationStore store;
 
-  List<KeptRoomReservation> get _kept => _store.kept;
-  Map<String, ({String asked, RoomReservationAnswer answer})> get _answers => _store.answers;
+  List<KeptRoomReservation> get _kept => store.kept;
+  Map<String, ({String asked, RoomReservationAnswer answer})> get _answers => store.answers;
 
   static PostgrestException _refused(String reason, [Map<String, Object?> values = const {}]) => PostgrestException(
     message: 'refused',
@@ -122,7 +110,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
   }
 
   Iterable<KeptRoomReservation> _live(String workspaceId) {
-    if (_store.opened.add(workspaceId)) _kept.addAll(_seed?.call(workspaceId) ?? const []);
+    if (store.opened.add(workspaceId)) _kept.addAll(_seed?.call(workspaceId) ?? const []);
     return _kept.where((k) => k.workspaceId == workspaceId && k.details.state != RoomReservationState.cancelled);
   }
 
@@ -193,7 +181,7 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     await _free(workspaceId, request.roomId, request.startsAt, request.endsAt);
     final names = await _practitioners?.call(workspaceId) ?? const <String, String>{};
     return _keep(workspaceId, requestId, request.intent, request.roomId, RoomHoldDetails(
-      reservationId: 'room-reservation-${++_store.next}',
+      reservationId: 'room-reservation-${++store.next}',
       state: waits ? RoomReservationState.requested : RoomReservationState.reserved,
       purpose: purpose,
       startsAt: request.startsAt,

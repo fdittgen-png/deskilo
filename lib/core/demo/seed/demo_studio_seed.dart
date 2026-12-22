@@ -10,7 +10,7 @@ import '../data/workspace_repository.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_business_shell.dart';
-import 'demo_session_seed.dart' show demoStudioDaliaMemberId, demoStudioEmilMemberId;
+import 'demo_session_seed.dart' show demoStudioDaliaMemberId, demoStudioEmilMemberId, demoStudioZone;
 
 /// The business as its owner set it up: British, in pounds, on London's clock, configured through its kind (#3641: the
 /// studio's profile, its sessions and passes), with its appointments and its classes on request on.
@@ -19,7 +19,7 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   name: 'Studio Brighton',
   country: 'GB',
   currency: 'GBP',
-  timezone: 'Europe/London',
+  timezone: demoStudioZone,
   invite: 'BRIGHTON2026',
   address: (street: '12 Kensington Gardens', postalCode: 'BN1 4AL', city: 'Brighton'),
   branding: const {

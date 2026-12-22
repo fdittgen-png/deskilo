@@ -358,6 +358,14 @@ void main() {
     expect(find.descendant(of: _key('room-holds'), matching: find.textContaining('Cleaning or maintenance')), findsOneWidget);
   });
 
+  testWidgets('the holder finds their reservation in their own week, marked there', (tester) async {
+    final rooms = _store(_emil, kept: [_kept('r', 't', RoomPurpose.ownWork)]);
+    await _pump(tester, rooms, size: _phone, permissions: _emilHolds);
+    await _tap(tester, _key('roster-scope-mine'));
+    expect(find.text('My rooms this week'), findsOneWidget);
+    expect(find.descendant(of: _key('room-holds'), matching: find.textContaining('Treatment room')), findsOneWidget);
+  });
+
   testWidgets('a class is planned inside a reservation for the business only', (tester) async {
     final planned = <RoomHold>[];
     final rooms = _store(_ada, kept: [

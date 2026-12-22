@@ -34,7 +34,7 @@ export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_room_reservations.dart'
-    show InMemorySessionRoomReservations, KeptRoomReservation, RoomCaller, RoomClass, RoomReserveRules;
+    show InMemorySessionRoomReservations, KeptRoomReservation, RoomCaller, RoomClass, RoomReservationStore, RoomReserveRules;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
