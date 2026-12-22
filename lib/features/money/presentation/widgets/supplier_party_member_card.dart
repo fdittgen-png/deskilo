@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3855 / #4690 -- a supplier and a member or billing customer of the same business who are one person, read from both
+// A supplier and a member or billing customer of the same business who are one person, read from both
 // sides: on the supplier's record who it also is, on the member's and the customer's record which supplier they also
 // are. Those who manage purchases and billing customers both link and unlink from either side. The link moves no money:
 // what the business owes the supplier and what the person owes it stay two figures, never added or subtracted.
