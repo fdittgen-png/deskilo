@@ -205,6 +205,10 @@
   "@reportFieldMeaningRemainingToPay": {
     "description": "#4892 report guide: meaning of remaining_to_pay"
   },
+  "reportFieldMeaningTaxRules": "The dated tax rules frozen at issue, one line for each rule",
+  "@reportFieldMeaningTaxRules": {
+    "description": "Report guide: meaning of tax_rules"
+  },
   "reportFieldMeaningIban": "The account's IBAN",
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"

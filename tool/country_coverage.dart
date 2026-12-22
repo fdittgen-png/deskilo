@@ -161,7 +161,7 @@ int run(List<String> args, {String? workingDirectory, StringSink? out}) {
     line('not measured: unusable coverage');
     return 1;
   }
-  final diff = git(['-c', 'core.quotePath=false', 'diff', '--no-ext-diff', '-M', '-U0', base, candidate, '--', 'lib']);
+  final diff = git(['-c', 'core.quotePath=false', 'diff', '--text', '--no-ext-diff', '-M', '-U0', base, candidate, '--', 'lib']);
   if (diff.exitCode != 0) {
     o.writeln('::error::the diff $base..$candidate cannot be read: ${diff.stderr}');
     line('not measured: no diff');

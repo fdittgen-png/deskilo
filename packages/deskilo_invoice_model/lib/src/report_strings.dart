@@ -64,6 +64,9 @@ class ReportStrings {
     this.termsDiscount = _termsDiscount,
     this.termsLatePenalty = _termsLatePenalty,
     this.termsRecovery = _termsRecovery,
+    this.taxRuleIssuing = _taxRuleIssuing,
+    this.taxRuleRate = _taxRuleRate,
+    this.taxRuleRead = _taxRuleRead,
     this.percentText = _percentText,
     this.moneyText = _moneyText,
   });
@@ -189,6 +192,22 @@ class ReportStrings {
       (_, true) => 'Payment due $days $unit after the invoice date, end of month.',
     };
   }
+
+  /// The name of a country's conditions for issuing an invoice.
+  final String Function(String country) taxRuleIssuing;
+  static String _taxRuleIssuing(String country) => 'Invoicing rules for $country';
+
+  /// The name of the rule behind one tax rate, the rate already formatted.
+  final String Function(String rate, String country) taxRuleRate;
+  static String _taxRuleRate(String rate, String country) => 'Rate $rate for $country';
+
+  /// Which version of [rule] a document read, and on which day. An empty
+  /// `from` is the rule's first version; `ofCorrected` says the day is the
+  /// tax point of the invoice a credit note corrects.
+  final String Function(String rule, String from, String on, {required bool ofCorrected}) taxRuleRead;
+  static String _taxRuleRead(String rule, String from, String on, {required bool ofCorrected}) =>
+      '$rule, ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
+      '${ofCorrected ? ', the tax point of the corrected invoice' : ''}';
 
   static String _termsDiscount(String pct, int days) =>
       'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';

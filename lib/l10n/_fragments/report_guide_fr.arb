@@ -205,6 +205,10 @@
   "@reportFieldMeaningRemainingToPay": {
     "description": "#4892 report guide: meaning of remaining_to_pay"
   },
+  "reportFieldMeaningTaxRules": "Les règles fiscales datées figées à l’émission, une ligne par règle",
+  "@reportFieldMeaningTaxRules": {
+    "description": "Report guide: meaning of tax_rules"
+  },
   "reportFieldMeaningIban": "L'IBAN du compte",
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"

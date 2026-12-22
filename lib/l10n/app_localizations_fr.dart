@@ -24296,6 +24296,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoiceTabToInvoice => 'À facturer';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule, première version, lue au $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule, première version, lue au $on, fait générateur de la facture corrigée';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Règles de facturation ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Taux de $rate ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule, version du $from, lue au $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule, version du $from, lue au $on, fait générateur de la facture corrigée';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Règles fiscales appliquées';
+
+  @override
   String get invoiceTemplateBodyLabel =>
       'Bande de corps (les lignes de la facture)';
 
@@ -40078,6 +40111,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningStatusTo =>
       'Le dernier jour de la période de situation';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'Les règles fiscales datées figées à l’émission, une ligne par règle';
 
   @override
   String get reportFieldMeaningTotal => 'Le montant dû, tout compris';

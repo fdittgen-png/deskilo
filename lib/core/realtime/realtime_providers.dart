@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../backend/context_client_providers.dart';
+import '../backend/refused_client.dart';
 import '../time/clock.dart';
 import '../trace/trace_logger.dart';
 import '../ui/app_durations.dart';
@@ -15,9 +16,16 @@ import 'resume_resync.dart';
 
 part 'realtime_providers.g.dart';
 
+/// The feed of the selected workspace, on its own installation's client.
+///
+/// A refused client gets a silent feed: a channel asked of it would only
+/// throw, and the shell would hold a failed feed instead of a quiet one.
 @Riverpod(keepAlive: true)
 RealtimeSync realtimeSync(Ref ref) =>
-    SupabaseRealtimeSync(ref.watch(realtimeWorkspaceClientProvider));
+    switch (ref.watch(realtimeWorkspaceClientProvider)) {
+      RefusedClient() => const SilentRealtimeSync(),
+      final client => SupabaseRealtimeSync(client),
+    };
 
 /// #2564 O5 — the account target's feed, on the personal home's client.
 @Riverpod(keepAlive: true)
@@ -79,7 +87,7 @@ class RealtimeInvalidator extends _$RealtimeInvalidator {
     // on: watched before the first await, so a workspace that moves to
     // another installation (even under the same local id), or whose
     // connection ends, rebuilds this channel instead of leaving it on the
-    // old client. A refused client (typed failure) leaves no channel.
+    // old client. A refused client has a silent feed, so it leaves no channel.
     final sync = ref.watch(
       target == RealtimeTarget.workspace
           ? realtimeSyncProvider
