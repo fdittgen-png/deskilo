@@ -135,6 +135,7 @@ class _UblWriter {
       references();
       party('AccountingSupplierParty', input.seller, isSeller: true);
       party('AccountingCustomerParty', input.buyer, isSeller: false);
+      taxRepresentative();
       payment();
       taxTotal();
       monetaryTotal();
@@ -258,12 +259,36 @@ class _UblWriter {
   void partyTaxScheme(InvoiceParty p, {required bool isSeller}) {
     final showVat =
         p.vatId.isNotEmpty && (!isSeller || !totals.regime.forbidsVatId);
-    if (!showVat) return;
+    if (showVat) taxScheme(p.vatId, 'VAT');
+    // BT-32 — in UBL the same group under a scheme that is not `VAT`; `FC` is
+    // the code list's word for a tax registration, the one CII writes too.
+    final registration = isSeller ? sellerTaxRegistrationOf(p) : '';
+    if (registration.isNotEmpty) taxScheme(registration, 'FC');
+  }
+
+  /// One tax identifier of a party and the scheme it belongs to.
+  void taxScheme(String id, String scheme) {
     builder.element('cac:PartyTaxScheme', nest: () {
-      cbc('CompanyID', p.vatId);
+      cbc('CompanyID', id);
       builder.element('cac:TaxScheme', nest: () {
-        cbc('ID', 'VAT');
+        cbc('ID', scheme);
       });
+    });
+  }
+
+  /// BG-11 — the seller's tax representative, after both parties in UBL's order.
+  /// A seller outside the scope of VAT names none (BR-O-02).
+  void taxRepresentative() {
+    final representative = input.seller.taxRepresentative;
+    if (representative == null || totals.regime.forbidsVatId) return;
+    builder.element('cac:TaxRepresentativeParty', nest: () {
+      builder.element('cac:PartyName', nest: () => cbc('Name', representative.name));
+      builder.element('cac:PostalAddress', nest: () {
+        builder.element('cac:Country', nest: () {
+          cbc('IdentificationCode', representative.country.toUpperCase());
+        });
+      });
+      taxScheme(representative.vatId, 'VAT');
     });
   }
 

@@ -115,10 +115,10 @@ def snapshots(data, tmp, write):
 
 
 def processes():
-    """One to four: each takes 0.6 GB, and the guard stops the lanes' test runs when less than 40 % of the memory is free."""
+    """One or two (four until 22 Dec 2026, when the Mac ran out of memory): each takes 0.7 GB, and the guard stops the lanes' test runs when less than 40 % of the memory is free."""
     if os.environ.get('DB_PROCESSES'): return int(os.environ['DB_PROCESSES'])
     level = re.search(r'(\d+)%', run('memory_pressure', '-Q').stdout)
-    return max(1, min(4, (int(level[1]) - 46) // 4)) if level else 2
+    return max(1, min(2, (int(level[1]) - 46) // 4)) if level else 1
 
 
 def fingerprint(files):
@@ -135,6 +135,8 @@ def tests(data, tmp, files):
     parts = [[0, []] for _ in range(min(processes(), len(files)))]
     for f in sorted(files, key=lambda f: -took.get(os.path.basename(f), 400)):
         least = min(parts, key=lambda p: p[0]); least[0] += took.get(os.path.basename(f), 400); least[1].append(f)
+    # The one memory budget of this Mac: without room there is no verdict, and the caller says so.
+    if subprocess.run(['python3', HERE + '/ram.py', 'take', 'pgtap', str(750 * len(parts)), str(os.getpid()), '900']).returncode: return {}
     running = []
     for i, (_, fs) in enumerate(parts):
         clone(data, f'{tmp}/t{i}')

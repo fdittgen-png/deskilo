@@ -410,4 +410,4 @@ final class LegalIdentityProvider
   }
 }
 
-String _$legalIdentityHash() => r'900ca70148b320eb45c9e72edf4847e8d4b64bed';
+String _$legalIdentityHash() => r'eaf81ae501bbd195657b96a61f0d77a70a5e581a';

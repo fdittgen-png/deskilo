@@ -21,6 +21,9 @@ begin
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,street,city,postal_code,vat_regime,feature_flags)
    values ('Kind 3994','FR','EUR','Europe/Paris',uo,'1 rue du Genre','Pézenas','34120','not_subject','{"invoicing":true,"subscriptionInvoices":true,"usageInvoices":true}')
    returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.members(workspace_id,user_id,is_owner,is_admin,joined_at) values (ws,uo,true,true,'2026-01-01');
   insert into public.members(workspace_id,user_id,subscription_pct,joined_at) values (ws,um,1,'2026-01-01')
    returning id into mm;

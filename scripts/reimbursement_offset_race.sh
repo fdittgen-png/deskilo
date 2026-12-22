@@ -53,7 +53,7 @@ update public.workspaces
        || '{"services": true, "supplyExpenses": true, "purchases": true, "invoicing": true,
           "numberSequences": true, "vatManagement": true, "vatDeclarations": true, "inputVat": true}',
        street = '1 rue du Pilote', city = 'Pezenas', postal_code = '34120',
-       vat_regime = 'vat_registered', vat_id = 'FR12345678901'
+       vat_regime = 'vat_registered', vat_regime_confirmed_at = now(), vat_id = 'FR12345678901'
  where id = :'ws';
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status, subscription_pct, joined_at, customer_capacity)
 values (:'ws', '$claimant', false, false, 'active', 1, '2026-01-01', 'consumer') returning id as mc \gset

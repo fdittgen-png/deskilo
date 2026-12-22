@@ -28,9 +28,9 @@ String _vatFilingText(AppLocalizations l10n, CoverageStatus status, String count
   CoverageStatus.unknown => l10n.coverageVatFilingUnknown(country),
   CoverageStatus.unavailable => l10n.coverageVatFilingUnavailable(country),
   CoverageStatus.needsSetup => l10n.coverageVatFilingNeedsSetup(country),
-  CoverageStatus.testOnly => l10n.coverageVatFilingTestOnly(country),
-  CoverageStatus.qualified => l10n.coverageVatFilingQualified(country),
-  CoverageStatus.stale => l10n.coverageVatFilingStale(country),
+  CoverageStatus.testOnly => l10n.coverageVatFilingTestOnly,
+  CoverageStatus.qualified => l10n.coverageVatFilingQualified,
+  CoverageStatus.stale => l10n.coverageVatFilingStale,
   CoverageStatus.catalogueOnly => l10n.coverageVatFilingCatalogueOnly(country),
 };
 

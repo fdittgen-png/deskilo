@@ -3431,6 +3431,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
 - Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
+- Quand il manque l'adresse, la réponse sur la TVA ou un numéro de votre entreprise, **Le saisir maintenant** ouvre **Ce que vos factures doivent indiquer**. Rien d'autre n'est demandé ; touchez **Enregistrer** et vous revenez à la facture.
 
 **Voir aussi:** [Clients facturés](#clients-facturés) · [Payer des factures sans mois](#payer-des-factures-sans-mois)
 
@@ -7169,15 +7170,15 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 **Étapes**
 
 1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Dans **Régime de TVA**, choisissez **Hors du champ de la TVA**, **Exonéré de TVA (franchise en base)** ou **Assujetti à la TVA (facture la TVA)**.
+2. Sous **Facturez-vous la TVA ?**, choisissez **Notre activité est hors du champ de la TVA (association, organisme public)**, **Nous sommes sous le seuil des petites entreprises (franchise en base)** ou **Nous facturons la TVA**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Hors du champ de la TVA : aucun numéro de TVA n'est imprimé ; c'est le numéro d'immatriculation qui vous identifie.
-- Exonéré ou assujetti : votre numéro de TVA est demandé.
+- Sous le seuil des petites entreprises : votre numéro de TVA si vous en avez un, sinon votre numéro d'immatriculation. Si vous facturez la TVA, votre numéro de TVA est demandé.
 - Choisir le régime est une décision fiscale, pas un réglage logiciel. Confirmez-le avec votre comptable avant d'émettre des factures.
-- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, sous le régime d'assujetti à la TVA ou hors champ. Les factures sous le régime d'exonération sont émises hors de l'app avec votre comptable.
+- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, quelle que soit votre réponse parmi les trois.
 
 **Voir aussi:** [Numéro de TVA](#numéro-de-tva) · [Numéro d'immatriculation](#numéro-dimmatriculation)
 

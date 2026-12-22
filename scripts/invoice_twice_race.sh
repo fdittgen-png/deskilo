@@ -34,6 +34,8 @@ select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticate
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, street, city, postal_code, vat_regime, vat_id, feature_flags)
 values ('$ws', 'Invoice twice', 'FR', 'EUR', 'Europe/Paris', '$owner', '1 rue du Pilote', 'Pézenas', '34120', 'vat_registered', 'FR12345678901',
         '{"moneyTab": true, "invoicing": true, "numberSequences": true, "invoiceSettlement": true}');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = '$ws';
 insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at) values ('$ws', '$owner', true, true, '2026-01-01');
 insert into public.members (workspace_id, user_id, subscription_pct, joined_at, customer_capacity) values ('$ws', '$client', 1, '2026-01-01', 'consumer');
 insert into public.vat_rates (workspace_id, label, percent, is_default) values ('$ws', 'Standard', 20, true);

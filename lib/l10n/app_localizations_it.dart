@@ -11336,19 +11336,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'File della dichiarazione IVA: qualificato. Segue $module e la sua accettazione è registrata.';
-  }
+  String get coverageVatFilingQualified =>
+      'File della dichiarazione IVA: qualificato. La sua accettazione da parte dell\'amministrazione è registrata.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a $module. Controlli il file prima di presentarlo.';
-  }
+  String get coverageVatFilingStale =>
+      'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'File della dichiarazione IVA: solo in prova. Segue $module; è testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -23503,7 +23500,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'Manca la partita IVA — un venditore esente deve indicarla.';
+      'Manca la partita IVA — un\'azienda che applica l\'IVA deve indicarla.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23920,6 +23917,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'Il numero di registrazione QST dell\'attività, di Revenu Québec, nel formato 1234567890 TQ0001, nell\'identità legale (la fattura applica la QST)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'La posizione dell’impresa rispetto all’IVA: una di tre risposte da scegliere';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -27192,7 +27193,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Un\'associazione senza attività commerciale non è soggetta a IVA: scelga «Fuori campo IVA», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l\'associazione.';
+      'Un\'associazione senza attività commerciale non è soggetta a IVA: scelga «La nostra attività è fuori campo IVA (associazione, ente pubblico)», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l\'associazione.';
 
   @override
   String get legalIdentityCity => 'Città';
@@ -27209,24 +27210,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get legalIdentityLegalId => 'Numero di registrazione';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Numero di registrazione dell’impresa ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Codice postale';
-
-  @override
-  String get legalIdentityRegime => 'Regime IVA';
-
-  @override
-  String get legalIdentityRegimeExempt => 'Esente IVA (regime forfettario)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'Il regime decide quale numero richiede la norma: un numero di registrazione fuori campo IVA, una partita IVA se esente.';
 
   @override
   String get legalIdentityRegimeNotSubject =>
       'Fuori dal campo di applicazione dell\'IVA';
-
-  @override
-  String get legalIdentityRegimeVatRegistered => 'Soggetto IVA (applica IVA)';
 
   @override
   String get legalIdentitySaved => 'Identità legale salvata.';
@@ -43219,6 +43212,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Postazione $seat oggi';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Scelga una delle tre risposte.';
+
+  @override
+  String get sellerFactsEnter => 'Inserirlo ora';
+
+  @override
+  String get sellerFactsIntro =>
+      'Viene chiesto solo ciò che manca ancora. Salvi e tornerà al Suo documento.';
+
+  @override
+  String get sellerFactsOwner =>
+      'Può inserirlo un proprietario o un’altra persona che può modificare le impostazioni dell’impresa.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Lo lasci vuoto se la Sua organizzazione non ha un numero.';
+
+  @override
+  String get sellerFactsRequired => 'Le Sue fatture devono indicarlo.';
+
+  @override
+  String get sellerFactsTitle => 'Che cosa devono indicare le Sue fatture';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'Non sembra una partita IVA: controlli le lettere e le cifre.';
 
   @override
   String seriesBookedCount(int count) {
@@ -59851,6 +59872,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatAnnualSummaryTax => 'Imposta';
 
   @override
+  String get vatAnswerCharges => 'Addebitiamo l’IVA';
+
+  @override
+  String get vatAnswerOtherText => 'Usare un altro testo';
+
+  @override
+  String get vatAnswerOutside =>
+      'La nostra attività è fuori campo IVA (associazione, ente pubblico)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Senza IVA, le Sue fatture riportano: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Addebita l’IVA?';
+
+  @override
+  String get vatAnswerSmall => 'Siamo sotto il limite delle piccole imprese';
+
+  @override
   String get vatChangeByLaw => 'Modifica per legge';
 
   @override
@@ -60279,6 +60321,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Rimuovi';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'Aliquota IVA $name';
+  }
 
   @override
   String get vatRatesTile => 'Aliquote IVA';

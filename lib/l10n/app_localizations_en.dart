@@ -11250,19 +11250,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String coverageVatFilingQualified(String module) {
-    return 'VAT return file: qualified. It follows $module, and its acceptance is recorded.';
-  }
+  String get coverageVatFilingQualified =>
+      'VAT return file: qualified. Its acceptance by the authority is recorded.';
 
   @override
-  String coverageVatFilingStale(String module) {
-    return 'VAT return file: stale. The recorded proof no longer matches $module. Check the file before you file it.';
-  }
+  String get coverageVatFilingStale =>
+      'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.';
 
   @override
-  String coverageVatFilingTestOnly(String module) {
-    return 'VAT return file: test only. It follows $module; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
-  }
+  String get coverageVatFilingTestOnly =>
+      'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
@@ -23303,7 +23300,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceGapMissingVatId =>
-      'The VAT number is missing — an exempt seller must state one.';
+      'The VAT number is missing — a business that charges VAT must state it.';
 
   @override
   String get invoiceGapNoChargeLines =>
@@ -23711,6 +23708,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceMissingSellerQstNumber =>
       'The business\'s QST registration number from Revenu Québec, as 1234567890 TQ0001, in the legal identity (the invoice charges the QST)';
+
+  @override
+  String get invoiceMissingSellerRegime =>
+      'How the business stands towards VAT: one of three answers to choose';
 
   @override
   String get invoiceMissingSellerRegion =>
@@ -26961,7 +26962,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'A non-profit association with no trading activity is not subject to VAT: choose \"Outside the scope of VAT\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
+      'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
 
   @override
   String get legalIdentityCity => 'City';
@@ -26977,23 +26978,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalIdentityLegalId => 'Company registration number';
 
   @override
+  String legalIdentityLegalIdNamed(String name) {
+    return 'Company registration number ($name)';
+  }
+
+  @override
   String get legalIdentityPostalCode => 'Post code';
 
   @override
-  String get legalIdentityRegime => 'VAT regime';
-
-  @override
-  String get legalIdentityRegimeExempt => 'VAT-exempt (small-business scheme)';
-
-  @override
-  String get legalIdentityRegimeHint =>
-      'The regime decides which number the norm requires: a registration number outside the scope of VAT, a VAT number when exempt.';
-
-  @override
   String get legalIdentityRegimeNotSubject => 'Outside the scope of VAT';
-
-  @override
-  String get legalIdentityRegimeVatRegistered => 'VAT-registered (charges VAT)';
 
   @override
   String get legalIdentitySaved => 'Legal identity saved.';
@@ -42837,6 +42830,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Seat $seat today';
   }
+
+  @override
+  String get sellerFactsAnswerRequired => 'Choose one of the three answers.';
+
+  @override
+  String get sellerFactsEnter => 'Enter it now';
+
+  @override
+  String get sellerFactsIntro =>
+      'Only what is still missing is asked. Save it, and you are back in your document.';
+
+  @override
+  String get sellerFactsOwner =>
+      'An owner, or another person who may change the settings of the business, can enter this.';
+
+  @override
+  String get sellerFactsRegistrationIfAny =>
+      'Leave it empty if your organisation has no number.';
+
+  @override
+  String get sellerFactsRequired => 'Your invoices must state this.';
+
+  @override
+  String get sellerFactsTitle => 'What your invoices must state';
+
+  @override
+  String get sellerFactsVatIdFormat =>
+      'This does not look like a VAT number: check its letters and digits.';
 
   @override
   String seriesBookedCount(int count) {
@@ -59291,6 +59312,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatAnnualSummaryTax => 'Tax';
 
   @override
+  String get vatAnswerCharges => 'We charge VAT';
+
+  @override
+  String get vatAnswerOtherText => 'Use another text';
+
+  @override
+  String get vatAnswerOutside =>
+      'Our activity is outside VAT (association, public body)';
+
+  @override
+  String vatAnswerPrints(String text) {
+    return 'Without VAT, your invoices print: $text';
+  }
+
+  @override
+  String get vatAnswerQuestion => 'Do you charge VAT?';
+
+  @override
+  String get vatAnswerSmall => 'We are below the limit for small businesses';
+
+  @override
   String get vatChangeByLaw => 'Change by law';
 
   @override
@@ -59716,6 +59758,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatRateRemoveTooltip => 'Remove';
+
+  @override
+  String vatRateRowName(String name) {
+    return 'VAT rate $name';
+  }
 
   @override
   String get vatRatesTile => 'VAT rates';

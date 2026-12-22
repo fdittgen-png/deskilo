@@ -2489,6 +2489,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a <strong>Emettere la fattura</strong> non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.</li>
 <li>Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.</li>
 <li>Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore <strong>Unità</strong> offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova <strong>Aggiungi una conversione…</strong> in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..</li>
+<li>Quando manca l'indirizzo, la risposta sull'IVA o un numero della Sua impresa, <strong>Inserirlo ora</strong> apre <strong>Che cosa devono indicare le Sue fatture</strong>. Viene chiesto solo quello; tocchi <strong>Salva</strong> e tornerà alla fattura.</li>
 </ul>
 <p><strong>Vedere anche:</strong> <a href="#user.money.customers.billing">Clienti fatturati</a> · <a href="#user.money.finances.standalone">Pagare fatture senza mese</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.goods" data-roles="admin owner"><header><h3>Beni su una fattura <a class="permalink" href="#user.money.invoices.goods" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Una riga segnata <strong>Venduto dalle scorte</strong> su una fattura senza mese (o su un preventivo accettato che Lei fattura) vende un articolo che tiene a scorta. Le scorte seguono la fattura.</p>
@@ -4953,15 +4954,15 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Identità legale e fatturazione elettronica</a>.</li>
-<li>In <strong>Regime IVA</strong>, scelga <strong>Fuori dal campo di applicazione dell'IVA</strong>, <strong>Esente IVA (regime forfettario)</strong> o <strong>Soggetto IVA (applica IVA)</strong>.</li>
+<li>Sotto <strong>Addebita l’IVA?</strong>, scelga <strong>La nostra attività è fuori campo IVA (associazione, ente pubblico)</strong>, <strong>Siamo sotto il limite delle piccole imprese</strong> oppure <strong>Addebitiamo l’IVA</strong>.</li>
 <li>Tocchi <strong>Salva</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.</li>
-<li>Esente o soggetto IVA: viene richiesta la Sua partita IVA.</li>
+<li>Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.</li>
 <li>Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.</li>
-<li>In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, con il regime di soggetto IVA o fuori campo. Le fatture con il regime esente si emettono fuori dall'app con il Suo commercialista.</li>
+<li>In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.vat.number">Partita IVA</a> · <a href="#user.money.legal.legal-id">Numero di registrazione</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-regime--f.it.b8fa17aa9.jpg" alt="Regime IVA"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Regime IVA">⤢</button></figure></div></article><article class="section" id="user.money.vat.reverse-charge" data-roles="owner"><header><h3>Inversione contabile per imprese UE <a class="permalink" href="#user.money.vat.reverse-charge" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Quando applica l'IVA e fattura a un'impresa di un altro Paese dell'UE, l'imposta può essere dovuta dal cliente.</p>

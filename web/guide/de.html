@@ -2489,6 +2489,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <li>Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf <strong>Rechnung ausstellen</strong> nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.</li>
 <li>Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.</li>
 <li>Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl <strong>Einheit</strong> bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste <strong>Umrechnung hinzufügen…</strong>: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..</li>
+<li>Fehlt die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer Ihres Unternehmens, öffnet <strong>Jetzt eintragen</strong> das Blatt <strong>Was Ihre Rechnungen angeben müssen</strong>. Es fragt nur danach; tippen Sie auf <strong>Speichern</strong>, und Sie sind wieder in der Rechnung.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.money.customers.billing">Rechnungskunden</a> · <a href="#user.money.finances.standalone">Rechnungen ohne Monat bezahlen</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.goods" data-roles="admin owner"><header><h3>Waren auf einer Rechnung <a class="permalink" href="#user.money.invoices.goods" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator:in</span><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Eine Zeile mit <strong>Aus dem Bestand verkauft</strong> auf einer Rechnung ohne Monat (oder auf einem angenommenen Angebot, das Sie in Rechnung stellen) verkauft einen Artikel, den Sie auf Lager führen. Der Bestand folgt der Rechnung.</p>
@@ -4953,15 +4954,15 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
 <li>Öffnen Sie <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Rechtliche Identität &amp; E-Rechnung</a>.</li>
-<li>Wählen Sie beim <strong>Steuerregime</strong> <strong>Nicht der Umsatzsteuer unterliegend</strong>, <strong>Umsatzsteuerfrei (Kleinunternehmerregelung)</strong> oder <strong>Umsatzsteuerpflichtig (berechnet USt.)</strong>.</li>
+<li>Wählen Sie unter <strong>Berechnen Sie Umsatzsteuer?</strong> <strong>Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)</strong>, <strong>Wir liegen unter der Grenze für Kleinunternehmer</strong> oder <strong>Wir berechnen Umsatzsteuer</strong>.</li>
 <li>Tippen Sie auf <strong>Speichern</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.</li>
-<li>Steuerfrei oder steuerpflichtig: Ihre Umsatzsteuer-ID wird verlangt.</li>
+<li>Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.</li>
 <li>Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.</li>
-<li>In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, unter dem Regime „umsatzsteuerpflichtig“ oder „außerhalb des Anwendungsbereichs“. Rechnungen unter dem Regime „steuerfrei“ werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.</li>
+<li>In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.money.vat.number">Umsatzsteuer-ID</a> · <a href="#user.money.legal.legal-id">Registernummer</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-regime--f.de.b8fa17aa9.jpg" alt="Steuerregime"></div><button class="zoom" type="button" aria-label="Screenshot vergrößern: Steuerregime">⤢</button></figure></div></article><article class="section" id="user.money.vat.reverse-charge" data-roles="owner"><header><h3>Reverse-Charge für EU-Unternehmen <a class="permalink" href="#user.money.vat.reverse-charge" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Wenn Sie Umsatzsteuer berechnen und ein Unternehmen in einem anderen EU-Land in Rechnung stellen, kann die Steuer vom Kunden geschuldet sein.</p>

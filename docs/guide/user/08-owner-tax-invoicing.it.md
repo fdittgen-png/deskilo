@@ -300,15 +300,15 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity).
-2. In **Regime IVA**, scelga **Fuori dal campo di applicazione dell'IVA**, **Esente IVA (regime forfettario)** o **Soggetto IVA (applica IVA)**.
+2. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
 - Fuori dal campo di applicazione dell'IVA: non viene stampata alcuna partita IVA; La identifica il numero di registrazione.
-- Esente o soggetto IVA: viene richiesta la Sua partita IVA.
+- Sotto il limite delle piccole imprese: la partita IVA se ne ha una, altrimenti il numero di registrazione. Se addebita l'IVA, viene richiesta la partita IVA.
 - Scegliere il regime è una decisione fiscale, non un'impostazione del software. La confermi con il Suo commercialista prima di emettere fatture.
-- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, con il regime di soggetto IVA o fuori campo. Le fatture con il regime esente si emettono fuori dall'app con il Suo commercialista.
+- In questa versione l'app emette direttamente le fatture per gli spazi in Francia o in Germania, a clienti nazionali, qualunque sia la Sua risposta tra le tre.
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 

@@ -61,6 +61,9 @@ with w as (
           '{"open_weekdays":[1,2,3,4,5,6,7],"granularity":"flexible","work_start_minutes":0,"work_end_minutes":1440,"min_duration_minutes":1}')
   returning id)
 select set_config('deskilo.rv.ws', (select id from w)::text, true);
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where id = current_setting('deskilo.rv.ws')::uuid;
 insert into public.members(workspace_id, user_id, is_owner, is_admin, joined_at)
 values (pg_temp.ws(), pg_temp.u('a1'), true, true, '2026-01-01');
 insert into public.members(workspace_id, user_id, joined_at) values (pg_temp.ws(), pg_temp.u('a2'), '2026-01-01');

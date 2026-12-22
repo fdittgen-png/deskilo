@@ -22,12 +22,14 @@
 // screen asks for the decision instead of resolving the repositories
 // and performing it.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 
 import '../../workspace/domain/workspace_repository.dart';
 import '../domain/accounting_journals.dart';
 import '../domain/address_window.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
+import '../domain/tax_reporting_repository.dart';
 
 /// Everything one Save of the legal identity carries.
 ///
@@ -53,10 +55,11 @@ typedef LegalIdentityRequest = ({
 
 /// The legal identity of the workspace, as one decision.
 class LegalIdentity {
-  const LegalIdentity(this._templates, this._workspace);
+  const LegalIdentity(this._templates, this._workspace, this._taxes);
 
   final ReportTemplateRepository _templates;
   final WorkspaceRepository _workspace;
+  final TaxReportingRepository _taxes;
 
   /// Writes the template when its window changed, then the identity and
   /// its mentions.
@@ -70,12 +73,16 @@ class LegalIdentity {
   /// the one it already holds. A null window in the request follows the
   /// country, and clears a stored one.
   ///
+  /// A business that has no VAT rate gets [usualRates], whatever it answers:
+  /// one that charges no VAT still buys with VAT.
+  ///
   /// Throws whatever the repositories throw: the caller reports it. What
   /// this owns is the ORDER, and the guarantee that comes with it — when
   /// the identity write fails, the only thing left behind is a window.
   Future<void> save(
     LegalIdentityRequest request, {
     required InvoicePdfTemplate? currentTemplate,
+    List<VatRate> usualRates = const [],
   }) async {
     if (currentTemplate != null &&
         currentTemplate.addressWindow != request.addressWindow) {
@@ -83,6 +90,10 @@ class LegalIdentity {
         request.workspaceId,
         currentTemplate.copyWith(addressWindow: () => request.addressWindow),
       );
+    }
+    // Before the identity: rates alone change no document, while a business that charges VAT without one can issue none.
+    if (usualRates.isNotEmpty && (await _taxes.fetchVatRates(request.workspaceId)).isEmpty) {
+      await _taxes.setVatRates(request.workspaceId, usualRates);
     }
     await _workspace.setLegalIdentity(
       request.workspaceId,

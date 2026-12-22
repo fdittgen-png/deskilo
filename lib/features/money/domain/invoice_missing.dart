@@ -9,6 +9,9 @@ enum InvoiceMissing {
   invoiceFeatureDisabled('invoice_feature_disabled'),
   sellerAddress('seller_address'),
   sellerVatId('seller_vat_id'),
+
+  // 1290 -- nobody said yet how the business stands towards VAT, and this would be its first invoice
+  sellerRegimeUnconfirmed('seller_regime_unconfirmed'),
   exemptionReason('exemption_reason'),
   buyerName('buyer_name'),
   buyerAddress('buyer_address'),

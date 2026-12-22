@@ -52,6 +52,9 @@ select set_config('deskilo.uc.ws',
 select public.apply_workspace_template(pg_temp.ws(), (select id from public.workspace_templates where key = 'tiny'));
 
 reset role;
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now()
+ where name = 'One catalogue';
 update public.workspaces
    set booking_rules = booking_rules || '{"open_weekdays":[1,2,3,4,5,6,7],"granularity":"half_day","work_start_minutes":480,"half_boundary_minutes":720,"work_end_minutes":1080,"advance_horizon_days":120}'
  where id = pg_temp.ws();

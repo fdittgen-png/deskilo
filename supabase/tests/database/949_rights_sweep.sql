@@ -236,8 +236,14 @@ begin
   end loop;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
   values ('Rights host', 'FR', 'EUR', 'Europe/Paris', u_host) returning id into ws;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
   values ('Rights stranger', 'FR', 'EUR', 'Europe/Paris', u_stranger) returning id into ws_own;
+  -- its first invoice waits for no answer about VAT
+  update public.workspaces set vat_regime_confirmed_at = now()
+   where id = ws_own;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u_host, true, true) returning id into m_host;
   insert into public.members (workspace_id, user_id, is_owner, is_admin) values (ws_own, u_stranger, true, true);
