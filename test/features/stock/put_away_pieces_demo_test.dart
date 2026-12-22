@@ -78,6 +78,7 @@ Future<_Demo> _receiveFive(WidgetTester tester, Size size) async {
   );
   await orders.markSent('ws-1', o.id, o.revision, 'sent');
   final config = DemoStockConfigCommands('ws-1');
+  config.homePlaces['demo-item-basket'] = 'demo-place-main';
   final ledger = DemoStockLedger('ws-1', config);
   final groups = DemoItemGroups('ws-1', config, () => _today);
   final tags = DemoStockTags(tagModeOf: (item) async => (await groups.effective('ws-1', item)).params['tag_mode']?.value as String?);
