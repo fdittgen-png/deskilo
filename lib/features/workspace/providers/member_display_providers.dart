@@ -8,7 +8,7 @@
 // name or a face.
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/lifecycle/app_foreground.dart';
@@ -110,6 +110,18 @@ Future<Map<String, Profile>> memberProfiles(Ref ref) async {
   // Filming mode replaces the people and keeps the page.
   return {for (final p in profiles) p.id: recording ? recordingProfile(p) : p};
 }
+
+/// One member's profile, read once: for a page that names a person and has no use for the refresh [memberProfiles]
+/// keeps for the online dots. Null when the member has no account or the profile may not be read; while recording,
+/// the invented person's.
+final memberProfileOnceProvider = FutureProvider.autoDispose.family<Profile?, String>((ref, memberId) async {
+  final recording = ref.watch(recordingPrivacyProvider);
+  final repository = ref.watch(memberProfileRepositoryProvider);
+  final member = (await ref.watch(workspaceMembersProvider.future)).where((m) => m.id == memberId).firstOrNull;
+  if (member == null || member.userId.isEmpty) return null;
+  final profile = (await repository.fetchProfiles(member.workspaceId, [member.userId])).firstOrNull;
+  return profile == null || !recording ? profile : recordingProfile(profile);
+}, retry: (_, _) => null);
 
 /// #3853 — the name of the member whose account is [userId] in the active
 /// workspace, as the names above print it; empty when no member has it.

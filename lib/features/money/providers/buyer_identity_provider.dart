@@ -17,10 +17,7 @@ final buyerIdentityProvider = FutureProvider.autoDispose.family<({String address
   if (member == null) return null;
   var identity = member.managedIdentity;
   if (member.userId.isNotEmpty) {
-    // read once: the profiles refresh themselves for the online dots, which a document has no use for
-    final profiles = ref.listen(memberProfilesProvider.future, (_, _) {});
-    final profile = (await profiles.read())[member.userId];
-    profiles.close();
+    final profile = await ref.watch(memberProfileOnceProvider(memberId).future);
     if (profile == null) return null;
     identity = profile.identity;
   }

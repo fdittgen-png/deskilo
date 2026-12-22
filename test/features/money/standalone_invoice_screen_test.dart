@@ -61,6 +61,8 @@ void main() {
       await container.read(currentWorkspaceProvider.future);
       await container.read(workspaceMembersProvider.future);
       await container.read(memberNamesProvider.future);
+      // what the reads above set off comes to rest here: a refresh begun outside the test's clock is not finished by it
+      await Future<void>.delayed(const Duration(milliseconds: 20));
     });
     addTearDown(container.dispose);
     final router = GoRouter(
