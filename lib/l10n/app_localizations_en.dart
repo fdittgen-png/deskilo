@@ -24005,6 +24005,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTabToInvoice => 'To invoice';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule: first version, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule: first version, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Rules for issuing invoices ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Breakdown of the $rate tax rate ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule: version from $from, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule: version from $from, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Tax rules applied';
+
+  @override
   String get invoiceTemplateBodyLabel => 'Body band (the invoice lines)';
 
   @override
@@ -39548,6 +39581,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusTo => 'The status period\'s last day';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'The dated tax rules the document was issued under; only on a copy';
 
   @override
   String get reportFieldMeaningTotal => 'The amount due, everything included';

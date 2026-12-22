@@ -48,6 +48,14 @@ void main() {
         en.participationMonth('September', '50%'));
     expect(d.subscriptionMonth('September', '100%'),
         en.subscriptionMonth('September', '100%'));
+    expect(d.taxRuleIssuing('France'), en.taxRuleIssuing('France'));
+    expect(d.taxRuleRate('20%', 'France'), en.taxRuleRate('20%', 'France'));
+    for (final from in ['', 'Jan 1']) {
+      for (final corrected in [true, false]) {
+        expect(d.taxRuleRead('R', from, 'May 2', ofCorrected: corrected),
+            en.taxRuleRead('R', from, 'May 2', ofCorrected: corrected));
+      }
+    }
     // No bundle means no locale: intl's default, as before the seam.
     expect(d.localeName, isNull);
     expect(en.localeName, 'en');
@@ -79,6 +87,9 @@ void main() {
       (fr.paymentsPendingTag, d.paymentsPendingTag),
       (fr.awaitingVerification, d.awaitingVerification),
       (fr.overage(3), d.overage(3)),
+      (fr.taxRuleIssuing('X'), d.taxRuleIssuing('X')),
+      (fr.taxRuleRate('5 %', 'X'), d.taxRuleRate('5 %', 'X')),
+      (fr.taxRuleRead('R', 'a', 'b', ofCorrected: false), d.taxRuleRead('R', 'a', 'b', ofCorrected: false)),
       // participation is the same word in both languages — not listed.
       (fr.subscription('100 %'), d.subscription('100 %')),
     ]) {

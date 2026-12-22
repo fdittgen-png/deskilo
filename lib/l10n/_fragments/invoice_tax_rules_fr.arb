@@ -1,0 +1,9 @@
+{
+  "invoiceTaxRulesTitle": "Règles fiscales appliquées",
+  "invoiceTaxRuleIssuing": "Règles d’émission des factures ({country})",
+  "invoiceTaxRuleRate": "Décomposition du taux de taxe de {rate} ({country})",
+  "invoiceTaxRuleVersion": "{rule} : version du {from}, lue au {on}",
+  "invoiceTaxRuleFirstVersion": "{rule} : première version, lue au {on}",
+  "invoiceTaxRuleVersionCorrected": "{rule} : version du {from}, lue au {on}, fait générateur de la facture corrigée",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule} : première version, lue au {on}, fait générateur de la facture corrigée"
+}

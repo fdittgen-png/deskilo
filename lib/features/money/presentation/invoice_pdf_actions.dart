@@ -25,6 +25,7 @@ import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
+import '../domain/report_data_tax_rules.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
@@ -219,6 +220,8 @@ Future<void> quickViewInvoice(
       if (!proforma)
         ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
             invoiceBalanceFor(ref, invoice)),
+      ...invoiceTaxRuleData(documentStringsOf(locale), invoice,
+          copy: rendersCopy(ref), proforma: proforma),
     }, template.texts);
     var bands = proforma
         ? (template.proformaBands ?? template.invoiceBands)

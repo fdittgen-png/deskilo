@@ -24264,6 +24264,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceTabToInvoice => 'Zu berechnen';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule: erste Fassung, gelesen zum $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule: erste Fassung, gelesen zum $on, dem Steuerzeitpunkt der berichtigten Rechnung';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Regeln für die Rechnungsausstellung ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Aufteilung des Steuersatzes von $rate ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule: Fassung vom $from, gelesen zum $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule: Fassung vom $from, gelesen zum $on, dem Steuerzeitpunkt der berichtigten Rechnung';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Angewandte Steuerregeln';
+
+  @override
   String get invoiceTemplateBodyLabel => 'Rumpfband (die Rechnungszeilen)';
 
   @override
@@ -39962,6 +39995,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusTo => 'Der letzte Tag des Statuszeitraums';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'Die datierten Steuerregeln bei der Ausstellung; nur auf einer Kopie';
 
   @override
   String get reportFieldMeaningTotal => 'Der fällige Betrag, alles inklusive';

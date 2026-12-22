@@ -329,6 +329,17 @@ pw.Table(
             ],
           );
 
+  /// The tax rules the reprint names, in small print under the totals they
+  /// explain; an annexed invoice names none, as it states no balance.
+  List<pw.Widget> taxRules() => [
+    if (invoice.id == sheet.request.invoice.id)
+      for (final (i, line) in sheet.request.taxRules.indexed)
+        pw.Padding(
+          padding: pw.EdgeInsets.only(top: i == 0 ? 10 : 2),
+          child: PdfText(line, style: const pw.TextStyle(fontSize: 8, color: pdfMuted)),
+        ),
+  ];
+
   /// ── Annex (0064) ──
   List<pw.Widget> annex() {
     if (!invoice.detailed) return const <pw.Widget>[];

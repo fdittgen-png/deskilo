@@ -233,7 +233,8 @@ $linesTable
       {% for v in vat %}<row><cell>{{ v.rate }}</cell><cell>{{ v.net }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}
     </table>
     {% endif %}
-$mentions''',
+$mentions
+    {% for rule in tax_rules %}<text style="small">{{ rule.line }}</text>{% endfor %}''',
     'statement' => '''
     <text style="heading">$title — {{ period }}</text>
     <text style="small">$issuedOn {{ issued }}</text>

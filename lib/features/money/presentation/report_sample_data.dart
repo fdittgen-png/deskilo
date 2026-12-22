@@ -112,6 +112,9 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'account_holder': 'Demo Coworking',
       'payment_reference': 'INV-2026-0007',
       'invoice_reference': 'RF48INV20260007',
+      'tax_rules': [
+        {'line': l10n.invoiceTaxRuleVersion(l10n.invoiceTaxRuleIssuing(l10n.countryNameFR), '2026-01-01', '2026-07-31')},
+      ],
       'seller_vat_id': 'FR 39 680 357 910',
       'seller_legal_id': '680 357 910',
       'exemption_reason': '',

@@ -37,6 +37,7 @@ import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
+import '../domain/report_data_tax_rules.dart';
 import '../domain/report_kind.dart';
 import '../providers/money_providers.dart';
 import '../providers/usage_providers.dart';
@@ -309,6 +310,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
       reference: options.reference,
     ),
     ...invoiceBalanceData(documentStringsOf(locale), invoice.currency, options.balance),
+    ...invoiceTaxRuleData(documentStringsOf(locale), invoice, copy: options.copy, proforma: proforma),
   };
   // #476: a proforma renders its OWN bands when the owner set them —
   // else the invoice's, as it always did.
@@ -395,6 +397,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     paper: paper,
     invoice: invoice,
     balance: options.balance,
+    taxRules: taxRuleLinesIn(reportData),
     reportImages: reportImages,
     lineText: (line) => invoiceLineTextFor(words, invoice, line,
         liveAssociation: association),

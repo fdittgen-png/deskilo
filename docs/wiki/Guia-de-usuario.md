@@ -2616,6 +2616,7 @@ Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 - Si la lista está vacía, el espacio todavía no le ha facturado; factura un mes cuando lo cierra.
 - Las facturas no se pueden editar. Una factura equivocada se marca como **Errónea** y se sustituye por una nueva; la errónea desaparece de su lista. Cuando varias facturas se agrupan en una, la factura agrupada las sustituye en su lista.
 - Una línea facturada por horas, por días o por peso (por ejemplo *1.5 h a 90 EUR*, o *0.75 kg a 12.5 EUR por 10 kg*) muestra bajo su concepto la cantidad exacta, su unidad y el precio introducido, tal como los imprime el PDF; su importe es el fijado al emitir la factura. Una línea registrada por una versión más reciente de la aplicación se muestra tal cual e indica que no se puede usar aquí: actualice la aplicación para trabajar con ella.
+- **Reglas fiscales aplicadas**, bajo los importes de una factura o de una nota de crédito, nombra las reglas fiscales fechadas con las que se emitió: qué regla, desde qué día se aplica su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Una copia del PDF imprime las mismas líneas; el original no cambia nunca. Un documento más antiguo no nombra ninguna.
 
 **Véase también:** [Pague lo que debe](#pague-lo-que-debe) · [Sus finanzas en todos sus espacios](#sus-finanzas-en-todos-sus-espacios)
 
