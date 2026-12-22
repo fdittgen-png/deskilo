@@ -12,6 +12,7 @@
 // mugs leave the store on the Thursday of its week (seedDemoOrderDelivery).
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
+import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
 import 'data/fake_customer_orders.dart';
 import 'data/money/demo_goods_delivery.dart';
 import 'data/quotes/demo_quotes_domain.dart' show StandaloneLine;
@@ -34,6 +35,8 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
         ..quoteInvoiced = quotes.convertedByOrder
+        // with deliveries switched off, an invoice takes the goods out itself
+        ..goodsLeaveWithInvoice = (() => !money.standaloneInvoiceCommands.goodsOnDelivery())
         // a customer met once is made, edited and let go among the space's own customers
         ..oneTimeCustomers = fixture.stores.at(key).billingCustomers
         // a new order takes its customer's usual method, as the space's customers keep it
@@ -53,6 +56,22 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       return orders
         ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
     });
+
+/// The goods [key]'s space still owes its customers: what is left to deliver of each goods line of its confirmed and
+/// invoiced orders, returns aside. With deliveries switched off the invoice took the goods out, so it leaves none.
+List<DemoPromisedLine> demoPromisedGoods(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  DemoMoney money,
+  DemoInvoiceGoods goods,
+) {
+  final orders = demoCustomerOrders(fixture, key);
+  final port = demoGoodsDeliveryOf(money, () => goods, money.clock);
+  return [
+    for (final o in orders.owing(key.id))
+      ...port.leftOf(o.id, orders.linesInForce(key.id, o.id), invoiceId: o.invoice?.id),
+  ];
+}
 
 /// The Monday of [now]'s week, the day the telephone order came in.
 DateTime _mondayOf(DateTime now) {

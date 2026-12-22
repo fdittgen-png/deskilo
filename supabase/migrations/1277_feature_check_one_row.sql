@@ -103,13 +103,13 @@ $o$, $n$  while v_key is not null loop
     end if;
     v_key := v_parent;
 $n$);
-  if v_def is null then raise exception '1276: an anchor of feature_effective_in is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1277: an anchor of feature_effective_in is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.feature_available_in(text, text)'::regprocedure),
     $o$  v_countries jsonb := public.feature_registry() -> p_key -> 'countries';$o$,
     $n$  v_countries jsonb := (select to_jsonb(e.countries) from public.feature_registry_entries e where e.feature_key = p_key);$n$);
-  if v_def is null then raise exception '1276: the anchor of feature_available_in is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1277: the anchor of feature_available_in is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- Only a name of letters, / and _ is tried: digits and signs could state an offset, which the setting takes and the
@@ -122,9 +122,9 @@ $n$);
     return new;
   end if;
   if not exists ($n$);
-  if v_def is null then raise exception '1276: the anchor of validate_workspace_timezone is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1277: the anchor of validate_workspace_timezone is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
-select public.set_deskilo_schema_version(1276);
+select public.set_deskilo_schema_version(1277);

@@ -16,7 +16,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
-import '../fake_customer_orders.dart' show DemoOrderLines;
+import '../demo_stock_ledger.dart' show DemoPromisedLine;
+import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
@@ -43,6 +44,18 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     for (final m in _made)
       if (m.sourceId == sourceId) m.delivery,
   ];
+
+  /// What is left to deliver of each goods line of [orderId], [entered] as its revision in force; what its invoice
+  /// [invoiceId] delivered counts too.
+  List<DemoPromisedLine> leftOf(String orderId, DemoOrderedLines entered, {String? invoiceId}) {
+    final made = [for (final m in _made) if (m.sourceId == orderId || m.sourceId == invoiceId) m.delivery];
+    final items = {for (final l in entered) l.lineId: l};
+    return [
+      for (final open in deliverableLines(goodsLinesOfQuote(entered), made))
+        if (items[open.lineId]?.itemId case final item? when open.left > ExactQuantity.zero)
+          (itemId: item, unit: items[open.lineId]!.unitCode, left: open.left),
+    ];
+  }
 
   /// The seed's delivery: [quantity] of [invoiceId]'s one goods line.
   Future<DeliveryMade> deliverInvoiceGoods(

@@ -21,6 +21,12 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
+/// What a purchase order still brings of one item, in the line's own unit; [draft]: it is not ordered yet.
+typedef DemoOpenOrderLine = ({String itemId, String unit, ExactQuantity left, bool draft});
+
+/// A line of what is low, as a draft order takes it from the supplier's article.
+typedef DemoReplenishedLine = ({String itemId, String description, String unit, ExactQuantity quantity, int unitPriceCents});
+
 class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   FakePurchaseOrderRepository({
     required this.suppliers,
@@ -45,6 +51,55 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   final orders = DemoTable<PurchaseOrder>((o) => o.id);
   final sends = DemoTable<PurchaseOrderSend>((s) => s.id);
   final List<PurchaseOrderReceipt> receipts = [];
+
+  /// What the draft, sent and partly received orders still bring: ordered less accepted and rejected.
+  Iterable<DemoOpenOrderLine> get openLines sync* {
+    const open = {PurchaseOrderState.draft, PurchaseOrderState.sent, PurchaseOrderState.partlyReceived};
+    for (final o in orders.where((o) => open.contains(o.state))) {
+      for (final l in o.lines) {
+        final left = l.ordered - l.receivedQuantity - l.rejectedQuantity;
+        if (l.serviceId case final item? when left > ExactQuantity.zero) {
+          yield (itemId: item, unit: l.unit, left: left, draft: o.state == PurchaseOrderState.draft);
+        }
+      }
+    }
+  }
+
+  /// The supplier the business last ordered [itemId] from; null when it never did.
+  ({String id, String name})? lastSupplierOf(String itemId) {
+    final last = orders.where((o) => o.lines.any((l) => l.serviceId == itemId)).lastOrNull;
+    return last == null ? null : (id: last.supplierId, name: last.supplierName);
+  }
+
+  /// Saves the draft order of what is low from [supplierId], expected [leadDays] from today, once per request.
+  Future<({String id, String number})> saveReplenishment(
+    String workspaceId,
+    String requestId, {
+    required String supplierId,
+    required List<DemoReplenishedLine> lines,
+    required int leadDays,
+  }) async {
+    final today = now();
+    final saved = await save(
+      workspaceId,
+      requestId,
+      PurchaseOrderDraft(
+        supplierId: supplierId,
+        expectedOn: DateTime(today.year, today.month, today.day + leadDays),
+        lines: [
+          for (final l in lines)
+            PurchaseOrderLineDraft(
+              serviceId: l.itemId,
+              description: l.description,
+              quantity: double.parse(l.quantity.text),
+              unit: l.unit,
+              unitPriceCents: l.unitPriceCents,
+            ),
+        ],
+      ),
+    );
+    return (id: saved.id, number: saved.reference);
+  }
 
   /// The order each draft bill names (#3307), by the bill's id.
   final Map<String, String> billOrders = {};
