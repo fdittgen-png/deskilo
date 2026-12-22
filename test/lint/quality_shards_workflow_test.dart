@@ -194,6 +194,7 @@ void main() {
       'scope',
       'classify',
       'database',
+      'database_races',
       'database_lifecycle',
     ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
@@ -294,6 +295,7 @@ void main() {
             'testshard-core',
             'quality-code',
             'quality-database',
+            'quality-database-races',
             'quality-database-lifecycle',
             'quality-timings',
             'quality-report',
@@ -332,12 +334,13 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and both database '
-        'jobs\' rows and gates on each download', () {
+    test('the report reads exactly classification, code and the three '
+        'database jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
         'quality-code$_attempt',
         'quality-database$_attempt',
+        'quality-database-races$_attempt',
         'quality-database-lifecycle$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
@@ -345,6 +348,7 @@ void main() {
         'dl_classification',
         'dl_code',
         'dl_database',
+        'dl_database_races',
         'dl_database_lifecycle',
       ]) {
         expect(gate, contains('steps.$id.outcome'));
@@ -353,23 +357,24 @@ void main() {
     });
 
     test('each database job reads this attempt\'s classification', () {
-      for (final id in const ['database', 'database_lifecycle']) {
+      for (final id in const ['database', 'database_races', 'database_lifecycle']) {
         expect(downloads(id), ['quality-classification$_attempt'], reason: id);
       }
     });
 
-    test('the report waits for both database jobs and fails closed on '
-        'either', () {
+    test('the report waits for every database job and fails closed on '
+        'each', () {
       final report = _jobs()['report'] as YamlMap;
       expect(
         report['needs'] as YamlList,
-        containsAll(const ['database', 'database_lifecycle']),
+        containsAll(const ['database', 'database_races', 'database_lifecycle']),
       );
       final gate = _run(report);
       expect(gate, contains('needs.database.result'));
+      expect(gate, contains('needs.database_races.result'));
       expect(gate, contains('needs.database_lifecycle.result'));
-      // Both stand down on the one database verdict, and only with it.
-      for (final id in const ['database', 'database_lifecycle']) {
+      // All stand down on the one database verdict, and only with it.
+      for (final id in const ['database', 'database_races', 'database_lifecycle']) {
         final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
         expect(
           env['DB_REQUIRED'],

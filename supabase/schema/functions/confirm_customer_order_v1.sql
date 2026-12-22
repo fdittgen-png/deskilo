@@ -76,6 +76,10 @@ begin
     content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
    where id = v_rev.id returning * into v_rev;
   update public.customer_orders set status = 'confirmed' where id = v_o.id;
+  -- the ship days of lines the confirmed revision no longer has are gone; the order's own day stays
+  delete from public.customer_order_ship_dates s
+   where s.order_id = v_o.id and s.line_id <> ''
+     and not exists (select 1 from jsonb_array_elements(v_rev.lines) e where e ->> 'line_id' = s.line_id);
   return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
                             'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
 end;

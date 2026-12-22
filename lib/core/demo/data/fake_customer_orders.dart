@@ -12,6 +12,7 @@
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_orders_domain.dart';
+import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
 import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
@@ -188,6 +189,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..paidMinor = paidMinor;
   }
 
+  /// The last order of [workspaceId], seeded and then promised to ship on [day]: the order's own ship day, which every
+  /// line takes, as the server writes it.
+  void seedShipDayLast(String workspaceId, DateTime day) {
+    final o = _of(workspaceId).last;
+    demoSetShipDates(o, expectedVersion: o.shipVersion, input: OrderShipDatesInput(orderDay: day));
+  }
+
   /// The last order of [workspaceId], seeded and then cancelled with [reason].
   void seedCancelLast(String workspaceId, String reason) => _cancel(_of(workspaceId).last, reason);
 
@@ -204,16 +212,27 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The order as `customer_order_v1` answers it (demoOrderView), with what this repository knows of it.
-  CustomerOrder _view(DemoOrderRow o) =>
-      demoOrderView(o, currency: currency, delivered: _delivered.contains(o.id), referenceOf: _referenceOf);
+  CustomerOrder _view(DemoOrderRow o) => demoOrderView(
+    o,
+    currency: currency,
+    delivered: _delivered.contains(o.id),
+    referenceOf: _referenceOf,
+    late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
+  );
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async {
+  Future<CustomerOrderList> orders(
+    String workspaceId, {
+    OrderStatus? status,
+    OrderType? type,
+    bool late = false,
+  }) async {
     _check('orders');
     typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
+    final shown = [for (final o in all) if (status == null || o.status == status) _view(o)];
     return CustomerOrderList(
-      orders: [for (final o in all) if (status == null || o.status == status) _view(o)],
+      orders: [for (final o in shown) if (!late || o.ship.late) o],
       counts: OrderCounts.tally([for (final o in all) o.status]),
     );
   }
@@ -280,7 +299,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
-      ..lines = _withIds(input.lines)
+      // as the server: the order's day wanted replaces its lines' days
+      ..lines = demoLinesDated(_withIds(input.lines), wanted, on)
       // as the server: a line keeps the quote line it came from by its identity
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
@@ -341,6 +361,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       earlier.superseded = true;
     }
     _freeze(rev);
+    // as the server: the ship days of lines the confirmed revision no longer has are gone
+    demoDropRemovedShipDates(o, rev);
     o
       ..reference ??= _newReference(rev.orderedOn)
       ..status = OrderStatus.confirmed;
@@ -382,6 +404,17 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..status = OrderStatus.cancelled
       ..cancelReason = reason;
     _story.note(o.id, OrderEventKind.cancelled, reason: reason);
+  }
+
+  @override
+  Future<int> setShipDates(
+    String workspaceId,
+    String orderId, {
+    required int expectedVersion,
+    required OrderShipDatesInput input,
+  }) async {
+    _check('setShipDates', write: true);
+    return demoSetShipDates(_find(workspaceId, orderId), expectedVersion: expectedVersion, input: input);
   }
 
   @override

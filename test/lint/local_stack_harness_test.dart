@@ -25,11 +25,15 @@ const _address = r'${{ steps.migrations.outputs.db-url }}';
 /// Steps whose fixtures stay in the shared database (the restore seed
 /// persists; `restore` is the boundary), in the order the job must keep
 /// them. The drills that work in databases of their own run in the
-/// lifecycle job, on its own stack: archive reads what lifecycle left.
+/// lifecycle job, on its own stack: archive reads what lifecycle left. The
+/// two-session scripts run in the races job, on its own stack.
 const _sharedThenSeed = [
-  'race', 'flags', 'payments', 'settlement', // own rows, removed or by run
-  'restore', // the seed persists: after the four above
+  'payments', 'settlement', // own rows, by run
+  'restore', // the seed persists: after the two above
 ];
+/// The two-session steps of the races job, in order; the rows of the last one
+/// stay in its database.
+const _races = ['race', 'flags', 'purchase_decision_race', 'mcp_races'];
 const _ownDatabases = ['lifecycle', 'archive'];
 
 YamlMap _yaml(String path) =>
@@ -42,7 +46,9 @@ List<YamlMap> _job(String id) =>
 List<YamlMap> _database() => _job('database');
 /// The second database job: the lifecycle drills and the topology.
 List<YamlMap> _lifecycle() => _job('database_lifecycle');
-const _databaseJobs = ['database', 'database_lifecycle'];
+/// The third: the scripts that need two real sessions.
+List<YamlMap> _raceJob() => _job('database_races');
+const _databaseJobs = ['database', 'database_races', 'database_lifecycle'];
 Iterable<File> _files(String dir, String ext) =>
     filesWithExtension(dir, ext, recursive: true);
 String _run(YamlMap s) => '${s['run'] ?? ''}';
@@ -205,6 +211,16 @@ void main() {
     for (final id in _ownDatabases) {
       expect(ids, isNot(contains(id)), reason: '$id runs in the lifecycle job');
     }
+    for (final id in _races) {
+      expect(ids, isNot(contains(id)), reason: '$id runs in the races job');
+    }
+    final races = _raceJob().map((s) => '${s['id']}').toList();
+    expect(races.where(_races.contains), _races,
+        reason: 'the scripts whose rows stay run last');
+    final raceGate = _run(_raceJob().firstWhere((s) => s['name'] == 'Gate'));
+    for (final id in _races) {
+      expect(raceGate, contains('steps.$id.outcome'), reason: 'gate: $id');
+    }
     final own = _lifecycle().map((s) => '${s['id']}').toList();
     expect(own.indexOf('lifecycle'), greaterThan(own.indexOf('migrations')));
     expect(own.indexOf('lifecycle'), lessThan(own.indexOf('archive')),
@@ -227,7 +243,7 @@ void main() {
       'the shared database as it found it, or says which database is its own',
       () {
     final scripts = {
-      for (final s in [..._database(), ..._lifecycle()])
+      for (final s in [for (final id in _databaseJobs) ..._job(id)])
         ...RegExp(r'scripts/[a-z_]+\.sh').allMatches(_run(s)).map((m) => m[0]!),
     };
     expect(scripts, hasLength(greaterThanOrEqualTo(7)), reason: '$scripts');

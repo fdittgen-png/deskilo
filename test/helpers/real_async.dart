@@ -30,3 +30,28 @@ Future<void> untilReal(
     await Future<void>.delayed(const Duration(milliseconds: 10));
   }
 }
+
+/// Waits until [condition] holds, alternating real time and a pump.
+///
+/// Call it OUTSIDE `tester.runAsync`, after an action whose work needs both
+/// clocks: a font read arrives in real time, while a provider the pump
+/// started finishes on the test's fake clock. [untilReal] never pumps, so
+/// such work would wait for ever; a pump never lets real time pass.
+Future<void> untilRealAndPumped(
+  WidgetTester tester,
+  FutureOr<bool> Function() condition, {
+  required String what,
+  Duration timeout = const Duration(seconds: 20),
+}) async {
+  final watch = Stopwatch()..start();
+  // The condition may itself read a store, so it is asked in real time.
+  while (!(await tester.runAsync(() async => condition()))!) {
+    if (watch.elapsed > timeout) {
+      fail('$what did not finish within $timeout of real time');
+    }
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
+}

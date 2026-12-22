@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// One book account to confirm, with the reference's suggestion.
 typedef SafTStandardRow = ({String code, String name, AccountMapValue? suggestion});
@@ -22,7 +23,7 @@ Future<Map<String, AccountMapValue>?> showSafTStandardAccountsDialog(
   BuildContext context,
   List<SafTStandardRow> rows,
 ) =>
-    showDialog<Map<String, AccountMapValue>>(
+    showAppDialog<Map<String, AccountMapValue>>(
       context: context,
       builder: (context) => _SafTStandardAccountsDialog(rows),
     );

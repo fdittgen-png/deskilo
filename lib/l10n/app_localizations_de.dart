@@ -15518,6 +15518,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jemand hat nach der Stornofrist seinen Platz in Ihrer Einheit storniert: Teilnehmende öffnen';
 
   @override
+  String eventSessionJoinRequestAccepted(String actor, String service) {
+    return '$actor hat eine Anfrage für $service angenommen';
+  }
+
+  @override
+  String eventSessionJoinRequestDeclined(String actor, String service) {
+    return '$actor hat eine Anfrage für $service abgelehnt';
+  }
+
+  @override
+  String eventSessionJoinRequestLapsed(String service) {
+    return 'Eine Anfrage für $service ist unbeantwortet verfallen';
+  }
+
+  @override
   String eventSessionLateCheckInLine(String actor, String service) {
     return '$actor meldet ein verspätetes Einchecken in $service';
   }
@@ -15547,6 +15562,23 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get eventSessionReminder =>
       'Eine von Ihnen gebuchte Einheit beginnt bald';
+
+  @override
+  String get eventSessionRequestAccepted =>
+      'Ihre Anfrage wurde angenommen: Ihr Platz ist gebucht';
+
+  @override
+  String get eventSessionRequestAcceptedWaiting =>
+      'Ihre Anfrage wurde angenommen: Sie stehen auf der Warteliste';
+
+  @override
+  String get eventSessionRequestDeclined =>
+      'Ihre Anfrage wurde nicht angenommen';
+
+  @override
+  String eventSessionRequestDeclinedReason(String reason) {
+    return 'Ihre Anfrage wurde nicht angenommen: $reason';
+  }
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15733,6 +15765,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventTypeSessionCancelledLate => 'Kurzfristig storniert';
 
   @override
+  String get eventTypeSessionJoinRequest => 'Teilnahmeanfrage';
+
+  @override
   String get eventTypeSessionLateCheckIn =>
       'Verspätetes Einchecken in einen Kurs';
 
@@ -15747,6 +15782,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Erinnerung an eine Einheit';
+
+  @override
+  String get eventTypeSessionRequestAccepted => 'Anfrage angenommen';
+
+  @override
+  String get eventTypeSessionRequestDeclined => 'Anfrage abgelehnt';
 
   @override
   String get eventTypeSessionSubstitute => 'Vertretung für eine Einheit';
@@ -18012,6 +18053,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSessionPassesTitle => 'Sitzungskarten';
+
+  @override
+  String get featureSessionRequestsDesc =>
+      'Ein Kurs oder eine Kursreihe, an der man auf Anfrage teilnimmt: Die Person sendet eine Anfrage mit einer optionalen Nachricht, und Sie nehmen sie an oder lehnen sie ab. Eine angenommene Anfrage bucht den Platz; seine Regeln und was ihn bezahlt werden erneut geprüft. Eine wartende Anfrage hält keinen Platz. Aus: Jeder Kurs wird direkt gebucht.';
+
+  @override
+  String get featureSessionRequestsTitle => 'Kurse auf Anfrage';
 
   @override
   String get featureSessionsDesc =>
@@ -31874,6 +31922,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderFieldRequestedOn => 'Gewünscht bis';
 
   @override
+  String get orderFieldShipsOn => 'Versand am';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
@@ -31905,6 +31956,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.';
+
+  @override
+  String get orderLateLine =>
+      'Verspätet: Ware ist nach ihrem Termin noch zu liefern';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
   String get orderNoCustomers =>
@@ -32002,6 +32061,33 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: Versand am';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Versand am (ganzer Auftrag)';
+
+  @override
+  String get orderShipDaysNone => 'Noch kein Versandtermin zugesagt';
+
+  @override
+  String get orderShipDaysSet => 'Versandtermine festlegen';
+
+  @override
+  String get orderShipDaysTitle => 'Versandtermine';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Versand am $date, nach dem Wunschtermin';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Versand am $date';
+  }
+
+  @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
 
@@ -32076,6 +32162,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.';
+
+  @override
+  String get ordersLate => 'Verspätet';
 
   @override
   String get ordersNew => 'Neuer Auftrag';
@@ -38445,8 +38534,57 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kurs wird bereits für Sie gehalten, während seine Karte bezahlt wird. Setzen Sie diesen Kauf fort.';
 
   @override
+  String get refusalSessionRequestBooked =>
+      'Diese Person hat bereits einen Platz in diesem Kurs.';
+
+  @override
+  String get refusalSessionRequestDecided =>
+      'Diese Anfrage wurde bereits beantwortet oder zurückgezogen.';
+
+  @override
+  String get refusalSessionRequestDirect =>
+      'Dieser Kurs wird direkt gebucht — buchen Sie einen Platz';
+
+  @override
+  String get refusalSessionRequestFull =>
+      'Der Kurs ist ausgebucht — Ihre Anfrage wurde nicht angenommen';
+
+  @override
+  String refusalSessionRequestMessageLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Die Nachricht darf höchstens $max Zeichen enthalten.',
+      one: 'Die Nachricht darf höchstens $max Zeichen enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRequestNeeded =>
+      'Für diesen Kurs gibt es Anfragen — senden Sie eine Anfrage';
+
+  @override
+  String get refusalSessionRequestOwn =>
+      'Niemand entscheidet über die eigene Anfrage: Eine andere Person im Team entscheidet.';
+
+  @override
   String get refusalSessionRequestReused =>
       'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
+
+  @override
+  String get refusalSessionRequestWaiting => 'Ihre Anfrage wartet bereits';
+
+  @override
+  String refusalSessionRequestsClosed(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Anfragen enden $hours Stunden vor dem Beginn',
+      one: 'Anfragen enden $hours Stunde vor dem Beginn',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionRoomPlaceBooked =>
@@ -42010,6 +42148,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get servicesInactive => 'Inaktiv';
 
   @override
+  String get servicesJoinMode => 'Art der Teilnahme';
+
+  @override
+  String get servicesJoinModeBusiness => 'Wie im Betrieb eingestellt';
+
+  @override
   String get servicesLevel => 'Stufe';
 
   @override
@@ -43529,6 +43673,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fiskalkasse vorgeschrieben';
 
   @override
+  String get settingChoiceSessionsJoinModeDirect => 'Platz buchen';
+
+  @override
+  String get settingChoiceSessionsJoinModeRequest => 'Auf Anfrage';
+
+  @override
   String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
       'Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung';
 
@@ -43543,6 +43693,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingChoiceSessionsKeptDepositTreatmentReturned =>
       'Per Gutschrift erstattet';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaff => 'Wer für alle bucht';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaffAndPractitioner =>
+      'Wer für alle bucht, und die Lehrperson für ihre Einheiten';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullRefuse => 'Annahme ablehnen';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullWaiting =>
+      'Person auf die Warteliste setzen';
 
   @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
@@ -44141,6 +44305,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.';
 
   @override
+  String get settingHintSessionsJoinMode =>
+      'Wie eine Person an einem Kurs oder einer Kursreihe teilnimmt, deren Leistung keine eigene Art festlegt: durch Buchen eines Platzes oder durch eine Anfrage, die Sie annehmen oder ablehnen. Eine Einheit kann ihre eigene festlegen.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.';
 
@@ -44175,6 +44343,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.';
+
+  @override
+  String get settingHintSessionsRequestCloseHours =>
+      'Wie viele Stunden vor dem Beginn keine Anfrage mehr gesendet wird; eine dann noch wartende Anfrage verfällt.';
+
+  @override
+  String get settingHintSessionsRequestDeciders =>
+      'Wer eine Anfrage annimmt oder ablehnt: wer für alle bucht, und auf Wunsch auch die Lehrperson der Einheit, nur für ihre eigenen Einheiten. Niemand entscheidet über die eigene Anfrage.';
+
+  @override
+  String get settingHintSessionsRequestMessageMax =>
+      'Wie viele Zeichen die mit einer Anfrage gesendete Nachricht enthalten darf. 0 sendet keine Nachricht.';
+
+  @override
+  String get settingHintSessionsRequestWhenFull =>
+      'Was das Annehmen einer Anfrage bewirkt, wenn der Kurs ausgebucht ist: Die Annahme wird abgelehnt und die Anfrage wartet weiter, oder die Person kommt auf die Warteliste.';
 
   @override
   String get settingHintSessionsSelfCheckInMinutes =>
@@ -44779,6 +44963,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird';
 
   @override
+  String get settingLabelSessionsJoinMode => 'Kurse: Art der Teilnahme';
+
+  @override
   String get settingLabelSessionsKeptDepositTreatment =>
       'Termine: einbehaltene Anzahlung';
 
@@ -44813,6 +45000,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsReminderLeadMinutes =>
       'Kurse: wer gebucht hat, erinnern';
+
+  @override
+  String get settingLabelSessionsRequestCloseHours =>
+      'Kurse: Anfragen enden vor dem Beginn';
+
+  @override
+  String get settingLabelSessionsRequestDeciders =>
+      'Kurse: wer über eine Anfrage entscheidet';
+
+  @override
+  String get settingLabelSessionsRequestMessageMax =>
+      'Kurse: Länge der Nachricht einer Anfrage';
+
+  @override
+  String get settingLabelSessionsRequestWhenFull =>
+      'Kurse: Anfrage annehmen, wenn ausgebucht';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

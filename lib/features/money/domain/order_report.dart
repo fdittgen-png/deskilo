@@ -2,9 +2,9 @@
 //
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
-// by, the customer's own reference and the quote it came from, its lines and
-// what they come to as the issuer froze them at the confirmation, the VAT per
-// rate, the notes. Pure: the words and the formats come in; the amounts are the
+// by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, its lines and
+// what they come to as the issuer froze them at the confirmation, each with its own
+// days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
 // print as a quote's do.
 library;
@@ -32,10 +32,9 @@ Map<String, Object?> orderReportData(
     ...letterhead,
     'number': order.reference ?? '',
     'ordered': format.date(revision.orderedOn),
-    'wanted': switch (revision.requestedOn) {
-      final day? => format.date(day),
-      null => '',
-    },
+    'wanted': _day(revision.requestedOn, format),
+    // the ship day the seller promised for the whole order; set without a revision, so read from the order
+    'shipped': _day(order.ship.shipOn, format),
     'issued_by': issuedBy,
     'client_name': customer.name,
     'client_address': customer.address,
@@ -43,7 +42,7 @@ Map<String, Object?> orderReportData(
     'origin_quote': order.originQuoteReference ?? '',
     'lines': [
       for (final (i, line) in revision.lines.indexed)
-        documentRow(line, i < amounts.length ? amounts[i] : null, format),
+        {...documentRow(line, i < amounts.length ? amounts[i] : null, format), ..._lineDays(revision, line, format)},
     ],
     'net_total': format.money(net),
     'vat_total': format.money(tax),
@@ -53,6 +52,15 @@ Map<String, Object?> orderReportData(
     'note': revision.notes,
     for (final key in quotePaymentClauseKeys) key: '',
   };
+}
+
+/// [day] as the print writes it; empty when there is none.
+String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.date(day);
+
+/// The days of [line] of [revision], as the server gave them: wanted by and ships on, each empty when there is none.
+Map<String, Object?> _lineDays(OrderRevision revision, StandaloneLine line, QuoteFormats format) {
+  final dates = revision.lineDates[line.lineId];
+  return {'wanted': _day(dates?.requestedOn, format), 'shipped': _day(dates?.shipOn, format)};
 }
 
 /// The payment clauses an order confirmation prints, from the [clauses] of its terms ([quotePaymentClauseKeys]): the

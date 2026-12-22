@@ -28,6 +28,8 @@ import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/workspace_emblem.dart';
+import '../../features/workspace/providers/attention_providers.dart'
+    show attentionMenuCountProvider;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
 import 'desk_rail.dart';
@@ -204,6 +206,7 @@ class ShellDrawer extends ConsumerWidget {
     final approvals = _waitingApprovals(ref, workspace?.id, features, perms);
     final badges = <String, int>{
       'drawer-events': attention.total,
+      'drawer-attention': ref.watch(attentionMenuCountProvider),
       'drawer-tab-${ShellBranch.money}': attention.money,
       if (decisionSignalOnCalendar(features))
         'drawer-tab-${ShellBranch.calendar}': pendingEvents,

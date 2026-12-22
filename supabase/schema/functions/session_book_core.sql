@@ -42,6 +42,11 @@ begin
     update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id returning * into v_b;
     return v_b;
   end if;
+  if not p_at_door and public.session_join_mode(v_s) = 'request'
+     and coalesce(current_setting('deskilo.session_join_accepting', true), '') <> 'on'
+     and not public.session_books_for_anyone(p_workspace_id) then
+    perform public.refuse('DKO08', '{"reason": "request_needed"}'::jsonb, 'This class takes requests — send a request');
+  end if;
   v_version := public.session_rule_version(p_workspace_id, v_s.service_id);
   v_rules := v_version.rules;
   -- the booking window is for bookings made ahead; a person added at the door is judged by the check-in window

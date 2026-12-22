@@ -8931,6 +8931,9 @@
   "eventSessionBookedLate": "Quelqu’un a réservé une place dans votre séance après sa limite d’annulation : voir ses participants",
   "eventSessionCalledOff": "Une séance que vous avez réservée est annulée",
   "eventSessionCancelledLate": "Quelqu’un a annulé sa place dans votre séance après sa limite d’annulation : voir ses participants",
+  "eventSessionJoinRequestAccepted": "{actor} a accepté une demande pour {service}",
+  "eventSessionJoinRequestDeclined": "{actor} a refusé une demande pour {service}",
+  "eventSessionJoinRequestLapsed": "Une demande pour {service} a expiré sans réponse",
   "eventSessionLateCheckInLine": "{actor} signale un pointage tardif à {service}",
   "eventSessionMoved": "Une séance que vous avez réservée a été déplacée : votre place reste la vôtre",
   "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
@@ -8938,6 +8941,10 @@
   "eventSessionPassEndingSoon": "Votre {pass} prend bientôt fin : renouvelez-la dans vos cartes et abonnements",
   "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
   "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
+  "eventSessionRequestAccepted": "Votre demande est acceptée : votre place est réservée",
+  "eventSessionRequestAcceptedWaiting": "Votre demande est acceptée : vous êtes en liste d’attente",
+  "eventSessionRequestDeclined": "Votre demande n’a pas été acceptée",
+  "eventSessionRequestDeclinedReason": "Votre demande n’a pas été acceptée : {reason}",
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
@@ -9020,11 +9027,14 @@
   "eventTypeSessionBookedLate": "Réservation de dernière minute",
   "eventTypeSessionCalledOff": "Séance annulée",
   "eventTypeSessionCancelledLate": "Annulation de dernière minute",
+  "eventTypeSessionJoinRequest": "Demande de participation",
   "eventTypeSessionLateCheckIn": "Pointage tardif à un cours",
   "eventTypeSessionMoved": "Séance déplacée",
   "eventTypeSessionPassEnding": "Carte bientôt échue",
   "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
   "eventTypeSessionReminder": "Rappel de séance",
+  "eventTypeSessionRequestAccepted": "Demande acceptée",
+  "eventTypeSessionRequestDeclined": "Demande refusée",
   "eventTypeSessionSubstitute": "Remplaçant pour une séance",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",
@@ -10282,6 +10292,8 @@
   "featureSessionNoticesTitle": "Avis de séance",
   "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
   "featureSessionPassesTitle": "Cartes de séances",
+  "featureSessionRequestsDesc": "Un cours ou une formation que l’on rejoint sur demande : la personne envoie une demande avec un message facultatif, et vous l’acceptez ou la refusez. Une demande acceptée réserve la place, ses règles et ce qui la paie étant vérifiés de nouveau. Une demande en attente ne retient aucune place. Désactivé : chaque cours se réserve directement.",
+  "featureSessionRequestsTitle": "Cours sur demande",
   "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
   "featureSessionsTitle": "Cours et rendez-vous",
   "featureSettlementFoldDesc": "Les factures regroupées en une seule disparaissent des listes et se rangent sous la facture de regroupement, qui porte toutes leurs lignes. Sur une facture regroupée, toute opération est désactivée ; il ne reste que son PDF, tamponné du numéro dans lequel elle a été regroupée. Désactivé : les factures regroupées restent listées à côté de la facture de regroupement.",
@@ -17744,6 +17756,10 @@
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
   "orderFieldRequestedOn": "Souhaitée pour le",
+  "orderFieldShipsOn": "Expédition le",
+  "@orderFieldShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship, as a field label and a column of the orders list"
+  },
   "orderFromQuote": "Issue du devis {reference}",
   "@orderFromQuote": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
@@ -17780,6 +17796,14 @@
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
   },
+  "orderLateLine": "En retard : des marchandises restent à livrer après leur date",
+  "@orderLateLine": {
+    "description": "#5077 sales orders: an order with goods left to deliver past their day (the ship day promised, else the day wanted)"
+  },
+  "orderLineDateSetByOrder": "Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne",
+  "@orderLineDateSetByOrder": {
+    "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
+  },
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
@@ -17804,6 +17828,49 @@
   "orderReturnsField": "Commande retournée",
   "orderReturnsLine": "Retour de {reference}",
   "orderReturnsNone": "Ce client n'a aucune commande confirmée dont reprendre des marchandises.",
+  "orderShipDayLine": "{line} : expédition le",
+  "@orderShipDayLine": {
+    "description": "#5077 sales orders: the field of one line's ship day, named by the line's description",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipDayWholeOrder": "Expédition le (toute la commande)",
+  "@orderShipDayWholeOrder": {
+    "description": "#5077 sales orders: the field of the ship day of the whole order; while it is set every line takes it"
+  },
+  "orderShipDaysNone": "Aucune date d'expédition promise pour l'instant",
+  "@orderShipDaysNone": {
+    "description": "#5077 sales orders: no ship day was promised yet for the order or any of its lines"
+  },
+  "orderShipDaysSet": "Fixer les dates d'expédition",
+  "@orderShipDaysSet": {
+    "description": "#5077 sales orders: the button that opens the ship days, and the sheet's save button"
+  },
+  "orderShipDaysTitle": "Dates d'expédition",
+  "@orderShipDaysTitle": {
+    "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
+  },
+  "orderShipsAfterWanted": "Expédition le {date}, après la date souhaitée",
+  "@orderShipsAfterWanted": {
+    "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipsOn": "Expédition le {date}",
+  "@orderShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship an order or one of its lines",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
   "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
   "orderStatusCancelled": "Annulée",
@@ -17826,6 +17893,10 @@
   "orderWantedBy": "Souhaitée pour le {date}",
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
   "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
+  "ordersLate": "En retard",
+  "@ordersLate": {
+    "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
+  },
   "ordersNew": "Nouvelle commande",
   "ordersTitle": "Commandes clients",
   "ordersToDeliver": "À livrer",
@@ -21068,10 +21139,19 @@
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
   "refusalSessionPurchaseCooldown": "Vous avez libéré une place réservée il y a peu. Veuillez attendre {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} avant de réserver à nouveau un cours.",
   "refusalSessionPurchasePending": "Ce cours vous est déjà réservé pendant le paiement de son abonnement. Reprenez cet achat.",
+  "refusalSessionRequestBooked": "Cette personne a déjà une place dans ce cours.",
+  "refusalSessionRequestDecided": "Cette demande a déjà reçu une réponse ou a été retirée.",
+  "refusalSessionRequestDirect": "Ce cours se réserve directement — réservez une place",
+  "refusalSessionRequestFull": "Le cours est complet — votre demande n’a pas été acceptée",
+  "refusalSessionRequestMessageLong": "{max, plural, one{Le message peut contenir au plus {max} caractère.} other{Le message peut contenir au plus {max} caractères.}}",
+  "refusalSessionRequestNeeded": "Ce cours se rejoint sur demande — envoyez une demande",
+  "refusalSessionRequestOwn": "Personne ne décide de sa propre demande : une autre personne de l’équipe en décide.",
   "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionRequestWaiting": "Votre demande est déjà en attente",
+  "refusalSessionRequestsClosed": "{hours, plural, one{Les demandes se clôturent {hours} heure avant le début} other{Les demandes se clôturent {hours} heures avant le début}}",
   "refusalSessionRoomPlaceBooked": "L'espace de la salle est réservé à ce moment-là.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -23770,6 +23850,8 @@
   "servicesEdit": "Modifier le service",
   "servicesEmpty": "Aucun service pour l’instant.",
   "servicesInactive": "Inactif",
+  "servicesJoinMode": "Manière de participer",
+  "servicesJoinModeBusiness": "Comme le fixe l’entreprise",
   "servicesLevel": "Niveau",
   "servicesName": "Nom",
   "servicesNew": "Nouveau service",
@@ -24426,10 +24508,16 @@
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
+  "settingChoiceSessionsJoinModeDirect": "Réserver une place",
+  "settingChoiceSessionsJoinModeRequest": "Sur demande",
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Annulé par un avoir, avec une indemnité d’annulation hors champ de la TVA",
   "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Conservé tel que facturé",
   "settingChoiceSessionsKeptDepositTreatmentNone": "Pas encore choisi (rendu)",
   "settingChoiceSessionsKeptDepositTreatmentReturned": "Rendu par un avoir",
+  "settingChoiceSessionsRequestDecidersStaff": "L’équipe qui réserve pour tous",
+  "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "L’équipe, et l’intervenant pour ses séances",
+  "settingChoiceSessionsRequestWhenFullRefuse": "Refuser l’acceptation",
+  "settingChoiceSessionsRequestWhenFullWaiting": "Mettre la personne en liste d’attente",
   "settingChoiceStockRepeatedScanAddOne": "Ajouter un de plus",
   "settingChoiceStockRepeatedScanAskQuantity": "Demander la quantité",
   "settingCouldNotSave": "Le réglage n'a pas pu être enregistré",
@@ -24799,6 +24887,7 @@
   "settingHintSessionsCheckInOpensMinutes": "Combien de minutes avant une séance l'équipe et l'entrée peuvent pointer les personnes.",
   "settingHintSessionsClassMaxUnpaidPurchases": "Nombre de places de cours dont l’abonnement n’est pas encore payé qu’une personne peut réserver en même temps. Une autre est refusée tant qu’aucune n’est payée ou que sa réservation n’a pas expiré.",
   "settingHintSessionsClassReholdCooldownMinutes": "Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.",
+  "settingHintSessionsJoinMode": "Comment une personne rejoint un cours ou une formation dont la prestation ne fixe pas sa propre manière : en réservant une place, ou en envoyant une demande que vous acceptez ou refusez. Une séance peut fixer la sienne.",
   "settingHintSessionsKeptDepositTreatment": "Comment un acompte payé est traité quand le rendez-vous est annulé après l’annulation gratuite ou que la personne ne vient pas : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Tant que vous n’avez pas choisi, il est rendu. Confirmez ce choix avec votre comptable.",
   "settingHintSessionsLateCancelCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
   "@settingHintSessionsLateCancelCost": {
@@ -24826,6 +24915,10 @@
   },
   "settingHintSessionsPassEndingLeadDays": "Combien de jours avant la fin d’une carte, d’un essai ou d’un abonnement vendu pour une durée son titulaire est prévenu, dans son compte et par notification, sauf s’il l’a renouvelé. 0 ne prévient personne.",
   "settingHintSessionsReminderLeadMinutes": "Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.",
+  "settingHintSessionsRequestCloseHours": "Combien d’heures avant le début plus aucune demande n’est envoyée ; une demande encore en attente expire alors.",
+  "settingHintSessionsRequestDeciders": "Qui accepte ou refuse une demande : qui réserve pour n’importe qui, et si vous le souhaitez aussi l’intervenant de la séance, pour ses propres séances seulement. Personne ne décide de sa propre demande.",
+  "settingHintSessionsRequestMessageMax": "Combien de caractères peut contenir le message envoyé avec une demande. 0 n’envoie aucun message.",
+  "settingHintSessionsRequestWhenFull": "Ce que fait l’acceptation d’une demande quand le cours est complet : l’acceptation est refusée et la demande reste en attente, ou la personne passe en liste d’attente.",
   "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
   "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
   "@settingHintSessionsWaitingList": {
@@ -25152,6 +25245,7 @@
   "settingLabelSessionsCheckInOpensMinutes": "Cours : ouverture du pointage (minutes avant)",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Cours : places impayées qu’une personne peut réserver",
   "settingLabelSessionsClassReholdCooldownMinutes": "Cours : délai avant de réserver à nouveau un cours",
+  "settingLabelSessionsJoinMode": "Cours : manière de participer",
   "settingLabelSessionsKeptDepositTreatment": "Rendez-vous : acompte conservé",
   "settingLabelSessionsLateCancelCost": "Cours : coût d'une annulation tardive",
   "@settingLabelSessionsLateCancelCost": {
@@ -25179,6 +25273,10 @@
   },
   "settingLabelSessionsPassEndingLeadDays": "Cours : prévenir qu’une carte arrive à échéance",
   "settingLabelSessionsReminderLeadMinutes": "Cours : rappeler à qui a réservé",
+  "settingLabelSessionsRequestCloseHours": "Cours : clôture des demandes avant le début",
+  "settingLabelSessionsRequestDeciders": "Cours : qui décide d’une demande",
+  "settingLabelSessionsRequestMessageMax": "Cours : longueur du message d’une demande",
+  "settingLabelSessionsRequestWhenFull": "Cours : accepter une demande quand c’est complet",
   "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
   "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",
   "@settingLabelSessionsWaitingList": {

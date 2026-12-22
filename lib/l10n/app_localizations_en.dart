@@ -15356,6 +15356,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone cancelled their place in your session after its cancellation deadline: open its people';
 
   @override
+  String eventSessionJoinRequestAccepted(String actor, String service) {
+    return '$actor accepted a request to join $service';
+  }
+
+  @override
+  String eventSessionJoinRequestDeclined(String actor, String service) {
+    return '$actor declined a request to join $service';
+  }
+
+  @override
+  String eventSessionJoinRequestLapsed(String service) {
+    return 'A request to join $service lapsed unanswered';
+  }
+
+  @override
   String eventSessionLateCheckInLine(String actor, String service) {
     return '$actor reports a late check-in to $service';
   }
@@ -15383,6 +15398,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventSessionReminder => 'A session you booked starts soon';
+
+  @override
+  String get eventSessionRequestAccepted =>
+      'Your request was accepted: your place is booked';
+
+  @override
+  String get eventSessionRequestAcceptedWaiting =>
+      'Your request was accepted: you are on the waiting list';
+
+  @override
+  String get eventSessionRequestDeclined => 'Your request was not accepted';
+
+  @override
+  String eventSessionRequestDeclinedReason(String reason) {
+    return 'Your request was not accepted: $reason';
+  }
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15562,6 +15593,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypeSessionCancelledLate => 'Cancelled at short notice';
 
   @override
+  String get eventTypeSessionJoinRequest => 'Request to join a class';
+
+  @override
   String get eventTypeSessionLateCheckIn => 'Late check-in to a class';
 
   @override
@@ -15575,6 +15609,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Session reminder';
+
+  @override
+  String get eventTypeSessionRequestAccepted => 'Request accepted';
+
+  @override
+  String get eventTypeSessionRequestDeclined => 'Request declined';
 
   @override
   String get eventTypeSessionSubstitute => 'Substitute for a session';
@@ -17825,6 +17865,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSessionPassesTitle => 'Session passes';
+
+  @override
+  String get featureSessionRequestsDesc =>
+      'A class or a course one joins on request: the person sends a request with an optional message, and you accept or decline it. An accepted request books the place, with its rules and what pays for it checked again. A request holds no place while it waits. Off: every class is booked directly.';
+
+  @override
+  String get featureSessionRequestsTitle => 'Classes on request';
 
   @override
   String get featureSessionsDesc =>
@@ -31550,6 +31597,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderFieldRequestedOn => 'Wanted by';
 
   @override
+  String get orderFieldShipsOn => 'Ships on';
+
+  @override
   String orderFromQuote(String reference) {
     return 'From quote $reference';
   }
@@ -31581,6 +31631,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.';
+
+  @override
+  String get orderLateLine => 'Late: goods are left to deliver past their day';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Set by the order\'s day: clear that day to give each line its own';
 
   @override
   String get orderNoCustomers =>
@@ -31678,6 +31735,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer has no confirmed order to take goods back from.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: ships on';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Ships on (the whole order)';
+
+  @override
+  String get orderShipDaysNone => 'No ship day promised yet';
+
+  @override
+  String get orderShipDaysSet => 'Set ship days';
+
+  @override
+  String get orderShipDaysTitle => 'Ship days';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Ships on $date, after the day wanted';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Ships on $date';
+  }
+
+  @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
 
@@ -31751,6 +31835,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ordersIntro =>
       'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.';
+
+  @override
+  String get ordersLate => 'Late';
 
   @override
   String get ordersNew => 'New order';
@@ -38048,8 +38135,57 @@ class AppLocalizationsEn extends AppLocalizations {
       'This class is already held for you while its pass is paid. Resume that purchase.';
 
   @override
+  String get refusalSessionRequestBooked =>
+      'This person already has a place in this class.';
+
+  @override
+  String get refusalSessionRequestDecided =>
+      'This request was already answered or withdrawn.';
+
+  @override
+  String get refusalSessionRequestDirect =>
+      'This class is booked directly — book a place';
+
+  @override
+  String get refusalSessionRequestFull =>
+      'The class is full — your request was not accepted';
+
+  @override
+  String refusalSessionRequestMessageLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The message may hold at most $max characters.',
+      one: 'The message may hold at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusalSessionRequestNeeded =>
+      'This class takes requests — send a request';
+
+  @override
+  String get refusalSessionRequestOwn =>
+      'Nobody decides their own request: another person of the team decides it.';
+
+  @override
   String get refusalSessionRequestReused =>
       'This request was already sent for something else. Start again.';
+
+  @override
+  String get refusalSessionRequestWaiting => 'Your request is already waiting';
+
+  @override
+  String refusalSessionRequestsClosed(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Requests close $hours hours before the start',
+      one: 'Requests close $hours hour before the start',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionRoomPlaceBooked =>
@@ -41570,6 +41706,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicesInactive => 'Inactive';
 
   @override
+  String get servicesJoinMode => 'Way to join';
+
+  @override
+  String get servicesJoinModeBusiness => 'As the business sets it';
+
+  @override
   String get servicesLevel => 'Level';
 
   @override
@@ -43077,6 +43219,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsJoinModeDirect => 'Book a place';
+
+  @override
+  String get settingChoiceSessionsJoinModeRequest => 'On request';
+
+  @override
   String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
       'Credited, with a cancellation indemnity outside the scope of VAT';
 
@@ -43091,6 +43239,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingChoiceSessionsKeptDepositTreatmentReturned =>
       'Returned by a credit note';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaff =>
+      'Staff who book for anyone';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaffAndPractitioner =>
+      'Staff, and the practitioner for their own sessions';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullRefuse =>
+      'Refuse the acceptance';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullWaiting =>
+      'Put the person on the waiting list';
 
   @override
   String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
@@ -43688,6 +43852,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
 
   @override
+  String get settingHintSessionsJoinMode =>
+      'How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.';
 
@@ -43722,6 +43890,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsReminderLeadMinutes =>
       'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.';
+
+  @override
+  String get settingHintSessionsRequestCloseHours =>
+      'How many hours before the start no request is sent any more; a request still waiting then lapses.';
+
+  @override
+  String get settingHintSessionsRequestDeciders =>
+      'Who accepts or declines a request: whoever books for anyone, and if you wish also the practitioner of the session, for their own sessions only. Nobody decides their own request.';
+
+  @override
+  String get settingHintSessionsRequestMessageMax =>
+      'How many characters the message sent with a request may hold. 0 sends no message.';
+
+  @override
+  String get settingHintSessionsRequestWhenFull =>
+      'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.';
 
   @override
   String get settingHintSessionsSelfCheckInMinutes =>
@@ -44309,6 +44493,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes: wait before holding a class again';
 
   @override
+  String get settingLabelSessionsJoinMode => 'Classes: way to join';
+
+  @override
   String get settingLabelSessionsKeptDepositTreatment =>
       'Appointments: a deposit kept';
 
@@ -44343,6 +44530,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsReminderLeadMinutes =>
       'Classes: remind a person who booked';
+
+  @override
+  String get settingLabelSessionsRequestCloseHours =>
+      'Classes: requests close before the start';
+
+  @override
+  String get settingLabelSessionsRequestDeciders =>
+      'Classes: who decides a request';
+
+  @override
+  String get settingLabelSessionsRequestMessageMax =>
+      'Classes: length of a request’s message';
+
+  @override
+  String get settingLabelSessionsRequestWhenFull =>
+      'Classes: accepting a request when full';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

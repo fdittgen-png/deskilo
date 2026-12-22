@@ -144,6 +144,7 @@ class DocumentComposer extends ConsumerWidget {
     this.customerLead,
     this.customerOverride,
     this.lineFacts,
+    this.lineFields,
   });
 
   final String workspaceId;
@@ -175,6 +176,10 @@ class DocumentComposer extends ConsumerWidget {
 
   /// The facts the screen knows of each line (an order line's quote...), shown in the line's facts area; null: none.
   final LineFactsOf<StandaloneLineForm>? lineFacts;
+
+  /// The fields a screen adds to line [index] (an order line's day wanted), shown under its number and facts; null:
+  /// none.
+  final Widget? Function(int index, StandaloneLineForm line)? lineFields;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -320,9 +325,20 @@ class DocumentComposer extends ConsumerWidget {
     );
   }
 
-  /// What stands above line [i]'s editor: its number, its move controls and its facts for a quotation or an order
-  /// (#4996), else its facts alone, else nothing.
+  /// What stands above line [i]'s editor: its head ([_lineTop]) and, under it, the fields the screen adds to the line.
   Widget _lineHead(int i, StandaloneLineForm line) {
+    final top = _lineTop(i, line);
+    final fields = lineFields?.call(i, line);
+    if (fields == null) return top;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [top, const FormGap.small(), fields, const FormGap.small()],
+    );
+  }
+
+  /// Line [i]'s number, its move controls and its facts for a quotation or an order (#4996), else its facts alone,
+  /// else nothing.
+  Widget _lineTop(int i, StandaloneLineForm line) {
     final p = words.keyPrefix;
     final facts = lineFacts?.call(line) ?? const <LineFact>[];
     if (draft.numberStep != null) {

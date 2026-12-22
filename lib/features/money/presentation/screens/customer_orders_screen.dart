@@ -184,10 +184,8 @@ class _OrdersTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     String customer(CustomerOrder o) => names[o.subjectId] ?? '';
-    String wanted(CustomerOrder o) => switch (o.shown?.requestedOn) {
-      final day? => quoteDate(context, day),
-      null => '',
-    };
+    String day(DateTime? d) => d == null ? '' : quoteDate(context, d);
+    String wanted(CustomerOrder o) => day(o.shown?.requestedOn);
     String amount(CustomerOrder o) => switch (o.shown?.totals) {
       final totals? => quoteAmount(context, totals),
       null => '',
@@ -210,6 +208,8 @@ class _OrdersTable extends StatelessWidget {
             total: counts?.of(status),
           ),
         if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
+        // goods left to deliver past their day, as the server reads it for each order
+        RecordChip(id: 'late', label: l10n.ordersLate, keeps: (o) => o.ship.late),
       ],
       amountOf: (o) => switch (o.shown?.totals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),
@@ -267,6 +267,15 @@ class _OrdersTable extends StatelessWidget {
           flex: 3,
           sortKey: (o) => o.shown?.requestedOn ?? DateTime(0),
           cell: (_, o) => Text(wanted(o)),
+        ),
+        // the day the seller promised to ship the whole order; empty when the lines have days of their own or none
+        RecordColumn(
+          id: 'ships-on',
+          label: l10n.orderFieldShipsOn,
+          staysBeside: false,
+          flex: 3,
+          sortKey: (o) => o.ship.shipOn ?? DateTime(0),
+          cell: (_, o) => Text(day(o.ship.shipOn)),
         ),
         RecordColumn(
           id: 'total',

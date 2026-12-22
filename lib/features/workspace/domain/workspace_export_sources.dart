@@ -333,7 +333,7 @@ const List<ExportSource> workspaceExportSources = [
       'purchasable', 'stockable', 'sellable', 'inventory_unit', 'tracking',
       'shelf_life_days',
       // #3630 — how it is offered as a session.
-      'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery',
+      'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', 'session_join', // and how its classes are joined
       // #3632 — the booking rules a service sets for itself.
       'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost',
       'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes', 'session_deposit_percent',
@@ -429,7 +429,7 @@ const List<ExportSource> workspaceExportSources = [
   // #4997 -- whether the business publishes its classes, and which classes it lists in the class directory
   ExportSource.everyColumn('class_public_workspaces'), ExportSource.everyColumn('class_listings'),
   // #3632 — the rules a booking was made under, its requests and what each person was told.
-  ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'), ExportSource.everyColumn('session_notes'), // #5253
+  ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'), ExportSource.everyColumn('session_notes'), ExportSource.everyColumn('session_join_requests'), // #5253; the requests to join a class
   ExportSource.everyColumn('session_notices'), ExportSource.everyColumn('session_notice_choices'), ExportSource.everyColumn('session_notice_deliveries'), ExportSource.everyColumn('session_notice_attempts'), // #3639 the choices and deliveries
   // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
@@ -496,5 +496,5 @@ const List<ExportSource> workspaceExportSources = [
   // #4674 — the requests the money commands answered once, to whoever holds workspaceSettings.
   ExportSource.everyColumn('command_request'),
   // #3636 — the planner's drafts, to whoever manages the services.
-  ExportSource.everyColumn('session_change_sets'),
+  ExportSource.everyColumn('session_change_sets'), ...workspaceOrderExportSources, // and the orders' ship days
 ];

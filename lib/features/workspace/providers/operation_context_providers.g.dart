@@ -235,6 +235,11 @@ String _$readyWorkspaceContextHash() =>
 /// selected, still resolving) it is the root client -- the combined
 /// deployment's one installation, where the two are the same object; a split
 /// deployment's resolver (#2562) never yields the root client for a W target.
+///
+/// While a connected workspace is resolving or refused, the answer is a
+/// [RefusedClient]: each use of it throws the typed refusal. It is returned
+/// and not thrown, because a build that throws leaves its subscriptions
+/// behind and the graph would grow with every change of the context.
 
 @ProviderFor(selectedWorkspaceClient)
 final selectedWorkspaceClientProvider = SelectedWorkspaceClientProvider._();
@@ -245,6 +250,11 @@ final selectedWorkspaceClientProvider = SelectedWorkspaceClientProvider._();
 /// selected, still resolving) it is the root client -- the combined
 /// deployment's one installation, where the two are the same object; a split
 /// deployment's resolver (#2562) never yields the root client for a W target.
+///
+/// While a connected workspace is resolving or refused, the answer is a
+/// [RefusedClient]: each use of it throws the typed refusal. It is returned
+/// and not thrown, because a build that throws leaves its subscriptions
+/// behind and the graph would grow with every change of the context.
 
 final class SelectedWorkspaceClientProvider
     extends $FunctionalProvider<SupabaseClient, SupabaseClient, SupabaseClient>
@@ -255,6 +265,11 @@ final class SelectedWorkspaceClientProvider
   /// selected, still resolving) it is the root client -- the combined
   /// deployment's one installation, where the two are the same object; a split
   /// deployment's resolver (#2562) never yields the root client for a W target.
+  ///
+  /// While a connected workspace is resolving or refused, the answer is a
+  /// [RefusedClient]: each use of it throws the typed refusal. It is returned
+  /// and not thrown, because a build that throws leaves its subscriptions
+  /// behind and the graph would grow with every change of the context.
   SelectedWorkspaceClientProvider._()
     : super(
         from: null,
@@ -289,4 +304,4 @@ final class SelectedWorkspaceClientProvider
 }
 
 String _$selectedWorkspaceClientHash() =>
-    r'e45e0c85d814573b32e57d8730e5c9c83371a865';
+    r'd094a3c7bce6c0efa5adfdc8d8555e6e0316f48a';

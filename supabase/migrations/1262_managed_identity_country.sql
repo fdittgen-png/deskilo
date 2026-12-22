@@ -43,7 +43,7 @@ begin
   -- the identity clean-up trims but keeps the case, so a code typed `fr` is the list's FR
   if not public.country_known(upper(v_code), 'postal') then
     perform public.refuse('DKX08', jsonb_build_object('field', 'country_code', 'reason', 'country_unknown'),
-      '1260: country_code is not a value of its reference');
+      '1262: country_code is not a value of its reference');
   end if;
   return new;
 end;
@@ -217,4 +217,4 @@ $function$;
 -- unchanged: the person joining calls it, nobody signed out does
 revoke execute on function public.join_workspace(text) from public, anon;
 
-select public.set_deskilo_schema_version(1260);
+select public.set_deskilo_schema_version(1262);

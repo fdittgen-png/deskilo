@@ -15,7 +15,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/demo_visit.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
-import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/demo/data/demo_no_backend.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/demo/demo_entry.dart';
@@ -130,6 +129,7 @@ Future<_Live> _pumpLive(
   String at = '/setup',
   double height = 1600,
   List<Override> extra = const [],
+  SupabaseClient? client,
 }) async {
   tester.view.physicalSize = Size(800, height);
   tester.view.devicePixelRatio = 1;
@@ -139,6 +139,7 @@ Future<_Live> _pumpLive(
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(
+        client: client,
         auth: auth,
         workspace: workspace,
         localSetup: FakeLocalSetupRepository(status: _status(stepRoute)),
@@ -439,12 +440,9 @@ void main() {
       'clients are a refusal, and a whole visit sends the live client '
       'nothing', (tester) async {
     final counting = _CountingClient();
-    final live = await _pumpLive(
-      tester,
-      extra: [
-        contextClientsProvider.overrideWith((ref) => ContextClients(counting)),
-      ],
-    );
+    // The live app's process-wide client, which its workspace context
+    // registers as its own, as the app does.
+    final live = await _pumpLive(tester, client: counting);
     // The live app's own guide (the page the test opens on) reads its own
     // business's settings through the live client: that is the live app's,
     // before and after the visit. The visit itself must add nothing.
