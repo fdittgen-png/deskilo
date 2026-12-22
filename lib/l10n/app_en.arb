@@ -31541,6 +31541,85 @@
   "@invoiceTabToInvoice": {
     "description": "Invoicing hub tab: uninvoiced members of the previous month"
   },
+  "invoiceTaxRuleFirstVersion": "{rule}, first version, read on {on}",
+  "@invoiceTaxRuleFirstVersion": {
+    "description": "As invoiceTaxRuleVersion, for a rule that has had one version only.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, first version, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleFirstVersionCorrected": {
+    "description": "As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleIssuing": "Invoicing rules for {country}",
+  "@invoiceTaxRuleIssuing": {
+    "description": "Name of a tax rule: the conditions a country sets for issuing an invoice.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleRate": "Rate {rate} for {country}",
+  "@invoiceTaxRuleRate": {
+    "description": "Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersion": "{rule}, version from {from}, read on {on}",
+  "@invoiceTaxRuleVersion": {
+    "description": "Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersionCorrected": "{rule}, version from {from}, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleVersionCorrected": {
+    "description": "As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRulesTitle": "Tax rules applied",
+  "@invoiceTaxRulesTitle": {
+    "description": "Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet."
+  },
   "invoiceTemplateBodyLabel": "Body band (the invoice lines)",
   "@invoiceTemplateBodyLabel": {
     "description": "Invoice report editor (#470)"
@@ -36902,6 +36981,10 @@
   "@mcpOpRefund": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_refund)"
   },
+  "mcpOpRequestToJoinSession": "Send your request to join a class",
+  "@mcpOpRequestToJoinSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (request_to_join_session)"
+  },
   "mcpOpReservationDeletion": "Ask to delete a booking that has started",
   "@mcpOpReservationDeletion": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_reservation_deletion)"
@@ -36981,6 +37064,10 @@
   "mcpOpUpdateReservation": "Change your reservations",
   "@mcpOpUpdateReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (update_reservation)"
+  },
+  "mcpOpWithdrawJoinRequest": "Withdraw your request to join a class",
+  "@mcpOpWithdrawJoinRequest": {
+    "description": "#2394 generated from contracts/mcp/operations.json (withdraw_join_request)"
   },
   "mcpOverviewTitle": "Other connected databases",
   "@mcpOverviewTitle": {
@@ -50246,9 +50333,17 @@
   "@refusalSessionEngagementDates": {
     "description": "#4352 practitioner engagements: the server refused an engagement that ends before it starts"
   },
+  "refusalSessionEngagementFrozen": "A completed session keeps the engagement it was given under",
+  "@refusalSessionEngagementFrozen": {
+    "description": "refusal: a completed session keeps its engagement"
+  },
   "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
   "@refusalSessionEngagementLink": {
     "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
+  },
+  "refusalSessionEngagementNotInForce": "This engagement has ended or is not this practitioner's",
+  "@refusalSessionEngagementNotInForce": {
+    "description": "refusal: a session given an engagement that has ended or is another practitioner's"
   },
   "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
   "@refusalSessionEngagementOverlap": {
@@ -50385,6 +50480,16 @@
   "refusalSessionRequestOwn": "Nobody decides their own request: another person of the team decides it.",
   "@refusalSessionRequestOwn": {
     "description": "a decision refused: nobody decides their own request"
+  },
+  "refusalSessionRequestReasonLong": "{max, plural, one{The reason may hold at most {max} character.} other{The reason may hold at most {max} characters.}}",
+  "@refusalSessionRequestReasonLong": {
+    "description": "a decline refused: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "500"
+      }
+    }
   },
   "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
   "@refusalSessionRequestReused": {
@@ -52053,6 +52158,10 @@
   "reportFieldMeaningStatusTo": "The status period's last day",
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
+  },
+  "reportFieldMeaningTaxRules": "The dated tax rules frozen at issue, one line for each rule",
+  "@reportFieldMeaningTaxRules": {
+    "description": "Report guide: meaning of tax_rules"
   },
   "reportFieldMeaningTotal": "The amount due, everything included",
   "@reportFieldMeaningTotal": {
@@ -55194,6 +55303,14 @@
   "@sessionEngagementAlsoSupplier": {
     "description": "#4352 practitioner engagements: the chip that opens the supplier a contractor is"
   },
+  "sessionEngagementChoice": "Given as",
+  "@sessionEngagementChoice": {
+    "description": "session engagements: the label of the engagement chosen for a session"
+  },
+  "sessionEngagementChosen": "Engagement saved",
+  "@sessionEngagementChosen": {
+    "description": "session engagements: the engagement chosen for a session was saved"
+  },
   "sessionEngagementEnd": "End",
   "@sessionEngagementEnd": {
     "description": "#4352 practitioner engagements: the button that ends an engagement today"
@@ -55267,6 +55384,14 @@
   "@sessionEngagementOverlap": {
     "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
   },
+  "sessionEngagementServices": "Services under this engagement",
+  "@sessionEngagementServices": {
+    "description": "practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one"
+  },
+  "sessionEngagementServicesHint": "None chosen: every service the practitioner gives.",
+  "@sessionEngagementServicesHint": {
+    "description": "practitioner engagements: an engagement that names no service covers them all"
+  },
   "sessionEngagementSince": "since {from}",
   "@sessionEngagementSince": {
     "description": "#4352 practitioner engagements: an engagement that goes on",
@@ -55275,6 +55400,35 @@
         "type": "String"
       }
     }
+  },
+  "sessionEngagementWaitingChoose": "Several engagements could be chosen",
+  "@sessionEngagementWaitingChoose": {
+    "description": "session engagements: a session several engagements could be given under"
+  },
+  "sessionEngagementWaitingEnded": "Its engagement ({kind}) has ended by then",
+  "@sessionEngagementWaitingEnded": {
+    "description": "session engagements: a session whose engagement has ended by its day; kind is the engagement word",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementWaitingHint": "A session is given under its practitioner's engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.",
+  "@sessionEngagementWaitingHint": {
+    "description": "session engagements: what the list of waiting sessions says"
+  },
+  "sessionEngagementWaitingNone": "No session waits for an engagement.",
+  "@sessionEngagementWaitingNone": {
+    "description": "session engagements: no session waits"
+  },
+  "sessionEngagementWaitingNoneCovers": "No engagement covers this service on that day: change the practitioner's engagements",
+  "@sessionEngagementWaitingNoneCovers": {
+    "description": "session engagements: a session no engagement covers"
+  },
+  "sessionEngagementWaitingTitle": "Sessions waiting for an engagement",
+  "@sessionEngagementWaitingTitle": {
+    "description": "session engagements: the heading of the sessions waiting for their engagement on the practitioners page"
   },
   "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
   "@sessionEngagementsHint": {
@@ -55451,6 +55605,30 @@
   "sessionHoursWeekly": "Weekly hours",
   "@sessionHoursWeekly": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
+  },
+  "sessionJoinModeFollows": "As its service sets it ({mode})",
+  "@sessionJoinModeFollows": {
+    "description": "choice of a session's way to join: follow its service (and the business)",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Book a place"
+      }
+    }
+  },
+  "sessionJoinModeSaved": "Way to join: {mode}",
+  "@sessionJoinModeSaved": {
+    "description": "a session's way to join was saved",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "On request"
+      }
+    }
+  },
+  "sessionJoinModeSession": "Way to join this class",
+  "@sessionJoinModeSession": {
+    "description": "label of a session's own way to join"
   },
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
@@ -56043,6 +56221,150 @@
   "sessionProductsTitle": "Passes and memberships",
   "@sessionProductsTitle": {
     "description": "#3633 the session products editor"
+  },
+  "sessionRequestAccept": "Accept",
+  "@sessionRequestAccept": {
+    "description": "accept a request to join a class"
+  },
+  "sessionRequestAcceptedBooked": "{person} is booked",
+  "@sessionRequestAcceptedBooked": {
+    "description": "a request was accepted and the place booked",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestAcceptedWaiting": "{person} is on the waiting list",
+  "@sessionRequestAcceptedWaiting": {
+    "description": "a request was accepted onto the waiting list",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestAsk": "Ask to join",
+  "@sessionRequestAsk": {
+    "description": "the act of a class joined on request: send a request"
+  },
+  "sessionRequestDecline": "Decline",
+  "@sessionRequestDecline": {
+    "description": "decline a request to join a class"
+  },
+  "sessionRequestDeclineReasonHelp": "The person reads it with the answer.",
+  "@sessionRequestDeclineReasonHelp": {
+    "description": "helper of the reason of a decline"
+  },
+  "sessionRequestDeclineSubmit": "Decline the request",
+  "@sessionRequestDeclineSubmit": {
+    "description": "submit of the sheet that declines a request"
+  },
+  "sessionRequestDeclineTitle": "Decline {person}’s request",
+  "@sessionRequestDeclineTitle": {
+    "description": "title of the sheet that declines a request",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestDeclinedDone": "{person}’s request was declined",
+  "@sessionRequestDeclinedDone": {
+    "description": "a request was declined",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "Bruno Kessler"
+      }
+    }
+  },
+  "sessionRequestKeep": "Keep it",
+  "@sessionRequestKeep": {
+    "description": "keep a request instead of withdrawing it"
+  },
+  "sessionRequestLapses": "Lapses {when} unless answered",
+  "@sessionRequestLapses": {
+    "description": "when a waiting request lapses",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Fri 8 Jan, 11:30"
+      }
+    }
+  },
+  "sessionRequestMessage": "Message (optional)",
+  "@sessionRequestMessage": {
+    "description": "label of the message sent with a request to join a class"
+  },
+  "sessionRequestMessageHelp": "{max, plural, one{At most {max} character, read by whoever decides.} other{At most {max} characters, read by whoever decides.}}",
+  "@sessionRequestMessageHelp": {
+    "description": "helper of the message of a request: its longest length",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "280"
+      }
+    }
+  },
+  "sessionRequestOnRequest": "Joined on request",
+  "@sessionRequestOnRequest": {
+    "description": "a line of a class: one joins it by sending a request"
+  },
+  "sessionRequestSend": "Send the request",
+  "@sessionRequestSend": {
+    "description": "submit of the sheet that sends a request to join a class"
+  },
+  "sessionRequestSent": "Your request was sent: the studio will answer it",
+  "@sessionRequestSent": {
+    "description": "a request to join a class was sent"
+  },
+  "sessionRequestSheetBody": "The studio accepts or declines your request. It holds no place while it waits: your place is booked only once it is accepted.",
+  "@sessionRequestSheetBody": {
+    "description": "what sending a request to join a class does"
+  },
+  "sessionRequestSheetTitle": "Ask to join {service}",
+  "@sessionRequestSheetTitle": {
+    "description": "title of the sheet that sends a request to join a class",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "sessionRequestWaiting": "Waiting for the studio",
+  "@sessionRequestWaiting": {
+    "description": "where a class stands for the person: their request waits for an answer"
+  },
+  "sessionRequestWithdraw": "Withdraw",
+  "@sessionRequestWithdraw": {
+    "description": "the act of a class whose request waits: withdraw the request"
+  },
+  "sessionRequestWithdrawBody": "{target}: the studio will no longer see your request.",
+  "@sessionRequestWithdrawBody": {
+    "description": "body of the question before a request is withdrawn",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "Advanced inversions, Saturday 9 January"
+      }
+    }
+  },
+  "sessionRequestWithdrawTitle": "Withdraw your request?",
+  "@sessionRequestWithdrawTitle": {
+    "description": "title of the question before a request is withdrawn"
+  },
+  "sessionRequestWithdrawn": "Your request was withdrawn",
+  "@sessionRequestWithdrawn": {
+    "description": "a request to join a class was withdrawn"
+  },
+  "sessionRequestsTitle": "Requests to join",
+  "@sessionRequestsTitle": {
+    "description": "title of the list of requests to join a class waiting for a decision"
   },
   "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
   "@sessionResourceChanged": {

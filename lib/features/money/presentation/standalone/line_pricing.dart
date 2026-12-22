@@ -87,7 +87,7 @@ class LinePricing {
   }) : _last = document();
 
   /// What the trace says of a price the server did not answer.
-  static const _unread = 'a configured line price could not be read';
+  static const _unreadTrace = 'a configured line price could not be read';
 
   /// Reads one configured price from the server.
   final Future<ConfiguredLinePrice> Function(LinePriceQuestion question) read;
@@ -170,7 +170,7 @@ class LinePricing {
         ),
       );
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', _unread, error: e, stackTrace: st);
+      TraceLogger.instance.warn('money', _unreadTrace, error: e, stackTrace: st);
     }
     // a later question, a price typed meanwhile or a line removed makes this answer out of date
     if (_closed || line.priceRequest != request) return;
@@ -192,7 +192,7 @@ class LinePricing {
   /// Says under [line]'s price that it could not be read, when what is asked for first (the units and the rate of the
   /// item picked) failed with [error]: the price would otherwise stay empty without a word. A typed price needs none.
   void unread(StandaloneLineForm line, Object error, StackTrace stackTrace) {
-    TraceLogger.instance.warn('money', _unread, error: error, stackTrace: stackTrace);
+    TraceLogger.instance.warn('money', _unreadTrace, error: error, stackTrace: stackTrace);
     if (_closed || line.priced?.source == LinePriceSource.manual) return;
     line.priceRequest++;
     _markUnread(line, line.subject);

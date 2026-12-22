@@ -1,0 +1,14 @@
+{
+  "sessionEngagementServices": "Servizi di questo rapporto",
+  "sessionEngagementServicesHint": "Nessuno scelto: tutti i servizi che il professionista offre.",
+  "sessionEngagementWaitingTitle": "Sessioni in attesa di un rapporto",
+  "sessionEngagementWaitingHint": "Una sessione è tenuta nel rapporto del suo professionista in vigore quel giorno che copre il suo servizio. Ne scelga uno qui quando più d’uno va bene, o quando è terminato.",
+  "sessionEngagementWaitingNone": "Nessuna sessione attende un rapporto.",
+  "sessionEngagementWaitingEnded": "Il suo rapporto ({kind}) sarà terminato per allora",
+  "sessionEngagementWaitingChoose": "Più rapporti vanno bene",
+  "sessionEngagementWaitingNoneCovers": "Nessun rapporto copre questo servizio quel giorno: modifichi i rapporti del professionista",
+  "sessionEngagementChoice": "Tenuta come",
+  "sessionEngagementChosen": "Rapporto salvato",
+  "refusalSessionEngagementNotInForce": "Questo rapporto è terminato o non è di questo professionista",
+  "refusalSessionEngagementFrozen": "Una sessione completata mantiene il rapporto in cui è stata tenuta"
+}

@@ -60,7 +60,7 @@ revoke execute on function public.order_line_price(uuid, uuid, uuid, uuid, text,
 -- for whoever writes those documents, with the order's discount [p_discount_percent] (null: none, and on a quote).
 -- [p_quantity] is part of the question and changes no price: the business configures none by quantity.
 drop function if exists public.order_line_price_v1(uuid, uuid, uuid, uuid, text, numeric, date, text);
--- restates 1262
+-- restates 1266
 create or replace function public.order_line_price_v1(p_workspace_id uuid, p_member_id uuid, p_item_id uuid,
   p_variant_id uuid, p_unit text, p_quantity numeric, p_on_date date, p_currency text,
   p_discount_percent numeric default null)
@@ -117,7 +117,7 @@ revoke execute on function public.customer_order_discount_check(uuid, uuid, json
 -- order, in the order [p_returns] it takes back from. Null when there is none, when the line's item, variant, unit,
 -- price, source or, when it states one, percentage is no longer that line's, or when it was accepted in another currency
 -- than [p_currency] (null: the business's).
--- restates 1262
+-- restates 1266
 create or replace function public.document_line_agreed(p_workspace_id uuid, p_line jsonb, p_source text, p_returns text,
   p_order uuid, p_currency text)
 returns jsonb language sql stable security definer set search_path = public as $fn$
@@ -157,7 +157,7 @@ drop function if exists public.document_lines_priced(uuid, uuid, jsonb, jsonb, j
 -- [p_discount] is the discount on the order (null: none, and always none on a quote) and [p_discount_was] the one the
 -- draft had before this save. While they are the same, accepted prices are kept as ever; when they differ, the seller
 -- asked for other prices, so every line but a typed one is priced again, always from its list price.
--- restates 1262
+-- restates 1266
 create or replace function public.document_lines_priced(p_workspace_id uuid, p_member_id uuid, p_sent jsonb, p_lines jsonb,
   p_stored jsonb, p_on date, p_currency text, p_returns text, p_order uuid,
   p_discount numeric default null, p_discount_was numeric default null)
@@ -234,7 +234,7 @@ drop function if exists public.document_prices_current(uuid, uuid, jsonb, date, 
 -- when nothing is configured any more. Typed prices and those the customer accepted, the confirmed ones of the order
 -- [p_order] among them, are not judged; the others are priced with the order's discount [p_discount] (null: none). Nor
 -- is a document in another currency than the business's, which its own rule refuses.
--- restates 1262
+-- restates 1266
 create or replace function public.document_prices_current(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_on date,
   p_currency text, p_returns text, p_order uuid, p_discount numeric default null)
 returns void language plpgsql stable security definer set search_path = public as $fn$
@@ -280,7 +280,7 @@ revoke execute on function public.document_prices_current(uuid, uuid, jsonb, dat
 -- Where the price of each line of [p_lines] comes from, by the line's identity: {source, list_unit_price,
 -- discount_percent, agreed_from, negotiated_unit_price}, the last on a line under the order's discount only. A line saved
 -- before the sources were kept has a typed price when it names an item, else none.
--- restates 1262
+-- restates 1266
 create or replace function public.document_line_prices(p_lines jsonb)
 returns jsonb language sql immutable set search_path = public as $fn$
   select coalesce(jsonb_object_agg(e ->> 'line_id', jsonb_strip_nulls(jsonb_build_object(

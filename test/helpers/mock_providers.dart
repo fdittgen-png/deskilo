@@ -171,6 +171,7 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_engagement_choice.dart' show SessionEngagementPort;
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
@@ -311,12 +312,16 @@ List<Override> standardTestOverrides({
   CustomerContactRepository? customerContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
+  // the sessions waiting for their engagement; none unless a test gives some
+  SessionEngagementPort? sessionEngagements,
   SessionTimetableRepository? sessionTimetable,
   // #3633 -- the passes and memberships; none unless a test gives some
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
   SessionBookingPort? sessionBooking,
   SessionRosterPort? sessionRoster,
+  // the requests to join a class: the Demo's over the book above, decided by nobody unless a test gives its own
+  SessionJoinRequestPort? sessionJoinRequests,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -462,12 +467,29 @@ List<Override> standardTestOverrides({
         _ => InMemoryPractitionerEngagements(),
       },
     ),
+    // the sessions waiting for their engagement: none unless a test gives some, over the same engagements
+    sessionEngagementPortProvider.overrideWith(
+      (ref) => sessionEngagements ??
+          InMemorySessionEngagements(engagements: ref.watch(practitionerEngagementReaderProvider), now: DateTime.now),
+    ),
     // #3631 -- the timetable, in memory: none until a test gives some.
     sessionTimetableRepositoryProvider.overrideWith(
       (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    // no test reaches the server's requests by accident
+    sessionJoinRequestPortProvider.overrideWith(
+      (ref) => sessionJoinRequests ?? DemoSessionJoinRequests(
+        switch (ref.watch(sessionBookingPortProvider)) {
+          final DemoSessionBooking book => book,
+          _ => DemoSessionBooking(() => kTestNow),
+        },
+        me: () => ref.read(myMemberProvider).value?.id ?? '',
+        decides: () => false,
+        now: () => kTestNow,
+      ),
+    ),
     // #3635 — no test reaches the server's roster by accident
     sessionRosterPortProvider.overrideWith(
       (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),

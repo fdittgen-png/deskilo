@@ -16,6 +16,7 @@ import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_booking_refusal.dart';
+import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 
@@ -93,6 +94,9 @@ String? _requestWords(AppLocalizations l10n, SessionBookingRefusal reason, Strin
   SessionBookingRefusal.ownRequest => l10n.refusalSessionRequestOwn,
   SessionBookingRefusal.requestDecided => l10n.refusalSessionRequestDecided,
   SessionBookingRefusal.requestFull => l10n.refusalSessionRequestFull,
+  SessionBookingRefusal.reasonTooLong => l10n.refusalSessionRequestReasonLong(
+    _detailNumber(details, 'max') ?? declineReasonMax,
+  ),
   _ => null,
 };
 
@@ -192,6 +196,8 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _engagementOverlap => l10n.refusalSessionEngagementOverlap,
   _engagementLink => l10n.refusalSessionEngagementLink,
   _engagementDates => l10n.refusalSessionEngagementDates,
+  _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
+  _engagementFrozen => l10n.refusalSessionEngagementFrozen,
   _ => l10n.refusalSessionRule,
 };
 
@@ -239,3 +245,6 @@ const _supplierElsewhere = 'supplier_elsewhere';
 const _engagementOverlap = 'engagement_overlap';
 const _engagementLink = 'engagement_link';
 const _engagementDates = 'engagement_dates';
+// and a session's engagement: one ended by its day or of another practitioner, or a completed session's changed
+const _engagementNotInForce = 'engagement_not_in_force';
+const _engagementFrozen = 'engagement_frozen';

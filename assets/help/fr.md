@@ -4704,9 +4704,13 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 #### Engagements
 
-Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne.
+Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne. Sous **Prestations de cet engagement**, un engagement peut nommer les prestations que la personne assure à ce titre — salariée pour les cours, indépendante pour les leçons particulières ; aucune choisie les couvre toutes. Pour les changer, terminez l'engagement et ajoutez-en un autre ce jour-là.
 
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
+
+#### Séances en attente d’un engagement
+
+Sous les intervenants, les séances à venir dont l'engagement est à choisir. Une séance est donnée sous l'engagement de son intervenant en vigueur ce jour-là qui couvre sa prestation, et le prend d'elle-même quand il n'y en a qu'un ; **Non indiqué** ne compte que si aucun engagement indiqué ne la couvre. Une séance attend quand **Plusieurs engagements conviennent** — choisissez-en un sous **Donnée comme** —, quand son engagement a pris fin d'ici là (terminer un engagement liste ses séances à venir), ou quand **Aucun engagement ne couvre cette prestation ce jour-là** : modifiez alors les engagements de l'intervenant. Un choix fait par-dessus celui de quelqu'un d'autre est refusé et la liste est relue. Une séance terminée garde l'engagement sous lequel elle a été donnée, même s'il prend fin plus tard. Le vendeur d'une séance est toujours l'entreprise ; rien ici ne facture ni ne paie personne.
 
 ### Emploi du temps
 
@@ -4784,6 +4788,29 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
 - Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
+
+### Demander à participer à un cours
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Certains cours se rejoignent sur demande : vous demandez, et le studio accepte ou refuse.
+
+**Étapes**
+
+1. Ouvrez **Cours**. Un cours sur demande affiche **Sur demande** sous ses places, et son bouton est **Demander à participer**.
+2. Touchez **Demander à participer**, écrivez un **Message (facultatif)** pour la personne qui décide, puis touchez **Envoyer la demande**.
+3. Le cours affiche alors **En attente du studio**. Pour reprendre la demande, touchez **Retirer** et confirmez par **Retirer** ; **La garder** ne change rien.
+
+**Bon à savoir**
+
+- Une demande en attente ne réserve aucune place. Acceptée, votre place est réservée, les règles du cours et ce qui la paie étant vérifiés à nouveau, et vous en êtes informé. Si le cours est complet à ce moment-là, l’acceptation est refusée et la demande continue d’attendre, ou vous passez en liste d’attente, selon le réglage de l’entreprise (**Cours : accepter une demande quand c’est complet**).
+- Les demandes se clôturent 24 heures avant le début, sauf réglage contraire (**Cours : clôture des demandes avant le début**) ; une demande encore en attente expire alors.
+- Le message contient au plus 280 caractères, sauf réglage contraire (**Cours : longueur du message d’une demande**) ; à 0, aucun message n’est proposé.
+- Une demande non acceptée l’indique sur le cours, avec le motif s’il a été donné ; vous pouvez demander à nouveau.
+- Un cycle se demande une fois, pour toutes ses séances.
+- Si la réponse n’arrive pas, envoyez à nouveau : la demande n’est jamais envoyée deux fois.
+
+**Voir aussi:** [Cours](help:user.sessions.booking)
 
 ### Mes cartes et abonnements
 
@@ -4902,6 +4929,30 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
+
+### Demandes de participation
+
+**Public:** Administrateur·rice · Propriétaire
+
+Acceptez ou refusez les demandes de participation à un cours qui attendent une décision, et réglez comment on participe à une séance.
+
+**Étapes**
+
+1. Ouvrez **Liste d'appel**. Tant que des demandes attendent, **Demandes de participation** s’affiche au-dessus du jour : chacune nomme la personne, le cours et son heure, son message et quand elle expire. Les demandes d’une séance s’affichent aussi au-dessus de ses personnes.
+2. Touchez **Accepter** : la personne est inscrite.
+3. Ou touchez **Refuser**, écrivez un **Motif (facultatif)** que la personne lira, et touchez **Refuser la demande**.
+4. Pour régler comment on participe à une séance, ouvrez ses personnes et choisissez **Manière de participer à cette séance** : **Comme le prévoit sa prestation**, **Réserver une place** ou **Sur demande**. Le choix est enregistré aussitôt.
+
+**Bon à savoir**
+
+- Décide quiconque réserve pour tout le monde. L’intervenant de la séance décide aussi pour ses propres séances quand **Cours : qui décide d’une demande** vaut **L’équipe, et l’intervenant pour ses séances**. Personne ne décide de sa propre demande.
+- Accepter réserve la place, les règles du cours et ce qui la paie étant vérifiés à nouveau. Un cours complet refuse l’acceptation et la demande continue d’attendre, sauf si **Cours : accepter une demande quand c’est complet** met la personne en liste d’attente.
+- Un motif contient au plus 500 caractères ; un motif plus long est signalé sous le champ.
+- Quand deux personnes acceptent en même temps pour la dernière place, une acceptation passe et l’autre apprend que le cours est complet.
+- Une demande sans réponse expire à la clôture des demandes avant le début. La personne est informée de chaque décision.
+- La manière de participer d’une prestation se règle sur la prestation (**Manière de participer**), celle de l’entreprise dans **Cours : manière de participer**. Seul qui gère les prestations règle celle d’une séance.
+
+**Voir aussi:** [Liste d'appel](help:user.sessions.roster)
 
 ### Réserver pour un client
 
@@ -7362,6 +7413,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**.
+- **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
 **Voir aussi:** [Partager les relances](help:user.invoicing.reminders) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
 
@@ -8073,7 +8125,7 @@ Vous voulez que votre assistant travaille avec vos propres réservations et votr
 - La connexion demande la fonctionnalité **Interface MCP** dans l'espace. Si elle est désactivée, l'écran vous renvoie vers Assistants.
 - Ça ne marche pas ? **Tester la connexion** dit ce qu'elle attend encore.
 - **Déconnecter** retire l'assistant de tous les espaces de cette base de données. Ce qu'il a déjà lu n'est pas repris.
-- Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison.
+- Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison. Quand un cours se rejoint sur demande, votre assistant peut envoyer votre demande, avec un court message si vous le souhaitez, et la retirer tant qu'elle attend ; seule l'entreprise l'accepte ou la refuse, jamais un assistant.
 - Si vous pouvez lire la liste des inscrits ou enregistrer les arrivées, votre assistant peut le faire pour vous aussi : lister les cours et les rendez-vous de votre journée, voir qui est inscrit à un cours, enregistrer l'arrivée d'une personne, marquer une personne comme absente et ajouter une personne sans réservation. Si vous prenez des rendez-vous pour des clients, il peut trouver l'un de vos clients par son nom et lui prendre un rendez-vous. Il demande les mêmes droits que l'app et donne les mêmes raisons quand il refuse. Un nouveau client n'est créé qu'après votre confirmation dans l'app.
 
 **Voir aussi:** [Les autorisations](help:user.advanced.assistants-approve)

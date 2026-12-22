@@ -298,12 +298,16 @@ abstract final class HelpAnchor {
   static const businessesSummary = 'user.businesses.summary'; // #4621
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
   static const sessionPractitionerEngagements = 'user.sessions.practitioners.engagements'; // #4352
+  static const sessionEngagementsWaiting = 'user.sessions.practitioners.waiting';
   static const sessionProducts = 'user.sessions.products'; // #3633
   static const sessionHoldings = 'user.sessions.held'; // #3633
   static const sessionNotices = 'user.sessions.notices'; // #3639
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
   static const clientRecords = 'user.members.client-records'; // #4182
   static const sessionRoster = 'user.sessions.roster'; // #3635
+  /// A class joined on request: asking to join it, and the staff's accepting or declining.
+  static const sessionRequests = 'user.sessions.requests';
+  static const sessionRequestsDecide = 'user.sessions.requests.decide';
   static const sessionBookForClient = 'user.sessions.book-for-client'; // #4356
   /// The studio's customers table.
   static const sessionCustomers = 'user.sessions.customers';

@@ -796,6 +796,18 @@
   "last_with_me": {
    "class": "operational",
    "purpose": "when the person last had a client in a session (#5256)"
+  },
+  "join_request_id": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
+  },
+  "lapses_at": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
+  },
+  "hours": {
+   "class": "operational",
+   "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
   }
  },
  "operations": [
@@ -4310,7 +4322,7 @@
    "dispatch": true,
    "handler": true,
    "title": "Book a session",
-   "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason.",
+   "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason. A class that is joined on request is not booked directly: it is refused with the reason request_needed, and deskilo_request_to_join_session asks for the place instead.",
    "rpc": null,
    "authority": {
     "kind": "self"
@@ -5174,6 +5186,133 @@
     "de": "Einen neuen Kunden anlegen, nach Ihrer Best\u00e4tigung",
     "es": "Crear un cliente nuevo, tras su confirmaci\u00f3n",
     "it": "Creare un nuovo cliente, dopo la sua conferma"
+   },
+   "destructive": false
+  },
+  {
+   "id": "request_to_join_session",
+   "dispatch": true,
+   "handler": true,
+   "title": "Send a request to join a class",
+   "description": "Sends the person's request to join one class that is joined on request, by its session_id from deskilo_list_sessions, with an optional short message to the business. A request holds no place: state requested means the business has not answered yet, and only the business accepts or declines, never an assistant. It lapses at lapses_at when nobody answered. The same rules as in the app apply: a class booked directly (request_direct), requests already closed (requests_closed, with the hours before the start they close), a request already waiting, a place already held or a message too long is refused, with the reason.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionRequests"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "session_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The class to ask for: a session_id from deskilo_list_sessions.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000c1"
+     ]
+    },
+    "message": {
+     "type": "text",
+     "maxLength": 2000,
+     "description": "What the person wants to tell the business, in their own words. Omit when they gave no message. The business may allow a shorter text: message_too_long is the refusal."
+    }
+   },
+   "output": [
+    "join_request_id",
+    "state",
+    "lapses_at",
+    "replayed",
+    "hours"
+   ],
+   "label": {
+    "key": "mcpOpRequestToJoinSession",
+    "en": "Send your request to join a class",
+    "fr": "Envoyer votre demande pour participer \u00e0 un cours",
+    "de": "Ihre Anfrage f\u00fcr die Teilnahme an einem Kurs senden",
+    "es": "Enviar su solicitud para participar en una clase",
+    "it": "Inviare la sua richiesta di partecipare a un corso"
+   },
+   "destructive": false
+  },
+  {
+   "id": "withdraw_join_request",
+   "dispatch": true,
+   "handler": true,
+   "title": "Withdraw a request to join a class",
+   "description": "Withdraws the person's own request to join one class while it still waits, by the session_id of the class, whether the request was sent from the app or by an assistant. A request the business already answered, or one already withdrawn or lapsed, is refused with the reason request_decided; a class the person sent no request for is refused with the reason unknown. A request for a whole course is withdrawn in the app.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionRequests"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "session_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The class whose request to withdraw: a session_id from deskilo_list_sessions.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000c1"
+     ]
+    }
+   },
+   "output": [
+    "join_request_id",
+    "state",
+    "replayed"
+   ],
+   "label": {
+    "key": "mcpOpWithdrawJoinRequest",
+    "en": "Withdraw your request to join a class",
+    "fr": "Retirer votre demande de participation \u00e0 un cours",
+    "de": "Ihre Anfrage f\u00fcr die Teilnahme an einem Kurs zur\u00fcckziehen",
+    "es": "Retirar su solicitud para participar en una clase",
+    "it": "Ritirare la sua richiesta di partecipare a un corso"
    },
    "destructive": false
   }

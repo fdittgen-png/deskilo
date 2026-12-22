@@ -18,6 +18,7 @@ import '../report_strings_l10n.dart';
 import 'bill_view_cards.dart';
 import 'einvoice_receipt_line.dart';
 import 'invoice_line_measure.dart';
+import 'invoice_tax_rule_lines.dart';
 import 'sent_einvoice_download.dart';
 
 /// The parts of the invoice sheet below the header: what the document
@@ -78,7 +79,8 @@ class InvoiceDetailSections {
     );
   }
 
-  /// The positions as the PDF prints them, the tax inside them, the balance.
+  /// The positions as the PDF prints them, the tax inside them, the balance,
+  /// and the tax rules the document was issued under.
   List<Widget> amounts(BuildContext context, {required bool association}) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
@@ -184,6 +186,7 @@ class InvoiceDetailSections {
       ),
       if (balance case final balance?)
         ...invoiceBalanceLines(l10n, balance, currency.formatMinor),
+      ...invoiceTaxRuleLines(context, invoice),
     ];
   }
 

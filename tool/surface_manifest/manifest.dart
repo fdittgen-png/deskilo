@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The surface manifest: every place a page opens a surface (a task, a sheet, a dialog, a menu, a picker, a kit field
-// that opens one), each mapped to the route or the surface that reaches it, the access that route asks, the features
+// that opens one) or builds a row of tabs, each mapped to the route or the surface that reaches it, the access that route asks, the features
 // named on the way, the record a walk has to seed, a locale and a stable test key. The parent of a launch site is found
 // by walking up the index from the declaration the call is written in to the nearest route builder, shell or surface
 // that names it. Where that walk ends without one, the row says "unresolved" with the reason: the walks of the flows
@@ -61,6 +61,7 @@ class SurfaceRow {
     'getDirectoryPath' ||
     'filePickerProvider' => 'file picker',
     'openModal' => 'modal gate',
+    'AppTabBar' => 'tabs',
     final l when site.trigger == 'inline' => 'kit widget ($l)',
     final l => 'kit opener ($l)',
   };
@@ -149,7 +150,12 @@ List<SurfaceRow> resolveRows(SurfaceIndex index) {
       (users[d] ??= {}).add(owner);
     }
   }
-  final kit = {...surfaceLaunchers, ...extraLaunchers, ...index.kitLaunchers};
+  final kit = {
+    ...surfaceLaunchers,
+    ...extraLaunchers,
+    ...tabBars,
+    ...index.kitLaunchers,
+  };
   for (final r in rows) {
     final top = r.site.topMember;
     // The kit's launchers open their surface inside their own body: that call is the kit, and every place that
@@ -404,21 +410,12 @@ RouteFacts routeFacts(
 /// The manifest as written: one route and one row per line, so a change reads as the lines it changes.
 String encodeManifest(List<SurfaceRow> rows, Map<String, RouteFacts> routes) {
   final sorted = [...rows]..sort((a, b) => a.key.compareTo(b.key));
-  final excluded = rows.where((r) => r.excluded != null).length;
-  final unresolved = rows.where((r) => r.unresolved != null).length;
-  final counts = {
-    'rows': rows.length,
-    'resolved': rows.length - excluded - unresolved,
-    'unresolved': unresolved,
-    'excluded': excluded,
-  };
   final routeLines = [
     for (final MapEntry(:key, value: f) in routes.entries)
       '    ${jsonEncode(key)}: ${jsonEncode({'class': f.routeClass, 'role': f.role, 'permissions': f.permissions, 'features': f.features, 'seed': f.seed})}',
   ];
   return '{\n'
       '  "generatedBy": ${jsonEncode(manifestCommand)},\n'
-      '  "counts": ${jsonEncode(counts)},\n'
       '  "routes": {\n${routeLines.join(',\n')}\n  },\n'
       '  "surfaces": [\n${sorted.map((r) => '    ${jsonEncode(r.toJson())}').join(',\n')}\n  ]\n'
       '}\n';

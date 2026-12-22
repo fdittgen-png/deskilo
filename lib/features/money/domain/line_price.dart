@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where the unit price of a quotation or an order line comes from, as the server answers it (migration 1262): the
+// Where the unit price of a quotation or an order line comes from, as the server answers it (migration 1266): the
 // customer's negotiated price or percentage, the discount on the order, a promotion, the list price, a price typed by
 // hand, or nothing at all.
 // The server chooses the price, here only its answer is read: an amount is never worked out in the app.

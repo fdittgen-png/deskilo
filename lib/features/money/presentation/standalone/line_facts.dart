@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_durations.dart';
 
 /// One fact about a line: its words, the icon beside them and the key a test finds it by, with the [explanation] a tap
 /// shows; null for a fact that says it all.
@@ -88,9 +89,6 @@ class _ExplainedFact extends StatefulWidget {
 }
 
 class _ExplainedFactState extends State<_ExplainedFact> {
-  /// How long the explanation stays open: time to read its few sentences.
-  static const _readingTime = Duration(seconds: 10);
-
   final _bubble = GlobalKey<TooltipState>();
 
   @override
@@ -99,11 +97,11 @@ class _ExplainedFactState extends State<_ExplainedFact> {
     message: widget.explanation,
     // shown by the button below, which the keyboard and a screen reader reach too
     triggerMode: TooltipTriggerMode.manual,
-    showDuration: _readingTime,
+    showDuration: AppDurations.explanation,
     child: Semantics(
       button: true,
       child: InkWell(
-        key: ValueKey('${widget.fact.key}-why'),
+        key: ValueKey('${widget.fact.key}-explain'),
         onTap: () => _bubble.currentState?.ensureTooltipVisible(),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),

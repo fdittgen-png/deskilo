@@ -142,7 +142,7 @@ class RowMenuState extends State<RowMenu> {
       rect = box.localToGlobal(Offset.zero, ancestor: overlay) & box.size;
     }
     final chosen = await openModal<RowAction>(
-      context, kind: ModalKind.menu, shareAnswer: false,
+      context, kind: ModalKind.menu,
       () => showMenu<RowAction>(
         context: context,
         position: RelativeRect.fromRect(rect, Offset.zero & overlay.size),

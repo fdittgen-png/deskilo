@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The configured price of a quotation or an order line over the RPC of 1262. A failed read passes through untouched:
+// The configured price of a quotation or an order line over the RPC of 1266. A failed read passes through untouched:
 // the editor says it, and never takes it for a line without a configured price.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
