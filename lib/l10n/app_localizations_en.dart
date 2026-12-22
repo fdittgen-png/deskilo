@@ -37074,6 +37074,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteLineDateSetByQuote =>
+      'Set by the day the quote is wanted by: clear that day to give each line its own';
+
+  @override
   String quoteLineReading(String quantity, String price) {
     return '$quantity × $price';
   }

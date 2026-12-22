@@ -10,10 +10,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
+import 'customer_quote_header.dart';
 import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
+export 'customer_quote_header.dart';
 export 'quote_conversion.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
@@ -67,6 +69,7 @@ class QuoteRevision {
     this.amounts = const [],
     this.frozen = const [],
     this.paymentTermProfileId,
+    this.header = const QuoteHeader(),
   });
 
   factory QuoteRevision.fromJson(JsonReader r) {
@@ -100,6 +103,7 @@ class QuoteRevision {
     contentDigest: r.stringOr('content_digest'),
     superseded: r.isTrue('superseded'),
     paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
+    header: QuoteHeader.fromJson(r.raw('header')),
   );
   }
 
@@ -132,6 +136,9 @@ class QuoteRevision {
 
   /// #4712 -- the payment-term profile the revision names; null: the customer's.
   final String? paymentTermProfileId;
+
+  /// The revision's header store: the day the customer wants the goods by. Frozen with a sent revision.
+  final QuoteHeader header;
 }
 
 /// What the issuer recorded: never a customer's signature.
@@ -269,6 +276,7 @@ class QuoteDraftInput {
     this.purchaseOrder = '',
     this.notes = '',
     this.terms,
+    this.header,
   });
 
   final String subjectId;
@@ -283,6 +291,9 @@ class QuoteDraftInput {
 
   /// #4712 -- the terms the quote names; null while the business keeps no profiles (nothing is sent).
   final DocumentTerms? terms;
+
+  /// The header the save names; null: nothing is sent and the server keeps the stored one.
+  final QuoteHeader? header;
 }
 
 /// A saved or amended draft: its quote, revision and the version to edit next.

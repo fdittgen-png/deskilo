@@ -20685,6 +20685,10 @@
   "quoteIncomplete": "El presupuesto aún no está completo: {missing}.",
   "quoteIssuerRecordsNote": "Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineDateSetByQuote": "Fijado por la fecha deseada del presupuesto: bórrela para dar a cada línea la suya",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  },
   "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Crear el pedido",

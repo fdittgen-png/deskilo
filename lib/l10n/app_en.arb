@@ -48885,6 +48885,10 @@
       }
     }
   },
+  "quoteLineDateSetByQuote": "Set by the day the quote is wanted by: clear that day to give each line its own",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  },
   "quoteLineReading": "{quantity} × {price}",
   "@quoteLineReading": {
     "description": "#4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)",

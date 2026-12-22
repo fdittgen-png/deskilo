@@ -68,6 +68,8 @@ class QuoteSummaryCard extends StatelessWidget {
               l10n.quoteValidUntil(quoteDate(context, shown.validUntil)),
               style: quiet,
             ),
+            if (shown.header.requestedOn case final day?)
+              Text(l10n.orderWantedBy(quoteDate(context, day)), key: const ValueKey('quote-wanted-by'), style: quiet),
             if (shown.buyerReference.isNotEmpty)
               Text(l10n.quoteReferenceLine(shown.buyerReference), style: quiet),
             if (shown.purchaseOrder.isNotEmpty)

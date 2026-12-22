@@ -20685,6 +20685,10 @@
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineDateSetByQuote": "Fissato dalla data desiderata del preventivo: cancellala per dare a ogni riga la sua",
+  "@quoteLineDateSetByQuote": {
+    "description": "A line's date field in the quote editor while the quote's own wanted day is set: the line takes the quote's day and is locked; this says why"
+  },
   "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Creare l'ordine",

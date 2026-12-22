@@ -54,6 +54,7 @@ class DemoQuoteDecisions {
           : accepted.buyerReference,
       notes: accepted.notes,
       termsProfileId: accepted.termsProfileId,
+      wantedOn: accepted.header.requestedOn,
     );
   }
 
