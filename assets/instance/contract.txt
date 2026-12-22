@@ -4548,7 +4548,7 @@ routine public.bi_definition_valid(p jsonb) -> boolean | function | invoker | im
 routine public.bi_export_evidence_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:5af9af0e68d5
 routine public.bi_export_snapshot_v1(p_workspace_id uuid, p_requests jsonb, p_report_id uuid, p_report_revision integer, p_format text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f1c95e253a37
 routine public.bi_metric_readable(p_workspace_id uuid, p_metric text) -> boolean | function | invoker | stable | exec:service_role | body:0786fa27fd61
-routine public.bi_query_batch_v1(p_workspace_id uuid, p_requests jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9279ee0287d8
+routine public.bi_query_batch_v1(p_workspace_id uuid, p_requests jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:214af842ead8
 routine public.bi_report_dimensions() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:2d05f6cb55bc
 routine public.bi_report_filters_narrow(p_higher jsonb, p_lower jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:af02e844457e
 routine public.bi_report_filters_valid(p jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:35b1153b461a
@@ -5248,7 +5248,7 @@ routine public.invoice_still_due_cents(p_invoice_id uuid) -> bigint | function |
 routine public.invoice_tax_rules(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:93b6f8853eba
 routine public.invoice_transmission_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:16088981585a
 routine public.invoice_transmissions_sync_phase() -> trigger | function | invoker | volatile | exec:service_role | body:3f7ae01ba028
-routine public.invoices_immutable() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:4b6279a96d18
+routine public.invoices_immutable() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:c7f20bcd9e57
 routine public.invoices_reimbursement_guard() -> trigger | function | definer | volatile | exec:service_role | body:6e42a593d2a1
 routine public.is_admin_of(ws uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:734d9b921484
 routine public.is_conversation_admin(p_conversation_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:ca4e816a5c19
@@ -6046,7 +6046,7 @@ routine public.reminder_email_target_v1(p_workspace_id uuid, p_invoice_id uuid) 
 routine public.reminder_email_targets_v1(p_workspace_id uuid, p_invoice_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8d24dc83294e
 routine public.reminder_queue_push(p_intent_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:service_role | body:1423564acaf2
 routine public.remove_account_group_member(p_group uuid, p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:54961220ca5d
-routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:fcf4a27fca49
+routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:06dbf45f67d2
 routine public.remove_conversation_participant(p_conversation_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:695b1773b84f
 routine public.remove_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:06705ab617d9
 routine public.rename_administrator_role(p_workspace_id uuid, p_names jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:43ea7b4c414c

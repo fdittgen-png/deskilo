@@ -7,10 +7,49 @@ CREATE OR REPLACE FUNCTION public.bi_query_batch_v1(p_workspace_id uuid, p_reque
  SET search_path TO 'public'
 AS $function$
 declare
+  -- The function behind every metric that comes as part of a function's whole answer over whole months. Such a
+  -- request names the function too: an app that does not name it cannot read the answer, and is told the metric is
+  -- unsupported, as before.
+  c_windowed constant jsonb := '{
+    "purchases.ap_outstanding": "kpi_purchases_summary",
+    "purchases.member_reimbursements_due": "kpi_purchases_summary",
+    "purchases.pending_reviews": "kpi_purchases_summary",
+    "cash.recorded_outflows": "kpi_purchases_summary",
+    "purchases.operating_costs": "kpi_costs_summary",
+    "assets.acquisitions": "kpi_costs_summary",
+    "finance.recorded_contribution": "kpi_costs_summary",
+    "assets.book_depreciation": "kpi_costs_summary",
+    "finance.contribution_after_depreciation": "kpi_costs_summary",
+    "purchases.unbilled_commitments": "kpi_costs_summary",
+    "purchases.forecast_outflows": "kpi_costs_summary",
+    "finance.cost_allocation": "kpi_cost_allocation",
+    "people.active_memberships_current": "kpi_memberships_current",
+    "sales.overdue_receivables": "kpi_overdue_receivables",
+    "operations.pending_actions_current": "kpi_pending_actions_current",
+    "customers.payment_behaviour": "kpi_customer_quality",
+    "customers.dunning_load": "kpi_customer_quality",
+    "customers.credit_and_writeoff": "kpi_customer_quality",
+    "customers.concentration": "kpi_customer_quality",
+    "vendors.spend": "kpi_vendor_quality",
+    "vendors.category_spend": "kpi_vendor_quality",
+    "vendors.payment_punctuality": "kpi_vendor_quality",
+    "vendors.billing_lag": "kpi_vendor_quality",
+    "vendors.delivery": "kpi_vendor_quality",
+    "sales.revenue_by_kind": "kpi_sales_quality",
+    "sales.revenue_by_service": "kpi_sales_quality",
+    "sales.room_margin": "kpi_sales_quality",
+    "items.unit_prices": "kpi_item_margins",
+    "items.product_margin": "kpi_item_margins",
+    "items.vendor_margin": "kpi_item_margins",
+    "cash.bank_inflows": "kpi_bank_movements",
+    "cash.bank_outflows": "kpi_bank_movements",
+    "cash.bank_unallocated": "kpi_bank_movements"
+  }';
   r jsonb;
   v_out jsonb := '[]'::jsonb;
   v_res jsonb;
   v_metric text;
+  v_function text;
   v_def jsonb;
   v_meta jsonb;
   v_started timestamptz := clock_timestamp();
@@ -30,6 +69,7 @@ begin
     select distinct e ->> 'metric_id'
       from jsonb_array_elements(p_requests) e
      where e ->> 'metric_id' in ('capacity.seat_utilisation', 'finance.invoiced', 'finance.collected')
+        or c_windowed ->> (e ->> 'metric_id') = e ->> 'function'
   loop
     if public.mcp_is_delegated() or not public.kpi_readable(p_workspace_id, v_metric) then
       raise exception 'not allowed to read the % figures of this workspace', v_metric
@@ -41,8 +81,10 @@ begin
   for r in select * from jsonb_array_elements(p_requests) loop
     v_metric := r ->> 'metric_id';
     -- Only the metrics this batch answers; their descriptor is the registry's.
-    v_def := case when v_metric in ('capacity.seat_utilisation', 'finance.invoiced', 'finance.collected')
-                  then public.kpi_registry() -> v_metric end;
+    v_function := case when v_metric = 'capacity.seat_utilisation' then 'kpi_seat_capacity'
+                       when v_metric in ('finance.invoiced', 'finance.collected') then 'kpi_finance_summary'
+                       when c_windowed ->> v_metric = r ->> 'function' then r ->> 'function' end;
+    v_def := case when v_function is not null then public.kpi_registry() -> v_metric end;
     v_meta := jsonb_build_object('request_key', r ->> 'request_key', 'metric_id', v_metric)
       || case when v_def is null then '{}'::jsonb
               else jsonb_build_object('metric_version', v_def -> 'version', 'unit', v_def -> 'unit',
@@ -61,13 +103,37 @@ begin
       if r ? 'metric_version' and r -> 'metric_version' <> v_def -> 'version' then
         raise exception 'this metric is at another version here' using errcode = '0A000';
       end if;
-      if v_metric = 'capacity.seat_utilisation' then
-        v_res := public.kpi_seat_capacity(
-          p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz,
-          nullif(r ->> 'level_id', '')::uuid);
-      else
-        v_res := public.kpi_finance_summary(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
-      end if;
+      -- Each function checks its own rights again, on its own metrics: the batch never answers more than it does.
+      case v_function
+        when 'kpi_seat_capacity' then
+          v_res := public.kpi_seat_capacity(
+            p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz,
+            nullif(r ->> 'level_id', '')::uuid);
+        when 'kpi_finance_summary' then
+          v_res := public.kpi_finance_summary(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_purchases_summary' then
+          v_res := public.kpi_purchases_summary(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_costs_summary' then
+          v_res := public.kpi_costs_summary(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_cost_allocation' then
+          v_res := public.kpi_cost_allocation(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_memberships_current' then
+          v_res := public.kpi_memberships_current(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_overdue_receivables' then
+          v_res := public.kpi_overdue_receivables(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_pending_actions_current' then
+          v_res := public.kpi_pending_actions_current(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_customer_quality' then
+          v_res := public.kpi_customer_quality(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_vendor_quality' then
+          v_res := public.kpi_vendor_quality(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_sales_quality' then
+          v_res := public.kpi_sales_quality(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_item_margins' then
+          v_res := public.kpi_item_margins(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_bank_movements' then
+          v_res := public.kpi_bank_movements(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+      end case;
       v_out := v_out || jsonb_build_array(v_meta || jsonb_build_object('ok', true, 'result', v_res));
     exception when others then
       -- The reader's own refusal refuses the batch: no quiet gaps.

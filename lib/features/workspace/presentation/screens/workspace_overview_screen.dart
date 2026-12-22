@@ -50,6 +50,7 @@ import '../../providers/overview_new_actions.dart';
 import '../../providers/overview_today_cards.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/attention_lines.dart';
+import '../widgets/bi_comparison_label.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
 import '../widgets/overview_layout_editor.dart';
@@ -372,7 +373,8 @@ const _pendingActions = 'operations.pending_actions_current';
 
 /// How many requests and join requests wait in the whole space, from the
 /// registered figure: the list above it is only what waits on this person.
-/// Said only when the figure is known; nothing is guessed.
+/// Said only when something waits: "nothing" above the person's own list would
+/// read as if the list were empty.
 class _SpacePending extends ConsumerWidget {
   const _SpacePending({required this.workspaceId});
 
@@ -391,7 +393,7 @@ class _SpacePending extends ConsumerWidget {
     final count = total == null || total.unknown
         ? null
         : total.value(KpiAggregation.lastAtCutoff);
-    if (count == null) return const SizedBox.shrink();
+    if (count == null || count <= 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Text(
@@ -457,8 +459,8 @@ class _IndicatorTile extends ConsumerWidget {
 }
 
 /// #4935 -- how this month compares with the one before, read from the module's own series (the analytics page's, so
-/// one read serves both) and judged as its page judges it (biBasis): the arrow and the words, "≈" while the month
-/// runs; none for a month without a figure or a previous month unfinished or missing (a gap is never a zero). The
+/// one read serves both) and judged as its page judges it (biBasis): the arrow and the words, an estimate while the
+/// month runs; none for a month without a figure or a previous month unfinished or missing (a gap is never a zero). The
 /// finished periods draw the tile's line; a module that compares nothing has neither.
 extension on _IndicatorTile {
   ({KpiTrendDirection? direction, String? words, List<num?> points})? _trend(
@@ -476,6 +478,7 @@ extension on _IndicatorTile {
       to: interval.to,
       now: ref.read(clockProvider).now(),
       aggregation: module.aggregation,
+      dateBasis: kpiDefinitionOf(module.id)!.dateBasis,
     );
     if (compared == null) return (direction: null, words: null, points: points);
     final l10n = context.l10n;
@@ -491,7 +494,7 @@ extension on _IndicatorTile {
       BiDirection.down => KpiTrendDirection.down,
       BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
     };
-    final said = l10n.biChangeVsPrevious('${compared.provisional ? '≈ ' : ''}$words');
+    final said = biComparisonLabel(words, l10n, provisional: compared.provisional);
     return (direction: direction, words: said, points: points);
   }
 }

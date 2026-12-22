@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The scope a queue run of the quality workflow needs: `full`, or the comma
-// list of shard ids (and `database`) the change between two commits touches.
+// list of shard ids (and `database`, `topology`) the change between two
+// commits touches.
 //
 //   dart tool/quality_scope.dart --base <sha> --head <sha> [--root <dir>]
 //
@@ -21,13 +22,14 @@
 // never resolved.
 //
 // The mapping is tool/quality_rows/scope_map.dart; the scope's spelling and
-// the shards that always run are tool/quality_rows/scope.dart; whether the
-// database joins is the change classifier's verdict (tool/ci_classify) for
-// these paths, read as a pull request.
+// the shards that always run are tool/quality_rows/scope.dart; whether the SQL
+// jobs and the topology join is the change classifier's verdict on each
+// (tool/ci_classify) for these paths, read as a pull request.
 import 'dart:io';
 
 import 'ci_classify/classify.dart';
 import 'ci_classify/closure.dart';
+import 'quality_rows/scope.dart';
 import 'quality_rows/scope_map.dart';
 
 void main(List<String> args) => exitCode = run(args);
@@ -80,21 +82,29 @@ int run(List<String> args, {String defaultRoot = '.'}) {
       paths: changed,
       baseKnown: true,
       event: 'pull_request',
-      closure: () => databaseClosure(root),
+      closure: (jobs) => databaseClosure(root, jobs: jobs),
     ),
   );
-  final database = verdicts.firstWhere((v) => v.discipline == 'database');
+  final server = [
+    for (final v in verdicts)
+      if (serverScopeIds.contains(v.discipline)) v,
+  ];
   final result = scopeFor(
     changed,
     RepoIndex.fromSources(sources),
-    databaseRequired: database.required,
+    serverJobs: {
+      for (final v in server)
+        if (v.required) v.discipline,
+    },
   );
   for (final r in result.reasons) {
     stderr.writeln('quality scope: $r');
   }
-  stderr.writeln(
-    'quality scope: database ${database.required ? 'required' : 'not required'} (${database.reason})',
-  );
+  for (final v in server) {
+    stderr.writeln(
+      'quality scope: ${v.discipline} ${v.required ? 'required' : 'not required'} (${v.reason})',
+    );
+  }
   stdout.writeln(result.scope.text);
   return 0;
 }

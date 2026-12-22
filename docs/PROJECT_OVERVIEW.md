@@ -1018,7 +1018,7 @@ This does supersede an earlier project note that `0071`/`0072` were unapplied: t
 
 For three weeks the docs claimed direct pushes to `master` were blocked while the API reported no protection and no rulesets — the rules were honoured by convention alone.
 
-Resolved the durable way, not just the one-click way: the required-check set lives as **data** in `scripts/branch_protection.sh` (verify / apply / show), `apply` was run with the owner's authorization, and `verify` confirms the live configuration matches the committed target. `master` now requires the `analyze · l10n gate · test · coverage` context, blocks force-pushes and deletions, and demands linear history. Strict mode is deliberately off (no merge queue → quadratic CI; serialise merges instead) and `enforce_admins` is off (the solo maintainer keeps an admin escape hatch). An advisory CI step reports drift.
+Resolved the durable way, not just the one-click way: the rules for `master` live as **data** in `docs/ci/master-ruleset.json`: a pull request, three required checks, no force push, no deletion. `scripts/branch_protection.sh verify` compares them with what GitHub enforces, and the daily instance doctor ends red on any difference. Applying them is the owner's command (`apply-ruleset`). Strict mode is deliberately off (no merge queue → quadratic CI; serialise merges instead) and the administrator may bypass the rules (the solo maintainer keeps an escape hatch).
 
 ### C. Two date-dependent tests fail from 2026-08-01 — **FIXED (clock seam)** ✅
 

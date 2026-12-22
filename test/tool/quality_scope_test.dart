@@ -34,12 +34,12 @@ final _index = RepoIndex.fromSources({
   'test/features/workspace/goldens_test.dart': '',
 });
 
-/// Every test shard and no database: what a change that can reach every test
-/// runs when the classifier does not ask for the database.
+/// Every test shard and no database job: what a change that can reach every test
+/// runs when the classifier asks for neither of them.
 final _everyShard = scopeShardIds.join(',');
 
-String _scope(List<String> paths, {bool database = false}) =>
-    scopeFor(paths, _index, databaseRequired: database).scope.text;
+String _scope(List<String> paths, {Set<String> server = const {}}) =>
+    scopeFor(paths, _index, serverJobs: server).scope.text;
 
 void main() {
   group('QualityScope.parse', () {
@@ -49,17 +49,26 @@ void main() {
       expect(QualityScope.parse(' full ').isFull, isTrue);
       expect(QualityScope.parse('money,full').isFull, isTrue);
       expect(
-        QualityScope.parse([...scopeShardIds, databaseScope].join(',')).isFull,
+        QualityScope.parse([...scopeShardIds, ...serverScopeIds].join(','))
+            .isFull,
         isTrue,
       );
+      for (final missing in serverScopeIds) {
+        final rest = [
+          for (final id in [...scopeShardIds, ...serverScopeIds])
+            if (id != missing) id,
+        ];
+        expect(QualityScope.parse(rest.join(',')).isFull, isFalse);
+      }
     });
 
     test('a list always includes the gate shard and spells canonically', () {
-      final s = QualityScope.parse(' rest , money,database');
-      expect(s.text, 'gate,money,rest,database');
+      final s = QualityScope.parse('topology, rest , money,database');
+      expect(s.text, 'gate,money,rest,database,topology');
       expect(s.includes('gate'), isTrue);
       expect(s.includes('core'), isFalse);
       expect(s.includes(databaseScope), isTrue);
+      expect(QualityScope.parse('rest,topology').text, 'gate,rest,topology');
     });
 
     test('an unknown id is refused, never silently skipped', () {
@@ -172,15 +181,19 @@ void main() {
       }
     });
 
-    test('the database joins when the classifier requires it', () {
+    test('each group of database jobs joins when the classifier requires '
+        'it', () {
+      const narrow = ['test/features/money/a_test.dart'];
+      expect(_scope(narrow, server: {databaseScope}), 'gate,money,database');
+      expect(_scope(narrow, server: {topologyScope}), 'gate,money,topology');
       expect(
-        _scope(['test/features/money/a_test.dart'], database: true),
-        'gate,money,database',
+        _scope(['lib/core/x.dart'], server: {topologyScope}),
+        '$_everyShard,topology',
       );
       expect(
-        _scope(['lib/core/x.dart'], database: true),
+        _scope(['lib/core/x.dart'], server: {...serverScopeIds}),
         'full',
-        reason: 'every shard and the database is the full run',
+        reason: 'every shard and every database job is the full run',
       );
     });
   });
@@ -203,6 +216,7 @@ void main() {
   group('the classifier follows a scope only on a dispatched run', () {
     const required = [
       Verdict('database', true, 'x'),
+      Verdict('topology', true, 'x'),
       Verdict('web', true, 'y'),
     ];
     Map<String, bool> by(List<Verdict> v) => {
@@ -213,7 +227,22 @@ void main() {
       final v = by(
         applyScope(required, event: 'workflow_dispatch', scope: 'gate,money'),
       );
-      expect(v, {'database': false, 'web': true});
+      expect(v, {'database': false, 'topology': false, 'web': true});
+    });
+
+    test('a scope with one group of database jobs stands the other down', () {
+      Map<String, bool> under(String scope) =>
+          by(applyScope(required, event: 'workflow_dispatch', scope: scope));
+      expect(under('gate,topology'), {
+        'database': false,
+        'topology': true,
+        'web': true,
+      });
+      expect(under('gate,database'), {
+        'database': true,
+        'topology': false,
+        'web': true,
+      });
     });
 
     test('a full scope, a scope with the database, another event or an '
@@ -331,7 +360,7 @@ void main() {
         (f) => f.startsWith('test/features/money/a'),
         orElse: () => index.testFiles.first,
       );
-      final s = scopeFor([first], index, databaseRequired: false).scope;
+      final s = scopeFor([first], index, serverJobs: const {}).scope;
       expect(s.isFull, isFalse);
       expect(s.includes('gate'), isTrue);
     });
