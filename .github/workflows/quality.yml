@@ -95,8 +95,8 @@ jobs:
             echo "The tree \`$tree\` was proved green by that pull-request run; the suite is not repeated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # The run's scope: `full`, or the shards (and `database`) a queue run's
-  # change touches. Computed HERE, never taken from the dispatcher: only a
+  # The run's scope: `full`, or the shards (and `database`, `topology`) a queue
+  # run's change touches. Computed HERE, never taken from the dispatcher: only a
   # dispatch on train/* or check/* is scoped, against the merge base with the
   # newest int/v3-r* branch, by the calculator and map of THAT base
   # (tool/quality_scope.dart run in a worktree of the merge base, --root on
@@ -160,7 +160,7 @@ jobs:
           out=$(cd "$base" && dart tool/quality_scope.dart \
             --base "$mb" --head "$GITHUB_SHA" --root "$GITHUB_WORKSPACE" | tail -n 1) \
             || emit full "the calculator of the base failed"
-          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database'
+          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database|topology'
           if [ "$out" = "full" ] || ! grep -qxE "($ids)(,($ids))*" <<<"$out"; then
             emit full "the calculator answered '$out'"
           fi
@@ -188,6 +188,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       database: ${{ steps.verdict.outputs.database }}
+      topology: ${{ steps.verdict.outputs.topology }}
       web: ${{ steps.verdict.outputs.web }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -2171,15 +2172,16 @@ jobs:
     needs: [tested, classify]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     env:
-      # The same verdict as `quality · database`, read the same way: only an
-      # explicit `not_applicable` stands the job down.
-      DB_VERDICT: ${{ needs.classify.outputs.database }}
-      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+      # A verdict of its own: this job runs the app's repositories and
+      # providers, which most changes touch, while the SQL jobs do not. Read as
+      # theirs is: only an explicit `not_applicable` stands the job down.
+      DB_VERDICT: ${{ needs.classify.outputs.topology }}
+      DB_REQUIRED: ${{ needs.classify.outputs.topology != 'not_applicable' }}
     steps:
       - uses: actions/checkout@v4
       - name: The verdict
         run: |
-          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          echo "classify: ${{ needs.classify.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
           if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
             echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
           fi
@@ -2193,7 +2195,7 @@ jobs:
       - name: Stand down only with the verdict on record
         id: standdown
         if: env.DB_REQUIRED != 'true'
-        run: grep -E '^database\|not_applicable\|' report/classification.txt
+        run: grep -E '^topology\|not_applicable\|' report/classification.txt
       # #3473 -- the toolchains come from the cache first, and every binary is
       # checked against a pinned SHA-256 (the composites say how).
       - uses: ./.github/actions/supabase-cli
@@ -2287,7 +2289,7 @@ jobs:
           if [ "$DB_REQUIRED" != "true" ]; then
             # The classifier stood this job down: every row says so, with
             # its reason, and the report cross-checks the classification.
-            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            reason=$(sed -n 's/^topology|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
             awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-topology" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-topology.psv
             cat report/database-topology.psv
             exit 0

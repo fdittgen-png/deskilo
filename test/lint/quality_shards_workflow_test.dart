@@ -9,6 +9,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
+import '../../tool/ci_classify/closure.dart' show DatabaseJobs;
+import '../../tool/quality_rows/scope.dart';
 import '../../tool/quality_rows/scope_map.dart' show ciMachinery;
 import '../../tool/quality_rows/selection.dart';
 
@@ -44,7 +46,8 @@ const _timeouts = {
   coreShard: '40',
 };
 
-/// The jobs one database verdict stands down together.
+/// Every job with a database of its own, each stood down by the verdict of its
+/// group ([DatabaseJobs]).
 const _databaseJobs = [
   'database',
   'database_races',
@@ -386,15 +389,37 @@ void main() {
       for (final id in _databaseJobs) {
         expect(gate, contains('needs.$id.result'));
       }
-      // All stand down on the one database verdict, and only with it.
+    });
+
+    // The verdict a job asks for, the record it stands down on and the reason
+    // its rows carry must be one discipline: a job that read another's would
+    // stand down without a verdict on its own work.
+    test('each database job stands down on the verdict of its group, and only '
+        'with that verdict on record', () {
       for (final id in _databaseJobs) {
-        final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
+        final jobs = DatabaseJobs.values.singleWhere((g) => g.holds(id));
+        final other = DatabaseJobs.values.singleWhere((g) => g != jobs);
+        final job = _jobs()[id] as YamlMap;
+        final env = job['env'] as YamlMap;
+        final output = 'needs.classify.outputs.${jobs.discipline}';
+        expect(env['DB_VERDICT'], '\${{ $output }}', reason: id);
         expect(
           env['DB_REQUIRED'],
-          r"${{ needs.classify.outputs.database != 'not_applicable' }}",
+          "\${{ $output != 'not_applicable' }}",
           reason: id,
         );
+        final run = _run(job);
+        expect(run, contains('^${jobs.discipline}\\|not_applicable'), reason: id);
+        expect(run, contains('^${jobs.discipline}|not_applicable'), reason: id);
+        expect(run, isNot(contains('^${other.discipline}')), reason: id);
       }
+    });
+
+    test('the scope job accepts every id a scope may name', () {
+      final ids = RegExp(r"ids='([^']+)'").firstMatch(
+        _run(_jobs()['scope'] as YamlMap),
+      );
+      expect(ids!.group(1)!.split('|'), [...scopeShardIds, ...serverScopeIds]);
     });
   });
 

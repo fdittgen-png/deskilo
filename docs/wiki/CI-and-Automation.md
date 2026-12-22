@@ -70,10 +70,12 @@ Each shard box groups independent jobs; the table below names all eight. They ru
 
 ### Change classification
 
-[The shared classifier](https://github.com/fdittgen-png/deskilo/blob/master/tool/ci_classify/classify.dart) selects expensive **database** and **browser** work. It reads the complete pull-request diff from full Git history, uses NUL-delimited paths, and counts both names of a renamed file.
+[The shared classifier](https://github.com/fdittgen-png/deskilo/blob/master/tool/ci_classify/classify.dart) selects expensive **database**, **topology** and **browser** work. It reads the complete pull-request diff from full Git history, uses NUL-delimited paths, and counts both names of a renamed file.
 
-- A known independent change can mark the database or web discipline `not_applicable`, with a reason and classifier version in an artifact.
-- SQL, backend contracts, relevant adapters, and the production sources used by physical-topology tests select database verification. A file's extension alone is insufficient to establish independence.
+- A known independent change can mark the database, topology or web discipline `not_applicable`, with a reason and classifier version in an artifact.
+- SQL, backend contracts and the programs the SQL jobs start select **database**: the disciplines, the races and the lifecycle. The physical topology also runs the app's own code, so the production sources its tests import select **topology** alone. Both lists are read from the workflow, the scripts and the import graph on every run, not kept by hand.
+- Fixtures and baselines under `test/` select neither: no database job opens one, and a test holds that. A Dart file under `tool/` selects a job only when that job starts it or imports it.
+- A file's extension alone is insufficient to establish independence.
 - Browser inputs include `lib/`, `web/`, `assets/`, path-dependent `packages/`, and dependency manifests.
 - Workflows, scripts, generators, dependency changes, an unknown base, an incomplete or empty diff, or a failed classifier select full validation. Pushes, schedules, and dispatches also select everything, except a merge run (a dispatch on `train/*` or `check/*`): its scope comes from the same classifier and from the import graph, and a change that can reach every test but not the database runs every shard without the database jobs.
 - Code analysis and the Flutter suite still run for documentation changes. Documentation participates in generated help and parity checks.
@@ -228,6 +230,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 21 December 2026 | After the lighter checkout, the secret scan of a batch took 8 minutes instead of 1: it fetched file contents commit by commit | The scan asks for all contents of the range at once |
 | 21 December 2026 | A migration item waited 10 to 16 minutes for a database check before its merge run started, and that run repeats the check | Both start together; a red database check still stops the merge run |
 | 21 December 2026 | A change that reaches every test but no database work ran all database jobs | Its merge run stands them down on the classifier's verdict |
+| 21 December 2026 | Of 51 merged items without a migration, 39 ran all four database jobs, most of them only because the topology tests import app code | The topology has a verdict of its own: 11 of the 51 run all four, 20 the topology alone, 20 none |
 
 ## Scheduled health and maintenance
 
@@ -289,7 +292,7 @@ For quality artifacts, `N` below means the **current `github.run_attempt`**. Alw
 
 | Artifact | Contents / use | Explicit retention |
 | --- | --- | --- |
-| `quality-classification-attempt-N` | Database/web verdicts, reasons, classifier version | Workflow/action default unless specified |
+| `quality-classification-attempt-N` | Database, topology and web verdicts, reasons, classifier version | Workflow/action default unless specified |
 | `testshard-{gate,money,workspace,rest}-attempt-N` | `envelope.json`, `tests.jsonl`, `lcov.info`; exact evidence consumed by the aggregate | 14 days |
 | `quality-code-attempt-N` | Test discipline rows and coverage result rows | Repository default |
 | `quality-database-attempt-N` | Database rows and diagnostic reports emitted under `report/` | Repository default |

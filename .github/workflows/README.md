@@ -150,8 +150,11 @@ The database work runs as four parallel jobs, each with a stack of its own:
 drill, MCP), `quality · database races` (every script that needs two real
 sessions), `quality · database lifecycle` (install/resume/upgrade, the
 populated upgrade) and `quality · database topology` (the physical topology).
-One classifier verdict stands them all down; `quality · report` needs all four
-and is red unless each succeeded.
+Two classifier verdicts decide whether they run: `database` for the first three,
+which read SQL, contracts and the scripts they start, and `topology` for the
+last one, whose tests also run the app's own code. An app change that cannot
+reach the SQL jobs therefore runs the topology alone, or nothing. `quality ·
+report` needs all four and is red unless each succeeded.
 Each job starts its local Supabase stack **once**, through
 `.github/actions/local-stack` — the migration replay from empty (images from GHCR as the job, #3144), with the
 database address as its output — and every discipline after it attaches

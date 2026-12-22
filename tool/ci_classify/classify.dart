@@ -43,10 +43,20 @@
 // computed from the queue item's diff by [classify] itself, read as a pull
 // request; every other run, and a scope that cannot be read, keeps `required`.
 
+// v8 -- the physical topology has a verdict of its own, `topology`. The jobs
+// that only run SQL (`database`: replay, pgTAP, races, lifecycle drills) reach
+// some thirty Dart files; the topology reaches seven hundred, and under one
+// verdict a label or a provider ran forty minutes of SQL that could not see it.
+// Each verdict now follows the closure of its own jobs. Two path rules became
+// proofs with it: a Dart file under tool/ is decided by the closure (the jobs
+// run two of them), and a file under test/ that is not Dart is independent,
+// because nothing these jobs run reads one (pinned by
+// test/tool/ci_classify_closure_test.dart over the real tree).
+
 import '../quality_rows/scope.dart';
 import 'closure.dart';
 
-const String classifierVersion = '7';
+const String classifierVersion = '8';
 
 /// Where a pull request's change came from, as the classifier sees it.
 class ChangeSet {
@@ -58,11 +68,11 @@ class ChangeSet {
     this.closure,
   });
 
-  /// #3475 -- the import closure of the Dart the database job runs, computed
-  /// from the tree being validated; asked for only when a changed path needs it.
-  /// Null means none is available (a unit test of the path rules): then no
-  /// path is ever stood down by the closure.
-  final DbClosure Function()? closure;
+  /// #3475 -- the import closure of the Dart a group of database jobs runs,
+  /// computed from the tree being validated; asked for only when a changed path
+  /// needs it. Null means none is available (a unit test of the path rules):
+  /// then no path is ever stood down by the closure.
+  final DbClosure Function(DatabaseJobs jobs)? closure;
 
   /// Every changed path — a rename contributes both its names.
   final List<String> paths;
@@ -89,7 +99,7 @@ class Verdict {
       '$discipline|${required ? 'required' : 'not_applicable'}|$reason|v$classifierVersion';
 }
 
-/// Sources the topology consumers (test/topology) run through real stacks. A path under them selects the database job
+/// Sources the topology consumers (test/topology) run through real stacks. A path under them selects the topology job
 /// even where its directory is otherwise listed as independent.
 bool _topologyDependency(String path) {
   const prefixes = [
@@ -109,11 +119,14 @@ bool _topologyDependency(String path) {
   return prefixes.any(path.startsWith);
 }
 
-/// Paths whose change cannot affect the database job (replay, pgTAP,
-/// policy manifest, the two-session scripts, the Edge payment check).
-/// Everything else can, until proven otherwise.
-bool _databaseIndependent(String path) {
-  if (_topologyDependency(path)) return false;
+/// Paths whose change cannot affect the group [jobs] of database jobs (replay,
+/// pgTAP, policy manifest, the two-session scripts, the Edge payment check; the
+/// topology). Everything else can, until proven otherwise.
+bool _independent(String path, DatabaseJobs jobs) {
+  if (jobs == DatabaseJobs.topology && _topologyDependency(path)) return false;
+  // Fixtures, goldens and the lint baselines: read by the suite, never by a
+  // database job. Dart files under test/ are the closure's to decide.
+  if (path.startsWith('test/') && !path.endsWith('.dart')) return true;
   const prefixes = [
     'docs/',
     'assets/help/',
@@ -168,135 +181,127 @@ bool _webRelevant(String path) =>
     path.startsWith('lib/') ||
     path.startsWith('assets/') ||
     path.startsWith('packages/') ||
+    // a generator writes files the browser build bundles
+    path.startsWith('tool/') ||
     path == 'pubspec.yaml' ||
     path == 'pubspec.lock' ||
     path == '.github/workflows/web.yml';
 
-/// The closure, where a failure of the proof itself is a doubt, not a crash.
-DbClosure _closureOf(DbClosure Function() compute) {
+/// The closure of [jobs], where a failure of the proof itself is a doubt, not a
+/// crash.
+DbClosure _closureOf(
+  DbClosure Function(DatabaseJobs jobs) compute,
+  DatabaseJobs jobs,
+) {
   try {
-    return compute();
+    return compute(jobs);
   } on Object catch (e) {
     return DbClosure(const {}, 'the closure computation failed: $e');
   }
 }
 
-/// Whether the import closure can decide [path]: a Dart source of the app or
-/// its packages, or a test. The topology prefixes keep selecting either way
-/// (the hand-kept list of v5 stays a floor under the proof).
-bool _closureApplies(String path) =>
+/// Whether the import closure of [jobs] can decide [path]: a Dart source of the
+/// app, its packages, its tools or its tests. The topology prefixes keep
+/// selecting the topology either way (the hand-kept list of v5 stays a floor
+/// under the proof).
+bool _closureApplies(String path, DatabaseJobs jobs) =>
     path.endsWith('.dart') &&
-    !_topologyDependency(path) &&
+    !(jobs == DatabaseJobs.topology && _topologyDependency(path)) &&
     (path.startsWith('lib/') ||
         path.startsWith('packages/') ||
+        path.startsWith('tool/') ||
         path.startsWith('test/'));
 
-/// The classifier's own inputs: a change to them selects everything.
+/// The classifier's own inputs, the scripts and the dependencies: a change to
+/// them selects everything. A Dart file elsewhere under tool/ does not, because
+/// the closure knows which tools the database jobs run.
 bool _selectsEverything(String path) =>
     path.startsWith('.github/') ||
     path.startsWith('tool/ci_classify') ||
-    path.startsWith('tool/quality_rows') ||
+    path.startsWith('tool/quality_') ||
     path.startsWith('scripts/') ||
     path == 'pubspec.yaml' ||
     path == 'pubspec.lock' ||
-    path.startsWith('tool/');
+    (path.startsWith('tool/') && !path.endsWith('.dart'));
 
-List<Verdict> classify(ChangeSet change) {
-  if (change.event != 'pull_request') {
-    return [
-      Verdict(
-        'database',
-        true,
-        'not a pull request: ${change.event} runs everything',
-      ),
-      Verdict(
-        'web',
-        true,
-        'not a pull request: ${change.event} runs everything',
-      ),
-    ];
-  }
-  if (!change.baseKnown) {
-    return const [
-      Verdict(
-        'database',
-        true,
-        'the base commit is unknown: the diff cannot be trusted',
-      ),
-      Verdict(
-        'web',
-        true,
-        'the base commit is unknown: the diff cannot be trusted',
-      ),
-    ];
-  }
-  if (change.problem != null) {
-    final why = 'the diff is incomplete: ${change.problem}';
-    return [Verdict('database', true, why), Verdict('web', true, why)];
-  }
-  if (change.paths.isEmpty) {
-    return const [
-      Verdict(
-        'database',
-        true,
-        'no changed path was reported: nothing proves independence',
-      ),
-      Verdict(
-        'web',
-        true,
-        'no changed path was reported: nothing proves independence',
-      ),
-    ];
-  }
-  final everything = change.paths.where(_selectsEverything).toList();
-  if (everything.isNotEmpty) {
-    final why =
-        'a workflow, script, generator or dependency changed: ${everything.first}';
-    return [Verdict('database', true, why), Verdict('web', true, why)];
-  }
+/// Every discipline [classify] decides, in the order of its verdicts.
+const disciplines = ['database', 'topology', 'web'];
+
+/// The same answer, required, for every discipline: the change cannot be read
+/// or can reach anything.
+List<Verdict> _everything(String why) => [
+  for (final d in disciplines) Verdict(d, true, why),
+];
+
+/// Whether [change] can reach the group [jobs] of database jobs.
+Verdict _databaseVerdict(ChangeSet change, DatabaseJobs jobs) {
+  final name = jobs.discipline;
   var outside = 0;
-  String? closureDoubt;
+  String? doubt;
   DbClosure? closure;
-  final dbTouching = <String>[];
+  final touching = <String>[];
   for (final p in change.paths) {
     // A Dart source the proof covers is decided by the proof, both ways: inside
-    // the closure it selects the job even where the v5 path list called it
+    // the closure it selects the jobs even where the path list called it
     // independent (a provider or a core file the topology tests import), and
-    // outside it the job stands down even where the v5 list knew nothing.
-    if (_closureApplies(p) && change.closure != null) {
-      closure ??= _closureOf(change.closure!);
+    // outside it they stand down even where the list knew nothing.
+    if (_closureApplies(p, jobs) && change.closure != null) {
+      closure ??= _closureOf(change.closure!, jobs);
       if (!closure.proven) {
-        closureDoubt ??= closure.problem;
-        dbTouching.add(p);
+        doubt ??= closure.problem;
+        touching.add(p);
       } else if (closure.files.contains(p)) {
-        dbTouching.add(p);
+        touching.add(p);
       } else {
         outside++;
       }
       continue;
     }
-    if (_databaseIndependent(p)) continue;
-    dbTouching.add(p);
+    if (!_independent(p, jobs)) touching.add(p);
   }
-  final webTouching = change.paths.where(_webRelevant).toList();
+  if (touching.isNotEmpty) {
+    final why = '$name-relevant: ${touching.first}';
+    return Verdict(
+      name,
+      true,
+      doubt == null
+          ? why
+          : '$why (the import closure of the $name job could not be proven: $doubt)',
+    );
+  }
   final scoped = outside == 0
       ? ''
-      : '; $outside outside the import closure of the database job';
+      : '; $outside outside the import closure of the $name job';
+  return Verdict(
+    name,
+    false,
+    'every changed path is independent of the $name (${change.paths.length} files, e.g. ${change.paths.first}$scoped)',
+  );
+}
+
+List<Verdict> classify(ChangeSet change) {
+  if (change.event != 'pull_request') {
+    return _everything('not a pull request: ${change.event} runs everything');
+  }
+  if (!change.baseKnown) {
+    return _everything('the base commit is unknown: the diff cannot be trusted');
+  }
+  if (change.problem != null) {
+    return _everything('the diff is incomplete: ${change.problem}');
+  }
+  if (change.paths.isEmpty) {
+    return _everything(
+      'no changed path was reported: nothing proves independence',
+    );
+  }
+  for (final path in change.paths.where(_selectsEverything)) {
+    return _everything(
+      'a workflow, script, generator or dependency changed: $path',
+    );
+  }
+  final webTouching = change.paths.where(_webRelevant).toList();
   return [
-    if (dbTouching.isEmpty)
-      Verdict(
-        'database',
-        false,
-        'every changed path is independent of the database (${change.paths.length} files, e.g. ${change.paths.first}$scoped)',
-      )
-    else
-      Verdict(
-        'database',
-        true,
-        closureDoubt == null
-            ? 'database-relevant: ${dbTouching.first}'
-            : 'database-relevant: ${dbTouching.first} (the import closure of the database job could not be proven: $closureDoubt)',
-      ),
+    for (final jobs in DatabaseJobs.values) _databaseVerdict(change, jobs),
     if (webTouching.isEmpty)
       Verdict(
         'web',
@@ -309,9 +314,9 @@ List<Verdict> classify(ChangeSet change) {
 }
 
 /// [verdicts] under the run's [scope] (QUALITY_SCOPE: `full` on every run
-/// but a dispatched train/* or check/* run). Only `database` follows it, and
-/// only from `required` to `not_applicable` on a `workflow_dispatch`; an
-/// unreadable scope changes nothing.
+/// but a dispatched train/* or check/* run). Only the database disciplines
+/// follow it ([serverScopeIds]), and only from `required` to `not_applicable`
+/// on a `workflow_dispatch`; an unreadable scope changes nothing.
 List<Verdict> applyScope(
   List<Verdict> verdicts, {
   required String event,
@@ -324,15 +329,16 @@ List<Verdict> applyScope(
   } on FormatException {
     return verdicts;
   }
-  if (parsed.includes(databaseScope)) return verdicts;
   return [
     for (final v in verdicts)
-      if (v.discipline == 'database' && v.required)
+      if (serverScopeIds.contains(v.discipline) &&
+          v.required &&
+          !parsed.includes(v.discipline))
         Verdict(
-          'database',
+          v.discipline,
           false,
           'the queue run is scoped to ${parsed.text}: its change does not '
-          'reach the database (tool/quality_scope.dart)',
+          'reach the ${v.discipline} (tool/quality_scope.dart)',
         )
       else
         v,

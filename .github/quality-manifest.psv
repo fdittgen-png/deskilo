@@ -16,10 +16,11 @@
 #                 run without coverage only: a dispatched train/* or check/*
 #                 run (TEST_COVERAGE=off, decided by the workflow from the
 #                 event and the ref). On a pull request or master it is red.
-#   job:          the job that writes the row; `database-races`,
-#                 `database-lifecycle` and `database-topology` are the
-#                 other database jobs, stood down by the same `database` verdict as `database` (a job `<discipline>-<part>` follows
-#                 its discipline's verdict)
+#   job:          the job that writes the row; `database-races` and
+#                 `database-lifecycle` are stood down by the same `database`
+#                 verdict as `database` (a job `<discipline>-<part>` follows its
+#                 discipline's verdict); `database-topology` follows the
+#                 `topology` verdict
 Tests|code|step|||the whole Flutter suite, one run, exit code and stream agree
 Architecture|code|tests||test/lint/layering_test.dart,test/lint/file_length_test.dart,test/lint/route_registry_test.dart,test/lint/feature_registry_test.dart|layering, coupling volume, route and feature registries
 Security|code|tests||test/lint/migration_grants_test.dart,test/lint/grant_table_policy_test.dart,test/lint/edge_function_auth_test.dart,test/lint/anchored_patch_test.dart|definer grants, grant-vs-policy, edge auth, anchored patches
