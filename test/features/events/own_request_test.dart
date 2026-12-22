@@ -12,6 +12,7 @@ import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,7 +97,6 @@ Future<(_Events, FakeWorkspaceRepository)> _pump(
         workspaceId: 'ws-1',
         eventType: null,
         requiredCount: required,
-        adminsMayValidate: true,
         eligibleAdminIds: const [],
         ownerRequired: false,
       ),
@@ -151,13 +151,11 @@ void main() {
       final (events, _) = await _pump(tester, size, others: [_member('member-2', owner: true)]);
       await openAlertsTab(tester);
       await _tap(tester, _withdraw);
-      await tester.tap(find.text('Cancel').last);
-      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Cancel').last);
       expect(events.withdrawnWith, isEmpty, reason: 'nothing happens without a yes');
 
       await _tap(tester, _withdraw);
-      await tester.tap(find.byKey(const ValueKey('request-withdraw-confirm')));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
       expect(events.events.single.status, EventStatus.withdrawn);
       expect(find.textContaining('Withdrawn: '), findsOneWidget);
       expect(_withdraw, findsNothing);
@@ -181,6 +179,23 @@ void main() {
     });
   }
 
+  testWidgets('What needs you lists the own request only while nobody else can decide it', (tester) async {
+    final (_, workspace) = await _pump(tester, _sizes.first);
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    final keep = container.listen(attentionProvider, (_, _) {});
+    addTearDown(keep.close);
+    Future<List<String?>> listed() async {
+      await tester.pumpAndSettle();
+      return [for (final a in await container.read(attentionProvider.future)) if (a.record == 'deal-1') a.record];
+    }
+
+    expect(await listed(), ['deal-1']);
+
+    workspace.otherMembers.add(_member('member-2', owner: true));
+    container.read(invalidationLookupProvider)('members').providers.forEach(container.invalidate);
+    expect(await listed(), isEmpty);
+  });
+
   testWidgets('a rule for two people stays as it is and is said to be short', (tester) async {
     await _pump(tester, _sizes.first, required: 2);
     await openAlertsTab(tester);
@@ -194,8 +209,7 @@ void main() {
     await openAlertsTab(tester);
     events.events[0] = events.events[0].copyWith(status: EventStatus.rejected);
     await _tap(tester, _withdraw);
-    await tester.tap(find.byKey(const ValueKey('request-withdraw-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
     expect(find.byType(SnackBar), findsOneWidget);
     expect(find.textContaining('Withdrawn: '), findsNothing);
     expect(events.events.single.status, EventStatus.rejected);
@@ -207,15 +221,13 @@ void main() {
     await openAlertsTab(tester);
     events.unreachable = true;
     await _tap(tester, _withdraw);
-    await tester.tap(find.byKey(const ValueKey('request-withdraw-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
     expect(find.byType(SnackBar), findsOneWidget, reason: 'the failure is said');
     expect(events.events.single.status, EventStatus.pending);
 
     events.unreachable = false;
     await _tap(tester, _withdraw);
-    await tester.tap(find.byKey(const ValueKey('request-withdraw-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
     expect(events.events.single.status, EventStatus.withdrawn);
     expect(events.withdrawnWith, hasLength(2));
     expect(events.withdrawnWith.toSet(), hasLength(1), reason: 'one step, asked for twice');
@@ -265,8 +277,7 @@ void main() {
     expect(_says('Waiting since '), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('request-decide-deal-1')));
     expect(find.byKey(const ValueKey('request-decide-accept')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('request-decide-accept')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('request-decide-accept')));
     expect(events.events.first.status, EventStatus.confirmed);
     expect(find.byKey(const ValueKey('negotiation-sheet-pending')), findsNothing, reason: 'the sheet closed');
   });
