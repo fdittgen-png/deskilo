@@ -11,6 +11,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../l10n/app_localizations.dart';
@@ -173,9 +174,9 @@ ReminderFacts reminderFactsOf(WidgetRef ref, Invoice invoice) => ReminderFacts(
 InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
     invoiceBalanceOf(
       invoice,
-      ref.read(invoiceMatchesProvider).value?[invoice.id],
+      ref.read(invoiceMatchesProvider).settled?[invoice.id],
       all: ref.read(invoicesProvider).requireValue,
-      matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
+      matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
     );
 
 /// The setup guide's sample invoice: the current workspace, [seller] laid
