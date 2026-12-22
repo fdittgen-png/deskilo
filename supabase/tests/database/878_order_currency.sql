@@ -2,7 +2,7 @@
 -- An order states its currency (1243): the header key `currency` of each revision, written by every save, the
 -- business's currency when none is sent. The order's JSON says it on every revision, and the confirmation freezes it in
 -- the header and in the totals, which are then in that currency. An order never confirmed is in the business's
--- currency whatever the save sends (1259); an unknown code and a line naming a currency of its own are refused. The
+-- currency whatever the save sends (1261); an unknown code and a line naming a currency of its own are refused. The
 -- currency follows the business's while the order was never confirmed and is fixed from the first confirmation on, also
 -- in an amended draft.
 -- Rolled back.
@@ -100,7 +100,7 @@ select is(pg_temp.code(pg_temp.save(null, null, '{"currency": "EUR"}')), 'ok',
 -- ── U2: another currency is the business's; an unknown code and a line's own currency are refused ──
 select is((select a::jsonb ->> 'currency' from (select pg_temp.save(null, null, '{"currency": "USD"}') a) s
              where a like '{%'), 'EUR',
-  'another currency than the business''s, on an order never confirmed: the business''s is taken (1259)');
+  'another currency than the business''s, on an order never confirmed: the business''s is taken (1261)');
 select is(pg_temp.refusal(pg_temp.save(null, null, '{"currency": "QQQ"}')), 'DKQ06 currency',
   'a code the currency reference does not hold: refused');
 select is(pg_temp.refusal(pg_temp.save(null, null, '{"currency": "eur"}')), 'DKQ06 currency',
@@ -115,7 +115,7 @@ select set_config('o.b', pg_temp.order_of(pg_temp.save(null, null, null))::text,
 -- the business has issued nothing, so its currency may still change; an order of it may then follow
 update public.workspaces set currency_code = 'CHF' where id = pg_temp.u(101);
 select is(pg_temp.code(pg_temp.save(current_setting('o.b')::uuid, 1, '{"currency": "EUR"}')), 'ok',
-  'a draft never confirmed sending a currency the business no longer has: saved in the business''s (1259)');
+  'a draft never confirmed sending a currency the business no longer has: saved in the business''s (1261)');
 select is(pg_temp.code(pg_temp.save(current_setting('o.b')::uuid, 2, '{"currency": "CHF"}')), 'ok',
   'the currency changed in the first draft: accepted');
 select is(pg_temp.stored(current_setting('o.b')::uuid, 1), 'CHF', 'the draft is in CHF now');

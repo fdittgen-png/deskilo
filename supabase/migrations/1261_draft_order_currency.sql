@@ -39,7 +39,7 @@ $o$,
   -- save sent, so a draft saved before the business changed its currency is not stuck in the old one
   v_currency := case when v_fixed is null then v_business else coalesce(p_rev.header ->> 'currency', v_fixed) end;
 $n$);
-  if v_def is null then raise exception '1259: customer_order_currency_set anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1261: customer_order_currency_set anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -59,7 +59,7 @@ $patch$;
 -- than the one the order was confirmed in (DKQ03), a stale draft (DKQ02), an invalid field or header key, a line
 -- naming a currency, a party that is no object or sent beside a customer (DKQ06), one-time customers switched off
 -- (DKQ10). Restated whole: a third anchored patch would pass the ceiling.
--- restates 1253: 13 of 161 lines change
+-- restates 1253: 9 of 161 lines change
 create or replace function public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid,
   p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text,
   p_notes text, p_lines jsonb, p_header jsonb default null, p_one_time_party jsonb default null,
@@ -228,4 +228,4 @@ grant execute on function public.save_customer_order_draft_v1(uuid, uuid, intege
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1259);
+select public.set_deskilo_schema_version(1261);

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A draft order follows the business's currency until its first confirmation (1259). The owner changes the business's
+-- A draft order follows the business's currency until its first confirmation (1261). The owner changes the business's
 -- currency as the app does, by writing the workspace's row, while the business has issued nothing. The next save of a
 -- draft never confirmed, sending back the old currency as the editor does, is kept and stores the new currency, and its
 -- answer says it; a new order sending another currency is in the business's too. An order confirmed once keeps the
