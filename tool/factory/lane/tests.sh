@@ -21,6 +21,12 @@ n=$(wc -l < "$out/files.txt" | tr -d ' ')
 [[ "$n" -gt 0 ]] || { echo "tests: no test file under: $*" >&2; exit 2; }
 jobs=3
 start=$SECONDS
+# This file opens the whole app in many cases (3.6 GB alone). Beside the others it took the run over the limit twice, so it
+# runs by itself after them (22 Dec, #5434).
+heavy=test/ux/nested_languages_test.dart
+if [[ "$n" -gt 1 ]] && grep -qxF "$heavy" "$out/files.txt"; then
+  grep -vxF "$heavy" "$out/files.txt" > "$out/files.rest"; mv "$out/files.rest" "$out/files.txt"; n=$((n - 1))
+else heavy=""; fi
 # About forty files to a bundle: a process keeps what its files loaded, and with a hundred files in each the run passes
 # the guard's limit (22 Dec: 625 files in 6 bundles took 5.1 GB and were stopped).
 per=${TEST_BUNDLES_PER_CORE:-$(( (n + jobs * 40 - 1) / (jobs * 40) ))}; [[ "$per" -ge 2 ]] || per=2
@@ -47,7 +53,8 @@ for try in 1 2; do
   code=$?
   [[ -e "$GUARD_KILLED" ]] || break
   echo "tests: try $try stopped by the memory guard ($(sed -n 's/^GUARD: killed the test run . //p' "$log" | head -1)), $((per * jobs)) bundles; log $log"
-  per=$((per * 2)); export GUARD_NO_SLOT2=1
+  # The second try keeps two test processes instead of three (22 Dec: with three, smaller bundles alone were stopped again).
+  per=$((per * 3)); jobs=2; export GUARD_NO_SLOT2=1
 done
 [[ -e "$GUARD_KILLED" ]] && { echo "tests: exit 99, no verdict: stopped twice by the memory guard"; exit 99; }
 fi
@@ -81,6 +88,13 @@ for i in bad[:40]:
         for l in said if len(said) <= 16 else said[:8] + ['...'] + said[-7:]: print('    ' + l[:220])
 PY
 keep=$log
+if [[ -n "$heavy" ]]; then
+  hlog=$(mktemp -t deskilo-tests)
+  "$HOME/.claude/hooks/guarded-flutter-test.sh" "$heavy" > "$hlog" 2>&1; h=$?; n=$((n + 1))
+  if [[ $h == 0 ]]; then echo "$heavy, run alone: green"
+  elif [[ $h == 99 ]]; then echo "$heavy, run alone: no verdict, stopped by the memory guard; log $hlog"; [[ $code == 0 ]] && code=99
+  else echo "FAILED $heavy, run alone; log $hlog"; grep -E "\[E\]|Expected:|Actual:" "$hlog" | sort -u | head -12 | cut -c1-220; code=1; fi
+fi
 waited=$(grep -aoE 'waiting for the shared test lock.* [0-9]+s$' "$log" | tail -1 | grep -oE '[0-9]+s$')
 echo "tests: exit $code, $n files in $((SECONDS - start)) s${waited:+, about $waited of it waiting for the lock}; log $keep"
 exit "$code"
