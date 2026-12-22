@@ -92,12 +92,12 @@ create function pg_temp.waits(p_event text, p_user text default 'a1') returns js
     pg_temp.as_user(p_user, format('select public.decision_waits_v1(%L)', pg_temp.u('b1'))) -> 'requests') r
    where r ->> 'event_id' = p_event;
 $$;
--- the decisions recorded as taken alone, oldest first
+-- the decisions recorded as taken alone, sorted by their words (rows of one test carry the same time)
 create function pg_temp.alone() returns text language sql as $$
-  select coalesce(string_agg(concat_ws(' ', e.payload ->> 'what', e.payload ->> 'event_type', e.payload ->> 'amount_cents',
-           e.payload ->> 'currency', right(e.actor_member_id::text, 2), e.status), ', ' order by e.seq), '')
-    from (select x.*, row_number() over (order by x.created_at, x.ctid) as seq from public.events x
-           where x.workspace_id = pg_temp.u('b1') and x.type = 'sole_decision') e;
+  select coalesce(string_agg(d.words, ', ' order by d.words collate "C"), '')
+    from (select concat_ws(' ', e.payload ->> 'what', e.payload ->> 'event_type', e.payload ->> 'amount_cents',
+                   e.payload ->> 'currency', right(e.actor_member_id::text, 2), e.status) as words
+            from public.events e where e.workspace_id = pg_temp.u('b1') and e.type = 'sole_decision') d;
 $$;
 -- the rule for price deals
 create function pg_temp.rule(p_required int, p_scope text default 'admins', p_people text[] default '{}', p_owner boolean default false,
@@ -128,8 +128,8 @@ select is(pg_temp.does('a1', pg_temp.answer(current_setting('t.e2'), false)), 'd
 select is(pg_temp.deal_of(current_setting('t.e2')), 'rejected', 'the declined deal ends');
 select set_config('t.e3', pg_temp.ask('expense', p_payload => '{"amount_cents": 4200}'), true);
 select is(pg_temp.does('a1', pg_temp.answer(current_setting('t.e3'))), 'done', 'an expense of the owner is theirs to decide, alone');
-select is(pg_temp.alone(), 'request_accepted price_negotiation c1 applied, request_declined price_negotiation c1 applied, '
-  || 'request_accepted expense 4200 EUR c1 applied', 'its amount is recorded: whoever reads these records may read expenses');
+select is(pg_temp.alone(), 'request_accepted expense 4200 EUR c1 applied, '
+  || 'request_accepted price_negotiation c1 applied, request_declined price_negotiation c1 applied', 'its amount is recorded: whoever reads these records may read expenses');
 select is(pg_temp.does('a1', pg_temp.answer(pg_temp.ask('service_charge', 'c1', 'c5',
     '{"amount_cents": 900, "name": "Coffee", "quantity": 1}'))), 'done',
   'what the owner puts on the account of somebody without a login needs no yes nobody can give');
@@ -179,8 +179,8 @@ select is(pg_temp.does('a1', pg_temp.answer(current_setting('t.e4'))), 'DKN01', 
 select pg_temp.rule(1, 'members');
 select is(pg_temp.waits(current_setting('t.e4')) -> 'who', '["Ines"]'::jsonb, 'under a rule for every member too, except whom the deal is about');
 select is(pg_temp.does('a3', pg_temp.answer(current_setting('t.e4'))), 'done', 'who decides it, as before');
-select is(pg_temp.alone(), 'request_accepted price_negotiation c1 applied, request_declined price_negotiation c1 applied, '
-  || 'request_accepted expense 4200 EUR c1 applied, request_accepted service_charge c1 applied', 'and nothing is recorded as decided alone');
+select is(pg_temp.alone(), 'request_accepted expense 4200 EUR c1 applied, '
+  || 'request_accepted price_negotiation c1 applied, request_accepted service_charge c1 applied, request_declined price_negotiation c1 applied', 'and nothing is recorded as decided alone');
 
 -- ── 3. rules one person cannot fulfil ───────────────────────────────────
 update public.members set status = 'paused' where id = pg_temp.u('c3');
