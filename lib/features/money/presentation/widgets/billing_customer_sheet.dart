@@ -15,20 +15,22 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/customer_group.dart';
+import '../customer_group_words.dart';
 import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
 /// null creates one. [may] says what else the sheet offers: `capacity` the
-/// business/person choice, which needs the right to issue invoices, and
+/// business/person choice, which needs the right to issue invoices,
 /// `paymentMethod` how the customer usually pays, which only an order reads
-/// (sales orders on). Returns true when something was saved.
+/// (sales orders on), and `groups` the customer groups of the business. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required String workspaceId,
   BillingParty? existing,
-  required ({bool capacity, bool paymentMethod}) may,
+  required ({bool capacity, bool paymentMethod, List<CustomerGroup> groups}) may,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
@@ -36,6 +38,7 @@ Future<bool> showBillingCustomerSheet(
     existing,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
+    groups: may.groups,
     onStale: onStale,
   );
   return showAppFormSheet(
@@ -57,10 +60,11 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, this.onStale})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, required this.groups, this.onStale})
     : party = BillingPartyFields(existing?.draft),
       capacity = existing?.capacity,
-      paymentMethod = existing?.paymentMethod;
+      paymentMethod = existing?.paymentMethod,
+      groupId = existing?.group?.id;
 
   final BillingParty? existing;
   final bool canSetCapacity;
@@ -76,6 +80,22 @@ class _BillingCustomerForm {
   /// How the customer usually pays, as chosen; null: none.
   PaymentMethod? paymentMethod;
   bool _paymentMethodChanged = false;
+
+  /// Every customer group of the business, archived ones included.
+  final List<CustomerGroup> groups;
+
+  /// The group the customer is in, as chosen; null: none.
+  String? groupId;
+  bool _groupChanged = false;
+
+  /// The groups the customer may be put in: those in use, and the one it is in even when it was archived since.
+  List<CustomerGroup> get _choices => [
+    for (final g in groups)
+      if (!g.archived || g.id == existing?.group?.id) g,
+  ];
+
+  /// A member that chose a billing identity is no customer of a group, and a business without groups has no choice.
+  bool get _canSetGroup => (existing?.isCustomerOnly ?? true) && _choices.isNotEmpty;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => party.read();
@@ -109,6 +129,12 @@ class _BillingCustomerForm {
       if (method is! CommandDone) return l10n.billingCustomerPaymentMethodNotSaved;
       _paymentMethodChanged = false;
     }
+    // so is the group
+    if (outcome case CommandDone(value: final subjectId) when _groupChanged) {
+      final problem = await commands.groups.give(workspaceId, subjectId, groupId);
+      if (problem != null) return l10n.billingCustomerGroupNotSaved(customerGroupProblemText(l10n, problem));
+      _groupChanged = false;
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
@@ -127,6 +153,28 @@ class _BillingCustomerForm {
     ...party.widgets(l10n, refresh),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
+    if (_canSetGroup) ..._groupChoice(l10n, refresh),
+  ];
+
+  /// The group the customer is sorted into: one of the business's, or none. An archived one is marked.
+  List<Widget> _groupChoice(AppLocalizations l10n, VoidCallback refresh) => [
+    const FormGap(),
+    AppDropdownField<String>(
+      key: const ValueKey('billing-customer-group'),
+      label: l10n.billingCustomerGroup,
+      value: groupId ?? '',
+      items: [
+        ('', l10n.billingCustomerGroupNone),
+        for (final g in _choices)
+          (g.id, g.archived ? '${g.name} (${l10n.billingCustomerArchivedMark})' : g.name),
+      ],
+      itemKey: (id) => ValueKey('billing-customer-group-${id.isEmpty ? 'none' : id}'),
+      onChanged: (chosen) {
+        groupId = (chosen == null || chosen.isEmpty) ? null : chosen;
+        _groupChanged = true;
+        refresh();
+      },
+    ),
   ];
 
   /// How the customer usually pays: a method of the app's list, or none. A new order of the customer takes it.

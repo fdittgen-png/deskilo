@@ -47,13 +47,16 @@ class _BillingCustomersScreenState
 
   /// Opens the editor of [existing], or of a new customer.
   Future<void> _edit(String workspaceId, BillingParty? existing, {required bool canSetCapacity}) async {
+    final commands = ref.read(billingCustomerCommandProvider);
+    final groups = await commands.groups.offered(workspaceId);
+    if (!mounted) return;
     final saved = await showBillingCustomerSheet(
       context,
-      commands: ref.read(billingCustomerCommandProvider),
+      commands: commands,
       workspaceId: workspaceId,
       existing: existing,
       // how the customer usually pays: only an order reads it
-      may: (capacity: canSetCapacity, paymentMethod: MoneyViewData.gates(ref).salesOrdersOn),
+      may: (capacity: canSetCapacity, paymentMethod: MoneyViewData.gates(ref).salesOrdersOn, groups: groups),
       // #4639 -- a record refused as changed or gone is read again
       onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
     );

@@ -848,6 +848,8 @@ Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse 
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
 
+**Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
+
 <!-- anchor: user.money.customers.access -->
 ### Accès par compte d'un client facturé
 

@@ -5,6 +5,7 @@
 // (the revision check, the right, a customer only).
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 
+import 'fake_customer_groups.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
@@ -16,6 +17,14 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   bool Function() mayManage;
 
   final Map<String, List<BillingParty>> _byWorkspace = {};
+
+  /// The groups of these customers: a customer is listed with the group it is in now.
+  @override
+  late final FakeCustomerGroupRepository groups = FakeCustomerGroupRepository(
+    mayManage: () => mayManage(),
+    isCustomer: (workspaceId, subjectId) =>
+        of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
+  );
   int _next = 1;
 
   /// An error the next call raises, once (a refusal or a transport failure).
@@ -46,7 +55,10 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     calls.add('fetch');
     _check();
     // as the server: a customer met once is listed only when asked for
-    return [for (final p in of(workspaceId)) if (includeOneTime || !p.oneTime) p];
+    return [
+      for (final p in of(workspaceId))
+        if (includeOneTime || !p.oneTime) _copy(p, oneTime: p.oneTime, group: groups.groupOf(workspaceId, p.subjectId)),
+    ];
   }
 
   /// Keeps a one-time customer as the server does: the right first, then a customer of the business; a regular one
@@ -104,8 +116,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   void releaseOneTime(String workspaceId, String subjectId) =>
       of(workspaceId).removeWhere((p) => p.subjectId == subjectId && p.oneTime);
 
-  /// [p] with its one-time mark set to [oneTime], everything else kept.
-  static BillingParty _copy(BillingParty p, {required bool oneTime}) => BillingParty(
+  /// [p] with its one-time mark set to [oneTime] and listed in [group], everything else kept.
+  static BillingParty _copy(BillingParty p, {required bool oneTime, CustomerGroup? group}) => BillingParty(
     subjectId: p.subjectId,
     revision: p.revision,
     draft: p.draft,
@@ -114,6 +126,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     archived: p.archived,
     paymentMethod: p.paymentMethod,
     oneTime: oneTime,
+    group: group,
   );
 
   /// What each request made, by request id (1099): its content and its customer.

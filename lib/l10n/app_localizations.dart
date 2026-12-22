@@ -10372,6 +10372,24 @@ abstract class AppLocalizations {
   /// **'This customer is no longer one of yours. Nothing was saved.'**
   String get billingCustomerGone;
 
+  /// the choice of a group in the form of a billing customer, and its field on the record
+  ///
+  /// In en, this message translates to:
+  /// **'Customer group'**
+  String get billingCustomerGroup;
+
+  /// the choice of no customer group
+  ///
+  /// In en, this message translates to:
+  /// **'No group'**
+  String get billingCustomerGroupNone;
+
+  /// the form of a billing customer when the group was refused; reason is a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its group. {reason}'**
+  String billingCustomerGroupNotSaved(String reason);
+
   /// the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed
   ///
   /// In en, this message translates to:
@@ -17058,6 +17076,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contact yet.'**
   String get customerContactsNone;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get customerGroupAdd;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group is archived: no other customer can be put in it.'**
+  String get customerGroupArchivedRefused;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerGroupCode;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'A short code of your own, for example RESALE'**
+  String get customerGroupCodeHint;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give the group a code of at most {max} characters.'**
+  String customerGroupCodeInvalid(int max);
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Another customer group already has this code.'**
+  String get customerGroupCodeTaken;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer group'**
+  String get customerGroupEditTitle;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get customerGroupName;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give the group a name of at most {max} characters.'**
+  String customerGroupNameInvalid(int max);
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New customer group'**
+  String get customerGroupNewTitle;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The customer group could not be saved. Try again.'**
+  String get customerGroupSaveFailed;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group changed since you opened it. Close it and open it again; nothing was saved.'**
+  String get customerGroupStale;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This customer group is no longer one of yours.'**
+  String get customerGroupUnknown;
+
+  /// the page of the customer groups: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No customer groups yet.'**
+  String get customerGroupsEmpty;
+
+  /// one line under the title and on the card of the customer groups
+  ///
+  /// In en, this message translates to:
+  /// **'The groups you sort your billing customers into'**
+  String get customerGroupsSubtitle;
+
+  /// the page of the customer groups and its card on the master data page
+  ///
+  /// In en, this message translates to:
+  /// **'Customer groups'**
+  String get customerGroupsTitle;
 
   /// #4795 the customer links table: the day it was asked
   ///

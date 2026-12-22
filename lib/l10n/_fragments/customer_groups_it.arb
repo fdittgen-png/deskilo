@@ -1,0 +1,22 @@
+{
+  "@@locale": "it",
+  "customerGroupsTitle": "Gruppi di clienti",
+  "customerGroupsSubtitle": "I gruppi in cui si ordinano i clienti fatturati",
+  "customerGroupsEmpty": "Ancora nessun gruppo di clienti.",
+  "customerGroupAdd": "Nuovo gruppo",
+  "customerGroupNewTitle": "Nuovo gruppo di clienti",
+  "customerGroupEditTitle": "Modificare il gruppo di clienti",
+  "customerGroupCode": "Codice",
+  "customerGroupCodeHint": "Un codice breve a scelta, ad esempio RIVENDITA",
+  "customerGroupName": "Nome",
+  "customerGroupCodeInvalid": "Dare al gruppo un codice di al massimo {max} caratteri.",
+  "customerGroupNameInvalid": "Dare al gruppo un nome di al massimo {max} caratteri.",
+  "customerGroupCodeTaken": "Un altro gruppo di clienti ha già questo codice.",
+  "customerGroupUnknown": "Questo gruppo di clienti non è più tra i propri.",
+  "customerGroupArchivedRefused": "Questo gruppo di clienti è archiviato: nessun altro cliente può esservi inserito.",
+  "customerGroupStale": "Questo gruppo di clienti è cambiato da quando è stato aperto. Chiuderlo e riaprirlo; non è stato salvato nulla.",
+  "customerGroupSaveFailed": "Non è stato possibile salvare il gruppo di clienti. Riprovare.",
+  "billingCustomerGroup": "Gruppo di clienti",
+  "billingCustomerGroupNone": "Nessun gruppo",
+  "billingCustomerGroupNotSaved": "Il cliente è stato salvato, ma non il suo gruppo. {reason}"
+}

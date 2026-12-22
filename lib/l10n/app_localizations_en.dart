@@ -6889,6 +6889,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer is no longer one of yours. Nothing was saved.';
 
   @override
+  String get billingCustomerGroup => 'Customer group';
+
+  @override
+  String get billingCustomerGroupNone => 'No group';
+
+  @override
+  String billingCustomerGroupNotSaved(String reason) {
+    return 'The customer was saved, but not its group. $reason';
+  }
+
+  @override
   String get billingCustomerIdentity => 'Identity';
 
   @override
@@ -11211,6 +11222,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'No contact yet.';
+
+  @override
+  String get customerGroupAdd => 'New group';
+
+  @override
+  String get customerGroupArchivedRefused =>
+      'This customer group is archived: no other customer can be put in it.';
+
+  @override
+  String get customerGroupCode => 'Code';
+
+  @override
+  String get customerGroupCodeHint =>
+      'A short code of your own, for example RESALE';
+
+  @override
+  String customerGroupCodeInvalid(int max) {
+    return 'Give the group a code of at most $max characters.';
+  }
+
+  @override
+  String get customerGroupCodeTaken =>
+      'Another customer group already has this code.';
+
+  @override
+  String get customerGroupEditTitle => 'Edit customer group';
+
+  @override
+  String get customerGroupName => 'Name';
+
+  @override
+  String customerGroupNameInvalid(int max) {
+    return 'Give the group a name of at most $max characters.';
+  }
+
+  @override
+  String get customerGroupNewTitle => 'New customer group';
+
+  @override
+  String get customerGroupSaveFailed =>
+      'The customer group could not be saved. Try again.';
+
+  @override
+  String get customerGroupStale =>
+      'This customer group changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get customerGroupUnknown =>
+      'This customer group is no longer one of yours.';
+
+  @override
+  String get customerGroupsEmpty => 'No customer groups yet.';
+
+  @override
+  String get customerGroupsSubtitle =>
+      'The groups you sort your billing customers into';
+
+  @override
+  String get customerGroupsTitle => 'Customer groups';
 
   @override
   String get customerLinksColumnAsked => 'Asked on';

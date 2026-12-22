@@ -7,11 +7,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/billing_customer.dart';
+import '../domain/customer_group.dart';
+import 'supabase_customer_group_repository.dart';
 
 class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
   const SupabaseBillingCustomerRepository(this._client);
 
   final SupabaseClient _client;
+
+  @override
+  CustomerGroupRepository get groups => SupabaseCustomerGroupRepository(_client);
 
   @override
   Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false}) async {

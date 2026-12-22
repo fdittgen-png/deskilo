@@ -661,7 +661,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 <!-- anchor: user.workspace.master-data.partners -->
 #### Geschäftspartner
 
-**Lieferanten** und **Rechnungskunden**.
+**Lieferanten**, **Rechnungskunden** und **Kundengruppen**.
 
 <!-- anchor: user.workspace.master-data.organisation -->
 #### Organisation

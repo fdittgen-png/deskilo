@@ -6969,6 +6969,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce client n\'est plus l\'un des vôtres. Rien n\'a été enregistré.';
 
   @override
+  String get billingCustomerGroup => 'Groupe de clients';
+
+  @override
+  String get billingCustomerGroupNone => 'Aucun groupe';
+
+  @override
+  String billingCustomerGroupNotSaved(String reason) {
+    return 'Le client a été enregistré, mais pas son groupe. $reason';
+  }
+
+  @override
   String get billingCustomerIdentity => 'Identité';
 
   @override
@@ -11339,6 +11350,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get customerContactsNone => 'Aucun contact pour l\'instant.';
+
+  @override
+  String get customerGroupAdd => 'Nouveau groupe';
+
+  @override
+  String get customerGroupArchivedRefused =>
+      'Ce groupe de clients est archivé : aucun autre client ne peut y être placé.';
+
+  @override
+  String get customerGroupCode => 'Code';
+
+  @override
+  String get customerGroupCodeHint =>
+      'Un code court de votre choix, par exemple REVENTE';
+
+  @override
+  String customerGroupCodeInvalid(int max) {
+    return 'Donnez au groupe un code de $max caractères au plus.';
+  }
+
+  @override
+  String get customerGroupCodeTaken =>
+      'Un autre groupe de clients a déjà ce code.';
+
+  @override
+  String get customerGroupEditTitle => 'Modifier le groupe de clients';
+
+  @override
+  String get customerGroupName => 'Nom';
+
+  @override
+  String customerGroupNameInvalid(int max) {
+    return 'Donnez au groupe un nom de $max caractères au plus.';
+  }
+
+  @override
+  String get customerGroupNewTitle => 'Nouveau groupe de clients';
+
+  @override
+  String get customerGroupSaveFailed =>
+      'Le groupe de clients n’a pas pu être enregistré. Réessayez.';
+
+  @override
+  String get customerGroupStale =>
+      'Ce groupe de clients a changé depuis que vous l’avez ouvert. Fermez-le et rouvrez-le ; rien n’a été enregistré.';
+
+  @override
+  String get customerGroupUnknown =>
+      'Ce groupe de clients ne fait plus partie des vôtres.';
+
+  @override
+  String get customerGroupsEmpty => 'Aucun groupe de clients pour le moment.';
+
+  @override
+  String get customerGroupsSubtitle =>
+      'Les groupes dans lesquels vous classez vos clients facturés';
+
+  @override
+  String get customerGroupsTitle => 'Groupes de clients';
 
   @override
   String get customerLinksColumnAsked => 'Demandé le';

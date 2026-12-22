@@ -9035,6 +9035,24 @@
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerGroup": "Customer group",
+  "@billingCustomerGroup": {
+    "description": "the choice of a group in the form of a billing customer, and its field on the record"
+  },
+  "billingCustomerGroupNone": "No group",
+  "@billingCustomerGroupNone": {
+    "description": "the choice of no customer group"
+  },
+  "billingCustomerGroupNotSaved": "The customer was saved, but not its group. {reason}",
+  "@billingCustomerGroupNotSaved": {
+    "description": "the form of a billing customer when the group was refused; reason is a whole sentence",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "This customer group is archived."
+      }
+    }
+  },
   "billingCustomerIdentity": "Identity",
   "@billingCustomerIdentity": {
     "description": "the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed"
@@ -14750,6 +14768,82 @@
   "customerContactsNone": "No contact yet.",
   "@customerContactsNone": {
     "description": "said in a customer's contacts section when the customer has no contact"
+  },
+  "customerGroupAdd": "New group",
+  "@customerGroupAdd": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupArchivedRefused": "This customer group is archived: no other customer can be put in it.",
+  "@customerGroupArchivedRefused": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCode": "Code",
+  "@customerGroupCode": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCodeHint": "A short code of your own, for example RESALE",
+  "@customerGroupCodeHint": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupCodeInvalid": "Give the group a code of at most {max} characters.",
+  "@customerGroupCodeInvalid": {
+    "description": "the page of the customer groups: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "customerGroupCodeTaken": "Another customer group already has this code.",
+  "@customerGroupCodeTaken": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupEditTitle": "Edit customer group",
+  "@customerGroupEditTitle": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupName": "Name",
+  "@customerGroupName": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupNameInvalid": "Give the group a name of at most {max} characters.",
+  "@customerGroupNameInvalid": {
+    "description": "the page of the customer groups: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "customerGroupNewTitle": "New customer group",
+  "@customerGroupNewTitle": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupSaveFailed": "The customer group could not be saved. Try again.",
+  "@customerGroupSaveFailed": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupStale": "This customer group changed since you opened it. Close it and open it again; nothing was saved.",
+  "@customerGroupStale": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupUnknown": "This customer group is no longer one of yours.",
+  "@customerGroupUnknown": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupsEmpty": "No customer groups yet.",
+  "@customerGroupsEmpty": {
+    "description": "the page of the customer groups: a label, a hint or a refusal"
+  },
+  "customerGroupsSubtitle": "The groups you sort your billing customers into",
+  "@customerGroupsSubtitle": {
+    "description": "one line under the title and on the card of the customer groups"
+  },
+  "customerGroupsTitle": "Customer groups",
+  "@customerGroupsTitle": {
+    "description": "the page of the customer groups and its card on the master data page"
   },
   "customerLinksColumnAsked": "Asked on",
   "@customerLinksColumnAsked": {
