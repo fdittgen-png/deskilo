@@ -43877,9 +43877,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lesen nur die Fachkraft, für die er ist, und wer die Leistungen verwaltet.';
 
   @override
-  String get sessionRoomReserveRooms => 'Raum';
-
-  @override
   String get sessionRoomReserveRoomsLater =>
       'Wählen Sie Zweck und Zeit, um die freien Räume zu sehen.';
 

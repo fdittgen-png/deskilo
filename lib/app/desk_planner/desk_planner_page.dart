@@ -305,7 +305,7 @@ class _Week extends ConsumerWidget {
       roomBooked: read.booked,
       held: (
         holds: holds.value ?? const [], // empty-ok: a failed read is said above
-        onOpen: (h) => showRoomHold(context, ref, workspaceId: workspaceId, hold: h),
+        onOpen: (h) => RoomHoldSheet.open(context, ref, workspaceId: workspaceId, hold: h),
       ),
       dayOf: calendar.dateOf,
       otherName: (s) => switch (source) {

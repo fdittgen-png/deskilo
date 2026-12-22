@@ -55,10 +55,6 @@
   "@sessionRoomTimesOrder": {
     "description": "the sheet that reserves a room: the end is not after the start"
   },
-  "sessionRoomReserveRooms": "Room",
-  "@sessionRoomReserveRooms": {
-    "description": "the sheet that reserves a room: the heading over the rooms at the chosen time"
-  },
   "sessionRoomReserveRoomsLater": "Choose what the room is for and the time to see which rooms are free.",
   "@sessionRoomReserveRoomsLater": {
     "description": "the sheet that reserves a room: the rooms are listed once the purpose and the time are known"

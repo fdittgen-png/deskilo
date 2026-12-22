@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
+import '../../../core/text/collation.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_room_reservations.dart';
 
@@ -42,6 +43,10 @@ class RoomReserveRules {
   bool _waits(RoomPurpose purpose) =>
       approval == 'always' || (approval == 'own_work' && purpose == RoomPurpose.ownWork);
 }
+
+/// The longest reservation, and the longest block, whatever the rules say (session_room_reservations's own limits).
+const _longest = Duration(hours: Duration.hoursPerDay);
+const _longestBlock = Duration(days: 31);
 
 /// One reservation as the store keeps it.
 typedef KeptRoomReservation = ({String workspaceId, String roomId, RoomHoldDetails details});
@@ -150,16 +155,16 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     final answers = <RoomAvailability>[];
     for (final room in await _rooms(check.workspaceId)) {
       if (room.retired && room.id != moved?.roomId) continue;
-      try {
-        final waits = _checked(caller, room.id, purpose, check.from, check.to) ||
-            (caller.manages && moved?.details.state == RoomReservationState.requested);
-        await _free(check.workspaceId, room.id, check.from, check.to, except: check.movingId);
-        answers.add(RoomAvailability(roomId: room.id, name: room.name, waits: waits));
-      } on PostgrestException catch (e) {
-        answers.add(RoomAvailability(roomId: room.id, name: room.name, refusal: '${e.details}'));
-      }
+      final refusal = _ruledOut(caller, room.id, purpose, check.from, check.to) ??
+          await _taken(check.workspaceId, room.id, check.from, check.to, except: check.movingId);
+      answers.add(RoomAvailability(
+        roomId: room.id,
+        name: room.name,
+        waits: refusal == null && _waits(caller, room.id, purpose, moved: moved),
+        refusal: refusal == null ? null : '${refusal.details}',
+      ));
     }
-    return answers..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    return answers..sort((a, b) => compareNames(a.name, b.name));
   }
 
   @override
@@ -177,8 +182,8 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
       if (practitioner == null || (!caller.manages && practitioner != caller.practitionerId)) throw _refused('not_own');
     }
     _times(purpose, request.startsAt, request.endsAt);
-    final waits = _checked(caller, request.roomId, purpose, request.startsAt, request.endsAt);
-    await _free(workspaceId, request.roomId, request.startsAt, request.endsAt);
+    await _allowed(workspaceId, caller, request.roomId, purpose, (from: request.startsAt, to: request.endsAt));
+    final waits = _waits(caller, request.roomId, purpose);
     final names = await _practitioners?.call(workspaceId) ?? const <String, String>{};
     return _keep(workspaceId, requestId, request.intent, request.roomId, RoomHoldDetails(
       reservationId: 'room-reservation-${++store.next}',
@@ -208,9 +213,8 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
     final purpose = held.details.purpose!;
     await _release(workspaceId, held, caller);
     _times(purpose, startsAt, endsAt);
-    final waits = _checked(caller, roomId, purpose, startsAt, endsAt) ||
-        (caller.manages && held.details.state == RoomReservationState.requested);
-    await _free(workspaceId, roomId, startsAt, endsAt, except: reservationId);
+    await _allowed(workspaceId, caller, roomId, purpose, (from: startsAt, to: endsAt), except: reservationId);
+    final waits = _waits(caller, roomId, purpose, moved: held);
     return _keep(workspaceId, requestId, asked, roomId, _with(
       held.details,
       waits ? RoomReservationState.requested : RoomReservationState.reserved,
@@ -288,34 +292,54 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
   }
 
   static void _times(RoomPurpose purpose, DateTime from, DateTime to) {
-    final most = purpose == RoomPurpose.notBookable ? const Duration(days: 31) : const Duration(hours: 24);
+    final most = purpose == RoomPurpose.notBookable ? _longestBlock : _longest;
     if (!from.isBefore(to) || to.difference(from) > most) throw _refused('times');
   }
 
-  /// The rules of [roomId] for a caller they bind; whether the reservation then waits for an approval.
-  bool _checked(RoomCaller caller, String roomId, RoomPurpose purpose, DateTime from, DateTime to) {
+  /// Refused when a rule keeps [caller] off [roomId] then, or when something takes it.
+  Future<void> _allowed(
+    String workspaceId,
+    RoomCaller caller,
+    String roomId,
+    RoomPurpose purpose,
+    ({DateTime from, DateTime to}) span, {
+    String? except,
+  }) async {
+    final refusal = _ruledOut(caller, roomId, purpose, span.from, span.to) ??
+        await _taken(workspaceId, roomId, span.from, span.to, except: except);
+    if (refusal != null) throw refusal;
+  }
+
+  /// Whether a reservation of [caller] waits for an approval: by the rules, or because it still did when a manager
+  /// moved it ([moved]).
+  bool _waits(RoomCaller caller, String roomId, RoomPurpose purpose, {KeptRoomReservation? moved}) => caller.manages
+      ? moved?.details.state == RoomReservationState.requested
+      : (_rules?.call(roomId) ?? const RoomReserveRules())._waits(purpose);
+
+  /// The rule that keeps a caller it binds off [roomId]; null when none does.
+  PostgrestException? _ruledOut(RoomCaller caller, String roomId, RoomPurpose purpose, DateTime from, DateTime to) {
     final now = _now();
-    if (!(caller.manages ? to : from).isAfter(now)) throw _refused('past');
-    if (caller.manages) return false;
+    if (!(caller.manages ? to : from).isAfter(now)) return _refused('past');
+    if (caller.manages) return null;
     final rules = _rules?.call(roomId) ?? const RoomReserveRules();
     if (purpose == RoomPurpose.ownWork) {
-      if (!rules.ownWork) throw _refused('own_work_closed');
+      if (!rules.ownWork) return _refused('own_work_closed');
       final start = _wall(from), end = _wall(to);
       final midnight = DateTime.utc(start.year, start.month, start.day);
       int minuteOf(DateTime wall) =>
           DateTime.utc(wall.year, wall.month, wall.day, wall.hour, wall.minute).difference(midnight).inMinutes;
       if (minuteOf(start) < rules.fromMinute || minuteOf(end) > rules.untilMinute) {
-        throw _refused('hours', {'from': _clock(rules.fromMinute), 'until': _clock(rules.untilMinute)});
+        return _refused('hours', {'from': _clock(rules.fromMinute), 'until': _clock(rules.untilMinute)});
       }
     }
     if (from.isBefore(now.add(Duration(minutes: rules.noticeMinutes)))) {
-      throw _refused('too_late', {'minutes': rules.noticeMinutes});
+      return _refused('too_late', {'minutes': rules.noticeMinutes});
     }
-    if (from.isAfter(now.add(Duration(days: rules.aheadDays)))) throw _refused('too_early', {'days': rules.aheadDays});
+    if (from.isAfter(now.add(Duration(days: rules.aheadDays)))) return _refused('too_early', {'days': rules.aheadDays});
     final minutes = to.difference(from).inMinutes;
-    if (minutes < rules.minMinutes) throw _refused('too_short', {'minutes': rules.minMinutes});
-    if (minutes > rules.maxMinutes) throw _refused('too_long', {'minutes': rules.maxMinutes});
-    return rules._waits(purpose);
+    if (minutes < rules.minMinutes) return _refused('too_short', {'minutes': rules.minMinutes});
+    if (minutes > rules.maxMinutes) return _refused('too_long', {'minutes': rules.maxMinutes});
+    return null;
   }
 
   static String _clock(int minute) =>
@@ -323,8 +347,8 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
 
   String _wallClock(DateTime instant) => _clock(_wall(instant).hour * 60 + _wall(instant).minute);
 
-  /// Refused with the first thing that takes [roomId] then.
-  Future<void> _free(String workspaceId, String roomId, DateTime from, DateTime to, {String? except}) async {
+  /// The first thing that takes [roomId] then, as a refusal; null when it is free.
+  Future<PostgrestException?> _taken(String workspaceId, String roomId, DateTime from, DateTime to, {String? except}) async {
     bool meets(DateTime start, DateTime end) => start.isBefore(to) && end.isAfter(from);
     final takers = [
       for (final k in _live(workspaceId))
@@ -335,8 +359,9 @@ class InMemorySessionRoomReservations implements SessionRoomReservationPort {
           (by: c.appointment ? 'appointment' : 'class', from: c.startsAt, until: c.endsAt),
     ]..sort((a, b) => a.from.compareTo(b.from));
     if (takers.firstOrNull case final first?) {
-      throw _refused('room_taken', {'by': first.by, 'from': _wallClock(first.from), 'until': _wallClock(first.until)});
+      return _refused('room_taken', {'by': first.by, 'from': _wallClock(first.from), 'until': _wallClock(first.until)});
     }
+    return null;
   }
 
   /// Refused when [held] can no longer be given up: over, too late for its practitioner, or with people booked inside.

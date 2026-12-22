@@ -24610,7 +24610,6 @@
   "sessionRoomReserveNoRooms": "Es gibt noch keinen Raum: Fügen Sie unter Kursräume einen hinzu.",
   "sessionRoomReserveNote": "Notiz (optional)",
   "sessionRoomReserveNoteHelper": "Lesen nur die Fachkraft, für die er ist, und wer die Leistungen verwaltet.",
-  "sessionRoomReserveRooms": "Raum",
   "sessionRoomReserveRoomsLater": "Wählen Sie Zweck und Zeit, um die freien Räume zu sehen.",
   "sessionRoomReserveSubmit": "Reservieren",
   "sessionRoomReserveUntil": "Bis {time}",

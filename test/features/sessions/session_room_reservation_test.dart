@@ -14,6 +14,10 @@ import 'package:deskilo/features/sessions/data/in_memory_session_resources.dart'
 import 'package:deskilo/features/sessions/data/in_memory_session_room_reservations.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
+import 'package:deskilo/features/sessions/presentation/session_room_hold_sheet.dart';
+import 'package:deskilo/features/sessions/presentation/session_room_reserve_fields.dart';
+import 'package:deskilo/features/sessions/presentation/session_room_reserve_sheet.dart';
+import 'package:deskilo/features/sessions/presentation/widgets/session_room_holds.dart';
 import 'package:deskilo/features/sessions/providers/session_room_reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -356,6 +360,48 @@ void main() {
     await _tap(tester, _key('room-reserve-room-a'));
     await _tap(tester, _key('room-reserve-submit'));
     expect(find.descendant(of: _key('room-holds'), matching: find.textContaining('Cleaning or maintenance')), findsOneWidget);
+  });
+
+  testWidgets('the hours are changed by the clock, and an end before the start is said', (tester) async {
+    final rooms = _store(_emil);
+    await _pump(tester, rooms, size: _phone, permissions: _emilHolds);
+    await _tap(tester, _key('room-reserve-open'));
+    expect(find.byType(RoomReserveTimes), findsOneWidget);
+    await _tap(tester, _key('room-reserve-from'));
+    final picker = tester.element(find.byType(TimePickerDialog));
+    Navigator.of(picker).pop(const TimeOfDay(hour: 15, minute: 30));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: _key('room-reserve-from'), matching: find.textContaining('15:30')), findsOneWidget);
+    await _tap(tester, _key('room-reserve-purpose-own_work'));
+    expect(_key('room-reserve-rooms-later'), findsOneWidget, reason: 'no room is judged for hours that run backwards');
+    await _tap(tester, _key('room-reserve-submit'));
+    expect(find.text('The end comes after the start.'), findsOneWidget);
+    expect(rooms.sent, isEmpty);
+  });
+
+  testWidgets('each sheet and question opens from its own opener, and closes changing nothing', (tester) async {
+    final rooms = _store(_ada, kept: [_kept('r', 't', RoomPurpose.ownWork)]);
+    await _pump(tester, rooms, size: _phone, permissions: _adaHolds);
+    final page = tester.element(find.byType(RoomReserveButton));
+    final hold = (await rooms.holds('ws-1', from: _tomorrow(0), to: _tomorrow(23))).single;
+    for (final (open, key) in <(Future<void> Function(WidgetRef), String)>[
+      ((ref) => RoomReserveSheet.open(page, ref, workspaceId: 'ws-1', day: _tomorrow(0)), 'room-reserve-submit'),
+      ((ref) => RoomHoldSheet.open(page, ref, workspaceId: 'ws-1', hold: hold), 'room-hold-sheet'),
+      ((ref) => RoomHoldSheet.cancel(page, ref, 'ws-1', hold, hold.details!), 'room-hold-cancel-ask'),
+    ]) {
+      unawaited(open(page as WidgetRef));
+      await tester.pumpAndSettle();
+      expect(_key(key), findsOneWidget);
+      Navigator.of(tester.element(_key(key))).pop();
+      await tester.pumpAndSettle();
+      expect(_key(key), findsNothing);
+    }
+    expect(await rooms.holds('ws-1', from: _tomorrow(0), to: _tomorrow(23)), hasLength(1));
+
+    final time = RoomReserveTimes.pickMinute(page, 9 * 60, 'From');
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(TimePickerDialog))).pop();
+    expect(await time, isNull);
   });
 
   testWidgets('the holder finds their reservation in their own week, marked there', (tester) async {

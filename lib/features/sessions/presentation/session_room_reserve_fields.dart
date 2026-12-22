@@ -207,6 +207,16 @@ class RoomReserveTimes extends StatelessWidget {
   final RoomReserveDraft draft;
   final VoidCallback refresh;
 
+  /// Asks for a time of day, opened on [minute] after midnight and headed [label]; null when none was chosen.
+  static Future<int?> pickMinute(BuildContext context, int minute, String label) async {
+    final picked = await showAppTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minute ~/ _hour, minute: minute % _hour),
+      helpText: label,
+    );
+    return picked == null ? null : picked.hour * _hour + picked.minute;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -217,13 +227,9 @@ class RoomReserveTimes extends StatelessWidget {
       icon: const Icon(Icons.schedule_outlined),
       label: Text(label),
       onPressed: () async {
-        final picked = await showAppTimePicker(
-          context: context,
-          initialTime: TimeOfDay(hour: minute ~/ _hour, minute: minute % _hour),
-          helpText: label,
-        );
+        final picked = await pickMinute(context, minute, label);
         if (picked == null) return;
-        onPicked(picked.hour * _hour + picked.minute);
+        onPicked(picked);
         refresh();
       },
     );
@@ -272,7 +278,7 @@ class RoomReserveRooms extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.sessionRoomReserveRooms, style: Theme.of(context).textTheme.titleSmall),
+        Text(l10n.sessionTimetableRoom, style: Theme.of(context).textTheme.titleSmall),
         if (asked == null)
           Text(l10n.sessionRoomReserveRoomsLater, key: const ValueKey('room-reserve-rooms-later'))
         else
@@ -290,6 +296,7 @@ class RoomReserveRooms extends ConsumerWidget {
   }
 
   Widget _list(AppLocalizations l10n, List<RoomAvailability> rooms) => RadioGroup<String>(
+    key: const ValueKey('room-reserve-rooms'),
     groupValue: draft.roomId,
     onChanged: (id) {
       draft.roomId = id;

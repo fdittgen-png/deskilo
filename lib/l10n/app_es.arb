@@ -24610,7 +24610,6 @@
   "sessionRoomReserveNoRooms": "Todavía no hay ninguna sala: añada una en Salas de sesiones.",
   "sessionRoomReserveNote": "Nota (opcional)",
   "sessionRoomReserveNoteHelper": "La leen el profesional para quien es y quien gestiona los servicios.",
-  "sessionRoomReserveRooms": "Sala",
   "sessionRoomReserveRoomsLater": "Elija para qué es la sala y la hora para ver las salas libres.",
   "sessionRoomReserveSubmit": "Reservar",
   "sessionRoomReserveUntil": "Hasta las {time}",

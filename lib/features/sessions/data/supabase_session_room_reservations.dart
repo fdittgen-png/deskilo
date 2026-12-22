@@ -7,8 +7,11 @@ import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/retry.dart';
+import '../../../core/failure/app_failure.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/session_room_reservations.dart';
 
 class SupabaseSessionRoomReservations implements SessionRoomReservationPort {
@@ -29,10 +32,12 @@ class SupabaseSessionRoomReservations implements SessionRoomReservationPort {
         'p_to': to.toUtc().toIso8601String(),
       });
       return [for (final row in rows as List) RoomHold.fromJson(row)];
-    } on PostgrestException catch (e) {
+    } on Object catch (e, st) {
+      final failure = appFailureFrom(e);
+      if (failure is! Refusal || failure.code != PgCode.pgrstFunctionNotFound) rethrow;
       // an installation from before the reservations holds none: its rosters and its planner open as they did
-      if (isMissingFunction(e)) return const [];
-      rethrow;
+      TraceLogger.instance.warn('sessions', 'this server keeps no room reservations', error: e, stackTrace: st);
+      return const [];
     }
   }
 

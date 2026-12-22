@@ -29,74 +29,77 @@ import 'session_room_reserve_sheet.dart';
 /// What was chosen in the sheet, done once it is closed.
 enum _HoldAct { plan, move, cancel }
 
-/// Opens [hold]; nothing opens for one its reader knows no more of than that the room is taken.
-Future<void> showRoomHold(BuildContext context, WidgetRef ref, {required String workspaceId, required RoomHold hold}) async {
-  final details = hold.details;
-  if (details == null) return;
-  final act = await showTask<_HoldAct>(
-    context,
-    size: TaskSize.standard,
-    builder: (_) => _RoomHoldSheet(hold: hold, details: details),
-  );
-  if (act == null || !context.mounted) return;
-  switch (act) {
-    case _HoldAct.plan:
-      await ref.read(planClassInRoomProvider)?.call(context, ref, workspaceId, hold);
-    case _HoldAct.move:
-      final day = ref.read(businessDateOfProvider)(details.startsAt);
-      await showRoomReserveSheet(context, ref, workspaceId: workspaceId, day: day, moving: hold);
-    case _HoldAct.cancel:
-      await _cancel(context, ref, workspaceId, hold, details);
+/// One reservation opened, and what its reader chose done.
+abstract final class RoomHoldSheet {
+  /// Opens [hold]; nothing opens for one its reader knows no more of than that the room is taken.
+  static Future<void> open(BuildContext context, WidgetRef ref, {required String workspaceId, required RoomHold hold}) async {
+    final details = hold.details;
+    if (details == null) return;
+    final act = await showTask<_HoldAct>(
+      context,
+      size: TaskSize.standard,
+      builder: (_) => _RoomHoldBody(hold: hold, details: details),
+    );
+    if (act == null || !context.mounted) return;
+    switch (act) {
+      case _HoldAct.plan:
+        await ref.read(planClassInRoomProvider)?.call(context, ref, workspaceId, hold);
+      case _HoldAct.move:
+        final day = ref.read(businessDateOfProvider)(details.startsAt);
+        await RoomReserveSheet.open(context, ref, workspaceId: workspaceId, day: day, moving: hold);
+      case _HoldAct.cancel:
+        await cancel(context, ref, workspaceId, hold, details);
+    }
   }
-}
 
-/// Asks, then cancels [hold]; says what became of it.
-Future<void> _cancel(BuildContext context, WidgetRef ref, String workspaceId, RoomHold hold, RoomHoldDetails details) async {
-  final l10n = context.l10n;
-  final hours = roomHoursWords(businessClockFormatOf(context), details.startsAt, details.endsAt,
-      dateOf: ref.read(businessDateOfProvider), day: true);
-  final go = await showAppDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      key: const ValueKey('room-hold-cancel-ask'),
-      title: Text(l10n.sessionRoomCancelTitle),
-      content: Text(l10n.sessionRoomCancelBody(hold.room, hours)),
-      actions: [
-        TextButton(
-          key: const ValueKey('room-hold-keep'),
-          onPressed: () => Navigator.of(dialog).pop(false),
-          child: Text(l10n.sessionRoomCancelKeep),
-        ),
-        FilledButton(
-          key: const ValueKey('room-hold-cancel-confirm'),
-          onPressed: () => Navigator.of(dialog).pop(true),
-          child: Text(l10n.sessionRoomCancelAction),
-        ),
-      ],
-    ),
-  );
-  if (go != true || !context.mounted) return;
-  final outcome = await ref
-      .read(sessionRoomReservationCommandsProvider)
-      .cancel(workspaceId, reservationId: details.reservationId);
-  if (!context.mounted) return;
-  ref
-    ..invalidate(sessionRoomHoldsProvider)
-    ..invalidate(roomAvailabilityProvider);
-  switch (outcome) {
-    case RoomCommandDone(:final answer) || RoomCommandEarlierMade(:final answer):
-      AppSnack.success(context,
-          answer.sessionsLeft > 0 ? l10n.sessionRoomCancelledLeft(answer.sessionsLeft) : l10n.sessionRoomCancelled);
-    case RoomCommandRefused(:final error):
-      AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionRoomReserveFailed);
-    case RoomCommandLost():
-      AppSnack.error(context, l10n.sessionRoomCancelLost);
+  /// Asks, then cancels [hold]; says what became of it.
+  static Future<void> cancel(BuildContext context, WidgetRef ref, String workspaceId, RoomHold hold, RoomHoldDetails details) async {
+    final l10n = context.l10n;
+    final hours = roomHoursWords(businessClockFormatOf(context), details.startsAt, details.endsAt,
+        dateOf: ref.read(businessDateOfProvider), day: true);
+    final go = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        key: const ValueKey('room-hold-cancel-ask'),
+        title: Text(l10n.sessionRoomCancelTitle),
+        content: Text(l10n.sessionRoomCancelBody(hold.room, hours)),
+        actions: [
+          TextButton(
+            key: const ValueKey('room-hold-keep'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(l10n.sessionRoomCancelKeep),
+          ),
+          FilledButton(
+            key: const ValueKey('room-hold-cancel-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(l10n.sessionRoomCancelAction),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !context.mounted) return;
+    final outcome = await ref
+        .read(sessionRoomReservationCommandsProvider)
+        .cancel(workspaceId, reservationId: details.reservationId);
+    if (!context.mounted) return;
+    ref
+      ..invalidate(sessionRoomHoldsProvider)
+      ..invalidate(roomAvailabilityProvider);
+    switch (outcome) {
+      case RoomCommandDone(:final answer) || RoomCommandEarlierMade(:final answer):
+        AppSnack.success(context,
+            answer.sessionsLeft > 0 ? l10n.sessionRoomCancelledLeft(answer.sessionsLeft) : l10n.sessionRoomCancelled);
+      case RoomCommandRefused(:final error):
+        AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionRoomReserveFailed);
+      case RoomCommandLost():
+        AppSnack.error(context, l10n.sessionRoomCancelLost);
+    }
   }
 }
 
 /// What the reservation says, and what its reader may do with it.
-class _RoomHoldSheet extends ConsumerWidget {
-  const _RoomHoldSheet({required this.hold, required this.details});
+class _RoomHoldBody extends ConsumerWidget {
+  const _RoomHoldBody({required this.hold, required this.details});
 
   final RoomHold hold;
   final RoomHoldDetails details;

@@ -68042,12 +68042,6 @@ abstract class AppLocalizations {
   /// **'Read by the practitioner it is for and by whoever manages the services.'**
   String get sessionRoomReserveNoteHelper;
 
-  /// the sheet that reserves a room: the heading over the rooms at the chosen time
-  ///
-  /// In en, this message translates to:
-  /// **'Room'**
-  String get sessionRoomReserveRooms;
-
   /// the sheet that reserves a room: the rooms are listed once the purpose and the time are known
   ///
   /// In en, this message translates to:

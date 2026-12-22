@@ -10,7 +10,6 @@
   "sessionRoomReserveFrom": "Desde las {time}",
   "sessionRoomReserveUntil": "Hasta las {time}",
   "sessionRoomTimesOrder": "El final es posterior al inicio.",
-  "sessionRoomReserveRooms": "Sala",
   "sessionRoomReserveRoomsLater": "Elija para qué es la sala y la hora para ver las salas libres.",
   "sessionRoomReserveNoRooms": "Todavía no hay ninguna sala: añada una en Salas de sesiones.",
   "sessionRoomNeeded": "Elija una sala libre.",

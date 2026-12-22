@@ -31,70 +31,73 @@ import 'session_timetable_fields.dart' show timetableDayStart;
 /// The longest note a reservation carries, as the server counts it.
 const _noteMax = 200;
 
-/// Opens the sheet on [day] (a business date), or on the reservation [moving], which must carry its details; true when it
-/// was reserved or moved.
-Future<bool> showRoomReserveSheet(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required DateTime day,
-  RoomHold? moving,
-}) async {
-  final calendar = ref.read(readyWorkspaceContextProvider)?.calendar;
-  if (calendar == null) return false;
-  final l10n = context.l10n;
-  final format = businessClockFormatOf(context);
-  final draft = switch (moving?.details) {
-    final held? => RoomReserveDraft.moving(moving!.roomId, held, calendar),
-    null => RoomReserveDraft.on(day, startMinute: timetableDayStart(ref), now: calendar.wall(ref.read(clockProvider).now())),
-  };
-  final note = TextEditingController();
-  return showScopedFormSheet(
-    context,
-    (ref) => AppFormSheet(
-      title: moving == null ? l10n.sessionRoomReserveAction : l10n.sessionRoomMoveAction,
-      submitLabel: moving == null ? l10n.sessionRoomReserveSubmit : l10n.sessionRoomMoveSubmit,
-      submitKey: const ValueKey('room-reserve-submit'),
-      onDispose: note.dispose,
-      validate: () => _problems(ref, l10n, workspaceId, draft, calendar),
-      onSubmit: () => _send(ref, l10n, format, workspaceId, draft..note = note.text, calendar),
-      builder: (context, refresh) => [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(draft.waitsForSomebody ? l10n.sessionRoomMoveWaits : l10n.sessionRoomReserveLead,
-                  key: const ValueKey('room-reserve-lead')),
-            ),
-            HelpDot(l10n.sessionRoomReserveAction, anchor: HelpAnchor.sessionRoomReserve),
-          ],
-        ),
-        const FormGap(),
-        if (moving == null) ...[
-          _Asked(workspaceId: workspaceId, draft: draft, refresh: refresh),
-          const FormGap(),
-        ],
-        RoomReserveTimes(draft: draft, refresh: refresh),
-        const FormGap(),
-        RoomReserveRooms(
-          check: draft.check(workspaceId, calendar),
-          draft: draft,
-          refresh: refresh,
-        ),
-        if (moving == null) ...[
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('room-reserve-note'),
-            controller: note,
-            label: l10n.sessionRoomReserveNote,
-            helper: l10n.sessionRoomReserveNoteHelper,
-            maxLength: _noteMax,
-            textCapitalization: TextCapitalization.sentences,
+/// The sheet a room is reserved in, or a reservation moved.
+abstract final class RoomReserveSheet {
+  /// Opens the sheet on [day] (a business date), or on the reservation [moving], which must carry its details; true when it
+  /// was reserved or moved.
+  static Future<bool> open(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required DateTime day,
+    RoomHold? moving,
+  }) async {
+    final calendar = ref.read(readyWorkspaceContextProvider)?.calendar;
+    if (calendar == null) return false;
+    final l10n = context.l10n;
+    final format = businessClockFormatOf(context);
+    final draft = switch (moving?.details) {
+      final held? => RoomReserveDraft.moving(moving!.roomId, held, calendar),
+      null => RoomReserveDraft.on(day, startMinute: timetableDayStart(ref), now: calendar.wall(ref.read(clockProvider).now())),
+    };
+    final note = TextEditingController();
+    return showScopedFormSheet(
+      context,
+      (ref) => AppFormSheet(
+        title: moving == null ? l10n.sessionRoomReserveAction : l10n.sessionRoomMoveAction,
+        submitLabel: moving == null ? l10n.sessionRoomReserveSubmit : l10n.sessionRoomMoveSubmit,
+        submitKey: const ValueKey('room-reserve-submit'),
+        onDispose: note.dispose,
+        validate: () => _problems(ref, l10n, workspaceId, draft, calendar),
+        onSubmit: () => _send(ref, l10n, format, workspaceId, draft..note = note.text, calendar),
+        builder: (context, refresh) => [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(draft.waitsForSomebody ? l10n.sessionRoomMoveWaits : l10n.sessionRoomReserveLead,
+                    key: const ValueKey('room-reserve-lead')),
+              ),
+              HelpDot(l10n.sessionRoomReserveAction, anchor: HelpAnchor.sessionRoomReserve),
+            ],
           ),
+          const FormGap(),
+          if (moving == null) ...[
+            _Asked(workspaceId: workspaceId, draft: draft, refresh: refresh),
+            const FormGap(),
+          ],
+          RoomReserveTimes(draft: draft, refresh: refresh),
+          const FormGap(),
+          RoomReserveRooms(
+            check: draft.check(workspaceId, calendar),
+            draft: draft,
+            refresh: refresh,
+          ),
+          if (moving == null) ...[
+            const FormGap(),
+            AppTextField(
+              key: const ValueKey('room-reserve-note'),
+              controller: note,
+              label: l10n.sessionRoomReserveNote,
+              helper: l10n.sessionRoomReserveNoteHelper,
+              maxLength: _noteMax,
+              textCapitalization: TextCapitalization.sentences,
+            ),
+          ],
         ],
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 /// What the form names before anything is sent: the purpose, whom it is for, the day, the hours, the room. A room that

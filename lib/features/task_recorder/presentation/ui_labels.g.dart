@@ -9302,7 +9302,6 @@ Map<String, _Getter> _part16() => {
   'sessionProductQuotaMonth': (l) => l.sessionProductQuotaMonth,
   'sessionProductTermsUnlimited': (l) => l.sessionProductTermsUnlimited,
   'sessionRoomHoldTaken': (l) => l.sessionRoomHoldTaken,
-  'sessionRoomReserveRooms': (l) => l.sessionRoomReserveRooms,
   'sessionRosterClosedNote': (l) => l.sessionRosterClosedNote,
   'settingChoiceCounterFiscalObligationNone': (l) => l.settingChoiceCounterFiscalObligationNone,
   'settingGroupBusiness': (l) => l.settingGroupBusiness,

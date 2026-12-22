@@ -10,7 +10,6 @@
   "sessionRoomReserveFrom": "Von {time}",
   "sessionRoomReserveUntil": "Bis {time}",
   "sessionRoomTimesOrder": "Das Ende liegt nach dem Beginn.",
-  "sessionRoomReserveRooms": "Raum",
   "sessionRoomReserveRoomsLater": "Wählen Sie Zweck und Zeit, um die freien Räume zu sehen.",
   "sessionRoomReserveNoRooms": "Es gibt noch keinen Raum: Fügen Sie unter Kursräume einen hinzu.",
   "sessionRoomNeeded": "Wählen Sie einen freien Raum.",

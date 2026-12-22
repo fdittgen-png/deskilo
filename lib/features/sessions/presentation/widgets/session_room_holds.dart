@@ -43,7 +43,7 @@ class RoomReserveButton extends ConsumerWidget {
           child: TextButton.icon(
             key: const ValueKey('room-reserve-open'),
             icon: const Icon(Icons.meeting_room_outlined),
-            onPressed: () => showRoomReserveSheet(context, ref, workspaceId: workspaceId, day: day),
+            onPressed: () => RoomReserveSheet.open(context, ref, workspaceId: workspaceId, day: day),
             label: Text(context.l10n.sessionRoomReserveAction),
           ),
         )
@@ -139,7 +139,7 @@ class _HoldTile extends ConsumerWidget {
       title: Text('${hold.room} · ${roomHoldTitle(l10n, hold)}'),
       subtitle: Text([hours, ...roomHoldLines(l10n, hold)].join('\n')),
       trailing: hold.details == null ? null : const Icon(Icons.chevron_right),
-      onTap: hold.details == null ? null : () => showRoomHold(context, ref, workspaceId: workspaceId, hold: hold),
+      onTap: hold.details == null ? null : () => RoomHoldSheet.open(context, ref, workspaceId: workspaceId, hold: hold),
     );
   }
 }
