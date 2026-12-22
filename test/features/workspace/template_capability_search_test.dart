@@ -55,7 +55,9 @@ TemplateFieldRecord present(String path, String id, Object? v) => TemplateFieldR
     path: path, id: id, disposition: TemplateFieldDisposition.present, value: v);
 
 Future<GatedRepository> pumpLibrary(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(800, 1400);
+  // Tall enough for the longest process in the capability browser: its
+  // last row must be on the surface to be tapped.
+  tester.view.physicalSize = const Size(800, 1800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   final repo = GatedRepository();

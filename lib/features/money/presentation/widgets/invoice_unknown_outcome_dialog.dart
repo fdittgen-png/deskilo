@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/issue_invoice.dart';
 
 /// The answer to issuing an invoice was lost. The draft is kept in the
@@ -15,8 +16,10 @@ Future<CommandOutcome<String>?> showInvoiceUnknownOutcomeDialog(
   required InvoiceIssuance issuance,
   required InvoiceIssueAttempt attempt,
   required CommandUnreached<String> unknown,
-}) => showDialog<CommandOutcome<String>>(
+}) => showAppDialog<CommandOutcome<String>>(
   context: context,
+  // one question per attempt: another attempt never hears this one's outcome
+  id: attempt,
   barrierDismissible: false,
   builder: (_) =>
       _UnknownOutcome(issuance: issuance, attempt: attempt, unknown: unknown),

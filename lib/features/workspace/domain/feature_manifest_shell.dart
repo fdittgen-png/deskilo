@@ -2,6 +2,7 @@
 import 'workspace_feature.dart';
 
 export 'feature_manifest_records.dart';
+export 'feature_manifest_sessions.dart';
 
 /// #4620, #4735 — the flags of the app's own menu and of the person's own layer, after the organisation's, in
 /// display order.

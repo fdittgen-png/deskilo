@@ -227,6 +227,7 @@
         "sessionAppointments": false,
         "sessionNotices": false,
         "sessionPasses": false,
+        "sessionRequests": false,
         "sessions": false,
         "settlementFold": false,
         "setupGuide": true,

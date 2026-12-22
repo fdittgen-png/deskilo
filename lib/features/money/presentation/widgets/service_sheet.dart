@@ -339,6 +339,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 // #3641 -- the business kind's way of offering a session comes first
                 first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
                 appointmentTimes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments),
+                joinModes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionRequests),
                 timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
                 depositUnavailableIn: _depositUnavailableIn(context),
               ),

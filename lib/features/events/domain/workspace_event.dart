@@ -193,6 +193,16 @@ enum EventType {
   /// what they hold. Nobody decides it.
   sessionPassEnding('session_pass_ending'),
 
+  /// What a person who asked to join a class or a course is told of the business's decision, in their own account only:
+  /// accepted (a place, or a waiting entry, the payload's `request.outcome` says which) or declined (with the reason
+  /// given, if any). Nobody decides it: it is the decision.
+  sessionRequestAccepted('session_request_accepted'),
+  sessionRequestDeclined('session_request_declined'),
+
+  /// The decision audit of a request to join a class: who accepted or declined it, or that it lapsed unanswered. Written
+  /// decided; read by the person it is about, who decided and whoever books for anyone.
+  sessionJoinRequest('session_join_request'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still
