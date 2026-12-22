@@ -6381,7 +6381,7 @@
   "decideAloneAction": "{action} (nur Sie können das)",
   "decideHistoryLine": "{what} · {amount}",
   "decideHistoryTitle": "Entschieden von der einzigen Person, die es konnte",
-  "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen und Berechtigungen.",
+  "decideNobody": "Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.",
   "decidePeopleAnd": "{names} und {count, plural, one{1 weitere Person} other{{count} weitere Personen}}",
   "decidePeopleUnnamed": "{count, plural, one{1 andere Person} other{{count} andere Personen}}",
   "decideWaitingFor": "Wartet auf: {who}",
@@ -20288,7 +20288,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.",
+  "purchasesCreditRefused": "Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21258,8 +21258,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
-  "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Forderung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
-  "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Forderung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
+  "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
+  "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
   "refusalExpenseCategory": "Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -25186,7 +25186,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Forderung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
+  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -25558,7 +25558,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Forderungen entscheiden darf (Währungseinheiten)",
+  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26803,7 +26803,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Forderung verrechnet} claimPaid{Eigene Forderung bezahlt} paymentReversed{Zahlung der eigenen Forderung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",

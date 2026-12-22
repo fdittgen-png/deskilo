@@ -48,7 +48,7 @@
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
   },
-  "purchasesCreditRefused": "No se aplicó. Un abono se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
+  "purchasesCreditRefused": "No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },

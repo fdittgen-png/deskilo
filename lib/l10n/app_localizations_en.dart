@@ -11675,7 +11675,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get decideNobody =>
-      'Nobody can decide this at the moment. The owner gives the right under Roles and permissions.';
+      'Nobody can decide this at the moment. The owner gives the right under Roles.';
 
   @override
   String decidePeopleAnd(String names, int count) {
@@ -36621,7 +36621,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.';
+      'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -38140,11 +38140,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalDecideOwn =>
-      'Another person has to do this: the document or the claim is your own, or you approved it yourself.';
+      'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.';
 
   @override
   String refusalDecideOwnWho(String who) {
-    return 'Another person has to do this: the document or the claim is your own, or you approved it yourself. Who can: $who.';
+    return 'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: $who.';
   }
 
   @override
@@ -44382,7 +44382,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own claim. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
+      'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -45075,7 +45075,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Amount below which one person may decide their own bills and claims (currency units)';
+      'Amount below which one person may decide their own bills and reimbursements (currency units)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -47990,9 +47990,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'billRejected': 'Bill rejected',
       'holdReleased': 'Held bill released',
       'creditApplied': 'Credit note applied',
-      'claimOffset': 'Own claim offset',
-      'claimPaid': 'Own claim paid',
-      'paymentReversed': 'Payment of own claim reversed',
+      'claimOffset': 'Own reimbursement offset',
+      'claimPaid': 'Own reimbursement paid',
+      'paymentReversed': 'Payment of own reimbursement reversed',
       'billPaid': 'Bill paid',
       'other': 'Decided',
     });

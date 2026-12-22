@@ -17806,7 +17806,7 @@ abstract class AppLocalizations {
   /// No member holds the right
   ///
   /// In en, this message translates to:
-  /// **'Nobody can decide this at the moment. The owner gives the right under Roles and permissions.'**
+  /// **'Nobody can decide this at the moment. The owner gives the right under Roles.'**
   String get decideNobody;
 
   /// Names, and how many more people
@@ -57440,7 +57440,7 @@ abstract class AppLocalizations {
   /// #2574 supplier credit notes
   ///
   /// In en, this message translates to:
-  /// **'It was not applied. Another person than the one who captured it must apply it, to an approved bill of the same supplier that still owes at least that much.'**
+  /// **'It was not applied. A credit note goes to an approved bill of the same supplier that still owes at least that much, or another person has to apply it.'**
   String get purchasesCreditRefused;
 
   /// #2574 supplier bills
@@ -59978,13 +59978,13 @@ abstract class AppLocalizations {
   /// A decision on one's own refused, nobody named
   ///
   /// In en, this message translates to:
-  /// **'Another person has to do this: the document or the claim is your own, or you approved it yourself.'**
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.'**
   String get refusalDecideOwn;
 
   /// A decision on one's own refused, with who can take it
   ///
   /// In en, this message translates to:
-  /// **'Another person has to do this: the document or the claim is your own, or you approved it yourself. Who can: {who}.'**
+  /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
 
   /// #4512 expense categories: refusalExpenseCategory
@@ -69431,7 +69431,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own claim. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
+  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -70547,7 +70547,7 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Amount below which one person may decide their own bills and claims (currency units)'**
+  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -75124,7 +75124,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own claim offset} claimPaid{Own claim paid} paymentReversed{Payment of own claim reversed} billPaid{Bill paid} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.

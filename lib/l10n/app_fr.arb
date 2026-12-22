@@ -6381,7 +6381,7 @@
   "decideAloneAction": "{action} (vous êtes la seule personne à pouvoir le faire)",
   "decideHistoryLine": "{what} · {amount}",
   "decideHistoryTitle": "Décidé par la seule personne qui le pouvait",
-  "decideNobody": "Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles et autorisations.",
+  "decideNobody": "Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles.",
   "decidePeopleAnd": "{names} et {count, plural, one{1 autre personne} other{{count} autres personnes}}",
   "decidePeopleUnnamed": "{count, plural, one{1 autre personne} other{{count} autres personnes}}",
   "decideWaitingFor": "En attente de : {who}",
@@ -20288,7 +20288,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Non appliqué. Une autre personne que celle qui l'a saisi doit l'appliquer, à une facture approuvée du même fournisseur qui doit encore au moins ce montant.",
+  "purchasesCreditRefused": "Il n'a pas été appliqué. Un avoir s'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l'appliquer.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21258,8 +21258,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
-  "refusalDecideOwn": "Une autre personne doit le faire : le document ou la créance est à vous, ou vous l'avez approuvé vous-même.",
-  "refusalDecideOwnWho": "Une autre personne doit le faire : le document ou la créance est à vous, ou vous l'avez approuvé vous-même. Qui le peut : {who}.",
+  "refusalDecideOwn": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même.",
+  "refusalDecideOwnWho": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même. Qui le peut : {who}.",
   "refusalExpenseCategory": "Cette catégorie de dépenses ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -25186,7 +25186,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu'elle a saisie ou envoyée, la libérer quand elle est bloquée, appliquer un avoir qu'elle a saisi, et payer, compenser ou annuler le paiement de sa propre créance. Hors approbation d'une facture, seuls les montants dans la devise de l'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.",
+  "settingHintPurchaseSingleApproval": "En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Hors approbation d'une facture, seuls les montants dans la devise de l'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -25558,7 +25558,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Montant en dessous duquel une personne peut décider de ses propres factures et créances (unités monétaires)",
+  "settingLabelPurchaseSingleApproval": "Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26803,7 +26803,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture bloquée libérée} creditApplied{Avoir appliqué} claimOffset{Propre créance compensée} claimPaid{Propre créance payée} paymentReversed{Paiement de sa propre créance annulé} billPaid{Facture payée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",

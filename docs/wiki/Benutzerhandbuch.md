@@ -2909,14 +2909,16 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 1. Tippen Sie in **Einkäufe** auf **Lieferantenrechnung hinzufügen**, oder nutzen Sie **Einkauf / Ausgabe hinzufügen**.
 2. Wählen Sie den **Lieferant** und geben Sie die **Rechnungsnummer**, die Positionen und den Betrag **Gesamt** ein. Eine unvollständig gespeicherte Rechnung bleibt ein Entwurf: „Ein Entwurf: Reichen Sie ihn zur Genehmigung ein, wenn er vollständig ist.“
 3. Tippen Sie auf **Zur Genehmigung einreichen**.
-4. Eine andere Person öffnet [Lieferantenrechnungen zur Genehmigung](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) und tippt auf **Genehmigen**, oder auf **Ablehnen** mit Begründung.
+4. Eine andere Person öffnet [Lieferantenrechnungen zur Genehmigung](https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals) und tippt auf **Genehmigen**, oder auf **Ablehnen** mit Begründung. Sie arbeiten allein? Öffnen Sie sie selbst.
 5. Nach der Genehmigung schuldet der Raum dem Lieferanten die Rechnung, bis sie bezahlt ist.
 
 **Gut zu wissen**
 
 - Eine Rechnung braucht ihren Lieferanten und einen Betrag, bevor sie eingereicht werden kann.
 - Wählen Sie die **Bestellung**, zu der die Rechnung gehört, und ihre Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Papier steht. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, während der Erfassung **Angenommene Menge übernehmen** an.
-- Wer eine Rechnung eingereicht hat, kann nicht über sie entscheiden. In den Einstellungen des Raums erlaubt **Rechnungen, die eine Person freigeben darf, unter (Währungseinheiten)** dieser Person, kleine Rechnungen zu genehmigen, wenn sie Ausgaben genehmigen darf. 0 behält die Regel bei, dass eine andere Person jede Rechnung genehmigt. Ablehnen braucht immer eine andere Person.
+- Über eine Rechnung, die Sie erfasst oder eingereicht haben, entscheidet eine andere Person: Ihre Seite zeigt **Wartet auf:** und die Namen derer, die es können.
+- Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
+- **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
 - Jeder Beleg zeigt seine Genehmigung, seine Begleichung (**Unbezahlt**, **Teilweise beglichen**, **Beglichen**, **Nichts geschuldet**) und seinen Buchhaltungsstand getrennt.
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
@@ -2964,8 +2966,8 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift wendet eine andere Person an als die, die sie erfasst hat, und zwar auf eine genehmigte Rechnung desselben Lieferanten, die noch mindestens diesen Betrag schuldet.
-- In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, die noch mindestens diesen Betrag schuldet. Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
+- In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 **Siehe auch:** [Die Seite Geld](#die-seite-geld)

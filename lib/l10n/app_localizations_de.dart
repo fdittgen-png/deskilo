@@ -11792,7 +11792,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get decideNobody =>
-      'Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen und Berechtigungen.';
+      'Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.';
 
   @override
   String decidePeopleAnd(String names, int count) {
@@ -37003,7 +37003,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.';
+      'Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -38539,11 +38539,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalDecideOwn =>
-      'Das muss eine andere Person tun: Der Beleg oder die Forderung ist Ihre eigene, oder Sie haben sie selbst genehmigt.';
+      'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.';
 
   @override
   String refusalDecideOwnWho(String who) {
-    return 'Das muss eine andere Person tun: Der Beleg oder die Forderung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: $who.';
+    return 'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: $who.';
   }
 
   @override
@@ -44841,7 +44841,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Forderung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
+      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -45545,7 +45545,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Betrag, unter dem eine Person über eigene Rechnungen und Forderungen entscheiden darf (Währungseinheiten)';
+      'Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -48503,9 +48503,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'billRejected': 'Rechnung abgelehnt',
       'holdReleased': 'Gesperrte Rechnung freigegeben',
       'creditApplied': 'Gutschrift angewendet',
-      'claimOffset': 'Eigene Forderung verrechnet',
-      'claimPaid': 'Eigene Forderung bezahlt',
-      'paymentReversed': 'Zahlung der eigenen Forderung storniert',
+      'claimOffset': 'Eigene Erstattung verrechnet',
+      'claimPaid': 'Eigene Erstattung bezahlt',
+      'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
       'billPaid': 'Rechnung bezahlt',
       'other': 'Entschieden',
     });

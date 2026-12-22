@@ -11807,7 +11807,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get decideNobody =>
-      'Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles et autorisations.';
+      'Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles.';
 
   @override
   String decidePeopleAnd(String names, int count) {
@@ -37051,7 +37051,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Non appliqué. Une autre personne que celle qui l\'a saisi doit l\'appliquer, à une facture approuvée du même fournisseur qui doit encore au moins ce montant.';
+      'Il n\'a pas été appliqué. Un avoir s\'applique à une facture approuvée du même fournisseur dont le reste dû est au moins égal, ou une autre personne doit l\'appliquer.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -38586,11 +38586,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalDecideOwn =>
-      'Une autre personne doit le faire : le document ou la créance est à vous, ou vous l\'avez approuvé vous-même.';
+      'Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l\'avez approuvé vous-même.';
 
   @override
   String refusalDecideOwnWho(String who) {
-    return 'Une autre personne doit le faire : le document ou la créance est à vous, ou vous l\'avez approuvé vous-même. Qui le peut : $who.';
+    return 'Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l\'avez approuvé vous-même. Qui le peut : $who.';
   }
 
   @override
@@ -44894,7 +44894,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu\'elle a saisie ou envoyée, la libérer quand elle est bloquée, appliquer un avoir qu\'elle a saisi, et payer, compenser ou annuler le paiement de sa propre créance. Hors approbation d\'une facture, seuls les montants dans la devise de l\'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n\'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.';
+      'En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu\'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu\'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Hors approbation d\'une facture, seuls les montants dans la devise de l\'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n\'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -45609,7 +45609,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Montant en dessous duquel une personne peut décider de ses propres factures et créances (unités monétaires)';
+      'Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -48583,11 +48583,11 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(what, {
       'billApproved': 'Facture approuvée',
       'billRejected': 'Facture refusée',
-      'holdReleased': 'Facture bloquée libérée',
+      'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
-      'claimOffset': 'Propre créance compensée',
-      'claimPaid': 'Propre créance payée',
-      'paymentReversed': 'Paiement de sa propre créance annulé',
+      'claimOffset': 'Propre remboursement compensé',
+      'claimPaid': 'Propre remboursement payé',
+      'paymentReversed': 'Paiement de son propre remboursement annulé',
       'billPaid': 'Facture payée',
       'other': 'Décidé',
     });

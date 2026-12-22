@@ -6381,7 +6381,7 @@
   "decideAloneAction": "{action} (Lei è l'unica persona che può farlo)",
   "decideHistoryLine": "{what} · {amount}",
   "decideHistoryTitle": "Deciso dall'unica persona che poteva",
-  "decideNobody": "Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli e permessi.",
+  "decideNobody": "Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli.",
   "decidePeopleAnd": "{names} e {count, plural, one{1 altra persona} other{altre {count} persone}}",
   "decidePeopleUnnamed": "{count, plural, one{1 altra persona} other{altre {count} persone}}",
   "decideWaitingFor": "In attesa di: {who}",
@@ -20288,7 +20288,7 @@
       }
     }
   },
-  "purchasesCreditRefused": "Non applicata. Un'altra persona rispetto a chi l'ha registrata deve applicarla a una fattura approvata dello stesso fornitore che deve ancora almeno quell'importo.",
+  "purchasesCreditRefused": "Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore con un residuo almeno pari, oppure deve applicarla un'altra persona.",
   "@purchasesCreditRefused": {
     "description": "#2574 supplier credit notes"
   },
@@ -21258,8 +21258,8 @@
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   },
-  "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il credito è Suo, oppure lo ha approvato Lei.",
-  "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il credito è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
+  "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
+  "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -25186,7 +25186,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio credito. Salvo l'approvazione di una fattura, si misurano solo gli importi nella valuta dell'azienda. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona. Chi è l'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.",
+  "settingHintPurchaseSingleApproval": "Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio rimborso. Salvo l'approvazione di una fattura, si misurano solo gli importi nella valuta dell'azienda. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona. Chi è l'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -25558,7 +25558,7 @@
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri crediti (unità monetarie)",
+  "settingLabelPurchaseSingleApproval": "Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -26803,7 +26803,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio credito compensato} claimPaid{Proprio credito pagato} paymentReversed{Pagamento del proprio credito annullato} billPaid{Fattura pagata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",

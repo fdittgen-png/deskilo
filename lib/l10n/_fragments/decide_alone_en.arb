@@ -38,7 +38,7 @@
       }
     }
   },
-  "decideNobody": "Nobody can decide this at the moment. The owner gives the right under Roles and permissions.",
+  "decideNobody": "Nobody can decide this at the moment. The owner gives the right under Roles.",
   "@decideNobody": {
     "description": "No member holds the right"
   },
@@ -62,7 +62,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own claim offset} claimPaid{Own claim paid} paymentReversed{Payment of own claim reversed} billPaid{Bill paid} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -90,11 +90,11 @@
       }
     }
   },
-  "refusalDecideOwn": "Another person has to do this: the document or the claim is your own, or you approved it yourself.",
+  "refusalDecideOwn": "Another person has to do this: the document or the reimbursement is your own, or you approved it yourself.",
   "@refusalDecideOwn": {
     "description": "A decision on one's own refused, nobody named"
   },
-  "refusalDecideOwnWho": "Another person has to do this: the document or the claim is your own, or you approved it yourself. Who can: {who}.",
+  "refusalDecideOwnWho": "Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.",
   "@refusalDecideOwnWho": {
     "description": "A decision on one's own refused, with who can take it",
     "placeholders": {

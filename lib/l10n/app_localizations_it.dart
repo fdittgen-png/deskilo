@@ -11765,7 +11765,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get decideNobody =>
-      'Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli e permessi.';
+      'Al momento nessuno può deciderlo. Il titolare assegna il diritto in Ruoli.';
 
   @override
   String decidePeopleAnd(String names, int count) {
@@ -36950,7 +36950,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Non applicata. Un\'altra persona rispetto a chi l\'ha registrata deve applicarla a una fattura approvata dello stesso fornitore che deve ancora almeno quell\'importo.';
+      'Non è stata applicata. Una nota di credito si applica a una fattura approvata dello stesso fornitore con un residuo almeno pari, oppure deve applicarla un\'altra persona.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -38481,11 +38481,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalDecideOwn =>
-      'Deve farlo un\'altra persona: il documento o il credito è Suo, oppure lo ha approvato Lei.';
+      'Deve farlo un\'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.';
 
   @override
   String refusalDecideOwnWho(String who) {
-    return 'Deve farlo un\'altra persona: il documento o il credito è Suo, oppure lo ha approvato Lei. Chi può: $who.';
+    return 'Deve farlo un\'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: $who.';
   }
 
   @override
@@ -44770,7 +44770,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio credito. Salvo l\'approvazione di una fattura, si misurano solo gli importi nella valuta dell\'azienda. 0 mantiene la regola per cui decide un\'altra persona. Respingere ciò che è proprio richiede sempre un\'altra persona. Chi è l\'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.';
+      'Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio rimborso. Salvo l\'approvazione di una fattura, si misurano solo gli importi nella valuta dell\'azienda. 0 mantiene la regola per cui decide un\'altra persona. Respingere ciò che è proprio richiede sempre un\'altra persona. Chi è l\'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -45487,7 +45487,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri crediti (unità monetarie)';
+      'Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -48437,9 +48437,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'billRejected': 'Fattura respinta',
       'holdReleased': 'Fattura bloccata sbloccata',
       'creditApplied': 'Nota di credito applicata',
-      'claimOffset': 'Proprio credito compensato',
-      'claimPaid': 'Proprio credito pagato',
-      'paymentReversed': 'Pagamento del proprio credito annullato',
+      'claimOffset': 'Proprio rimborso compensato',
+      'claimPaid': 'Proprio rimborso pagato',
+      'paymentReversed': 'Pagamento del proprio rimborso annullato',
       'billPaid': 'Fattura pagata',
       'other': 'Deciso',
     });

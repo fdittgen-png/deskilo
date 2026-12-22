@@ -267,9 +267,9 @@ select is(pg_temp.since(), 'bill_paid 1000 EUR applied', 'and it is recorded');
 -- a business that has recorded money keeps its currency: the guard is passed by, so that the documents turn foreign
 create function pg_temp.business_in(p_currency text) returns void language plpgsql as $$
 begin
-  perform set_config('session_replication_role', 'replica', true);
+  set local session_replication_role = replica;
   update public.workspaces set currency_code = p_currency where id = pg_temp.ws();
-  perform set_config('session_replication_role', 'origin', true);
+  set local session_replication_role = origin;
 end;
 $$;
 -- what the owner is answered by [p_sql], undone again: done, or the code of the refusal

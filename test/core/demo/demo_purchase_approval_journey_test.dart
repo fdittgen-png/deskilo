@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_approvals_screen.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -41,6 +42,7 @@ void main() {
         overrides: [
           purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
           purchaseRepositoryProvider.overrideWithValue(demo.purchases),
+          purchaseDecisionReadsProvider.overrideWithValue(demo.purchases),
           purchaseApprovalReadsProvider.overrideWithValue(
             FakePurchaseApprovalReads(demo.purchases),
           ),

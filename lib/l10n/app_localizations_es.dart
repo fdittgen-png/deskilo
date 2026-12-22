@@ -11743,7 +11743,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get decideNobody =>
-      'Nadie puede decidirlo por el momento. El propietario da el derecho en Roles y permisos.';
+      'Nadie puede decidirlo por el momento. El propietario da el derecho en Roles.';
 
   @override
   String decidePeopleAnd(String names, int count) {
@@ -36875,7 +36875,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'No se aplicó. Otra persona distinta de quien la registró debe aplicarla a una factura aprobada del mismo proveedor que aún deba al menos ese importe.';
+      'No se aplicó. Una nota de crédito se aplica a una factura aprobada del mismo proveedor que aún deba al menos ese importe, o tiene que aplicarlo otra persona.';
 
   @override
   String get purchasesDecisionRefused =>
@@ -38412,11 +38412,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalDecideOwn =>
-      'Tiene que hacerlo otra persona: el documento o el crédito es suyo, o usted mismo lo aprobó.';
+      'Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.';
 
   @override
   String refusalDecideOwnWho(String who) {
-    return 'Tiene que hacerlo otra persona: el documento o el crédito es suyo, o usted mismo lo aprobó. Quién puede: $who.';
+    return 'Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: $who.';
   }
 
   @override
@@ -44687,7 +44687,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar un abono que registró, y pagar, compensar o anular el pago de su propio crédito. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.';
+      'Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -45406,7 +45406,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Importe por debajo del cual una persona puede decidir sobre sus propias facturas y créditos (unidades monetarias)';
+      'Importe por debajo del cual una persona puede decidir sobre sus propias facturas y reembolsos (unidades monetarias)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -48358,10 +48358,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'billApproved': 'Factura aprobada',
       'billRejected': 'Factura rechazada',
       'holdReleased': 'Factura retenida liberada',
-      'creditApplied': 'Abono aplicado',
-      'claimOffset': 'Crédito propio compensado',
-      'claimPaid': 'Crédito propio pagado',
-      'paymentReversed': 'Pago del crédito propio anulado',
+      'creditApplied': 'Nota de crédito aplicada',
+      'claimOffset': 'Reembolso propio compensado',
+      'claimPaid': 'Reembolso propio pagado',
+      'paymentReversed': 'Pago del reembolso propio anulado',
       'billPaid': 'Factura pagada',
       'other': 'Decidido',
     });
