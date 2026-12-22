@@ -28,17 +28,9 @@ import '../text/collation.dart';
 import 'adaptive/task_surface.dart';
 import 'composer_send_keys.dart';
 import 'form_kit.dart';
+import 'master_data_offer_list.dart';
 
-/// One valid value: its code and its name in the reader's language.
-class MasterDataOption {
-  const MasterDataOption({required this.code, required this.name});
-
-  final String code;
-  final String name;
-
-  /// "France · FR".
-  String get label => name == code ? code : '$name · $code';
-}
+export 'master_data_offer_list.dart' show MasterDataOption;
 
 /// The option [text] names: its code, its name or its label, ignoring case and
 /// accents; null when it names none.
@@ -202,6 +194,11 @@ class _MasterDataFieldState extends State<MasterDataField> {
       if (option != null) _settle(option.code);
       _rest();
     }
+    _redraw();
+  }
+
+  /// Draws the field again, unless it is gone.
+  void _redraw() {
     if (mounted) setState(() {});
   }
 
@@ -214,7 +211,10 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final option = optionNamed(widget.options, widget.controller.text);
     if (option != null) _settle(option.code);
     _rest();
-    if (mounted && !_checked) setState(() => _checked = true);
+    if (!_checked) {
+      _checked = true;
+      _redraw();
+    }
     return null;
   }
 
@@ -270,7 +270,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
         typedOption != null && typedOption.code != widget.controller.text;
     if ((!_focus.hasFocus || overruled) && _text.text != shown) {
       _text.text = shown;
-      if (mounted) setState(() {});
+      _redraw();
     }
     _rest();
   }
@@ -284,7 +284,8 @@ class _MasterDataFieldState extends State<MasterDataField> {
     // The mark starts again from the likeliest entry of the new list.
     _marking = code.isNotEmpty;
     _markFirst();
-    setState(() => _checked = false);
+    _checked = false;
+    _redraw();
   }
 
   /// Marks the first entry, opening the list; false when nothing is offered.
@@ -323,7 +324,8 @@ class _MasterDataFieldState extends State<MasterDataField> {
   /// The first arrow marks the first entry; the next ones move the mark.
   bool _startMarking() {
     if (_marking || !_markFirst()) return false;
-    setState(() => _marking = true);
+    _marking = true;
+    _redraw();
     return true;
   }
 
@@ -332,7 +334,8 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final field = _focus.context;
     if (field == null || _listKey.currentContext == null) return false;
     Actions.invoke(field, const DismissIntent());
-    setState(() => _marking = false);
+    _marking = false;
+    _redraw();
     return true;
   }
 
@@ -366,7 +369,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
     }
     _settle(option.code);
     _rest();
-    setState(() {});
+    _redraw();
   }
 
   /// Gives the focus to the next field: at once, so a dialog the form answers
@@ -378,6 +381,8 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final next = scope?.focusedChild;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || next == null || FocusManager.instance.primaryFocus != next) return;
+      // a dialog just opened takes the focus after this frame: it keeps it
+      if (ModalRoute.isCurrentOf(context) == false) return;
       _focus
         ..requestFocus()
         ..nextFocus();
@@ -424,100 +429,11 @@ class _MasterDataFieldState extends State<MasterDataField> {
           onSaved: (_) => _settleTyped(),
         ),
       ),
-      optionsViewBuilder: (context, onSelected, options) => _OfferList(
+      optionsViewBuilder: (context, onSelected, options) => MasterDataOfferList(
         key: _listKey,
         options: options,
         marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
         onSelected: onSelected,
-      ),
-    );
-  }
-}
-
-/// The open list under the field.
-class _OfferList extends StatefulWidget {
-  const _OfferList({
-    super.key,
-    required this.options,
-    required this.marked,
-    required this.onSelected,
-  });
-
-  final Iterable<MasterDataOption> options;
-
-  /// The place of the entry Tab and Enter take; null while there is none.
-  final int? marked;
-  final ValueChanged<MasterDataOption> onSelected;
-
-  @override
-  State<_OfferList> createState() => _OfferListState();
-}
-
-class _OfferListState extends State<_OfferList> {
-  final _scroll = ScrollController();
-
-  /// On the marked entry, to keep it in view.
-  final _markedKey = GlobalKey();
-
-  @override
-  void didUpdateWidget(_OfferList oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.marked != null && widget.marked != oldWidget.marked) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showMarked());
-    }
-  }
-
-  /// Scrolls the marked entry into view. One too far away to be built is an
-  /// end of the list: every other key moves the mark by a few entries.
-  void _showMarked() {
-    final marked = widget.marked;
-    if (!mounted || marked == null || !_scroll.hasClients) return;
-    final entry = _markedKey.currentContext?.findRenderObject();
-    if (entry == null) {
-      _scroll.jumpTo(marked == 0 ? 0 : _scroll.position.maxScrollExtent);
-      return;
-    }
-    for (final edge in [ScrollPositionAlignmentPolicy.keepVisibleAtEnd, ScrollPositionAlignmentPolicy.keepVisibleAtStart]) {
-      _scroll.position.ensureVisible(entry, alignmentPolicy: edge);
-    }
-  }
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // The mark is for a keyboard; choosing by touch shows none.
-    final marked = FocusManager.instance.highlightMode == FocusHighlightMode.traditional ? widget.marked : null;
-    return Align(
-      alignment: AlignmentDirectional.topStart,
-      child: Material(
-        elevation: 4,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 280, maxWidth: 480),
-          child: ListView(
-            controller: _scroll,
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            children: [
-              for (final (i, o) in widget.options.indexed)
-                KeyedSubtree(
-                  key: i == marked ? _markedKey : null,
-                  child: ListTile(
-                    key: ValueKey<String>('master-data-option-${o.code}'),
-                    title: Text(o.label),
-                    selected: i == marked,
-                    selectedTileColor: Theme.of(context).colorScheme.secondaryContainer,
-                    selectedColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                    onTap: () => widget.onSelected(o),
-                  ),
-                ),
-            ],
-          ),
-        ),
       ),
     );
   }

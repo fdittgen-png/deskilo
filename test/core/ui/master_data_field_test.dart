@@ -30,6 +30,12 @@ Future<void> _type(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+/// Touches what [target] finds.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 /// Presses [key] on a keyboard.
 Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
   await tester.sendKeyEvent(key);
@@ -40,6 +46,7 @@ Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
 String _firstOffer(WidgetTester tester) =>
     tester.widget<Text>(find.descendant(of: find.byType(ListTile).first, matching: find.byType(Text))).data!;
 
+/// The text inside the field keyed [key].
 EditableText _editable(WidgetTester tester, Key key) =>
     tester.widget<EditableText>(find.descendant(of: find.byKey(key), matching: find.byType(EditableText)));
 
@@ -53,6 +60,7 @@ String? _marked(WidgetTester tester) {
   return tester.widget<Text>(find.descendant(of: entry, matching: find.byType(Text))).data;
 }
 
+/// Whether the field keyed [key] has the focus.
 bool _hasFocus(WidgetTester tester, Key key) => _editable(tester, key).focusNode.hasFocus;
 
 void main() {
@@ -91,13 +99,10 @@ void main() {
     await tester.pumpWidget(
       _host(CountryField(textKey: _key, controller: controller)),
     );
-    await tester.tap(find.byKey(_key));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(_key));
     expect(find.byType(ListTile), findsWidgets, reason: 'the catalogue is listed');
-    await tester.enterText(find.byKey(_key), 'swi');
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('master-data-option-CH')));
-    await tester.pumpAndSettle();
+    await _type(tester, 'swi');
+    await _tap(tester, find.byKey(const ValueKey('master-data-option-CH')));
     expect(controller.text, 'CH');
     expect(find.text('Switzerland · CH'), findsOneWidget);
   });
@@ -114,8 +119,7 @@ void main() {
           locale: locale,
         ),
       );
-      await tester.enterText(find.byKey(_key), typed);
-      await tester.pumpAndSettle();
+      await _type(tester, typed);
       expect(find.text(shown), findsOneWidget);
     });
   }
@@ -125,13 +129,11 @@ void main() {
     await tester.pumpWidget(
       _host(CountryField(textKey: _key, controller: controller)),
     );
-    await tester.enterText(find.byKey(_key), 'fr');
-    await tester.pumpAndSettle();
+    await _type(tester, 'fr');
     expect(controller.text, 'FR');
     expect(isKnownOrEmptyCountry(controller.text), isTrue);
     expect(find.text('This is not a valid entry. Pick one from the list.'), findsNothing);
-    await tester.enterText(find.byKey(_key), 'ZZ');
-    await tester.pumpAndSettle();
+    await _type(tester, 'ZZ');
     expect(controller.text, 'ZZ');
     expect(isKnownOrEmptyCountry(controller.text), isFalse);
     expect(find.text('This is not a valid entry. Pick one from the list.'), findsOneWidget);
@@ -152,8 +154,7 @@ void main() {
     await tester.pumpWidget(
       _host(CurrencyField(textKey: _key, controller: controller, label: 'Currency')),
     );
-    await tester.enterText(find.byKey(_key), 'chf');
-    await tester.pumpAndSettle();
+    await _type(tester, 'chf');
     expect(controller.text, 'CHF');
     expect(find.byKey(const ValueKey('master-data-option-CHF')), findsOneWidget);
   });
@@ -285,8 +286,7 @@ void main() {
 
     testWidgets('an entry marked far down the list is scrolled into view', (tester) async {
       final controller = await pumpBetween(tester);
-      await tester.tap(find.byKey(_key));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(_key));
       await _press(tester, LogicalKeyboardKey.arrowDown);
       final first = _marked(tester);
       for (var i = 0; i < 3; i++) {
@@ -301,20 +301,58 @@ void main() {
 
     testWidgets('Tab through an empty field or a settled one changes nothing', (tester) async {
       final controller = await pumpBetween(tester);
-      await tester.tap(find.byKey(_key));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(_key));
       await _press(tester, LogicalKeyboardKey.tab);
       expect(controller.text, '');
       expect(_hasFocus(tester, _next), isTrue);
 
       controller.text = 'FR';
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(_key));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(_key));
       await _press(tester, LogicalKeyboardKey.tab);
       expect(controller.text, 'FR');
       expect(_shown(tester), 'France · FR');
       expect(_hasFocus(tester, _next), isTrue);
+    });
+
+    testWidgets('a form that asks before it takes the country gets the person back in the next field', (tester) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) => Column(
+              children: [
+                CountryField(
+                  textKey: _key,
+                  controller: controller,
+                  onPicked: (code) => showDialog<void>(
+                    context: context,
+                    builder: (dialog) => AlertDialog(
+                      title: Text('Change to $code?'),
+                      actions: [
+                        TextButton(
+                          key: const ValueKey('answer-test'),
+                          onPressed: () => Navigator.of(dialog).pop(),
+                          child: const Text('Yes'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const TextField(key: _next),
+              ],
+            ),
+          ),
+        ),
+      );
+      await _type(tester, 'fr');
+      await _press(tester, LogicalKeyboardKey.tab);
+      expect(find.text('Change to FR?'), findsOneWidget);
+      expect(_hasFocus(tester, _next), isFalse, reason: 'the question has the keyboard');
+      await _tap(tester, find.byKey(const ValueKey('answer-test')));
+      expect(_hasFocus(tester, _next), isTrue);
+      expect(find.byType(ListTile), findsNothing);
     });
 
     testWidgets('Shift+Tab goes back and takes nothing', (tester) async {
@@ -345,8 +383,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byKey(_before));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(_before));
       await _type(tester, 'Franc');
       await _press(tester, LogicalKeyboardKey.escape);
       expect(find.byType(ListTile), findsNothing);

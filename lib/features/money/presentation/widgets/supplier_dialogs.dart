@@ -295,6 +295,35 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     return refusal == null ? null : regionRefusalText(context.l10n, refusal);
   }
 
+  /// The one place the settled country, its region and the refusal change.
+  void _editRegion(void Function(AddressRegionDraft region) change) => setState(() => change(_region));
+
+  /// The country, then the region its addresses have.
+  List<Widget> _countryAndRegion(AppLocalizations l10n) => [
+    CountryField(
+      textKey: ValueKey(_widgetKeys['countryCode']!),
+      controller: _fields['countryCode'],
+      helper: _helper(l10n, 'countryCode'),
+      error: _step.value.countryError,
+      enabled: !_step.value.busy,
+      list: CountryList.postal, // #4536: a supplier anywhere
+      onSettled: (code) => _editRegion((r) => r.settle(code)),
+    ),
+    AddressRegionField(
+      key: ValueKey('supplier-region-${_region.country}'),
+      fieldKey: 'supplier-region',
+      country: _region.country,
+      value: _region.region,
+      error: _region.problem,
+      enabled: !_step.value.busy,
+      onChanged: (v) {
+        TaskSession.maybeOf(context)?.markChanged();
+        _editRegion((r) => r.choose(v));
+        _onEdited();
+      },
+    ),
+  ];
+
   /// Closes the task with [result]; what was typed is not asked about, the person chose this way out.
   void _done(SupplierDialogResult result) {
     TaskSession.maybeOf(context)?.completed();
@@ -307,8 +336,8 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     final draft = _draft();
     final region = _regionProblem(draft);
     if (region != null) {
-      setState(
-        () => _region
+      _editRegion(
+        (r) => r
           ..settle(draft.countryCode)
           ..problem = region,
       );
@@ -400,28 +429,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               postal: _field(l10n, 'postalCode', l10n.suppliersFieldPostalCode, maxLength: TextLimits.supplierPostalCode),
               city: _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
             ),
-            CountryField(
-              textKey: ValueKey(_widgetKeys['countryCode']!),
-              controller: _fields['countryCode'],
-              helper: _helper(l10n, 'countryCode'),
-              error: _step.value.countryError,
-              enabled: !_step.value.busy,
-              list: CountryList.postal, // #4536: a supplier anywhere
-              onSettled: (code) => setState(() => _region.settle(code)),
-            ),
-            AddressRegionField(
-              key: ValueKey('supplier-region-${_region.country}'),
-              fieldKey: 'supplier-region',
-              country: _region.country,
-              value: _region.region,
-              error: _region.problem,
-              enabled: !_step.value.busy,
-              onChanged: (v) {
-                TaskSession.maybeOf(context)?.markChanged();
-                setState(() => _region.choose(v));
-                _onEdited();
-              },
-            ),
+            ..._countryAndRegion(l10n),
           ],
         ),
         SupplierSaveStatus(key: _statusKey, state: _step.value, onOpen: _open),

@@ -174,7 +174,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     }
     final region = _regionProblem();
     if (region != null) {
-      setState(() => _region.problem = region);
+      _editRegion((r) => r.problem = region);
       return;
     }
     await widget.onSave(_value);
@@ -214,8 +214,11 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   /// country's error, if any, goes with the old value.
   void _settleCountry(String country) {
     _countryError.value = null;
-    setState(() => _region.settle(country));
+    _editRegion((r) => r.settle(country));
   }
+
+  /// The one place the settled country, its region and the refusal change.
+  void _editRegion(void Function(AddressRegionDraft region) change) => setState(() => change(_region));
 
   PersonalInfo get _value => PersonalInfo(
     courtesy: _courtesy,
@@ -305,7 +308,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       value: _region.region,
       error: _region.problem,
       enabled: !widget.saving,
-      onChanged: (v) => setState(() => _region.choose(v)),
+      onChanged: (v) => _editRegion((r) => r.choose(v)),
     ),
   ];
 

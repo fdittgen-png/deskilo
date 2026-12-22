@@ -56,5 +56,6 @@ class AddressRegionDraft {
     problem = null;
   }
 
+  /// [text] as a country code is compared: trimmed, in capitals.
   static String _countryCode(String text) => text.trim().toUpperCase();
 }

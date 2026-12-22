@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_workspace_context.dart';
 
+/// Shows [body] on a phone's width, tall enough for a whole form.
 Future<void> _pump(WidgetTester tester, Widget body, {Locale locale = const Locale('en')}) async {
   tester.view.physicalSize = const Size(390, 2400);
   tester.view.devicePixelRatio = 1;
@@ -43,19 +44,23 @@ Widget _customer(BillingPartyFields party) => StatefulBuilder(
   ),
 );
 
+/// A person's form, as an administrator edits it.
 Widget _person(PersonalInfo initial, {ValueChanged<PersonalInfo>? onSave}) => SingleChildScrollView(
   child: PersonalInfoForm(initial: initial, managed: true, onSave: (info) async => onSave?.call(info)),
 );
 
 const _newSite = SiteEditDialog(site: null, workspaceId: 'ws-1', workspaceCountry: 'FR');
 
+/// The widget keyed [key].
 Finder _keyed(String key) => find.byKey(ValueKey(key));
 
+/// Types [text] into the field keyed [key].
 Future<void> _type(WidgetTester tester, String key, String text) async {
   await tester.enterText(_keyed(key), text);
   await tester.pumpAndSettle();
 }
 
+/// Presses Tab.
 Future<void> _tab(WidgetTester tester) async {
   await tester.sendKeyEvent(LogicalKeyboardKey.tab);
   await tester.pumpAndSettle();
@@ -72,6 +77,7 @@ Future<void> _typeAndWatch(WidgetTester tester, String form, String name, Finder
   }
 }
 
+/// A synthetic customer in Milan, with its country and region.
 BillingPartyDraft _milan({String country = 'IT', String region = 'MI'}) => BillingPartyDraft(
   company: 'Esempio',
   street: 'Via Brera 7',
