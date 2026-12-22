@@ -20,6 +20,7 @@ export class Person {
     Object.assign(this, { who, email, password, app });
     this.step_ = null;
     this.errors = [];
+    this.traces = []; // each error whole, for the report of a failed journey
     this.calls = [];
     this.pending = 0;
     this.since = Date.now();
@@ -46,13 +47,19 @@ export class Person {
     page.on('response', (r) => { if (ours(r.request())) done(r.request(), r.status()); });
     // status 0: no answer; a page that is left behind ends its calls this way, so it is kept and not judged
     page.on('requestfailed', (r) => { if (ours(r)) done(r, 0); });
-    page.on('pageerror', (e) => this.errors.push('page error: ' + e.message.split('\n')[0]));
+    // an address is kept without its query: it may hold a key
+    const bare = (text) => text.replace(/\?[^\s']*/g, '');
+    const failed = (kind, text) => {
+      this.errors.push(kind + ': ' + bare(text.split('\n')[0]));
+      this.traces.push(this.step_ + '\n' + bare(text));
+    };
+    page.on('pageerror', (e) => failed('page error', e.message + '\n' + (e.stack ?? '')));
     page.on('console', (m) => {
       // the browser repeats every refused call here; the call itself is judged by its status
-      const text = m.text().split('\n')[0].replace(/\?[^\s']*/g, ''); // an address without its query: it may hold a key
+      const text = m.text();
       if (m.type() !== 'error' || text.startsWith('Failed to load resource')) return;
       if (!live && text.includes('/realtime/v1/websocket')) return;
-      this.errors.push('console error: ' + text);
+      failed('console error', text);
     });
   }
 

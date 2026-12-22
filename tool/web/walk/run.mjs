@@ -89,6 +89,7 @@ async function walk(browser, stack, base, journey, words, out) {
   for (const { person, context, page } of opened) {
     if (failure) {
       await page.screenshot({ path: path.join(dir, person.who + '.png') }).catch(() => {}); // a page that crashed has no picture
+      if (person.traces.length) fs.writeFileSync(path.join(dir, person.who + '.errors.txt'), person.traces.join('\n\n') + '\n');
       fs.writeFileSync(path.join(dir, person.who + '.calls.json'), JSON.stringify(person.calls, null, 1) + '\n');
     }
     await context.tracing.stop(failure ? { path: path.join(dir, person.who + '.trace.zip') } : {});
