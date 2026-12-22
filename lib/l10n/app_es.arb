@@ -28322,6 +28322,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Comprobar",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Coste de estas mercancías",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -28362,6 +28366,10 @@
   "stockPutAwayLot": "Código del lote",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "Es posible que la entrega se haya guardado. Compruebe el pedido antes de volver a intentarlo.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line}: no es un artículo de existencias, así que queda sin asignar. Llévelo en existencias desde el catálogo para colocarlo.",
   "@stockPutAwayNotStock": {

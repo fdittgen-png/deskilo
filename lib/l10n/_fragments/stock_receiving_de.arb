@@ -170,5 +170,13 @@
   "stockPutAwayAll": "Leer gelassen: alles, was diese Lieferung von dieser Zeile bringt.",
   "@stockPutAwayAll": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "Die Lieferung ist möglicherweise gespeichert. Prüfen Sie die Bestellung, bevor Sie es erneut versuchen.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
+  },
+  "stockPutAwayCheck": "Prüfen",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
   }
 }

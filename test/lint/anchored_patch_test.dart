@@ -679,7 +679,6 @@ const _overPatchCeiling = <String, int>{
   'save_purchase_order_v1': 3,
   'set_role_permissions': 3,
   'settle_invoices': 3,
-  'stock_put_away_apply': 4,
   'sweep_billing_invoices': 3,
   'template_publication_rules': 5,
   // Step 2 of #5386 moves its body for one invoice into the core both undos share, its answers unchanged for installed

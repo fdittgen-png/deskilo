@@ -28,10 +28,6 @@ import '../purchase_order_stock_seam.dart';
 import '../standalone/line_unit_text.dart';
 import 'purchase_labels.dart';
 
-/// #5226 -- a quantity of a line with the line's unit ("6 kg"); a line stored without a unit shows the number alone.
-String _inUnit(AppLocalizations l10n, String shown, String unit) =>
-    unit.isEmpty ? shown : l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
-
 /// #4963 -- what a field that is not a quantity reads as: below zero, so the line is refused as too many.
 final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
 
@@ -61,12 +57,8 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
           for (final l in order.lines)
             Text(
               [
-                l10n.purchaseOrderLineReceived(
-                  l.description,
-                  _inUnit(l10n, format.quantity(l.receivedQuantity), l.unit),
-                  _inUnit(l10n, format.quantity(l.ordered), l.unit),
-                ),
-                if (l.rejectedQuantity > ExactQuantity.zero) l10n.purchaseOrderLineRejected(_inUnit(l10n, format.quantity(l.rejectedQuantity), l.unit)),
+                purchaseOrderReceivedText(l10n, format, l),
+                if (l.rejectedQuantity > ExactQuantity.zero) l10n.purchaseOrderLineRejected(purchaseQuantityInUnit(l10n, format.quantity(l.rejectedQuantity), l.unit)),
               ].join(' · '),
               key: ValueKey(
                 'purchase-order-received-${order.reference}-${l.lineNo}',
@@ -129,6 +121,7 @@ extension on _ReceiptSheet {
             .recordReceipt(workspaceId, requestId, d);
       },
     );
+    if (ok) put?.readAgain();
     return ok ? null : l10n.purchaseOrderRefused;
   }
 
@@ -156,6 +149,7 @@ extension on _ReceiptSheet {
       scope
         ..invalidate(purchaseOrdersProvider(workspaceId))
         ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
+      put.readAgain();
     }
     return problem;
   }
@@ -248,7 +242,7 @@ class _ReceiptSheet {
               fieldKey: 'line-${l.lineNo}',
               label: l10n.purchaseOrderReceiveLine(
                 l.description,
-                _inUnit(l10n, format.quantity(l.remaining), l.unit),
+                purchaseQuantityInUnit(l10n, format.quantity(l.remaining), l.unit),
               ),
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
