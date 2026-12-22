@@ -5,6 +5,8 @@
 // server decides both on every write; what it answers here only says what a page may offer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+export '../../../core/codes/sole_decision_kind.dart';
+
 /// Why somebody may take a decision on what is their own.
 enum OwnDecisionRule {
   /// Nobody else of the business can take it; it is recorded as taken alone.
@@ -52,26 +54,6 @@ class ObligationOwn {
   final DecisionWaits waits;
 }
 
-/// What was decided by the only person who could; its name is the word the server records.
-enum SoleDecisionKind {
-  billApproved('bill_approved'),
-  billRejected('bill_rejected'),
-  holdReleased('hold_released'),
-  creditApplied('credit_applied'),
-  claimOffset('claim_offset'),
-  claimPaid('claim_paid'),
-  paymentReversed('payment_reversed'),
-  billPaid('bill_paid');
-
-  const SoleDecisionKind(this.wire);
-
-  /// The server's word.
-  final String wire;
-
-  /// The name the wording chooses by for the server's [word]; a word this app does not know gets the general one.
-  static String nameOf(String word) => values.where((v) => v.wire == word).firstOrNull?.name ?? 'other';
-}
-
 /// One decision taken alone on a document, as its page lists it.
 class SoleDecision {
   const SoleDecision({
@@ -97,7 +79,7 @@ class SoleDecision {
 
   final String id;
 
-  /// The server's word for what was done ([SoleDecisionKind.wire], or one this app does not know yet).
+  /// The server's word for what was done (a wire word of SoleDecisionKind, or one this app does not know yet).
   final String what;
   final int amountCents;
   final String currency;

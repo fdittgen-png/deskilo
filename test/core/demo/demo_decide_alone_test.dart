@@ -4,14 +4,12 @@
 // owner's bill waits and names them; once nobody else can, the owner decides it, and the log holds that one entry; as
 // soon as another person is back, the next bill waits again.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
-import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
-import 'package:deskilo/features/money/domain/purchase_draft.dart';
-import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -69,7 +67,7 @@ void main() {
     expect((beside.rule, beside.canApprove, beside.waits.who.isNotEmpty), (null, false, true));
     await expectLater(
       approve(first, beside.revision),
-      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', 'DKX11')),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkx11)),
     );
     expect(await alone(), isEmpty, reason: 'a refusal leaves no entry');
 

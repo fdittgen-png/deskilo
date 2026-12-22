@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async' show FutureOr;
 
-import 'package:deskilo/features/money/domain/own_decision.dart' show SoleDecisionKind;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -157,6 +156,10 @@ class FakePurchaseRepository extends DemoPurchaseBook
             p.obligation.creditorId == me);
     return [for (final p in all) if (mine(p.id)) p];
   }
+
+  /// The document [purchaseId] as it is kept, without what its reader may do with it: for the figures and the books, which
+  /// ask nobody's rights.
+  PurchaseDetail document(String workspaceId, String purchaseId) => _reads.detail(workspaceId, purchaseId);
 
   @override
   Future<PurchaseDetail> fetchDetail(

@@ -4,7 +4,6 @@
 // else can or the amount is below what the business lets one person decide. What was decided alone is recorded once.
 import 'dart:convert';
 
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -18,14 +17,26 @@ typedef DemoDecider = ({String id, String name, Set<String> rights});
 
 /// What the rule reads of the business: its people, its two amounts in whole units, whether its settings can be
 /// changed, and the moment a decision is recorded at.
-typedef DemoDecisionFacts = ({List<DemoDecider> people, int limitUnits, int checkerUnits, bool settingsOn, DateTime now});
+typedef DemoDecisionFacts = ({
+  List<DemoDecider> people,
+  int limitUnits,
+  int checkerUnits,
+  bool settingsOn,
+  DateTime now,
+});
 
 /// One step on what is the actor's own: the right it asks for ([also] a second one), the amount the limit is compared
 /// with (null: none lifts it) in [currency] (null: the bare number, as for the approval of a bill).
 typedef DemoOwnStep = ({String right, String? also, int? amountCents, String? currency});
 
 /// What is recorded when the step was taken alone.
-typedef DemoSoleRecord = ({SoleDecisionKind what, int amountCents, String currency, String purchaseId, String reference});
+typedef DemoSoleRecord = ({
+  SoleDecisionKind what,
+  int amountCents,
+  String currency,
+  String purchaseId,
+  String reference,
+});
 
 const _approve = 'approveExpenses';
 const _pay = 'recordOutgoingPayments';
@@ -71,8 +82,8 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     return (who: shown, more: names.length - shown.length);
   }
 
-  /// Does [act], a step on what is the actor's own when [step] is given: refused with the server's [message] and who can
-  /// take it, or recorded as [record] when nobody else could.
+  /// Does [act], a step on what is the actor's own when [step] is given: refused with the server's [message] and who
+  /// can take it, or recorded as [record] when nobody else could.
   Future<T> decideOwn<T>(
     String workspaceId,
     DemoOwnStep? step, {
@@ -155,7 +166,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     if (step == null || facts == null) return o;
     final rule = _rule(facts, step);
     final offset = claimStep(o, offset: true);
-    return demoOwned(
+    return _owned(
       o,
       mine: _mine(o),
       own: ObligationOwn(
@@ -187,7 +198,9 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     final d = held[i];
     final s = d.summary;
     final credit = s.kind == PurchaseKind.creditNote;
-    final open = credit ? s.state == PurchaseState.draft : s.kind == PurchaseKind.bill && s.state == PurchaseState.pending;
+    final open = credit
+        ? s.state == PurchaseState.draft
+        : s.kind == PurchaseKind.bill && s.state == PurchaseState.pending;
     if (!open) return PurchaseDecisionState(revision: d.revision, history: history);
     final facts = await decisionFacts?.call(workspaceId);
     final rights = facts?.people.where((p) => p.id == actor()).firstOrNull?.rights;
@@ -210,23 +223,24 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
 }
 
 /// [o] as somebody reads it: [mine] when it is owed to them, [own] what they may do with their own.
-PurchaseObligation demoOwned(PurchaseObligation o, {required bool mine, required ObligationOwn own}) => PurchaseObligation(
-  id: o.id,
-  purchaseId: o.purchaseId,
-  creditorKind: o.creditorKind,
-  creditorId: o.creditorId,
-  creditorName: o.creditorName,
-  amountCents: o.amountCents,
-  currency: o.currency,
-  state: o.state,
-  dueOn: o.dueOn,
-  paidCents: o.paidCents,
-  appliedCents: o.appliedCents,
-  remainingCents: o.remainingCents,
-  revision: o.revision,
-  mine: mine,
-  own: own,
-  allocations: o.allocations,
-  appliedInvoice: o.appliedInvoice,
-  hold: o.hold,
-);
+PurchaseObligation _owned(PurchaseObligation o, {required bool mine, required ObligationOwn own}) =>
+    PurchaseObligation(
+      id: o.id,
+      purchaseId: o.purchaseId,
+      creditorKind: o.creditorKind,
+      creditorId: o.creditorId,
+      creditorName: o.creditorName,
+      amountCents: o.amountCents,
+      currency: o.currency,
+      state: o.state,
+      dueOn: o.dueOn,
+      paidCents: o.paidCents,
+      appliedCents: o.appliedCents,
+      remainingCents: o.remainingCents,
+      revision: o.revision,
+      mine: mine,
+      own: own,
+      allocations: o.allocations,
+      appliedInvoice: o.appliedInvoice,
+      hold: o.hold,
+    );

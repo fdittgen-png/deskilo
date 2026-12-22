@@ -3,12 +3,10 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
-import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';

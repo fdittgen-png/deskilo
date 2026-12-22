@@ -15648,7 +15648,7 @@
   },
   "decideHistoryLine": "{what} · {amount}",
   "@decideHistoryLine": {
-    "description": "What was decided alone, for how much",
+    "description": "What was decided alone, for how much (amount arrives formatted)",
     "placeholders": {
       "what": {
         "type": "String"
@@ -20906,7 +20906,7 @@
   },
   "eventSoleDecision": "{actor} decided as the only person who could: {what} · {amount}",
   "@eventSoleDecision": {
-    "description": "Line of that event",
+    "description": "Line of that event (amount arrives formatted)",
     "placeholders": {
       "actor": {
         "type": "String"

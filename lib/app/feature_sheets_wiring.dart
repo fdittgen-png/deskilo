@@ -11,7 +11,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
-        memberProfileOpenerProvider;
+        memberProfileOpenerProvider, settingEditOpenerProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/time/business_calendar.dart';
 import '../core/time/clock.dart';
@@ -60,6 +60,7 @@ import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
+import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
@@ -84,6 +85,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // the one setting a page of another feature needs changed (money never imports the workspace's settings for it).
+  settingEditOpenerProvider.overrideWithValue(SettingEditSheet.openKey),
   // #4182 -- a customer's client records, from the billing customer's record (money never imports members).
   clientRecordsOpenerProvider.overrideWithValue(
     (context, ref, {required workspaceId, required memberId}) => showClientRecordsSheet(context,

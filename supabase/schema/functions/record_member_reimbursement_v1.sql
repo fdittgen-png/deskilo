@@ -42,8 +42,8 @@ begin
   if o.creditor_kind <> 'member' then
     raise exception 'a supplier is paid once its bill can be submitted';
   end if;
-  -- the amount compared is the whole claim, so that a payment in parts is judged as one
   if o.creditor_member_id = v_me then
+    -- the amount compared is the whole claim, so that a payment in parts is judged as one
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,

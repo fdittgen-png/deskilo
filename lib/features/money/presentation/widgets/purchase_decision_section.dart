@@ -8,17 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/business_day.dart';
+import '../../../../core/time/business_calendar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/presentation/widgets/setting_edit_sheet.dart';
-import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/own_decision.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
-import '../../providers/purchase_decision_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../own_decision_words.dart';
 import 'purchase_decision_bar.dart';
@@ -62,7 +59,7 @@ class PurchaseDecisionSection extends ConsumerWidget {
 
   /// Changes the amount one person decides alone, then asks again: this document may be below it now.
   Future<void> _setLimit(BuildContext context, WidgetRef ref) async {
-    final saved = await showSettingEditSheetOf(context, ref, workspaceId: workspaceId, key: _ownLimitKey);
+    final saved = await openSettingEdit(context, ref, workspaceId: workspaceId, key: _ownLimitKey);
     if (!saved || !context.mounted) return;
     ref
       ..invalidate(purchaseDecisionProvider)
@@ -132,7 +129,7 @@ class PurchaseSoleHistory extends ConsumerWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final filming = ref.watch(recordingPrivacyProvider);
-    final zone = ref.watch(currentWorkspaceProvider).value?.timezone;
+    final calendar = ref.watch(businessCalendarProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -152,7 +149,7 @@ class PurchaseSoleHistory extends ConsumerWidget {
             subtitle: Text(
               [
                 if (h.who.isNotEmpty) decisionPeople(l10n, (who: [h.who], more: 0), filming: filming),
-                if (h.at case final at?) format.dates(DateShape.date).format(businessDateOf(at, zone)),
+                if (h.at case final at?) format.dates(DateShape.date).format(businessDayOf(calendar, at)),
               ].join(' · '),
             ),
           ),

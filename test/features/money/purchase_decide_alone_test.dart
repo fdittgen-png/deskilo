@@ -2,8 +2,8 @@
 //
 // The page of one's own bill: a read that failed, the amount changed from there, what was decided alone, a phone and a
 // desk, the keyboard and a screen reader; and the same rule on the claims and the payables.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/own_decision_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_claims.dart';
@@ -221,7 +221,7 @@ void main() {
     }
 
     expect(await refusal('EUR', ['Marc']), null);
-    expect(await refusal('USD', ['Marc']), 'DKX11');
+    expect(await refusal('USD', ['Marc']), DkCode.dkx11);
     expect(await refusal('USD', []), null);
   });
 }

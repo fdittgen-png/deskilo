@@ -6418,8 +6418,8 @@
   "decideHistoryLine": "{what} · {amount}",
   "decideHistoryTitle": "Décidé par la seule personne qui le pouvait",
   "decideNobody": "Personne ne peut en décider pour le moment. Le propriétaire donne ce droit sous Rôles.",
-  "decidePeopleAnd": "{names} et {count, plural, one{1 autre personne} other{{count} autres personnes}}",
-  "decidePeopleUnnamed": "{count, plural, one{1 autre personne} other{{count} autres personnes}}",
+  "decidePeopleAnd": "{names} et {count, plural, one{{count} autre personne} other{{count} autres personnes}}",
+  "decidePeopleUnnamed": "{count, plural, one{{count} autre personne} other{{count} autres personnes}}",
   "decideWaitingFor": "En attente de : {who}",
   "decisionSurfaceEmpty": "Rien ne vous attend",
   "@decisionSurfaceEmpty": {

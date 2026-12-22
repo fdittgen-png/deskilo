@@ -2,7 +2,10 @@
 -- risk: additive
 -- apps: additive
 -- (no signature changes; purchase_obligation_json answers one key more, `own`. A refusal of one's own decision keeps its
---  words and carries the code DKX11 with who can decide; an app of the last release shows its own sentence for it.)
+--  words and carries the code DKX11 with who can decide; an app of the last release shows its own sentence for it. Every
+--  other refusal of decide_purchase_v1 and record_supplier_payment_v1 keeps its words too and now names a code: DKN01 for
+--  who may not, DKD01 for what is decided already, DK409 for what changed meanwhile, DKG11 for a value. That app shows
+--  its sentences for the first three and its general one for the last.)
 --
 -- Whoever works alone finishes every task on bills and claims; as soon as a second person can decide, nobody decides
 -- their own unless the business allows it up to an amount.
@@ -243,7 +246,7 @@ declare
   v_rule text;
   v_approve boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'purchases') then
+  if public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'purchases') then
     raise exception 'the decision on this document is not available' using errcode = 'DKN01';
   end if;
   select m.id into v_me from public.members m
@@ -281,6 +284,18 @@ revoke execute on function public.purchase_decision_state_v1(uuid, uuid) from pu
 grant execute on function public.purchase_decision_state_v1(uuid, uuid) to authenticated;
 
 -- ── 4. the decisions that ask it ────────────────────────────────────────────────────────────────────────────────────
+-- Four functions are changed at the places named here and keep every other line, refusal and caller. An installation may
+-- hold them with other line breaks than these files, so a place is named by its words. The answer is null unless there
+-- is exactly one.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
 -- restates 0654: 10 of 21 lines change
 -- The bills a member can decide now, their own among them when they are the only one who can.
 CREATE OR REPLACE FUNCTION public.purchase_approval_eligible(p_workspace_id uuid, p_member_id uuid)
@@ -304,8 +319,9 @@ AS $function$
                                                                totals.gross_cents) is not null end as may_approve) rule
    where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending' and rule.may_approve
 $function$;
+revoke execute on function public.purchase_approval_eligible(uuid, uuid) from public, anon, authenticated;
 
--- restates 0468: 12 of 117 lines change
+-- restates 0468: 35 of 113 lines change
 -- Whoever sent the bill decides it while nobody else can, and that is recorded.
 CREATE OR REPLACE FUNCTION public.decide_purchase_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_approve boolean, p_reason text, p_request_id uuid)
  RETURNS jsonb
@@ -326,21 +342,12 @@ declare
 begin
   -- Hold the authorization rows for the entire decision transaction. A
   -- revocation and this command serialize on the rows they both update.
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception using errcode = '42501', message = 'purchase decision is not available';
-  end if;
   perform 1 from public.workspaces w where w.id = p_workspace_id for share;
-  if not found then
-    raise exception using errcode = '42501', message = 'purchase decision is not available';
-  end if;
   -- The member UPDATE lock also conflicts with the immediate FK KEY SHARE
   -- acquired when a new custom-role assignment is inserted. This prevents a
   -- newly granted role from appearing after the assignment lock scan.
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id
     and m.user_id = auth.uid() for update;
-  if v_me is null then
-    raise exception using errcode = '42501', message = 'purchase decision is not available';
-  end if;
   -- member_custom_permissions reads every role assignment for this member.
   -- Lock definitions first (role deletion cascades to assignments), then
   -- assignments, in a deterministic order before evaluating permission.
@@ -349,17 +356,10 @@ begin
    where rm.member_id = v_me order by r.id for share of r;
   perform rm.id from public.workspace_role_members rm
    where rm.member_id = v_me order by rm.id for share;
-  if public.feature_effective(p_workspace_id, 'purchases') is not true
-      or not coalesce(public.has_permission(p_workspace_id, 'approveExpenses'), false) then
-    raise exception using errcode = '42501', message = 'purchase decision is not available';
-  end if;
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
-  if not public.has_permission(p_workspace_id, 'approveExpenses') then
-    raise exception 'you may not decide purchases';
-  end if;
+  -- Who asks is judged once the rows are held, so a right taken away before that moment counts. An unknown business, a
+  -- person who is no member of it and an assistant hold nothing above and are refused here with the same words.
+  v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
+    'purchase decision is not available', 'purchase decision is not available');
   v_digest := md5(v_me::text || p_purchase_id::text || coalesce(p_revision, 0)::text
                   || coalesce(p_approve, false)::text || btrim(coalesce(p_reason, '')));
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'decide', v_digest);
@@ -367,10 +367,18 @@ begin
 
   select * into d from public.purchase_documents
    where id = p_purchase_id and workspace_id = p_workspace_id for update;
-  if d.id is null then raise exception 'unknown purchase'; end if;
-  if d.kind <> 'bill' then raise exception 'only a supplier bill is decided here'; end if;
-  if d.state <> 'pending' then raise exception 'only a purchase awaiting approval is decided'; end if;
-  if d.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
+  if d.id is null then
+    perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
+  end if;
+  if d.kind <> 'bill' then
+    perform public.refuse('DKG11', '{"field": "purchase", "reason": "not_a_bill"}'::jsonb, 'only a supplier bill is decided here');
+  end if;
+  if d.state <> 'pending' then
+    perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'only a purchase awaiting approval is decided');
+  end if;
+  if d.revision <> coalesce(p_revision, 0) then
+    perform public.refuse('DK409', jsonb_build_object('revision', d.revision), 'stale revision');
+  end if;
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
     -- the amount the business allows covers an approval alone: rejecting one's own is for whoever is alone
@@ -380,9 +388,11 @@ begin
         'another person must decide a purchase you submitted');
     end if;
   end if;
-  if p_approve is null then raise exception 'approve or reject'; end if;
+  if p_approve is null then
+    perform public.refuse('DKG11', '{"field": "approve", "reason": "missing"}'::jsonb, 'approve or reject');
+  end if;
   if not p_approve and btrim(coalesce(p_reason, '')) = '' then
-    raise exception 'state why it is rejected';
+    perform public.refuse('DKG11', '{"field": "reason", "reason": "missing"}'::jsonb, 'state why it is rejected');
   end if;
 
   if p_approve then
@@ -395,7 +405,9 @@ begin
                               'bank_revision', s.bank_revision)
       into v_supplier from public.suppliers s
      where s.id = d.supplier_id and s.workspace_id = d.workspace_id;
-    if v_supplier is null then raise exception 'unknown supplier'; end if;
+    if v_supplier is null then
+      perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier');
+    end if;
     update public.purchase_documents
        set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
            supplier_snapshot = v_supplier,
@@ -424,6 +436,8 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'decide', v_digest, v_result);
 end;
 $function$;
+revoke execute on function public.decide_purchase_v1(uuid, uuid, integer, boolean, text, uuid) from public, anon;
+grant execute on function public.decide_purchase_v1(uuid, uuid, integer, boolean, text, uuid) to authenticated;
 
 -- restates 1152: 14 of 63 lines change
 -- The held bill of whoever sent it.
@@ -490,434 +504,99 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'release_hold', v_digest, v_result);
 end;
 $function$;
+revoke execute on function public.release_purchase_hold_v1(uuid, uuid, integer, text, uuid) from public, anon;
+grant execute on function public.release_purchase_hold_v1(uuid, uuid, integer, text, uuid) to authenticated;
 
--- restates 0470: 10 of 98 lines change
 -- The credit note of whoever captured it.
-CREATE OR REPLACE FUNCTION public.apply_supplier_credit_note_v1(p_workspace_id uuid, p_credit_id uuid, p_revision integer, p_request_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_me uuid;
-  v_digest text;
-  v_done jsonb;
-  d public.purchase_documents;
-  b public.purchase_documents;
-  o public.purchase_obligations;
-  v_amount bigint;
-  v_paid bigint;
-  v_alloc uuid;
-  v_result jsonb;
-  v_rule text;
+  v_def text := pg_get_functiondef('public.apply_supplier_credit_note_v1(uuid, uuid, integer, uuid)'::regprocedure);
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
-  if not public.feature_effective(p_workspace_id, 'purchases') then
-    raise exception 'purchases are switched off in this space';
-  end if;
-  if not public.has_permission(p_workspace_id, 'approveExpenses') then
-    raise exception 'you may not decide purchases';
-  end if;
-  v_digest := md5(v_me::text || p_credit_id::text || coalesce(p_revision, 0)::text);
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'apply_credit', v_digest);
-  if v_done is not null then return v_done; end if;
-
-  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
-  select * into d from public.purchase_documents
-   where id = p_credit_id and workspace_id = p_workspace_id for update;
-  if d.id is null then raise exception 'unknown purchase'; end if;
-  if d.kind <> 'credit_note' then raise exception 'only a credit note is applied to a bill'; end if;
-  if d.state <> 'draft' then raise exception 'this credit note is already decided' using errcode = 'DKD01'; end if;
-  if d.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if d.submitter_member_id = v_me then
-    select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
+  v_def := pg_temp.place_replace(v_def, 'v_result\s+jsonb\s*;', $n$v_result jsonb;
+  v_rule text;$n$);
+  v_def := pg_temp.place_replace(v_def, $p$raise\s+exception\s+'another\s+person\s+must\s+apply\s+a\s+credit\s+note\s+you\s+captured'\s*;$p$, $n$select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
     v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount, d.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person must apply a credit note you captured');
-    end if;
-  end if;
-  if d.original_document_id is null then raise exception 'name the bill this credit note reverses'; end if;
-  if d.supplier_id is null then raise exception 'a credit note needs its supplier'; end if;
-
-  select * into b from public.purchase_documents
-   where id = d.original_document_id and workspace_id = p_workspace_id;
-  if b.id is null or b.kind <> 'bill' or b.state <> 'approved' then
-    raise exception 'the bill must be approved first';
-  end if;
-  if b.supplier_id is distinct from d.supplier_id then
-    raise exception 'the credit note and its bill have the same supplier';
-  end if;
-  if b.currency <> d.currency then raise exception 'the credit note is in the currency of its bill'; end if;
-  select * into o from public.purchase_obligations
-   where purchase_id = b.id and workspace_id = p_workspace_id and creditor_kind = 'supplier'
-   for update;
-  if o.id is null then raise exception 'the bill has no payable'; end if;
-  if o.state <> 'open' then raise exception 'this payable is not open'; end if;
-
-  select coalesce(sum(gross_cents), 0) into v_amount
-    from public.purchase_lines where purchase_id = d.id;
-  if v_amount <= 0 then raise exception 'a credit note needs an amount'; end if;
-  select coalesce(sum(a.amount_cents), 0) into v_paid
-    from public.purchase_settlement_allocations a
-   where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
-  if v_amount > o.amount_cents - v_paid then
-    raise exception 'the credit note exceeds what remains of the payable';
-  end if;
-
-  update public.purchase_documents
-     set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
-         submitted_by_member_id = d.submitter_member_id,
-         supplier_snapshot = b.supplier_snapshot, recipient_snapshot = b.recipient_snapshot
-   where id = d.id;
-  insert into public.purchase_settlement_allocations
-    (workspace_id, obligation_id, kind, amount_cents, credit_document_id,
-     request_id, actor_member_id)
-  values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
-  returning id into v_alloc;
-  update public.purchase_obligations set revision = revision + 1 where id = o.id;
+    end if;$n$);
+  v_def := pg_temp.place_replace(v_def, 'update\s+public\.purchase_obligations\s+set\s+revision\s*=\s*revision\s*\+\s*1\s+where\s+id\s*=\s*o\.id\s*;', $n$update public.purchase_obligations set revision = revision + 1 where id = o.id;
   if v_rule = 'sole' then
     perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
-  end if;
-
-  select public.purchase_obligation_json(po) into v_result
-    from public.purchase_obligations po where po.id = o.id;
-  v_result := jsonb_build_object('allocation_id', v_alloc, 'purchase_id', d.id,
-                                 'state', 'approved', 'obligation', v_result);
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'apply_credit', v_digest, v_result);
+  end if;$n$);
+  if v_def is null then raise exception 'apply_supplier_credit_note_v1: a place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
-$function$;
+$patch$;
 
--- restates 0469: 11 of 128 lines change
 -- A member's own claim offset against their invoice.
-CREATE OR REPLACE FUNCTION public.offset_member_claim_v1(p_workspace_id uuid, p_obligation_id uuid, p_invoice_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_note text DEFAULT ''::text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_me uuid;
-  v_digest text;
-  v_done jsonb;
-  o public.purchase_obligations;
-  c public.ledger_entries;
-  i public.invoices;
-  v_match public.invoice_matches;
-  v_paid bigint;
-  v_due bigint;
-  v_resolution text;
-  v_note text := btrim(coalesce(p_note, ''));
-  v_payment_ledger uuid;
-  v_ledger uuid;
-  v_alloc uuid;
-  v_applied jsonb;
-  v_result jsonb;
-  v_rule text;
+  v_def text := pg_get_functiondef('public.offset_member_claim_v1(uuid, uuid, uuid, bigint, integer, uuid, text)'::regprocedure);
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
-  if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
-    raise exception 'you may not record outgoing payments';
-  end if;
-  v_digest := md5(v_me::text || p_obligation_id::text || p_invoice_id::text
-                  || coalesce(p_amount_cents, 0)::text || coalesce(p_revision, 0)::text || v_note);
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'offset', v_digest);
-  if v_done is not null then return v_done; end if;
-
-  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
-  select * into o from public.purchase_obligations
-   where id = p_obligation_id and workspace_id = p_workspace_id for update;
-  if o.id is null then raise exception 'unknown obligation'; end if;
-  if o.creditor_kind <> 'member' then raise exception 'only a member''s claim is offset'; end if;
-  -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
-  -- invoice, so only a person who holds both rights could do it instead
-  if o.creditor_member_id = v_me then
+  v_def := pg_temp.place_replace(v_def, 'v_result\s+jsonb\s*;', $n$v_result jsonb;
+  v_rule text;$n$);
+  v_def := pg_temp.place_replace(v_def, $p$raise\s+exception\s+'another\s+person\s+must\s+offset\s+your\s+own\s+claim'\s*;$p$, $n$-- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
+    -- invoice, so only a person who holds both rights could do it instead
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency, 'issueInvoices');
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must offset your own claim', p_also => 'issueInvoices');
-    end if;
-  end if;
-  if o.state <> 'open' then raise exception 'this claim is not open'; end if;
-  if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if coalesce(p_amount_cents, 0) <= 0 then raise exception 'the amount must be positive'; end if;
-  if p_amount_cents > 2147483647 then raise exception 'the amount is too large'; end if;
-  if o.legacy_member_credit_id is null then
-    raise exception 'the credit of this claim is not identified; review it first';
-  end if;
-  select * into c from public.ledger_entries where id = o.legacy_member_credit_id;
-  v_applied := public.purchase_obligation_invoice(o);
-  if v_applied is not null then raise exception 'this claim is already applied to an invoice'; end if;
-
-  select * into i from public.invoices
-   where id = p_invoice_id and workspace_id = p_workspace_id;
-  if i.id is null or i.member_id <> o.creditor_member_id then
-    raise exception 'an invoice of the same member';
-  end if;
-  if i.currency <> o.currency then raise exception 'an invoice in the currency of the claim'; end if;
-  if i.voided_at is not null or i.total_cents <= 0 then
-    raise exception 'an open invoice to settle';
-  end if;
-  if i.settled_by_invoice_id is not null then raise exception 'an open invoice to settle'; end if;
-  select * into v_match from public.invoice_matches where invoice_id = i.id;
-  v_due := i.total_cents - coalesce(v_match.paid_cents, 0);
-  if v_match.invoice_id is not null and
-     (v_match.status <> 'confirmed' or v_match.resolution <> 'under_accepted'
-      or v_match.writeoff_at is not null) then
-    raise exception 'an open invoice to settle';
-  end if;
-  if p_amount_cents > v_due then raise exception 'the amount exceeds what the invoice still owes'; end if;
-  select coalesce(sum(a.amount_cents), 0) into v_paid
-    from public.purchase_settlement_allocations a
-   where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
-  if p_amount_cents > o.amount_cents - v_paid then
-    raise exception 'the amount exceeds what remains of the claim';
-  end if;
-  v_resolution := case when p_amount_cents = v_due then 'exact' else 'under_accepted' end;
-  if v_resolution = 'under_accepted' and v_note = '' then
-    v_note := 'part offset against an expense claim';
-  end if;
-
-  -- 1. the claim falls by the offset, like a cash payment
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period,
-     occurred_on, vat_percent)
-  values (o.workspace_id, o.creditor_member_id, 'charge', 'reimbursement', p_amount_cents::int,
-          left('Offset against ' || i.number, 200), c.period, null, 0)
-  returning id into v_ledger;
-  -- 2. a registered payment of the same amount, matched to the invoice
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
-  values (o.workspace_id, o.creditor_member_id, 'credit', 'payment', p_amount_cents::int,
-          left('Offset of an expense claim against ' || i.number, 200),
-          to_char(now(), 'YYYY-MM'), null)
-  returning id into v_payment_ledger;
-  perform public.match_invoice(i.id, v_payment_ledger, v_resolution, v_note);
-  if not exists (select 1 from public.invoice_matches im
-                  where im.invoice_id = i.id and im.status = 'confirmed') then
-    raise exception 'a validation policy holds invoice payments; the offset is refused';
-  end if;
-  -- 3. the allocation, and the claim moves on
-  insert into public.purchase_settlement_allocations
-    (workspace_id, obligation_id, kind, amount_cents, invoice_id, ledger_entry_id,
-     request_id, actor_member_id)
-  values (o.workspace_id, o.id, 'offset', p_amount_cents, i.id, v_ledger, p_request_id, v_me)
-  returning id into v_alloc;
-  update public.purchase_obligations set revision = revision + 1 where id = o.id;
+    end if;$n$);
+  v_def := pg_temp.place_replace(v_def, 'update\s+public\.purchase_obligations\s+set\s+revision\s*=\s*revision\s*\+\s*1\s+where\s+id\s*=\s*o\.id\s*;', $n$update public.purchase_obligations set revision = revision + 1 where id = o.id;
   if v_rule = 'sole' then
     perform public.record_sole_decision(p_workspace_id, v_me, 'claim_offset', p_amount_cents, o.currency, o.purchase_id);
-  end if;
-
-  select public.purchase_obligation_json(po) into v_result
-    from public.purchase_obligations po where po.id = o.id;
-  v_result := jsonb_build_object('allocation_id', v_alloc, 'invoice_id', i.id,
-                                 'resolution', v_resolution, 'obligation', v_result);
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'offset', v_digest, v_result);
+  end if;$n$);
+  if v_def is null then raise exception 'offset_member_claim_v1: a place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
-$function$;
+$patch$;
 
--- restates 0467: 10 of 106 lines change
 -- The payment of a member's own claim.
-CREATE OR REPLACE FUNCTION public.record_member_reimbursement_v1(p_workspace_id uuid, p_obligation_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_paid_on date, p_method text DEFAULT 'bank_transfer'::text, p_reference text DEFAULT ''::text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_me uuid;
-  v_digest text;
-  v_done jsonb;
-  o public.purchase_obligations;
-  c public.ledger_entries;
-  v_tz text;
-  v_paid bigint;
-  v_payment uuid;
-  v_ledger uuid;
-  v_alloc uuid;
-  v_result jsonb;
-  v_rule text;
+  v_def text := pg_get_functiondef('public.record_member_reimbursement_v1(uuid, uuid, bigint, integer, uuid, date, text, text)'::regprocedure);
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
-  if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
-    raise exception 'you may not record outgoing payments';
-  end if;
-  v_digest := md5(v_me::text || p_obligation_id::text || coalesce(p_amount_cents, 0)::text
-                  || coalesce(p_revision, 0)::text || coalesce(p_paid_on::text, '')
-                  || coalesce(p_method, '') || coalesce(p_reference, ''));
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'reimburse', v_digest);
-  if v_done is not null then return v_done; end if;
-
-  -- The same lock the invoice issue takes: a payment and an invoice of this
-  -- workspace never interleave their reads of the member account.
-  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
-  select * into o from public.purchase_obligations
-   where id = p_obligation_id and workspace_id = p_workspace_id for update;
-  if o.id is null then raise exception 'unknown obligation'; end if;
-  if o.creditor_kind <> 'member' then
-    raise exception 'a supplier is paid once its bill can be submitted';
-  end if;
-  -- the amount compared is the whole claim, so that a payment in parts is judged as one
-  if o.creditor_member_id = v_me then
+  v_def := pg_temp.place_replace(v_def, 'v_result\s+jsonb\s*;', $n$v_result jsonb;
+  v_rule text;$n$);
+  v_def := pg_temp.place_replace(v_def, $p$raise\s+exception\s+'another\s+person\s+must\s+record\s+the\s+payment\s+of\s+your\s+own\s+claim'\s*;$p$, $n$-- the amount compared is the whole claim, so that a payment in parts is judged as one
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must record the payment of your own claim');
-    end if;
-  end if;
-  if o.state <> 'open' then raise exception 'this claim is not open'; end if;
-  if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if coalesce(p_amount_cents, 0) <= 0 then raise exception 'the amount must be positive'; end if;
-  if coalesce(p_method, '') not in ('bank_transfer', 'cash', 'card', 'other') then
-    raise exception 'unknown payment method';
-  end if;
-  if p_paid_on is null then raise exception 'state the date the money was paid'; end if;
-  select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
-  if p_paid_on > (now() at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
-    raise exception 'a payment dated in the future is not a payment yet';
-  end if;
-  if o.legacy_member_credit_id is null then
-    raise exception 'the credit of this claim is not identified; review it first';
-  end if;
-  select * into c from public.ledger_entries where id = o.legacy_member_credit_id;
-  if public.purchase_obligation_invoice(o) is not null then
-    raise exception 'this claim is already applied to an invoice';
-  end if;
-  select coalesce(sum(a.amount_cents), 0) into v_paid
-    from public.purchase_settlement_allocations a
-   where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
-  if p_amount_cents > o.amount_cents - v_paid then
-    raise exception 'the amount exceeds what remains of the claim';
-  end if;
-  if p_amount_cents > 2147483647 then raise exception 'the amount is too large'; end if;
-
-  insert into public.outgoing_payments
-    (workspace_id, payee_kind, payee_member_id, currency, amount_cents, method,
-     reported_paid_on, reference, state, actor_member_id, request_id)
-  values (o.workspace_id, 'member', o.creditor_member_id, o.currency, p_amount_cents,
-          p_method, p_paid_on, left(coalesce(p_reference, ''), 200), 'reported', v_me, p_request_id)
-  returning id into v_payment;
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period,
-     occurred_on, vat_percent)
-  values (o.workspace_id, o.creditor_member_id, 'charge', 'reimbursement', p_amount_cents::int,
-          left(coalesce(nullif(p_reference, ''), c.description), 200), c.period, p_paid_on, 0)
-  returning id into v_ledger;
-  insert into public.purchase_settlement_allocations
-    (workspace_id, obligation_id, payment_id, kind, amount_cents, ledger_entry_id,
-     request_id, actor_member_id)
-  values (o.workspace_id, o.id, v_payment, 'payment', p_amount_cents, v_ledger,
-          p_request_id, v_me)
-  returning id into v_alloc;
-  update public.purchase_obligations set revision = revision + 1 where id = o.id;
+    end if;$n$);
+  v_def := pg_temp.place_replace(v_def, 'update\s+public\.purchase_obligations\s+set\s+revision\s*=\s*revision\s*\+\s*1\s+where\s+id\s*=\s*o\.id\s*;', $n$update public.purchase_obligations set revision = revision + 1 where id = o.id;
   if v_rule = 'sole' then
     perform public.record_sole_decision(p_workspace_id, v_me, 'claim_paid', p_amount_cents, o.currency, o.purchase_id);
-  end if;
-
-  select public.purchase_obligation_json(po) into v_result
-    from public.purchase_obligations po where po.id = o.id;
-  v_result := jsonb_build_object('payment_id', v_payment, 'allocation_id', v_alloc,
-                                 'obligation', v_result);
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'reimburse', v_digest, v_result);
+  end if;$n$);
+  if v_def is null then raise exception 'record_member_reimbursement_v1: a place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
-$function$;
+$patch$;
 
--- restates 0468: 10 of 82 lines change
 -- The reversal of a payment of a member's own claim.
-CREATE OR REPLACE FUNCTION public.reverse_purchase_allocation_v1(p_workspace_id uuid, p_allocation_id uuid, p_revision integer, p_reason text, p_request_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_me uuid;
-  v_digest text;
-  v_done jsonb;
-  a public.purchase_settlement_allocations;
-  o public.purchase_obligations;
-  c public.ledger_entries;
-  v_ledger uuid;
-  v_alloc uuid;
-  v_result jsonb;
-  v_rule text;
+  v_def text := pg_get_functiondef('public.reverse_purchase_allocation_v1(uuid, uuid, integer, text, uuid)'::regprocedure);
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
-  if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
-    raise exception 'you may not record outgoing payments';
-  end if;
-  if btrim(coalesce(p_reason, '')) = '' then raise exception 'state why it is reversed'; end if;
-  v_digest := md5(v_me::text || p_allocation_id::text || coalesce(p_revision, 0)::text
-                  || btrim(p_reason));
-  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'reverse', v_digest);
-  if v_done is not null then return v_done; end if;
-
-  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
-  select * into a from public.purchase_settlement_allocations
-   where id = p_allocation_id and workspace_id = p_workspace_id;
-  if a.id is null then raise exception 'unknown allocation'; end if;
-  select * into o from public.purchase_obligations
-   where id = a.obligation_id and workspace_id = p_workspace_id for update;
-  if a.kind <> 'payment' then raise exception 'only a payment can be reversed'; end if;
-  -- the amount compared is the whole claim, so that a payment in parts is judged as one
-  if o.creditor_member_id = v_me then
+  v_def := pg_temp.place_replace(v_def, 'v_result\s+jsonb\s*;', $n$v_result jsonb;
+  v_rule text;$n$);
+  v_def := pg_temp.place_replace(v_def, $p$raise\s+exception\s+'another\s+person\s+must\s+reverse\s+the\s+payment\s+of\s+your\s+own\s+claim'\s*;$p$, $n$-- the amount compared is the whole claim, so that a payment in parts is judged as one
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,
         'another person must reverse the payment of your own claim');
-    end if;
-  end if;
-  if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if exists (select 1 from public.purchase_settlement_allocations r
-              where r.original_allocation_id = a.id) then
-    raise exception 'this payment is already reversed';
-  end if;
-  if o.creditor_kind = 'member' and public.purchase_obligation_invoice(o) is not null then
-    raise exception 'this claim is already applied to an invoice';
-  end if;
-  if o.creditor_kind = 'member' then
-    select * into c from public.ledger_entries where id = o.legacy_member_credit_id;
-    insert into public.ledger_entries
-      (workspace_id, member_id, kind, category, amount_cents, description, period,
-       occurred_on, vat_percent)
-    values (o.workspace_id, o.creditor_member_id, 'credit', 'reimbursement', a.amount_cents::int,
-            left(btrim(p_reason), 200), c.period, null, 0)
-    returning id into v_ledger;
-  end if;
-  insert into public.purchase_settlement_allocations
-    (workspace_id, obligation_id, payment_id, kind, amount_cents, original_allocation_id,
-     ledger_entry_id, reason, request_id, actor_member_id)
-  values (o.workspace_id, o.id, a.payment_id, 'reversal', -a.amount_cents, a.id,
-          v_ledger, left(btrim(p_reason), 300), p_request_id, v_me)
-  returning id into v_alloc;
-  update public.outgoing_payments set state = 'reversed', revision = revision + 1
-   where id = a.payment_id;
-  update public.purchase_obligations set revision = revision + 1 where id = o.id;
+    end if;$n$);
+  v_def := pg_temp.place_replace(v_def, 'update\s+public\.purchase_obligations\s+set\s+revision\s*=\s*revision\s*\+\s*1\s+where\s+id\s*=\s*o\.id\s*;', $n$update public.purchase_obligations set revision = revision + 1 where id = o.id;
   if v_rule = 'sole' then
     perform public.record_sole_decision(p_workspace_id, v_me, 'payment_reversed', a.amount_cents, o.currency, o.purchase_id);
-  end if;
-
-  select public.purchase_obligation_json(po) into v_result
-    from public.purchase_obligations po where po.id = o.id;
-  v_result := jsonb_build_object('allocation_id', v_alloc, 'obligation', v_result);
-  return public.purchase_request_end(p_workspace_id, p_request_id, 'reverse', v_digest, v_result);
+  end if;$n$);
+  if v_def is null then raise exception 'reverse_purchase_allocation_v1: a place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
-$function$;
+$patch$;
 
--- restates 0468: 10 of 95 lines change
+-- restates 0468: 35 of 107 lines change
 -- A payment recorded by whoever approved the bill.
 CREATE OR REPLACE FUNCTION public.record_supplier_payment_v1(p_workspace_id uuid, p_obligation_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_paid_on date, p_method text DEFAULT 'bank_transfer'::text, p_reference text DEFAULT ''::text)
  RETURNS jsonb
@@ -937,12 +616,12 @@ declare
   v_result jsonb;
   v_rule text;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
+  if v_me is null then raise exception 'not an active member' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
-    raise exception 'you may not record outgoing payments';
+    raise exception 'you may not record outgoing payments' using errcode = 'DKN01';
   end if;
   v_digest := md5(v_me::text || p_obligation_id::text || coalesce(p_amount_cents, 0)::text
                   || coalesce(p_revision, 0)::text || coalesce(p_paid_on::text, '')
@@ -953,16 +632,20 @@ begin
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   select * into o from public.purchase_obligations
    where id = p_obligation_id and workspace_id = p_workspace_id for update;
-  if o.id is null then raise exception 'unknown obligation'; end if;
+  if o.id is null then
+    perform public.refuse('DKG11', '{"field": "obligation", "reason": "unknown"}'::jsonb, 'unknown obligation');
+  end if;
   if o.creditor_kind <> 'supplier' then
-    raise exception 'a member is reimbursed through the claim';
+    perform public.refuse('DKG11', '{"field": "obligation", "reason": "not_a_supplier"}'::jsonb, 'a member is reimbursed through the claim');
   end if;
   -- #4968: nothing is paid on a payable held for a variance until it is released
   if o.state = 'held' then
     perform public.refuse('DKX10', jsonb_build_object('obligation_id', o.id, 'hold_reason', o.hold_reason),
       'this payable is held until a person who approves expenses releases it');
   end if;
-  if o.state <> 'open' then raise exception 'this payable is not open'; end if;
+  if o.state <> 'open' then
+    perform public.refuse('DKD01', jsonb_build_object('state', o.state), 'this payable is not open');
+  end if;
   if coalesce((public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint, 0) > 0
      and o.amount_cents >= (public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint
      and exists (select 1 from public.purchase_documents pd
@@ -974,23 +657,31 @@ begin
         'another person than the approver records the payments of a payable this size', p_limit_counts => false);
     end if;
   end if;
-  if o.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if coalesce(p_amount_cents, 0) <= 0 then raise exception 'the amount must be positive'; end if;
-  if coalesce(p_method, '') not in ('bank_transfer', 'cash', 'card', 'other') then
-    raise exception 'unknown payment method';
+  if o.revision <> coalesce(p_revision, 0) then
+    perform public.refuse('DK409', jsonb_build_object('revision', o.revision), 'stale revision');
   end if;
-  if p_paid_on is null then raise exception 'state the date the money was paid'; end if;
+  if coalesce(p_amount_cents, 0) <= 0 then
+    perform public.refuse('DKG11', '{"field": "amount", "reason": "not_positive"}'::jsonb, 'the amount must be positive');
+  end if;
+  if coalesce(p_method, '') not in ('bank_transfer', 'cash', 'card', 'other') then
+    perform public.refuse('DKG11', '{"field": "method", "reason": "unknown"}'::jsonb, 'unknown payment method');
+  end if;
+  if p_paid_on is null then
+    perform public.refuse('DKG11', '{"field": "paid_on", "reason": "missing"}'::jsonb, 'state the date the money was paid');
+  end if;
   select w.timezone into v_tz from public.workspaces w where w.id = p_workspace_id;
   if p_paid_on > (now() at time zone coalesce(nullif(v_tz, ''), 'UTC'))::date then
-    raise exception 'a payment dated in the future is not a payment yet';
+    perform public.refuse('DKG11', '{"field": "paid_on", "reason": "future"}'::jsonb, 'a payment dated in the future is not a payment yet');
   end if;
   select coalesce(sum(a.amount_cents), 0) into v_paid
     from public.purchase_settlement_allocations a
    where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
   if p_amount_cents > o.amount_cents - v_paid then
-    raise exception 'the amount exceeds what remains of the payable';
+    perform public.refuse('DKG11', jsonb_build_object('field', 'amount', 'reason', 'above_remaining', 'remaining_cents', o.amount_cents - v_paid), 'the amount exceeds what remains of the payable');
   end if;
-  if p_amount_cents > 2147483647 then raise exception 'the amount is too large'; end if;
+  if p_amount_cents > 2147483647 then
+    perform public.refuse('DKG11', '{"field": "amount", "reason": "too_large"}'::jsonb, 'the amount is too large');
+  end if;
 
   insert into public.outgoing_payments
     (workspace_id, payee_kind, payee_supplier_id, currency, amount_cents, method,
@@ -1014,6 +705,8 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'pay_supplier', v_digest, v_result);
 end;
 $function$;
+revoke execute on function public.record_supplier_payment_v1(uuid, uuid, bigint, integer, uuid, date, text, text) from public, anon;
+grant execute on function public.record_supplier_payment_v1(uuid, uuid, bigint, integer, uuid, date, text, text) to authenticated;
 
 -- restates 1152: 1 of 57 lines change
 -- A payable says whether its next step is the reader's own decision, and who else can take it.
@@ -1074,5 +767,6 @@ begin
        where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id), '[]'::jsonb));
 end;
 $function$;
+revoke execute on function public.purchase_obligation_json(public.purchase_obligations) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1284);

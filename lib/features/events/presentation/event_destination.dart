@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/navigation/routes.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/session_notice_from_json.dart';
+import '../domain/sole_decision_from_json.dart';
 import '../domain/workspace_event.dart';
-import 'event_sole_decision_line.dart' show soleDecisionPurchaseOf;
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
 /// the notice that a payment could not be checked opens the account of the
@@ -30,8 +30,8 @@ String? eventDestination(WorkspaceEvent event) =>
         '/sessions/practitioners',
       (EventType.memberRolesLeft, _) => '/money/suppliers',
       // the document that was decided, which lists every decision taken alone on it
-      (EventType.soleDecision, _) when soleDecisionPurchaseOf(event) != null =>
-        '/money/purchases/doc/${Uri.encodeComponent(soleDecisionPurchaseOf(event)!)}',
+      (EventType.soleDecision, _) when SoleDecisionNotice.fromJson(event.payload).purchaseId.isNotEmpty =>
+        '/money/purchases/doc/${Uri.encodeComponent(SoleDecisionNotice.fromJson(event.payload).purchaseId)}',
       // #3639 -- a session notice opens Classes on the session it speaks about.
       (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff ||
               EventType.sessionMoved || EventType.sessionRequestAccepted || EventType.sessionRequestDeclined,

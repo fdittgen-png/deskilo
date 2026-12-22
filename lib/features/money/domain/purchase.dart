@@ -6,6 +6,7 @@ import 'purchase_draft.dart';
 import 'purchase_obligation.dart';
 
 export 'document_exchange_rate.dart';
+export 'own_decision.dart';
 export 'purchase_bill_category.dart';
 export 'purchase_draft.dart';
 export 'purchase_match.dart';

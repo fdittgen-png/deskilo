@@ -16,7 +16,7 @@ declare
   v_rule text;
   v_approve boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'purchases') then
+  if public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'purchases') then
     raise exception 'the decision on this document is not available' using errcode = 'DKN01';
   end if;
   select m.id into v_me from public.members m

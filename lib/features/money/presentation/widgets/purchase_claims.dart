@@ -10,7 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
-import '../../providers/purchase_decision_provider.dart';
+import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../own_decision_words.dart';
 import 'purchase_payables.dart';

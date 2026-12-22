@@ -11975,7 +11975,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count autres personnes',
-      one: '1 autre personne',
+      one: '$count autre personne',
     );
     return '$names et $_temp0';
   }
@@ -11986,7 +11986,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count autres personnes',
-      one: '1 autre personne',
+      one: '$count autre personne',
     );
     return '$_temp0';
   }

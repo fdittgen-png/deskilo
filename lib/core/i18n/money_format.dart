@@ -107,6 +107,11 @@ class MoneyFormat {
         spaceAlphabetic: spaceAlphabetic,
       );
 
+  /// The formatter of an amount in [other], spelled for the same reader; this one when [other] is its currency or empty.
+  MoneyFormat inCurrency(String other) => other.isEmpty || other == code
+      ? this
+      : moneyFormat(other, locale: locale, spaceAlphabetic: spaceAlphabetic);
+
   /// The locale it spells amounts in.
   String get locale => _format.locale;
 

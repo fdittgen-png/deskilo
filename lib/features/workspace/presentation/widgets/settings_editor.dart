@@ -278,7 +278,7 @@ class _SettingTile extends ConsumerWidget {
       if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
       return;
     }
-    await showSettingEditSheet(context, ref, definition: d, workspaceId: workspaceId, current: current);
+    await SettingEditSheet.open(context, ref, definition: d, workspaceId: workspaceId, current: current);
   }
 }
 

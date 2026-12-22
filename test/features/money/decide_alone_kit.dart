@@ -6,14 +6,14 @@ import 'package:deskilo/core/demo/data/purchase_approval_reads.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
+import 'package:deskilo/core/navigation/feature_sheets.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
-import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -102,6 +102,7 @@ class OwnBusiness implements PurchaseDecisionReads {
             FakePurchaseApprovalReads(purchases, allowedWorkspaceId: 'ws', thresholdUnits: (_) => limit()),
           ),
           settingsRepositoryProvider.overrideWithValue(settings),
+          settingEditOpenerProvider.overrideWithValue(SettingEditSheet.openKey),
           settingsBundleLoaderProvider.overrideWithValue(() async => [ownLimit]),
         ],
         child: MaterialApp(

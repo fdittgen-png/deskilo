@@ -5,7 +5,6 @@
 import '../../../core/realtime/invalidation_registry.dart';
 import 'money_providers.dart';
 import 'purchase_approval_provider.dart';
-import 'purchase_decision_provider.dart';
 import 'use_catalogue_providers.dart';
 
 final moneyInvalidations = [

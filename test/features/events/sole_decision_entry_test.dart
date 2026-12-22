@@ -3,13 +3,13 @@
 // The activity log's entry of a decision somebody took on what is their own as the only person who could: it says who,
 // what, how much and on which document in five languages, a document in another currency keeps its own, a step this app
 // does not know yet still reads, and the entry opens the document.
+import 'package:deskilo/core/codes/sole_decision_kind.dart';
 import 'package:deskilo/core/demo/data/event_visibility.dart';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/events/presentation/event_labels.dart';
 import 'package:deskilo/features/events/presentation/event_lines.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
@@ -38,7 +38,7 @@ void main() {
   for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
     test('$language: who, what, how much and which document', () {
       final l10n = lookupAppLocalizations(Locale(language));
-      final euros = MoneyFormat('EUR', locale: null);
+      final euros = MoneyFormat('EUR', locale: l10n.localeName);
       String line(WorkspaceEvent e) => eventLine(l10n, e, const {'m-1': 'Tom'}, const {}, euros);
       for (final kind in SoleDecisionKind.values) {
         expect(

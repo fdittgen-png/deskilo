@@ -18007,7 +18007,7 @@ abstract class AppLocalizations {
   /// **'{action} (you are the only one who can)'**
   String decideAloneAction(String action);
 
-  /// What was decided alone, for how much
+  /// What was decided alone, for how much (amount arrives formatted)
   ///
   /// In en, this message translates to:
   /// **'{what} · {amount}'**
@@ -24139,7 +24139,7 @@ abstract class AppLocalizations {
   /// **'{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.'**
   String eventSettlementReview(String settlement, String reason);
 
-  /// Line of that event
+  /// Line of that event (amount arrives formatted)
   ///
   /// In en, this message translates to:
   /// **'{actor} decided as the only person who could: {what} · {amount}'**

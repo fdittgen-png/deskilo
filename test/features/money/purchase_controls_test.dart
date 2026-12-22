@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/seed/purchasing/demo_purchase_documents.dart';
 import 'package:deskilo/core/demo/seed/purchasing/demo_purchase_suppliers.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
-import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_claims.dart';

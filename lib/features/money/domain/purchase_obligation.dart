@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'own_decision.dart';
 import 'purchase.dart';
 
 /// Who is owed: a member who paid out of pocket, or a supplier.

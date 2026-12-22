@@ -42,9 +42,9 @@ begin
    where id = p_obligation_id and workspace_id = p_workspace_id for update;
   if o.id is null then raise exception 'unknown obligation'; end if;
   if o.creditor_kind <> 'member' then raise exception 'only a member''s claim is offset'; end if;
-  -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
-  -- invoice, so only a person who holds both rights could do it instead
   if o.creditor_member_id = v_me then
+    -- the amount compared is the whole claim, so that a payment in parts is judged as one; an offset also settles an
+    -- invoice, so only a person who holds both rights could do it instead
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me, o.amount_cents, o.currency, 'issueInvoices');
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'recordOutgoingPayments', v_me,

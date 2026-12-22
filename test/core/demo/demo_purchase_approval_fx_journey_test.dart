@@ -6,7 +6,6 @@ import 'package:deskilo/core/demo/seed/demo_trade_city_seed.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_approvals_screen.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
-import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
