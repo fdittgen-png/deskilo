@@ -1,72 +1,44 @@
 ---
 name: deskilo-red-run
-description: Read a red, a missing verdict or a blocked item in DesKilo and get it green with one more run — red.py instead of logs, the exit codes of check.sh, tests.sh and ram.py, finding every failure at once, telling the item's fault from int's or the machine's, and what to do at the second red. Trigger when a lint preview, database preview, merge run, batch or local check ends red, with exit 4, 6, 75 or 99, with CHECK IN CI or NO VERDICT, or when an item stands blocked.
+description: Find the cause of a red DesKilo check, preview, merge run or batch and fix it in one go - exit codes and missing verdicts, first red in the lane, second red with the Coordinator, runner failures, a red on int. Use whenever a CI run or local check is red or ends with exit 2, 4, 6, 75 or 99, an item is blocked, or the same item turns red twice.
+argument-hint: "run id"
 ---
-# A red, once
+# A red run $ARGUMENTS
 
-The goal is one more run, not three. So: every failure first, then the causes, then one fix.
+Goal: one more run, not three.
 
-## 1. Is it a red at all?
-
+## Is it a red?
 | Answer | Meaning | Do |
 |---|---|---|
-| exit 0, `CHECK GREEN <sha>` | green for this sha only | READY |
-| exit 1 | red | §2 |
+| `CHECK GREEN sha` | green for this sha only | READY |
 | exit 2 | wrong use, or uncommitted work | read the line, call it again |
-| exit 4 | generated files or snapshots were written | look at them, commit, run again |
-| exit 6, `CHECK IN CI` | the tests run in CI, the run id is printed | its green is the evidence |
-| exit 75, `NO VERDICT` | no memory, or stopped for others | later again; never a red |
-| exit 99 | a run grew without bound | smaller groups once; again 99: find the file that grows |
+| exit 4 | snapshots or generated files were written | look at them, commit, run again |
+| exit 6, `CHECK IN CI` | the tests run in CI | that run, once green, is the evidence |
+| exit 75, `NO VERDICT` | no memory, or stopped for others | later again |
+| exit 99 | a run grew without bound | smaller groups once, then look for the file that grows |
 | `NO DATABASE VERDICT` | the SQL was not proven here | a green database preview |
-| run cancelled | a newer run of the same branch replaced it | read the newer one |
+| run cancelled | a newer run replaced it | read the newer one |
 
-## 2. Collect everything
+## Then
+1. Wait until the run has ended, then `python3 ~/.claude/lane-tools/red.py RUN` (`--long` for more of each message). It lists every failing test, gate and SQL error. Never cut a log instead. A local check: every line that starts with RED.
+2. Name the kind:
 
-1. Wait until the run has ended. A part still open hides the second half.
-2. CI: `python3 ~/.claude/lane-tools/red.py <run id>` (`--long` for more of each message). Never a
-   cut log: a cut line once hid the ninth of nine failures.
-3. Local check: every `^RED` line of its output, not the last lines.
-4. Write the list down: test, message, suspected cause. Several tests often share one cause.
+| Kind | Sign | Do |
+|---|---|---|
+| No verdict | runner lost, time limit, download, no failing test | one rerun; the same again is not the network |
+| The item | failing tests touch what it changed | fix |
+| Old expectation | a test states the former value | change the test only if the new behaviour is the wanted one |
+| The base | same failure on int without the item | revert the culprit on int, tell its lane |
+| Moved base | int moved during the push or the run | merge int, one new check |
+| Machinery | script or workflow error | Lead; Coordinator1 when it repeats |
 
-## 3. Whose red is it?
+3. Fix everything the list names in one commit, look for the same mistake elsewhere in the item, run exactly those tests here. Never raise a budget, skip a test or widen an allowed list to get green. Then one new check, one READY.
 
-- **The item's:** the test reads something the item changed. Usual case; go to §4.
-- **int's:** the same test is red on int without the item. Tell Dev1 with test and int sha; do not
-  repair it inside the item.
-- **Order or numbers:** a migration number taken, a stale snapshot, a file two branches wrote.
-  Merge int with `merge_int.sh`, run `regen.sh`, commit. A lower number that merged needs no redo.
-- **The machine's or the network's:** a time limit, a download. One rerun with the reason named. The
-  same failure twice is not the network.
+## Second red on the same item (Coordinator1)
+1. Read both reds. State the root cause in one sentence before changing anything. If the second red existed at the first one, ask why nobody saw it.
+2. Give it to a fresh agent with that sentence, the worktree, the files, both failing lists and the check, or fix it yourself when it is small.
+3. Third red: ship the green core and move an optional part into the open package that writes that code.
+4. Afterwards: would a cheaper or earlier check, a rule or a tool have caught it? At most one change, dry run first, one line in the efficiency log.
 
-Do not guess between them: run the failing test alone, on the item and, if needed, on int.
-
-## 4. Fix all, prove locally, run once
-
-1. Fix the cause. Never raise a budget, skip a test or widen an allowed list to get green. A list
-   that only shrinks gets smaller, and an entry needs its written reason.
-2. Run the failing tests with `tests.sh`, and the tests of what the fix touched. SQL: `db.py` with
-   the numbers of the pgTAP files.
-3. Commit, then the item's one check again. READY is pushed once per fix, only on green.
-4. A test that is red only in CI: look for time zone, the business day, file order, a missing
-   resolved package, or a folder the local run left behind.
-
-Widget tests with a cause outside the code: `deskilo-widget-test-gotchas`.
-
-## 5. The second red
-
-The second red on one item, or two reds with one cause, goes to the Coordinator:
-
-```text
-RED2 <branch> #N, run <id>. First red: <cause, fix>. Now: <failing tests>. Cause: <known | suspected>.
-Worktree <path>, head <sha>.
-```
-
-Then stop working on that item until the answer, and go on with the other one.
-
-An item that only stands blocked for 20 minutes: `BLOCKED <branch>: <cause>, <ETA>`.
-
-## 6. Afterwards
-
-One question: which cheaper check would have shown it? If it is a rule test, name it in the next
-brief (`deskilo-lane-item` §2). If it is a new trap, add it to the skill that covers the subject,
-in the same item.
+## Step back
+Three reds in three hours, or two with one cause: stop routing, group by cause, one pragmatic fix. Three machinery reds: no machinery change in the next three hours.
