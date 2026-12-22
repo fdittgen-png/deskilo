@@ -507,7 +507,7 @@ begin
     $n$  return (p_header - 'order_type' - 'returns_order_id' - 'project_id')
          || case when p_header ->> 'discount_percent' is null then '{}'::jsonb
                  else jsonb_build_object('discount_percent', trim_scale((p_header ->> 'discount_percent')::numeric)::text) end;$n$);
-  if v_def is null then raise exception '1269: customer_order_header_clean anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1271: customer_order_header_clean anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the order's save: its discount is judged and its lines are priced with it, and again when it changed
@@ -526,7 +526,7 @@ $n$);
   v_def := pg_temp.anchor_replace(v_def, $o$v_o.returns_order_id::text), v_o.id);$o$,
     $n$v_o.returns_order_id::text), v_o.id,
                                           (v_rev.header ->> 'discount_percent')::numeric, v_discount_was);$n$);
-  if v_def is null then raise exception '1269: save_customer_order_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1271: save_customer_order_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
 end;
@@ -534,4 +534,4 @@ $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1269);
+select public.set_deskilo_schema_version(1271);

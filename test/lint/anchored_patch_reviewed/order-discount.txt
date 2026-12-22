@@ -2,5 +2,5 @@
 # supabase/schema/functions with the anchored patches of 1266 applied, every earlier patch with them; they add only the
 # order's discount: its check and its argument in the confirmation, its word in the line's price sources. pgTAP 717,
 # 755, 894 and 896 prove the bodies.
-confirm_customer_order_v1@1269
-customer_quote_line_clean@1269
+confirm_customer_order_v1@1271
+customer_quote_line_clean@1271

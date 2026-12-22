@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The discount on an order (1269): it stands in place of the customer's negotiated price, is taken once from the list
+-- The discount on an order (1271): it stands in place of the customer's negotiated price, is taken once from the list
 -- price through every save, amendment and confirmation, leaves typed prices and lines without a list price alone, is
 -- judged by its shape and by the business's maximum, and is what the totals and the invoice are made of. Rolled back.
 begin;
