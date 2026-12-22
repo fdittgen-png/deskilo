@@ -25,7 +25,7 @@ begin
            subdivision = case when p_subdivision is null then subdivision else public.subdivision_code(p_subdivision) end
      where id = p_id and workspace_id = p_workspace_id
     returning id into v_id;
-    if v_id is null then raise exception 'unknown site' using errcode = 'P0001'; end if;
+    if v_id is null then raise exception 'unknown site' using errcode = 'DKN04', detail = 'site_unknown'; end if;
   end if;
   -- the first site of a business becomes the one that stands for the business itself
   perform public.ensure_default_site(p_workspace_id);

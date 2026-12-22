@@ -16,7 +16,7 @@ begin
   end if;
   select * into v_ws from public.workspaces where id = p_workspace_id;
   if public.workspace_twin_id(p_workspace_id) is not null then
-    raise exception 'this workspace already has its twin';
+    raise exception 'this workspace already has its twin' using errcode = 'DKN02', detail = 'twin_exists';
   end if;
   v_pair := coalesce(v_ws.pair_id, gen_random_uuid());
   update public.workspaces set pair_id = v_pair where id = p_workspace_id;

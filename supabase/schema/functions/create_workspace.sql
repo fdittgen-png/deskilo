@@ -19,10 +19,10 @@ declare
     else '{}'::jsonb
   end;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if not public.user_has_email(auth.uid()) then raise exception 'an owner must have an e-mail address'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
+  if not public.user_has_email(auth.uid()) then raise exception 'an owner must have an e-mail address' using errcode = 'DKN02', detail = 'owner_email'; end if;
   if coalesce(p_environment, 'dev') not in ('dev', 'prod') then
-    raise exception 'unknown environment %', p_environment;
+    raise exception 'unknown environment %', p_environment using errcode = 'DKN02', detail = 'environment';
   end if;
   v_pair := case when p_with_twin then gen_random_uuid() else null end;
   insert into public.workspaces

@@ -14,6 +14,9 @@
 --   * A period closed before this file keeps its content when it is exported again: its documents keep their UTC day,
 --     and those it never held because the business had no default site stay out of it, named.
 --
+-- The four functions written again here refuse with a code the app reads; compute_postings refused with 42501 before,
+-- which an app of the last release reads the same way.
+--
 -- No issued document is written again: one that names no site is read as the default site's, as before.
 
 -- ── what a closed period remembers ─────────────────────────────────────────────────────────────────────────────────
@@ -143,10 +146,10 @@ declare
     else '{}'::jsonb
   end;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if not public.user_has_email(auth.uid()) then raise exception 'an owner must have an e-mail address'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
+  if not public.user_has_email(auth.uid()) then raise exception 'an owner must have an e-mail address' using errcode = 'DKN02', detail = 'owner_email'; end if;
   if coalesce(p_environment, 'dev') not in ('dev', 'prod') then
-    raise exception 'unknown environment %', p_environment;
+    raise exception 'unknown environment %', p_environment using errcode = 'DKN02', detail = 'environment';
   end if;
   v_pair := case when p_with_twin then gen_random_uuid() else null end;
   insert into public.workspaces
@@ -184,10 +187,11 @@ begin
   return ws_id;
 end;
 $function$;
+revoke execute on function public.create_workspace(text, text, text, text, text, boolean, jsonb) from public, anon;
 
 -- Creates the missing twin of a business from its configuration; the twin has a default site even when the business it
 -- copies had none.
--- restates 0206
+-- restates 0185
 CREATE OR REPLACE FUNCTION public.create_workspace_twin(p_workspace_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -204,7 +208,7 @@ begin
   end if;
   select * into v_ws from public.workspaces where id = p_workspace_id;
   if public.workspace_twin_id(p_workspace_id) is not null then
-    raise exception 'this workspace already has its twin';
+    raise exception 'this workspace already has its twin' using errcode = 'DKN02', detail = 'twin_exists';
   end if;
   v_pair := coalesce(v_ws.pair_id, gen_random_uuid());
   update public.workspaces set pair_id = v_pair where id = p_workspace_id;
@@ -223,6 +227,7 @@ begin
   return twin_id;
 end;
 $function$;
+revoke execute on function public.create_workspace_twin(uuid) from public, anon;
 
 -- Writes a site of a business; the first one a business gets becomes its default site.
 -- restates 0789
@@ -251,18 +256,20 @@ begin
            subdivision = case when p_subdivision is null then subdivision else public.subdivision_code(p_subdivision) end
      where id = p_id and workspace_id = p_workspace_id
     returning id into v_id;
-    if v_id is null then raise exception 'unknown site' using errcode = 'P0001'; end if;
+    if v_id is null then raise exception 'unknown site' using errcode = 'DKN04', detail = 'site_unknown'; end if;
   end if;
   -- the first site of a business becomes the one that stands for the business itself
   perform public.ensure_default_site(p_workspace_id);
   return v_id;
 end;
 $function$;
+revoke execute on function public.upsert_site(uuid, uuid, text, text, text, text, text, text, integer, text, text, text)
+  from public, anon;
 
 -- ── the journal ────────────────────────────────────────────────────────────────────────────────────────────────────
 -- Computes the balanced entries of an issuer for a period and names what blocks them. Days are the business's own
 -- (posting_day), and a document no issuer answers for is named with the first one's number and how many there are.
--- restates 0590: 48 of 440 lines change
+-- restates 0590: 52 of 440 lines change
 CREATE OR REPLACE FUNCTION public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -310,16 +317,16 @@ declare
   -- the days on which documents without a site have no issuer
   v_unissued datemultirange := '{}';
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'viewFinances') then
-    raise exception 'you may not read the books' using errcode = '42501';
+    raise exception 'you may not read the books' using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null or p_to < p_from then
-    raise exception 'a period runs from a day to a later one' using errcode = '22023';
+    raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
   end if;
   select s.country_code, s.is_default into v_country, v_default from public.sites s
    where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id;
-  if not found then raise exception 'unknown issuer' using errcode = '22023'; end if;
+  if not found then raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown'; end if;
 
   -- A document that names no site is the default site's. It has no issuer
   -- where the business has no default site, and in a period that was closed
@@ -703,6 +710,7 @@ begin
     'blockers', coalesce((select jsonb_agg(v order by k) from jsonb_each(v_blockers) e(k, v)), '[]'::jsonb));
 end;
 $function$;
+revoke execute on function public.compute_postings(uuid, uuid, date, date) from public, anon;
 
 -- ── the businesses of before ───────────────────────────────────────────────────────────────────────────────────────
 -- After the periods above were marked: that mark asks who had no default site until here.

@@ -47,16 +47,16 @@ declare
   -- the days on which documents without a site have no issuer
   v_unissued datemultirange := '{}';
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'viewFinances') then
-    raise exception 'you may not read the books' using errcode = '42501';
+    raise exception 'you may not read the books' using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null or p_to < p_from then
-    raise exception 'a period runs from a day to a later one' using errcode = '22023';
+    raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
   end if;
   select s.country_code, s.is_default into v_country, v_default from public.sites s
    where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id;
-  if not found then raise exception 'unknown issuer' using errcode = '22023'; end if;
+  if not found then raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown'; end if;
 
   -- A document that names no site is the default site's. It has no issuer
   -- where the business has no default site, and in a period that was closed
