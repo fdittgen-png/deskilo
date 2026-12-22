@@ -179,10 +179,14 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    * several fields carry the name, [nth] picks one from the top, or from the end when it is negative.
    */
   async function fill(label, value, { nth = 0 } = {}) {
-    const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', 20000);
-    await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
-    await sleep(700); // the page may scroll to the field meanwhile
-    await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
+    const focused = current().locator('input:focus, textarea:focus');
+    for (let i = 0; i < 3 && (i === 0 || !await focused.count()); i++) {
+      const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', 20000);
+      await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
+      await sleep(700); // the page may scroll to the field meanwhile
+    }
+    if (!await focused.count()) throw new Error('the field "' + label + '" does not take the cursor');
+    await focused.fill(value, { timeout: 5000 });
     await sleep(500);
   }
 
@@ -213,7 +217,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
         // another part of the page may lie over it: the notice that something was saved covers the foot for a while
         const top = document.elementFromPoint(x, y)?.closest('flt-semantics');
-        if (top && !top.contains(e) && !e.contains(top)) return false;
+        if (top && !top.contains(e) && !e.contains(top) && (top.ariaLabel || top.textContent).trim()) return false;
         for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
           if (scrolls(p) && !inside(p.getBoundingClientRect(), x, y)) return false;
         }

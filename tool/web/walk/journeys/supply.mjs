@@ -201,8 +201,7 @@ async function recordBill(buyer, t) {
     await app.tap(t('purchasesSave'));
   });
   await buyer.step('opens the bill', async (app) => {
-    await app.see('Atelier Boismont');
-    await app.click('Atelier Boismont');
+    await app.tap('Atelier Boismont');
     await app.see(t('purchasesSubmitAction'));
   });
   await buyer.expectAmount(t('purchasesTotal') + ':', PANTRY_INVOICE);

@@ -179,8 +179,7 @@ async function sellPasses(owner, t) {
   for (const client of SALES) {
     await owner.step('sells "' + client.product + '" to ' + nameOf(client), async (app) => {
       await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
-      await app.see(nameOf(client));
-      await app.click(nameOf(client));
+      await app.tap(nameOf(client));
       await app.tap(t('deskTaskSell'));
       await app.choose(t('deskTaskProduct'), client.product);
       await app.tap(t('deskTaskSell')); // the sheet's own button says the same
