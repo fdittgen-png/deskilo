@@ -126,6 +126,7 @@ class PostalAddressFields {
         if (_region.country != before) refresh();
       },
     ),
+    const FormGap.small(),
     AddressRegionField(
       key: ValueKey('${keys.region}-${_region.country}'),
       fieldKey: keys.region,

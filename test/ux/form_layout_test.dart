@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3782 — the layout of a form, measured: no field touches another (label,
-// input and helper as the decorator draws them) and no helper or error is
-// cut. The guard bites on two planted forms; then it runs over the forms of
-// [_openers] at 390 and 1440 in the five languages.
+// input and helper as the decorator draws them) and no label, helper or error
+// is cut. The guard bites on planted forms; then it runs over the forms of
+// [_openers] at 390, 768, 1024 and 1440 in the five languages.
 //
 // A form joins the measured list with one line in [_openers]: its name and
 // a function that opens it from a context under the providers of [_scope]
@@ -12,25 +12,44 @@
 // falls.
 import 'dart:async';
 
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/core/parties/party_values.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/application/billing_customer_commands.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart' show CustomerGroup;
+import 'package:deskilo/features/money/domain/customer_quote.dart' show CustomerQuote;
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_obligation.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/standalone_invoice.dart' show StandaloneLine;
+import 'package:deskilo/features/money/presentation/quotes/quote_conversion_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/billing_customer_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_offset_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_payment_dialogs.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_dialogs.dart';
+import 'package:deskilo/features/money/providers/business_day_provider.dart';
+import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show invoiceDueDaysProvider;
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo/features/projects/presentation/project_contacts.dart';
+import 'package:deskilo/features/projects/presentation/project_editor.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/site_edit_dialog.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/test_workspace_context.dart';
 import 'experience_guards.dart';
 
 /// What a reimbursement or an offset settles: one open supplier bill.
@@ -45,12 +64,106 @@ const _claim = PurchaseObligation(
   remainingCents: 12050,
 );
 
+/// A business with an address, where a new customer, supplier or site starts.
+const PostalAddress _home = (
+  street: 'Via Brera 7',
+  postalCode: '20121',
+  city: 'Milano',
+  country: 'IT',
+  subdivision: 'MI',
+);
+
+/// Everything the form of a customer can offer, so all of its fields are measured.
+const _mayAll = (
+  capacity: true,
+  vatLookup: true,
+  paymentMethod: true,
+  partialDelivery: true,
+  groups: (groups: <CustomerGroup>[], failure: null),
+);
+
 /// The measured forms: a name, and how it opens.
 final Map<String, void Function(BuildContext context)> _openers = {
+  'customer': (c) => unawaited(
+    showBillingCustomerSheet(
+      c,
+      commands: BillingCustomerCommands(FakeBillingCustomerRepository()),
+      business: (id: 'ws', country: 'IT'),
+      may: _mayAll,
+    ),
+  ),
+  'supplier': (c) => unawaited(
+    showSupplierDialog(
+      c,
+      null,
+      onSave: (_) async => null,
+      reference: ActiveTaxReference.current,
+      business: (country: 'IT', lookupWorkspaceId: 'ws'),
+    ),
+  ),
+  'site': (c) => unawaited(showSiteForm(c, site: null, workspaceId: 'ws', home: _home)),
+  'invoice-from-quote': (c) => unawaited(QuoteConversion.show(c, workspaceId: 'ws', quote: _accepted)),
+  'project': (c) => unawaited(
+    openProjectEditor(
+      c,
+      ProjectEditorRequest(
+        workspaceId: 'ws',
+        kind: ProjectKind.project,
+        day: _today,
+        scope: const ProjectEditorScope(
+          book: ProjectBook(projects: [], entries: []),
+          contacts: ProjectContacts(customers: {'c-1': 'Atelier Lumi'}, suppliers: {}),
+        ),
+      ),
+    ),
+  ),
   'purchase-bill': (c) => unawaited(showPurchaseBillDialog(c, 'ws')),
   'purchase-reimbursement': (c) =>
       unawaited(showReimbursementDialog(c, 'ws', _claim)),
   'purchase-offset': (c) => unawaited(showOffsetDialog(c, 'ws', _claim)),
+};
+
+/// What is pressed once a form is open, where a part of it shows only then: the invoice of a quote is checked first.
+const _then = {'invoice-from-quote': 'quote-convert-check'};
+
+/// The day every form opens on.
+final _today = DateTime(2026, 5, 13);
+
+/// The quotes of the business: the first one is accepted.
+final _quotes = FakeCustomerQuoteRepository(clock: () => _today)
+  ..seedSent(
+    'ws',
+    subjectId: 'c-1',
+    lines: const [
+      StandaloneLine(
+        description: 'Consulting',
+        quantity: '1.5',
+        unitCode: 'hour',
+        unitLabel: 'h',
+        unEceCode: 'HUR',
+        unitPrice: '80',
+      ),
+    ],
+    issuedOn: DateTime(2026, 5, 8),
+    validUntil: DateTime(2026, 6, 8),
+  )
+  ..seedAccepted('ws', 0, decidedOn: DateTime(2026, 5, 12));
+
+/// The accepted quote, as the repository answers it.
+late CustomerQuote _accepted;
+
+/// The one form on screen: a dialog of its own, or a task in the container its width asks for.
+final _form = find.byWidgetPredicate(
+  (w) => switch (w.key) {
+    ValueKey<String>(value: 'task-sheet' || 'task-dialog' || 'task-side-panel') => true,
+    _ => w is Dialog,
+  },
+);
+
+/// What is wrong with the form [form]: its fields' layout, and every cut text of it, its labels among them.
+Set<String> _problems(WidgetTester tester, Finder form, [List<String>? details]) => {
+  ...formLayoutProblems(tester, form: form, details: details),
+  ...cutInformationProblems(details: details),
 };
 
 Future<Widget> _scope(Locale locale) async {
@@ -76,6 +189,7 @@ Future<Widget> _scope(Locale locale) async {
     ),
   );
   await orders.markSent('ws', o.id, o.revision, 'sent');
+  _accepted = await _quotes.quote('ws', _quotes.seededId('ws', 0));
   return ProviderScope(
     overrides: [
       purchaseRepositoryProvider.overrideWithValue(FakePurchaseRepository()),
@@ -83,6 +197,11 @@ Future<Widget> _scope(Locale locale) async {
       purchaseOrderRepositoryProvider.overrideWithValue(orders),
       // The order field shows, with its helper line.
       enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+      testReadyWorkspaceContext(),
+      customerQuoteRepositoryProvider.overrideWithValue(_quotes),
+      businessDayProvider.overrideWithValue(_today),
+      invoiceDueDaysProvider.overrideWithValue(30),
+      paymentTermProfilesOnProvider.overrideWithValue(false),
     ],
     child: MaterialApp(
       locale: locale,
@@ -123,6 +242,23 @@ void main() {
       formLayoutProblems(tester, form: find.byKey(const ValueKey('form'))),
       contains('fields without a gap'),
     );
+  });
+
+  testWidgets('a label cut with an ellipsis fails; one that is whole passes', (tester) async {
+    for (final (label, cut) in [('Registration number of the establishment', true), ('City', false)]) {
+      await _plant(
+        tester,
+        Align(
+          alignment: AlignmentDirectional.topStart,
+          child: SizedBox(
+            key: const ValueKey('form'),
+            width: 160,
+            child: TextField(decoration: InputDecoration(labelText: label)),
+          ),
+        ),
+      );
+      expect(_problems(tester, find.byKey(const ValueKey('form'))), cut ? isNotEmpty : isEmpty, reason: label);
+    }
   });
 
   testWidgets('a value wider than its field fails; a form taller than the '
@@ -209,13 +345,14 @@ void main() {
   for (final MapEntry(key: name, value: open) in _openers.entries) {
     for (final size in const [
       Size(390, 844),
+      Size(768, 1024),
       Size(1024, 768),
       Size(1440, 900),
     ]) {
       final width = size.width;
       for (final locale in AppLocalizations.supportedLocales) {
         testWidgets('$name at ${width.toInt()} in ${locale.languageCode}: '
-            'no field touches another, no helper is cut', (tester) async {
+            'no field touches another, no label or helper is cut', (tester) async {
           tester.view.physicalSize = size;
           tester.view.devicePixelRatio = 1.0;
           addTearDown(tester.view.reset);
@@ -223,16 +360,14 @@ void main() {
           await tester.pumpAndSettle();
           open(tester.element(find.byType(Scaffold)));
           await tester.pumpAndSettle();
+          if (_then[name] case final next?) {
+            await tester.tap(find.byKey(ValueKey(next)));
+            await tester.pumpAndSettle();
+          }
+          expect(_form, findsOneWidget);
+          expect(tester.takeException(), isNull);
           final details = <String>[];
-          expect(
-            formLayoutProblems(
-              tester,
-              form: find.byType(Dialog),
-              details: details,
-            ),
-            isEmpty,
-            reason: details.join('\n'),
-          );
+          expect(_problems(tester, _form, details), isEmpty, reason: details.join('\n'));
         });
       }
     }
