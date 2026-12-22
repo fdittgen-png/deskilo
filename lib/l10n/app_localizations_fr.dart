@@ -59469,7 +59469,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours réservés que cet abonnement paie sont annulés.',
-      one: 'Un cours réservé que cet abonnement paie est annulé.',
+      one: '$count cours réservé que cet abonnement paie est annulé.',
     );
     return '$_temp0';
   }
@@ -59502,7 +59502,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours réservés ont été annulés et rendus.',
-      one: 'Un cours réservé a été annulé et rendu.',
+      one: '$count cours réservé a été annulé et rendu.',
     );
     return '$_temp0';
   }
@@ -59586,7 +59586,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours restent utilisés.',
-      one: 'Un cours reste utilisé.',
+      one: '$count cours reste utilisé.',
     );
     return '$_temp0';
   }
