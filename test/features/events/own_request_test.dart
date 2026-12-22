@@ -10,6 +10,7 @@ import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLoo
 import 'package:deskilo/features/events/domain/request_waits_from_json.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/presentation/widgets/own_request_dialogs.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
@@ -155,6 +156,7 @@ void main() {
       expect(events.withdrawnWith, isEmpty, reason: 'nothing happens without a yes');
 
       await _tap(tester, _withdraw);
+      expect(find.byType(WithdrawRequestDialog), findsOneWidget);
       await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
       expect(events.events.single.status, EventStatus.withdrawn);
       expect(find.textContaining('Withdrawn: '), findsOneWidget);
@@ -276,7 +278,7 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('member-negotiation-member-3')));
     expect(_says('Waiting since '), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('request-decide-deal-1')));
-    expect(find.byKey(const ValueKey('request-decide-accept')), findsOneWidget);
+    expect(find.byType(DecideOwnRequestDialog), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('request-decide-accept')));
     expect(events.events.first.status, EventStatus.confirmed);
     expect(find.byKey(const ValueKey('negotiation-sheet-pending')), findsNothing, reason: 'the sheet closed');

@@ -24,6 +24,7 @@ import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import '../event_lines.dart';
 import '../request_proposal_words.dart';
+import 'own_request_dialogs.dart';
 
 /// The waiting record of [event]; nothing for a request that is decided.
 class WaitingRequest extends ConsumerStatefulWidget {
@@ -71,18 +72,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     final yes = await showAppDialog<bool>(
       context: context,
       id: ('withdraw', _event.id),
-      builder: (dialog) => AlertDialog(
-        title: Text(l10n.requestWithdrawTitle),
-        content: Text(l10n.requestWithdrawBody),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(l10n.commonCancel)),
-          FilledButton(
-            key: const ValueKey('request-withdraw-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.requestWithdraw),
-          ),
-        ],
-      ),
+      builder: (_) => const WithdrawRequestDialog(),
     );
     if (yes != true || !mounted) return;
     setState(() => _busy = true);
@@ -109,23 +99,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     final accept = await showAppDialog<bool>(
       context: context,
       id: ('decide-own', _event.id),
-      builder: (dialog) => AlertDialog(
-        title: Text(l10n.requestDecideYourself),
-        content: Text([widget.line, ?proposal, l10n.requestDecideYourselfHint].join('\n\n')),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(dialog).pop(), child: Text(l10n.commonCancel)),
-          TextButton(
-            key: const ValueKey('request-decide-decline'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(l10n.eventReject),
-          ),
-          FilledButton(
-            key: const ValueKey('request-decide-accept'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.eventAccept),
-          ),
-        ],
-      ),
+      builder: (_) => DecideOwnRequestDialog(line: widget.line, proposal: proposal),
     );
     if (accept == null || !mounted) return;
     setState(() => _busy = true);

@@ -89,7 +89,7 @@ class SupabaseEventRepository implements EventRepository {
     String eventId, {
     required String requestId,
   }) async {
-    await _client.rpc<dynamic>('withdraw_event_v1', params: {
+    await _client.rpc<Object?>('withdraw_event_v1', params: {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,
       'p_event_id': eventId,
@@ -98,7 +98,7 @@ class SupabaseEventRepository implements EventRepository {
 
   @override
   Future<DecisionOverview> fetchDecisionOverview(String workspaceId) async => DecisionOverview.fromJson(
-        await _client.rpc<dynamic>('decision_waits_v1', params: {'p_workspace_id': workspaceId}),
+        await _client.rpc<Object?>('decision_waits_v1', params: {'p_workspace_id': workspaceId}),
       );
 
   @override

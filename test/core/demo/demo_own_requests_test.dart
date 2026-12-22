@@ -5,6 +5,7 @@
 // nobody else can, the owner decides it and the log holds that one entry; a request taken back changes nothing.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/features/events/domain/event_repository.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
@@ -82,7 +83,7 @@ void main() {
     final beside = (await events.fetchDecisionOverview('ws-1')).requests[first.id]!;
     expect((beside.alone, beside.short, beside.canWithdraw), (false, false, true));
     expect(beside.waits.who, isNotEmpty);
-    await expectLater(events.respond(first.id, accept: true), _refuses('42501'));
+    await expectLater(events.respond(first.id, accept: true), _refuses(PgCode.insufficientPrivilege));
     expect(await alone(), isEmpty, reason: 'a refusal leaves no entry');
 
     for (final m in others) {
@@ -93,7 +94,7 @@ void main() {
     await _rule(events, 2);
     final forTwo = (await events.fetchDecisionOverview('ws-1')).requests[first.id]!;
     expect((forTwo.alone, forTwo.short, forTwo.required), (false, true, 2));
-    await expectLater(events.respond(first.id, accept: true), _refuses('42501'));
+    await expectLater(events.respond(first.id, accept: true), _refuses(PgCode.insufficientPrivilege));
 
     // alone under a rule for one: decided, applied and recorded once
     await _rule(events, 1);
