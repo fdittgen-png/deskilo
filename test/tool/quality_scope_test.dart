@@ -34,6 +34,10 @@ final _index = RepoIndex.fromSources({
   'test/features/workspace/goldens_test.dart': '',
 });
 
+/// Every test shard and no database: what a change that can reach every test
+/// runs when the classifier does not ask for the database.
+final _everyShard = scopeShardIds.join(',');
+
 String _scope(List<String> paths, {bool database = false}) =>
     scopeFor(paths, _index, databaseRequired: database).scope.text;
 
@@ -106,20 +110,32 @@ void main() {
         ['test/nowhere/data.json'],
         'full',
       ),
-      'lib/core is full': (['lib/core/x.dart'], 'full'),
-      'lib/l10n is full': (['lib/l10n/app_en.arb'], 'full'),
-      'a non-Dart lib file is full': (['lib/features/money/a.json'], 'full'),
-      'pubspec is full': (['pubspec.lock'], 'full'),
-      'a tool is full': (['tool/build_arb.dart'], 'full'),
-      'a script is full': (['scripts/test_shard_run.sh'], 'full'),
+      'lib/core runs every shard': (['lib/core/x.dart'], _everyShard),
+      'lib/l10n runs every shard': (['lib/l10n/app_en.arb'], _everyShard),
+      'a non-Dart lib file runs every shard': (
+        ['lib/features/money/a.json'],
+        _everyShard,
+      ),
+      'pubspec runs every shard': (['pubspec.lock'], _everyShard),
+      'a tool runs every shard': (['tool/build_arb.dart'], _everyShard),
+      'a script runs every shard': (['scripts/build_web.sh'], _everyShard),
       'a workflow is full': (['.github/workflows/quality.yml'], 'full'),
-      'analysis options are full': (['analysis_options.yaml'], 'full'),
-      'the test config is full': (['test/flutter_test_config.dart'], 'full'),
-      'an asset is full': (['assets/help/en.md'], 'full'),
-      'a package is full': (['packages/deskilo_push/lib/a.dart'], 'full'),
-      'one full path among narrow ones is full': (
+      'analysis options run every shard': (
+        ['analysis_options.yaml'],
+        _everyShard,
+      ),
+      'the test config runs every shard': (
+        ['test/flutter_test_config.dart'],
+        _everyShard,
+      ),
+      'an asset runs every shard': (['assets/help/en.md'], _everyShard),
+      'a package runs every shard': (
+        ['packages/deskilo_push/lib/a.dart'],
+        _everyShard,
+      ),
+      'one wide path among narrow ones runs every shard': (
         ['test/features/money/x_test.dart', 'lib/core/y.dart'],
-        'full',
+        _everyShard,
       ),
       'no change at all is full': (<String>[], 'full'),
       // The CI machinery: a change that could narrow its own scope.
@@ -134,6 +150,10 @@ void main() {
       ),
       'the quality manifest is full': (
         ['.github/quality-manifest.psv'],
+        'full',
+      ),
+      'machinery after a wide path is still full': (
+        ['lib/core/y.dart', '.github/workflows/quality.yml'],
         'full',
       ),
       'machinery among narrow paths is full': (
@@ -156,6 +176,11 @@ void main() {
       expect(
         _scope(['test/features/money/a_test.dart'], database: true),
         'gate,money,database',
+      );
+      expect(
+        _scope(['lib/core/x.dart'], database: true),
+        'full',
+        reason: 'every shard and the database is the full run',
       );
     });
   });

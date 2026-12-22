@@ -6,7 +6,8 @@ set -euo pipefail
 scanner=${GITLEAKS_BIN:?pinned scanner path required}
 config="$(pwd)/.gitleaks.toml"
 scratch=$(mktemp -d)
-trap 'rm -rf "$scratch"' EXIT
+partial=$(mktemp -d)
+trap 'rm -rf "$scratch" "$partial"' EXIT
 git -C "$scratch" init --quiet
 git -C "$scratch" config user.name "Scanner fixture"
 git -C "$scratch" config user.email "scanner@example.test"
@@ -34,4 +35,21 @@ set +e
 code=$?
 set -e
 [[ "$code" == 1 ]] || { echo "The PR range missed a removed credential" >&2; exit 1; }
+# A checkout without file contents finds it too, and asks for the range's
+# contents at once: none is left for the scan to fetch commit by commit.
+here="$(pwd)/scripts/secret_scan.sh"
+git -C "$scratch" config uploadpack.allowFilter true
+git -C "$scratch" config uploadpack.allowAnySHA1InWant true
+git clone --quiet --filter=blob:none "file://$scratch" "$partial/clone"
+cp "$config" "$partial/clone/.gitleaks.toml"
+head=$(git -C "$scratch" rev-parse HEAD)
+set +e
+(cd "$partial/clone" && env -u GITHUB_EVENT_NAME bash "$here" "$base" "$head") > "$partial/scan.log" 2>&1
+code=$?
+set -e
+[[ "$code" == 1 ]] || { echo "The PR range missed a removed credential in a checkout without file contents" >&2; exit 1; }
+if grep -q 'could not be fetched at once' "$partial/scan.log" \
+  || git -C "$partial/clone" rev-list --objects --missing=print "$base..$head" | grep -q '^?'; then
+  echo "The scan left contents of the range to be fetched one by one" >&2; exit 1
+fi
 echo "Secret-scanner refusal and removed-credential checks passed"

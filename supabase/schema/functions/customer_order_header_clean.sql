@@ -44,6 +44,13 @@ begin
           or not ((p_header ->> 'payment_method') = any (public.payment_method_ids()))) then
     raise exception 'an order is paid by a method of the list' using errcode = 'DKQ06', detail = 'payment_method';
   end if;
+  -- the pattern says the whole rule, 0 to 100 with at most two decimals, so nothing else is ever read as a number
+  if coalesce(p_header -> 'discount_percent', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'discount_percent') not in ('number', 'string')
+          or (p_header ->> 'discount_percent') !~ '^(100(\.0{1,2})?|[0-9]{1,2}(\.[0-9]{1,2})?)$') then
+    raise exception 'the discount on an order is 0 to 100 percent with at most two decimals' using errcode = 'DKQ06',
+      detail = 'discount_percent';
+  end if;
   -- the contact: what the copy holds, each part of its shape and length, as a contact of the customer would hold it;
   -- the e-mail in the address form the contacts take, so the copy can always be written to
   if coalesce(v_contact, 'null'::jsonb) <> 'null'::jsonb
@@ -65,9 +72,11 @@ begin
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
-                                                 - 'payment_method' - 'contact') loop
+                                                 - 'payment_method' - 'contact' - 'discount_percent') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
-  return p_header - 'order_type' - 'returns_order_id' - 'project_id';
+  return (p_header - 'order_type' - 'returns_order_id' - 'project_id')
+         || case when p_header ->> 'discount_percent' is null then '{}'::jsonb
+                 else jsonb_build_object('discount_percent', trim_scale((p_header ->> 'discount_percent')::numeric)::text) end;
 end;
 $function$

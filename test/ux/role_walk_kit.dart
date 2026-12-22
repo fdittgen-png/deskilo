@@ -10,7 +10,6 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/desk_frame.dart' show deskModalObserverProvider;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
-import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -23,133 +22,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/demo_journey.dart';
 import 'experience_guards.dart';
 import 'role_walk_rows.dart';
+import 'role_walk_table.dart';
 
 export 'role_walk_rows.dart' show amount, grouped, typed;
-
-/// The windows every walk runs in: a small and a common phone, a tablet held upright, a laptop and a wide screen.
-const walkSizes = [Size(320, 568), Size(390, 844), Size(768, 1024), Size(1366, 768), Size(1920, 1080)];
-
-/// The sizes of a surface that only the desk layout offers.
-const deskSizes = [Size(1366, 768), Size(1920, 1080)];
-
-/// The one window of a write that starts from the desk's own controls.
-const laptopOnly = [Size(1366, 768)];
-
-/// How a size is written in a test name and in the coverage record.
-String sizeName(Size s) => '${s.width.toInt()}x${s.height.toInt()}';
-
-/// Who walks: a Demo person in one of the Demo's businesses, signed in or not.
-typedef Walker = ({DemoPersona persona, String space, bool signedIn});
-
-/// One surface a role opens, what it must show there and how it is left.
-///
-/// A control is named by its key. Several keys separated by `|` name the same control in different layouts (a table row
-/// on the desk is a card on a phone); the first one on screen is used. `text:` names a control by its words, for the
-/// platform's own pickers, which have no keys, and a leading `?` one that only some layouts need,
-/// and `row>control` one inside the row of that key.
-class SurfaceWalk {
-  /// A walk of the manifest row [row], opened from [page] by [taps].
-  const SurfaceWalk(
-    this.name, {
-    required this.row,
-    required this.page,
-    required this.taps,
-    required this.facts,
-    required this.last,
-    required this.leave,
-    this.type = const {},
-    this.store,
-    this.sizes = walkSizes,
-    this.sizesReason,
-    this.missing,
-  });
-
-  /// What the test is called, after the role.
-  final String name;
-
-  /// The key of the launch site in test/fixtures/surface_manifest.json.
-  final String row;
-
-  /// The page the walk starts on.
-  final String page;
-
-  /// The controls tapped in order; the last tap opens the surface.
-  final List<String> taps;
-
-  /// What the surface must show, read from the running session: words, `line:` and
-  /// words that stand alone (a number any longer text could hold by chance), or `key:` and the key of a control.
-  final Future<List<String>> Function(RoleApp app) facts;
-
-  /// The last action of the surface: it must be reachable and nothing may cover it.
-  final String last;
-
-  /// The control that leaves the surface without saving.
-  final String leave;
-
-  /// What is typed before leaving, by field: a draft thrown away proves more than an untouched form.
-  final Map<String, String> type;
-
-  /// The records this surface could write, as text; compared before and after.
-  final Future<List<String>> Function(RoleApp app)? store;
-
-  /// The sizes at which the page offers this surface.
-  final List<Size> sizes;
-
-  /// Why [sizes] is not every size.
-  final String? sizesReason;
-
-  /// What the surface should show and does not, in plain words: kept in the coverage record until the page says it.
-  final String? missing;
-}
-
-/// One write a role makes: saved once, then opened again from another place.
-class SurfaceWrite {
-  /// A write made on [page] through [open] and read back on [secondPage] through [reopen].
-  const SurfaceWrite(
-    this.name, {
-    required this.page,
-    required this.open,
-    required this.save,
-    required this.store,
-    required this.listed,
-    required this.secondPage,
-    required this.reopen,
-    required this.detail,
-    this.type = const {},
-    this.added = 1,
-    this.sizes = const [Size(390, 844), Size(1366, 768)],
-  });
-
-  /// What the test is called, after the role.
-  final String name;
-
-  /// The page and the controls that open the form.
-  final String page;
-  final List<String> open;
-
-  /// What is typed, and the control that saves it.
-  final Map<String, String> type;
-  final String save;
-
-  /// The records of this kind, one text each, starting with the record's id.
-  final Future<List<String>> Function(RoleApp app) store;
-
-  /// How many records the save adds: none when it changes one.
-  final int added;
-
-  /// The windows it is made in.
-  final List<Size> sizes;
-
-  /// What the list on [page] says of the record once saved.
-  final List<String> listed;
-
-  /// The other place the record is opened from; `{id}` in a control stands for the id of the saved record.
-  final String secondPage;
-  final List<String> reopen;
-
-  /// What the record says once opened there.
-  final List<String> detail;
-}
+export 'role_walk_table.dart';
 
 /// The running Demo app of one walk.
 class RoleApp {
@@ -365,6 +241,15 @@ class RoleApp {
     return {for (final stack in _launches) ...rowsOf(stack, built)};
   }
 
+  /// Fails unless the panel of key [panel] stands in the table the manifest row [row] names: no window opens there, so the
+  /// row is proved by the widgets around the panel instead of by a call stack.
+  void expectBeside(String panel, String row) {
+    final where = (manifestRows[row]!['where']! as String).split('.').first;
+    final around = find.ancestor(of: find.byKey(ValueKey(panel)), matching: find.byWidgetPredicate((w) => '${w.runtimeType}' == where));
+    expect(window, isNull, reason: 'a window covers the record beside the table');
+    expect(around, findsOneWidget, reason: 'no "$panel" inside $where');
+  }
+
   /// What is stored now: the records most writes touch, and those [of] the walk names.
   Future<List<String>> stored(Future<List<String>> Function(RoleApp app)? of) async {
     final money = fixture.money;
@@ -438,8 +323,12 @@ Future<void> _walk(RoleApp app, SurfaceWalk walk) async {
   for (final t in walk.taps) {
     await app.tap(t);
   }
-  expect(app.window, isNotNull, reason: 'nothing opened over ${walk.page}');
-  expect(app.openedRows, {walk.row});
+  if (walk.beside case final panel?) {
+    app.expectBeside(panel, walk.row);
+  } else {
+    expect(app.window, isNotNull, reason: 'nothing opened over ${walk.page}');
+    expect(app.openedRows, {walk.row});
+  }
   final facts = await walk.facts(app);
   expect(facts, isNotEmpty);
   final shown = await app.read();
@@ -455,6 +344,7 @@ Future<void> _walk(RoleApp app, SurfaceWalk walk) async {
   app.expectPressable(await app.reach(walk.last), walk.last);
   await app.type(walk.type);
   await app.leave(walk.leave);
+  if (walk.beside case final panel?) expect(find.byKey(ValueKey(panel)), findsNothing, reason: 'the record is still open');
   // a nested surface leaves the one it was opened from on screen
   while (app.window != null) {
     await app.leave('back');

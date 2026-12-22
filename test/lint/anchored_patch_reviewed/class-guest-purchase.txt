@@ -1,0 +1,6 @@
+# restates standalone_invoice_issue_core (1126, patched by 1212 and 1217) and invoice_credit_note_whole_core (1186, patched
+# by 1217) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those
+# patches (one issuer country, the tax rules of the event's own day); against them the change is the issuer's name when the
+# acting record has no profile: the business's (4 lines each). pgTAP 814 runs both, for a guest and for a member.
+standalone_invoice_issue_core@1265
+invoice_credit_note_whole_core@1265

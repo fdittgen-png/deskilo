@@ -20,6 +20,19 @@ if [[ -n "$base" || -n "$head" ]]; then
   }
   git cat-file -e "$base^{commit}"
   git cat-file -e "$head^{commit}"
+  # A checkout without file contents (filter: blob:none) reads them from the
+  # server one commit at a time: 8 minutes for a batch on 21 Dec 2026. Ask for
+  # every content the range adds or replaces at once. A failed request costs
+  # only that time: the scan below still reads what is missing by itself.
+  if [[ "$(git config --get remote.origin.promisor || true)" == true ]]; then
+    git log --raw --no-abbrev --no-renames --format= "$base..$head" \
+      | awk '{ print $3; print $4 }' | { grep -vE '^0*$' || true; } | sort -u > "$scratch/contents.txt"
+    if [[ -s "$scratch/contents.txt" ]]; then
+      git -c fetch.negotiationAlgorithm=noop fetch --quiet --no-tags --no-write-fetch-head \
+        --recurse-submodules=no --filter=blob:none origin --stdin < "$scratch/contents.txt" \
+        || echo "The range's contents could not be fetched at once; the scan reads them one by one" >&2
+    fi
+  fi
   "$scanner" git . --config "$config" --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="$base..$head"
 elif [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
   echo "The PR range is missing; refusing an incomplete scan" >&2

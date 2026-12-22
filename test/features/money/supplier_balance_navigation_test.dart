@@ -54,7 +54,67 @@ PayableRow _row(String id, String supplier, int remaining) => PayableRow(
   ),
 );
 
+/// Shows the record of a supplier owed for forty bills in a window of [size], as a page or beside a table.
+Future<void> _pumpLongRecord(WidgetTester tester, Size size, {required bool beside}) async {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final suppliers = FakeSupplierRepository();
+  final supplier = await suppliers.save('ws', const SupplierDraft(name: 'ACME'));
+  final purchases = FakePurchaseRepository()
+    ..payables.addAll([for (var i = 10; i < 50; i++) _row('b$i', supplier, 400)]);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        currentWorkspaceProvider.overrideWith((ref) async => _workspace),
+        myMemberProvider.overrideWith((ref) async => null),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
+        supplierRepositoryProvider.overrideWithValue(suppliers),
+        purchaseRepositoryProvider.overrideWithValue(purchases),
+        supplierBalanceRepositoryProvider.overrideWithValue(
+          FakeSupplierBalanceRepository(workspaceId: 'ws', purchases: purchases),
+        ),
+        memberLabelsProvider.overrideWithValue({}),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Align(
+          alignment: Alignment.topRight,
+          child: SizedBox(
+            width: beside ? 420 : null,
+            child: SupplierRecord(
+              workspaceId: 'ws',
+              supplierId: supplier,
+              held: const {'managePurchases'},
+              onClose: beside ? () {} : null,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  for (final (size, beside) in [
+    (const Size(390, 844), false),
+    (const Size(1366, 768), true),
+    (const Size(1920, 1080), true),
+  ]) {
+    testWidgets('a supplier owed for many bills scrolls to the last at ${size.width.toInt()}', (tester) async {
+      await _pumpLongRecord(tester, size, beside: beside);
+      expect(tester.takeException(), isNull);
+      final last = find.byType(ListTile).last;
+      expect(last.hitTestable(), findsNothing, reason: 'the list is longer than the window');
+      await tester.ensureVisible(last);
+      await tester.pumpAndSettle();
+      expect(last.hitTestable(), findsOneWidget);
+    });
+  }
+
   testWidgets(
     'balance is not read when purchases are off or permission is missing',
     (tester) async {

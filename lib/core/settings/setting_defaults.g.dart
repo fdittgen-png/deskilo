@@ -272,6 +272,8 @@ abstract final class SettingDefaults {
   static const int sessionsClassMaxUnpaidPurchases = 1;
   /// `sessions.class_rehold_cooldown_minutes`
   static const int sessionsClassReholdCooldownMinutes = 15;
+  /// `sessions.guest_purchases`
+  static const bool sessionsGuestPurchases = false;
   /// `sessions.join_mode`
   static const String sessionsJoinMode = 'direct';
   /// `sessions.kept_deposit_treatment`

@@ -31,6 +31,10 @@ name: Tools · Lint preview
 # commit history too: the test that compares restated migrations with master used to skip itself here and first
 # answered on the train. A run for given paths runs those paths and nothing else: a lane starts it beside its
 # default run, which already has the gates, the codegen check and the folder groups.
+# 21 Dec 2026, later -- the folder groups run on request only (`crosscut`). They were 58 of a preview's 80 job-minutes and
+# ten of its fourteen runners, for an item whose merge run repeats every one of them; in 200 previews they alone caught
+# seven reds, while each preview kept the merge runs waiting for a runner. An item that merges without a merge run asks
+# for them.
 on:
   workflow_dispatch:
     inputs:
@@ -40,6 +44,12 @@ on:
           gate a lane runs before handing an item in. Given paths run alone, without the other jobs.
         required: false
         default: ''
+      crosscut:
+        description: >-
+          Also run the cross-cutting folders (a11y, app shell, tool, task recorder, UX, screens). Only an item that
+          merges on this run alone needs them; the merge run of every other item has them all.
+        type: boolean
+        default: false
 
 concurrency:
   group: lint-preview-${{ github.ref }}
@@ -206,7 +216,7 @@ jobs:
 
   crosscut:
     name: cross-cutting folders preview (${{ matrix.group }}${{ matrix.parts && format(' {0}/{1}', matrix.part, matrix.parts) || '' }})
-    if: ${{ inputs.paths == '' || inputs.paths == 'test/lint test/i18n' }}
+    if: ${{ inputs.crosscut && (inputs.paths == '' || inputs.paths == 'test/lint test/i18n') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

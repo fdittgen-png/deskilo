@@ -34,6 +34,7 @@ import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
 import 'class_booked_dialog.dart';
 import 'class_buy_dialog.dart';
+import 'class_day_chips.dart';
 import 'class_filter_rows.dart';
 
 class ClassDirectoryButton extends StatelessWidget {
@@ -82,6 +83,9 @@ class _DirectoryState extends ConsumerState<_Directory> {
   bool busy = false;
   AsyncValue<ClassFeed> feed = const AsyncLoading();
   ClassFilter filter = ClassFilter.none;
+
+  /// The day shown alone, as its chip names it; null shows every day of the page.
+  DateTime? day;
   ClassDirectory get directory => ref.read(classDirectoryProvider(widget.workspace));
 
   @override
@@ -264,8 +268,14 @@ class _DirectoryState extends ConsumerState<_Directory> {
       practitioners: classFilterChoices(rows, (r) => (key: r.practitioner ?? '', label: r.teacher ?? '')),
       levels: classFilterChoices(rows, (r) => (key: r.level ?? '', label: r.level ?? '')),
     );
+    // the day a class is listed under is the day its card shows
+    DateTime dayOf(ClassListing r) => DateUtils.dateOnly(format.wall(r.start));
+    final days = [for (final r in rows) dayOf(r)];
+    // a day chosen on another page, or whose classes are gone, narrows nothing
+    final chosenDay = days.contains(day) ? day : null;
     final shown = rows
         .where((r) => filter.keeps(service: serviceKey(r), practitioner: r.practitioner, level: r.level))
+        .where((r) => chosenDay == null || dayOf(r) == chosenDay)
         .toList();
     return ListView(
       key: ValueKey(offset),
@@ -288,6 +298,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
             value: t.enabled,
             onCommit: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
           ),
+        ClassDayChips(key: const ValueKey('class-days'), days: days, selected: chosenDay, format: format,
+            onChanged: (d) => setState(() => day = d)),
         ClassFilterRows(key: const ValueKey('class-filters-row'), choices: choices, filter: filter, onChanged: (f) => setState(() => filter = f)),
         if (data.items.isEmpty) Text(l.classDirectoryEmpty)
         else if (shown.isEmpty) Text(l.classFilterNone, key: const ValueKey('class-filter-none')),

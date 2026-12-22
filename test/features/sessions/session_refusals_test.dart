@@ -6,6 +6,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/sessions/application/session_product_commands.dart';
 import 'package:deskilo/features/sessions/application/session_resource_commands.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
@@ -152,5 +153,14 @@ void main() {
       sessionProductRefusalText(_en, refused),
       _en.refusalSessionPractitionerService,
     );
+  });
+
+  test('a purchase whose buyer the invoice cannot name says what is missing, as the fields are labelled', () {
+    registerSessionRefusals();
+    final said = knownRefusalText(
+      _en,
+      const PostgrestException(message: 'x', code: DkCode.dko08, details: '{"reason": "buyer_incomplete", "missing": ["name", "country"]}'),
+    );
+    expect(said, 'The invoice still needs: name or company, Country.');
   });
 }

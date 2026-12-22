@@ -219,6 +219,10 @@ begin
   end if;
 
   select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
+  -- a guest who buys has no profile here: the business issues to them in its own name, never an invoice without an issuer
+  if not found then
+    v_issuer_name := v_ws.name;
+  end if;
   v_number := public.next_document_number(p_workspace_id, 'invoice');
   v_id := gen_random_uuid();
   -- #4162: a line an integer reader cannot state truly carries its measure in its legacy label, in the language and
