@@ -289,6 +289,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Un campo lasciato vuoto mantiene la tariffa.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](help:user.validation.overview).
+- Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)

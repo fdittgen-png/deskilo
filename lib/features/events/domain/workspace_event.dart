@@ -332,13 +332,18 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
   ///    validates — the old #107 solo escape hatch is gone), and never
   ///    the subject of someone else's action outside rule (a);
   ///  - never someone who [alreadyDecided] (one decision per validator).
+  ///
+  /// [alone] is what the server says of this request: whoever asked is the only person who can decide it. Then the owner
+  /// who asked decides it, whatever the rule says of one's own.
   bool isDecidedBy(
     Member me, {
     required ValidationPolicy policy,
     bool alreadyDecided = false,
+    bool alone = false,
   }) {
     if (!isPending || alreadyDecided) return false;
     if (me.status != MemberStatus.active) return false;
+    if (alone && me.isOwner && me.id == actorMemberId) return true;
     // (a) the subject of someone else's action, where their say decides (#4881: never their own request).
     if (subjectDecides && subjectMemberId == me.id) return true;
     // (b) owners always, (c) admins per policy.
@@ -384,12 +389,14 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
 /// The events of [all] that [me] may decide now, in feed order: each one
 /// judged against its type's rule from [policies] and against the
 /// decisions already recorded for it, so a validator who has decided is
-/// not asked again. Nobody signed in decides nothing.
+/// not asked again. Nobody signed in decides nothing. [alone] holds the ids of
+/// the requests only whoever asked can decide.
 List<WorkspaceEvent> eventsAwaitingDecisionBy(
   Member? me,
   Iterable<WorkspaceEvent> all, {
   required List<ValidationPolicy> policies,
   required Map<String, List<EventDecision>> decisions,
+  Set<String> alone = const {},
 }) {
   if (me == null) return const [];
   return [
@@ -399,7 +406,13 @@ List<WorkspaceEvent> eventsAwaitingDecisionBy(
         policy: policyFor(e.type.dbName, policies),
         alreadyDecided:
             (decisions[e.id] ?? const []).any((d) => d.memberId == me.id),
+        alone: alone.contains(e.id),
       ))
         e,
   ];
 }
+
+/// Whether [me] is an owner with a waiting request of their own in [all]: only then does the server have to say whether
+/// they decide it alone.
+bool mayDecideAlone(Member? me, Iterable<WorkspaceEvent> all) =>
+    me != null && me.isOwner && all.any((e) => e.isPending && e.actorMemberId == me.id);

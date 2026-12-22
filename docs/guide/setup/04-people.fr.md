@@ -264,7 +264,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 
 **Bon à savoir**
 
-- Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée.
+- Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée ou si le propriétaire est la seule personne à pouvoir décider. Il décide alors, et c’est enregistré.
 - Chaque décision est enregistrée : qui, quand, sur quoi.
 - Une demande à laquelle personne ne répond expire au bout de sept jours, constatés la prochaine fois que quelqu’un ouvre Événements. Un acte qu’un administrateur a fait pour un membre est en revanche confirmé automatiquement.
 
@@ -327,7 +327,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 **Bon à savoir**
 
 - L’éditeur lui-même dit **Pas assez de validateurs éligibles.** quand un nombre dépasse nettement les personnes disponibles. Il ne détecte pas tous les cas.
-- Un propriétaire seul qui demande quelque chose pour lui-même attend quelqu’un d’autre : ajoutez un administrateur, ou activez **Le propriétaire peut valider le sien** sous **Validations enchaînées**.
+- Un propriétaire seul décide de sa propre demande lorsque la règle demande une seule personne : elle propose **Décider vous-même**. Une règle qui en demande deux reste telle quelle et attend : ajoutez un administrateur, ou réduisez son nombre.
 - Mettre en pause ou retirer un administrateur peut laisser une règle à court de validateurs. Recomptez après chaque changement d’équipe.
 
 **Résultat** Chaque règle peut recevoir une réponse de personnes qui existent.

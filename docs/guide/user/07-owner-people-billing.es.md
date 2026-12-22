@@ -289,6 +289,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Un campo vacío mantiene la tarifa.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
+- Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands)

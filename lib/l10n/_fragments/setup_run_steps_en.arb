@@ -178,7 +178,7 @@
   "@setupApprovalsFlowOutcome": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcome"
   },
-  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request.",
+  "setupApprovalsFlowOutcomeBody": "{required, plural, one{Once one approval is in.} other{Once {required} approvals are in.}} One refusal closes it, and nobody approves their own request, except an owner who is the only person able to.",
   "@setupApprovalsFlowOutcomeBody": {
     "description": "#2871 setup run steps: setupApprovalsFlowOutcomeBody",
     "placeholders": {

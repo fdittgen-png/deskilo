@@ -126,7 +126,9 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 **Gut zu wissen**
 
 - Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.
-- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel ([Validierungsregeln](help:user.validation.overview)).
+- Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie ([Validierungsregeln](help:user.validation.overview)).
+- Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung, eine Ausgabe oder eine Zahlung nehmen Sie dort zurück, wo Sie sie erfasst haben.
+- Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage **Selbst entscheiden** an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.
 - Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
@@ -176,7 +178,8 @@ Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätige
 
 - Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, verspätetes Einchecken in einen Kurs, Vertretungen für eine Einheit, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.
 - Jede Entscheidung ist ein Ereignis: wer entschieden hat, wann und worüber. Nichts wird stillschweigend validiert.
-- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**.
+- Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**. Ein Inhaber, der als Einziger entscheiden kann, tut es, und das wird festgehalten.
+- Jede Karte sagt, wer jetzt nach ihr entscheiden kann: **Können jetzt entscheiden:** mit den Namen oder **Nur Sie: Sie entscheiden über Ihr Eigenes**. Eine Regel, die mehr Personen verlangt, als Sie haben, bleibt, wie Sie sie geschrieben haben, und ihre Karte sagt es, zum Beispiel „2 Freigaben, aber nur 1 Person kann freigeben“.
 - Sie brauchen die Berechtigung, Validierungsregeln zu konfigurieren; Inhaber haben sie immer.
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Die Rollenmatrix](help:user.roles.matrix)
@@ -254,7 +257,7 @@ Für manche Handlungen genügt die Zustimmung eines Administrators allein nicht.
 
 **Zielgruppe:** Inhaber
 
-Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledigen können.
+Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen trotzdem selbst erledigen. Allein in Ihrem Space brauchen Sie keinen Schalter: Die Anfrage bietet **Selbst entscheiden** an.
 
 <p><img src="images/user-validation-owner-self.de.jpg" width="280"></p>
 
@@ -266,7 +269,7 @@ Sie führen einen Space allein und müssen Ihre eigenen Anfragen selbst erledige
 
 **Gut zu wissen**
 
-- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen. Ist es an, erledigt der Inhaber sie selbst.
+- Ist es aus, wartet die eigene Anfrage eines Inhabers auf jemand anderen, außer niemand sonst kann sie entscheiden und die Regel verlangt eine Person: Dann entscheidet der Inhaber, und das wird festgehalten. Ist es an, erledigt der Inhaber sie selbst, auch wenn jemand anderes es könnte.
 - Das ist allein die Ausnahme des Inhabers: Ein Administrator validiert nie seine eigene Handlung.
 - Der Schalter erscheint, wenn Ihr Workspace die Funktion Validierungskette eingeschaltet hat.
 

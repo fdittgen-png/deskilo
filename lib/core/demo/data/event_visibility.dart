@@ -8,13 +8,15 @@
 // nobody else's payment there either.
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 
+import '../seed/demo_flags.dart';
+import 'event_repository.dart';
 import 'workspace_repository.dart';
 import 'workspace_roles_repository.dart';
 
 /// The acting member's effective permissions in the space [workspaceId]:
 /// the matrix of their role and, while customRoles is on, what the space's
 /// own roles grant them (has_permission_raw, 0247).
-Set<WorkspacePermission> Function() demoViewerPermissions(
+Set<WorkspacePermission> Function() _viewerPermissions(
   FakeWorkspaceRepository space,
   FakeWorkspaceRoles roles,
   String workspaceId,
@@ -25,6 +27,29 @@ Set<WorkspacePermission> Function() demoViewerPermissions(
       space.workspaces.where((w) => w.id == workspaceId).firstOrNull,
       custom: roles.grantedTo(actor()),
     );
+
+/// Wires [events] of the space [workspaceId] to its people: what [actor], the signed-in member, may read, and who can
+/// decide a waiting request.
+void wireEventPeople(
+  FakeEventRepository events,
+  FakeWorkspaceRepository space,
+  FakeWorkspaceRoles roles,
+  String workspaceId,
+  String Function() actor,
+) {
+  workspace() => space.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  events
+    ..viewerPermissions = _viewerPermissions(space, roles, workspaceId, actor)
+    ..people = (() => [
+      for (final m in [space.myMember, ...space.otherMembers])
+        (
+          member: m,
+          name: space.memberNames[m.id] ?? '',
+          rights: effectivePermissions(m, workspace(), custom: roles.grantedTo(m.id)),
+        ),
+    ])
+    ..purchasesOn = (() => demoKeepsPurchases(workspace()?.featureFlags ?? const {}));
+}
 
 /// Who reads an event of each type beyond the person who asked and the person it is about, as the server's
 /// event_type_entries rows say (1178; event_type_registry_test keeps the two equal). A type with no entry is read by

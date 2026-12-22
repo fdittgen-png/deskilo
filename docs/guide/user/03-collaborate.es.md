@@ -126,7 +126,9 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Conviene saber**
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
-- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla ([reglas de validación](help:user.validation.overview)).
+- Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.
+- Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -176,7 +178,8 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 - Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
-- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
+- El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.
+- Cada tarjeta dice quién puede decidir ahora: **Pueden decidir ahora:** con los nombres, o **Solo usted: decide lo suyo**. Una regla que pide más personas de las que usted tiene se queda como la escribió, y su tarjeta lo dice, por ejemplo «2 aprobaciones, pero solo 1 persona puede aprobar».
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [La matriz de roles](help:user.roles.matrix)
@@ -254,7 +257,7 @@ Para algunos actos no basta la aprobación de un administrador.
 
 **Público:** Propietario
 
-Usted dirige un espacio por su cuenta y necesita poder resolver sus propias solicitudes.
+Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece **Decidirlo usted mismo**.
 
 <p><img src="images/user-validation-owner-self.es.jpg" width="280"></p>
 
@@ -266,7 +269,7 @@ Usted dirige un espacio por su cuenta y necesita poder resolver sus propias soli
 
 **Conviene saber**
 
-- Desactivado, la solicitud de un propietario espera a otra persona. Activado, el propietario la resuelve.
+- Desactivado, la solicitud de un propietario espera a otra persona, salvo que nadie más pueda decidirla y la regla pida una sola persona: entonces la decide el propietario, y queda registrado. Activado, el propietario la resuelve aunque otra persona pudiera hacerlo.
 - Es una excepción solo del propietario: un administrador nunca valida su propio acto.
 - El interruptor aparece cuando su espacio tiene activada la función de cadena de validación.
 

@@ -12080,6 +12080,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String decideTogetherNow(String who) {
+    return 'A partir de ahora, $who o usted deciden las facturas del otro.';
+  }
+
+  @override
   String decideWaitingFor(String who) {
     return 'A la espera de: $who';
   }
@@ -16005,6 +16010,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String eventSoleDecision(String actor, String what, String amount) {
     return '$actor ha decidido por ser la única persona que podía: $what · $amount';
+  }
+
+  @override
+  String eventSoleDecisionPlain(String actor, String what) {
+    return '$actor ha decidido por ser la única persona que podía: $what';
   }
 
   @override
@@ -41561,7 +41571,76 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestBlock => 'Bloquear';
 
   @override
+  String get requestDecideFailed =>
+      'No se ha podido guardar su decisión. Inténtelo de nuevo.';
+
+  @override
+  String get requestDecideYourself => 'Decidirlo usted mismo';
+
+  @override
+  String get requestDecideYourselfHint =>
+      'Nadie más puede decidir esta solicitud. Su decisión queda registrada como tomada a solas.';
+
+  @override
+  String requestFigureDiscount(String percent) {
+    return '$percent de descuento';
+  }
+
+  @override
+  String requestFigureHalfDay(String figure) {
+    return '$figure por cada media jornada adicional';
+  }
+
+  @override
+  String requestFigureInstead(String after, String before) {
+    return '$after en lugar de $before';
+  }
+
+  @override
+  String requestFigureMonth(String figure) {
+    return '$figure al mes';
+  }
+
+  @override
+  String requestFigureShare(String figure) {
+    return '$figure de la jornada completa';
+  }
+
+  @override
+  String requestFiguresFrom(String figures, String date) {
+    return '$figures, desde el $date';
+  }
+
+  @override
   String get requestIgnore => 'Ignorar';
+
+  @override
+  String get requestRuleStuck =>
+      'Con su regla, nadie puede completarla por el momento.';
+
+  @override
+  String requestSince(String when) {
+    return 'En espera desde: $when';
+  }
+
+  @override
+  String get requestWithdraw => 'Retirar';
+
+  @override
+  String get requestWithdrawBody =>
+      'No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.';
+
+  @override
+  String get requestWithdrawFailed =>
+      'No se ha podido retirar la solicitud. Inténtelo de nuevo.';
+
+  @override
+  String get requestWithdrawTitle => '¿Retirar esta solicitud?';
+
+  @override
+  String requestWithdrawn(String line) {
+    return 'Retirada: $line';
+  }
 
   @override
   String get reservationCalendarFileButton => 'Guardar archivo de calendario';
@@ -42526,6 +42605,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rosterUsePass => 'Usar un bono';
+
+  @override
+  String ruleCanDecideNow(String who) {
+    return 'Pueden decidir ahora: $who';
+  }
+
+  @override
+  String get ruleOnlyYou => 'Solo usted: decide lo suyo';
 
   @override
   String get saftContactIntro =>
@@ -47401,7 +47488,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'En cuanto hay $required aprobaciones.',
       one: 'En cuanto hay una aprobación.',
     );
-    return '$_temp0 Un rechazo la cierra, y nadie aprueba su propia solicitud.';
+    return '$_temp0 Un rechazo la cierra, y nadie aprueba su propia solicitud, salvo un propietario que sea el único que puede.';
   }
 
   @override
@@ -49610,6 +49697,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'claimPaid': 'Reembolso propio pagado',
       'paymentReversed': 'Pago del reembolso propio anulado',
       'billPaid': 'Factura pagada',
+      'requestAccepted': 'Solicitud propia aceptada',
+      'requestDeclined': 'Solicitud propia rechazada',
       'other': 'Decidido',
     });
     return '$_temp0';
@@ -59174,7 +59263,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get validationNoSelfDesc =>
-      'Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión.';
+      'Quien crea un evento nunca lo valida. Espera a otra persona, o caduca sin decisión. Un propietario que es la única persona que puede decidir lo hace, y queda registrado.';
 
   @override
   String get validationNoSelfShort => 'Nunca lo propio';
@@ -59196,7 +59285,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get validationOwnerSelfDesc =>
-      'La única excepción, y es solo de la propiedad: un admin nunca valida su propio acto.';
+      'La propiedad valida lo propio aunque otra persona pudiera hacerlo. Un admin nunca valida su propio acto.';
 
   @override
   String get validationOwnerSelfShort => 'La propiedad puede validar lo propio';

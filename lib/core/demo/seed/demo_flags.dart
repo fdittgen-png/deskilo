@@ -78,6 +78,10 @@ bool demoTseOffered(String? country) {
 bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>
     resolveEnabledFeatures(featureFlags).contains(WorkspaceFeature.invoicing);
 
+/// Whether a business with [featureFlags] keeps purchases, the features that need another one switched off with it.
+bool demoKeepsPurchases(Map<String, Object?> featureFlags) =>
+    effectiveFeatures(resolveEnabledFeatures(featureFlags)).contains(WorkspaceFeature.purchases);
+
 /// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
 /// organisation's one house in Germany, where the TSE's scenario is performed.
 final Map<String, bool> demoSecondSpaceFeatureFlags = {

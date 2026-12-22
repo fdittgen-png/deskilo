@@ -26,10 +26,10 @@
   "validationAutoValidateAdmin": "Admins löschen ohne Validierung",
   "validationAutoValidateDesc": "Ihr eigener Löschantrag erledigt sich selbst und bleibt als automatisch validiert markiert.",
   "validationNoSelfTitle": "Niemand gibt das Eigene frei",
-  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden.",
+  "validationNoSelfDesc": "Wer ein Ereignis auslöst, gibt es nie selbst frei. Es wartet auf jemand anderen oder verfällt unentschieden. Wer als Inhaber allein entscheiden kann, tut es, und das wird festgehalten.",
   "validationNoSelfShort": "Nie das Eigene",
   "validationOwnerSelf": "Die Inhaberschaft darf das Eigene freigeben",
-  "validationOwnerSelfDesc": "Die einzige Ausnahme, und sie gehört der Inhaberschaft allein: ein Admin gibt die eigene Handlung nie frei.",
+  "validationOwnerSelfDesc": "Die Inhaberschaft gibt das Eigene frei, auch wenn jemand anderes es könnte. Ein Admin gibt die eigene Handlung nie frei.",
   "validationOwnerSelfShort": "Inhaberschaft darf das Eigene freigeben",
   "validationSequential": "Nacheinander",
   "validationSequentialDesc": "Die nächste Freigabe wird erst angefragt, wenn die vorige durch ist, und der Verlauf nummeriert jede Stufe."
