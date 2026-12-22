@@ -31,6 +31,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
+import '../bank_labels.dart' show bankPayerName;
 import '../customer_name_text.dart';
 import 'bank_allocations_dialog.dart';
 import 'bank_line_close_dialogs.dart';
@@ -220,7 +221,7 @@ Future<Future<void> Function()?> _undoIn(BuildContext context, BankLineAsk ask, 
 /// #5136 L3 -- a customer's payment with no invoice yet: matched here, taken back, or assigned in Invoices.
 Future<Future<void> Function()?> _askRecorded(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
-  final name = line.paymentMemberName.isEmpty ? customerNameText(context.l10n, ask.names[line.paymentMemberId]) : line.paymentMemberName;
+  final name = bankPayerName(context.l10n, line, ask.names);
   return switch (await showBankRecordedDialog(context, line: line, name: name)) {
     BankRecordedNext.match when context.mounted => _match(context, ask, offerPayment: false),
     BankRecordedNext.takeBack when context.mounted => _undoIn(context, ask, takeBack: true),

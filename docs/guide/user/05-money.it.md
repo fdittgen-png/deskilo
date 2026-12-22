@@ -934,13 +934,14 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 **Passaggi**
 
 1. Apra **Fatture** e scelga **Fattura cliente senza mese**.
-2. Scelga il cliente, poi la data della prestazione e la scadenza.
+2. Scelga il **cliente**. L'elenco mostra prima i clienti da fatturare, poi i membri; da otto nomi in su può cercare per nome o città. **Nuovo cliente**, l'ultima riga, ne aggiunge uno e torna con quello già scelto. Nome, indirizzo e partita IVA compaiono poi sotto il campo e di nuovo sulla fattura verificata; **Modifica** apre la scheda da cui provengono. Indichi poi la data della prestazione e la scadenza.
 3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole.
 4. Scelga **Verificare la fattura**. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.
 5. Scelga **Emettere la fattura** per confermare. La fattura viene numerata, conservata così come emessa e aperta.
 
 **Da sapere**
 
+- Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.

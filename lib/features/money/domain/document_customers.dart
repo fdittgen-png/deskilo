@@ -6,49 +6,55 @@
 import '../../../core/text/collation.dart';
 import 'billing_customer.dart';
 
-/// One entry of the customer field: the subject billed, the name it goes by ('' while it has none) and, for whoever
-/// has one, the billing record.
+/// One entry of the customer field, as it may be shown: the subject billed, the name it goes by ('' while it has none)
+/// and its town, which tells two of the same name apart. It carries no record, so a list cannot show more than this.
 class DocumentCustomer {
-  const DocumentCustomer({required this.id, required this.name, this.party});
+  const DocumentCustomer({required this.id, required this.name, this.town = ''});
 
   final String id;
   final String name;
-  final BillingParty? party;
+  final String town;
 }
 
 /// The entries of a document's customer field.
 class DocumentCustomers {
-  const DocumentCustomers._({required this.customers, required this.members, required this.chosen});
+  const DocumentCustomers._({required this.customers, required this.members, required this.chosen, required this.chosenParty});
 
   /// Sorts [parties] and the members of [names] for a document made out to [chosen]. An archived or one-time customer
-  /// is offered for nothing new, nor is a member of [notBillable]; [nameOf] is what a billing record is called.
+  /// is offered for nothing new, nor is a member of [notBillable]; [shownOf] is the name and the town a billing record
+  /// is shown under.
   factory DocumentCustomers.of({
     required List<BillingParty> parties,
     required Map<String, String> names,
     required Set<String> notBillable,
     required String? chosen,
-    required String Function(BillingParty party) nameOf,
+    required ({String name, String town}) Function(BillingParty party) shownOf,
   }) {
-    final byId = {
-      for (final p in parties)
-        p.subjectId: DocumentCustomer(
-          id: p.subjectId,
-          name: p.isCustomerOnly ? nameOf(p) : _firstWord(names[p.subjectId], nameOf(p)),
-          party: p,
-        ),
-    };
+    final byId = {for (final p in parties) p.subjectId: p};
+    DocumentCustomer entry(BillingParty p) {
+      final (:name, :town) = shownOf(p);
+      return DocumentCustomer(
+        id: p.subjectId,
+        name: p.isCustomerOnly ? name : _firstWord(names[p.subjectId], name),
+        town: town.trim(),
+      );
+    }
+
+    final own = byId[chosen];
     final people = [
       for (final MapEntry(:key, :value) in names.entries)
         if (!byId.containsKey(key) && !notBillable.contains(key)) DocumentCustomer(id: key, name: value.trim()),
     ];
-    bool offered(DocumentCustomer c) => !c.party!.archived && !c.party!.oneTime;
-    final billed = byId.values.where(offered);
+    final billed = parties.where((p) => !p.archived && !p.oneTime);
     return DocumentCustomers._(
-      customers: billed.where((c) => c.party!.isCustomerOnly).toList()..sort(_byName),
-      members: [...billed.where((c) => !c.party!.isCustomerOnly), ...people]..sort(_byName),
+      customers: billed.where((p) => p.isCustomerOnly).map(entry).toList()..sort(_byName),
+      members: [...billed.where((p) => !p.isCustomerOnly).map(entry), ...people]..sort(_byName),
       chosen: chosen == null
           ? null
-          : byId[chosen] ?? DocumentCustomer(id: chosen, name: (names[chosen] ?? '').trim()),
+          : own != null
+          ? entry(own)
+          : DocumentCustomer(id: chosen, name: (names[chosen] ?? '').trim()),
+      chosenParty: own,
     );
   }
 
@@ -57,6 +63,9 @@ class DocumentCustomers {
 
   /// Whom the document is made out to, offered or not; null while nobody is.
   final DocumentCustomer? chosen;
+
+  /// The billing record of [chosen], for the page that shows or opens it; null for whoever has none.
+  final BillingParty? chosenParty;
 
   int get length => customers.length + members.length;
 

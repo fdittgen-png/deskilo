@@ -934,13 +934,14 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 **Étapes**
 
 1. Ouvrez **Factures** et choisissez **Facture client sans mois**.
-2. Choisissez le client, puis la date de la prestation et l'échéance.
+2. Choisissez le **client**. La liste montre d'abord vos clients à facturer, puis les membres ; à partir de huit noms, vous pouvez chercher par nom ou par ville. **Nouveau client**, la dernière ligne, en ajoute un et revient avec lui déjà choisi. Le nom, l'adresse et le numéro de TVA figurent ensuite sous le champ, puis sur la facture vérifiée ; **Modifier** ouvre la fiche d'où ils viennent. Indiquez ensuite la date de la prestation et l'échéance.
 3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres.
 4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
 5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
 
 **Bon à savoir**
 
+- Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.

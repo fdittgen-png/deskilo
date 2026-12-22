@@ -28,16 +28,15 @@ import 'billing_party_fields.dart';
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
 /// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
-/// country of [business], the person's own. [onSaved] hears the subject id of the customer as soon as the server keeps
-/// it. Returns true when something was saved.
+/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, and of the subject
+/// id of the customer as soon as the server keeps it. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required ({String id, String country}) business,
   BillingParty? existing,
   required ({bool capacity, bool vatLookup, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
-  VoidCallback? onStale,
-  ValueChanged<String>? onSaved,
+  ({VoidCallback onStale, ValueChanged<String> onSaved})? heard,
 }) {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -51,8 +50,8 @@ Future<bool> showBillingCustomerSheet(
     workspaceId: workspaceId,
     offered: may.groups,
     readGroups: () => commands.groups.offered(workspaceId),
-    onStale: onStale,
-    onSaved: onSaved,
+    onStale: heard?.onStale,
+    onSaved: heard?.onSaved,
   );
   return showAppFormSheet(
     context,

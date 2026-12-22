@@ -8,6 +8,7 @@ import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/csv_statement.dart';
+import 'customer_name_text.dart';
 
 /// The words of a movement's kind (#5067), in the preview and, since #5205, on the stored line.
 String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) => switch (kind) {
@@ -59,7 +60,7 @@ String bankLineStatusLabel(
       ),
       // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
       BankLineStatus.recorded when line.isCustomerPayment =>
-        l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
+        l10n.bankLineCustomerPayment(bankPayerName(l10n, line, names)),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
@@ -192,3 +193,10 @@ String bankCsvDateExample(BankCsvDatePattern p) => switch (p) {
   BankCsvDatePattern.dayMonthYearSlash => '31/01/2026',
   BankCsvDatePattern.monthDayYearSlash => '01/31/2026',
 };
+
+/// Who paid [line]: the name the lists show, which a recording hides, else the one the server wrote with the line; whoever
+/// has neither is said to have no name.
+String bankPayerName(AppLocalizations l10n, StoredBankLine line, Map<String, String> names) {
+  final shown = names[line.paymentMemberId] ?? '';
+  return customerNameText(l10n, shown.trim().isEmpty ? line.paymentMemberName : shown);
+}

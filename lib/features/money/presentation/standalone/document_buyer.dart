@@ -17,6 +17,7 @@ import '../../domain/billing_customer.dart';
 import '../../domain/document_customers.dart';
 import '../../providers/billing_customer_names.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/buyer_identity_provider.dart';
 import '../../providers/money_providers.dart' show memberLabelsProvider;
 import '../../providers/money_workspace_seam.dart';
 import '../customer_name_text.dart';
@@ -44,23 +45,26 @@ DocumentCustomers documentCustomers(WidgetRef ref, List<BillingParty> parties, S
         if (m.isKiosk || (m.status != MemberStatus.active && m.status != MemberStatus.paused)) m.id,
     },
     chosen: chosen,
-    nameOf: (p) => recording ? recordingName(p.subjectId, p.displayName) : p.displayName,
+    // while recording, name and town are those of the same invented person
+    shownOf: (p) => recording
+        ? (name: recordingName(p.subjectId, p.displayName), town: recordingTown(p.subjectId, p.draft.city))
+        : (name: p.displayName, town: p.draft.city),
   );
 }
 
-/// Opens the record [customer] is billed from: its billing record for whoever may change it, else the member's
+/// Opens the record [subjectId] is billed from: its billing record [party] for whoever may change it, else the member's
 /// profile. True when a billing record was saved.
 Future<bool> openDocumentCustomer(
   BuildContext context,
   WidgetRef ref, {
   required String workspaceId,
-  required DocumentCustomer customer,
+  required String subjectId,
+  required BillingParty? party,
 }) async {
-  final party = customer.party;
   if (party != null && ref.read(mayManageBillingCustomersProvider)) {
     return await openBillingCustomerEditor(context, ref, workspaceId: workspaceId, existing: party) != null;
   }
-  await openMemberProfile(context, ref, memberId: customer.id);
+  await openMemberProfile(context, ref, memberId: subjectId);
   return false;
 }
 
@@ -84,33 +88,6 @@ class DocumentBuyer extends ConsumerWidget {
   /// Called once the record was saved: what was checked with the old one no longer holds.
   final VoidCallback onChanged;
 
-  /// The address and the VAT number of a member billed from its own identity: the one the business keeps for a member
-  /// without an account, else the profile's, as far as the person may read it.
-  ({String address, String vatId}) _ofMember(WidgetRef ref) {
-    final member = switch (ref.watch(workspaceMembersProvider)) {
-      AsyncData(:final value) => value.where((m) => m.id == subjectId).firstOrNull,
-      _ => null,
-    };
-    if (member == null) return (address: '', vatId: '');
-    final identity = member.userId.isEmpty
-        ? member.managedIdentity
-        : switch (ref.watch(memberProfilesProvider)) {
-            AsyncData(:final value) => value[member.userId]?.identity,
-            _ => null,
-          };
-    if (identity == null) return (address: '', vatId: '');
-    return (
-      address: addressLineOf(
-        street: identity.street,
-        postalCode: identity.postalCode,
-        city: identity.city,
-        country: identity.countryCode,
-        region: identity.subdivision,
-      ),
-      vatId: identity.vatId.trim(),
-    );
-  }
-
   /// The address and the VAT number of a billing record.
   static ({String address, String vatId}) _ofParty(BillingPartyDraft d) => (
     address: addressLineOf(
@@ -124,18 +101,23 @@ class DocumentBuyer extends ConsumerWidget {
   );
 
   /// Whether "Change" leads anywhere for this person: a billing record needs the right to manage it.
-  static bool _opens(WidgetRef ref, DocumentCustomer buyer) =>
-      buyer.party == null || !buyer.party!.isCustomerOnly || ref.watch(mayManageBillingCustomersProvider);
+  static bool _opens(WidgetRef ref, BillingParty? party) =>
+      party == null || !party.isCustomerOnly || ref.watch(mayManageBillingCustomersProvider);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = documentParties(ref, workspaceId);
-    final buyer = documentCustomers(ref, read.hasValue ? read.requireValue : const [], subjectId).chosen!;
-    final party = buyer.party;
+    final people = documentCustomers(ref, read.hasValue ? read.requireValue : const [], subjectId);
+    final buyer = people.chosen!;
+    final party = people.chosenParty;
     // while the records are read, or could not be, nothing is said to be missing
-    final known = read.hasValue && !ref.watch(recordingPrivacyProvider);
-    final facts = party == null ? _ofMember(ref) : _ofParty(party.draft);
+    final known = (party != null || !read.isLoading) && read.hasValue && !ref.watch(recordingPrivacyProvider);
+    final identity = party == null ? ref.watch(buyerIdentityProvider(subjectId)) : null;
+    final facts = switch (identity) {
+      AsyncData(:final value?) => value,
+      _ => party == null ? (address: '', vatId: '') : _ofParty(party.draft),
+    };
     final small = Theme.of(context).textTheme.bodyMedium;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,6 +138,7 @@ class DocumentBuyer extends ConsumerWidget {
                   key: ValueKey('$keyPrefix-buyer-address'),
                   style: small,
                 ),
+              if (identity != null && identity.hasError) Text(l10n.readStateFailed, style: small),
               if (known && facts.vatId.isNotEmpty)
                 Text(
                   '${l10n.billingCustomerVatId}: ${facts.vatId}',
@@ -166,13 +149,19 @@ class DocumentBuyer extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        if (_opens(ref, buyer))
+        if (_opens(ref, party))
           TextButton(
             key: ValueKey('$keyPrefix-buyer-change'),
             onPressed: locked
                 ? null
                 : () async {
-                    final saved = await openDocumentCustomer(context, ref, workspaceId: workspaceId, customer: buyer);
+                    final saved = await openDocumentCustomer(
+                      context,
+                      ref,
+                      workspaceId: workspaceId,
+                      subjectId: subjectId,
+                      party: party,
+                    );
                     if (saved && context.mounted) onChanged();
                   },
             child: Text(l10n.documentBuyerChange),

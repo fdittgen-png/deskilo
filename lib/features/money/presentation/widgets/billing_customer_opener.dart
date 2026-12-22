@@ -39,9 +39,11 @@ Future<String?> openBillingCustomerEditor(
       partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
       groups: groups,
     ),
-    // a record refused as changed or gone is read again
-    onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
-    onSaved: (subjectId) => saved = subjectId,
+    heard: (
+      // a record refused as changed or gone is read again
+      onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
+      onSaved: (subjectId) => saved = subjectId,
+    ),
   );
   if (saved != null && context.mounted) {
     ref

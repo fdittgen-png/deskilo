@@ -60,13 +60,24 @@ class DocumentCustomerField extends ConsumerWidget {
   final VoidCallback onRecordChanged;
 
   /// Opens the list and takes the answer: an entry, or a new customer from its own form.
-  Future<void> _choose(BuildContext context, WidgetRef ref, DocumentCustomers people, {required bool mayAdd}) async {
+  Future<void> _choose(
+    BuildContext context,
+    WidgetRef ref,
+    DocumentCustomers people,
+    List<BillingParty> parties, {
+    required bool mayAdd,
+  }) async {
     final picked = await showAppSheet<_Pick>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
-      builder: (_) => _CustomerList(people: people, mayAdd: mayAdd),
+      builder: (_) => _CustomerList(
+        customers: people.customers,
+        members: people.members,
+        chosenId: people.chosen?.id,
+        mayAdd: mayAdd,
+      ),
     );
     if (picked == null || !context.mounted) return;
     final chosen = picked.customer;
@@ -78,7 +89,14 @@ class DocumentCustomerField extends ConsumerWidget {
     onChanged(chosen.id);
     // a buyer without a name cannot be billed: its record opens, where the name is entered
     if (chosen.name.isEmpty) {
-      final saved = await openDocumentCustomer(context, ref, workspaceId: workspaceId, customer: chosen);
+      final party = parties.where((p) => p.subjectId == chosen.id).firstOrNull;
+      final saved = await openDocumentCustomer(
+        context,
+        ref,
+        workspaceId: workspaceId,
+        subjectId: chosen.id,
+        party: party,
+      );
       if (saved && context.mounted) onRecordChanged();
     }
   }
@@ -87,10 +105,12 @@ class DocumentCustomerField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = documentParties(ref, workspaceId);
-    final people = documentCustomers(ref, read.hasValue ? read.requireValue : const <BillingParty>[], value);
+    final parties = read.hasValue ? read.requireValue : const <BillingParty>[];
+    final people = documentCustomers(ref, parties, value);
     final mayAdd = ref.watch(billingCustomersReadableProvider) && ref.watch(mayManageBillingCustomersProvider);
-    final waiting = read.isLoading && !read.hasValue;
     final chosen = people.chosen;
+    // somebody just added is named once the list has been read again
+    final waiting = read.isLoading && (!read.hasValue || (chosen != null && people.chosenParty == null && chosen.name.isEmpty));
     if (noCustomers case final said? when chosen == null && read.hasValue && people.length == 0 && !mayAdd) {
       return Text(said, key: ValueKey('$keyPrefix-no-customers'));
     }
@@ -103,7 +123,7 @@ class DocumentCustomerField extends ConsumerWidget {
           hint: hint,
           // a name still being read is not said to be missing
           text: chosen == null || (chosen.name.isEmpty && waiting) ? null : customerNameText(l10n, chosen.name),
-          onTap: locked || waiting ? null : () => unawaited(_choose(context, ref, people, mayAdd: mayAdd)),
+          onTap: locked || waiting ? null : () => unawaited(_choose(context, ref, people, parties, mayAdd: mayAdd)),
         ),
         if (waiting) const LinearProgressIndicator(),
         if (read.hasError && !read.isLoading) ...[
@@ -170,9 +190,11 @@ class _Pick {
 /// The open list: a search from [_searchFrom] entries on, the customers, the members under their own heading, and
 /// "New customer" as the last row, in sight however long the list is.
 class _CustomerList extends StatefulWidget {
-  const _CustomerList({required this.people, required this.mayAdd});
+  const _CustomerList({required this.customers, required this.members, required this.chosenId, required this.mayAdd});
 
-  final DocumentCustomers people;
+  final List<DocumentCustomer> customers;
+  final List<DocumentCustomer> members;
+  final String? chosenId;
   final bool mayAdd;
 
   @override
@@ -194,7 +216,7 @@ class _CustomerListState extends State<_CustomerList> {
     if (wanted.isEmpty) return all;
     return [
       for (final c in all)
-        if (foldForSearch('${c.name} ${c.party?.draft.city ?? ''}').contains(wanted)) c,
+        if (foldForSearch('${c.name} ${c.town}').contains(wanted)) c,
     ];
   }
 
@@ -202,11 +224,8 @@ class _CustomerListState extends State<_CustomerList> {
   Widget _row(BuildContext context, DocumentCustomer c) => ListTile(
     key: ValueKey('customer-pick-${c.id}'),
     title: Text(customerNameText(context.l10n, c.name)),
-    subtitle: switch (c.party?.draft.city.trim()) {
-      final town? when town.isNotEmpty => Text(town),
-      _ => null,
-    },
-    selected: c.id == widget.people.chosen?.id,
+    subtitle: c.town.isEmpty ? null : Text(c.town),
+    selected: c.id == widget.chosenId,
     onTap: () => Navigator.of(context).pop(_Pick(c)),
   );
 
@@ -218,8 +237,8 @@ class _CustomerListState extends State<_CustomerList> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final customers = _found(widget.people.customers);
-    final members = _found(widget.people.members);
+    final customers = _found(widget.customers);
+    final members = _found(widget.members);
     return Padding(
       // the list stays above the keyboard while a name is typed
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -227,7 +246,7 @@ class _CustomerListState extends State<_CustomerList> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (widget.people.length >= _searchFrom)
+          if (widget.customers.length + widget.members.length >= _searchFrom)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               child: AppTextField(
