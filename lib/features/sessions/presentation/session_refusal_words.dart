@@ -16,6 +16,7 @@ import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_booking_refusal.dart';
+import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 
@@ -93,6 +94,9 @@ String? _requestWords(AppLocalizations l10n, SessionBookingRefusal reason, Strin
   SessionBookingRefusal.ownRequest => l10n.refusalSessionRequestOwn,
   SessionBookingRefusal.requestDecided => l10n.refusalSessionRequestDecided,
   SessionBookingRefusal.requestFull => l10n.refusalSessionRequestFull,
+  SessionBookingRefusal.reasonTooLong => l10n.refusalSessionRequestReasonLong(
+    _detailNumber(details, 'max') ?? declineReasonMax,
+  ),
   _ => null,
 };
 

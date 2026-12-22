@@ -5,6 +5,7 @@
 // #4691 -- a person who gives no class opens on all of them; at the desk the chosen session's people stand beside the list.
 // #4356 -- the bar offers to book an appointment for a client.
 // #5255 -- on a session of "Mine" still to come, the practitioner asks for a substitute.
+// The requests to join a class waiting for a decision stand above the day, for whoever may decide them.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,7 @@ import '../../workspace/providers/workspace_providers.dart'
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show AppointmentForClientButton;
+import 'session_join_requests_panel.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
 import 'session_substitute_sheet.dart';
 
@@ -145,6 +147,8 @@ class _SessionRosterDayScreenState
             }),
           ),
         ],
+        // the requests to join waiting for whoever may decide them, whatever their day
+        SessionJoinRequestsPanel(workspaceId: workspaceId),
         const FormGap(),
         _Day(
           workspaceId: workspaceId,

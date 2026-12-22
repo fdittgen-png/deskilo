@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A class joined on request refuses a booking with "send a request": in the business the app works in, the refusal
+// offers to open the class on Classes, where the request is sent.
 import 'dart:async';
 import 'dart:convert';
 
@@ -22,6 +25,8 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart' show AppChoice;
 import '../../../core/ui/form_commit_controls.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../application/session_join_request_commands.dart' show refusedForRequest;
 import '../domain/class_calendar_file.dart';
 import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
@@ -109,8 +114,9 @@ class _DirectoryState extends ConsumerState<_Directory> {
     await load();
   }
 
-  /// Sends [command], then reads the page again; true when the command was done.
-  Future<bool> send(Future<void> Function() command, {String? success}) async {
+  /// Sends [command], then reads the page again; true when the command was done. A booking of [row] refused because
+  /// the class takes requests offers to ask to join it on Classes, where the business is the one the app works in.
+  Future<bool> send(Future<void> Function() command, {String? success, ClassListing? row}) async {
     if (busy) return false;
     setState(() => busy = true);
     var done = false;
@@ -125,7 +131,23 @@ class _DirectoryState extends ConsumerState<_Directory> {
       if (success != null) AppSnack.success(context, success);
     } on Object catch (error, st) {
       TraceLogger.instance.warn('sessions', 'a class directory command failed', error: error, stackTrace: st);
-      if (mounted) AppSnack.error(context, knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed);
+      if (mounted) {
+        final l = context.l10n;
+        final router = GoRouter.maybeOf(context);
+        final ask = row != null && router != null && refusedForRequest(error) &&
+            row.workspace == ref.read(currentWorkspaceProvider).value?.id;
+        AppSnack.error(
+          context,
+          knownRefusalText(l, error) ?? l.sessionBookingFailed,
+          action: ask
+              ? SnackBarAction(
+                  key: ValueKey('class-ask-${row.id}'),
+                  label: l.sessionRequestAsk,
+                  onPressed: () => router.go(Uri(path: Routes.sessionBooking, queryParameters: {'session': row.id}).toString()),
+                )
+              : null,
+        );
+      }
     } finally {
       if (mounted) await reload();
     }
@@ -135,7 +157,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
   /// #3634 -- books [row]; once booked, the confirmation names the business, the time in its zone and the free
   /// cancellation, read back from the page (the server's answer, never the row tapped).
   Future<void> book(ClassListing row) async {
-    if (!await send(() => directory.reserve(row.workspace, row.id, null)) || !mounted) return;
+    if (!await send(() => directory.reserve(row.workspace, row.id, null), row: row) || !mounted) return;
     await confirmBooked(row);
   }
 

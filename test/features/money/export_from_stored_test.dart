@@ -75,6 +75,7 @@ Future<FiledVoucher> _voucher(
         }),
       ],
       child: MaterialApp(
+        builder: sessionListened,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -98,10 +99,8 @@ Future<FiledVoucher> _voucher(
     ),
   );
   await tester.pump();
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(const ValueKey('file')));
-    await untilReal(() => voucher != null, what: 'the voucher');
-  });
+  await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('file'))));
+  await untilRealAndPumped(tester, () => voucher != null, what: 'the voucher');
   return voucher!;
 }
 
