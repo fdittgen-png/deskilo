@@ -10,6 +10,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -139,6 +140,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(_decision, findsNothing);
     expect(locationOf(tester), '/calendar?view=month&day=2026-08-12');
+  });
+
+  testWidgets('the board of one business is not what another comes back to', (tester) async {
+    await _pumpBusiness(tester, _kinds['books places and plans classes']!, query: planner);
+    final container = ProviderScope.containerOf(tester.element(_bell));
+    final workspaces = (container.read(workspaceRepositoryProvider) as FakeWorkspaceRepository).workspaces;
+    workspaces.add(workspaces.first.copyWith(id: 'ws-2', name: 'Second'));
+    container.invalidate(myWorkspacesProvider);
+    container.read(activeWorkspaceIdProvider.notifier).activate('ws-2');
+    await tester.pumpAndSettle();
+    await tester.tap(_bell);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('calendar-alerts-view')), findsOneWidget);
+    expect(alertsButton, findsNothing, reason: 'the first board of the business, not the planner');
   });
 
   testWidgets('a saved link to the alerts of the planner opens them', (tester) async {

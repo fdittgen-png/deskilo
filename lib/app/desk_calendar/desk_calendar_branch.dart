@@ -10,6 +10,7 @@
 // plan features without adding a coupling between them.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,17 +47,35 @@ class _DeskCalendarBranchState extends ConsumerState<DeskCalendarBranch> {
   /// The business [_before] was open in.
   String? _workspaceId;
 
+  /// Whether the address itself names the alerts.
+  bool get _addressed => hubViewOfAddress(widget.query)?.alerts ?? false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_addressed) _before = widget.query;
+  }
+
+  @override
+  void didUpdateWidget(DeskCalendarBranch oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Only an address that changed: one left standing while the business
+    // changed is still the other business's.
+    if (!_addressed && !mapEquals(widget.query, oldWidget.query)) _before = widget.query;
+  }
+
+  /// Forgets the board of another business: its day and its booking say
+  /// nothing in [workspaceId].
+  void _enter(String? workspaceId) {
+    if (workspaceId == null || workspaceId == _workspaceId) return;
+    if (_workspaceId != null) _before = const {};
+    _workspaceId = workspaceId;
+  }
+
   /// The query to show: the address', or, while the alerts are asked for, the
-  /// board open before with the alerts in its place. A board of another
-  /// business is not remembered: its day and its booking say nothing here.
-  Map<String, String> _shown({required bool alertsOffered, required bool requested, required String? workspaceId}) {
-    if (workspaceId != null && workspaceId != _workspaceId) {
-      if (_workspaceId != null) _before = const {};
-      _workspaceId = workspaceId;
-    }
-    final addressed = hubViewOfAddress(widget.query)?.alerts ?? false;
-    if (!addressed) _before = widget.query;
-    if (!alertsOffered || !(addressed || requested)) return widget.query;
+  /// board open before with the alerts in its place.
+  Map<String, String> _shown({required bool alertsOffered, required bool requested}) {
+    if (!alertsOffered || !(_addressed || requested)) return widget.query;
     return {
       ..._before,
       // The address names the alerts as a view or a mode; here they are a
@@ -72,20 +91,16 @@ class _DeskCalendarBranchState extends ConsumerState<DeskCalendarBranch> {
   void _takeRequest(Map<String, String> shown) => scheduleMicrotask(() {
     if (!mounted || !ref.read(calendarAlertsRequestProvider)) return;
     ref.read(calendarAlertsRequestProvider.notifier).consume();
-    final addressed = hubViewOfAddress(widget.query)?.alerts ?? false;
     final offered = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.eventsTab);
-    if (offered && !addressed) context.go(Uri(path: DeskPlannerAddress.path, queryParameters: shown).toString());
+    if (offered && !_addressed) context.go(Uri(path: DeskPlannerAddress.path, queryParameters: shown).toString());
   });
 
   @override
   Widget build(BuildContext context) {
     final features = ref.watch(enabledFeaturesSyncProvider);
     final requested = ref.watch(calendarAlertsRequestProvider);
-    final query = _shown(
-      alertsOffered: features.contains(WorkspaceFeature.eventsTab),
-      requested: requested,
-      workspaceId: ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)),
-    );
+    _enter(ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)));
+    final query = _shown(alertsOffered: features.contains(WorkspaceFeature.eventsTab), requested: requested);
     final desk = features.contains(WorkspaceFeature.calendarHub) &&
         WindowClass.of(context).atLeast(WindowClass.expanded);
     // #3863 — the desk's grids are places down the side: a business
