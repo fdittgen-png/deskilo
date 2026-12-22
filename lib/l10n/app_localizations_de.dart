@@ -4520,6 +4520,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biCashOutflowsTitle => 'Ausgezahlt (erfasst)';
 
   @override
+  String biChangeAtPace(String change) {
+    return '$change bei diesem Tempo';
+  }
+
+  @override
   String biChangePoints(String value) {
     return '$value Pp.';
   }
@@ -5711,6 +5716,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biOpenSource => 'Quelle öffnen';
+
+  @override
+  String biPaceVsPrevious(String change) {
+    return 'Bei diesem Tempo $change gg. Vorperiode';
+  }
+
+  @override
+  String biPaceVsYearAgo(String change) {
+    return 'Bei diesem Tempo $change gg. Vorjahr';
+  }
 
   @override
   String get biPastBasis =>
@@ -32280,6 +32295,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderHistoryEarlier => 'Frühere anzeigen';
+
+  @override
   String get orderHistoryTitle => 'Verlauf';
 
   @override
@@ -32381,6 +32399,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Unbezahlt · $amount offen';
   }
+
+  @override
+  String get orderPaymentVoid => 'Rechnung storniert';
 
   @override
   String orderProjectLine(String title) {
@@ -32877,7 +32898,6 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Im Raum warten $count Anfragen auf eine Entscheidung.',
       one: 'Im Raum wartet 1 Anfrage auf eine Entscheidung.',
-      zero: 'Im Raum wartet nichts auf eine Entscheidung.',
     );
     return '$_temp0';
   }

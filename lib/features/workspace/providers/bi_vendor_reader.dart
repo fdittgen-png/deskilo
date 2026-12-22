@@ -41,7 +41,6 @@ const _countModules = {
 
 /// #3294 — one vendor figure of [k]. Unknown when the amount is (another
 /// currency, an inexact amount), or when a ratio has nothing to divide.
-@visibleForTesting
 BiMeasure vendorMeasure(
   VendorQualityKpi k,
   String moduleId, {

@@ -55,6 +55,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   final String currency;
   final DateTime Function() _clock;
 
+  /// Who is signed in, named by a cancellation as the server names the member who cancels; unset, it names nobody.
+  DemoOrderActor? Function()? actor;
+
   /// Who moved each order and when, noted by every command below.
   final DemoOrderStory _story;
 
@@ -249,12 +252,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The last order of [workspaceId], seeded confirmed and then invoiced as [number], with [paidMinor] of its invoice
-  /// paid: what the order's payment reads, as the server reads it from the invoice.
-  void seedInvoicedLast(String workspaceId, String number, {int paidMinor = 0}) {
+  /// paid, [creditedMinor] of it credited, or the invoice cancelled ([voided]): what the order's payment reads, as the
+  /// server reads it from the invoice.
+  void seedInvoicedLast(
+    String workspaceId,
+    String number, {
+    int paidMinor = 0,
+    int creditedMinor = 0,
+    bool voided = false,
+  }) {
     _of(workspaceId).last
       ..invoice = (id: 'invoice-$number', number: number)
       ..status = OrderStatus.invoiced
-      ..paidMinor = paidMinor;
+      ..paidMinor = paidMinor
+      ..creditedMinor = creditedMinor
+      ..invoiceVoided = voided;
   }
 
   /// The last order of [workspaceId], seeded and then promised to ship on [day]: the order's own ship day, which every
@@ -311,9 +323,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   @override
-  Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
+  Future<OrderHistoryPage> history(
+    String workspaceId,
+    String orderId, {
+    int limit = orderHistoryPageSize,
+    Map<String, Object?>? before,
+  }) async {
     _check('history');
-    return [for (final e in _story.of(_find(workspaceId, orderId).id)) OrderEvent.fromJson(e)];
+    return OrderHistoryPage.fromJson(_story.page(_find(workspaceId, orderId).id, limit: limit, before: before));
   }
 
   @override
@@ -525,7 +542,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..revisions.removeWhere((r) => !r.confirmed)
       ..status = OrderStatus.cancelled
       ..cancelReason = reason;
-    _story.note(o.id, OrderEventKind.cancelled, reason: reason);
+    _story.note(o.id, OrderEventKind.cancelled, reason: reason, by: actor?.call());
   }
 
   @override

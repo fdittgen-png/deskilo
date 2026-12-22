@@ -390,9 +390,14 @@ abstract interface class CustomerOrderRepository implements OrderShipDatesWriter
   /// all the orders of that kind (of every kind without [type]).
   Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false});
 
-  /// Who moved [orderId] and when, oldest first, as the server reads it from
-  /// the order's own rows.
-  Future<List<OrderEvent>> history(String workspaceId, String orderId);
+  /// Who moved [orderId] and when, a page of [limit] events at a time, newest first, as the server reads it from the
+  /// order's own rows; [before] is the [OrderHistoryPage.next] of the page shown last, null for the newest.
+  Future<OrderHistoryPage> history(
+    String workspaceId,
+    String orderId, {
+    int limit = orderHistoryPageSize,
+    Map<String, Object?>? before,
+  });
 
   Future<CustomerOrder> orderById(String workspaceId, String orderId);
 

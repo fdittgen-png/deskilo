@@ -289,43 +289,38 @@ same `supabase start`, the reorder moves a step without removing one,
 and C5a ADDS a build_runner step to the critical-path job — its cost is
 recorded below from the first runs that carried it.
 
-## What is still not enforced
+## The rules for master
 
-Live protection on `master`, read 2026-09-20:
+`docs/ci/master-ruleset.json` demands, for `master`: a pull request
+(without an approval), the three checks `analyze · l10n gate · test ·
+coverage`, `quality · database` and `quality · report` (branches need not
+be up to date), no force push and no deletion. The repository administrator
+may bypass them. Why the second and third check are there: on 2026-09-20
+pull requests #1569, #1571, #1573 and #1574 merged with both red, one cause,
+while the one check required then was green.
+
+Whether GitHub enforces the file is not written here, because such a sentence
+goes stale unnoticed. The daily instance doctor reports it: its job `rules for
+master` runs `scripts/branch_protection.sh verify`, ends red on any
+difference and keeps one issue open about it. The rules in force on a branch
+can be read with the ordinary workflow token; who may bypass them cannot, so
+that point is not compared.
+
+Applying the file is an act of the repository owner:
 
 ```
-contexts: ["analyze · l10n gate · test · coverage"]   strict: false
+scripts/branch_protection.sh apply-ruleset
 ```
 
-`scripts/branch_protection.sh` names three. The two that are missing are
-not academic: on 2026-09-20 pull requests **#1569, #1571, #1573 and
-#1574** merged into master with `quality · database` *and*
-`quality · report` red — one cause, a stale `assets/instance/contract.txt`
-after migration 0255 — while the one required context was green.
+It creates the ruleset, or updates the one of the same name, and prints it
+before and after. It writes nothing when it could not read first.
 
-Applying repository settings is an owner operation. The command is
-
-```
-scripts/branch_protection.sh apply-checks
-```
-
-which PATCHes the `required_status_checks` sub-resource only, leaving
-reviews, restrictions, linear history and the force-push and deletion
-settings untouched — unlike `apply`, which PUTs the whole protection
-object and resets every field it does not name. #1446 R1a made it
-additive — it reads the live list and sends live ∪ committed at the live
-strictness, so an extra context, its app binding and the current `strict`
-survive — and made `apply` refuse over protection it has read
-(`apply --reset` to mean it) or could not read.
-
-**Three results, never two.** Every command ends on one `result=` line,
-and the exit status says the same: `verified-match` (0), `verified-drift`
-(1, a branch read as unprotected included), `unverified-access` (2,
-nothing was looked at: 403 or no answer). Only the first is settings
-proof, and the CI step runs `verify --advisory`, which exits 0 whatever
-happens but prints and summarises that line.
-`test/tool/branch_protection_test.dart` drives the real script against a
-stub API for each answer.
+**Three results, never two.** `verify` and `apply-ruleset` end on one
+`result=` line, and the exit status says the same: `verified-match` (0),
+`verified-drift` (1, a branch without any rule included),
+`unverified-access` (2: 403, no answer, or an answer that is not a list).
+Only the first is proof. `test/tool/branch_protection_test.dart` drives the
+real script against a stub API for each answer.
 
 ## Reproduce
 

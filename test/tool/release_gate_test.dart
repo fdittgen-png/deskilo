@@ -287,9 +287,13 @@ void main() {
     test('reports the gate like a leg', () {
       final report = jobs['report'] as YamlMap;
       expect(report['needs'], contains('installation'));
-      final run =
-          ((report['steps'] as YamlList).first as YamlMap)['run'] as String;
-      expect(run, contains('for leg in resolve installation '));
+      final compose = (report['steps'] as YamlList)
+          .cast<YamlMap>()
+          .singleWhere((step) => step['id'] == 'compose');
+      expect(
+        compose['run'],
+        contains('for leg in resolve installation '),
+      );
       expect(
         '${(jobs['installation'] as YamlMap)['name']}',
         startsWith('installation '),

@@ -290,7 +290,7 @@ void main() {
         order.current!,
         customer: (name: 'Atelier Lumi', address: ''),
         format: quoteFormatsFor(language: 'en', formatLocale: 'en', currency: 'EUR'),
-        issuedBy: '',
+        head: (kind: '', issuedBy: ''),
       );
     }
 

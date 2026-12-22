@@ -285,11 +285,11 @@ begin
                                            'group', (select public.customer_group_json(g) from public.customer_groups g
                                                       where g.id = m.customer_group_id))$n$);
   if v_def is null then
-    raise exception '1274: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1277: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1274);
+select public.set_deskilo_schema_version(1277);

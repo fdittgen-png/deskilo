@@ -15,9 +15,11 @@ import '../../features/money/domain/sales_policy.dart' show SalesPolicyScope;
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
 import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
+import 'data/fake_customer_order_story.dart' show DemoOrderActor;
 import 'data/fake_customer_orders.dart';
 import 'data/money/demo_goods_delivery.dart';
 import 'data/quotes/demo_quotes_domain.dart' show StandaloneLine;
+import 'dataset/demo_cast.dart';
 import 'demo_fixture.dart';
 import 'demo_names.dart';
 import 'demo_spaces.dart';
@@ -36,6 +38,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
+        ..actor = (() => _actorOf(fixture))
         ..quoteInvoiced = quotes.convertedByOrder
         // with deliveries switched off, an invoice takes the goods out itself
         ..goodsLeaveWithInvoice = (() => !money.standaloneInvoiceCommands.goodsOnDelivery())
@@ -79,6 +82,14 @@ List<DemoPromisedLine> demoPromisedGoods(
     for (final o in orders.owing(key.id))
       ...port.leftOf(o.id, orders.linesInForce(key.id, o.id), invoiceId: o.invoice?.id),
   ];
+}
+
+/// The person the Demo is looked at as, whom a cancellation names; null for a persona that is no person of the cast.
+DemoOrderActor? _actorOf(DemoFixture fixture) {
+  for (final person in demoCast) {
+    if (person.memberId == fixture.actor.memberId) return (memberId: person.memberId, name: person.name);
+  }
+  return null;
 }
 
 /// The Monday of [now]'s week, the day the telephone order came in.

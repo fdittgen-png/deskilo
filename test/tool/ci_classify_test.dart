@@ -32,12 +32,36 @@ void main() {
     ]) {
       final v = _by(classify(_pr([path, 'docs/ux/JOURNEYS.md'])));
       expect(v['database']!.required, isTrue, reason: path);
+      expect(v['topology']!.required, isTrue, reason: path);
       expect(v['web']!.required, isTrue, reason: path);
     }
   });
 
+  test('every answer carries one verdict per discipline, in one order', () {
+    for (final change in [
+      _pr(['docs/x.md']),
+      _pr(['supabase/migrations/0312_example.sql']),
+      _pr(['.github/workflows/quality.yml']),
+      _pr(['docs/x.md'], baseKnown: false),
+      _pr(const []),
+      const ChangeSet(paths: ['docs/x.md'], baseKnown: true, event: 'push'),
+    ]) {
+      expect([for (final v in classify(change)) v.discipline], disciplines);
+    }
+  });
+
+  test('a fixture, a golden or a lint baseline is read by the suite alone', () {
+    final v = _by(classify(_pr([
+      'test/fixtures/surface_manifest.json',
+      'test/features/money/goldens/invoice.png',
+      'test/lint/baselines/x.txt',
+    ])));
+    expect(v['database']!.required, isFalse);
+    expect(v['topology']!.required, isFalse);
+  });
+
   test('#2561 C2 every source the topology consumer runs through selects the '
-      'database job; an unrelated feature file still stands down', () {
+      'topology job; an unrelated feature file still stands down', () {
     for (final path in [
       'test/topology/three_stacks_test.dart',
       'lib/core/session/session_source.dart',
@@ -58,12 +82,13 @@ void main() {
       'lib/features/directory/data/supabase_personal_message_directory_repository.dart',
       'lib/features/directory/domain/personal_message_directory.dart',
     ]) {
-      expect(_by(classify(_pr([path])))['database']!.required, isTrue,
+      expect(_by(classify(_pr([path])))['topology']!.required, isTrue,
           reason: path);
     }
-    expect(
-        _by(classify(_pr(['lib/features/money/presentation/invoices_page.dart'])))['database']!.required,
-        isFalse);
+    final v = _by(
+        classify(_pr(['lib/features/money/presentation/invoices_page.dart'])));
+    expect(v['database']!.required, isFalse);
+    expect(v['topology']!.required, isFalse);
   });
 
   test('#1632 every MCP producer path selects the database job, whose MCP '
@@ -184,8 +209,10 @@ void main() {
     expect(web, contains(r"needs.classify.outputs.web != 'not_applicable'"),
         reason: 'only an explicit not_applicable stands the build down; '
             'a classifier that died builds');
-    expect(quality,
-        contains(r"needs.classify.outputs.database != 'not_applicable'"));
+    for (final discipline in ['database', 'topology']) {
+      expect(quality,
+          contains("needs.classify.outputs.$discipline != 'not_applicable'"));
+    }
   });
 
   test('prose outside the app selects neither heavy job', () {

@@ -22,7 +22,7 @@ import '../providers/bank_statement_providers.dart'
 import '../providers/billing_customer_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
-import 'orders/order_text.dart' show orderDocumentTitle;
+import 'orders/order_text.dart' show orderDocumentKind, orderDocumentTitle;
 import 'payment_method_labels.dart';
 import 'quote_print.dart' show documentCustomerBlock;
 import 'quotes/quote_text.dart' show composerUnitQuantity;
@@ -85,7 +85,7 @@ class OrderPrint {
           currency: revision.currency ?? letterhead.currency,
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
-        issuedBy: letterhead.name,
+        head: (kind: orderDocumentKind(l10n, order.type), issuedBy: letterhead.name),
         letterhead: {
           'workspace': letterhead.name,
           'workspace_address': letterhead.address,

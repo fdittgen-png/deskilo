@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The price of a picked item, through the app's own wiring: only the repositories are fakes, and each answers some
-// turns of the event loop later, late enough for a provider nobody listens to to be disposed. An invoice line takes the catalogue's price, a
-// quotation's or an order's line the one the server configures; a read that fails is said under the price field, and a
-// price typed by hand is never replaced.
+// turns of the event loop later, late enough for a provider nobody listens to to be disposed. An invoice line takes the
+// catalogue's price, a quotation's or an order's line the one the server configures; a read that fails is said under the
+// price field, and a price typed by hand is never replaced.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/format/amount_input.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
