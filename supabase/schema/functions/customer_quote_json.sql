@@ -22,6 +22,8 @@ AS $function$
         'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
         -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
         'line_numbers', public.document_line_numbers(r.lines),
+        -- where each line's price comes from, its list price and the percentage taken off it
+        'line_prices', public.document_line_prices(r.lines),
         'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
         order by r.revision)

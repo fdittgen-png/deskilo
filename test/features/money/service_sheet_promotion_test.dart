@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show spaceCurrencyProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<DemoMoney> _pump(WidgetTester tester, {required bool promotions}) async {
+Future<DemoMoney> _pump(WidgetTester tester, {required bool promotions, String? currency}) async {
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -30,6 +31,7 @@ Future<DemoMoney> _pump(WidgetTester tester, {required bool promotions}) async {
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money),
+        if (currency != null) spaceCurrencyProvider.overrideWithValue(currency),
         enabledFeaturesSyncProvider.overrideWithValue({
           for (final f in WorkspaceFeature.values)
             if (promotions || f != WorkspaceFeature.promotions) f,
@@ -56,6 +58,23 @@ Future<void> _save(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('both prices name the currency, and one without decimals refuses them', (tester) async {
+    await _pump(tester, promotions: true, currency: 'JPY');
+    for (final field in ['services-price', 'services-promo-price']) {
+      final text = find.descendant(of: _key(field), matching: find.byType(TextField));
+      String? problem() => tester.widget<TextField>(text).decoration!.errorText;
+      expect(tester.widget<TextField>(text).decoration!.suffixText, 'JPY', reason: field);
+      await tester.enterText(text, '1200');
+      FocusManager.instance.primaryFocus!.unfocus();
+      await _settle(tester);
+      expect(problem(), isNull, reason: field);
+      await tester.enterText(text, '12.5');
+      FocusManager.instance.primaryFocus!.unfocus();
+      await _settle(tester);
+      expect(problem(), contains('JPY'), reason: field);
+    }
+  });
+
   testWidgets('without the promotions, the sheet says nothing of them', (tester) async {
     await _pump(tester, promotions: false);
     expect(_key('services-promo-price'), findsNothing);

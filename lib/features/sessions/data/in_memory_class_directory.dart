@@ -3,6 +3,7 @@
 // #4993 -- the class directory answered in memory (the Demo's): a business's classes of the next two weeks from its
 // booking port, the audience a manager chose for each, the business's switch and its teacher's opt-in, kept per book.
 import '../../../core/ids/request_id.dart';
+import '../../profile/domain/personal_info.dart';
 import '../domain/session_booking.dart';
 import 'class_directory.dart';
 
@@ -94,7 +95,8 @@ class InMemoryClassDirectory implements ClassDirectory {
       ClassBuyOffer(seller: name(workspace), cancelHours: 0, holdMinutes: 0, covered: true);
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) async {
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
+      {required String requestId, PersonalInfo? buyer}) async {
     final booked = await book.book(workspace, requestId: requestId, sessionId: session, memberId: member());
     return ClassBuyOutcome(booking: booked.state);
   }

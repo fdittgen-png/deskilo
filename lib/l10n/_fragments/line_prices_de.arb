@@ -1,0 +1,141 @@
+{
+  "linePriceNegotiated": "Verhandelter Preis",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Verhandelter Rabatt",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePricePromo": "Aktionspreis",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceList": "Listenpreis",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Preis von Hand eingegeben",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceNone": "Kein Preis hinterlegt",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceBesideList": "{source} (Listenpreis {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (Listenpreis {list}, abzüglich {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceReset": "Hinterlegten Preis übernehmen",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceNothingToTake": "Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceMoved": "Position {line}: {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "Position {line}: {saved}, nicht mehr hinterlegt",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Hinterlegte Preise haben sich seit dem Speichern des Entwurfs geändert ({lines}). Öffnen Sie den Entwurf und speichern Sie ihn, um die neuen Preise zu übernehmen, und versuchen Sie es dann erneut.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Entwurf mit den hinterlegten Preisen gespeichert, die sich geändert haben: {lines}. Prüfen Sie sie, bevor Sie fortfahren.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "linePriceWhyUsed": "Verwendeter Preis: {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyList": "Ersetzter Listenpreis: {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Mit dem Kunden vereinbart seit {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

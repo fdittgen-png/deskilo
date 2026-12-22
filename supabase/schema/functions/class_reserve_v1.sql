@@ -15,8 +15,8 @@ declare
 begin
   perform pg_advisory_xact_lock(hashtextextended('class:'||p_workspace::text||actor::text,0));
   select id into subject from public.members where workspace_id=p_workspace and user_id=actor and status='active' for share;
-  select g.member_id into guest from public.class_guest_keys g join public.members m on m.id=g.member_id
-    where g.workspace_id=p_workspace and g.account_id=actor and m.user_id is null and m.status='exited' for share of m;
+  -- the guest record of this account, also once a purchase made it a billing customer
+  select m.id into guest from public.members m where m.id=public.class_guest_of(p_workspace,actor) for share;
   if p_cancel is not null then
     select * into strict b from public.session_bookings where workspace_id=p_workspace and session_id=p_id and id=p_cancel
       and member_id in (subject,guest) and state in ('booked','cancelled');

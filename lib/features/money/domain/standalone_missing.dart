@@ -29,6 +29,9 @@ enum StandaloneLineFact {
   /// An order line naming another quote line than the one it came from, or a quote line it never came from.
   origin('origin'),
 
+  /// A quotation's or an order's line: where its price comes from is no word the server knows.
+  priceSource('price_source'),
+
   /// A quotation's or an order's line: the day it is wanted by is no day, or before the document's date; the day it
   /// ships is before the order's date.
   requestedOn('requested_on'),

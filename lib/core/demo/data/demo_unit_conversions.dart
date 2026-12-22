@@ -97,3 +97,25 @@ class DemoUnitConversions implements UnitConversions {
     _digests[requestId] = digest;
   }
 }
+
+/// The price of one [unit] made of [cents] per inventory unit of [config]; with [own] a price the unit carries itself
+/// stands before the conversion. Null when the item does not convert to it. A service, which has no stock, costs the
+/// same whatever its line calls the unit.
+int? demoUnitPriceCents(
+  StockItemConfig? config,
+  String unit,
+  int cents,
+  List<UnitConversion> conversions, {
+  required bool own,
+}) => config == null || !config.stockable
+    ? cents
+    : unitPriceCents(
+        itemPriceCents: cents,
+        unit: unit,
+        inventoryUnit: config.inventoryUnit,
+        itemUnits: [
+          for (final u in config.units)
+            if (own) u else StockUnitDraft(unit: u.unit, factorNum: u.factorNum, factorDen: u.factorDen),
+        ],
+        general: conversions,
+      );

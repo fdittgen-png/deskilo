@@ -10,6 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
+import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 
@@ -170,13 +171,15 @@ class DemoOrderKind {
 
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
 /// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
-/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day.
+/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day
+/// and [acceptedLines] names the lines of a draft whose price the customer accepted.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
   required bool delivered,
   required String? Function(String id) referenceOf,
   bool late = false,
+  List<String> Function(DemoOrderRevision draft)? acceptedLines,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
   'subject_id': o.subjectId,
@@ -223,6 +226,8 @@ CustomerOrder demoOrderView(
         'header': r.header,
         'line_origins': r.origins,
         'line_dates': demoLineDates(o, r),
+        'line_prices': demoLinePricesJson(r.lines),
+        'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],
 });

@@ -59,6 +59,9 @@ begin
     raise exception 'the day wanted is before the quote''s date' using errcode = 'DKQ06', detail = 'requested_on';
   end if;
   v_lines := public.document_lines_dated(p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb), v_wanted, v_on);
+  -- every line that is not a typed price takes the configured one on the quote's date
+  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, coalesce(v_rev.lines, '[]'::jsonb),
+                                          v_on, null, null, null);
   v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, coalesce(v_rev.lines, '[]'::jsonb));
   if cardinality(v_chk) > 0 then
     raise exception 'the quote is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');

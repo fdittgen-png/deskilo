@@ -9661,6 +9661,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classBuyAction => 'Buy for this class';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'The invoice still needs: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'name or company';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9676,6 +9684,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classBuyCovered => 'A pass you hold already pays for this class.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'The business invoices you with these details. You become its customer, not a member.';
+
+  @override
+  String get classBuyDetailsTitle => 'Your details for the invoice';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9718,6 +9733,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'No pass that pays for this class is on sale here.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'This business cannot invoice you with these details. Check your address and tax number, or ask the business.';
 
   @override
   String get classBuyPass => 'Pass';
@@ -26818,6 +26837,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lineOriginKept =>
       'the quotation line it came from, which cannot change';
+
+  @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (list price $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'line $line: $saved, no longer configured';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (list price $list, less $percent)';
+  }
+
+  @override
+  String get linePriceList => 'List price';
+
+  @override
+  String get linePriceManual => 'Price entered by hand';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'line $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Negotiated price';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Negotiated discount';
+
+  @override
+  String get linePriceNone => 'No configured price';
+
+  @override
+  String get linePriceNothingToTake =>
+      'No price is configured for this item in this unit and currency.';
+
+  @override
+  String get linePricePromo => 'Promotion price';
+
+  @override
+  String get linePriceReset => 'Use the configured price';
+
+  @override
+  String get linePriceUnread =>
+      'The configured price could not be read. Try again.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'List price it replaced: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Agreed with the customer since $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Price used: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Configured prices changed since the draft was saved ($lines). Open the draft and save it to take the new prices, then try again.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Draft saved with the configured prices, which changed: $lines. Check them before you go on.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Draft saved, but its prices could not be read back. Save it again before you go on.';
 
   @override
   String get lineUnitAddConversion => 'Add a conversion…';
@@ -44067,6 +44164,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.';
 
@@ -44706,6 +44807,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Classes: sell passes to people who are not members';
 
   @override
   String get settingLabelSessionsJoinMode => 'Classes: way to join';

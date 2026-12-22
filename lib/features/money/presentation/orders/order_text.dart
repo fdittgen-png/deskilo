@@ -5,6 +5,7 @@
 // customers' names are said as the quotes say them (quote_text.dart).
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -13,6 +14,7 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/customer_order.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_facts.dart';
+import '../standalone/line_pricing.dart' show linePricesRefusalText;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
 /// How a stored state is said: the server's `draft` is an order still open (it
@@ -131,11 +133,13 @@ String _missingText(AppLocalizations l10n, List<String> missing) {
 }
 
 /// What to say for a refusal of the server; nothing was written.
-String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (refusal.kind) {
+/// [format] writes the prices a refused confirmation names; every other refusal needs none.
+String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat format = AppFormat.fallback}) => switch (refusal.kind) {
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
   OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : _missingText(l10n, refusal.missing)),
+  OrderRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

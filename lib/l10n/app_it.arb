@@ -5176,9 +5176,13 @@
   "classBookedTitle": "Il suo posto è prenotato",
   "classBookedZone": "Orari nel fuso orario dell’attività ({zone})",
   "classBuyAction": "Acquista per questa lezione",
+  "classBuyBuyerMissing": "Alla fattura manca ancora: {fields}.",
+  "classBuyBuyerName": "nome o azienda",
   "classBuyCancelPolicy": "{hours, plural, one{Cancellazione gratuita fino a {hours} ora prima della lezione} other{Cancellazione gratuita fino a {hours} ore prima della lezione}}",
   "classBuyConfirm": "Acquista e tieni il posto",
   "classBuyCovered": "Un abbonamento che Lei possiede paga già questa lezione.",
+  "classBuyDetailsIntro": "L’attività Le emette la fattura con questi dati. Lei diventa un suo cliente, non un membro.",
+  "classBuyDetailsTitle": "I Suoi dati per la fattura",
   "classBuyHeldUntil": "{minutes, plural, =0{La Sua prenotazione è scaduta} one{Posto tenuto fino alle {time} (manca {minutes} minuto)} other{Posto tenuto fino alle {time} (mancano {minutes} minuti)}}",
   "classBuyHoldFor": "{minutes, plural, one{Il Suo posto è tenuto per {minutes} minuto mentre paga.} other{Il Suo posto è tenuto per {minutes} minuti mentre paga.}}",
   "classBuyLate": "{amount} sono arrivati dopo la scadenza della Sua prenotazione: {outcome}",
@@ -5186,6 +5190,7 @@
   "classBuyLateOpen": "l’attività Le rimborsa l’importo o lo tiene come Suo credito",
   "classBuyLateRefunded": "rimborsato",
   "classBuyNoPass": "Qui non è in vendita alcun abbonamento che paghi questa lezione.",
+  "classBuyNotInvoiceable": "Questa attività non può emetterLe fattura con questi dati. Controlli l’indirizzo e la partita IVA, oppure chieda all’attività.",
   "classBuyPass": "Abbonamento",
   "classBuyPay": "Paga",
   "classBuyPending": "In attesa di pagamento",
@@ -15758,6 +15763,145 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (prezzo di listino {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "riga {line}: {saved}, non più configurato",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (prezzo di listino {list}, meno {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceList": "Prezzo di listino",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Prezzo inserito a mano",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceMoved": "riga {line}: {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceNegotiated": "Prezzo negoziato",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Sconto negoziato",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePriceNone": "Nessun prezzo configurato",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceNothingToTake": "Nessun prezzo è configurato per questo articolo in questa unità e valuta.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePricePromo": "Prezzo promozionale",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceReset": "Usa il prezzo configurato",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "Impossibile leggere il prezzo configurato. Riprovare.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceWhyList": "Prezzo di listino sostituito: {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Concordato con il cliente dal {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyUsed": "Prezzo applicato: {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Alcuni prezzi configurati sono cambiati da quando la bozza è stata salvata ({lines}). Aprire la bozza e salvarla per riprendere i nuovi prezzi, poi riprovare.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Bozza salvata con i prezzi configurati, che sono cambiati: {lines}. Controllarli prima di continuare.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
   "lineUnitAddConversion": "Aggiungi una conversione…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -24944,6 +25088,7 @@
   "settingHintSessionsCheckInOpensMinutes": "Quanti minuti prima di una sessione il personale e l'ingresso possono registrare le persone.",
   "settingHintSessionsClassMaxUnpaidPurchases": "Quanti posti di lezione con abbonamento non pagato una persona può tenere contemporaneamente. Un altro viene rifiutato finché uno non è pagato o la sua prenotazione non scade.",
   "settingHintSessionsClassReholdCooldownMinutes": "Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.",
+  "settingHintSessionsGuestPurchases": "Consente a chiunque abbia effettuato l’accesso di acquistare un abbonamento per una lezione aperta a tutti gli account. La persona conferma i propri dati per la fattura e diventa cliente dell’attività, mai membro. Disattivato: solo membri.",
   "settingHintSessionsJoinMode": "Come una persona partecipa a un corso o a un percorso il cui servizio non fissa un proprio modo: prenotando un posto oppure inviando una richiesta che lei accetta o rifiuta. Una sessione può fissare il proprio.",
   "settingHintSessionsKeptDepositTreatment": "Come viene trattato un acconto pagato quando l’appuntamento è annullato dopo la cancellazione gratuita o la persona non si presenta: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Finché non sceglie, viene restituito. Confermi la scelta con il suo commercialista.",
   "settingHintSessionsLateCancelCost": "credit: la sessione usata resta consumata; nothing: viene restituita.",
@@ -25302,6 +25447,7 @@
   "settingLabelSessionsCheckInOpensMinutes": "Lezioni: apertura delle presenze (minuti prima)",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Lezioni: posti non pagati che una persona può tenere",
   "settingLabelSessionsClassReholdCooldownMinutes": "Lezioni: attesa prima di tenere di nuovo una lezione",
+  "settingLabelSessionsGuestPurchases": "Lezioni: vendere abbonamenti a chi non è membro",
   "settingLabelSessionsJoinMode": "Corsi: modo di partecipare",
   "settingLabelSessionsKeptDepositTreatment": "Appuntamenti: acconto trattenuto",
   "settingLabelSessionsLateCancelCost": "Lezioni: costo di un annullamento tardivo",
