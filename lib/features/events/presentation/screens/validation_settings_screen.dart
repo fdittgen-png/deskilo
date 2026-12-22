@@ -255,10 +255,10 @@ class ValidationSettingsScreen extends ConsumerWidget {
           child: ListTile(
             leading: const Icon(Icons.gavel_outlined),
             title: Text(l10n.validationNoSelfTitle),
-            // three sentences: kept to a line that can be read, however wide the page
             subtitle: Align(
               alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
+                // content-fit: a paragraph of three sentences, kept to a line that can be read
                 constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
                 child: Text(l10n.validationNoSelfDesc),
               ),
