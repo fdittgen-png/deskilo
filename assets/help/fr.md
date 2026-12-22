@@ -7433,7 +7433,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 1. Ouvrez [Facturation](app:/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard**, ce qui est **Pas encore échu**, et ce qui a été **Facturé en** et **Encaissé en** ce mois-ci.
 3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et s'ouvre avec **Voir**. Quand il ne reste rien, elle indique **Tout est à jour.**
-4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer** ou **Payées**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
+4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer**, **Payées** ou **Avoirs**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
 5. Touchez **Nouvelle** pour une seule facture, et **Plus** pour **Factures payées et closes**, **Mes propres factures**, **Registre des factures**, **Modèle PDF des factures** et **Comment fonctionne la facturation**.
 
 **Bon à savoir**

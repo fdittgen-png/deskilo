@@ -7433,7 +7433,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 1. Apra [Fatturazione](app:/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto**, cosa è **Non ancora scaduto**, e le cifre **Fatturato a** e **Incassato a** di questo mese.
 3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e si apre con **Vedi**. Quando non resta niente, indica **È tutto in ordine.**
-4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare** o **Pagate**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
+4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare**, **Pagate** o **Note di credito**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
 5. Tocchi **Nuova** per una sola fattura, e **Altro** per **Fatture pagate e chiuse**, **Le mie fatture**, **Registro delle fatture**, **Modello PDF della fattura** e **Come funziona la fatturazione**.
 
 **Da sapere**
