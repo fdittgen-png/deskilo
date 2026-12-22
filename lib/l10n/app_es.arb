@@ -15739,6 +15739,22 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (precio de lista {list})",
+  "linePriceGone": "línea {line}: {saved}, ya no está configurado",
+  "linePriceLessPercent": "{source} (precio de lista {list}, menos {percent})",
+  "linePriceList": "Precio de lista",
+  "linePriceManual": "Precio introducido a mano",
+  "linePriceMoved": "línea {line}: {saved} → {now}",
+  "linePriceNegotiated": "Precio negociado",
+  "linePriceNegotiatedDiscount": "Descuento negociado",
+  "linePriceNone": "Sin precio configurado",
+  "linePriceNothingToTake": "No hay ningún precio configurado para este artículo en esta unidad y moneda.",
+  "linePricePromo": "Precio de promoción",
+  "linePriceReset": "Usar el precio configurado",
+  "linePriceUnread": "No se pudo leer el precio configurado. Inténtelo de nuevo.",
+  "linePricesChangedRefusal": "Algunos precios configurados han cambiado desde que se guardó el borrador ({lines}). Abra el borrador y guárdelo para tomar los nuevos precios; después, inténtelo de nuevo.",
+  "linePricesTaken": "Borrador guardado con los precios configurados, que han cambiado: {lines}. Compruébelos antes de continuar.",
+  "linePricesUnchecked": "Borrador guardado, pero no se pudieron volver a leer sus precios. Guárdelo de nuevo antes de continuar.",
   "lineUnitAddConversion": "Añadir una conversión…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"

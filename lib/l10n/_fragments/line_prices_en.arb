@@ -1,0 +1,114 @@
+{
+  "linePriceNegotiated": "Negotiated price",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Negotiated discount",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePricePromo": "Promotion price",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceList": "List price",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Price entered by hand",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceNone": "No configured price",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceBesideList": "{source} (list price {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (list price {list}, less {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceReset": "Use the configured price",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "The configured price could not be read. Try again.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceNothingToTake": "No price is configured for this item in this unit and currency.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceMoved": "line {line}: {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "line {line}: {saved}, no longer configured",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Configured prices changed since the draft was saved ({lines}). Open the draft and save it to take the new prices, then try again.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Draft saved with the configured prices, which changed: {lines}. Check them before you go on.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  }
+}

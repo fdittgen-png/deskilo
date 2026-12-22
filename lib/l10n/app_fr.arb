@@ -15739,6 +15739,22 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (prix catalogue {list})",
+  "linePriceGone": "ligne {line} : {saved}, plus configuré",
+  "linePriceLessPercent": "{source} (prix catalogue {list}, moins {percent})",
+  "linePriceList": "Prix catalogue",
+  "linePriceManual": "Prix saisi à la main",
+  "linePriceMoved": "ligne {line} : {saved} → {now}",
+  "linePriceNegotiated": "Prix négocié",
+  "linePriceNegotiatedDiscount": "Remise négociée",
+  "linePriceNone": "Aucun prix configuré",
+  "linePriceNothingToTake": "Aucun prix n'est configuré pour cet article dans cette unité et cette devise.",
+  "linePricePromo": "Prix promotionnel",
+  "linePriceReset": "Reprendre le prix configuré",
+  "linePriceUnread": "Le prix configuré n'a pas pu être lu. Réessayez.",
+  "linePricesChangedRefusal": "Des prix configurés ont changé depuis l'enregistrement du brouillon ({lines}). Ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux prix, puis réessayez.",
+  "linePricesTaken": "Brouillon enregistré avec les prix configurés, qui ont changé : {lines}. Vérifiez-les avant de continuer.",
+  "linePricesUnchecked": "Brouillon enregistré, mais ses prix n'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.",
   "lineUnitAddConversion": "Ajouter une conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"

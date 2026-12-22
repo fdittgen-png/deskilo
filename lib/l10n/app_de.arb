@@ -15739,6 +15739,22 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (Listenpreis {list})",
+  "linePriceGone": "Position {line}: {saved}, nicht mehr hinterlegt",
+  "linePriceLessPercent": "{source} (Listenpreis {list}, abzüglich {percent})",
+  "linePriceList": "Listenpreis",
+  "linePriceManual": "Preis von Hand eingegeben",
+  "linePriceMoved": "Position {line}: {saved} → {now}",
+  "linePriceNegotiated": "Verhandelter Preis",
+  "linePriceNegotiatedDiscount": "Verhandelter Rabatt",
+  "linePriceNone": "Kein Preis hinterlegt",
+  "linePriceNothingToTake": "Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.",
+  "linePricePromo": "Aktionspreis",
+  "linePriceReset": "Hinterlegten Preis übernehmen",
+  "linePriceUnread": "Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.",
+  "linePricesChangedRefusal": "Hinterlegte Preise haben sich seit dem Speichern des Entwurfs geändert ({lines}). Öffnen Sie den Entwurf und speichern Sie ihn, um die neuen Preise zu übernehmen, und versuchen Sie es dann erneut.",
+  "linePricesTaken": "Entwurf mit den hinterlegten Preisen gespeichert, die sich geändert haben: {lines}. Prüfen Sie sie, bevor Sie fortfahren.",
+  "linePricesUnchecked": "Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.",
   "lineUnitAddConversion": "Umrechnung hinzufügen…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"

@@ -72,7 +72,7 @@ ReportBands _quoteBands(AppLocalizations l10n) {
 }
 
 /// #4623 — an order confirmation's bands: the letterhead, the customer, the order's reference and dates (the ship day
-/// too), the quote it came from, its lines with their own days and totals, the payment clauses of the terms it names.
+/// too), the quote it came from, its lines with their list price when it was reduced, their own days and totals, the payment clauses of the terms it names.
 ReportBands _orderBands(AppLocalizations l10n) {
   final title = l10n.reportDocOrder;
   return ReportBands(
@@ -88,7 +88,8 @@ ReportBands _orderBands(AppLocalizations l10n) {
     body:
         // #4996 -- each line under its number, with its own days when the order's do not stand for them
         '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
-        '{{ line.unit_price }}{% if line.wanted != "" %} · ${l10n.orderWantedBy('{{ line.wanted }}')}{% endif %}'
+        '{{ line.unit_price }}{% if line.list_price != "" %} (${l10n.linePriceList} {{ line.list_price }}'
+        '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}{% if line.wanted != "" %} · ${l10n.orderWantedBy('{{ line.wanted }}')}{% endif %}'
         '{% if line.shipped != "" %} · ${l10n.orderShipsOn('{{ line.shipped }}')}{% endif %} | {{ line.amount }}\n{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '

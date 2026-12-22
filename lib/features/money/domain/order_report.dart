@@ -42,7 +42,11 @@ Map<String, Object?> orderReportData(
     'origin_quote': order.originQuoteReference ?? '',
     'lines': [
       for (final (i, line) in revision.lines.indexed)
-        {...documentRow(line, i < amounts.length ? amounts[i] : null, format), ..._lineDays(revision, line, format)},
+        {
+          ...documentRow(line, i < amounts.length ? amounts[i] : null, format),
+          ..._lineDays(revision, line, format),
+          ..._lineReduction(line, format),
+        },
     ],
     'net_total': format.money(net),
     'vat_total': format.money(tax),
@@ -61,6 +65,17 @@ String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.dat
 Map<String, Object?> _lineDays(OrderRevision revision, StandaloneLine line, QuoteFormats format) {
   final dates = revision.lineDates[line.lineId];
   return {'wanted': _day(dates?.requestedOn, format), 'shipped': _day(dates?.shipOn, format)};
+}
+
+/// What the price of [line] was reduced from, as the server gave it: its list price and the percentage taken off it,
+/// each empty when there is none. A price at or above the list price says nothing of it to the customer.
+Map<String, Object?> _lineReduction(StandaloneLine line, QuoteFormats format) {
+  final list = line.price?.reducedFrom(line.unitPrice);
+  final percent = list == null ? null : double.tryParse(line.price?.discountPercent ?? '');
+  return {
+    'list_price': list == null ? '' : format.price(list),
+    'discount': percent == null ? '' : format.percent(percent),
+  };
 }
 
 /// The payment clauses an order confirmation prints, from the [clauses] of its terms ([quotePaymentClauseKeys]): the

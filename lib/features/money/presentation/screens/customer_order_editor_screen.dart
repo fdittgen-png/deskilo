@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/active_settings.dart';
@@ -32,6 +33,8 @@ import '../../domain/line_numbering.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/line_price_provider.dart';
+import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../orders/order_dates_parts.dart';
 import '../orders/order_header_fields.dart';
@@ -40,6 +43,7 @@ import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_facts.dart';
+import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
@@ -149,8 +153,32 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   bool get _isNew => widget.orderId == newOrderId;
 
+  /// The configured prices of the lines, asked for the order's customer, date and currency.
+  LinePricing? _pricing;
+
+  /// What the last save changed in the prices shown, or that they could not be read back; null when nothing did.
+  String? _pricesSaid;
+
+  /// The configured prices of the lines of [workspaceId]'s order, made once the draft is in the form.
+  LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
+    read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
+    document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: _form.header.currency),
+    format: () => appFormatOf(context),
+    currency: ref.read(invoicingBusinessProvider).currency,
+    changed: _form.changed,
+    // the customer accepted a line of the quote, and a return takes back what was sold: at that price
+    keeps: (line) => _form.header.type == OrderType.returnOrder || _form.origins.containsKey(line.lineId),
+  );
+
+  /// Tells the screen of an edit; the configured prices are asked again when the document they depend on changed.
+  void _edited(String workspaceId) {
+    _pricesOf(workspaceId).documentChanged(_form.doc.lines);
+    _form.changed();
+  }
+
   @override
   void dispose() {
+    _pricing?.close();
     _form.dispose();
     super.dispose();
   }
@@ -190,7 +218,11 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..version = value.version
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.orderId);
-        _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        if (!mounted) return false;
+        final saved = read?.draft?.lines;
+        _form.doc.takeLineIds(saved ?? const <StandaloneLine>[]);
+        // the server chose the configured prices: they are shown, and said when they are not the ones shown before
+        _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         _form.dates = read?.draft?.lineDates ?? _form.dates;
@@ -213,7 +245,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     _say(null, busy: true);
     final ok = await _save(workspaceId);
     if (!mounted) return;
-    _say(ok ? context.l10n.quoteDraftSaved : _form.said);
+    _say(ok ? _pricesSaid ?? context.l10n.quoteDraftSaved : _form.said);
   }
 
   Future<void> _confirm(String workspaceId) async {
@@ -224,6 +256,11 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final version = _form.version;
     if (!ok || id == null || revision == null || version == null) {
       if (mounted) _say(_form.said);
+      return;
+    }
+    // an order is never confirmed at prices nobody saw: the person looks at them first
+    if (_pricesSaid case final said?) {
+      if (mounted) _say(said);
       return;
     }
     final outcome = await ref
@@ -238,7 +275,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       case CommandDone():
         context.go(Routes.moneyOrder(id));
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
-        _say(orderRefusalText(l10n, refusal));
+        _say(orderRefusalText(l10n, refusal, format: appFormatOf(context)));
       case _:
         _say(l10n.orderUnreached);
     }
@@ -397,7 +434,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           startShown: doc.startOn(today),
           endShown: doc.endDate,
           locked: _form.busy,
-          onChanged: _form.changed,
+          onChanged: () => _edited(workspaceId),
+          pricing: _pricesOf(workspaceId),
           lineFacts: (line) => _lineFacts(l10n, line),
           // the day each line is wanted by, locked while the order's own day is set
           lineFields: (i, line) => LineWantedField(
@@ -426,9 +464,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             if (offersOneTime && header.type == OrderType.retail && !oneTime.touched && doc.subject == null) {
               oneTime.on = true;
             }
-            _form
-              ..header = header
-              ..changed();
+            _form.header = header;
+            _edited(workspaceId);
           },
         ),
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
@@ -438,12 +475,13 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   /// What the editor knows of [line]: the quote line it came from, matched by the line's identity, so a line keeps
   /// naming it however it is renumbered or moved, and the day the seller promised to ship it (its day wanted is in
-  /// its field).
+  /// its field), and where its price comes from.
   List<LineFact> _lineFacts(AppLocalizations l10n, StandaloneLineForm line) {
     final key = 'order-line-${_form.doc.lines.indexOf(line)}';
     return [
       if (_form.origins[line.lineId] case final origin?) orderLineOriginFact(l10n, origin, key: '$key-from-quote'),
       ...orderLineDateFacts(context, _form.dates[line.lineId], keyPrefix: key, wanted: false),
+      ...?_pricing?.facts(l10n, line, key: '$key-price-source'),
     ];
   }
 }

@@ -15739,6 +15739,22 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (prezzo di listino {list})",
+  "linePriceGone": "riga {line}: {saved}, non più configurato",
+  "linePriceLessPercent": "{source} (prezzo di listino {list}, meno {percent})",
+  "linePriceList": "Prezzo di listino",
+  "linePriceManual": "Prezzo inserito a mano",
+  "linePriceMoved": "riga {line}: {saved} → {now}",
+  "linePriceNegotiated": "Prezzo negoziato",
+  "linePriceNegotiatedDiscount": "Sconto negoziato",
+  "linePriceNone": "Nessun prezzo configurato",
+  "linePriceNothingToTake": "Nessun prezzo è configurato per questo articolo in questa unità e valuta.",
+  "linePricePromo": "Prezzo promozionale",
+  "linePriceReset": "Usa il prezzo configurato",
+  "linePriceUnread": "Impossibile leggere il prezzo configurato. Riprovare.",
+  "linePricesChangedRefusal": "Alcuni prezzi configurati sono cambiati da quando la bozza è stata salvata ({lines}). Aprire la bozza e salvarla per riprendere i nuovi prezzi, poi riprovare.",
+  "linePricesTaken": "Bozza salvata con i prezzi configurati, che sono cambiati: {lines}. Controllarli prima di continuare.",
+  "linePricesUnchecked": "Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.",
   "lineUnitAddConversion": "Aggiungi una conversione…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"

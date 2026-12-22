@@ -101,9 +101,7 @@ class OrderRevision {
       requestedOn: requested == null ? null : DateTime.parse(requested),
       buyerReference: r.stringOr('buyer_reference'),
       notes: r.stringOr('notes'),
-      lines: confirmed
-          ? [for (final l in frozen) frozenQuoteLine(l, numbers: lineNumbersOf(r))]
-          : r.objects('lines', StandaloneLine.fromJson),
+      lines: revisionLinesOf(r, confirmed ? frozen : null),
       amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
       totals: r.objectOrNull('totals') == null ? null : QuoteTotals.fromJson(r.objectOrNull('totals')!),
       superseded: r.isTrue('superseded'),
@@ -405,6 +403,9 @@ enum OrderRefusalKind {
 
   /// DKQ06 (or DKI01): the order is not complete; [OrderRefusal.missing] names what.
   incomplete,
+
+  /// DKQ13: a configured price moved since the draft was saved; [OrderRefusal.missing] says which ([LinePriceChange]).
+  pricesChanged,
 
   /// DKQ10: orders are switched off in this business.
   featureOff,

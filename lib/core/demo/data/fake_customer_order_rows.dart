@@ -10,6 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
+import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 
@@ -223,6 +224,7 @@ CustomerOrder demoOrderView(
         'header': r.header,
         'line_origins': r.origins,
         'line_dates': demoLineDates(o, r),
+        'line_prices': demoLinePricesJson(r.lines),
       },
   ],
 });

@@ -18,6 +18,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/pickable_units_provider.dart' show itemUnitPriceProvider;
 import '../widgets/line_unit_picker.dart';
+import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'standalone_line_form.dart';
 
@@ -25,7 +26,8 @@ import 'standalone_line_form.dart';
 typedef GoodsLineWords = ({String workspaceId, String locale, String Function(LineUnit unit) labelOf});
 
 /// Makes the line of [form] sell [itemId] in [unit] (null: the item's sale unit): the unit becomes the one chosen, and the price the unit's
-/// while the price is empty or still the one set before. [locale] is the member's number format.
+/// while the price is empty or still the one set before. [locale] is the member's number format. With [pricing]
+/// (a quotation or an order) the price is the configured one for the document's customer and date instead.
 Future<void> startGoodsLine(
   ProviderContainer container,
   StandaloneLineForm form,
@@ -33,6 +35,7 @@ Future<void> startGoodsLine(
   GoodsLineWords words, {
   String? unit,
   required VoidCallback done,
+  LinePricing? pricing,
 }) async {
   final (:workspaceId, :locale, :labelOf) = words;
   // the line is under the sale rate its item is under (its own, else its group's), unless one was picked
@@ -46,6 +49,11 @@ Future<void> startGoodsLine(
     final u = offer.units.where((x) => x.code == chosen).firstOrNull;
     // the label and the UN/ECE code of the unit are the workspace unit's own (its master data)
     if (u != null) form.goodsUnit = (code: u.code, label: labelOf(u), un: u.unEceCode ?? '');
+  }
+  if (pricing != null) {
+    await pricing.ask(form);
+    done();
+    return;
   }
   final code = form.goodsUnit?.code;
   if (code == null) {
@@ -65,7 +73,7 @@ Future<void> startGoodsLine(
 
 /// The unit of a goods line: the one picker, over the units its item converts from.
 class GoodsUnitField extends ConsumerWidget {
-  const GoodsUnitField({super.key, required this.index, required this.workspaceId, required this.form, required this.enabled, required this.onChanged, required this.locale});
+  const GoodsUnitField({super.key, required this.index, required this.workspaceId, required this.form, required this.enabled, required this.onChanged, required this.locale, this.pricing});
 
   final int index;
   final String workspaceId;
@@ -73,6 +81,9 @@ class GoodsUnitField extends ConsumerWidget {
   final bool enabled;
   final VoidCallback onChanged;
   final String locale;
+
+  /// The configured prices of a quotation's or an order's lines; null on an invoice.
+  final LinePricing? pricing;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -89,7 +100,7 @@ class GoodsUnitField extends ConsumerWidget {
       onChanged: (code) {
         if (item == null || code == form.goodsUnit!.code) return;
         final words = (workspaceId: workspaceId, locale: locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label));
-        unawaited(startGoodsLine(ProviderScope.containerOf(context), form, item, words, unit: code, done: onChanged));
+        unawaited(startGoodsLine(ProviderScope.containerOf(context), form, item, words, unit: code, done: onChanged, pricing: pricing));
       },
     );
   }

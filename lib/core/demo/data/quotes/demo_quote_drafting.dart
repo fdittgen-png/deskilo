@@ -3,6 +3,7 @@
 // #4166 / #4718 -- a quote's life before its decision, by the server's rules: a draft has no amounts (its number it
 // takes when it is created, #4996), a send freezes the revision, an amendment is another revision, a stale version is
 // refused; a sent quote may be cancelled, a never-sent draft discarded.
+import '../demo_line_prices.dart';
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
 import 'demo_quote_rules.dart';
@@ -13,12 +14,12 @@ class DemoQuoteDrafting {
 
   final DemoQuoteBook _b;
 
-  QuoteSaved save(
+  Future<QuoteSaved> save(
     String workspaceId,
     QuoteDraftInput input, {
     String? quoteId,
     int? expectedVersion,
-  }) {
+  }) async {
     final on = input.issuedOn ?? demoQuoteDay(_b.now());
     final rules = _b.validity();
     final until = input.validUntil ?? rules.defaultEnd(on);
@@ -42,7 +43,14 @@ class DemoQuoteDrafting {
     // as the server: a header sent replaces the stored day, none sent keeps it
     final header = input.header ?? rev.header;
     // checked before anything is written, so a refused save leaves the draft as it was
-    final lines = demoQuoteLinesDated(input.lines, header, on);
+    final dated = demoQuoteLinesDated(input.lines, header, on);
+    // as the server: each line takes its configured price for the quote's customer and date
+    final lines = await demoLinesPriced(
+      _b.linePrices,
+      sent: _b.withIds(dated),
+      stored: rev.lines,
+      document: _priced(workspaceId, q, on),
+    );
     rev
       ..issuedOn = on
       ..header = header
@@ -50,7 +58,7 @@ class DemoQuoteDrafting {
       ..buyerReference = input.buyerReference
       ..purchaseOrder = input.purchaseOrder
       ..notes = input.notes
-      ..lines = _b.withIds(lines);
+      ..lines = lines;
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     if (quoteId == null) {
       _b.of(workspaceId).add(q);
@@ -63,6 +71,10 @@ class DemoQuoteDrafting {
       version: rev.version,
     );
   }
+
+  /// What the lines of [q] are priced for on [on]: a quote is in the business's currency, and nobody accepted it yet.
+  DemoPricedDocument _priced(String workspaceId, DemoQuote q, DateTime on) =>
+      (workspaceId: workspaceId, memberId: q.subjectId, on: on, currency: null, acceptedOf: (_) => null);
 
   QuoteSaved amend(String workspaceId, String quoteId) {
     final q = _b.find(workspaceId, quoteId);
@@ -90,12 +102,12 @@ class DemoQuoteDrafting {
     );
   }
 
-  QuoteSent send(
+  Future<QuoteSent> send(
     String workspaceId,
     String quoteId, {
     required int revision,
     required int version,
-  }) {
+  }) async {
     final q = _b.find(workspaceId, quoteId);
     final rev = q.revisions.where((r) => r.revision == revision).firstOrNull;
     if (rev == null) throw const QuoteRefusal(QuoteRefusalKind.state);
@@ -116,6 +128,9 @@ class DemoQuoteDrafting {
         missing: ['line_1'],
       );
     }
+    // as the server: a configured price that moved since the draft was saved is seen before it is offered
+    final moved = await demoPricesMoved(_b.linePrices, rev.lines, document: _priced(workspaceId, q, rev.issuedOn));
+    if (moved.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.pricesChanged, missing: moved);
     for (final earlier in q.revisions.where((r) => r.sent)) {
       earlier.superseded = true;
     }

@@ -7,7 +7,10 @@
 // preview is its own answer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'line_price.dart';
 import 'previewed_document.dart';
+
+export 'line_price.dart';
 
 /// One itemised line as entered. Quantities and prices stay decimal TEXT:
 /// the server reads them exactly and refuses what it cannot keep.
@@ -30,6 +33,7 @@ class StandaloneLine {
     this.variantId,
     this.lineNo,
     this.requestedOn,
+    this.price,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -73,6 +77,10 @@ class StandaloneLine {
   /// replaces it by the document's own day when that is set.
   final DateTime? requestedOn;
 
+  /// Where [unitPrice] comes from, on a quotation or an order line; null on an invoice line and from a server that does
+  /// not say.
+  final LinePrice? price;
+
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
 
@@ -86,8 +94,34 @@ class StandaloneLine {
     String? unitPrice,
     bool? grossPrice,
     String? Function()? vatRateId,
+  }) => _with(
+    description: description,
+    quantity: quantity,
+    unit: unit,
+    unitPrice: unitPrice,
+    grossPrice: grossPrice,
+    vatRateId: vatRateId,
+  );
+
+  /// The one copy of a line: every fact not given is kept, and one given as a function may be set to none.
+  StandaloneLine _with({
+    String? Function()? lineId,
+    String? description,
+    String? quantity,
+    ({String code, String label, String un})? unit,
+    String? unitPrice,
+    bool? grossPrice,
+    String? supply,
+    String? Function()? vatRateId,
+    String? Function()? itemId,
+    List<String>? pieceTags,
+    String? Function()? serviceId,
+    String? Function()? variantId,
+    String? Function()? lineNo,
+    DateTime? Function()? requestedOn,
+    LinePrice? Function()? price,
   }) => StandaloneLine(
-    lineId: lineId,
+    lineId: lineId == null ? this.lineId : lineId(),
     description: description ?? this.description,
     quantity: quantity ?? this.quantity,
     unitCode: unit?.code ?? unitCode,
@@ -96,58 +130,29 @@ class StandaloneLine {
     unitPrice: unitPrice ?? this.unitPrice,
     grossPrice: grossPrice ?? this.grossPrice,
     baseQuantity: baseQuantity,
-    supply: supply,
+    supply: supply ?? this.supply,
     vatRateId: vatRateId == null ? this.vatRateId : vatRateId(),
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: serviceId,
-    variantId: variantId,
-    lineNo: lineNo,
-    requestedOn: requestedOn,
+    itemId: itemId == null ? this.itemId : itemId(),
+    pieceTags: pieceTags ?? this.pieceTags,
+    serviceId: serviceId == null ? this.serviceId : serviceId(),
+    variantId: variantId == null ? this.variantId : variantId(),
+    lineNo: lineNo == null ? this.lineNo : lineNo(),
+    requestedOn: requestedOn == null ? this.requestedOn : requestedOn(),
+    price: price == null ? this.price : price(),
   );
 
   /// The same line selling [goods] (the item, or none, and the piece tags): the supply kind follows the item, and a line
   /// given back to the free text drops its pieces.
-  StandaloneLine withGoods(({String? itemId, List<String> tags}) goods) => StandaloneLine(
-    lineId: lineId,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
+  StandaloneLine withGoods(({String? itemId, List<String> tags}) goods) => _with(
     supply: goods.itemId != null ? 'goods' : (supply == 'goods' ? 'general' : supply),
-    vatRateId: vatRateId,
-    itemId: goods.itemId,
+    itemId: () => goods.itemId,
     pieceTags: goods.itemId == null ? const [] : goods.tags,
-    serviceId: goods.itemId == null ? serviceId : null,
-    variantId: goods.itemId == null || goods.itemId != itemId ? null : variantId,
-    lineNo: lineNo,
-    requestedOn: requestedOn,
+    serviceId: () => goods.itemId == null ? serviceId : null,
+    variantId: () => goods.itemId == null || goods.itemId != itemId ? null : variantId,
   );
 
   /// #4544 -- the same line selling [variant] of its item (null: none).
-  StandaloneLine withVariant(String? variant) => StandaloneLine(
-    lineId: lineId,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
-    supply: supply,
-    vatRateId: vatRateId,
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: serviceId,
-    variantId: itemId == null ? null : variant,
-    lineNo: lineNo,
-    requestedOn: requestedOn,
-  );
+  StandaloneLine withVariant(String? variant) => _with(variantId: () => itemId == null ? null : variant);
 
   /// #4817 -- the quantity as a number (the canonical dot-decimal the line keeps); null while it is not one yet.
   num? get quantityValue => num.tryParse(quantity);
@@ -176,97 +181,35 @@ class StandaloneLine {
   };
 
   /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
-  /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day).
+  /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day),
+  /// and with where its price comes from, when that is known: the server keeps a price sent as typed and works any
+  /// other out again.
   Map<String, Object?> toDatedWire() => {
     ...toWire(),
     'requested_on': switch (requestedOn) {
       final day? => isoDay(day),
       null => null,
     },
+    if (price case final p?) 'price_source': p.source.wire,
   };
 
   /// The same line picked from the catalogue service [id] (or from none): a service line supplies [supply], `property` or `general`.
-  StandaloneLine withService(String? id, {String? supply}) => StandaloneLine(
-    lineId: lineId,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
-    supply: id == null || isGoods ? this.supply : (supply ?? this.supply),
-    vatRateId: vatRateId,
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: isGoods ? null : id,
-    variantId: variantId,
-    lineNo: lineNo,
-    requestedOn: requestedOn,
+  StandaloneLine withService(String? id, {String? supply}) => _with(
+    supply: id == null || isGoods ? null : supply,
+    serviceId: () => isGoods ? null : id,
   );
+
+  /// The same line wanted by [day] (null: no day of its own).
+  StandaloneLine withRequestedOn(DateTime? day) => _with(requestedOn: () => day);
 
   /// #4996 -- the same line under the line number [number] (null: none).
-  /// The same line wanted by [day] (null: no day of its own).
-  StandaloneLine withRequestedOn(DateTime? day) => StandaloneLine(
-    lineId: lineId,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
-    supply: supply,
-    vatRateId: vatRateId,
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: serviceId,
-    variantId: variantId,
-    lineNo: lineNo,
-    requestedOn: day,
-  );
+  StandaloneLine withLineNo(String? number) => _with(lineNo: () => number);
 
-  StandaloneLine withLineNo(String? number) => StandaloneLine(
-    lineId: lineId,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
-    supply: supply,
-    vatRateId: vatRateId,
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: serviceId,
-    variantId: variantId,
-    lineNo: number,
-    requestedOn: requestedOn,
-  );
+  /// The same line under the identity [id] the server gave it.
+  StandaloneLine withLineId(String? id) => _with(lineId: () => id);
 
-  StandaloneLine withLineId(String? id) => StandaloneLine(
-    lineId: id,
-    description: description,
-    quantity: quantity,
-    unitCode: unitCode,
-    unitLabel: unitLabel,
-    unEceCode: unEceCode,
-    unitPrice: unitPrice,
-    grossPrice: grossPrice,
-    baseQuantity: baseQuantity,
-    supply: supply,
-    vatRateId: vatRateId,
-    itemId: itemId,
-    pieceTags: pieceTags,
-    serviceId: serviceId,
-    variantId: variantId,
-    lineNo: lineNo,
-    requestedOn: requestedOn,
-  );
+  /// The same line with where its price comes from (null: not said).
+  StandaloneLine withPrice(LinePrice? price) => _with(price: () => price);
 
   factory StandaloneLine.fromJson(JsonReader r) {
     final u = r.objectOrNull('unit');
