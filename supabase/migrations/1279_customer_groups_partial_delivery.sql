@@ -616,23 +616,69 @@ begin
 end
 $patch$;
 
--- customer_order_json: the order says what it delivered and what is left
-do $patch$
-declare
-  v_def text;
-begin
-  v_def := pg_temp.anchor_replace(
-    pg_get_functiondef('public.customer_order_json(public.customer_orders)'::regprocedure),
-    $o$    'goods_to_deliver', o.order_type$o$,
-    $n$    -- what is delivered and left, per line, and whether a part of it may leave
+-- customer_order_json: the order says what it delivered and what is left; stated whole from its snapshot, with one key more
+-- restates 1258
+CREATE OR REPLACE FUNCTION public.customer_order_json(o customer_orders)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
+    'origin_quote_id', o.origin_quote_id,
+    -- what kind the order is, and the order or the project it names
+    'order_type', o.order_type,
+    'returns_order_id', o.returns_order_id,
+    'returns_order_reference', (select r.reference from public.customer_orders r where r.id = o.returns_order_id),
+    'project_id', o.project_id,
+    'project_title', (select p.title from public.freelance_projects p
+                       where p.workspace_id = o.workspace_id and p.id = o.project_id),
+    'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
+    'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
+    'has_open_change', o.status = 'confirmed' and exists (
+      select 1 from public.customer_order_revisions d where d.order_id = o.id and d.status = 'draft'),
+    'created_at', o.created_datetime,
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'ordered_on', r.ordered_on, 'requested_on', r.requested_on,
+        'buyer_reference', r.buyer_reference, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
+        'currency', public.customer_order_revision_currency(r),
+        'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
+        -- each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)
+        'line_numbers', public.document_line_numbers(r.lines),
+        -- where each line came from: its quote and the quote's own line, whatever the order's number
+        'line_origins', public.customer_order_line_origins(o, r.lines),
+        -- each line's day wanted and ship day, and where each comes from
+        'line_dates', public.customer_order_line_dates(o, r),
+        -- where each line's price comes from, its list price and the percentage taken off it
+        'line_prices', public.document_line_prices(r.lines),
+        -- the draft's lines whose price the customer accepted, which no save works out again
+        'accepted_lines', case when r.status = 'draft'
+          then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,
+                                              public.customer_order_revision_currency(r)) else '[]'::jsonb end,
+        'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
+    'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
+      from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
+    -- the payment of the order's invoice, read from it: none while there is no invoice
+    'payment', public.customer_order_payment(o),
+    -- the seller's ship day, moved without a revision, at the version a change names
+    'ship_confirmed_on', (select s.ship_confirmed_on from public.customer_order_ship_dates s
+                           where s.order_id = o.id and s.line_id = ''),
+    'ship_dates_version', o.ship_dates_version,
+    'late', public.customer_order_late(o),
+    -- what is delivered and left, per line, and whether a part of it may leave
     'delivery', public.customer_order_delivery(o),
-    'goods_to_deliver', o.order_type$n$);
-  if v_def is null then
-    raise exception '1279: customer_order_json anchor is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
+    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
+      select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
+$function$;
+revoke execute on function public.customer_order_json(public.customer_orders) from public, anon, authenticated;
 
 -- customer_order_header_clean: the header key policies; sent with nothing in it, it is removed as a key sent as null is
 do $patch$
