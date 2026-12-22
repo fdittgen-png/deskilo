@@ -123,27 +123,7 @@ class BillingCustomerRecord extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
-        if (canManage)
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              OutlinedButton.icon(
-                key: const ValueKey('billing-customer-edit'),
-                onPressed: onEdit,
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(l10n.taskWizardEdit),
-              ),
-              // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
-              if (customer.isCustomerOnly)
-                OutlinedButton.icon(
-                  key: const ValueKey('billing-customer-archive'),
-                  onPressed: () => _archive(context, ref, !customer.archived),
-                  icon: Icon(customer.archived ? Icons.unarchive_outlined : Icons.archive_outlined),
-                  label: Text(customer.archived ? l10n.billingCustomerUnarchive : l10n.billingCustomerArchive),
-                ),
-            ],
-          ),
+        if (canManage) _actions(context, ref),
         _Section(
           title: l10n.billingCustomerIdentity,
           fields: [
@@ -239,6 +219,31 @@ class BillingCustomerRecord extends ConsumerWidget {
                 ),
               ),
             ],
+          ),
+      ],
+    );
+  }
+
+  /// What who manages the customers does to this one: edit it, and archive it or take it back.
+  Widget _actions(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        OutlinedButton.icon(
+          key: const ValueKey('billing-customer-edit'),
+          onPressed: onEdit,
+          icon: const Icon(Icons.edit_outlined),
+          label: Text(l10n.taskWizardEdit),
+        ),
+        // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
+        if (customer.isCustomerOnly)
+          OutlinedButton.icon(
+            key: const ValueKey('billing-customer-archive'),
+            onPressed: () => _archive(context, ref, !customer.archived),
+            icon: Icon(customer.archived ? Icons.unarchive_outlined : Icons.archive_outlined),
+            label: Text(customer.archived ? l10n.billingCustomerUnarchive : l10n.billingCustomerArchive),
           ),
       ],
     );

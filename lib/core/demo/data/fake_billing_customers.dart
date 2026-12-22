@@ -426,7 +426,7 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   /// Whether a subject is a billing customer of a business.
   final bool Function(String workspaceId, String subjectId) isCustomer;
 
-  final Map<String, List<CustomerAddress>> _addresses = {};
+  final Map<String, Map<String, CustomerAddress>> _addresses = {};
   final Map<String, CustomerAddress> _done = {};
   int _next = 1;
 
@@ -436,21 +436,19 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   /// An error every read of the addresses raises while it is set.
   Object? failReads;
 
-  List<CustomerAddress> _of(String workspaceId) => _addresses.putIfAbsent(workspaceId, () => []);
+  Map<String, CustomerAddress> _of(String workspaceId) => _addresses.putIfAbsent(workspaceId, () => {});
 
   /// Adds [address] to [workspaceId].
-  void seed(String workspaceId, CustomerAddress address) => _of(workspaceId).add(address);
+  void seed(String workspaceId, CustomerAddress address) => _of(workspaceId)[address.id] = address;
 
   Never _refuse(String code, [String? detail]) =>
       throw PostgrestException(message: 'customer address: $code', code: code, details: detail);
 
-  /// Where [address] is among the business's, at the revision it was read; an unknown one and an old revision are
-  /// refused.
-  int _at(String workspaceId, CustomerAddress address) {
-    final at = _of(workspaceId).indexWhere((a) => a.id == address.id && a.subjectId == address.subjectId);
-    if (at < 0) _refuse(DkCode.dku15);
-    if (_of(workspaceId)[at].revision != address.revision) _refuse(DkCode.dku05);
-    return at;
+  /// [address] as the business holds it now, at the revision it was read; an unknown one and an old revision are refused.
+  CustomerAddress _held(String workspaceId, CustomerAddress address) {
+    final held = _of(workspaceId)[address.id] ?? _refuse(DkCode.dku15);
+    if (held.revision != address.revision) _refuse(DkCode.dku05);
+    return held;
   }
 
   /// [a] at its next revision, archived or not, and never the default by this change.
@@ -483,7 +481,7 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   Future<List<CustomerAddress>> addresses(String workspaceId, String subjectId) async {
     if (failReads case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
     if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
-    return _of(workspaceId).where((a) => a.subjectId == subjectId).toList()..sort(_inUseFirst);
+    return _of(workspaceId).values.where((a) => a.subjectId == subjectId).toList()..sort(_inUseFirst);
   }
 
   @override
@@ -498,14 +496,13 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
     if (_done[requestId] case final done?) return done;
     if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
     final all = _of(workspaceId);
-    final at = existing == null ? -1 : _at(workspaceId, existing);
-    final held = at < 0 ? null : all[at];
+    final held = existing == null ? null : _held(workspaceId, existing);
     if (validateCustomerAddress(draft).keys.firstOrNull case final field?) _refuse(DkCode.dku14, field);
     if (draft.defaultForDelivery && (held?.archived ?? false)) _refuse(DkCode.dku16);
     if (draft.defaultForDelivery) {
-      for (final (i, a) in all.indexed) {
+      for (final a in all.values.toList()) {
         if (a.subjectId == subjectId && a.draft.defaultForDelivery && a.id != held?.id) {
-          all[i] = _freed(a, archived: a.archived);
+          all[a.id] = _freed(a, archived: a.archived);
         }
       }
     }
@@ -517,12 +514,7 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
       'archived': held?.archived ?? false,
       'revision': (held?.revision ?? 0) + 1,
     });
-    if (held == null) {
-      all.add(saved);
-    } else {
-      all[at] = saved;
-    }
-    _done[requestId] = saved;
+    _done[requestId] = all[saved.id] = saved;
     final lost = loseNextAnswer;
     loseNextAnswer = null;
     if (lost != null) Error.throwWithStackTrace(lost, StackTrace.current);
@@ -537,8 +529,6 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
     required String requestId,
   }) async {
     if (!mayManage()) _refuse(DkCode.dkn01);
-    final at = _at(workspaceId, address);
-    final held = _of(workspaceId)[at];
-    _of(workspaceId)[at] = _freed(held, archived: archived);
+    _of(workspaceId)[address.id] = _freed(_held(workspaceId, address), archived: archived);
   }
 }

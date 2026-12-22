@@ -56,16 +56,16 @@ const _customers = <BillingParty>[
 const _resellers = CustomerGroup(id: 'demo-customer-group-resale', code: 'RESALE', name: 'Resellers');
 
 /// Where Atelier Lumi takes its deliveries: another street than the one it is billed at.
-const _lumiWarehouse = CustomerAddress(
+final _lumiWarehouse = CustomerAddress(
   id: 'demo-customer-address-lumi',
-  subjectId: 'demo-customer-lumi',
+  subjectId: _customers.first.subjectId,
   draft: CustomerAddressDraft(
     label: 'Warehouse',
     recipient: 'Goods in',
     street: '8 quai des Tilleuls',
     postalCode: '34120',
     city: 'Pezenas',
-    countryCode: 'FR',
+    countryCode: _customers.first.draft.countryCode,
     defaultForDelivery: true,
   ),
 );

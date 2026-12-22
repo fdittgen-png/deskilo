@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/application/customer_address_commands.dar
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_address.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/customer_address_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/customer_addresses_section.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -156,7 +157,9 @@ void main() {
   testWidgets('an address changed meanwhile is refused in words, the sheet still open', (tester) async {
     final repo = _seeded();
     await _pump(tester, _section(), repo);
-    await _tap(tester, 'customer-address-a-warehouse');
+    final page = tester.element(find.byType(CustomerAddressesSection));
+    showCustomerAddressSheet(page, customer: (workspaceId: _ws, subjectId: _lumi), address: _warehouse).ignore();
+    await _settle(tester);
     await repo.addresses.save(_ws, _lumi, _warehouse.draft, existing: _warehouse, requestId: 'elsewhere');
     await _tap(tester, 'customer-address-save');
     expect(find.text(_en.customerAddressStale), findsOneWidget);

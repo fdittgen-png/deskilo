@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (one table; three new functions the app calls and three internal ones; billing_party_clean restated with the same
+-- (one table; three new functions the app calls and five internal ones; billing_party_clean restated with the same
 --  answers; the two erasures also remove the new rows. An app of the last release reads and writes customers as before.)
 --
 -- A business keeps other addresses of a billing customer beside the one it is billed at.
@@ -284,16 +284,24 @@ revoke execute on function public.archive_customer_address_v1(uuid, uuid, uuid, 
 grant execute on function public.archive_customer_address_v1(uuid, uuid, uuid, boolean, integer) to authenticated;
 
 -- ── the erasures ────────────────────────────────────────────────────────────────────────────────────────────────────
+-- Forgets the stored answers of the operations [p_operations] of [p_workspace_id] that are about [p_subject] (their key
+-- subject_id): an answer kept for a retry repeats personal data, so it goes when that data is erased.
+create or replace function public.request_answers_erase(p_workspace_id uuid, p_operations text[], p_subject uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  delete from public.purchase_requests
+   where workspace_id = p_workspace_id and operation = any (p_operations) and result ->> 'subject_id' = p_subject::text;
+end;
+$fn$;
+revoke execute on function public.request_answers_erase(uuid, text[], uuid) from public, anon, authenticated;
+
 -- Removes the addresses of the subject [p_member] of [p_workspace_id], and the stored answers of the commands that wrote
--- them, which repeat them.
+-- them.
 create or replace function public.customer_addresses_erase(p_workspace_id uuid, p_member uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 begin
   delete from public.customer_addresses where workspace_id = p_workspace_id and member_id = p_member;
-  delete from public.purchase_requests
-   where workspace_id = p_workspace_id
-     and operation in ('customer_address_save', 'customer_address_archive')
-     and result ->> 'subject_id' = p_member::text;
+  perform public.request_answers_erase(p_workspace_id, array['customer_address_save', 'customer_address_archive'], p_member);
 end;
 $fn$;
 revoke execute on function public.customer_addresses_erase(uuid, uuid) from public, anon, authenticated;

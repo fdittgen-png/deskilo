@@ -15,10 +15,23 @@ import '../../../../l10n/app_localizations.dart';
 /// The country and the region of an address as it was read.
 typedef PostalRegion = ({String country, String subdivision});
 
-/// The postal fields of one address being entered, over the controllers `street`, `postalCode`, `city` and `country` of
-/// [fields]. [prefix] starts the keys of its controls.
+/// The postal fields of one address being entered, over the controllers of [fields] that [texts] names. [prefix] starts the
+/// keys of its controls.
 class PostalAddressFields {
   PostalAddressFields(this.fields, {required this.prefix, this.saved}) : subdivision = saved?.subdivision ?? '';
+
+  static const _street = 'street';
+  static const _postalCode = 'postalCode';
+  static const _city = 'city';
+  static const _countryField = 'country';
+
+  /// The first texts of the postal controllers, for the form that owns [fields].
+  static Map<String, String> texts({
+    required String street,
+    required String postalCode,
+    required String city,
+    required String country,
+  }) => {_street: street, _postalCode: postalCode, _city: city, _countryField: country};
 
   final FormControllers fields;
   final String prefix;
@@ -32,7 +45,14 @@ class PostalAddressFields {
   /// The region's problem as last checked, shown under the region.
   String? _regionError;
 
-  String get _country => fields.text('country').trim().toUpperCase();
+  String get street => fields.text(_street);
+  String get postalCode => fields.text(_postalCode);
+  String get city => fields.text(_city);
+
+  /// The country as entered: a code of the postal list, or empty.
+  String get country => fields.text(_countryField);
+
+  String get _country => country.trim().toUpperCase();
 
   /// The field key under which the region's problem is shown.
   String get _regionKey => '$prefix-region';
@@ -41,7 +61,7 @@ class PostalAddressFields {
   /// an address stored before its country asked for a region keeps saving as it is.
   FieldErrors problems(AppLocalizations l10n) {
     final before = saved;
-    final edited = before == null || fields.text('country') != before.country || subdivision != before.subdivision;
+    final edited = before == null || country != before.country || subdivision != before.subdivision;
     final refusal = edited ? postalLayoutOf(_country).regionRefusal(subdivision) : null;
     _regionError = refusal == null ? null : regionRefusalText(l10n, refusal);
     return {_regionKey: ?_regionError};
@@ -51,8 +71,8 @@ class PostalAddressFields {
   List<Widget> widgets(AppLocalizations l10n, VoidCallback refresh, {bool enabled = true}) => [
     AppTextField(
       key: ValueKey('$prefix-street'),
-      controller: fields['street'],
-      fieldKey: 'street',
+      controller: fields[_street],
+      fieldKey: _street,
       label: l10n.billingCustomerStreet,
       enabled: enabled,
       autofillHints: const [AutofillHints.fullStreetAddress],
@@ -64,16 +84,16 @@ class PostalAddressFields {
       secondFlex: 3,
       first: AppTextField(
         key: ValueKey('$prefix-postal-code'),
-        controller: fields['postalCode'],
-        fieldKey: 'postalCode',
+        controller: fields[_postalCode],
+        fieldKey: _postalCode,
         label: l10n.personalInfoPostalCode,
         enabled: enabled,
         autofillHints: const [AutofillHints.postalCode],
       ),
       second: AppTextField(
         key: ValueKey('$prefix-city'),
-        controller: fields['city'],
-        fieldKey: 'city',
+        controller: fields[_city],
+        fieldKey: _city,
         label: l10n.billingCustomerCity,
         enabled: enabled,
         autofillHints: const [AutofillHints.addressCity],
@@ -81,8 +101,8 @@ class PostalAddressFields {
     ),
     const FormGap.small(),
     CountryField(
-      controller: fields['country'],
-      fieldKey: 'country',
+      controller: fields[_countryField],
+      fieldKey: _countryField,
       textKey: ValueKey('$prefix-country'),
       label: l10n.billingCustomerCountry,
       list: CountryList.postal, // a customer anywhere

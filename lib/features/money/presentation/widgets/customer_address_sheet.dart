@@ -69,10 +69,12 @@ class _AddressForm {
       fields = FormControllers({
         CustomerAddressFields.label: existing?.draft.label ?? '',
         CustomerAddressFields.recipient: existing?.draft.recipient ?? '',
-        CustomerAddressFields.street: existing?.draft.street ?? '',
-        CustomerAddressFields.postalCode: existing?.draft.postalCode ?? '',
-        CustomerAddressFields.city: existing?.draft.city ?? '',
-        'country': existing?.draft.countryCode ?? '',
+        ...PostalAddressFields.texts(
+          street: existing?.draft.street ?? '',
+          postalCode: existing?.draft.postalCode ?? '',
+          city: existing?.draft.city ?? '',
+          country: existing?.draft.countryCode ?? '',
+        ),
         CustomerAddressFields.phone: existing?.draft.phone ?? '',
         CustomerAddressFields.note: existing?.draft.note ?? '',
       });
@@ -95,11 +97,11 @@ class _AddressForm {
   CustomerAddressDraft read() => CustomerAddressDraft(
     label: fields.text(CustomerAddressFields.label),
     recipient: fields.text(CustomerAddressFields.recipient),
-    street: fields.text(CustomerAddressFields.street),
-    postalCode: fields.text(CustomerAddressFields.postalCode),
-    city: fields.text(CustomerAddressFields.city),
+    street: _postal.street,
+    postalCode: _postal.postalCode,
+    city: _postal.city,
     subdivision: _postal.subdivision,
-    countryCode: fields.text('country'),
+    countryCode: _postal.country,
     phone: fields.text(CustomerAddressFields.phone),
     note: fields.text(CustomerAddressFields.note),
     defaultForDelivery: defaultForDelivery,
