@@ -3137,6 +3137,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Good to know**
 
+- A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
