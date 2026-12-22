@@ -100,7 +100,7 @@ async function recordBill(owner, t) {
   await owner.step('adds the supplier', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
     await app.tap(t('suppliersAdd'));
-    await app.fill(t('suppliersFieldName'), SUPPLIER);
+    await app.fill(t('billingCustomerCompany'), SUPPLIER); // the form of a customer asks for it by the same name
     await app.tap(SAVE);
     await app.see(t('suppliersSaved'));
   });
@@ -117,6 +117,8 @@ async function recordBill(owner, t) {
     await app.fill(t('purchasesTaxField'), BILL.tax);
     await app.fill(t('purchasesDescription'), 'Paper and folders');
     await app.tap(t('purchasesSave'));
+    // The list shows it with the sign of the euro, which no field of the form does: the form is closed by then.
+    await app.see('€' + BILL.gross);
   });
   await owner.step('opens the bill', async (app) => {
     await app.tap(SUPPLIER);
