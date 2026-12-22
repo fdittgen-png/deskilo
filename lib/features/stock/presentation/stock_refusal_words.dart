@@ -86,23 +86,12 @@ String? _stockLink(String code, String? details) {
 /// server that says no place, whose refusal keeps the general words.
 ({String place, String have, String asked})? _shortPlaceOf(String code, String? details) {
   if (code != DkCode.dkg03 || details == null) return null;
-  try {
-    final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg03);
+  return _readDetail(details, (r) {
     final place = r.stringOrNull('place');
-    if (place == null) return null;
     final have = r.stringOrNull('have');
     final asked = r.stringOrNull('asked');
-    return have == null || asked == null ? null : (place: place, have: have, asked: asked);
-  } on Object catch (e, st) {
-    TraceLogger.instance.log(
-      TraceLevel.debug,
-      'stock',
-      'a short stock detail was not read',
-      error: e,
-      stackTrace: st,
-    );
-    return null;
-  }
+    return place == null || have == null || asked == null ? null : (place: place, have: have, asked: asked);
+  });
 }
 
 /// What the main store holds, when a sale's confirmation was refused for it
@@ -114,20 +103,26 @@ String? _stockLink(String code, String? details) {
 ) {
   if (code != DkCode.dkg03 && code != DkCode.dkg15) return null;
   if (details == null) return null;
-  try {
-    final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg03);
+  return _readDetail(details, (r) {
     if (r.stringOrNull('scope') != stockRefusalScopeMainStore) return null;
     final item = r.stringOrNull('item_id');
     final held = r.stringOrNull('held');
     final asked = r.stringOrNull('asked');
     if (item == null || held == null || asked == null) return null;
     return (itemId: item, held: held, asked: asked);
+  });
+}
+
+/// What [read] takes from the JSON [details] of a shortage; null when they are not ours to read.
+T? _readDetail<T>(String details, T? Function(JsonReader detail) read) {
+  try {
+    return read(JsonReader.of(jsonDecode(details), context: DkCode.dkg03));
   } on Object catch (e, st) {
     // A detail that is not our JSON is no hint: the generic words stand.
     TraceLogger.instance.log(
       TraceLevel.debug,
       'stock',
-      'a main store detail was not read',
+      'the detail of a short stock was not read',
       error: e,
       stackTrace: st,
     );

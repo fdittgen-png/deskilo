@@ -9,9 +9,9 @@
 // closes to its fallback; and the task ends with its context.
 import 'package:deskilo/core/session/task_context.dart';
 import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
-import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/core/ui/adaptive/page_measure.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

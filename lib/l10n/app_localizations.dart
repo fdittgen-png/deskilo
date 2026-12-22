@@ -20706,7 +20706,7 @@ abstract class AppLocalizations {
   /// **'Payment terms'**
   String get documentTermsLabel;
 
-  /// under the total of a quote or an order: the VAT of one rate and its amount
+  /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
   ///
   /// In en, this message translates to:
   /// **'VAT {rate}: {amount}'**
