@@ -94,15 +94,16 @@ bool get taskOnScreen => _tasksOnScreen > 0;
 /// Opens [builder] as a task of [size] and resolves with what it pops.
 ///
 /// [sessionKey] names the task (for example its account, workspace and
-/// record): while a task under that key is open, the call returns its
-/// result instead of opening another — when the type asked for matches
-/// the open one's; otherwise the call resolves with null.
+/// record): while a task under that key is open, whoever asks, the call opens
+/// nothing.
 ///
 /// Without a key the task goes through the modal gate ([openModal]): asked
 /// again from the same [context] before the first task is drawn (a double tap,
-/// a held Enter), nothing opens and the repeat resolves with null when that
-/// task closes. It does not share the answer, because callers save what a task
-/// answers and one submit must be saved once.
+/// a held Enter), nothing opens.
+///
+/// A call that opened nothing resolves with null when the open task closes. It
+/// does not hear the answer, because callers save what a task answers and one
+/// submit must be saved once.
 Future<T?> showTask<T>(
   BuildContext context, {
   required TaskSize size,
@@ -111,7 +112,7 @@ Future<T?> showTask<T>(
 }) {
   final open = sessionKey == null ? null : _openTasks[sessionKey];
   if (open != null && open.isActive) {
-    return open.popped.then((value) => value is T ? value : null);
+    return open.popped.then((_) => null);
   }
   assert(size != TaskSize.long, 'a long task is a page: showLongTask');
   if (sessionKey != null) return _pushTask<T>(context, size: size, builder: builder, sessionKey: sessionKey);
@@ -122,7 +123,6 @@ Future<T?> showTask<T>(
     // the page's context. Once a task is drawn its barrier covers the opener,
     // so a later request comes from inside the task and is another task.
     id: (context, ModalKind.task, _taskTurn),
-    shareAnswer: false,
   );
 }
 

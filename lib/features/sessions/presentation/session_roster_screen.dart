@@ -8,7 +8,8 @@
 // from here: booked and checked in in one step. #5254 -- a command whose answer was lost waits on the device: its place
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
 // review" until someone has seen it. #5253 -- the session's logistical note stands above its people. A booked place
-// still to come may be cancelled for the business by whoever manages the bookings or the services.
+// still to come may be cancelled for the business by whoever manages the bookings or the services. The session's way to
+// join and its requests waiting for a decision stand under the note.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -35,6 +36,7 @@ import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'business_cancel_sheet.dart';
+import 'session_join_requests_panel.dart';
 import 'session_note_card.dart';
 import 'session_roster_words.dart';
 import 'session_walk_in_sheet.dart';
@@ -147,6 +149,9 @@ class _Places extends ConsumerWidget {
         ],
         // #5253 -- the session's logistical note, for whoever may see it
         SessionNoteCard(workspaceId: workspaceId, sessionId: roster.sessionId),
+        // how the session is joined, and its requests waiting for a decision
+        SessionJoinModeControl(workspaceId: workspaceId, sessionId: roster.sessionId),
+        SessionJoinRequestsPanel(workspaceId: workspaceId, sessionId: roster.sessionId),
         const FormGap(),
         Text(
           lexiconText(

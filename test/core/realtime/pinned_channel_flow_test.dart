@@ -267,8 +267,8 @@ void main() {
 
     expect(a.hasListener, isFalse, reason: 'the dead target has no channel');
     expect(
-      () => container.read(selectedWorkspaceClientProvider),
-      throwsA(isA<Object>()),
+      () => container.read(selectedWorkspaceClientProvider).rest,
+      throwsA(isA<ConnectionFailure>()),
       reason: 'refused, not answered by the root client',
     );
     expect(

@@ -12,16 +12,26 @@
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled because the class was called off (#3639), and cancelled late.
+//
+// And a class joined on request: Advanced inversions with Dalia in Studio A, on the Saturday at least two days ahead
+// (so a request may still be sent, requests closing a day before) and on the Saturday before, six places. One place is
+// taken: Ellie's, given by her accepted request (the Demo counts the others, it does not name them); the requests
+// themselves are kept by DemoSessionJoinRequests, at the end of this file.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
+import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
+// the workspace's providers through the Demo's door to the features, which counts its imports once
+import '../routing/demo_routing_features.dart'
+    show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -51,6 +61,16 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     ),
   ),
   sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
+  // the requests to join a class, in the same book: whoever books for anyone decides them
+  sessionJoinRequestPortProvider.overrideWith((ref) => DemoSessionJoinRequests(
+    _demoSessionBookingOf(money(ref), money(ref).clock),
+    me: () => ref.read(myMemberProvider).value?.id ?? '',
+    decides: () => ref.read(myPermissionsProvider).any(
+      (p) => p == WorkspacePermission.manageReservations || p == WorkspacePermission.manageServices,
+    ),
+    now: money(ref).clock,
+    nameOf: (id) => ref.read(memberNamesProvider).value?[id] ?? '',
+  )),
   sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
   appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref),
@@ -164,6 +184,37 @@ class DemoSessionBooking implements SessionBookingPort {
         );
       }
     }
+    final saturday = demoInversionsDay(day);
+    for (final (id, d, taken) in [
+      (demoInversionsId, saturday, 1),
+      (demoInversionsLastWeekId, demoInversionsLastWeekDay(day), 0),
+    ]) {
+      put(BookableSession(id: id, serviceName: demoInversionsName, startsAt: at(d, 11, 30),
+          endsAt: at(d, 12, 30), capacity: demoInversionsPlaces, taken: taken, roomName: 'Studio A',
+          practitionerId: 'demo-studio-dalia', serviceId: 'demo-service-advanced-inversions', level: 'Advanced',
+          join: SessionJoinMode.request));
+    }
+  }
+
+  /// The class joined on request, its name, its places, and who holds the place an accepted request gave (counted in its
+  /// places taken).
+  static const demoInversionsId = 'demo-session-inversions';
+  static const demoInversionsLastWeekId = 'demo-session-inversions-w1';
+  static const demoInversionsName = 'Advanced inversions';
+  static const demoInversionsPlaces = 6;
+  static const demoInversionsAcceptedMember = 'brighton-customer-hughes';
+
+  /// Days from [today] to the Saturday of the class: the next one at least two days ahead, so that a request sent today
+  /// is still before requests close (a day before the start).
+  static int demoInversionsDay(DateTime today) {
+    final ahead = (DateTime.saturday - today.weekday) % 7;
+    return ahead < 2 ? ahead + 7 : ahead;
+  }
+
+  /// Days from [today] back to the last Saturday before it (negative): the class whose waiting request lapsed.
+  static int demoInversionsLastWeekDay(DateTime today) {
+    final back = (today.weekday - DateTime.saturday) % 7;
+    return -(back == 0 ? 7 : back);
   }
 
   final DateTime Function() _now;
@@ -513,3 +564,387 @@ DemoSessionBooking _demoSessionBookingOf(
   Object owner,
   DateTime Function() now,
 ) => _books[owner] ??= DemoSessionBooking(now);
+
+// The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
+// and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one
+// declined with a reason, one waiting, and one that lapsed unanswered on the Saturday before. A request is refused as the
+// server refuses it (booked directly, requests closed a day before the start, a place already held, one already
+// waiting, a message or a reason too long, one's own request, one already answered); an accepted request books the
+// place in the same book, refused when the class is full (the business's default); the same request id answers once.
+
+/// How long before now (or before last week's class) the seeded requests were sent.
+const _requestSentBefore = Duration(days: 3);
+
+/// A day: the open request was sent a day ago, and the answered ones were answered a day ago.
+const _oneDay = Duration(days: 1);
+
+/// The requests of one Demo book, seeded once, kept as long as the book.
+final _requestsOf = Expando<DemoTable<JoinRequest>>('demo join requests');
+
+/// The answers already given, by request id, for each book.
+final _answersOf = Expando<Map<String, JoinRequestAnswer>>('demo join answers');
+
+/// The ways to join set on sessions the book does not hold (the Demo's rosters keep their own sessions), for each book.
+final _modesOf = Expando<Map<String, SessionJoinMode?>>('demo join modes');
+
+/// The Demo's requests over [book], seen by the member [me] who decides when [decides] says so.
+@visibleForTesting
+class DemoSessionJoinRequests implements SessionJoinRequestPort {
+  DemoSessionJoinRequests(
+    this.book, {
+    required this.me,
+    required this.decides,
+    required this.now,
+    this.nameOf,
+  });
+
+  final DemoSessionBooking book;
+
+  /// The member who asks: their own requests, and nobody decides their own.
+  final String Function() me;
+
+  /// Whether the member who asks may decide requests (whoever books for anyone).
+  final bool Function() decides;
+  final DateTime Function() now;
+
+  /// The name the business knows a member by, for a request they send; null names them by nothing.
+  final String Function(String memberId)? nameOf;
+
+  DemoTable<JoinRequest> get _requests => _requestsOf[book] ??= _seed();
+  Map<String, JoinRequestAnswer> get _answers => _answersOf[book] ??= {};
+
+  /// The four requests of the scenario, each in the state the server would hold it in now.
+  DemoTable<JoinRequest> _seed() {
+    final class_ = book.sessionOf(DemoSessionBooking.demoInversionsId)!;
+    final lastWeek = book.sessionOf(
+      DemoSessionBooking.demoInversionsLastWeekId,
+    )!;
+    const close = Duration(hours: SettingDefaults.sessionsRequestCloseHours);
+    final today = now();
+    JoinRequest request(
+      String id,
+      String member,
+      String person,
+      BookableSession s,
+      JoinRequestState state, {
+      String? message,
+      String? reason,
+      JoinRequestOutcome? outcome,
+      Duration sentBefore = _requestSentBefore,
+    }) => JoinRequest(
+      id: 'demo-join-request-$id',
+      sessionId: s.id,
+      memberId: member,
+      person: person,
+      state: state,
+      service: s.serviceName,
+      startsAt: s.startsAt,
+      message: message,
+      reason: reason,
+      outcome: outcome,
+      lapsesAt: s.startsAt.subtract(close),
+      sentAt: today.subtract(sentBefore),
+      decidedAt: state == JoinRequestState.requested
+          ? null
+          : today.subtract(_oneDay),
+    );
+    return DemoTable((r) => r.id, [
+      request(
+        'accepted',
+        DemoSessionBooking.demoInversionsAcceptedMember,
+        'Ellie Hughes',
+        class_,
+        JoinRequestState.accepted,
+        outcome: JoinRequestOutcome.booked,
+      ),
+      request(
+        'declined',
+        'brighton-customer-shah',
+        'Priya Shah',
+        class_,
+        JoinRequestState.declined,
+        message: 'I would like to learn the headstand.',
+        reason: 'This class is for those who hold a headstand alone: Yoga flow prepares for it.',
+      ),
+      request(
+        'open',
+        'brighton-customer-ellis',
+        'Tom Ellis',
+        class_,
+        JoinRequestState.requested,
+        message: 'I practise forearm stands at home.',
+        sentBefore: _oneDay,
+      ),
+      // sent for last Saturday's class, nobody answered it before requests closed
+      JoinRequest(
+        id: 'demo-join-request-lapsed',
+        sessionId: lastWeek.id,
+        memberId: 'brighton-customer-carter',
+        person: 'Sam Carter',
+        state: JoinRequestState.lapsed,
+        service: lastWeek.serviceName,
+        startsAt: lastWeek.startsAt,
+        lapsesAt: lastWeek.startsAt.subtract(close),
+        sentAt: lastWeek.startsAt.subtract(_requestSentBefore),
+        decidedAt: lastWeek.startsAt.subtract(close),
+      ),
+    ]);
+  }
+
+  /// [r] as it stands now: a request still waiting at its lapse time has lapsed, as the server's job leaves it.
+  JoinRequest _now(JoinRequest r) =>
+      r.waits && r.lapsesAt != null && !now().isBefore(r.lapsesAt!)
+      ? _with(r, JoinRequestState.lapsed, decidedAt: r.lapsesAt)
+      : r;
+
+  /// [r] in [state], with what the decision gave.
+  static JoinRequest _with(
+    JoinRequest r,
+    JoinRequestState state, {
+    DateTime? decidedAt,
+    String? reason,
+    JoinRequestOutcome? outcome,
+    bool mayDecide = false,
+  }) => JoinRequest(
+    id: r.id,
+    sessionId: r.sessionId,
+    courseSeriesId: r.courseSeriesId,
+    memberId: r.memberId,
+    person: r.person,
+    state: state,
+    service: r.service,
+    startsAt: r.startsAt,
+    message: r.message,
+    lapsesAt: r.lapsesAt,
+    sentAt: r.sentAt,
+    decidedAt: decidedAt ?? r.decidedAt,
+    reason: reason ?? r.reason,
+    outcome: outcome ?? r.outcome,
+    mayDecide: mayDecide,
+  );
+
+  /// Every request of the book as it stands now, whoever sent it: what a scenario checks the seed by.
+  List<JoinRequest> get all => [for (final r in _requests) _now(r)];
+
+  @override
+  Future<List<JoinRequest>> waiting(
+    String workspaceId, {
+    String? sessionId,
+  }) async => [
+    if (decides())
+      for (final r in _requests.map(_now))
+        if (r.waits && (sessionId == null || r.sessionId == sessionId))
+          _with(r, r.state, mayDecide: r.memberId != me()),
+  ];
+
+  @override
+  Future<List<JoinRequest>> mine(String workspaceId) async => [
+    for (final r in _requests.map(_now))
+      if (r.memberId == me() && r.startsAt.isAfter(now())) r,
+  ];
+
+  @override
+  Future<JoinRequestAnswer> send(
+    String workspaceId, {
+    required String requestId,
+    String? sessionId,
+    String? courseSeriesId,
+    required String memberId,
+    String? message,
+  }) async {
+    if (_answers[requestId] case final a?) return _replayed(a);
+    final s =
+        book.sessionOf(sessionId ?? '') ??
+        (throw _refused(DkCode.dko08, '{"reason": "not_bookable"}'));
+    if (s.join != SessionJoinMode.request) {
+      throw _refused(DkCode.dko08, '{"reason": "request_direct"}');
+    }
+    const close = Duration(hours: SettingDefaults.sessionsRequestCloseHours);
+    if (!now().isBefore(s.startsAt.subtract(close))) {
+      throw _refused(
+        DkCode.dko08,
+        '{"reason": "requests_closed", "hours": ${SettingDefaults.sessionsRequestCloseHours}}',
+      );
+    }
+    final held = await book.bookingsOf(workspaceId, memberId);
+    if (held.any(
+      (b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled,
+    )) {
+      throw _refused(DkCode.dko08, '{"reason": "already_booked"}');
+    }
+    if (_requests
+        .map(_now)
+        .any((r) => r.memberId == memberId && r.waits && r.sessionId == s.id)) {
+      throw _refused(DkCode.dko08, '{"reason": "request_waiting"}');
+    }
+    const max = SettingDefaults.sessionsRequestMessageMax;
+    if (joinTextTooLong(message ?? '', max)) {
+      throw _refused(
+        DkCode.dko08,
+        '{"reason": "message_too_long", "max": $max}',
+      );
+    }
+    final r = JoinRequest(
+      id: 'demo-join-request-${_requests.length + 1}',
+      sessionId: s.id,
+      memberId: memberId,
+      person: nameOf?.call(memberId) ?? '',
+      state: JoinRequestState.requested,
+      service: s.serviceName,
+      startsAt: s.startsAt,
+      message: message,
+      lapsesAt: s.startsAt.subtract(close),
+      sentAt: now(),
+    );
+    _requests.add(r);
+    return _answers[requestId] = JoinRequestAnswer(
+      joinRequestId: r.id,
+      state: r.state,
+      lapsesAt: r.lapsesAt,
+    );
+  }
+
+  @override
+  Future<JoinRequestAnswer> decide(
+    String workspaceId, {
+    required String requestId,
+    required String joinRequestId,
+    required bool accept,
+    String? reason,
+  }) async {
+    final i = _requests.indexOfId(joinRequestId);
+    if (i < 0 || !decides()) {
+      throw _refused(DkCode.dko08, '{"reason": "not_allowed"}');
+    }
+    if (_requests[i].memberId == me()) {
+      throw _refused(DkCode.dko08, '{"reason": "own_request"}');
+    }
+    if (joinTextTooLong(reason ?? '', declineReasonMax)) {
+      throw _refused(
+        DkCode.dko08,
+        '{"reason": "reason_too_long", "max": $declineReasonMax}',
+      );
+    }
+    if (_answers[requestId] case final a?) return _replayed(a);
+    final r = _now(_requests[i]);
+    if (!r.waits) {
+      throw _refused(
+        DkCode.dko08,
+        '{"reason": "request_decided", "state": "${r.state.wire}"}',
+      );
+    }
+    if (!accept) {
+      _requests[i] = _with(
+        r,
+        JoinRequestState.declined,
+        decidedAt: now(),
+        reason: reason,
+      );
+      return _answers[requestId] = JoinRequestAnswer(
+        joinRequestId: r.id,
+        state: JoinRequestState.declined,
+      );
+    }
+    // the business's default refuses the acceptance of a full class: the request keeps waiting
+    if ((book.sessionOf(r.sessionId!)?.placesLeft ?? 0) == 0) {
+      throw _refused(DkCode.dko08, '{"reason": "request_full"}');
+    }
+    final booked = await book.book(
+      workspaceId,
+      requestId: 'join-${r.id}',
+      sessionId: r.sessionId!,
+      memberId: r.memberId,
+    );
+    _requests[i] = _with(
+      r,
+      JoinRequestState.accepted,
+      decidedAt: now(),
+      outcome: JoinRequestOutcome.booked,
+    );
+    return _answers[requestId] = JoinRequestAnswer(
+      joinRequestId: r.id,
+      state: JoinRequestState.accepted,
+      outcome: booked.state == SessionBookingState.waiting
+          ? JoinRequestOutcome.waiting
+          : JoinRequestOutcome.booked,
+      waitingPosition: booked.waitingPosition,
+    );
+  }
+
+  @override
+  Future<JoinRequestAnswer> withdraw(
+    String workspaceId, {
+    required String requestId,
+    required String joinRequestId,
+  }) async {
+    if (_answers[requestId] case final a?) return _replayed(a);
+    final i = _requests.indexOfId(joinRequestId);
+    if (i < 0 || _requests[i].memberId != me()) throw _refused(DkCode.dko09, '{"reason": "unknown"}');
+    final r = _now(_requests[i]);
+    if (!r.waits) {
+      throw _refused(
+        DkCode.dko09,
+        '{"reason": "request_decided", "state": "${r.state.wire}"}',
+      );
+    }
+    _requests[i] = _with(r, JoinRequestState.withdrawn, decidedAt: now());
+    return _answers[requestId] = JoinRequestAnswer(
+      joinRequestId: r.id,
+      state: JoinRequestState.withdrawn,
+    );
+  }
+
+  @override
+  Future<SessionJoinChoice> joinModeOf(
+    String workspaceId,
+    String sessionId,
+  ) async => SessionJoinChoice(
+    own: book.sessionOf(sessionId)?.join ?? _modesOf[book]?[sessionId],
+  );
+
+  @override
+  Future<SessionJoinMode> setJoinMode(
+    String workspaceId,
+    String sessionId,
+    SessionJoinMode? mode,
+  ) async {
+    final s = book.sessionOf(sessionId);
+    if (s == null) {
+      (_modesOf[book] ??= {})[sessionId] = mode;
+      return mode ?? SessionJoinMode.direct;
+    }
+    book.put(
+      BookableSession(
+        id: s.id,
+        serviceName: s.serviceName,
+        startsAt: s.startsAt,
+        endsAt: s.endsAt,
+        capacity: s.capacity,
+        taken: s.taken,
+        waiting: s.waiting,
+        priced: s.priced,
+        courseSeriesId: s.courseSeriesId,
+        roomName: s.roomName,
+        practitionerId: s.practitionerId,
+        serviceId: s.serviceId,
+        level: s.level,
+        appointment: s.appointment,
+        join: mode,
+      ),
+    );
+    // the Demo's services and business set no way of their own: a session without one is booked
+    return mode ?? SessionJoinMode.direct;
+  }
+
+  static JoinRequestAnswer _replayed(JoinRequestAnswer a) => JoinRequestAnswer(
+    joinRequestId: a.joinRequestId,
+    state: a.state,
+    outcome: a.outcome,
+    waitingPosition: a.waitingPosition,
+    lapsesAt: a.lapsesAt,
+    replayed: true,
+  );
+
+  static PostgrestException _refused(String code, String details) =>
+      PostgrestException(message: 'refused', code: code, details: details);
+}
