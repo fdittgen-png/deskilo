@@ -158,7 +158,7 @@ revoke execute on function public.session_room_notice_entry(public.session_notic
 
 -- Why the notice [p_n] is not sent, or null: said once more just before it goes. A notice about a room is judged by its own
 -- judge, once its recipient is known to be there; every other kind is judged as before.
--- restates 1257
+-- restates 1254
 create or replace function public.session_notice_drop_reason(p_n public.session_notices)
 returns text language plpgsql stable security definer set search_path = public as $fn$
 declare

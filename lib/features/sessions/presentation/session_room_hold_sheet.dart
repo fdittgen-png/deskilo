@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -17,10 +18,12 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../application/session_room_reservation_commands.dart';
+import '../domain/session_room_hire.dart' show RoomHireRecord;
 import '../domain/session_room_reservations.dart';
 import '../providers/session_room_hire_providers.dart' show roomHireRecordProvider, sessionRoomHirePortProvider;
 import '../providers/session_room_reservation_providers.dart';
@@ -77,7 +80,11 @@ abstract final class RoomHoldSheet {
     switch (outcome) {
       case RoomCommandDone(:final answer) || RoomCommandEarlierMade(:final answer):
         final said = answer.lateCharge
-            ? await _chargedWords(context, ref, workspaceId, details.reservationId)
+            ? await _chargedWords(
+                l10n,
+                businessClockFormatOf(context),
+                ref.read(sessionRoomHirePortProvider).record(workspaceId, details.reservationId),
+              )
             : answer.sessionsLeft > 0
             ? l10n.sessionRoomCancelledLeft(answer.sessionsLeft)
             : l10n.sessionRoomCancelled;
@@ -92,13 +99,8 @@ abstract final class RoomHoldSheet {
 
 /// That cancelling late is charged, with the amount the server kept. The cancelling is done whatever this read answers, so
 /// one that fails leaves the amount out rather than say that something went wrong.
-Future<String> _chargedWords(BuildContext context, WidgetRef ref, String workspaceId, String reservationId) async {
-  final l10n = context.l10n;
-  final format = businessClockFormatOf(context);
-  final charge = await ref
-      .read(sessionRoomHirePortProvider)
-      .record(workspaceId, reservationId)
-      .then((record) => record.charge, onError: (Object _) => null);
+Future<String> _chargedWords(AppLocalizations l10n, AppFormat format, Future<RoomHireRecord> read) async {
+  final charge = await read.then((record) => record.charge, onError: (Object _) => null);
   return charge == null
       ? l10n.sessionRoomCancelledLate
       : l10n.sessionRoomCancelledLateAmount(format.money(charge.amountMinor, currency: charge.currency));
