@@ -183,6 +183,8 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.sessionPassEnding: _notice,
   EventType.sessionRequestAccepted: _notice,
   EventType.sessionRequestDeclined: _notice,
+  EventType.sessionRoomReserved: _notice,
+  EventType.sessionRoomMoved: _notice,
   EventType.sessionJoinRequest: _notice,
   EventType.sessionLateCheckIn: _decision,
   EventType.sessionSubstitute: _decision,

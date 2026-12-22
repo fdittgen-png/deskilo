@@ -18,10 +18,12 @@ import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
 import 'demo_withdrawals.dart';
 
-/// The money ports of the space [money] answers for, the goods ones over [stocks]' ledger.
+/// The money ports of the space [money] answers for, the goods ones over [stocks]' ledger and the rooms it hires out at
+/// its [roomRates].
 List<Override> demoMoneyPortOverrides(
   DemoMoney Function(Ref ref) money,
   DemoStocks stocks,
+  DemoRoomRates roomRates,
 ) => [
   memberAccountQueriesProvider.overrideWith((ref) => money(ref).accountQueries),
   memberAccountCommandsProvider.overrideWith(
@@ -63,6 +65,7 @@ List<Override> demoMoneyPortOverrides(
     (ref) => ref.read(currentWorkspaceProvider).value?.timezone,
     // #3637 -- a kept deposit is treated as the business's settings say, a choice on the services page applying at once
     (ref, ws) async => '${(await ref.read(settingsSourceProvider).load(ws)).effective[demoKeptDepositKey] ?? ''}',
+    roomRates,
   ),
   // #3637 -- the deposits paid after their hold ended
   lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),

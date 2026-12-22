@@ -5251,6 +5251,30 @@ Un intervenant garde une salle pour un moment, et personne d'autre n'y reçoit d
 
 **Voir aussi:** [Liste d'appel](#liste-dappel) · [Emploi du temps](#emploi-du-temps)
 
+<!-- anchor: user.sessions.room-hire -->
+### Louer une salle pour ses propres clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un intervenant qui réserve une salle pour ses propres clients en paie le prix. Il le lit avant de confirmer et le retrouve ensuite dans la réservation.
+
+**Étapes**
+
+1. Dans la liste des salles, touchez **Prix de location** sur une salle et fixez ce que coûte une heure, une demi-journée ou une journée, pour tous les intervenants ou pour l'un d'eux.
+2. Ouvrez un intervenant et touchez **Choisir le client** : ses salles sont facturées à ce client. Sans lui, il ne peut pas réserver une salle pour ses propres clients.
+3. Quand un intervenant réserve une salle pour **Les clients de l’intervenant lui-même**, le formulaire montre le prix, son calcul et jusqu'à quand l'annulation est gratuite. Rien n'est envoyé avant que le prix soit lu.
+4. Touchez la réservation pour lire son prix, ce qui est facturé et la facture. **Annuler la réservation** dit d'abord ce que coûte l'annulation.
+5. Un intervenant qui ne voit pas la liste d'appel ouvre **Mes salles** dans le menu ou dans le calendrier de **Moi**.
+
+**Bon à savoir**
+
+- Le prix est lu par l'intervenant et par qui peut voir les finances. Qui gère seulement les services lit qu'un prix s'applique.
+- Le prix est gardé à la réservation : changer les prix ensuite n'y change rien. S'il change pendant que le formulaire est ouvert, vous regardez d'abord le nouveau.
+- Annuler trop tard coûte la part fixée par l'entreprise. Cela ne coûte rien quand l'entreprise annule, ou quand elle a elle-même réservé ou déplacé la salle.
+- Quand l'entreprise réserve une salle pour un intervenant ou déplace sa réservation, il en est averti. L'avis nomme la salle et l'heure, pas le prix, et ouvre la réservation.
+
+**Voir aussi:** [Réserver une salle](#réserver-une-salle)
+
 <!-- anchor: user.sessions.requests.decide -->
 ### Demandes de participation
 

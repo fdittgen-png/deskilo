@@ -9,7 +9,7 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
-import 'package:deskilo/app/space_rental/space_rental_screen.dart';
+import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';

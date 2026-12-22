@@ -133,6 +133,8 @@ const Set<String> validationRuleKeys = {
   'session_pass_ending',
   'session_request_accepted',
   'session_request_declined',
+  'session_room_reserved',
+  'session_room_moved',
   'session_join_request',
   'sole_decision',
 };

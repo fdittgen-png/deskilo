@@ -41,6 +41,11 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.sessionBookedLate || EventType.sessionCancelledLate || EventType.sessionBelowMinimum, _)
           when noticeSessionIdOf(event) != null =>
         Routes.sessionRosterOf(Uri.encodeComponent(noticeSessionIdOf(event)!)),
+      // What a practitioner is told of a room opens that reservation among their own rooms.
+      (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => switch (noticedRoomOf(event)) {
+        (:final reservationId?, :final startsAt, endsAt: _) => Routes.sessionMyRoomsOn(reservationId, startsAt),
+        _ => Routes.sessionMyRooms,
+      },
       // A pass that ends soon opens what the person holds, where it is renewed.
       (EventType.sessionPassEnding, _) => Routes.sessionHoldings,
       _ => null,

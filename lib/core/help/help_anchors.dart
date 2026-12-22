@@ -308,6 +308,8 @@ abstract final class HelpAnchor {
   static const sessionRoster = 'user.sessions.roster'; // #3635
   /// Reserving a room, on the day page and in the planner.
   static const sessionRoomReserve = 'user.sessions.reserve-room';
+  /// What a room hired for a practitioner's own clients costs, and who is invoiced.
+  static const sessionRoomHire = 'user.sessions.room-hire';
   /// A class joined on request: asking to join it, and the staff's accepting or declining.
   static const sessionRequests = 'user.sessions.requests';
   static const sessionRequestsDecide = 'user.sessions.requests.decide';

@@ -15770,9 +15770,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventSessionRoomLine(String room, String when) {
+    return '$room, $when';
+  }
+
+  @override
+  String get eventSessionRoomMoved => 'Your room reservation was moved';
+
+  @override
   String eventSessionRoomReservationLine(String actor, String room) {
     return '$actor asks to reserve $room';
   }
+
+  @override
+  String get eventSessionRoomReserved => 'A room was reserved for you';
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -43330,6 +43341,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionJoinModeSession => 'Way to join this class';
 
   @override
+  String get sessionMyRoomsGone =>
+      'This reservation is no longer there: it was cancelled or moved to another week.';
+
+  @override
+  String get sessionMyRoomsNone => 'You have no room this week.';
+
+  @override
+  String get sessionMyRoomsTitle => 'My rooms';
+
+  @override
+  String get sessionMyRoomsWeekAfter => 'Week after';
+
+  @override
+  String get sessionMyRoomsWeekBefore => 'Week before';
+
+  @override
   String get sessionNameRequired => 'Give it a name.';
 
   @override
@@ -43905,6 +43932,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomCancelCosts(String amount) {
+    return 'It is too late to cancel free. Cancelling now costs $amount.';
+  }
+
+  @override
+  String get sessionRoomCancelForThem =>
+      'The practitioner pays nothing when the business cancels.';
+
+  @override
+  String get sessionRoomCancelFree => 'Cancelling now costs nothing.';
+
+  @override
+  String get sessionRoomCancelFreeBusiness =>
+      'Cancelling costs nothing, because the business set this time.';
+
+  @override
   String get sessionRoomCancelKeep => 'Keep it';
 
   @override
@@ -43917,6 +43960,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionRoomCancelled =>
       'The reservation is cancelled. The room is free again.';
+
+  @override
+  String get sessionRoomCancelledLate =>
+      'The reservation is cancelled. A share of its price is charged for cancelling late.';
+
+  @override
+  String sessionRoomCancelledLateAmount(String amount) {
+    return 'The reservation is cancelled. $amount is charged for cancelling late.';
+  }
 
   @override
   String sessionRoomCancelledLeft(int count) {
@@ -43995,6 +44047,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomEdit => 'Edit the room';
 
   @override
+  String get sessionRoomHireChanged =>
+      'The price has changed since you read it. Look at the new one, then confirm again.';
+
+  @override
+  String sessionRoomHireCharged(String amount) {
+    return 'Charged: $amount';
+  }
+
+  @override
+  String sessionRoomHireChargedLate(String amount) {
+    return 'Charged for cancelling late: $amount';
+  }
+
+  @override
+  String get sessionRoomHireCustomerChoose => 'Choose the customer';
+
+  @override
+  String get sessionRoomHireCustomerGone =>
+      'The customer chosen is no longer on the list. Choose another.';
+
+  @override
+  String get sessionRoomHireCustomerNobody => 'Nobody';
+
+  @override
+  String get sessionRoomHireCustomerNone =>
+      'No customer yet: this practitioner cannot reserve a room for their own clients.';
+
+  @override
+  String get sessionRoomHireCustomerTitle => 'Room hire is invoiced to';
+
+  @override
+  String get sessionRoomHireCustomerWhy =>
+      'The rooms this practitioner hires for their own clients go on the invoices of this customer.';
+
+  @override
+  String sessionRoomHireEarlier(String amount) {
+    return 'Before it was moved: $amount';
+  }
+
+  @override
+  String sessionRoomHireFreeUntil(String when, String percent) {
+    return 'Cancelling is free until $when. After that it costs $percent of the price.';
+  }
+
+  @override
+  String get sessionRoomHireFreeUntilStart =>
+      'Cancelling is free until the reservation starts.';
+
+  @override
+  String get sessionRoomHireHidden =>
+      'A price applies. The practitioner and whoever may see the finances read it.';
+
+  @override
+  String sessionRoomHireHow(String units, String price, String unit) {
+    return '$units × $price ($unit)';
+  }
+
+  @override
+  String get sessionRoomHireHowWhole => 'One price for the whole time';
+
+  @override
+  String sessionRoomHireInvoice(String number) {
+    return 'On invoice $number';
+  }
+
+  @override
+  String get sessionRoomHireInvoiceHeld =>
+      'The invoice waits: something is missing that the business has to complete.';
+
+  @override
+  String sessionRoomHireLateNow(String percent) {
+    return 'It is too late to cancel free: cancelling costs $percent of the price.';
+  }
+
+  @override
+  String get sessionRoomHireNotInvoiced => 'Not invoiced yet';
+
+  @override
+  String get sessionRoomHireNothing => 'This reservation costs nothing.';
+
+  @override
+  String sessionRoomHirePrice(String amount) {
+    return 'Price: $amount';
+  }
+
+  @override
+  String get sessionRoomHireRates => 'Hire prices';
+
+  @override
+  String get sessionRoomHireUnread =>
+      'The price is not known yet, so nothing was sent.';
+
+  @override
   String get sessionRoomHoldTaken => 'Taken';
 
   @override
@@ -44014,6 +44159,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Matched with the kind a service asks for; leave empty for any.';
 
   @override
+  String get sessionRoomMadeByBusiness => 'Reserved by the business';
+
+  @override
+  String sessionRoomMadeByFor(String name) {
+    return 'Reserved by the business: $name';
+  }
+
+  @override
   String get sessionRoomMoveAction => 'Move the reservation';
 
   @override
@@ -44026,6 +44179,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sessionRoomMoved(String when) {
     return 'The reservation is moved: $when.';
+  }
+
+  @override
+  String get sessionRoomMovedByBusiness => 'Moved by the business';
+
+  @override
+  String sessionRoomMovedByFor(String name) {
+    return 'Moved by the business: $name';
   }
 
   @override

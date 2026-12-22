@@ -65,6 +65,9 @@ const BODIES: Record<Locale, Record<string, string>> = {
     // The decision on a request to join a class: never which class, nor why.
     session_request_accepted: "Your request to join a class was accepted.",
     session_request_declined: "Your request to join a class was not accepted.",
+    // A room the business reserved or moved for a practitioner: never which room, when, nor its price.
+    session_room_reserved: "A room was reserved for you.",
+    session_room_moved: "Your room reservation was moved.",
     update: "You have an update.",
   },
   fr: {
@@ -85,6 +88,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_pass_ending: "Votre carte arrive bientôt à échéance.",
     session_request_accepted: "Votre demande de participation à un cours est acceptée.",
     session_request_declined: "Votre demande de participation à un cours n'a pas été acceptée.",
+    session_room_reserved: "Une salle a été réservée pour vous.",
+    session_room_moved: "Votre réservation de salle a été déplacée.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -105,6 +110,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_pass_ending: "Ihre Karte läuft bald ab.",
     session_request_accepted: "Ihre Anfrage zur Teilnahme an einem Kurs wurde angenommen.",
     session_request_declined: "Ihre Anfrage zur Teilnahme an einem Kurs wurde nicht angenommen.",
+    session_room_reserved: "Ein Raum wurde für Sie reserviert.",
+    session_room_moved: "Ihre Raumreservierung wurde verschoben.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -125,6 +132,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_pass_ending: "Su bono caduca pronto.",
     session_request_accepted: "Su solicitud para unirse a una clase fue aceptada.",
     session_request_declined: "Su solicitud para unirse a una clase no fue aceptada.",
+    session_room_reserved: "Se ha reservado una sala para usted.",
+    session_room_moved: "Su reserva de sala se ha cambiado.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -145,6 +154,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_pass_ending: "Il suo carnet sta per scadere.",
     session_request_accepted: "La sua richiesta di partecipare a un corso è stata accettata.",
     session_request_declined: "La sua richiesta di partecipare a un corso non è stata accettata.",
+    session_room_reserved: "Una sala è stata riservata per lei.",
+    session_room_moved: "La sua prenotazione della sala è stata spostata.",
     update: "Ha una novità.",
   },
 };
@@ -169,6 +180,8 @@ export const SESSION_KINDS = new Set([
   "session_pass_ending",
   "session_request_accepted",
   "session_request_declined",
+  "session_room_reserved",
+  "session_room_moved",
 ]);
 
 /** What a session delivery's push reached, as the database reconciles it:
