@@ -120,25 +120,48 @@ export async function becomeStudio(person, t) {
   });
 }
 
-/** The legal identity and the VAT rates of a French business: without them it issues no invoice with VAT. */
+// The identity every French business here states. 44 is the check of this number: (12 + 3 × (n mod 97)) mod 97.
+const IDENTITY = { vatId: 'FR44732829320', street: '12 rue des Ateliers', postalCode: '67000', city: 'Strasbourg' };
+
+/** Answers that the business charges VAT and fills in its number and its address, on the page or the sheet that asks. */
+async function fillIdentity(app, t) {
+  await app.tap(t('vatAnswerCharges'));
+  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId); // the sheet asks for it only after that answer
+  await app.fill(t('siteStreet'), IDENTITY.street);
+  await app.fill(t('legalIdentityPostalCode'), IDENTITY.postalCode);
+  await app.fill(t('legalIdentityCity'), IDENTITY.city);
+}
+
+/**
+ * States that a French business charges VAT, with its number and its address, before it invoices anything. The app
+ * gives it the usual VAT rates along with that: standard 20 % comes first and so is the rate of a line that names none.
+ */
 export async function registerForVat(person, t) {
   const money = [t('uxNavFinance'), t('navLevelSetup')];
   await person.step('states its legal identity', async (app) => {
     await open(app, money, t('legalIdentityTitle'));
-    await app.choose(t('legalIdentityRegime'), t('legalIdentityRegimeVatRegistered'));
-    await app.fill(t('legalIdentityVatId'), 'FR44732829320'); // 44 is the check of this number: (12 + 3 × (n mod 97)) mod 97
-    await app.fill(t('siteStreet'), '12 rue des Ateliers');
-    await app.fill(t('legalIdentityPostalCode'), '67000');
-    await app.fill(t('legalIdentityCity'), 'Strasbourg');
+    await fillIdentity(app, t);
     await app.tap(t('commonSave'));
     await app.see(t('legalIdentitySaved'));
   });
-  // Standard 20 % comes first and so is the rate of a line that names none.
-  await person.step('takes the usual VAT rates', async (app) => {
+  await person.step('finds the usual VAT rates in place', async (app) => {
     await open(app, money, t('vatTitle'));
-    await app.tap(t('vatSeed'));
-    await app.tap(t('commonSave'));
-    await app.see(t('vatSaved'));
+    await app.see(t('vatRateRowName', { name: 'Standard 20 %' }));
+  });
+}
+
+/**
+ * Enters the same facts in the sheet that a refused invoice offers. The invoice or quote that lacks them stays open
+ * behind it: "Enter it now" is on the page when this is called, and the caller goes on with the document.
+ */
+export async function registerWhileInvoicing(person, t) {
+  await person.step('enters what the invoice must state', async (app) => {
+    await app.tap(t('sellerFactsEnter'));
+    await app.see(t('sellerFactsTitle'));
+    await fillIdentity(app, t);
+    await app.tap(t('commonSave'), { nth: -1 });
+    await app.idle();
+    if ((await app.words()).some((line) => line.includes(t('sellerFactsIntro')))) throw new Error('the sheet is still open');
   });
 }
 
@@ -154,9 +177,11 @@ export async function addCustomer(person, t, { name, street, postalCode, city, v
     await app.fill(t('billingCustomerStreet'), street);
     await app.fill(t('personalInfoPostalCode'), postalCode);
     await app.fill(t('billingCustomerCity'), city);
-    // a click does not leave the cursor in this field, the key does; the list of countries opens then
+    // The country is that of the business. What stands in a field can be read only while the cursor is in it, and a
+    // click there would open the list.
     await app.press('Tab');
-    await app.tap('France');
+    const country = await app.held();
+    if (!country.startsWith(t('countryNameFR'))) throw new Error('the country is "' + country + '", not that of the business');
     if (vatId) await app.fill(t('billingCustomerVatId'), vatId);
     await app.tap(t('commonSave'));
     await app.see(name);
