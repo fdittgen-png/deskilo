@@ -57,7 +57,7 @@ Future<bool> showRoomReserveSheet(
       submitKey: const ValueKey('room-reserve-submit'),
       onDispose: note.dispose,
       validate: () => _problems(ref, l10n, workspaceId, draft, calendar),
-      onSubmit: () => _send(ref, l10n, format, workspaceId, draft, calendar, note.text),
+      onSubmit: () => _send(ref, l10n, format, workspaceId, draft..note = note.text, calendar),
       builder: (context, refresh) => [
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +131,6 @@ Future<String?> _send(
   String workspaceId,
   RoomReserveDraft draft,
   WorkspaceCalendar calendar,
-  String note,
 ) async {
   final (:from, :to) = draft.span(calendar)!;
   final commands = ref.read(sessionRoomReservationCommandsProvider);
@@ -145,7 +144,7 @@ Future<String?> _send(
         startsAt: from,
         endsAt: to,
         practitionerId: draft.purpose == RoomPurpose.notBookable ? null : draft.practitionerId,
-        note: note,
+        note: draft.note,
       ),
     ),
   };

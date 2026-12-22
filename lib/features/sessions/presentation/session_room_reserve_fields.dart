@@ -94,6 +94,9 @@ class RoomReserveDraft {
   int startMinute, endMinute;
   String? roomId;
 
+  /// What the reservation says beside it; read from its field when it is sent.
+  String note = '';
+
   /// Whether the reservation is for a practitioner, so somebody has to be one.
   bool get asksPractitioner => movingId == null && purpose != RoomPurpose.notBookable;
 

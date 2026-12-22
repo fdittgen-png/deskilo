@@ -92,6 +92,21 @@ class DeskPlannerGrid extends StatelessWidget {
   /// The rooms held for a practitioner or blocked, drawn under the classes; null where they are not shown.
   final PlannerHolds? held;
 
+  /// The blocks of the rooms held on [day], drawn along [axis] in columns [column] wide.
+  List<Widget> _heldOn(DateTime day, DayAxis axis, double column, double height) => switch (held) {
+    final h? => plannerHoldBlocks(h, (
+      day: day,
+      axis: axis,
+      columns: columns,
+      source: source,
+      column: column,
+      height: height,
+      pixelsPerMinute: _Metrics.pixelsPerMinute,
+      dayOf: dayOf,
+    )).toList(),
+    null => const [],
+  };
+
   @override
   Widget build(BuildContext context) {
     final height = axes.fold(0, (h, a) => a.minutes > h ? a.minutes : h) * _Metrics.pixelsPerMinute;
@@ -131,19 +146,7 @@ class DeskPlannerGrid extends StatelessWidget {
                               column: column,
                               height: height,
                               otherName: otherName,
-                              held: switch (held) {
-                                final h? => plannerHoldBlocks(h, (
-                                  day: day,
-                                  axis: axes[i],
-                                  columns: columns,
-                                  source: source,
-                                  column: column,
-                                  height: height,
-                                  pixelsPerMinute: _Metrics.pixelsPerMinute,
-                                  dayOf: dayOf,
-                                )).toList(),
-                                null => const [],
-                              },
+                              held: _heldOn(day, axes[i], column, height),
                             ),
                         ],
                       ),
