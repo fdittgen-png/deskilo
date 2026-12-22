@@ -59,7 +59,10 @@ class ReportStrings {
     this.cancelledLine = _cancelledLine,
     this.creditedLine = _creditedLine,
     this.daysOpen = _daysOpen,
+    this.unitQuantity = _noUnitWords,
+    this.onDate = _onDate,
     this.countryName = _countryCode,
+    this.paymentMethodLine = _paymentMethodLine,
     this.termsDue = _termsDue,
     this.termsDiscount = _termsDiscount,
     this.termsLatePenalty = _termsLatePenalty,
@@ -161,10 +164,22 @@ class ReportStrings {
   final String Function(int days) daysOpen;
   static String _daysOpen(int days) =>
       days == 1 ? 'Open for 1 day' : 'Open for $days days';
+  /// A quantity with its unit in the document's language and number
+  /// ("2 days") by the unit's code; null for a unit the business named itself.
+  final String? Function(String unitCode, num count) unitQuantity;
+  static String? _noUnitWords(String unitCode, num count) => null;
+  /// The day a sale was supplied on, in words: "on 22 Dec 2026".
+  final String Function(String date) onDate;
+  static String _onDate(String date) => 'on $date';
   /// #3649 -- a country's name in the document's language, for the last line
   /// of an address abroad; without the app's names, the code itself.
   final String Function(String code) countryName;
   static String _countryCode(String code) => code;
+
+  /// The sentence that says how a document will be paid, from the server's word for the method; without the app's names,
+  /// the word itself. '' for a word the app does not know.
+  final String Function(String method) paymentMethodLine;
+  static String _paymentMethodLine(String method) => 'Payment method: $method';
   static String _participation(String pct) => 'Participation $pct';
   static String _subscription(String pct) => 'Subscription $pct';
   static String _participationMonth(String month, String pct) => '$month $pct';

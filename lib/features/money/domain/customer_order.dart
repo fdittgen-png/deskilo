@@ -33,6 +33,8 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
+export 'delivery_destination.dart' show lineDestinations;
+export 'document_handover.dart';
 // the goods lines an order delivers
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
@@ -72,6 +74,7 @@ class OrderRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const CustomerOrderHeader(),
+    this.taxPlaceWarning = false,
     this.currency,
     this.lineOrigins = const {},
     this.lineDates = const {},
@@ -104,6 +107,7 @@ class OrderRevision {
       frozen: frozen,
       paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
       header: CustomerOrderHeader.fromJson(r.raw('header')),
+      taxPlaceWarning: r.isTrue('tax_place_warning'),
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
       lineOrigins: lineOriginsOf(r),
@@ -144,6 +148,9 @@ class OrderRevision {
 
   /// The revision's header fields; a confirmed revision's are frozen with it.
   final CustomerOrderHeader header;
+
+  /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
+  final bool taxPlaceWarning;
 
   /// The currency every price of the revision is in, as the server states it (a server before that: its totals'
   /// currency); null: none is said, and the reader takes the business's.
@@ -357,6 +364,9 @@ enum OrderRefusalKind {
   /// DKQ14: the discount on the order is above the most the business allows, which [OrderRefusal.missing] names
   /// ([orderDiscountMostRefused]).
   discountTooHigh,
+
+  /// DKQ15: the goods are delivered and the order has no address for them.
+  addressMissing,
 
   /// DKQ10: orders are switched off in this business.
   featureOff,

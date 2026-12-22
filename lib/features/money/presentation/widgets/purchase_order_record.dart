@@ -28,6 +28,7 @@ import '../../application/purchase_order_commands.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
+import '../../domain/seller_address.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../purchase_order_print.dart';
@@ -81,7 +82,7 @@ StatusChip purchaseOrderStateChip(
 );
 
 /// The space's name and address, printed at the top of an order.
-typedef OrderLetterhead = ({String name, String address});
+typedef OrderLetterhead = ({String name, Map<String, Object?> data});
 
 /// The order [orderId] as a record: read from the space's orders, with the
 /// writes the person holds. [onClose] is set when it stands beside the
@@ -122,7 +123,7 @@ class PurchaseOrderRecord extends ConsumerWidget {
               order: o,
               workspaceId: w.id,
               canWrite: canWrite,
-              letterhead: (name: w.name, address: w.address),
+              letterhead: (name: w.name, data: sellerLetterhead(w)),
             ),
           ],
         ),

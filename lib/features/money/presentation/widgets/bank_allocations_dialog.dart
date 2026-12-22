@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Where the money of a movement in went, shown before anything is undone:
-// each invoice it paid, as a link, and what is still credit. The undo is a
-// button of its own and asks its reason in the dialog it always had.
+// each invoice it paid, as a link, and what is still credit. A movement that
+// paid one invoice whole is undone by a button of its own; one that paid
+// several is undone invoice by invoice. Either asks its reason next.
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -12,9 +13,12 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 
-/// What the person does next: opens the invoice [invoiceId], or undoes the
-/// match when it is null.
-typedef BankAllocationsNext = ({String? invoiceId});
+/// What the person does next: opens an invoice, undoes the match of the whole
+/// movement or what it paid on one invoice, or matches what is still free.
+enum BankAllocationsStep { openInvoice, undoLine, undoPart, matchRest }
+
+/// The [step] chosen, and the [invoiceId] it is about (null for the movement).
+typedef BankAllocationsNext = ({BankAllocationsStep step, String? invoiceId});
 
 /// Shows where the money of [line] went; [canUndo] offers the undo. Null when
 /// the person only looked.
@@ -35,12 +39,30 @@ class _BankAllocationsDialog extends StatelessWidget {
   /// A match that awaits its approval is rejected there, not undone here.
   final bool canUndo;
 
+  /// Part of the money is free, so the movement may still pay another invoice.
+  bool get _hasRest => line.status == BankLineStatus.recorded && line.declaredPayment == null;
+
+  /// The undo is asked part by part: the movement paid several invoices, or one of them and has a rest.
+  /// A line attached to a declared payment is detached whole.
+  bool get _undoesParts => canUndo && line.declaredPayment == null && (line.allocations.length > 1 || _hasRest);
+
+  /// Whether part [i] carries the undo of its invoice. An invoice paid twice, by the payment and by its credit, is
+  /// undone whole, so only its last part does; a part awaiting approval is rejected there.
+  bool _undoesAt(int i) {
+    final part = line.allocations[i];
+    return _undoesParts &&
+        !part.pending &&
+        line.allocations.lastIndexWhere((a) => a.invoiceId == part.invoiceId) == i;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(line.currency);
     final date = appFormatOf(context).dates(DateShape.date);
     final credit = line.creditLeftCents ?? 0;
+    void next(BankAllocationsStep step, [String? invoiceId]) =>
+        Navigator.of(context).pop<BankAllocationsNext>((step: step, invoiceId: invoiceId));
     // The day of the part, what the invoice still owes, and whether the part stands yet.
     String about(BankAllocation a) => [
       if (a.day case final day?) date.format(day),
@@ -64,8 +86,20 @@ class _BankAllocationsDialog extends StatelessWidget {
                 leading: const Icon(Icons.receipt_long_outlined),
                 title: Text('${a.number} · ${money.formatMinor(a.amountCents)}'),
                 subtitle: Text(about(a)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).pop<BankAllocationsNext>((invoiceId: a.invoiceId)),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_undoesAt(i))
+                      IconButton(
+                        key: ValueKey('bank-allocation-undo-${a.invoiceId}'),
+                        tooltip: l10n.bankUndoPartTooltip(a.number),
+                        icon: const Icon(Icons.undo),
+                        onPressed: () => next(BankAllocationsStep.undoPart, a.invoiceId),
+                      ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+                onTap: () => next(BankAllocationsStep.openInvoice, a.invoiceId),
               ),
             const FormGap.small(),
             Text(
@@ -81,10 +115,16 @@ class _BankAllocationsDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        if (canUndo)
+        if (_hasRest)
+          TextButton(
+            key: const ValueKey('bank-allocations-match'),
+            onPressed: () => next(BankAllocationsStep.matchRest),
+            child: Text(l10n.bankRecordedMatch),
+          ),
+        if (canUndo && !_undoesParts)
           TextButton(
             key: const ValueKey('bank-allocations-undo'),
-            onPressed: () => Navigator.of(context).pop<BankAllocationsNext>((invoiceId: null)),
+            onPressed: () => next(BankAllocationsStep.undoLine),
             // A line attached to a declared payment is detached: the payment keeps its invoices.
             child: Text(line.declaredPayment == null ? l10n.bankUnmatchConfirm : l10n.bankDetachConfirm),
           ),

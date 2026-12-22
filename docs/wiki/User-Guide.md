@@ -3165,6 +3165,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Good to know**
 
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
+- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Match to an invoice** gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3503,7 +3504,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
-**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown, and the method is not carried to the invoice.
+**How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
 **Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
 
@@ -3520,6 +3521,10 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **Invoiced.** A confirmed order offers **Invoice this order**. Set the service and due dates and choose **Check the invoice**: the invoice is worked out by your own tax settings and set against the total the order froze; when it differs (the date, the customer's details or the tax facts changed), you confirm that you reviewed it. **Issue the invoice** issues it once: asking again, or a second person asking, gives the same invoice, and an answer that did not come back is looked up in the order before anything else is offered. The invoice carries the customer's reference and the **Payment terms** the order names, then the order is invoiced and opens its invoice; it can no longer be amended or cancelled. An order with an open amendment is invoiced once the amendment is confirmed or discarded. When the order came from a quote, the quote is invoiced with it, by the same invoice.
 
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
+
+**How the goods change hands, and where they go.** With goods deliveries on, a quote and an order say how the goods change hands: as they stand, at the counter, collected by the customer, or delivered to an address. A new one takes what **How goods of new quotes and orders change hands** says in the settings; a retail order is handed over at the counter. For a delivery you choose one of the customer's addresses: its own, or one saved in its record. The document keeps that address as it was when you chose it, also when the customer's record changes later. An order for goods to deliver is confirmed only with an address; the confirmation prints both, and an order made from a quote takes both over. When the goods go to another country than the customer's, the page warns you: the VAT stays the customer's, and so does the address on the invoice.
+
+**A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
 **Delivered in parts, or whole.** Partial delivery is allowed until you say otherwise. Stop it for the whole business under **Deliver orders in parts** in the settings, or choose **Partial delivery** on a customer group, on a customer, on an order or on one of its lines: **Allowed**, **Stopped: delivered whole**, or inherited. The closest word wins: the line before the order, the order before the customer, the customer before its group, the group before the business; an inherited choice names where it comes from, for example "Inherited: stopped (customer group)". When a line is stopped, **Deliver** fills in all that is left of it and locks the quantity, and says why. When only that line is stopped you may leave it for a later delivery; when the order itself is stopped, everything still to deliver leaves together, except the lines that allow parts. The word on an order and its lines is fixed with the confirmation; the word of the customer, its group and the business is read on the day you deliver. Customers and groups are set by whoever manages the billing customers.
 
@@ -5018,6 +5023,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- With **Classes** on the **Calendar**, **Alerts** stands beside the views and counts what awaits your decision, when your space offers alerts. It shows them in place of the sessions; choose a view to go back to the day you were on.
 - In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
 - After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
@@ -8283,25 +8289,25 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 **See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.chart-of-accounts -->
-### The chart of accounts
+### The books
 
 **Audience:** Owner · Billing administrator
 
-You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+You keep the books in DesKilo, or your accountant does, and you want the files of the year with every document in them.
 
 **Steps**
 
-1. Open [Chart of accounts](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
-2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
-3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
-4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
+3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
+4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
 
 **Good to know**
 
-- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
-- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
-- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
-- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+- The accounts apply from the start of the year that holds your first document. If yours start later, the page counts the documents left out and offers **Apply the accounts from** that day. A closed period is never changed.
+- No journal is written while the books hold none of the year's documents: the page says how many are missing.
+- Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before.
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept
@@ -8312,7 +8318,7 @@ Some countries say where a business keeps its books, and you want to know what t
 
 **Steps**
 
-1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity) and go to the **Accounting book** section.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) and choose **Who keeps the books**.
 2. Read **Where the records are kept**, next to the retention periods.
 3. For a Canadian business whose records are kept outside Canada, enter **CRA authorisation to keep records outside Canada** in the workspace settings, under **Records location**.
 

@@ -9,6 +9,7 @@
 // says about one moment.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookProfile;
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/accounting_export_formats.dart';
@@ -18,6 +19,7 @@ import '../domain/accounting_view.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/export_year.dart';
 import 'generic_journal_export.dart';
+import 'journal_completeness.dart';
 
 /// The books of one fiscal year as the accounting export holds them: ONE
 /// server response for the year, cut on the workspace's own calendar, so a
@@ -99,6 +101,18 @@ class AccountingExportSource {
   /// The posting reader, made only when a posted format asks for it.
   final GenericJournalExport Function() _journal;
 
+  /// The journal of [year] on [profiles] without names or parties: what a
+  /// posted format would be written from, or why none can be.
+  Future<GenericJournal> check({
+    required String workspaceId,
+    required int year,
+    required List<Invoice> invoices,
+    required List<BookProfile> profiles,
+  }) async => refusedWhenEmpty(
+    await _journal().read(workspaceId, profiles, year, asOf: _latestDay(invoices)),
+    invoices,
+  );
+
   /// The input of [formatId]'s export of [year] from [invoices] (the list
   /// the person holds) in a workspace of [country]: the one snapshot, then
   /// for a posted format the one postings read. Null when the source was
@@ -140,17 +154,21 @@ class AccountingExportSource {
         year,
         asOf: asOf,
       );
-      return (books: books, posted: years.last, archiveYears: years);
+      final checked = [for (final y in years) refusedWhenEmpty(y, invoices)];
+      return (books: books, posted: checked.last, archiveYears: checked);
     }
     return (
       books: books,
-      posted: await _journal().read(
-        workspaceId,
-        books.bookProfiles,
-        year,
-        named: need.named,
-        withOpening: need.withOpening,
-        asOf: asOf,
+      posted: refusedWhenEmpty(
+        await _journal().read(
+          workspaceId,
+          books.bookProfiles,
+          year,
+          named: need.named,
+          withOpening: need.withOpening,
+          asOf: asOf,
+        ),
+        invoices,
       ),
       archiveYears: const <GenericJournal>[],
     );

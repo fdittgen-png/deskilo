@@ -43,6 +43,7 @@ import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
+import '../features/money/providers/standalone_invoice_providers.dart' show invoiceServiceCatalogueProvider;
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
@@ -63,6 +64,7 @@ import '../features/workspace/presentation/widgets/installation_features_sheet.d
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
+import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'stock_expiry_print.dart';
@@ -265,6 +267,10 @@ final List<Override> featureSheetsFromApp = [
         if (p.active && p.isAddressable) SettingPlace(id: p.id, code: p.code, path: p.addressPath.split(stockAddressJoint).join(' › ')),
     ];
   }),
+  // the services a setting may name (the workspace feature never imports the money feature)
+  settingServicesProvider.overrideWith((ref, workspaceId) async => [
+    for (final s in await ref.watch(invoiceServiceCatalogueProvider).services(workspaceId)) (id: s.id, name: s.name),
+  ]),
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

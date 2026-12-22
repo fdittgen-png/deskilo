@@ -4272,6 +4272,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankUndoConfirm => 'Rückgängig machen';
 
   @override
+  String get bankUndoPartBody =>
+      'Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für eine andere Rechnung desselben Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return '$amount auf $number rückgängig machen?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Zahlung auf $number rückgängig machen';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Grund der Rücknahme';
 
   @override
@@ -7907,7 +7921,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Standort hat noch keine Konten. Beginnen Sie mit dem vorgeschlagenen Kontenplan oder legen Sie eigene an.';
 
   @override
-  String get bookChartPageTitle => 'Kontenplan';
+  String get bookChartPageTitle => 'Buchhaltung';
 
   @override
   String get bookChartRefused =>
@@ -7944,8 +7958,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bookChartSuggestedIntro =>
-      'Diese Konten werden angelegt, jedes mit der Buchungsart, die es ab heute bucht. Sie können jedes danach ändern.';
+  String bookChartSuggestedIntro(String day) {
+    return 'Diese Konten werden angelegt, jedes mit seiner Buchungsart, gültig ab $day. Sie können jedes danach ändern.';
+  }
 
   @override
   String get bookChartSuggestedNone =>
@@ -8544,6 +8559,74 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bookingWalkUpTodayError =>
       'Ein spontaner Check-in muss heute beginnen.';
+
+  @override
+  String booksApplyFrom(String day) {
+    return 'Konten ab $day anwenden';
+  }
+
+  @override
+  String booksExportYear(String year) {
+    return 'Dateien für $year';
+  }
+
+  @override
+  String booksFacts(String issuer, String currency, String day) {
+    return '$issuer · $currency · das Jahr beginnt am $day';
+  }
+
+  @override
+  String get booksFixAccounts => 'Konten vervollständigen';
+
+  @override
+  String get booksFixKeeper => 'Angeben, wer die Bücher führt';
+
+  @override
+  String get booksKeeperAccountant => 'Mein Steuerberater';
+
+  @override
+  String get booksKeeperMe => 'Ich selbst, hier';
+
+  @override
+  String booksLeftOut(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Belege vor dem $day haben keine Konten',
+      one: '1 Beleg vor dem $day hat keine Konten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get booksLinkText =>
+      'Wer die Bücher führt, die Konten und die Dateien';
+
+  @override
+  String get booksNeedAccounts =>
+      'Legen Sie zuerst die Konten an: für dieses Land gibt es keine vollständige Vorschlagsliste.';
+
+  @override
+  String get booksNoSite =>
+      'Die Buchhaltung braucht die Adresse Ihres Betriebs, und keine konnte gelesen werden.';
+
+  @override
+  String get booksQuestion => 'Wer führt Ihre Bücher?';
+
+  @override
+  String get booksStepDone => 'Bereit';
+
+  @override
+  String get booksStepExport => 'Journale und Export';
+
+  @override
+  String get booksStepKeeper => 'Wer die Bücher führt';
+
+  @override
+  String get booksStepNotNeeded => 'Nicht nötig';
+
+  @override
+  String get booksStepOpen => 'Offen';
 
   @override
   String get bootFailedBody =>
@@ -12040,6 +12123,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get defaultPeriodTitle => 'Standard-Buchungszeitraum';
 
   @override
+  String get deliveryCarrierField => 'Transporteur';
+
+  @override
+  String deliveryCarrierLine(String carrier) {
+    return 'Transporteur: $carrier';
+  }
+
+  @override
   String deliveryNoteDeliveredOn(String date) {
     return 'Geliefert am $date';
   }
@@ -12062,6 +12153,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deliveryNoteLeftLabel => 'Noch zu liefern';
+
+  @override
+  String get deliveryTrackingField => 'Sendungsnummer';
+
+  @override
+  String deliveryTrackingLine(String code) {
+    return 'Sendungsnummer: $code';
+  }
+
+  @override
+  String get deliveryTrackingNotSaved =>
+      'Transporteur und Sendungsnummer wurden nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get deliveryTrackingSaved => 'Die Lieferung ist aktualisiert.';
+
+  @override
+  String get deliveryTrackingTitle => 'Transporteur und Sendungsnummer';
 
   @override
   String get demoEntryAction => 'Den Demobereich erkunden';
@@ -18363,6 +18472,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureSessionRequestsTitle => 'Kurse auf Anfrage';
 
   @override
+  String get featureSessionRoomHireDesc =>
+      'Ein Behandler bezahlt einen Raum, den er für die eigene Arbeit reserviert. Sie legen einen Preis je Raum fest oder einen für einen einzelnen Behandler; er sieht ihn vor der Reservierung und erhält eine Rechnung je Reservierung oder je Monat. Sie legen fest, was eine späte Stornierung kostet. Nötig sind Rechnungen ohne Buchung. Aus: Einen Raum zu reservieren kostet nichts.';
+
+  @override
+  String get featureSessionRoomHireTitle => 'Raummiete';
+
+  @override
   String get featureSessionRoomReservationsDesc =>
       'Ein Behandler reserviert einen Raum für eine Zeit: für die Einheiten des Betriebs oder für die eigene Arbeit, wo Sie den Raum dafür öffnen. Der Raum ist dann für alle anderen belegt. Sie legen die Zeiten, den Vorlauf, die kürzeste und längste Dauer und die Freigabe fest, für den Betrieb und je Raum. Aus: Nur Sie entscheiden im Stundenplan, was einen Raum belegt.';
 
@@ -19907,11 +20023,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverNegative => 'Eine gelieferte Menge ist nicht negativ.';
 
   @override
+  String get goodsDeliverNoAddress => 'Ohne Lieferadresse';
+
+  @override
   String get goodsDeliverNothing =>
       'Geben Sie mindestens bei einer Zeile eine Menge ein.';
 
   @override
   String get goodsDeliverQuantity => 'Jetzt gelieferte Menge';
+
+  @override
+  String get goodsDeliverSeveralAddresses =>
+      'Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.';
 
   @override
   String get goodsDeliverSheetTitle => 'Waren liefern';
@@ -19942,6 +20065,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Eine Zeile mit benannten Stücken wird vollständig geliefert.';
+
+  @override
+  String get goodsDeliveryRefusalSeveralAddresses =>
+      'Diese Zeilen gehen an verschiedene Adressen, und eine Lieferung geht an eine Adresse. Liefern Sie die Zeilen jeder Adresse für sich.';
+
+  @override
+  String get goodsDeliveryRefusalTracking =>
+      'Der Name des Transporteurs oder die Sendungsnummer ist zu lang oder enthält einen Zeilenumbruch.';
+
+  @override
+  String get goodsDeliveryRefusalUnknownDelivery =>
+      'Diese Lieferung gibt es nicht mehr. Öffnen Sie die Seite noch einmal.';
 
   @override
   String goodsDeliveryRow(String date, int count) {
@@ -20574,6 +20709,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get handoffVoided => 'Storniert';
+
+  @override
+  String get handoverAddressCustomer => 'Eigene Adresse des Kunden';
+
+  @override
+  String get handoverAddressField => 'Lieferadresse';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Lieferadresse: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'Noch keine Lieferadresse. Ein Auftrag wird nur mit einer bestätigt.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Ohne Auswahl gilt die Standard-Lieferadresse des Kunden, sonst seine eigene Adresse.';
+
+  @override
+  String get handoverField => 'Wie die Ware übergeben wird';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Ware: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'Wie sie stehen, an ihrem Ort';
+
+  @override
+  String get handoverModeCounter => 'Übergabe an der Theke';
+
+  @override
+  String get handoverModeDelivered => 'Lieferung an eine Adresse';
+
+  @override
+  String get handoverModePickup => 'Abholung durch den Kunden';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Ohne Auswahl: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
 
   @override
   String get heldClassesNone => 'In diesem Monat wurde kein Kurs gehalten.';
@@ -24277,6 +24460,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoicePdfOnDate(String date) {
+    return 'am $date';
+  }
+
+  @override
   String get invoicePdfPage => 'Seite';
 
   @override
@@ -25447,7 +25635,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String journalBlocked(String roles) {
-    return 'Ordnen Sie zuerst diese Rollen im Kontenplan zu: $roles';
+    return 'Diese Buchungsarten haben noch kein Konto: $roles.';
+  }
+
+  @override
+  String journalBlockedDocuments(String documents) {
+    return 'Diese Belege konnten nicht gebucht werden: $documents';
   }
 
   @override
@@ -25467,11 +25660,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journalNeedsLocalBook =>
-      'Das Journal stammt aus einer hier geführten Buchhaltung: richten Sie zuerst den Kontenplan des Ausstellers ein.';
+      'Das Journal braucht hier geführte Bücher: Geben Sie zuerst an, wer sie führt.';
 
   @override
   String journalNeedsRates(String documents) {
     return 'Diese Einkäufe sind in einer anderen Währung als der des Space und haben keinen erfassten Wechselkurs; es wurde nichts geschrieben. Erfassen Sie zuerst den Kurs jedes einzelnen: $documents';
+  }
+
+  @override
+  String journalNothingPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege des Jahres sind nicht in den Büchern, darum gibt es keine Datei.',
+      one: '1 Beleg des Jahres ist nicht in den Büchern, darum gibt es keine Datei.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -25502,6 +25707,19 @@ class AppLocalizationsDe extends AppLocalizations {
       other:
           'Die Bücher enthalten $count Einträge, die diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.',
       one: 'Die Bücher enthalten 1 Eintrag, den diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalWithoutIssuer(int count, String first) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist $first. Es wurde nichts geschrieben.',
+      one:
+          '1 Beleg gehört zu keiner Adresse Ihres Betriebs: $first. Es wurde nichts geschrieben.',
     );
     return '$_temp0';
   }
@@ -27380,6 +27598,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String get lineAddressAsDocument => 'Wie das ganze Dokument';
+
+  @override
+  String get lineAddressField => 'Lieferadresse dieser Zeile';
+
+  @override
+  String lineAddressLine(String line, String address) {
+    return '$line geht an $address';
+  }
+
+  @override
   String lineFromQuote(String quote, String line) {
     return 'Aus Angebot $quote, Position $line';
   }
@@ -27953,6 +28182,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mcpConfirmRoomOwnWork => 'Für Ihre eigene Arbeit';
+
+  @override
+  String mcpConfirmRoomPrice(String price) {
+    return 'Kostet $price';
+  }
 
   @override
   String mcpConfirmShareFrom(String pct, String date) {
@@ -32335,6 +32569,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAddressRefused =>
+      'Die Ware wird geliefert, aber der Auftrag hat keine Lieferadresse. Wählen Sie im Auftrag eine Adresse oder eine andere Übergabe.';
+
+  @override
   String get orderAdvanceHint =>
       'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
 
@@ -32512,6 +32750,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderEventOther => 'Geändert';
+
+  @override
+  String get orderEventTracked =>
+      'Transporteur oder Sendungsnummer einer Lieferung aktualisiert';
 
   @override
   String orderEventWhenWho(String when, String who) {
@@ -38325,6 +38567,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quotesTitle => 'Angebote';
 
   @override
+  String get rateCardFor => 'Preis für';
+
+  @override
+  String get rateCardForEveryone => 'Alle Behandler';
+
+  @override
   String get readStateDenied =>
       'Dafür haben Sie keinen Zugriff. Fragen Sie bei Bedarf eine Administratorin oder einen Administrator des Arbeitsbereichs.';
 
@@ -39343,6 +39591,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomCustomerUnknown =>
+      'Dieser Kunde kann hier keine Rechnung erhalten';
+
+  @override
+  String get refusalSessionRoomHireNotDue =>
+      'Für diese Reservierung ist nichts oder noch nichts fällig';
+
+  @override
+  String get refusalSessionRoomNoBillingCustomer =>
+      'Verknüpfen Sie zuerst einen Rechnungskunden';
+
+  @override
+  String get refusalSessionRoomNoHirePrice =>
+      'Für diesen Raum ist kein Mietpreis festgelegt, fragen Sie den Betrieb';
+
+  @override
+  String get refusalSessionRoomNoHireService =>
+      'Der Betrieb hat die Leistung für die Raummiete auf der Rechnung noch nicht gewählt';
+
+  @override
   String get refusalSessionRoomPlaceBooked =>
       'Der Platz des Raums ist zu dieser Zeit gebucht.';
 
@@ -39499,6 +39767,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalSessionRoomReserved => 'Der Raum ist dann reserviert';
+
+  @override
+  String get refusalSessionRoomServiceUnknown =>
+      'Diese Leistung wird hier nicht angeboten';
 
   @override
   String get refusalSessionRoomTaken =>
@@ -44953,6 +45225,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Person auf die Warteliste setzen';
 
   @override
+  String get settingChoiceSessionsRoomHireInvoicingMonth =>
+      'Eine Rechnung je Monat';
+
+  @override
+  String get settingChoiceSessionsRoomHireInvoicingReservation =>
+      'Eine Rechnung je Reservierung';
+
+  @override
   String get settingChoiceSessionsRoomReserveApprovalAlways => 'Alle';
 
   @override
@@ -45475,6 +45755,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.';
+
+  @override
   String get settingHintSalesDeliveryCharges =>
       'Es wird dadurch noch nichts berechnet.';
 
@@ -45629,6 +45913,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsRequestWhenFull =>
       'Was das Annehmen einer Anfrage bewirkt, wenn der Kurs ausgebucht ist: Die Annahme wird abgelehnt und die Anfrage wartet weiter, oder die Person kommt auf die Warteliste.';
+
+  @override
+  String get settingHintSessionsRoomHireInvoicing =>
+      'Wann ein gemieteter Raum abgerechnet wird: jede Reservierung nach ihrem Ende, oder ein ganzer Monat auf einer Rechnung nach seinem Ende.';
+
+  @override
+  String get settingHintSessionsRoomHireLateShare =>
+      'Der Anteil des Preises, den ein Behandler zahlt, der nach der Frist storniert. Es gilt der Anteil, der bei der Reservierung genannt wurde. Nichts wird berechnet, wenn Sie stornieren oder wenn Sie den Raum für ihn reserviert oder zuletzt verschoben haben.';
+
+  @override
+  String get settingHintSessionsRoomHireService =>
+      'Die Leistung Ihres Katalogs, unter der ein gemieteter Raum abgerechnet wird; ihr Steuersatz gilt. Ohne sie kann kein Raum gemietet werden.';
 
   @override
   String get settingHintSessionsRoomReserveAheadDays =>
@@ -46187,6 +46483,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufbewahrung in den USA, Bundesstaat (Jahre)';
 
   @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'Übergabe der Ware bei neuen Angeboten und Aufträgen';
+
+  @override
   String get settingLabelSalesDeliveryCharges => 'Lieferung berechnen';
 
   @override
@@ -46336,6 +46636,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsRequestWhenFull =>
       'Kurse: Anfrage annehmen, wenn ausgebucht';
+
+  @override
+  String get settingLabelSessionsRoomHireInvoicing => 'Raummiete: Abrechnung';
+
+  @override
+  String get settingLabelSessionsRoomHireLateShare =>
+      'Raummiete: späte Stornierung';
+
+  @override
+  String get settingLabelSessionsRoomHireService =>
+      'Raummiete: Leistung auf der Rechnung';
 
   @override
   String get settingLabelSessionsRoomReserveAheadDays =>
@@ -46541,6 +46852,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingSaved => 'Einstellung gespeichert';
+
+  @override
+  String get settingServiceGone =>
+      'Die gewählte Leistung wird nicht mehr angeboten. Wählen Sie eine andere.';
+
+  @override
+  String get settingServiceNone => 'Keine Leistung gewählt';
+
+  @override
+  String get settingServicePick => 'Leistung wählen';
 
   @override
   String get settingUnitAttempts => 'Versuche';
@@ -60769,6 +61090,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceAddressLabel => 'Adresse des Workspace';
+
+  @override
+  String get workspaceAddressMissing =>
+      'Noch keine Adresse. Der Inhaber trägt sie unter Rechtliche Identität ein.';
 
   @override
   String get workspaceCodeCopied => 'Kopiert';

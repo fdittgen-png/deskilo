@@ -1,0 +1,19 @@
+{
+  "@@locale": "fr",
+  "lineAddressField": "Adresse de livraison de cette ligne",
+  "lineAddressAsDocument": "Comme tout le document",
+  "lineAddressLine": "{line} va à {address}",
+  "goodsDeliverSeveralAddresses": "Les lignes vont à des adresses différentes. Chaque adresse reçoit sa propre livraison.",
+  "goodsDeliverNoAddress": "Sans adresse de livraison",
+  "deliveryTrackingTitle": "Transporteur et numéro de suivi",
+  "deliveryCarrierField": "Transporteur",
+  "deliveryTrackingField": "Numéro de suivi",
+  "deliveryCarrierLine": "Transporteur : {carrier}",
+  "deliveryTrackingLine": "Numéro de suivi : {code}",
+  "deliveryTrackingSaved": "La livraison est mise à jour.",
+  "deliveryTrackingNotSaved": "Le transporteur et le numéro de suivi n’ont pas été enregistrés. Réessayez.",
+  "goodsDeliveryRefusalSeveralAddresses": "Ces lignes vont à des adresses différentes, et une livraison va à une seule adresse. Livrez séparément les lignes de chaque adresse.",
+  "goodsDeliveryRefusalTracking": "Le nom du transporteur ou le numéro de suivi est trop long, ou contient un retour à la ligne.",
+  "goodsDeliveryRefusalUnknownDelivery": "Cette livraison n’existe plus. Ouvrez de nouveau la page.",
+  "orderEventTracked": "Transporteur ou numéro de suivi d’une livraison mis à jour"
+}

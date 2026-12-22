@@ -5426,6 +5426,31 @@
   "@bankUndoConfirm": {
     "description": "#2380 Undo dialog: the button that undoes the reconciliation."
   },
+  "bankUndoPartBody": "Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.",
+  "@bankUndoPartBody": {
+    "description": "What undoing one part does, in that dialog."
+  },
+  "bankUndoPartTitle": "Undo {amount} on {number}?",
+  "@bankUndoPartTitle": {
+    "description": "Title of the dialog that undoes what a movement paid on one of its invoices. amount is formatted, number is the invoice's number.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankUndoPartTooltip": "Undo what was paid on {number}",
+  "@bankUndoPartTooltip": {
+    "description": "Tooltip of the undo button beside one invoice a movement paid. number is the invoice's own reference, shown as it is.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "bankUndoReasonLabel": "Why it is undone",
   "@bankUndoReasonLabel": {
     "description": "#2380 Undo dialog: the label of the required reason field."
@@ -10268,7 +10293,7 @@
   "@bookChartEmpty": {
     "description": "#4645 chart of accounts page"
   },
-  "bookChartPageTitle": "Chart of accounts",
+  "bookChartPageTitle": "Books",
   "@bookChartPageTitle": {
     "description": "#4645 chart of accounts page"
   },
@@ -10302,9 +10327,14 @@
       }
     }
   },
-  "bookChartSuggestedIntro": "These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.",
+  "bookChartSuggestedIntro": "These accounts will be added, each with the kind of entry it is for, from {day}. You can change any of them afterwards.",
   "@bookChartSuggestedIntro": {
-    "description": "#4645 chart of accounts page"
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookChartSuggestedNone": "No chart is suggested for this country yet: add the accounts yourself.",
   "@bookChartSuggestedNone": {
@@ -11085,6 +11115,103 @@
   "bookingWalkUpTodayError": "A walk-up check-in must start today.",
   "@bookingWalkUpTodayError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
+  },
+  "booksApplyFrom": "Apply the accounts from {day}",
+  "@booksApplyFrom": {
+    "description": "Page of the books",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksExportYear": "Files for {year}",
+  "@booksExportYear": {
+    "description": "Page of the books",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "booksFacts": "{issuer} · {currency} · the year starts on {day}",
+  "@booksFacts": {
+    "description": "Page of the books",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksFixAccounts": "Complete the accounts",
+  "@booksFixAccounts": {
+    "description": "Page of the books"
+  },
+  "booksFixKeeper": "Say who keeps the books",
+  "@booksFixKeeper": {
+    "description": "Page of the books"
+  },
+  "booksKeeperAccountant": "My accountant does",
+  "@booksKeeperAccountant": {
+    "description": "Page of the books"
+  },
+  "booksKeeperMe": "I do, here",
+  "@booksKeeperMe": {
+    "description": "Page of the books"
+  },
+  "booksLeftOut": "{count, plural, one{1 document before {day} has no accounts} other{{count} documents before {day} have no accounts}}",
+  "@booksLeftOut": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "booksLinkText": "Who keeps the books, the accounts and the files",
+  "@booksLinkText": {
+    "description": "Page of the books"
+  },
+  "booksNeedAccounts": "Add the accounts first: this country has no complete suggested list.",
+  "@booksNeedAccounts": {
+    "description": "Page of the books"
+  },
+  "booksNoSite": "The books need the address of your business, and none could be read.",
+  "@booksNoSite": {
+    "description": "Page of the books"
+  },
+  "booksQuestion": "Who keeps your books?",
+  "@booksQuestion": {
+    "description": "Page of the books"
+  },
+  "booksStepDone": "Ready",
+  "@booksStepDone": {
+    "description": "Page of the books"
+  },
+  "booksStepExport": "Journals and export",
+  "@booksStepExport": {
+    "description": "Page of the books"
+  },
+  "booksStepKeeper": "Who keeps the books",
+  "@booksStepKeeper": {
+    "description": "Page of the books"
+  },
+  "booksStepNotNeeded": "Not needed",
+  "@booksStepNotNeeded": {
+    "description": "Page of the books"
+  },
+  "booksStepOpen": "To do",
+  "@booksStepOpen": {
+    "description": "Page of the books"
   },
   "bootFailedBody": "The server or this device's secure storage did not answer. Nothing was changed. Close the app and open it again; if it keeps happening, check the network.",
   "@bootFailedBody": {
@@ -15759,6 +15886,20 @@
   "@defaultPeriodTitle": {
     "description": "Shown as the title in settings screen (profile), and 1 other place."
   },
+  "deliveryCarrierField": "Carrier",
+  "@deliveryCarrierField": {
+    "description": "A field: the name of who carries the delivery."
+  },
+  "deliveryCarrierLine": "Carrier: {carrier}",
+  "@deliveryCarrierLine": {
+    "description": "On a delivery and its printed note: who carries it.",
+    "placeholders": {
+      "carrier": {
+        "type": "String",
+        "description": "the name of the carrier"
+      }
+    }
+  },
   "deliveryNoteDeliveredOn": "Delivered on {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -15797,6 +15938,32 @@
   "deliveryNoteLeftLabel": "Left to deliver",
   "@deliveryNoteLeftLabel": {
     "description": "#4561 the delivery note"
+  },
+  "deliveryTrackingField": "Tracking code",
+  "@deliveryTrackingField": {
+    "description": "A field: the carrier’s code to follow the delivery by."
+  },
+  "deliveryTrackingLine": "Tracking code: {code}",
+  "@deliveryTrackingLine": {
+    "description": "On a delivery and its printed note: the code to follow it by.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "description": "the carrier’s code, a reference"
+      }
+    }
+  },
+  "deliveryTrackingNotSaved": "The carrier and the code were not saved. Try again.",
+  "@deliveryTrackingNotSaved": {
+    "description": "Shown when the save failed for a reason the app has no words for."
+  },
+  "deliveryTrackingSaved": "The delivery is updated.",
+  "@deliveryTrackingSaved": {
+    "description": "Shown after the carrier and the code were saved."
+  },
+  "deliveryTrackingTitle": "Carrier and tracking code",
+  "@deliveryTrackingTitle": {
+    "description": "The button on a delivery and the title of its sheet."
   },
   "demoEntryAction": "Explore the demo workspace",
   "@demoEntryAction": {
@@ -24015,6 +24182,14 @@
   "@featureSessionRequestsTitle": {
     "description": "name of the feature: classes and courses joined on request"
   },
+  "featureSessionRoomHireDesc": "A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.",
+  "@featureSessionRoomHireDesc": {
+    "description": "description of the feature: a practitioner pays for a room reserved for their own work"
+  },
+  "featureSessionRoomHireTitle": "Room hire",
+  "@featureSessionRoomHireTitle": {
+    "description": "name of the feature: a practitioner pays for a room"
+  },
   "featureSessionRoomReservationsDesc": "A practitioner reserves a room for a time: for the business’s sessions, or for their own work where you open the room to it. The room is then taken for everyone else. You set the hours, how far ahead, the shortest and longest time and whether you approve it, for the business and per room. Off: only you decide what takes a room, on the timetable.",
   "@featureSessionRoomReservationsDesc": {
     "description": "description of the feature: a practitioner reserves a room"
@@ -26054,6 +26229,10 @@
   "@goodsDeliverNegative": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverNoAddress": "Without a delivery address",
+  "@goodsDeliverNoAddress": {
+    "description": "The heading of the lines that say no address, in the delivery sheet."
+  },
   "goodsDeliverNothing": "Type a quantity on at least one line.",
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -26061,6 +26240,10 @@
   "goodsDeliverQuantity": "Quantity delivered now",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSeveralAddresses": "The lines go to different addresses. Each address gets a delivery of its own.",
+  "@goodsDeliverSeveralAddresses": {
+    "description": "In the delivery sheet, above the lines grouped by address."
   },
   "goodsDeliverSheetTitle": "Deliver goods",
   "@goodsDeliverSheetTitle": {
@@ -26093,6 +26276,18 @@
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
+  "@goodsDeliveryRefusalSeveralAddresses": {
+    "description": "A delivery was refused: its lines go to several addresses."
+  },
+  "goodsDeliveryRefusalTracking": "The carrier’s name or the tracking code is too long, or holds a line break.",
+  "@goodsDeliveryRefusalTracking": {
+    "description": "Saving the carrier was refused."
+  },
+  "goodsDeliveryRefusalUnknownDelivery": "This delivery is no longer there. Open the page again.",
+  "@goodsDeliveryRefusalUnknownDelivery": {
+    "description": "Saving the carrier was refused: the business has no such delivery."
   },
   "goodsDeliveryRow": "{date}: {count, plural, one{1 line} other{{count} lines}}",
   "@goodsDeliveryRow": {
@@ -26918,6 +27113,76 @@
   "handoffVoided": "Voided",
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
+  },
+  "handoverAddressCustomer": "The customer’s own address",
+  "@handoverAddressCustomer": {
+    "description": "The choice of the address the customer is billed at."
+  },
+  "handoverAddressField": "Delivery address",
+  "@handoverAddressField": {
+    "description": "Label of the choice of the address the goods go to; also names that field in a refusal."
+  },
+  "handoverAddressLine": "Delivery address: {address}",
+  "@handoverAddressLine": {
+    "description": "On the page and the printed confirmation: the address the goods go to, in one line.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
+  "handoverAddressMissing": "No delivery address yet. An order is confirmed only with one.",
+  "@handoverAddressMissing": {
+    "description": "On the page of a draft whose goods are delivered and that has no address."
+  },
+  "handoverAddressUnsaid": "Without a choice, the customer’s default delivery address is taken, else its own address.",
+  "@handoverAddressUnsaid": {
+    "description": "Under the choice of the address while none is chosen."
+  },
+  "handoverField": "How the goods change hands",
+  "@handoverField": {
+    "description": "Label of the choice how the goods of a quote or an order change hands."
+  },
+  "handoverLine": "Goods: {mode}",
+  "@handoverLine": {
+    "description": "On the page and the printed confirmation: how the goods change hands.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverModeAsIs": "As they stand, where they are",
+  "@handoverModeAsIs": {
+    "description": "The goods stay where they are; the customer takes them over there as they stand."
+  },
+  "handoverModeCounter": "Handed over at the counter",
+  "@handoverModeCounter": {
+    "description": "The goods are handed over at the counter."
+  },
+  "handoverModeDelivered": "Delivered to an address",
+  "@handoverModeDelivered": {
+    "description": "The goods are brought to an address."
+  },
+  "handoverModePickup": "Collected by the customer",
+  "@handoverModePickup": {
+    "description": "The customer collects the goods."
+  },
+  "handoverModeUnsaid": "Without a choice: {mode}",
+  "@handoverModeUnsaid": {
+    "description": "Under the choice while nothing is chosen for a new document: what the document takes then.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
+  "@handoverTaxPlaceWarning": {
+    "description": "A warning on the page: the delivery address is in another country than the customer."
   },
   "heldClassesNone": "No class held in this month.",
   "@heldClassesNone": {
@@ -31545,6 +31810,15 @@
       }
     }
   },
+  "invoicePdfOnDate": "on {date}",
+  "@invoicePdfOnDate": {
+    "description": "A sale's day on a printed invoice, in place of the month: on 22 Dec 2026",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfPage": "Page",
   "@invoicePdfPage": {
     "description": "PDF footer page label"
@@ -33092,11 +33366,20 @@
   "@itemKindService": {
     "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
   },
-  "journalBlocked": "Map these roles in the book chart first: {roles}",
+  "journalBlocked": "These kinds of entry have no account yet: {roles}.",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",
     "placeholders": {
       "roles": {
+        "type": "String"
+      }
+    }
+  },
+  "journalBlockedDocuments": "These documents could not be booked: {documents}",
+  "@journalBlockedDocuments": {
+    "description": "Page of the books",
+    "placeholders": {
+      "documents": {
         "type": "String"
       }
     }
@@ -33128,7 +33411,7 @@
       }
     }
   },
-  "journalNeedsLocalBook": "The journal is posted from a local book: set up the issuer's book chart first.",
+  "journalNeedsLocalBook": "The journal needs books kept here: first say who keeps them.",
   "@journalNeedsLocalBook": {
     "description": "Shown as a text in accounting export journal (money)."
   },
@@ -33138,6 +33421,15 @@
     "placeholders": {
       "documents": {
         "type": "String"
+      }
+    }
+  },
+  "journalNothingPosted": "{count, plural, one{1 document of the year is not in the books, so no file was made.} other{{count} documents of the year are not in the books, so no file was made.}}",
+  "@journalNothingPosted": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -33189,6 +33481,18 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "journalWithoutIssuer": "{count, plural, one{1 document belongs to no address of your business: {first}. Nothing was written.} other{{count} documents belong to no address of your business, the first is {first}. Nothing was written.}}",
+  "@journalWithoutIssuer": {
+    "description": "Page of the books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
       }
     }
   },
@@ -35827,6 +36131,28 @@
   "@libraryYours": {
     "description": "Shown as a title in workspace library screen (workspace)."
   },
+  "lineAddressAsDocument": "Same as the whole document",
+  "@lineAddressAsDocument": {
+    "description": "The choice of a line that has no address of its own."
+  },
+  "lineAddressField": "Delivery address of this line",
+  "@lineAddressField": {
+    "description": "A goods line of a quote or an order in the editor: which of the customer’s addresses its goods go to."
+  },
+  "lineAddressLine": "{line} goes to {address}",
+  "@lineAddressLine": {
+    "description": "On the page and the printed confirmation: a line whose goods go to another address than the document’s.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "description": "the description of the line"
+      },
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
   "lineFromQuote": "From {quote}, line {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -36614,6 +36940,15 @@
   "mcpConfirmRoomOwnWork": "For your own work",
   "@mcpConfirmRoomOwnWork": {
     "description": "The purpose of a room reservation an assistant asks for, on the page where the person confirms it"
+  },
+  "mcpConfirmRoomPrice": "Costs {price}",
+  "@mcpConfirmRoomPrice": {
+    "description": "a room an assistant asks to reserve: what it costs the person who confirms",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "mcpConfirmShareFrom": "New subscription share: {pct} from {date}",
   "@mcpConfirmShareFrom": {
@@ -42315,6 +42650,10 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
+  "@orderAddressRefused": {
+    "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
+  },
   "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
   "@orderAdvanceHint": {
     "description": "at the top of the form that records a payment received before the order is invoiced"
@@ -42578,6 +42917,10 @@
   "orderEventOther": "Changed",
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
+  },
+  "orderEventTracked": "Carrier or tracking code of a delivery updated",
+  "@orderEventTracked": {
+    "description": "A step in the history of an order."
   },
   "orderEventWhenWho": "{when} · {who}",
   "@orderEventWhenWho": {
@@ -50145,6 +50488,14 @@
   "@quotesTitle": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "rateCardFor": "Price for",
+  "@rateCardFor": {
+    "description": "rate card of a studio room: the field that says whose price it is"
+  },
+  "rateCardForEveryone": "Every practitioner",
+  "@rateCardForEveryone": {
+    "description": "rate card of a studio room: the price of everyone without one of their own"
+  },
   "readStateDenied": "You do not have access to this. Ask a workspace administrator if you need it.",
   "@readStateDenied": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
@@ -51297,6 +51648,26 @@
       }
     }
   },
+  "refusalSessionRoomCustomerUnknown": "This customer cannot be invoiced here",
+  "@refusalSessionRoomCustomerUnknown": {
+    "description": "linking a customer to a practitioner refused"
+  },
+  "refusalSessionRoomHireNotDue": "Nothing is owed for this reservation, or not yet",
+  "@refusalSessionRoomHireNotDue": {
+    "description": "invoicing a room reservation refused: nothing is owed"
+  },
+  "refusalSessionRoomNoBillingCustomer": "Link a billing customer first",
+  "@refusalSessionRoomNoBillingCustomer": {
+    "description": "a room reservation refused: nobody to invoice it to"
+  },
+  "refusalSessionRoomNoHirePrice": "No hire price is set for this room, ask the business",
+  "@refusalSessionRoomNoHirePrice": {
+    "description": "a room reservation refused: the room has no price"
+  },
+  "refusalSessionRoomNoHireService": "The business has not chosen the service room hire is invoiced as",
+  "@refusalSessionRoomNoHireService": {
+    "description": "a room reservation refused: no service to invoice it as"
+  },
   "refusalSessionRoomPlaceBooked": "The room's place is booked at that time.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -51472,6 +51843,10 @@
   "refusalSessionRoomReserved": "The room is reserved then",
   "@refusalSessionRoomReserved": {
     "description": "a class refused: the room is reserved then"
+  },
+  "refusalSessionRoomServiceUnknown": "This service is not on offer here",
+  "@refusalSessionRoomServiceUnknown": {
+    "description": "choosing the service room hire is invoiced as refused"
   },
   "refusalSessionRoomTaken": "The room is already taken at that time.",
   "@refusalSessionRoomTaken": {
@@ -58299,6 +58674,14 @@
   "@settingChoiceSessionsRequestWhenFullWaiting": {
     "description": "choice of sessions.request_when_full: the person goes on the waiting list"
   },
+  "settingChoiceSessionsRoomHireInvoicingMonth": "One invoice per month",
+  "@settingChoiceSessionsRoomHireInvoicingMonth": {
+    "description": "choice of sessions.room_hire_invoicing"
+  },
+  "settingChoiceSessionsRoomHireInvoicingReservation": "One invoice per reservation",
+  "@settingChoiceSessionsRoomHireInvoicingReservation": {
+    "description": "choice of sessions.room_hire_invoicing"
+  },
   "settingChoiceSessionsRoomReserveApprovalAlways": "All of them",
   "@settingChoiceSessionsRoomReserveApprovalAlways": {
     "description": "choice of sessions.room_reserve_approval"
@@ -58865,6 +59248,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.",
+  "@settingHintSalesDefaultDeliveryMode": {
+    "description": "Hint of that setting."
+  },
   "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
@@ -59020,6 +59407,18 @@
   "settingHintSessionsRequestWhenFull": "What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.",
   "@settingHintSessionsRequestWhenFull": {
     "description": "hint of the setting sessions.request_when_full"
+  },
+  "settingHintSessionsRoomHireInvoicing": "When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.",
+  "@settingHintSessionsRoomHireInvoicing": {
+    "description": "hint of the setting sessions.room_hire_invoicing"
+  },
+  "settingHintSessionsRoomHireLateShare": "The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.",
+  "@settingHintSessionsRoomHireLateShare": {
+    "description": "hint of the setting sessions.room_hire_late_share"
+  },
+  "settingHintSessionsRoomHireService": "The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.",
+  "@settingHintSessionsRoomHireService": {
+    "description": "hint of the setting sessions.room_hire_service"
   },
   "settingHintSessionsRoomReserveAheadDays": "How many days ahead a practitioner may reserve a room. A room may set its own.",
   "@settingHintSessionsRoomReserveAheadDays": {
@@ -59622,6 +60021,10 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "How goods of new quotes and orders change hands",
+  "@settingLabelSalesDefaultDeliveryMode": {
+    "description": "Name of the setting: how the goods of a new quote or order change hands."
+  },
   "settingLabelSalesDeliveryCharges": "Charge for delivery",
   "@settingLabelSalesDeliveryCharges": {
     "description": "the name of the setting sales.delivery_charges"
@@ -59777,6 +60180,18 @@
   "settingLabelSessionsRequestWhenFull": "Classes: accepting a request when full",
   "@settingLabelSessionsRequestWhenFull": {
     "description": "label of the setting sessions.request_when_full"
+  },
+  "settingLabelSessionsRoomHireInvoicing": "Room hire: invoicing",
+  "@settingLabelSessionsRoomHireInvoicing": {
+    "description": "label of the setting sessions.room_hire_invoicing"
+  },
+  "settingLabelSessionsRoomHireLateShare": "Room hire: late cancellation",
+  "@settingLabelSessionsRoomHireLateShare": {
+    "description": "label of the setting sessions.room_hire_late_share"
+  },
+  "settingLabelSessionsRoomHireService": "Room hire: service on the invoice",
+  "@settingLabelSessionsRoomHireService": {
+    "description": "label of the setting sessions.room_hire_service"
   },
   "settingLabelSessionsRoomReserveAheadDays": "Rooms: how far ahead",
   "@settingLabelSessionsRoomReserveAheadDays": {
@@ -60042,6 +60457,18 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
+  "@settingServiceGone": {
+    "description": "a setting that names a service: the one chosen is gone"
+  },
+  "settingServiceNone": "No service chosen",
+  "@settingServiceNone": {
+    "description": "a setting that names a service: none is chosen"
+  },
+  "settingServicePick": "Choose a service",
+  "@settingServicePick": {
+    "description": "a setting that names a service: the field to pick it"
   },
   "settingUnitAttempts": "attempts",
   "@settingUnitAttempts": {
@@ -78340,6 +78767,10 @@
   "workspaceAddressLabel": "Workspace address",
   "@workspaceAddressLabel": {
     "description": "Workspace-settings field: postal address printed on invoices"
+  },
+  "workspaceAddressMissing": "No address yet. The owner enters it under Legal identity.",
+  "@workspaceAddressMissing": {
+    "description": "Workspace settings: in place of the address printed on documents, when the business gave none"
   },
   "workspaceCodeCopied": "Copied",
   "@workspaceCodeCopied": {

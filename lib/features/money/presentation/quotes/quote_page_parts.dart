@@ -18,6 +18,7 @@ import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
+import '../widgets/document_handover_lines.dart';
 import 'document_vat_lines.dart';
 import 'quote_decision_sheet.dart';
 import 'quote_text.dart';
@@ -78,6 +79,13 @@ class QuoteSummaryCard extends StatelessWidget {
               Text(l10n.quoteReferenceLine(shown.buyerReference), style: quiet),
             if (shown.purchaseOrder.isNotEmpty)
               Text(l10n.quoteOrderLine(shown.purchaseOrder), style: quiet),
+            // how the goods change hands and where they go, as the revision shown says it
+            DocumentHandoverLines(
+              handover: shown.header.handover,
+              taxPlaceWarning: shown.taxPlaceWarning,
+              lines: shown.lines,
+              style: quiet,
+            ),
           ],
           // What the issuer recorded, never a customer's signature.
           if (quote.decision case final decision?)

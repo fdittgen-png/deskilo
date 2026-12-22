@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ui/print_or_retry.dart';
+import '../domain/accounting_format.dart';
 import 'accounting_export_run.dart';
 
 /// THE ACCOUNTING EXPORT (0074, extended by #669).
@@ -28,8 +29,9 @@ Future<void> exportAccountingFile(
   WidgetRef ref,
   List<Invoice> invoices, {
   required String label,
+  AccountingFormat? format,
 }) {
-  final run = AccountingExportRun(context, ref, invoices, label: label);
+  final run = AccountingExportRun(context, ref, invoices, label: label, asked: format);
   return printOrRetry(context, 'accounting export', run.start,
       refresh: run.refreshSources);
 }

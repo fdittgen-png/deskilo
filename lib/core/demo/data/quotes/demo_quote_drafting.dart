@@ -3,6 +3,7 @@
 // #4166 / #4718 -- a quote's life before its decision, by the server's rules: a draft has no amounts (its number it
 // takes when it is created, #4996), a send freezes the revision, an amendment is another revision, a stale version is
 // refused; a sent quote may be cancelled, a never-sent draft discarded.
+import '../demo_document_handover.dart' show DemoLineAddresses;
 import '../demo_line_prices.dart';
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
@@ -40,14 +41,23 @@ class DemoQuoteDrafting {
     if (quoteId != null && expectedVersion != rev.version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
-    // as the server: a header sent replaces the stored day, none sent keeps it
-    final header = input.header ?? rev.header;
+    // as the server: a header sent replaces the stored day and is merged key by key, none sent keeps the stored one
+    final header = _b.headerStored(workspaceId, q.subjectId, input.header, rev.header, isNew: quoteId == null);
     // checked before anything is written, so a refused save leaves the draft as it was
     final dated = demoQuoteLinesDated(input.lines, header, on);
+    // as the server: each line keeps the address it had unless another is chosen for it
+    final addressed =
+        _b.handover?.linesStored(
+          (workspaceId: workspaceId, subjectId: q.subjectId, header: header.handover.toWire()),
+          _b.withIds(dated),
+          before: rev.lines,
+          refuse: (fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]),
+        ) ??
+        _b.withIds(dated);
     // as the server: each line takes its configured price for the quote's customer and date
     final lines = await demoLinesPriced(
       _b.linePrices,
-      sent: _b.withIds(dated),
+      sent: addressed,
       stored: rev.lines,
       document: _priced(workspaceId, q, on),
     );

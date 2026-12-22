@@ -20,7 +20,7 @@ ReportBands invoicePresetBands(AppLocalizations l10n, ReportPresetStyle style) {
 |||
 ## $title
 {{ number }}
-> ${l10n.invoicePdfIssuedOn} {{ issued }} · {{ issued_by }}
+> ${l10n.invoicePdfIssuedOn} {{ issued }}{% if issued_by != "" %} · {{ issued_by }}{% endif %}
 {% if due_date != "" %}> ${l10n.invoicePdfDueOn} {{ due_date }}
 {% endif %}{% if purchase_order != "" %}> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}
 {% endif %}{% if buyer_reference != "" %}> ${l10n.invoicePdfBuyerReference} {{ buyer_reference }}

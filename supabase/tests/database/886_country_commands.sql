@@ -50,6 +50,8 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01');
+-- A's own default site, so that the sites written here are further addresses: only the default one takes A's country
+insert into public.sites (workspace_id, name, country_code, is_default) values (pg_temp.u(101), 'Country 5096 A', 'FR', true);
 insert into public.organisations (id, name, head_workspace_id) values (pg_temp.u(301), 'Country group', pg_temp.u(101));
 update public.workspaces set organisation_id = pg_temp.u(301) where id = pg_temp.u(101);
 -- a billing customer of A whose address is saved again
