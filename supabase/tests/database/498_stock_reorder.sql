@@ -383,7 +383,7 @@ begin
   perform pg_temp.run_as(pg_temp.u(2), format('select public.decide_purchase_v1(%L, %L, %s, true, %L, %L)::text', pg_temp.u(103), v_id, pg_temp.rev(v_id), '', gen_random_uuid()));
   perform set_config('t.bill', v_id, false);
 end $bill$;
-select is((select o.state || ':' || coalesce(o.hold_reason, 'none') from public.purchase_obligations o where o.purchase_id = current_setting('t.bill')::uuid),
+select is((select o.state || ':' || coalesce(nullif(o.hold_reason, ''), 'none') from public.purchase_obligations o where o.purchase_id = current_setting('t.bill')::uuid),
   'open:none', 'billed at 60.00 net, the bill is not held');
 
 select * from finish();
