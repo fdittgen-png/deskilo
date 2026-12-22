@@ -66,17 +66,24 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   };
 
   @override
-  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines) async {
+  Future<void> setLines(
+    String workspaceId,
+    RentalPlace place,
+    List<PriceRuleLine> lines, {
+    String? practitionerId,
+  }) async {
     if (rateCardProblem(lines) == RateCardProblem.overlap) {
       throw StateError('DKK42: the bands of one place and unit overlap');
     }
-    prices.removeWhere((p) => p.workspaceId == workspaceId && p.line.place.id == place.id);
+    prices.removeWhere((p) =>
+        p.workspaceId == workspaceId && p.line.place.id == place.id && p.line.practitionerId == practitionerId);
     for (final l in lines) {
       prices.add((
         workspaceId: workspaceId,
         line: PriceRuleLine(
           id: 'line-${++_ids}',
           place: place,
+          practitionerId: practitionerId,
           unit: l.unit,
           fromUnits: l.fromUnits,
           toUnits: l.toUnits,

@@ -119,6 +119,7 @@ class DemoStandaloneIssue {
       dueOn: draft.dueOn,
       maturityBasis: 'document_term',
       legalSnapshot: frozen,
+      paymentMethod: draft.paymentMethod,
       documentLanguage: locale?.language,
       formatLocale: locale?.formatLocale,
     );

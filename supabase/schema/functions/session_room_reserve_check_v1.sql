@@ -12,6 +12,8 @@ declare
   v_moved public.session_room_reservations;
   v_purpose text := p_purpose;
   v_span tstzrange;
+  -- whom the room would be for, where that is known: the reservation's practitioner, or the caller as one
+  v_who uuid;
   v_room record;
   v_waits boolean;
   v_detail text;
@@ -33,6 +35,8 @@ begin
   end if;
   v_span := public.session_room_reservation_span(v_purpose, p_starts_at, p_ends_at,
                                                  coalesce(v_moved.buffer_before_minutes, 0), coalesce(v_moved.buffer_after_minutes, 0));
+  v_who := coalesce(v_moved.practitioner_id, (select p.id from public.session_practitioners p
+    where p.workspace_id = p_workspace_id and p.member_id = v_me and p.retired_at is null));
   for v_room in
     select r.id, r.name from public.session_rooms r
      where r.workspace_id = p_workspace_id and (r.retired_at is null or r.id = v_moved.room_id)
@@ -42,6 +46,9 @@ begin
       v_waits := public.session_room_reservation_check(p_workspace_id, v_room.id, v_purpose, p_starts_at, p_ends_at, v_span, v_any)
                  -- a manager who moves a request does not decide it
                  or (v_any and coalesce(v_moved.state = 'requested', false));
+      if (v_room.id, p_starts_at, p_ends_at) is distinct from (v_moved.room_id, v_moved.starts_at, v_moved.ends_at) then
+        perform public.session_room_hire_terms_for(p_workspace_id, v_room.id, v_purpose, v_who, p_starts_at, p_ends_at, v_me, v_moved.id);
+      end if;
       perform public.session_room_reservation_free(p_workspace_id, v_room.id, v_span, v_moved.id);
       v_rooms := v_rooms || jsonb_build_object('room_id', v_room.id, 'name', v_room.name, 'free', true, 'waits', v_waits);
     -- the room's own refusal is its answer here; any other error is one, and is raised

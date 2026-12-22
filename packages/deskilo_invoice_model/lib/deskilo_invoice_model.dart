@@ -32,6 +32,7 @@ export 'src/ledger_entry.dart';
 export 'src/line_track.dart';
 export 'src/match_resolution.dart';
 export 'src/national_invoice_rules.dart';
+export 'src/payment_means.dart';
 export 'src/payment_reference_rules.dart';
 export 'src/payment_terms.dart';
 export 'src/place_of_supply.dart';

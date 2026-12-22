@@ -4,6 +4,7 @@
 // switches the widget tests turn (who may issue, a failure the next call raises, the calls made, the order a quote
 // became). The units read and write it; the repository extends it, so the tests' fields stay where they were.
 import '../../demo_table.dart';
+import '../demo_document_handover.dart' show DemoDocumentHandover, demoHandoverSent;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
 import 'demo_frozen_line.dart';
 import 'demo_quote_records.dart';
@@ -45,6 +46,35 @@ class DemoQuoteBook {
 
   /// The configured prices of the space; unset (the widget tests), nothing is configured and a price stays as sent.
   LinePriceReader? linePrices;
+
+  /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
+  DemoDocumentHandover? handover;
+
+  /// The header a save of a quote of [subjectId] leaves: the day sent, else the one [stored], and the way of handing over
+  /// merged key by key over a new quote's default ([isNew]), with the addresses it keeps.
+  QuoteHeader headerStored(
+    String workspaceId,
+    String subjectId,
+    QuoteHeader? sent,
+    QuoteHeader stored, {
+    required bool isNew,
+  }) {
+    final merged = {
+      ...stored.handover.toWire(),
+      if (isNew) ...?handover?.defaults(),
+      ...demoHandoverSent(sent?.handover.toWire() ?? const {}),
+    };
+    final kept = handover?.stored(
+      workspaceId,
+      subjectId,
+      merged,
+      refuse: (fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]),
+    );
+    return QuoteHeader(
+      requestedOn: (sent ?? stored).requestedOn,
+      handover: DocumentHandover({...kept ?? merged}..removeWhere((_, v) => v == null)),
+    );
+  }
 
   /// The Demo's clock.
   final DateTime Function() now;

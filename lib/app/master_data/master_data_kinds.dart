@@ -15,6 +15,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../route_access.dart';
+import '../space_rental/rate_card_access.dart';
 
 /// The groups of the page, in the order it shows them.
 enum MasterDataGroup {
@@ -131,7 +132,7 @@ enum MasterDataKind {
     MasterDataGroup.placesAndStock,
     Routes.spaceRental,
     Icons.key_outlined,
-    [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+    placeRentalFeatures,
   ),
   suppliers(
     MasterDataGroup.partners,
@@ -332,7 +333,9 @@ enum MasterDataKind {
   bool opensFor(
     bool Function(WorkspaceFeature) featureOn,
     Set<WorkspacePermission> held,
-  ) => features.every(featureOn) && mayOpen(route, held);
+  ) => this == spaceRentalFees
+      ? pricesPlaces(featureOn, held) || pricesHiredRooms(featureOn, held)
+      : features.every(featureOn) && mayOpen(route, held);
 }
 
 /// The kinds whose screens open for this person in this business, in order.

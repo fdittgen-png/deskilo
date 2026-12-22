@@ -14,6 +14,7 @@
 // the issuer leaves it on takes the customer's usual method on the server. The
 // fourth is the discount on the whole order (order_discount_field.dart). The
 // fifth is the person to talk to at the customer (order_contact_field.dart).
+// Then how the goods change hands and where they go (document_handover_field.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,6 +28,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../payment_method_labels.dart';
 import '../screens/money_view_data.dart';
+import '../widgets/document_handover_field.dart';
 import 'order_contact_field.dart';
 import 'order_discount_field.dart';
 import 'order_text.dart';
@@ -58,6 +60,7 @@ const List<_OrderHeaderField> _fields = [
   _OrderCurrencyField(),
   _OrderPaymentMethodField(),
   _OrderDiscountField(),
+  _OrderHandoverField(),
   _OrderPartialDeliveryField(),
   _OrderContactField(),
 ];
@@ -300,6 +303,30 @@ class _OrderPartialDeliveryField implements _OrderHeaderField {
                 : (allowed) => onChanged(header.withPolicies(header.policies.withPartialDelivery(allowed: allowed))),
           ),
   );
+}
+
+/// How the order's goods change hands and where they go; nothing on a return order, which moves no goods.
+class _OrderHandoverField implements _OrderHeaderField {
+  const _OrderHandoverField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) => header.type == OrderType.returnOrder
+      ? const SizedBox.shrink()
+      : DocumentHandoverField(
+          key: const ValueKey('order-handover-field'),
+          workspaceId: scope.workspaceId,
+          subjectId: scope.subjectId,
+          handover: header.handover,
+          isNew: scope.orderId == null,
+          retail: header.type == OrderType.retail,
+          onChanged: locked ? null : (handover) => onChanged(header.withHandover(handover)),
+        );
 }
 
 /// The person the order names to talk to at its customer: one of the persons suggested for that customer, a person

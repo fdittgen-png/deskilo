@@ -4259,6 +4259,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankUndoConfirm => 'Deshacer';
 
   @override
+  String get bankUndoPartBody =>
+      'Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para otra factura del mismo cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.';
+
+  @override
+  String bankUndoPartTitle(String amount, String number) {
+    return '¿Deshacer $amount de $number?';
+  }
+
+  @override
+  String bankUndoPartTooltip(String number) {
+    return 'Deshacer lo pagado de $number';
+  }
+
+  @override
   String get bankUndoReasonLabel => 'Por qué se deshace';
 
   @override
@@ -18380,6 +18394,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureSessionRequestsTitle => 'Clases bajo solicitud';
 
   @override
+  String get featureSessionRoomHireDesc =>
+      'Un profesional paga la sala que reserva para su propio trabajo. Usted fija un precio por sala, o uno para un solo profesional; lo ve antes de reservar y recibe una factura por reserva o por mes. Usted fija lo que cuesta una cancelación tardía. Requiere las facturas sin reserva. Desactivado: reservar una sala no cuesta nada.';
+
+  @override
+  String get featureSessionRoomHireTitle => 'Alquiler de salas';
+
+  @override
   String get featureSessionRoomReservationsDesc =>
       'Un profesional reserva una sala durante un tiempo: para las sesiones de la empresa, o para su propio trabajo donde usted abra la sala a ello. La sala queda entonces ocupada para todos los demás. Usted fija las horas, la antelación, la duración mínima y máxima y si la aprueba, para la empresa y por sala. Desactivado: solo usted decide qué ocupa una sala, en el horario.';
 
@@ -20577,6 +20598,54 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get handoffVoided => 'Anuladas';
+
+  @override
+  String get handoverAddressCustomer => 'La dirección del propio cliente';
+
+  @override
+  String get handoverAddressField => 'Dirección de entrega';
+
+  @override
+  String handoverAddressLine(String address) {
+    return 'Dirección de entrega: $address';
+  }
+
+  @override
+  String get handoverAddressMissing =>
+      'Aún no hay dirección de entrega. Un pedido solo se confirma con una.';
+
+  @override
+  String get handoverAddressUnsaid =>
+      'Sin elección se toma la dirección de entrega predeterminada del cliente o, si no hay, la suya.';
+
+  @override
+  String get handoverField => 'Cómo se entrega la mercancía';
+
+  @override
+  String handoverLine(String mode) {
+    return 'Mercancía: $mode';
+  }
+
+  @override
+  String get handoverModeAsIs => 'Tal como están, donde se encuentran';
+
+  @override
+  String get handoverModeCounter => 'Entrega en el mostrador';
+
+  @override
+  String get handoverModeDelivered => 'Envío a una dirección';
+
+  @override
+  String get handoverModePickup => 'Recogida por el cliente';
+
+  @override
+  String handoverModeUnsaid(String mode) {
+    return 'Sin elección: $mode';
+  }
+
+  @override
+  String get handoverTaxPlaceWarning =>
+      'La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.';
 
   @override
   String get heldClassesNone => 'Ninguna clase impartida este mes.';
@@ -27973,6 +28042,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcpConfirmRoomOwnWork => 'Para su propio trabajo';
 
   @override
+  String mcpConfirmRoomPrice(String price) {
+    return 'Cuesta $price';
+  }
+
+  @override
   String mcpConfirmShareFrom(String pct, String date) {
     return 'Nueva parte de suscripción: $pct desde el $date';
   }
@@ -32332,6 +32406,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get onboardingWithTwinHint =>
       'Dos espacios con el mismo nombre: uno para probar, otro que es real. Ambos son suyos.';
+
+  @override
+  String get orderAddressRefused =>
+      'La mercancía se envía, pero el pedido no tiene dirección de entrega. Elija una en el pedido u otra forma de entrega.';
 
   @override
   String get orderAdvanceHint =>
@@ -38259,6 +38337,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quotesTitle => 'Presupuestos';
 
   @override
+  String get rateCardFor => 'Precio para';
+
+  @override
+  String get rateCardForEveryone => 'Todos los profesionales';
+
+  @override
   String get readStateDenied =>
       'No tiene acceso a esto. Si lo necesita, pídaselo a un administrador del espacio.';
 
@@ -39276,6 +39360,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomCustomerUnknown =>
+      'A este cliente no se le puede facturar aquí';
+
+  @override
+  String get refusalSessionRoomHireNotDue =>
+      'No se debe nada por esta reserva, o todavía no';
+
+  @override
+  String get refusalSessionRoomNoBillingCustomer =>
+      'Vincule primero un cliente de facturación';
+
+  @override
+  String get refusalSessionRoomNoHirePrice =>
+      'No hay precio de alquiler para esta sala, pregunte a la empresa';
+
+  @override
+  String get refusalSessionRoomNoHireService =>
+      'La empresa no ha elegido el servicio con el que se factura el alquiler';
+
+  @override
   String get refusalSessionRoomPlaceBooked =>
       'El espacio de la sala está reservado a esa hora.';
 
@@ -39429,6 +39533,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSessionRoomReserved => 'La sala está reservada a esa hora';
+
+  @override
+  String get refusalSessionRoomServiceUnknown =>
+      'Este servicio no se ofrece aquí';
 
   @override
   String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
@@ -44862,6 +44970,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Poner a la persona en la lista de espera';
 
   @override
+  String get settingChoiceSessionsRoomHireInvoicingMonth =>
+      'Una factura por mes';
+
+  @override
+  String get settingChoiceSessionsRoomHireInvoicingReservation =>
+      'Una factura por reserva';
+
+  @override
   String get settingChoiceSessionsRoomReserveApprovalAlways => 'Todas';
 
   @override
@@ -45384,6 +45500,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Años que un espacio de EE. UU. conserva sus registros cuando su estado pide más que la norma federal. Un plazo más largo se aplica a todos los registros; uno más corto no cambia nada. 0 significa que se aplica la regla de conservación. No es asesoramiento legal: confirme el plazo de su estado.';
 
   @override
+  String get settingHintSalesDefaultDeliveryMode =>
+      'Lo toma un presupuesto o pedido nuevo que no lo indica. La mercancía de un pedido de mostrador se entrega en el mostrador.';
+
+  @override
   String get settingHintSalesDeliveryCharges =>
       'Todavía no se cobra nada con este ajuste.';
 
@@ -45538,6 +45658,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsRequestWhenFull =>
       'Qué hace aceptar una solicitud cuando la clase está completa: se rechaza la aceptación y la solicitud sigue pendiente, o la persona pasa a la lista de espera.';
+
+  @override
+  String get settingHintSessionsRoomHireInvoicing =>
+      'Cuándo se factura una sala alquilada: cada reserva una vez terminada, o todo un mes en una sola factura tras su fin.';
+
+  @override
+  String get settingHintSessionsRoomHireLateShare =>
+      'La parte del precio que paga un profesional que cancela después del plazo. Vale la parte indicada al reservar. No se cobra nada si cancela usted, ni si fue usted quien reservó o movió la sala por última vez para él.';
+
+  @override
+  String get settingHintSessionsRoomHireService =>
+      'El servicio de su catálogo con el que se factura una sala alquilada; se aplica su tipo de impuesto. Sin él no se puede alquilar ninguna sala.';
 
   @override
   String get settingHintSessionsRoomReserveAheadDays =>
@@ -46110,6 +46242,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Conservación en EE. UU., estado (años)';
 
   @override
+  String get settingLabelSalesDefaultDeliveryMode =>
+      'Entrega de la mercancía en presupuestos y pedidos nuevos';
+
+  @override
   String get settingLabelSalesDeliveryCharges => 'Cobrar la entrega';
 
   @override
@@ -46262,6 +46398,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsRequestWhenFull =>
       'Clases: aceptar una solicitud si está completa';
+
+  @override
+  String get settingLabelSessionsRoomHireInvoicing =>
+      'Alquiler de salas: facturación';
+
+  @override
+  String get settingLabelSessionsRoomHireLateShare =>
+      'Alquiler de salas: cancelación tardía';
+
+  @override
+  String get settingLabelSessionsRoomHireService =>
+      'Alquiler de salas: servicio en la factura';
 
   @override
   String get settingLabelSessionsRoomReserveAheadDays =>
@@ -46472,6 +46620,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingSaved => 'Ajuste guardado';
+
+  @override
+  String get settingServiceGone =>
+      'El servicio elegido ya no se ofrece. Elija otro.';
+
+  @override
+  String get settingServiceNone => 'Ningún servicio elegido';
+
+  @override
+  String get settingServicePick => 'Elegir un servicio';
 
   @override
   String get settingUnitAttempts => 'intentos';
@@ -51034,6 +51192,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockPutAwayAlso => 'Colocar también en existencias';
 
   @override
+  String get stockPutAwayCheck => 'Comprobar';
+
+  @override
   String get stockPutAwayCost => 'Coste de estas mercancías';
 
   @override
@@ -51061,6 +51222,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockPutAwayLot => 'Código del lote';
+
+  @override
+  String get stockPutAwayMayBeSaved =>
+      'Es posible que la entrega se haya guardado. Compruebe el pedido antes de volver a intentarlo.';
 
   @override
   String stockPutAwayNotStock(String line) {
