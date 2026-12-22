@@ -44,4 +44,4 @@ $fn$;
 revoke execute on function public.supplier_party_members_v1(uuid) from public, anon;
 grant execute on function public.supplier_party_members_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1276);
+select public.set_deskilo_schema_version(1281);
