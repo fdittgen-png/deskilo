@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../../features/money/domain/room_level_kind.dart';
 import '../../../features/money/domain/room_rental.dart';
+import '../../codes/dk_code.dart';
 
 /// #2568 — the rented rooms in memory, with the server's rules the screen
 /// shows: a rental sits on a room of an external level, ends no earlier than
@@ -26,6 +32,34 @@ class FakeRoomRentalRepository implements RoomRentalRepository {
   final List<RoomRental> rentals;
   final List<RoomPlan> plans;
   final String supplierName;
+
+  /// Refuses renting a place in room [officeId] of [levelId] to a customer from day [first] to day [last], by the server's
+  /// rules, order, code and words (reservation_rental_guard): a rented floor is used room by room, a room only with an
+  /// active lease, inside its first and last day, and never by a customer, for whom no room is opened. No [officeId]
+  /// stands for the whole level. A place on the business's own floor passes.
+  void refuseCustomer({String? levelId, String? officeId, required DateTime first, required DateTime last}) {
+    final lease = rentals.where((r) => r.officeId == officeId).firstOrNull;
+    final rentedFloor = levels.any((l) => l.id == levelId && l.kind == LevelKind.external);
+    if (!rentedFloor && lease == null) return;
+    if (officeId == null) _refuse('whole_level', 'a rented room is booked room by room, not as a whole level');
+    if (lease == null || lease.status != RoomRentalStatus.active) _refuse('not_leased', 'that room is not rented');
+    // compared as written: the two sides may carry different clocks for the same day
+    final from = isoDay(lease.availableFrom);
+    if (isoDay(first).compareTo(from) < 0) {
+      _refuse('not_yet_available', 'that room is available from $from', day: from);
+    }
+    if (lease.availableUntil case final end? when isoDay(last).compareTo(isoDay(end)) > 0) {
+      _refuse('no_longer_available', 'that room is available until ${isoDay(end)}', day: isoDay(end));
+    }
+    _refuse('not_open_to_customer', 'that room is not open to you');
+  }
+
+  /// The refusal in the server's shape: its code, its [words], and its [reason] with a [day] as details.
+  Never _refuse(String reason, String words, {String? day}) => throw PostgrestException(
+    message: words,
+    code: DkCode.dkk48,
+    details: jsonEncode({'reason': reason, 'date': ?day}),
+  );
 
   @override
   Future<List<RoomPlan>> fetchPlans(String workspaceId) async => [...plans];

@@ -36,6 +36,10 @@ typedef OpenPlaceRateCard =
 /// Null for everyone else, who is then offered no way to it.
 final openPlaceRateCardProvider = Provider<OpenPlaceRateCard?>((ref) => null);
 
+/// How the rented rooms are opened, where a floor is marked as rented or own and a room's lease is recorded: the app puts it
+/// here for whoever manages them. Null for everyone else, who is then offered no way there.
+final openRentedRoomsProvider = Provider<Future<void> Function(BuildContext context, String workspaceId)?>((ref) => null);
+
 /// What a rental would cost, and by which line: the server's one quote.
 final rentalQuoteProvider = FutureProvider.autoDispose
     .family<RentalQuote?, ({String workspaceId, RentalPlace place, DateTime from, DateTime to, PriceUnit? unit})>(

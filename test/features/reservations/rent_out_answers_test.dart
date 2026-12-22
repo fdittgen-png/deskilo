@@ -5,6 +5,7 @@
 // without a lease: why it is refused, and the way to the lease or the floor, for whoever may change them.
 import 'package:deskilo/app/space_rental/place_rate_card.dart';
 import 'package:deskilo/app/space_rental/rentable_places.dart';
+import 'package:deskilo/app/space_rental/rented_rooms_way.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
@@ -86,6 +87,7 @@ Future<void> _open(
         }),
         myPermissionsProvider.overrideWithValue(rights),
         openPlaceRateCardFromApp,
+        openRentedRoomsFromApp,
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -125,7 +127,7 @@ Future<void> _rentOut(WidgetTester tester) async {
 }
 
 /// The refusal of a room of a rented floor without a lease, as the server answers it.
-Never _notLeased(String workspaceId, String customerId, RentalPlace place, DateTime startsAt, DateTime endsAt) =>
+Never _notLeased(RentalPlace place, DateTime startsAt, DateTime endsAt) =>
     throw const PostgrestException(
       message: 'that room is not rented',
       code: DkCode.dkk48,
@@ -139,6 +141,7 @@ void main() {
     expect(_key('read-failure'), findsNothing);
     await tester.tap(_key('space-rent-out-set-price'));
     await _frames(tester);
+    expect(find.byType(PlaceRateCard), findsOneWidget);
     await tester.tap(_key('space-rental-add-line'));
     await _frames(tester);
     await tester.tap(_key('space-rental-line-0-unit'));

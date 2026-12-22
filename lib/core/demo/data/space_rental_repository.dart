@@ -25,15 +25,24 @@ typedef DemoRentalBook =
     );
 
 class FakeSpaceRentalRepository implements SpaceRentalRepository {
-  FakeSpaceRentalRepository({this.book, this.parentOf, this.refuse, tz.Location? location, this.rules = const PriceUnitRules()})
-    : location = location ?? tz.UTC;
+  FakeSpaceRentalRepository({
+    this.book,
+    this.parentOf,
+    this.knowsCustomer,
+    this.refuse,
+    tz.Location? location,
+    this.rules = const PriceUnitRules(),
+  }) : location = location ?? tz.UTC;
 
   /// Books the rented place for the customer; the Demo's reservations, when wired.
   final DemoRentalBook? book;
 
-  /// Throws the server's refusal of a rental whose customer or place does not allow it, before its price is looked for; the
-  /// Demo's own rules, when wired.
-  final void Function(String workspaceId, String customerId, RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
+  /// Whether the business bills this customer today; everyone, when not wired.
+  final bool Function(String workspaceId, String customerId)? knowsCustomer;
+
+  /// Throws the server's refusal of a place that may not be rented out then, before its price is looked for; the Demo's
+  /// rented floors, when wired.
+  final void Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
 
   /// The place [place] belongs to (a seat's table, a table's office, an office's level); null for a level.
   final RentalPlace? Function(RentalPlace place)? parentOf;
@@ -164,7 +173,14 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     if (end == null || !end.isAfter(ask.startsAt)) {
       throw const PostgrestException(message: 'one place, and an end after the start', code: DkCode.dkk41);
     }
-    refuse?.call(workspaceId, ask.customerId, ask.place, ask.startsAt, end);
+    if (knowsCustomer?.call(workspaceId, ask.customerId) == false) {
+      throw const PostgrestException(
+        message: 'the customer is archived or not a billing customer here',
+        code: DkCode.dkk39,
+        details: 'space_rental_customer_unknown',
+      );
+    }
+    refuse?.call(ask.place, ask.startsAt, end);
     final q = await quote(workspaceId, ask.place, ask.startsAt, end, unit: unit);
     if (q == null) {
       throw const PostgrestException(message: 'the place has no rental price for this length', code: DkCode.dkk38);

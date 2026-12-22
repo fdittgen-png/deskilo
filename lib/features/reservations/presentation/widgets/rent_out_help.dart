@@ -10,11 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../money/domain/purchase.dart' show purchaseManagePermission;
 import '../../../money/domain/space_rental.dart';
-import '../../../money/presentation/widgets/rented_rooms_sheet.dart';
 import '../../../money/providers/space_rental_providers.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 
 /// What a quote is asked for: the place and the time, in the unit the length was chosen in.
 typedef RentalQuoteAsk = ({String workspaceId, RentalPlace place, DateTime from, DateTime to, PriceUnit? unit});
@@ -73,16 +70,10 @@ class RentedFloorActions extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final held = ref.watch(myPermissionsProvider);
-    if (!managesRentedRooms(ref.watch(enabledFeaturesSyncProvider).contains, held)) return const SizedBox.shrink();
+    final way = ref.watch(openRentedRoomsProvider);
+    if (way == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    void open() => unawaited(
-      showRentedRoomsSheet(
-        context,
-        workspaceId,
-        canMatch: held.any((p) => p.wireName == purchaseManagePermission),
-      ),
-    );
+    void open() => unawaited(way(context, workspaceId));
     return Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,

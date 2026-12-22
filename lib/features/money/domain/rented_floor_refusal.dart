@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 
 /// The rule of a rented floor that refused a booking, by its name in the refusal's details.
 enum RentedFloorRule {
@@ -39,8 +40,15 @@ RentedFloorRefusal? rentedFloorRefusalOf(Refusal refusal) {
   final Object? details;
   try {
     details = jsonDecode(refusal.details ?? '{}');
-  } on FormatException {
-    // still a rented floor's refusal: the code said so, only its rule is not known
+  } on FormatException catch (e, st) {
+    // still a rented floor's refusal, as its code says: only its rule is not known, and the words are general
+    TraceLogger.instance.log(
+      TraceLevel.debug,
+      'money',
+      'a rented floor refusal detail was not read',
+      error: e,
+      stackTrace: st,
+    );
     return (rule: null, day: null);
   }
   if (details is! Map<String, Object?>) return (rule: null, day: null);

@@ -12,8 +12,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
 import '../../domain/room_level_kind.dart';
 import '../../domain/room_rental.dart';
 import '../../providers/room_rental_providers.dart';
@@ -21,7 +19,7 @@ import 'lease_commitments_sheet.dart';
 import 'rented_room_dialog.dart';
 
 /// Opens the rented rooms: which floors the business rents, the lease of each room and who it is open to. The caller
-/// offers it to those who may manage the plan ([managesRentedRooms]).
+/// offers it to those who may manage the plan.
 Future<void> showRentedRoomsSheet(
   BuildContext context,
   String workspaceId, {
@@ -32,11 +30,6 @@ Future<void> showRentedRoomsSheet(
       builder: (_) =>
           RentedRoomsView(workspaceId: workspaceId, canMatch: canMatch),
     );
-
-/// Whether someone holding [held] changes the rented rooms, where [on] answers the business's features; the server asks the
-/// same of every change.
-bool managesRentedRooms(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
-    on(WorkspaceFeature.externalRooms) && held.any((p) => p.wireName == roomRentalManagePermission);
 
 /// The Money door to the rented rooms. The caller offers it to those who may
 /// manage the plan; the server decides again on every read and write.
