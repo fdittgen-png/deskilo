@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The record of one billing customer, read by everyone the page admits: who
-// it is, where, its tax numbers, how to reach it, the persons known there and
+// it is, where, its other addresses, its tax numbers, how to reach it, the persons known there and
 // the business it is linked to. Who manages the customers also has the doors to edit it, to its link and
 // to its account access. Beside the table it carries its own way to close; as
 // a page of its own, the bar above it leads back.
@@ -25,6 +25,7 @@ import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
+import 'customer_addresses_section.dart';
 import 'customer_contacts_section.dart';
 import 'held_classes_card.dart';
 
@@ -164,6 +165,9 @@ class BillingCustomerRecord extends ConsumerWidget {
             (l10n.workspaceCountryLabel, billingCountryName(l10n, customer)),
           ],
         ),
+        // a member's own identity has none: the server keeps other addresses for a customer alone
+        if (customer.isCustomerOnly)
+          CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: canManage),
         _Section(
           title: l10n.suppliersSectionTax,
           fields: [

@@ -16999,6 +16999,114 @@ abstract class AppLocalizations {
   /// **'Move this payment'**
   String get creditMoveTitle;
 
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get customerAddressAdd;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'An archived address is not the default. Take it back first.'**
+  String get customerAddressArchivedRefused;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list.'**
+  String get customerAddressCountryUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Default for delivery'**
+  String get customerAddressDefault;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'It replaces the default this customer has now.'**
+  String get customerAddressDefaultHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the address'**
+  String get customerAddressEditTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the address'**
+  String get customerAddressLabel;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own word for it, for example Warehouse'**
+  String get customerAddressLabelHint;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}'**
+  String customerAddressLabelInvalid(int max);
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'New address of the customer'**
+  String get customerAddressNewTitle;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Give a street, a postal code or a city.'**
+  String get customerAddressPlaceMissing;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get customerAddressRecipient;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'The address was not saved. Try again.'**
+  String get customerAddressSaveFailed;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this address meanwhile. Close it and open it again.'**
+  String get customerAddressStale;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long.'**
+  String get customerAddressTooLong;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'This address is no longer one of the customer’s. Nothing was saved.'**
+  String get customerAddressUnknown;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'No other address yet.'**
+  String get customerAddressesNone;
+
+  /// the other addresses in a customer's record: a label, a hint or a refusal
+  ///
+  /// In en, this message translates to:
+  /// **'Other addresses'**
+  String get customerAddressesTitle;
+
   /// #1916 invoice clauses: customerCapacityBusiness
   ///
   /// In en, this message translates to:

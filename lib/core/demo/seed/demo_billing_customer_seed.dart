@@ -55,12 +55,28 @@ const _customers = <BillingParty>[
 /// The customers the reference organisation resells through, sorted into a group of their own.
 const _resellers = CustomerGroup(id: 'demo-customer-group-resale', code: 'RESALE', name: 'Resellers');
 
-/// The reference organisation's customers, one of them in a group.
+/// Where Atelier Lumi takes its deliveries: another street than the one it is billed at.
+const _lumiWarehouse = CustomerAddress(
+  id: 'demo-customer-address-lumi',
+  subjectId: 'demo-customer-lumi',
+  draft: CustomerAddressDraft(
+    label: 'Warehouse',
+    recipient: 'Goods in',
+    street: '8 quai des Tilleuls',
+    postalCode: '34120',
+    city: 'Pezenas',
+    countryCode: 'FR',
+    defaultForDelivery: true,
+  ),
+);
+
+/// The reference organisation's customers, one of them in a group and with a second address.
 FakeBillingCustomerRepository seedDemoBillingCustomers(String workspaceId) {
   final repo = FakeBillingCustomerRepository();
   for (final customer in _customers) {
     repo.seed(workspaceId, customer);
   }
   repo.groups.seed(workspaceId, _resellers, members: const ['demo-customer-lumi']);
+  repo.addresses.seed(workspaceId, _lumiWarehouse);
   return repo;
 }

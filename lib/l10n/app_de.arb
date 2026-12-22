@@ -6071,6 +6071,24 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "Neue Adresse",
+  "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",
+  "customerAddressCountryUnknown": "Wählen Sie ein Land aus der Liste.",
+  "customerAddressDefault": "Standard für Lieferungen",
+  "customerAddressDefaultHint": "Sie ersetzt den bisherigen Standard dieses Kunden.",
+  "customerAddressEditTitle": "Adresse bearbeiten",
+  "customerAddressLabel": "Name der Adresse",
+  "customerAddressLabelHint": "Ihr eigenes Wort dafür, zum Beispiel Lager",
+  "customerAddressLabelInvalid": "{max, plural, one{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Adresse einen Namen mit höchstens {max} Zeichen.}}",
+  "customerAddressNewTitle": "Neue Adresse des Kunden",
+  "customerAddressPlaceMissing": "Geben Sie eine Straße, eine Postleitzahl oder einen Ort an.",
+  "customerAddressRecipient": "Empfänger",
+  "customerAddressSaveFailed": "Die Adresse wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "customerAddressStale": "Jemand hat diese Adresse inzwischen geändert. Schließen Sie sie und öffnen Sie sie erneut.",
+  "customerAddressTooLong": "Dieser Text ist zu lang.",
+  "customerAddressUnknown": "Diese Adresse gehört nicht mehr zum Kunden. Es wurde nichts gespeichert.",
+  "customerAddressesNone": "Noch keine weitere Adresse.",
+  "customerAddressesTitle": "Weitere Adressen",
   "customerCapacityBusiness": "Unternehmer",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"

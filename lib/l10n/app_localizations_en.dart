@@ -11187,6 +11187,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditMoveTitle => 'Move this payment';
 
   @override
+  String get customerAddressAdd => 'New address';
+
+  @override
+  String get customerAddressArchivedRefused =>
+      'An archived address is not the default. Take it back first.';
+
+  @override
+  String get customerAddressCountryUnknown => 'Choose a country from the list.';
+
+  @override
+  String get customerAddressDefault => 'Default for delivery';
+
+  @override
+  String get customerAddressDefaultHint =>
+      'It replaces the default this customer has now.';
+
+  @override
+  String get customerAddressEditTitle => 'Edit the address';
+
+  @override
+  String get customerAddressLabel => 'Name of the address';
+
+  @override
+  String get customerAddressLabelHint =>
+      'Your own word for it, for example Warehouse';
+
+  @override
+  String customerAddressLabelInvalid(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Give the address a name of at most $max characters.',
+      one: 'Give the address a name of at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerAddressNewTitle => 'New address of the customer';
+
+  @override
+  String get customerAddressPlaceMissing =>
+      'Give a street, a postal code or a city.';
+
+  @override
+  String get customerAddressRecipient => 'Recipient';
+
+  @override
+  String get customerAddressSaveFailed =>
+      'The address was not saved. Try again.';
+
+  @override
+  String get customerAddressStale =>
+      'Someone changed this address meanwhile. Close it and open it again.';
+
+  @override
+  String get customerAddressTooLong => 'This text is too long.';
+
+  @override
+  String get customerAddressUnknown =>
+      'This address is no longer one of the customer’s. Nothing was saved.';
+
+  @override
+  String get customerAddressesNone => 'No other address yet.';
+
+  @override
+  String get customerAddressesTitle => 'Other addresses';
+
+  @override
   String get customerCapacityBusiness => 'Business';
 
   @override
