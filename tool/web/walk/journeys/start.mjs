@@ -16,9 +16,11 @@ export default {
     await owner.step('accepts the privacy notice', async (app) => {
       await app.tap(t('consentCheckbox'));
       await app.tap(t('consentAccept'));
-      await app.see(t('onboardingTitle'));
+      await app.see(t('meNoSpaceTitle'));
     });
     await owner.step('creates a business', async (app) => {
+      await app.tap(t('meCreateSpace'));
+      await app.see(t('onboardingTitle'));
       await app.fill(t('workspaceNameLabel'), business);
       await app.tap(t('onboardingUseSuggested'));
       await app.see(t('onboardingConfirmIntro'));
