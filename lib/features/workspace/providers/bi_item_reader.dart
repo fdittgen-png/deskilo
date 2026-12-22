@@ -22,7 +22,6 @@ int? _figure(ItemMarginsKpi k, String moduleId) => switch (moduleId) {
 
 /// #3294 — one item figure of [k]. Unknown when the amount is (another
 /// currency, an inexact amount).
-@visibleForTesting
 BiMeasure itemMeasure(
   ItemMarginsKpi k,
   String moduleId, {
