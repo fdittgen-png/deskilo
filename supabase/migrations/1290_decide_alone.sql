@@ -769,4 +769,4 @@ end;
 $function$;
 revoke execute on function public.purchase_obligation_json(public.purchase_obligations) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1288);
+select public.set_deskilo_schema_version(1290);

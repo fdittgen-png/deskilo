@@ -130,6 +130,8 @@ void main() {
           'starts_local': '2026-12-21T10:00',
           'ends_local': '2026-12-21T11:30',
           'note': 'Bring the mats',
+          'price_minor': 5400,
+          'currency': 'EUR',
         },
       ),
     );
@@ -137,6 +139,7 @@ void main() {
     expect(find.textContaining('10:00–11:30'), findsOneWidget);
     expect(find.textContaining('own work'), findsOneWidget);
     expect(find.textContaining('Bring the mats'), findsOneWidget);
+    expect(find.textContaining('Costs €54.00'), findsOneWidget, reason: 'the person sees what they agree to pay');
   });
 
   testWidgets('Confirm sends one acceptance and says so', (tester) async {

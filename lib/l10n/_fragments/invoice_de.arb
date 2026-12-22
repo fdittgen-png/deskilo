@@ -847,6 +847,7 @@
     }
   },
   "journeyValidatorsMatch": "Zahlung zugeordnet — Entscheidung der Prüfer steht aus",
+  "journeyValidatorsPayment": "Eine Zahlung von {amount} wurde erfasst — sie wartet auf die Bestätigung der Prüfer",
   "journeyValidatorsWriteoff": "Ausbuchung des Restbetrags beantragt — Prüfer entscheiden",
   "journeyIssuerRefunds": "Gutschrift — {amount} an {name} erstatten und erfassen",
   "@journeyIssuerRefunds": {
@@ -981,7 +982,7 @@
   "journeyHowPaymentWorkspace": "Wartet auf das Geld. Nach der Frist sendet er die konfigurierten Mahnstufen — von Hand oder automatisch.",
   "journeyHowPaymentMember": "Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Space Bescheid weiß.",
   "journeyHowConfirmationWorkspace": "Ein anderer Admin bestätigt die gemeldete Zahlung; der Aussteller ordnet die verbuchte Zahlung dann der Rechnung zu (Als bezahlt markieren) — eine Validierungsregel kann die Zuordnung den Prüfern übergeben. Zu viel gezahlt? Eine Gutschrift. Zu wenig? Teilweise bezahlt, der Rest bleibt geschuldet bis zur Zahlung oder Ausbuchung.",
-  "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse.",
+  "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
   "journeyHowClosedMember": "Der Monat gilt als beglichen und die Rechnung bleibt für immer lesbar: Schnellansicht, PDF, Teilen.",
   "journeyTimelineTitle": "Verlauf",
@@ -1167,7 +1168,7 @@
   "wizardTodoNone": "Nichts mehr offen.",
   "wizardWhoValidators": "Prüfer",
   "registerPaymentTitle": "Zahlung erfassen",
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentAmount": "Betrag",
   "registerPaymentMethod": "Zahlungsart",

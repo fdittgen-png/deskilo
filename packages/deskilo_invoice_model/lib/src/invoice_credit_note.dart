@@ -9,6 +9,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 
+/// What an issued document says about how it was made.
+extension InvoiceMadeAs on Invoice {
+  /// Whether it was issued line by line, as an order's invoice is, and not for a member's month.
+  bool get isStandalone => source == 'standalone';
+}
+
 /// One line of the invoice that can still be credited.
 final class CreditableLine {
   const CreditableLine({
@@ -40,7 +46,7 @@ List<CreditableLine> creditableLines(
   Invoice invoice,
   Iterable<Invoice> invoices,
 ) {
-  if (invoice.source != 'standalone' ||
+  if (!invoice.isStandalone ||
       invoice.isVoided ||
       invoice.totalCents <= 0 ||
       invoice.creditOfInvoiceId != null) {

@@ -20,14 +20,17 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/setting_place.dart';
+import '../../domain/setting_service.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/setting_places_provider.dart';
+import '../../providers/setting_services_provider.dart';
 import '../../providers/settings_providers.dart';
 import '../screens/roles_screen_labels.dart';
 import '../setting_value_text.dart';
 import '../settings_labels.dart';
 import 'setting_edit_sheet.dart';
 import 'setting_place_sheet.dart';
+import 'setting_service_sheet.dart';
 
 /// The settings of [scope] (and [group], when given). [workspaceId] is null
 /// for the platform's own values; [canEdit] is whether the signed-in person
@@ -172,6 +175,8 @@ class _SettingTile extends ConsumerWidget {
     final money = appFormatOf(context).money;
     // #4495 -- a setting that names a place says which place, in words
     final places = d.key == settingKeyInvoiceSalePlace && workspaceId != null ? ref.watch(settingPlacesProvider(workspaceId!)).value : null;
+    // and one that names a service says its name
+    final services = d.key == settingKeyRoomHireService && workspaceId != null ? ref.watch(settingServicesProvider(workspaceId!)).value : null;
     final lines = [
       ?settingHint(l10n, d.key),
       ?settingRangeText(l10n, d, money),
@@ -210,7 +215,11 @@ class _SettingTile extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(places == null ? settingNowText(l10n, d, value, _valueText(context, value), money) : placeSettingText(l10n, '$value', places)),
+                child: Text(switch ((places, services)) {
+                  (final places?, _) => placeSettingText(l10n, '$value', places),
+                  (_, final services?) => serviceSettingText(l10n, '$value', services),
+                  _ => settingNowText(l10n, d, value, _valueText(context, value), money),
+                }),
               ),
               IconButton(
                 key: ValueKey('setting-history-${d.key}'),
@@ -275,6 +284,14 @@ class _SettingTile extends ConsumerWidget {
       final places = await ref.read(settingPlacesProvider(workspaceId!).future);
       if (!context.mounted) return;
       final picked = await showSettingPlaceSheet(context, commands, definition: d, workspaceId: workspaceId!, places: places, current: '$current');
+      if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
+      return;
+    }
+    if (d.key == settingKeyRoomHireService && workspaceId != null) {
+      final services = await ref.read(settingServicesProvider(workspaceId!).future);
+      if (!context.mounted) return;
+      final commands = ref.read(settingsCommandsProvider);
+      final picked = await showSettingServiceSheet(context, commands, definition: d, workspaceId: workspaceId!, services: services, current: '$current');
       if (picked) ref..invalidate(settingsSetProvider(workspaceId))..invalidate(currentSettingsProvider);
       return;
     }

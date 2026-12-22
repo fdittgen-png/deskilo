@@ -43,6 +43,22 @@ enum SessionRoomRefusalReason {
   cancelClosed('cancel_closed'),
   peopleBooked('people_booked'),
 
+  // hiring a room for one's own work
+  noHirePrice('no_hire_price'),
+
+  /// Nobody is named to invoice the practitioner's hire to.
+  noBillingCustomer('no_billing_customer'),
+
+  /// The business has not chosen the service the hire is invoiced as.
+  noHireService('no_hire_service'),
+
+  /// The service chosen for it is not one the business has on offer.
+  serviceUnknown('service_unknown'),
+
+  /// Nothing is owed for the reservation, or not yet.
+  hireNotDue('hire_not_due'),
+  customerUnknown('customer_unknown'),
+
   /// A reason this app does not know.
   other('');
 

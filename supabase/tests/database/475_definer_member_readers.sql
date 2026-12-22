@@ -44,6 +44,12 @@ insert into listed (sig, reason) values
    'allows or stops partial deliveries to one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('set_customer_group_v1(uuid,uuid,uuid)',
    'puts one customer of the business in a group, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
+  ('customer_addresses_v1(uuid,uuid)',
+   'the addresses of one customer of the business, read under manageBillingCustomers or a finance right (billing_customers_readable): members are read only to know the subject is a customer of the business'),
+  ('save_customer_address_v1(uuid,uuid,uuid,jsonb)',
+   'writes an address of one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
+  ('archive_customer_address_v1(uuid,uuid,uuid,boolean,integer)',
+   'archives an address of one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('keep_one_time_customer_v1(uuid,uuid)',
    'turns one customer of the business into a regular one, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('save_customer_order_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)',
@@ -265,7 +271,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 82, 'the list holds 82 reasoned exceptions');
+select ok((select count(*) from listed) = 85, 'the list holds 85 reasoned exceptions');
 
 select * from finish();
 rollback;

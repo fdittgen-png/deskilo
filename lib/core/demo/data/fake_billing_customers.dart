@@ -29,6 +29,13 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
         of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
   );
 
+  /// The other addresses of these customers.
+  @override
+  late final FakeCustomerAddressRepository addresses = FakeCustomerAddressRepository(
+    mayManage: () => mayManage(),
+    isCustomer: groups.isCustomer,
+  );
+
   /// Whether these customers and their groups allow partial deliveries.
   @override
   late final FakeSalesPolicyRepository policies = FakeSalesPolicyRepository(
@@ -404,5 +411,124 @@ class FakeCustomerGroupRepository implements CustomerGroupRepository {
     final group = _of(workspaceId)[groupId] ?? _refuse(DkCode.dku12);
     if (group.archived && _groupOf[subjectId] != groupId) _refuse(DkCode.dku13);
     _groupOf[subjectId] = groupId;
+  }
+}
+
+/// The other addresses of the Demo's customers, with the server's own rules: the right, a billing customer only, the
+/// revision, one default per customer, an archived address never the default. A refusal carries the server's code, so
+/// the commands word it as they word the server's.
+class FakeCustomerAddressRepository implements CustomerAddressRepository {
+  FakeCustomerAddressRepository({required this.mayManage, required this.isCustomer});
+
+  /// Whether the signed-in person manages the billing customers.
+  final bool Function() mayManage;
+
+  /// Whether a subject is a billing customer of a business.
+  final bool Function(String workspaceId, String subjectId) isCustomer;
+
+  final Map<String, Map<String, CustomerAddress>> _addresses = {};
+  final Map<String, CustomerAddress> _done = {};
+  int _next = 1;
+
+  /// An error the next save raises after it was made, once: the save arrived, its caller hears this instead.
+  Object? loseNextAnswer;
+
+  /// An error every read of the addresses raises while it is set.
+  Object? failReads;
+
+  Map<String, CustomerAddress> _of(String workspaceId) => _addresses.putIfAbsent(workspaceId, () => {});
+
+  /// Adds [address] to [workspaceId].
+  void seed(String workspaceId, CustomerAddress address) => _of(workspaceId)[address.id] = address;
+
+  Never _refuse(String code, [String? detail]) =>
+      throw PostgrestException(message: 'customer address: $code', code: code, details: detail);
+
+  /// [address] as the business holds it now, at the revision it was read; an unknown one and an old revision are refused.
+  CustomerAddress _held(String workspaceId, CustomerAddress address) {
+    final held = _of(workspaceId)[address.id] ?? _refuse(DkCode.dku15);
+    if (held.revision != address.revision) _refuse(DkCode.dku05);
+    return held;
+  }
+
+  /// [a] at its next revision, archived or not, and never the default by this change.
+  static CustomerAddress _freed(CustomerAddress a, {required bool archived}) => CustomerAddress(
+    id: a.id,
+    subjectId: a.subjectId,
+    draft: CustomerAddressDraft(
+      label: a.draft.label,
+      recipient: a.draft.recipient,
+      street: a.draft.street,
+      postalCode: a.draft.postalCode,
+      city: a.draft.city,
+      subdivision: a.draft.subdivision,
+      countryCode: a.draft.countryCode,
+      phone: a.draft.phone,
+      note: a.draft.note,
+    ),
+    archived: archived,
+    revision: a.revision + 1,
+  );
+
+  /// The server's order: those in use first, the default first among them, then by label.
+  static int _inUseFirst(CustomerAddress a, CustomerAddress b) {
+    if (a.archived != b.archived) return a.archived ? 1 : -1;
+    if (a.draft.defaultForDelivery != b.draft.defaultForDelivery) return a.draft.defaultForDelivery ? -1 : 1;
+    return compareNames(a.draft.label, b.draft.label);
+  }
+
+  @override
+  Future<List<CustomerAddress>> addresses(String workspaceId, String subjectId) async {
+    if (failReads case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
+    if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
+    return _of(workspaceId).values.where((a) => a.subjectId == subjectId).toList()..sort(_inUseFirst);
+  }
+
+  @override
+  Future<CustomerAddress> save(
+    String workspaceId,
+    String subjectId,
+    CustomerAddressDraft draft, {
+    CustomerAddress? existing,
+    required String requestId,
+  }) async {
+    if (!mayManage()) _refuse(DkCode.dkn01);
+    if (_done[requestId] case final done?) return done;
+    if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
+    final all = _of(workspaceId);
+    final held = existing == null ? null : _held(workspaceId, existing);
+    if (validateCustomerAddress(draft).keys.firstOrNull case final field?) _refuse(DkCode.dku14, field);
+    if (draft.defaultForDelivery && (held?.archived ?? false)) _refuse(DkCode.dku16);
+    if (draft.defaultForDelivery) {
+      for (final a in all.values.toList()) {
+        if (a.subjectId == subjectId && a.draft.defaultForDelivery && a.id != held?.id) {
+          all[a.id] = _freed(a, archived: a.archived);
+        }
+      }
+    }
+    final wire = draft.toWire();
+    final saved = CustomerAddress.fromJson({
+      ...wire,
+      'id': held?.id ?? 'customer-address-${_next++}',
+      'subject_id': subjectId,
+      'archived': held?.archived ?? false,
+      'revision': (held?.revision ?? 0) + 1,
+    });
+    _done[requestId] = all[saved.id] = saved;
+    final lost = loseNextAnswer;
+    loseNextAnswer = null;
+    if (lost != null) Error.throwWithStackTrace(lost, StackTrace.current);
+    return saved;
+  }
+
+  @override
+  Future<void> setArchived(
+    String workspaceId,
+    CustomerAddress address, {
+    required bool archived,
+    required String requestId,
+  }) async {
+    if (!mayManage()) _refuse(DkCode.dkn01);
+    _of(workspaceId)[address.id] = _freed(_held(workspaceId, address), archived: archived);
   }
 }
