@@ -1841,8 +1841,9 @@ jobs:
         uses: ./.github/actions/local-stack
 
       # The property no pgTAP file can prove, because each is one transaction and
-      # a race needs two connections. The script holds the list of them; the
-      # report rows below read the verdicts it leaves as outputs.
+      # a race needs two connections. The script holds the list of them, and of
+      # the check of posted documents, which works while they wait; the report
+      # rows below read the verdicts it leaves as outputs.
       - name: Two real sessions
         id: race
         if: steps.migrations.outcome == 'success'
@@ -1870,6 +1871,8 @@ jobs:
               "${{ steps.race.outputs.flags || steps.race.outcome }}"
             printf 'MCP races|%s|two sessions per case: one booking per intent and a refused rival, one event per void and subscription request id, one decision per person across the app and MCP\n' \
               "${{ steps.race.outputs.mcp || steps.race.outcome }}"
+            printf 'Posted documents|%s|every write tried on the posted rows the suite makes: the owner and an assistant change nothing, and what the server role still can is listed with its reason\n' \
+              "${{ steps.race.outputs.posted || steps.race.outcome }}"
           } > report/database-races.psv
           cat report/database-races.psv
 
