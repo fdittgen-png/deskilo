@@ -9,10 +9,12 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../domain/roster_payment.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_clients.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_roster_refusal.dart';
+import 'in_memory_place_payments.dart';
 
 class InMemorySessionRoster implements SessionRosterPort {
   /// [sessions] with their places; [mine] the ids of those the caller's practitioner gives; [now] the clock;
@@ -22,6 +24,8 @@ class InMemorySessionRoster implements SessionRosterPort {
     required this._mine,
     required this._now,
     this.badgeHolder,
+    this.payments,
+    this.tellsMoney,
   }) {
     for (final s in sessions) {
       _sessions[s.sessionId] = s;
@@ -29,6 +33,12 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   final Set<String> _mine;
+
+  /// What the classes cost and the people hold; null where a roster tells nobody what a place owes.
+  final InMemoryPlacePayments? payments;
+
+  /// Whether the reader is told what a place owes and what paid it, as the server decides from their rights; null tells.
+  final bool Function()? tellsMoney;
 
   /// The member a badge belongs to, for the door check-in beside these rosters (InMemorySessionDoor); null resolves no
   /// badge, so every one is unknown.
@@ -51,6 +61,13 @@ class InMemorySessionRoster implements SessionRosterPort {
 
   /// Every session with its places as they stand; the door check-in looks for a person's place among them.
   Iterable<SessionRoster> get sessions => _sessions.values;
+
+  /// The place of [bookingId], with what would pay it now; null when no session holds it.
+  RosterPlace? placeOf(String bookingId) =>
+      _sessions.values.expand((s) => s.places).where((p) => p.bookingId == bookingId).firstOrNull;
+
+  /// Puts [place] where its booking stands.
+  void replacePlace(RosterPlace place) => _put(_find(place.bookingId).$1, place);
 
   /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
   void close(String sessionId) {
@@ -105,9 +122,24 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   @override
-  Future<SessionRoster> roster(String workspaceId, String sessionId) async =>
-      _sessions[sessionId] ??
-      (throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire));
+  Future<SessionRoster> roster(String workspaceId, String sessionId) async => switch (_sessions[sessionId]) {
+    null => throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire),
+    final s when tellsMoney?.call() ?? true => s.withPlaces([for (final p in s.places) _withPassHeld(p)]),
+    final s => s.withPlaces([for (final p in s.places) p.withPayment(null)]),
+  };
+
+  /// [place] saying whether its person holds what would pay it now: a pass sold meanwhile counts.
+  RosterPlace _withPassHeld(RosterPlace place) {
+    final payment = place.payment;
+    if (payment?.openMinor == null) return place;
+    return place.withPayment(
+      PlacePayment(
+        currency: payment!.currency,
+        openMinor: payment.openMinor,
+        passHeld: payments?.holds(place.memberId) ?? payment.passHeld,
+      ),
+    );
+  }
 
   /// Checks [bookingId] in; [via] is the path the place keeps (the roster, or the door when the door check-in calls
   /// it), so the roster shows how the person arrived.
@@ -226,6 +258,7 @@ class InMemorySessionRoster implements SessionRosterPort {
           memberId: memberId,
           person: client.display,
           state: RosterPlaceState.booked,
+          payment: payments?.placeOf(sessionId, memberId),
         );
     if (own == null) _sessions[sessionId] = session.withPlaces([...session.places, place]);
     final answer = await checkIn(workspaceId, requestId: '$requestId:in', bookingId: place.bookingId);
@@ -239,6 +272,7 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// The place of [bookingId] taken off its session, as a cancelled booking leaves the server's roster; false when no
   /// session holds it (already cancelled, or unknown). The business's cancel sheet in memory calls it.
   bool dropPlace(String bookingId) {
+    if (placeOf(bookingId) case final p?) payments?.cancelled(p.memberId, p.payment);
     for (final s in _sessions.values) {
       if (s.places.any((p) => p.bookingId == bookingId)) {
         _sessions[s.sessionId] = s.withPlaces([

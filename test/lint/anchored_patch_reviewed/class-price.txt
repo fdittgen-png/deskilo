@@ -1,0 +1,7 @@
+# restates session_generate from its snapshot (supabase/schema/functions), which carries the patches made since 1167; the
+# change is the lock on the service at its start and the call that prices the sessions at its end (6 lines). pgTAP 674,
+# 760, 774 and 951 run it, and 958 its price.
+session_generate@1296
+# restates session_book_core from its snapshot, which carries the patches made since 1236; the change is the count of the
+# places, now session_places_taken with the same states (1 line). pgTAP 679, 814, 947 and 958 run it.
+session_book_core@1296

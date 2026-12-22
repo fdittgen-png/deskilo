@@ -36,6 +36,7 @@ import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'business_cancel_sheet.dart';
+import 'roster_place_payment.dart';
 import 'session_join_requests_panel.dart';
 import 'session_note_card.dart';
 import 'session_roster_words.dart';
@@ -162,6 +163,7 @@ class _Places extends ConsumerWidget {
           key: const ValueKey('roster-participants'),
           style: theme.textTheme.titleMedium,
         ),
+        RosterOpenTotal(roster: roster),
         const SizedBox(height: AppSpacing.sm),
         // #5254 -- what waits on the device, and sending it now (the roster's read delivers it)
         if (unsent > 0)
@@ -263,6 +265,7 @@ class _PlaceTile extends ConsumerWidget {
           children: [
             Text(place.person, style: Theme.of(context).textTheme.titleSmall),
             Text(status, key: ValueKey('roster-state-${place.bookingId}')),
+            RosterPlacePayment(place: place, workspaceId: workspaceId),
             if (queued case final q?) _QueuedNote(entry: q, workspaceId: workspaceId),
             if (acts &&
                 !waits &&

@@ -39236,6 +39236,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.';
 
   @override
+  String get refusalRosterNothingOpen => 'Esta plaza no debe nada.';
+
+  @override
+  String get refusalRosterPlaceSettled =>
+      'Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.';
+
+  @override
+  String get refusalRosterPurchaseRunning =>
+      'Esta plaza se está pagando en línea. Espere a que termine ese pago.';
+
+  @override
   String get refusalServiceCategory =>
       'Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.';
 
@@ -42413,6 +42424,104 @@ class AppLocalizationsEs extends AppLocalizations {
   String roomRentWindowOpen(String from) {
     return 'Desde el $from, sin fecha de fin';
   }
+
+  @override
+  String rosterCannotInvoice(String what) {
+    return 'Esta clase aún no se puede facturar. Falta: $what.';
+  }
+
+  @override
+  String get rosterCharge => 'Cobrar esta clase';
+
+  @override
+  String rosterCharged(String person, String number, String amount) {
+    return '$person: factura $number emitida, $amount.';
+  }
+
+  @override
+  String rosterOpenNoPass(String price) {
+    return 'Sin bono · $price pendiente';
+  }
+
+  @override
+  String rosterOpenTotal(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pendientes',
+      one: '$count pendiente',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String rosterOpenUnpaid(String price) {
+    return 'Sin pagar · $price pendiente';
+  }
+
+  @override
+  String rosterPaidInvoice(String number) {
+    return 'Cobrado · factura $number';
+  }
+
+  @override
+  String rosterPaidInvoiceCredited(String number) {
+    return 'Cobrado · factura $number, abonada';
+  }
+
+  @override
+  String get rosterPaidMembership => 'Suscripción';
+
+  @override
+  String get rosterPaidOnline => 'Pago en línea en curso';
+
+  @override
+  String get rosterPaidOther => 'Pagado';
+
+  @override
+  String get rosterPaidPass => 'Bono';
+
+  @override
+  String rosterPaidPassLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bono · quedan $count',
+      one: 'Bono · queda $count',
+      zero: 'Bono · agotado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rosterPaidTrial => 'Clase de prueba';
+
+  @override
+  String rosterPassSoldPays(String person) {
+    return 'Bono vendido a $person. Cuando la factura esté pagada, elija «Usar un bono» para pagar esta clase.';
+  }
+
+  @override
+  String rosterPassUsed(String person) {
+    return '$person: el bono ha pagado esta clase.';
+  }
+
+  @override
+  String rosterPaymentActions(String person) {
+    return 'Pago de $person';
+  }
+
+  @override
+  String rosterPriceVat(String amount) {
+    return '$amount IVA incluido';
+  }
+
+  @override
+  String get rosterSettleLost =>
+      'La respuesta no ha llegado: no se sabe si esta clase está pagada. Puede volver a intentarlo, nada se cobra dos veces.';
+
+  @override
+  String get rosterUsePass => 'Usar un bono';
 
   @override
   String get saftContactIntro =>

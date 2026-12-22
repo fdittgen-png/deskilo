@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'roster_payment.dart';
 import 'session_clients.dart' show ClientChoice;
 
 /// The longest span a day list covers, as the server allows (session_my_day_v1).
@@ -119,6 +120,7 @@ class RosterPlace {
     required this.state,
     this.checkedInAt,
     this.checkedInVia,
+    this.payment,
   });
 
   factory RosterPlace.fromJson(Object? json) {
@@ -130,6 +132,7 @@ class RosterPlace {
       state: RosterPlaceState.of(r.stringOrNull('state')),
       checkedInAt: r.dateTimeOrNull('checked_in_at'),
       checkedInVia: r.stringOrNull('checked_in_via'),
+      payment: PlacePayment.of(r),
     );
   }
 
@@ -141,6 +144,9 @@ class RosterPlace {
 
   /// 'roster', 'me' or 'door'; null when not checked in.
   final String? checkedInVia;
+
+  /// What the place owes and what paid it; null when the roster does not tell this reader.
+  final PlacePayment? payment;
 
   /// [checkedInVia], decoded.
   RosterCheckInPath get path => RosterCheckInPath.of(checkedInVia);
@@ -156,6 +162,18 @@ class RosterPlace {
     state: next,
     checkedInAt: next == RosterPlaceState.attended ? checkedInAt : null,
     checkedInVia: next == RosterPlaceState.attended ? via : null,
+    payment: payment,
+  );
+
+  /// The same place with [next] as its payment, null for a reader who is not told.
+  RosterPlace withPayment(PlacePayment? next) => RosterPlace(
+    bookingId: bookingId,
+    memberId: memberId,
+    person: person,
+    state: state,
+    checkedInAt: checkedInAt,
+    checkedInVia: checkedInVia,
+    payment: next,
   );
 }
 
@@ -203,6 +221,9 @@ class SessionRoster {
   /// When the attendance closes; null when the server did not say.
   final DateTime? closesAt;
   final List<RosterPlace> places;
+
+  /// The places that owe the class, as far as the roster tells this reader.
+  Iterable<RosterPlace> get openPlaces => places.where((p) => p.payment?.openMinor != null);
 
   /// Attendance is closed: nobody is checked in or marked any more.
   bool get closed => state == RosterSessionState.completed;
