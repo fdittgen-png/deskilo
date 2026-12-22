@@ -18,7 +18,6 @@ import 'package:meta/meta.dart';
 
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
-import '../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../workspace/domain/payment_instructions.dart';
 import '../../workspace/domain/workspace.dart';
 import 'invoice_client_block.dart';
@@ -29,7 +28,10 @@ import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
 import 'period_label.dart';
 import 'report_data_tax_rules.dart';
+import 'seller_address.dart';
 import 'stamp_duty.dart';
+
+export 'seller_address.dart' show siteAddressOf, siteNameOf;
 
 /// The LEGAL mention variables (#480) shared by every document's data
 /// model: the seller's statutory lines and the payment clauses. Which
@@ -109,7 +111,7 @@ Map<String, Object?> legalMentionData(
     'account_holder': workspace?.name ?? '',
     'payment_reference': pay.reference,
     'seller_legal_form': frozen?.legalForm ?? legal.legalForm,
-    'seller_registration': frozen?.registration ?? legal.registration,
+    'seller_registration': printedRegistration(sellerCountry, frozen, seller, workspace),
     // #2360/#2361 -- a Swiss UID, a Canadian business number and the Quebec
     // number print the way their country shows them (the add-on formats).
     'seller_vat_id': identity.vatId,
@@ -233,8 +235,8 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
     // #480 — quantity, unit price and per-line VAT so a template can print
     // the statutory line detail.
     // #4162 -- a commercial line states its exact quantity, unit and price.
-    'qty': line.printedQuantity,
-    'unit_price': line.printedUnitPrice ??
+    'qty': lineQuantityText(strings, line),
+    'unit_price': lineUnitPriceText(line, currency) ??
         currency.formatMinor(
             line.quantity > 1 ? quoted ~/ line.quantity : quoted),
     'vat_rate': line.vatPercent > 0 && !invoice.isSalesTax
@@ -293,7 +295,7 @@ Map<String, Object?> invoiceReportData(
   );
   return <String, Object?>{
     'workspace': invoice.workspaceName,
-    'workspace_address': invoice.workspaceAddress,
+    'workspace_address': invoiceSellerAddress(strings, invoice, workspace),
     // #946 — the site the document concerns, when it is not the default
     // one, and the other sites the month's attendance stood at.
     'site_name': siteNameOf(invoice),
@@ -301,7 +303,7 @@ Map<String, Object?> invoiceReportData(
     'usage_sites': usageSitesOf(invoice),
     'member': invoice.clientName,
     'number': invoice.number,
-    'period': invoicePeriodLabelOf(strings.documentDateLocale, invoice),
+    'period': invoicePeriodText(strings, invoice, dateFormat),
     // #1002 — the month's name and the year on their own, for a designed
     // label such as « {{ period_month }} 100 % ».
     'period_month': monthNameOf(strings.localeName, invoice.period),
@@ -314,7 +316,7 @@ Map<String, Object?> invoiceReportData(
     // #922 — what Chorus Pro reads from the XML, said on the paper too.
     'purchase_order': invoice.buyerParty?.orderReference ?? '',
     'buyer_reference': invoice.buyerParty?.reference ?? '',
-    'issued_by': invoice.issuerName,
+    'issued_by': '', // a stated name only: InvoicePrintPeople.data
     'replaces': invoice.replacesNumber,
     ...documentTotalData(invoice.currency, currency, invoice.totalCents),
     'charges': currency.formatMinor(invoice.chargesCents),
@@ -389,28 +391,6 @@ String _invoiceReferenceOf(Invoice invoice, Workspace? workspace, {required bool
 /// An unnumbered document (a preview) is not legacy: it qualifies live.
 bool isLegacyInvoice(Invoice invoice) =>
     invoice.legalSnapshot == null && invoice.number.isNotEmpty;
-
-/// #946 — the site a document concerns, when it is not the default one.
-String siteNameOf(Invoice invoice) {
-  final seller = invoice.sellerParty;
-  return seller == null || seller.siteDefault ? '' : seller.site;
-}
-
-/// #946 — that site's address on one line, '' at the default site.
-String siteAddressOf(Invoice invoice) {
-  final seller = invoice.sellerParty;
-  if (seller == null || seller.siteDefault) return '';
-  // #3649 -- in the order of the site's country, written as given.
-  return [
-    seller.street.trim(),
-    ...postalLayoutOf(seller.country).render(
-      postalCode: seller.postalCode,
-      city: seller.city,
-      region: seller.subdivision,
-      capitals: false,
-    ),
-  ].where((l) => l.isNotEmpty).join(', ');
-}
 
 /// #946 — the other sites the month's attendance stood at.
 String usageSitesOf(Invoice invoice) {

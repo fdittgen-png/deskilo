@@ -730,7 +730,7 @@
 
       "sessions": 2,
 
-      "stock": 71,
+      "stock": 70,
 
       "visits": 3,
 
@@ -818,7 +818,7 @@
     {"id":"lib/features/money/domain/fr_ereporting.dart#frEReport(Iterable<Invoice> invoices,{required DateTime start,required DateTime end,required TaxReferenceSet reference,required DateTime Function(DateTime instant) dayOf,Map<String, InvoiceMatch> matches,Map<String, List<TaxPointPayment>> instalments,required EReportingBasis basis,String currency})","cog":6,"cyc":10,"len":108,"params":9},
     {"id":"lib/features/money/domain/invoice_pdf.dart#buildBandedLetterPdf({required InvoiceReport report,required String pageLabel,Map<String, Uint8List> reportImages,required String documentTitle,required pw.Font baseFont,required pw.Font boldFont,String watermark})","cog":1,"cyc":2,"len":39,"params":7},
     {"id":"lib/features/money/domain/invoicing_wizard.dart#WizardTally.copyWith({int? issued,int? shared,int? reminded,int? paymentsDecided,int? paymentsRegistered,int? matched,int? settled,int? writeoffs,int? refunds})","cog":0,"cyc":10,"len":22,"params":9},
-    {"id":"lib/features/money/domain/report_data.dart#legalMentionData(ReportStrings strings,Workspace? workspace,{required TaxReferenceSet reference,InvoiceParty? seller,InvoiceParty? buyer,String clientAddress,String clientName,bool reverseCharged,String counterpartyCategory,List<String> rateExemptionReasons,PaymentTerms? memberTerms,LegalClauseSnapshot? frozen,bool legacy,String? memberCapacity})","cog":3,"cyc":24,"len":118,"params":14},
+    {"id":"lib/features/money/domain/report_data.dart#legalMentionData(ReportStrings strings,Workspace? workspace,{required TaxReferenceSet reference,InvoiceParty? seller,InvoiceParty? buyer,String clientAddress,String clientName,bool reverseCharged,String counterpartyCategory,List<String> rateExemptionReasons,PaymentTerms? memberTerms,LegalClauseSnapshot? frozen,bool legacy,String? memberCapacity})","cog":3,"cyc":23,"len":118,"params":14},
     {"id":"lib/features/money/domain/report_data.dart#invoiceReportData(ReportStrings strings,Invoice invoice,{required TaxReferenceSet reference,required bool proforma,required bool copy,Workspace? workspace,PaymentTerms? memberTerms,DateTime? dueAt,String? memberCapacity})","cog":14,"cyc":19,"len":118,"params":9},
     {"id":"lib/features/money/domain/report_layout/layout_render.dart#buildLayoutPdf({required LayoutDocument document,required Map<String, Object?> data,required String documentTitle,required String pageLabel,required pw.Font baseFont,required pw.Font boldFont,Map<String, Uint8List> images,String watermark,String signatureLabel,String signature,List<pw.Widget> additionalBody,pw.Page? lastPage})","cog":0,"cyc":4,"len":38,"params":12},
     {"id":"lib/features/money/domain/report_letter_layouts.dart#defaultLetterLayoutXml(String kindId,LetterStrings s,{AddressWindow window})","cog":3,"cyc":14,"len":214,"params":3},
@@ -830,8 +830,8 @@
     {"id":"lib/features/money/presentation/report_design_actions.dart#exportReportDesign(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required ReportBands bands,required DateTime exportedAt})","cog":3,"cyc":3,"len":37,"params":7},
     {"id":"lib/features/money/presentation/report_layout_design_actions.dart#exportReportLayout(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required String layoutXml,required DateTime exportedAt,Map<String, String> texts})","cog":3,"cyc":3,"len":36,"params":8},
     {"id":"lib/features/money/presentation/screens/money_member_documents.dart#MoneyMemberDocuments._letterData(String docId,String period,AppLocalizations docL10n,String language,({String id, String name, int pct}) who,{AgreementFacts? agreement,PaymentsFacts? payments})","cog":1,"cyc":4,"len":27,"params":7},
-    {"id":"lib/features/money/presentation/usage_report_data.dart#usageReportData(BuildContext context,WidgetRef ref,{required String period,required String memberId,required String memberName,AppLocalizations? l10nOverride,String? localeName})","cog":6,"cyc":25,"len":97,"params":7},
-    {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":160,"params":1},
+    {"id":"lib/features/money/presentation/usage_report_data.dart#usageReportData(BuildContext context,WidgetRef ref,{required String period,required String memberId,required String memberName,AppLocalizations? l10nOverride,String? localeName})","cog":6,"cyc":24,"len":97,"params":7},
+    {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":152,"params":1},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#showEInvoiceSheet(BuildContext context,{required EInvoiceRoute route,required EInvoiceReadiness readiness,required bool canFixIdentity,bool canSend,bool canSendCustomer,bool identityFixedSince,String validator,String sendChannel,List<ChannelGap> sendGaps,List<EInvoiceMandate> mandates,required DateTime today})","cog":0,"cyc":1,"len":37,"params":12},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#_EInvoiceBody.build(BuildContext context)","cog":28,"cyc":26,"len":233,"params":1},
     {"id":"lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context)","cog":26,"cyc":20,"len":206,"params":1},
@@ -871,7 +871,6 @@
     {"id":"lib/features/reservations/presentation/widgets/seat_list_view.dart#SeatListView._officeRows(BuildContext context,WidgetRef ref,String officeId,{required String? levelName,required bool byLevel,required String? wholeLevelName,required String currency,required Set<String> placed})","cog":17,"cyc":13,"len":79,"params":8},
     {"id":"lib/features/reservations/presentation/widgets/seat_list_view.dart#SeatListView._seatRow(BuildContext context,WidgetRef ref,Seat seat,double indent,String place)","cog":20,"cyc":29,"len":147,"params":5},
     {"id":"lib/features/reservations/presentation/widgets/space_act_form.dart#SpaceActFormState.build(BuildContext context)","cog":20,"cyc":12,"len":159,"params":1},
-    {"id":"lib/features/stock/presentation/purchase_order_putaway.dart#showPutAwaySheet(BuildContext context,PutAwayServices services,{required String workspaceId,required PurchaseOrder order,required PurchaseOrderReceipt receipt,required List<DeliveredLineProgress> lines,required VoidCallback onDone})","cog":4,"cyc":5,"len":35,"params":7},
     {"id":"lib/features/task_recorder/data/recorder_store.dart#recoverRecordingLog(String id,String text,{RecordingLimits limits})","cog":48,"cyc":40,"len":134,"params":3},
     {"id":"lib/features/task_recorder/export/task_document.dart#buildTaskDocument(TaskRecording r,AppLocalizations l,{TaskDocumentOptions options,RecordingLimits limits,StoryboardPictures? illustrations})","cog":33,"cyc":29,"len":103,"params":5},
     {"id":"lib/features/task_recorder/export/task_export_labels.dart#TaskExportLabels.value(String key,String value)","cog":1,"cyc":32,"len":35,"params":2},

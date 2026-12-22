@@ -101,6 +101,7 @@ abstract final class MoneyHelpAnchor {
   /// #3527 — the Sales, Purchases and Cash pages.
   static const moneySales = 'user.money.sales';
   static const moneyPurchases = 'user.money.purchases';
+  static const moneyPurchasesDelivery = 'user.money.purchases.delivery';
   static const moneyCash = 'user.money.cash';
 
   /// #3470 — the business's accounting journals, every export's codes.

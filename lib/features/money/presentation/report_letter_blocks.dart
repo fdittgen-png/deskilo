@@ -11,6 +11,11 @@ String reportSellerBlock(AppLocalizations l10n) => '''
 {% if seller_legal_form != "" %}> {{ seller_legal_form }}{% endif %}
 > {{ workspace_address }}
 {% if site_name != "" %}> {{ site_name }} — {{ site_address }}{% endif %}
+${reportSellerNumbers(l10n)}''';
+
+/// The seller's registration and VAT number under its address, each only
+/// when the business has one.
+String reportSellerNumbers(AppLocalizations l10n) => '''
 {% if seller_registration != "" %}> {{ seller_registration }}{% endif %}
 {% if seller_vat_id != "" %}> ${l10n.legalIdentityVatId}: {{ seller_vat_id }}{% endif %}''';
 
@@ -28,7 +33,7 @@ String reportLegalFooter(AppLocalizations l10n) => '''
 /// balance due, or, once something was paid or credited, the invoice total,
 /// what was credited and paid, and what remains to pay
 /// (`invoiceBalanceData`). Nothing paid, it renders as it always did.
-String reportBalanceLines(AppLocalizations l10n) => '''{% if remaining_to_pay != "" %}${l10n.billInvoiceTotal} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}
+String reportBalanceLines(AppLocalizations l10n) => '''{% if remaining_to_pay != "" %}${l10n.billInvoiceTotal} | {{ total }}
 {% if credited != "" %}${l10n.billInvoiceCredited} | {{ credited }}
 {% endif %}{% if paid_so_far != "" %}${l10n.billInvoicePaid} | {{ paid_so_far }}
-{% endif %}= ${l10n.billInvoiceRemaining} | {{ remaining_to_pay }}{% unless remaining_to_pay contains currency %}{{ ' ' | append: currency }}{% endunless %}{% else %}= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}{% endif %}''';
+{% endif %}= ${l10n.billInvoiceRemaining} | {{ remaining_to_pay }}{% else %}= ${l10n.invoiceBalance} | {{ total }}{% endif %}''';

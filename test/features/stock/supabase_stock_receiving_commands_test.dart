@@ -8,10 +8,12 @@
 // field.
 import 'dart:convert';
 
+import 'package:deskilo/core/backend/write_may_be_saved.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/stock/data/supabase_stock_receiving_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -57,7 +59,53 @@ Map<String, Object?> _row(String id, String qty) => {
   'line_text': 'Water',
 };
 
+/// A row as `stock_put_away_apply` answered it before its quantities were text: both are JSON numbers, and it says
+/// neither the unit nor the order.
+Map<String, Object?> _numberRow(num entered, num inventory) => {
+  'id': 'a-1',
+  'part': 0,
+  'receipt_line_id': 'rl-1',
+  'item_id': 'i-1',
+  'variant_id': null,
+  'lot_id': 'l-1',
+  'location_id': 'p-1',
+  'movement_id': 'm-1',
+  'entered_quantity': entered,
+  'inventory_quantity': inventory,
+};
+
 void main() {
+  test('a put-away whose quantities come as numbers is read', () async {
+    final h = _with(200, {'receipt_id': _receipt, 'replayed': false, 'allocations': [_numberRow(6, 6.0)]});
+    final result = await h.commands.putAway(_ws, _receipt, const [PutAwayAllocation(lineNo: 1, quantity: '6', locationId: 'p-1')], 'req-1');
+    final read = result.allocations.single;
+    expect((read.enteredQuantity.text, read.inventoryQuantity.text), ('6', '6'));
+  });
+
+  test('a quantity that came as a number keeps every decimal; one the ledger cannot hold is refused, never rounded', () {
+    final read = ReceiptAllocation.fromJson(_numberRow(0.1, 123456.789012));
+    expect((read.enteredQuantity.text, read.inventoryQuantity.text), ('0.1', '123456.789012'));
+    expect(() => ReceiptAllocation.fromJson(_numberRow(0.1234567, 1)), throwsA(isA<JsonShapeException>()));
+    expect(() => ReceiptAllocation.fromJson({..._numberRow(1, 1), 'inventory_quantity': true}), throwsA(isA<JsonShapeException>()));
+  });
+
+  test('both reads of the allocations ask for the quantities as text', () async {
+    final h = _with(200, [_row('a-1', '2.000000')]);
+    await h.commands.allocations(_ws, _receipt);
+    await h.commands.allocationsOfOrder(_ws, 'o-1');
+    for (final path in ['receipt_id', 'purchase_order_receipts.order_id']) {
+      final asked = h.sent.firstWhere((r) => r.url.queryParameters.containsKey(path)).url.queryParameters['select'];
+      expect(asked, allOf(contains('entered_quantity::text'), contains('inventory_quantity::text')), reason: path);
+    }
+  });
+
+  test('an answer lost at the gateway stays an unknown outcome, never a refusal', () async {
+    final h = _with(502, {'message': 'bad gateway'});
+    await expectLater(
+      h.commands.putAway(_ws, _receipt, const [PutAwayAllocation(lineNo: 1, quantity: '6', locationId: 'p-1')], 'req-1'),
+      throwsA(predicate<Object>(writeMayBeSaved)),
+    );
+  });
   test('a put-away carries every part with its place, lot and cost; an unknown cost is sent as unknown, never as zero', () async {
     final h = _with(200, {'receipt_id': _receipt, 'replayed': false, 'allocations': [_row('a-1', '2.000000')]});
     final result = await h.commands.putAway(

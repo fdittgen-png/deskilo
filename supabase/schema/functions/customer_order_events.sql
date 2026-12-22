@@ -25,6 +25,11 @@ AS $function$
     from public.goods_deliveries d
    where d.workspace_id = o.workspace_id and d.source_kind = 'order' and d.source_id = o.id
   union all
+  -- the newest word on who carries a delivery and its code
+  select 'tracked', d.tracked_at, 1000001, d.id, d.tracked_by_member_id, null, null, d.id, null, null
+    from public.goods_deliveries d
+   where d.workspace_id = o.workspace_id and d.source_kind = 'order' and d.source_id = o.id and d.tracked_at is not null
+  union all
   select 'invoiced', i.invoiced_at, 2000000, i.invoice_id, i.invoiced_by_member_id, null, null, null, i.invoice_id, v.number
     from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id
    where i.order_id = o.id

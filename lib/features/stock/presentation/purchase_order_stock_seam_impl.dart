@@ -11,14 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
 import '../../money/presentation/purchase_order_stock_seam.dart';
-import '../../money/providers/purchase_order_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -26,7 +24,9 @@ import '../domain/put_away_progress.dart';
 import '../domain/stock_receiving.dart';
 import '../providers/stock_providers.dart';
 import 'purchase_order_putaway.dart';
-import 'stock_config_text.dart';
+import 'put_away_form.dart';
+import 'put_away_outcome.dart';
+import 'put_away_sheet.dart';
 import 'stock_document_goods_block.dart';
 
 /// Whether a buyer who also manages the stock may put a delivery away here:
@@ -94,32 +94,57 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
           ),
     ];
     final format = appFormatOf(context);
+    final providers = ProviderScope.containerOf(context, listen: false);
     final loaded = await loadPutAwayContext(context, _services(ref), workspaceId: workspaceId, lines: lines);
     if (loaded == null) return null;
     return _ReceiptPutAway(
       PutAwayDraft(loaded, order, lines, format: format, followsDelivery: true),
       ref.read(stockReceivingCommandsProvider),
+      () => readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id),
     );
   }
 }
 
 /// The put-away that travels with a delivery being recorded.
 class _ReceiptPutAway implements ReceiptPutAway {
-  _ReceiptPutAway(this._draft, this._commands);
+  _ReceiptPutAway(this._draft, this._commands, this._readAgain);
 
   final PutAwayDraft _draft;
   final StockReceivingCommands _commands;
+  final VoidCallback _readAgain;
 
   @override
-  bool get also => _draft.also;
+  void readAgain() => _readAgain();
 
   @override
-  List<Widget> buildAlso(BuildContext context, VoidCallback refresh) => _draft.buildAlso(context, refresh);
+  bool get mayBeSaved => _draft.mayBeSaved;
 
   @override
-  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered) => !_draft.also
-      ? const {}
-      : {..._draft.validate(l10n), ..._draft.validateAgainst(l10n, delivered)};
+  bool takes(Map<int, ExactQuantity> delivered) => _draft.takes(delivered);
+
+  @override
+  bool get opensLines => _draft.also && _draft.opened.isNotEmpty;
+
+  @override
+  String? usual(AppLocalizations l10n) => _draft.usual(l10n);
+
+  @override
+  List<Widget> buildSwitch(BuildContext context, VoidCallback refresh, {required bool linesOpen, required bool locked}) =>
+      _draft.buildSwitch(context, refresh, linesOpen: linesOpen, locked: locked);
+
+  @override
+  List<Widget> buildLine(BuildContext context, int lineNo, VoidCallback refresh) => _draft.buildLine(context, lineNo, refresh);
+
+  @override
+  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered) {
+    if (!_draft.takes(delivered)) return const {};
+    final errors = _draft.validate(l10n, delivered: delivered);
+    // a problem in a line that stands closed is shown where it is
+    for (final p in _draft.parts) {
+      if (errors.keys.any((k) => k.startsWith('putaway-${p.line.lineNo}-'))) _draft.opened.add(p.line.lineNo);
+    }
+    return errors;
+  }
 
   @override
   Future<String?> record(
@@ -152,7 +177,7 @@ class _ReceiptPutAway implements ReceiptPutAway {
           _draft.requestId,
         );
       },
-      problem: (e) => stockProblemText(l10n, e),
+      problem: (e) => _draft.problemOf(l10n, e),
     );
   }
 
@@ -160,8 +185,7 @@ class _ReceiptPutAway implements ReceiptPutAway {
   void dispose() => _draft.dispose();
 }
 
-/// One delivery's lines with what is put away, and the way to put away what
-/// remains.
+/// The deliveries of an order with what is put away, and the way to put away what remains.
 class _DeliveryActions extends ConsumerWidget {
   const _DeliveryActions({required this.workspaceId, required this.order});
 
@@ -169,50 +193,22 @@ class _DeliveryActions extends ConsumerWidget {
   final PurchaseOrder order;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final deliveries = [
-      for (final r in ref.watch(purchaseOrderReceiptsProvider(workspaceId)).value ?? const <PurchaseOrderReceipt>[]) // empty-ok: an unread list shows no delivery to put away
-        if (r.orderId == order.id) r,
-    ];
-    final allocations = ref.watch(orderPutAwayProvider((workspaceId: workspaceId, orderId: order.id))).value ?? const <ReceiptAllocation>[]; // empty-ok: an unread put-away shows what is still to put away, never a fake done
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final delivery in deliveries) ..._delivery(context, ref, l10n, delivery, allocations),
-      ],
-    );
-  }
-
-  List<Widget> _delivery(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    PurchaseOrderReceipt delivery,
-    List<ReceiptAllocation> allocations,
-  ) {
-    final lines = progressOfDelivery(order, delivery, allocations);
-    return [
-      for (final p in lines)
-        Text(
-          l10n.stockPutAwayProgress(p.description, appFormatOf(context).shownQuantity(p.putAway), appFormatOf(context).shownQuantity(p.remaining)),
-          key: ValueKey('purchase-order-putaway-${order.reference}-${delivery.id}-${p.lineNo}'),
-        ),
-      if (lines.any((p) => p.remaining > ExactQuantity.zero))
-        TextButton.icon(
-          key: ValueKey('purchase-order-putaway-${order.reference}-${delivery.id}'),
-          onPressed: () => showPutAwaySheet(
-            context,
-            _services(ref),
-            workspaceId: workspaceId,
-            order: order,
-            receipt: delivery,
-            lines: lines,
-            onDone: () => ref.invalidate(orderPutAwayProvider((workspaceId: workspaceId, orderId: order.id))),
-          ),
-          icon: const Icon(Icons.move_to_inbox_outlined),
-          label: Text(l10n.stockPutAwayRemaining),
-        ),
-    ];
-  }
+  Widget build(BuildContext context, WidgetRef ref) => DeliveryPutAwayProgress(
+    workspaceId: workspaceId,
+    order: order,
+    keyName: 'purchase-order-putaway',
+    onPutAway: (delivery, lines) async {
+      // the app's providers: the page under the sheet may be built again while it is open
+      final providers = ProviderScope.containerOf(context, listen: false);
+      final recorded = await showPutAwaySheet(
+        context,
+        _services(ref),
+        workspaceId: workspaceId,
+        order: order,
+        receipt: delivery,
+        lines: lines,
+      );
+      if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
+    },
+  );
 }

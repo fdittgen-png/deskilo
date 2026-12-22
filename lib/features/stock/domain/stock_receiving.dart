@@ -9,6 +9,7 @@
 // repeated request id with the same ids.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'exact_quantity_read.dart';
 import 'stock_config.dart';
 
 /// What a put-away says the goods cost; never implied.
@@ -138,6 +139,7 @@ class ReceiptAllocation {
     this.lineText = '',
   });
 
+  /// Reads a stored allocation or one part of a put-away's answer; anything that is no allocation throws.
   factory ReceiptAllocation.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'stock_receipt_allocations');
     return ReceiptAllocation(
@@ -148,8 +150,8 @@ class ReceiptAllocation {
       lotId: r.string('lot_id'),
       locationId: r.string('location_id'),
       movementId: r.string('movement_id'),
-      enteredQuantity: ExactQuantity.parse(r.string('entered_quantity')),
-      inventoryQuantity: ExactQuantity.parse(r.string('inventory_quantity')),
+      enteredQuantity: r.exactQuantity('entered_quantity'),
+      inventoryQuantity: r.exactQuantity('inventory_quantity'),
       lineNo: r.objectOrNull('purchase_order_lines')?.integer('line_no') ?? 0,
       enteredUnit: r.stringOr('entered_unit'),
       orderReference: r.stringOr('order_reference'),

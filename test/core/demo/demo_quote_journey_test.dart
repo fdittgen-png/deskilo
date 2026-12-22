@@ -8,6 +8,7 @@
 //
 // #4855 -- the business (France) has "Reverse charge for EU businesses" on: a quote to Nordlicht GmbH, a business in
 // Germany, charges no tax and is reverse-charged, and so is the invoice it becomes; with the switch off it is taxed.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -15,6 +16,7 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -23,6 +25,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _nordlicht = 'demo-customer-nordlicht';
 
@@ -165,6 +168,12 @@ void main() {
     final telephone = (await container.read(customerOrdersProvider(id).future)).orders.singleWhere(
       (o) => o.originQuoteId == null && o.status == OrderStatus.confirmed && o.reference == 'ORD-${o.current!.orderedOn.year}-0001',
     );
+    // its goods go to the customer's warehouse, not to the address it is billed at
+    final handover = telephone.current!.header.handover;
+    final customer = (await container.read(billingCustomerRepositoryProvider).fetch(id))
+        .singleWhere((c) => c.subjectId == telephone.subjectId);
+    expect(handover.mode, DeliveryMode.delivered);
+    expect(handover.delivery?.draft.street, isNot(anyOf(isNull, isEmpty, customer.draft.street)));
     final port = container.read(goodsDeliveryPortProvider);
     var made = const <GoodsDelivery>[];
     // the stock kit seeds the delivery when it is first read
@@ -181,7 +190,25 @@ void main() {
     }
     // the customer is in a group; the order says it was delivered in part and what is left
     final after = await container.read(customerOrderRepositoryProvider).orderById(id, telephone.id);
-    expect((after.delivery!.state, after.delivery!.lines.single.left.text), (OrderDeliveryState.partial, '2'));
+    expect(after.delivery!.state, OrderDeliveryState.partial);
+    expect([for (final l in after.delivery!.lines) l.left.text], ['1', '1']);
+    // one mug goes to the customer's own address: a delivery keeps where it went, and one to both is refused
+    final to = lineDestinations(handover, telephone.current!.lines);
+    expect([for (final l in after.delivery!.lines) to[l.lineId]?.draft.street], [
+      handover.delivery?.draft.street,
+      customer.draft.street,
+    ]);
+    expect(made.single.handover.delivery?.place, handover.delivery?.place);
+    await expectLater(
+      port.deliver(
+        id,
+        GoodsDeliverySource.order,
+        telephone.id,
+        lines: {for (final l in after.delivery!.lines) l.lineId: l.left},
+        requestId: 'both-addresses',
+      ),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkj07)),
+    );
     expect((await container.read(customerOrderRepositoryProvider).backlog(id)).map((l) => l.orderId), contains(telephone.id));
     final at = made.single.deliveredAt;
     final monday = telephone.current!.orderedOn;

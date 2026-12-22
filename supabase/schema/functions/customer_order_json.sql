@@ -28,6 +28,8 @@ AS $function$
         'buyer_reference', r.buyer_reference, 'notes', r.notes,
         'payment_term_profile_id', r.payment_term_profile_id,
         'header', r.header,
+        -- the goods go to another country than the customer's, while the VAT stays the customer's
+        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
         'currency', public.customer_order_revision_currency(r),
         'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
         -- each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)
@@ -38,6 +40,8 @@ AS $function$
         'line_dates', public.customer_order_line_dates(o, r),
         -- where each line's price comes from, its list price and the percentage taken off it
         'line_prices', public.document_line_prices(r.lines),
+        -- the address of each line that says its own
+        'line_addresses', public.document_line_addresses(r.lines),
         -- the draft's lines whose price the customer accepted, which no save works out again
         'accepted_lines', case when r.status = 'draft'
           then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,

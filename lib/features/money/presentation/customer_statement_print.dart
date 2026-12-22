@@ -17,10 +17,13 @@ import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/customer_statement.dart';
 import '../domain/customer_statement_report.dart';
+import '../domain/seller_address.dart';
 import '../providers/customer_statement_providers.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
+import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
 
 /// Prints a customer's statement of account.
@@ -84,11 +87,8 @@ class CustomerStatementPrint {
         customerName: customer?.memberName ?? '',
         customerAddress: customer?.memberAddress ?? '',
         issued: now,
-        issuedBy: space?.issuerName ?? '',
-        letterhead: {
-          'workspace': space?.workspaceName ?? '',
-          'workspace_address': space?.workspaceAddress ?? '',
-        },
+        issuedBy: space == null ? '' : invoicePrintPeopleOf(ref, space).issuedBy,
+        letterhead: sellerLetterhead(ref.read(currentWorkspaceProvider).value, issued: space),
       ),
       asOf: statement.asOf,
       locale: language.isEmpty ? l10n.localeName : language,

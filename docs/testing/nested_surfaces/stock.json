@@ -3,7 +3,6 @@
     "lib/features/stock/presentation/handling_unit_sheets.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/item_group_assign_dialog.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/item_group_sheet.dart::showAppFormSheet>inline": 1,
-    "lib/features/stock/presentation/purchase_order_putaway.dart::showAppFormSheet>inline": 1,
     "lib/features/stock/presentation/scanned_place_choice.dart::showAppSheet>inline": 1,
     "lib/features/stock/presentation/stock_camera_scan.dart::showAppDialog>_CameraDialog": 1,
     "lib/features/stock/presentation/stock_count_task_screen.dart::showAppDialog>inline": 1,

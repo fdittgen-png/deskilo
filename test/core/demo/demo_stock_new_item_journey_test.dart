@@ -85,8 +85,12 @@ void main() {
       router.go('/money/purchase-orders/order/${sent.id}');
       await _frames(tester);
       await _tap(tester, find.byKey(ValueKey('purchase-order-receive-${sent.reference}')));
+      await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-different')));
       await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '12');
-      await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-also')));
+      // a new item has no home place yet: the form asks for one
+      await _tap(tester, find.byKey(const ValueKey('putaway-place')));
+      await tester.tap(find.textContaining(RegExp('^MAIN · ')).last);
+      await _frames(tester);
       await _tap(tester, find.byKey(const ValueKey('purchase-order-receive-confirm')));
       final onHand = await container.read(stockQueriesProvider).onHandPage(demoFirstSpaceId, itemId: item.id);
       expect(onHand.rows.fold<num>(0, (n, r) => n + num.parse(r.quantity.text)), 12, reason: 'the 12 are on hand');

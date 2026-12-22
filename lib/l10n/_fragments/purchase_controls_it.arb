@@ -1,7 +1,5 @@
 {
   "purchaseOrderLineRejected": "{rejected} respinti",
-  "purchaseOrderReceiveRejected": "{description}: respinti",
-  "purchaseOrderReceiveRejectedIn": "{description}: rifiutato, in {unit}",
   "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
   "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",

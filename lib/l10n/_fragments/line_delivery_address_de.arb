@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "lineAddressField": "Lieferadresse dieser Zeile",
+  "lineAddressAsDocument": "Wie das ganze Dokument",
+  "lineAddressLine": "{line} geht an {address}",
+  "goodsDeliverSeveralAddresses": "Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.",
+  "goodsDeliverNoAddress": "Ohne Lieferadresse",
+  "deliveryTrackingTitle": "Transporteur und Sendungsnummer",
+  "deliveryCarrierField": "Transporteur",
+  "deliveryTrackingField": "Sendungsnummer",
+  "deliveryCarrierLine": "Transporteur: {carrier}",
+  "deliveryTrackingLine": "Sendungsnummer: {code}",
+  "deliveryTrackingSaved": "Die Lieferung ist aktualisiert.",
+  "deliveryTrackingNotSaved": "Transporteur und Sendungsnummer wurden nicht gespeichert. Versuchen Sie es noch einmal.",
+  "goodsDeliveryRefusalSeveralAddresses": "Diese Zeilen gehen an verschiedene Adressen, und eine Lieferung geht an eine Adresse. Liefern Sie die Zeilen jeder Adresse für sich.",
+  "goodsDeliveryRefusalTracking": "Der Name des Transporteurs oder die Sendungsnummer ist zu lang oder enthält einen Zeilenumbruch.",
+  "goodsDeliveryRefusalUnknownDelivery": "Diese Lieferung gibt es nicht mehr. Öffnen Sie die Seite noch einmal.",
+  "orderEventTracked": "Transporteur oder Sendungsnummer einer Lieferung aktualisiert"
+}

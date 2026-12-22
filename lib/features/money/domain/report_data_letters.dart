@@ -23,6 +23,7 @@ import 'invoice_line_text.dart';
 import 'report_data.dart';
 import 'report_data_balance.dart';
 import 'report_facts.dart';
+import 'seller_address.dart';
 
 /// The statement data model (#476): the member's monthly summary as
 /// report lines — subscription, overage, supplements, services,
@@ -90,7 +91,7 @@ Map<String, Object?> statementReportData(
   ];
   return <String, Object?>{
     'workspace': workspaceName,
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
     'period': periodLabel,
@@ -179,7 +180,7 @@ Map<String, Object?> agreementReportData(
   ];
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'subscription_pct': subscriptionPct,
     'number': '',
@@ -244,7 +245,7 @@ Map<String, Object?> paymentsReportData(
   final statement = facts.statement;
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
     'period': period,
@@ -309,7 +310,7 @@ Map<String, Object?> workspaceReportData(
   final monday = DateTime(2024); // a Monday — weekday names only.
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': '',
     'number': '',
     'period': '',
@@ -375,7 +376,7 @@ Map<String, Object?> reminderReportData(
   final daysOpen = now.difference(invoice.issuedAt).inDays;
   return <String, Object?>{
     'workspace': invoice.workspaceName,
-    'workspace_address': invoice.workspaceAddress,
+    'workspace_address': invoiceSellerAddress(strings, invoice, workspace),
     // #946 — the site the document concerns, when it is not the default
     // one, and the other sites the month's attendance stood at.
     'site_name': siteNameOf(invoice),

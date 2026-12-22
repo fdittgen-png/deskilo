@@ -203,6 +203,12 @@ enum EventType {
   sessionRequestAccepted('session_request_accepted'),
   sessionRequestDeclined('session_request_declined'),
 
+  /// What a practitioner is told when the business reserves a room for them or moves their reservation, in their own
+  /// account only: the payload names the reservation, the room and its time, never a price. The entry leads to their own
+  /// rooms, where the reservation is opened. Nobody decides it.
+  sessionRoomReserved('session_room_reserved'),
+  sessionRoomMoved('session_room_moved'),
+
   /// The decision audit of a request to join a class: who accepted or declined it, or that it lapsed unanswered. Written
   /// decided; read by the person it is about, who decided and whoever books for anyone.
   sessionJoinRequest('session_join_request'),

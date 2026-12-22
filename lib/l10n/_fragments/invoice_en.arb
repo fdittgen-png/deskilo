@@ -60,6 +60,15 @@
   "@invoicePdfTitle": {
     "description": "PDF: the word before the invoice number"
   },
+  "invoicePdfOnDate": "on {date}",
+  "@invoicePdfOnDate": {
+    "description": "A sale's day on a printed invoice, in place of the month: on 22 Dec 2026",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfIssuedOn": "Issued on",
   "@invoicePdfIssuedOn": {
     "description": "PDF: label before the issue date"
@@ -114,6 +123,10 @@
   "addressSaved": "Address saved",
   "@addressSaved": {
     "description": "Snackbar after saving the address"
+  },
+  "workspaceAddressMissing": "No address yet. The owner enters it under Legal identity.",
+  "@workspaceAddressMissing": {
+    "description": "Workspace settings: in place of the address printed on documents, when the business gave none"
   },
   "workspaceAddressLabel": "Workspace address",
   "@workspaceAddressLabel": {

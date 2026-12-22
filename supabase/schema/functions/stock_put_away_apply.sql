@@ -118,7 +118,7 @@ begin
       perform public.stock_to_inventory(v_item.id, v_unit, 1);
       select * into v_fac from public.stock_unit_factor(v_item.id, v_unit);
       if v_fac.num is null then raise exception 'no factor' using errcode = 'DKG05'; end if;
-    exception when others then
+    exception when sqlstate 'DKG02' or sqlstate 'DKG04' or sqlstate 'DKG05' then
       perform public.stock_config_refuse(format('allocations[%s].line', i - 1), 'unit_unmapped');
     end;
     v_lnum := v_fac.num;
@@ -129,7 +129,7 @@ begin
         perform public.stock_to_inventory(v_item.id, v_eunit, 1);
         select * into v_fac from public.stock_unit_factor(v_item.id, v_eunit);
         if v_fac.num is null then raise exception 'no factor' using errcode = 'DKG05'; end if;
-      exception when others then
+      exception when sqlstate 'DKG02' or sqlstate 'DKG04' or sqlstate 'DKG05' then
         perform public.stock_config_refuse(format('allocations[%s].unit', i - 1), 'unit_unmapped');
       end;
     end if;
@@ -198,7 +198,7 @@ begin
       if nullif(v_lot_meta ->> 'expires_on', '') is not null then
         begin
           v_expires := (v_lot_meta ->> 'expires_on')::date;
-        exception when others then
+        exception when invalid_datetime_format or datetime_field_overflow or invalid_parameter_value then
           perform public.stock_config_refuse(format('allocations[%s].lot.expires_on', i - 1), 'expiry_malformed');
         end;
       end if;
@@ -291,14 +291,11 @@ begin
     v_detail text;
   begin
     v_moved := public.stock_apply_lines(p_workspace_id, p_actor, p_command, v_lines, 'receipt', now(), '{}'::jsonb, 'put_away');
-  exception when others then
+  exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
     get stacked diagnostics v_sqlstate = returned_sqlstate, v_msg = message_text, v_detail = pg_exception_detail;
-    if v_sqlstate in ('DKG22', 'DKG23', 'DKG25', 'DKG26') then
-      raise exception '%', v_msg using errcode = v_sqlstate,
-        detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb)
-                  || jsonb_build_object('allocation', coalesce((nullif(v_detail, '')::jsonb ->> 'line')::int, 1) - 1))::text;
-    end if;
-    raise;
+    raise exception '%', v_msg using errcode = v_sqlstate,
+      detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb)
+                || jsonb_build_object('allocation', coalesce((nullif(v_detail, '')::jsonb ->> 'line')::int, 1) - 1))::text;
   end;
 
   for p in select value from jsonb_array_elements(v_plan) loop
@@ -318,7 +315,7 @@ begin
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'id', v_aid, 'part', (p ->> 'i')::int, 'receipt_line_id', p ->> 'receipt_line_id', 'item_id', p ->> 'item_id',
       'variant_id', p ->> 'variant_id', 'lot_id', v_lot, 'location_id', p ->> 'location_id',
-      'movement_id', v_mv, 'entered_quantity', (p ->> 'entered')::numeric, 'inventory_quantity', (p ->> 'inv')::numeric));
+      'movement_id', v_mv, 'entered_quantity', p ->> 'entered', 'inventory_quantity', p ->> 'inv'));
   end loop;
   return v_out;
 end;

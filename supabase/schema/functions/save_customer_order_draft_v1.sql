@@ -91,10 +91,13 @@ begin
       (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, header)
     values (v_o.id, p_workspace_id, 1, v_on, p_requested_on, coalesce(btrim(p_buyer_reference), ''),
             coalesce(btrim(p_notes), ''), v_lines,
-            (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
-               from jsonb_each((public.customer_order_header_defaults(p_workspace_id, p_subject)
-                                - array(select jsonb_object_keys(v_header))) || v_header) e
-              where e.value <> 'null'::jsonb))
+            public.document_addresses_set(p_workspace_id, p_subject,
+              (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+                 from jsonb_each(((public.customer_order_header_defaults(p_workspace_id, p_subject)
+                                   || public.document_handover_defaults(p_workspace_id,
+                                        coalesce(p_header ->> 'order_type', 'sales')))
+                                  - array(select jsonb_object_keys(v_header))) || v_header) e
+                where e.value <> 'null'::jsonb)))
     returning * into v_rev;
     -- the series exists before the first number, so the owner may set it first
     insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
@@ -142,6 +145,14 @@ begin
         raise exception 'a billing customer needs a name or a company' using errcode = 'DKU03';
       end if;
       perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
+      -- the customer's own address was typed with this order, so the order's copy of it is taken again
+      if v_rev.header #>> '{addresses,delivery,source}' = 'customer' then
+        v_rev.header := v_rev.header || '{"addresses": {"delivery": {"source": "customer"}}}'::jsonb;
+      end if;
+      -- and so is each line's
+      v_stored := (select jsonb_agg(case when e #>> '{delivery_address,source}' = 'customer'
+                                         then e || '{"delivery_address": {"source": "customer"}}'::jsonb else e end order by i)
+                     from jsonb_array_elements(v_stored) with ordinality t(e, i));
     end if;
     update public.customer_order_revisions set
       ordered_on = v_on, requested_on = p_requested_on,
@@ -149,9 +160,9 @@ begin
       notes = coalesce(btrim(p_notes), ''), lines = v_lines,
       -- no header sent keeps the stored one, so a save of an app that knows no header loses no key a newer app wrote;
       -- a header sent is merged key by key, and a key sent as null is removed
-      header = case when p_header is null then v_rev.header
+      header = public.document_addresses_set(p_workspace_id, p_subject, case when p_header is null then v_rev.header
                     else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
-                            from jsonb_each(v_rev.header || v_header) e where e.value <> 'null'::jsonb) end,
+                            from jsonb_each(v_rev.header || v_header) e where e.value <> 'null'::jsonb) end),
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;
@@ -160,7 +171,9 @@ begin
   perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
   -- priced only now: the currency the save sent may not be the one the draft is in, and a price is configured in the
   -- business's currency alone. A new order has no stored lines to compare with.
-  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, v_stored, v_on,
+  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines,
+                                          public.document_line_addresses_set(p_workspace_id, p_subject, p_lines, v_lines,
+                                                                             v_stored, v_rev.header), v_stored, v_on,
                                           v_rev.header ->> 'currency',
                                           coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id,
                                           (v_rev.header ->> 'discount_percent')::numeric, v_discount_was);

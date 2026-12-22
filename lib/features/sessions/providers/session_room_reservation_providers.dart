@@ -32,6 +32,14 @@ final mayReserveRoomsProvider = Provider<bool>((ref) {
   return held.contains(WorkspacePermission.reserveRooms) || held.contains(WorkspacePermission.manageServices);
 });
 
+/// Whether the caller may reserve rooms as a practitioner in the business the app works in: the feature is on and they
+/// hold the right for themselves. They are then offered their own rooms, whatever else of the studio they read.
+final mayReserveOwnRoomsProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionRoomReservations) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.reserveRooms),
+);
+
 /// The business days, the last one excluded, whose holds a page shows.
 typedef RoomHoldDays = ({String workspaceId, DateTime from, DateTime to});
 

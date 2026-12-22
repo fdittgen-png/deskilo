@@ -71,6 +71,7 @@ begin
           p_starts_at, p_ends_at, p_buffer_before, p_buffer_after, v_span, v_note, v_me)
   returning * into v_r;
   perform public.session_room_hire_freeze(p_workspace_id, v_r.id, v_hire);
+  perform public.session_room_notice(v_r.id, 'session_room_reserved', v_me);
   if v_waits then
     perform public.session_room_reservation_ask(v_r.id, p_request_id, v_me);
   end if;

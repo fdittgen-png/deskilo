@@ -32,6 +32,10 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('counter.commissioning_mode', 'enforce') => l10n.settingChoiceCounterCommissioningModeEnforce,
   ('counter.fiscal_obligation', 'none') => l10n.settingChoiceCounterFiscalObligationNone, // #5230
   ('counter.fiscal_obligation', 'register_required') => l10n.settingChoiceCounterFiscalObligationRegister,
+  ('sales.default_delivery_mode', 'as_is') => l10n.handoverModeAsIs,
+  ('sales.default_delivery_mode', 'counter') => l10n.handoverModeCounter,
+  ('sales.default_delivery_mode', 'pickup') => l10n.handoverModePickup,
+  ('sales.default_delivery_mode', 'delivered') => l10n.handoverModeDelivered,
   _ => sessionRequestChoiceLabel(l10n, key, value) ?? sessionRoomChoiceLabel(l10n, key, value) ?? value,
 };
 

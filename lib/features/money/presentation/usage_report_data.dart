@@ -17,6 +17,7 @@ import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/report_data.dart';
+import '../domain/seller_address.dart';
 import '../domain/usage_record.dart';
 import '../providers/money_providers.dart';
 import '../providers/usage_providers.dart';
@@ -81,7 +82,7 @@ Map<String, Object?> usageReportData(
   ];
   return <String, Object?>{
     'workspace': workspace?.name ?? '',
-    'workspace_address': workspace?.address ?? '',
+    'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
     'period': period,

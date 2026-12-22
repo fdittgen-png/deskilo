@@ -483,6 +483,9 @@ class _Deliveries implements GoodsDeliveryPort {
     asked.add((source, sourceId));
     return const DeliveryMade(deliveryId: 'd1', replayed: false);
   }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
 }
 
 /// A server that invoiced the order and whose answer was lost on the way back.

@@ -12,8 +12,9 @@
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
 import '../time/calendar_days.dart';
+import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
-import 'data/demo_orders_domain.dart' show SalesPolicyScope;
+import 'data/demo_orders_domain.dart' show HandoverAddress, SalesPolicyScope;
 import 'data/demo_stock_ledger.dart' show DemoPromisedLine;
 import 'data/fake_customer_order_story.dart' show DemoOrderActor;
 import 'data/fake_customer_orders.dart';
@@ -60,12 +61,23 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
             .policies
             .holds(workspaceId, SalesPolicyScope.customer, subjectId));
       quotes.orderOf = orders.orderOfQuote;
-      if (key != DemoSpaceKey.home) return orders;
+      // how the goods of the space's quotes and orders change hands, and the addresses its customers have
+      final customers = fixture.stores.at(key).billingCustomers;
+      final handover = DemoDocumentHandover(
+        goodsDelivered: () => money.standaloneInvoiceCommands.goodsOnDelivery(),
+        businessMode: () => customers.handoverMode(),
+        addressesOf: customers.documentAddresses,
+      );
+      quotes.handover = handover;
+      orders.handoverOfQuote = quotes.handoverOf;
+      if (key != DemoSpaceKey.home) return orders..handover = handover;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
-      _seedTelephoneOrders(orders, key.id, monday: _mondayOf(now), today: today);
+      _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
       return orders
-        ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
+        ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7))
+        // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
+        ..handover = handover;
     });
 
 /// The goods [key]'s space still owes its customers: what is left to deliver of each goods line of its confirmed and
@@ -110,7 +122,9 @@ Future<void> seedDemoOrderDelivery(
   final orders = demoCustomerOrders(fixture, key);
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
     ..orderLines = orders.linesInForce
-    ..orderDelivery = orders.deliveryOf;
+    ..orderDelivery = orders.deliveryOf
+    ..destinations = orders.destinationsOf
+    ..onTracked = orders.noteTracked;
   orders.deliveredOf = port.takenOf;
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
@@ -126,17 +140,18 @@ Future<void> seedDemoOrderDelivery(
   }
 }
 
-/// How many of the telephone order's six mugs left the store.
+/// How many of the telephone order's mugs left the store.
 const _mugsDelivered = '4';
 
 /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
 /// [monday], confirmed, wanted three days later and promised to ship the day
-/// before -- aprons, and six mugs from the store (four of them delivered on the
-/// Thursday); and the draft of another
+/// before -- aprons, and six mugs from the store: five to Atelier Lumi's
+/// warehouse (four of them delivered on the Thursday) and one to its own address; and the draft of another
 /// for Hanna Weiss, taken [today].
 void _seedTelephoneOrders(
 FakeCustomerOrderRepository orders,
-String workspaceId, {
+String workspaceId,
+DemoDocumentHandover rules, {
 required DateTime monday,
 required DateTime today,
 }) {
@@ -150,21 +165,27 @@ required DateTime today,
     unEceCode: 'DAY',
     unitPrice: '650',
   );
-  final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '6', unitCode: 'piece',
+  final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '5', unitCode: 'piece',
       unitLabel: 'pc',
       unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
+  // this one goes to the customer's own address, beside the warehouse the rest of the order goes to
+  final sample = mugs
+      .copyWith(description: 'Mug for the front desk', quantity: '1')
+      .withDeliveryAddress(const HandoverAddress());
   orders
     ..seedConfirmed(
       workspaceId,
       subjectId: 'demo-customer-lumi',
-      lines: [aprons, mugs],
+      lines: [aprons, mugs, sample],
       orderedOn: monday,
       extras: (
         requestedOn: addCalendarDays(monday, 3),
         buyerReference: 'By telephone',
-        notes: 'Delivered to the shop, rue du Port.',
+        notes: 'Ring at the gate.',
       ),
     )
+    // its goods go to the customer's warehouse, not to the address it is billed at
+    ..seedDeliveredLast(workspaceId, rules)
     // the seller promised to ship it the day before it is wanted
     ..seedShipDayLast(workspaceId, addCalendarDays(monday, 2))
     ..seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today)

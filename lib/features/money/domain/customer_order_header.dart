@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 
 import 'customer_contact.dart';
 import 'customer_order_type.dart';
+import 'document_handover.dart';
 import 'order_discount.dart';
 import 'payment_method.dart';
 import 'sales_policy.dart';
@@ -103,6 +104,13 @@ class CustomerOrderHeader {
   /// This header with [policies]; none said is named as none, which the server reads as taken away. The other keys stay.
   CustomerOrderHeader withPolicies(SalesPolicies policies) =>
       CustomerOrderHeader({..._values, SalesPolicies.key: policies.toWire()});
+
+  /// How the goods change hands and where they go.
+  DocumentHandover get handover => DocumentHandover.of(_values);
+
+  /// This header with [handover]. The other keys stay.
+  CustomerOrderHeader withHandover(DocumentHandover handover) =>
+      CustomerOrderHeader({..._values, ...handover.toWire()});
 
   /// The project a project order is for, as this header names it.
   String? get projectId => switch (_values[OrderTypeKeys.project]) {

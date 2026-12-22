@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "handoverField": "Wie die Ware übergeben wird",
+  "handoverModeAsIs": "Wie sie stehen, an ihrem Ort",
+  "handoverModeCounter": "Übergabe an der Theke",
+  "handoverModePickup": "Abholung durch den Kunden",
+  "handoverModeDelivered": "Lieferung an eine Adresse",
+  "handoverModeUnsaid": "Ohne Auswahl: {mode}",
+  "handoverAddressField": "Lieferadresse",
+  "handoverAddressCustomer": "Eigene Adresse des Kunden",
+  "handoverAddressUnsaid": "Ohne Auswahl gilt die Standard-Lieferadresse des Kunden, sonst seine eigene Adresse.",
+  "handoverLine": "Ware: {mode}",
+  "handoverAddressLine": "Lieferadresse: {address}",
+  "handoverAddressMissing": "Noch keine Lieferadresse. Ein Auftrag wird nur mit einer bestätigt.",
+  "handoverTaxPlaceWarning": "Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.",
+  "orderAddressRefused": "Die Ware wird geliefert, aber der Auftrag hat keine Lieferadresse. Wählen Sie im Auftrag eine Adresse oder eine andere Übergabe.",
+  "settingLabelSalesDefaultDeliveryMode": "Übergabe der Ware bei neuen Angeboten und Aufträgen",
+  "settingHintSalesDefaultDeliveryMode": "Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben."
+}
