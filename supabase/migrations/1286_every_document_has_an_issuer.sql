@@ -724,7 +724,7 @@ revoke execute on function public.compute_postings(uuid, uuid, date, date) from 
 -- ── a configuration copied from another business ───────────────────────────────────────────────────────────────────
 -- Writes an exported configuration into a business: "mirror" makes it equal, "merge" adds to it. Neither moves the
 -- default site.
--- restates 0177
+-- restates 0177: 24 of 344 lines change
 CREATE OR REPLACE FUNCTION public.import_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text DEFAULT 'mirror'::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -805,7 +805,7 @@ begin
     paper = case
       when not v_ws ? 'paper' then w.paper
       when nullif(btrim(v_ws->>'paper'), '') is null then null
-      when (public.country_papers(w.country_code, current_date) -> 'papers') ? btrim(v_ws->>'paper')
+      when (public.country_papers(w.country_code, public.workspace_today(w.id)) -> 'papers') ? btrim(v_ws->>'paper')
         then btrim(v_ws->>'paper')
       else w.paper
     end,

@@ -80,7 +80,7 @@ begin
     paper = case
       when not v_ws ? 'paper' then w.paper
       when nullif(btrim(v_ws->>'paper'), '') is null then null
-      when (public.country_papers(w.country_code, current_date) -> 'papers') ? btrim(v_ws->>'paper')
+      when (public.country_papers(w.country_code, public.workspace_today(w.id)) -> 'papers') ? btrim(v_ws->>'paper')
         then btrim(v_ws->>'paper')
       else w.paper
     end,
