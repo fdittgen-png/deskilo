@@ -66,7 +66,9 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   }) {
     final party = of(workspaceId).where((c) => c.subjectId == subjectId).firstOrNull;
     final kept = addresses.inUse(workspaceId, subjectId);
-    final saved = kept.where((a) => addressId == null ? !own && a.draft.defaultForDelivery : a.id == addressId).firstOrNull;
+    final saved = kept
+        .where((a) => addressId == null ? !own && a.draft.defaultForDelivery : a.id == addressId)
+        .firstOrNull;
     if (addressId != null && saved == null) return (addresses: null, refused: true);
     final d = party?.draft ?? const BillingPartyDraft();
     final mine = {

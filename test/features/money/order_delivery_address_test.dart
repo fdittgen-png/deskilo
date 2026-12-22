@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/navigation/routes.dart' show newOrderId;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/domain/customer_address.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';

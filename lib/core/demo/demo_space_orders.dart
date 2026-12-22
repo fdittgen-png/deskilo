@@ -69,15 +69,15 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         addressesOf: customers.documentAddresses,
       );
       quotes.handover = handover;
-      orders
-        ..handover = handover
-        ..handoverOfQuote = quotes.handoverOf;
-      if (key != DemoSpaceKey.home) return orders;
+      orders.handoverOfQuote = quotes.handoverOf;
+      if (key != DemoSpaceKey.home) return orders..handover = handover;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
-      _seedTelephoneOrders(orders, key.id, monday: _mondayOf(now), today: today);
+      _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
       return orders
-        ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
+        ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7))
+        // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
+        ..handover = handover;
     });
 
 /// The goods [key]'s space still owes its customers: what is left to deliver of each goods line of its confirmed and
@@ -148,7 +148,8 @@ const _mugsDelivered = '4';
 /// for Hanna Weiss, taken [today].
 void _seedTelephoneOrders(
 FakeCustomerOrderRepository orders,
-String workspaceId, {
+String workspaceId,
+DemoDocumentHandover rules, {
 required DateTime monday,
 required DateTime today,
 }) {
@@ -178,7 +179,7 @@ required DateTime today,
       ),
     )
     // its goods go to the customer's warehouse, not to the address it is billed at
-    ..seedDeliveredLast(workspaceId)
+    ..seedDeliveredLast(workspaceId, rules)
     // the seller promised to ship it the day before it is wanted
     ..seedShipDayLast(workspaceId, addCalendarDays(monday, 2))
     ..seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today)

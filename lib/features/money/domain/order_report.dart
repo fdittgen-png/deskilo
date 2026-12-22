@@ -67,7 +67,7 @@ Map<String, Object?> orderReportData(
 /// How the goods of [revision] change hands and where they go, as [words] say it on the paper; an order without goods says
 /// neither.
 Map<String, Object?> orderHandoverData(OrderRevision revision, ({String mode, String address}) words) {
-  final holdsGoods = revision.lines.any((line) => line.supply == 'goods');
+  final holdsGoods = revision.lines.any((line) => line.suppliesGoods);
   return {'handover': holdsGoods ? words.mode : '', 'ship_to': holdsGoods ? words.address : ''};
 }
 

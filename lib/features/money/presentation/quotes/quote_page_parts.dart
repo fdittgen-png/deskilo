@@ -83,7 +83,7 @@ class QuoteSummaryCard extends StatelessWidget {
             DocumentHandoverLines(
               handover: shown.header.handover,
               taxPlaceWarning: shown.taxPlaceWarning,
-              holdsGoods: shown.lines.any((line) => line.supply == 'goods'),
+              holdsGoods: shown.lines.any((line) => line.suppliesGoods),
               style: quiet,
             ),
           ],

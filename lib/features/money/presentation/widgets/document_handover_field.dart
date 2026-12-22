@@ -111,6 +111,7 @@ class _AddressChoice extends ConsumerWidget {
       child: AsyncReadBody.part(
         value: ref.watch(customers),
         onRetry: () => ref.invalidate(customers),
+        retryKey: const ValueKey('document-delivery-customer-retry'),
         // a member of the business is no billing customer: only its own address is there to choose
         data: (all) => all.any((c) => c.subjectId == subjectId)
             ? AsyncReadBody.part(

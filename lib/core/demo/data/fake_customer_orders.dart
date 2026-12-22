@@ -281,13 +281,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The last order of [workspaceId], seeded and then delivered to the customer's default delivery address: its revision
-  /// is frozen again with the copy of it.
-  void seedDeliveredLast(String workspaceId) {
+  /// is frozen again with the copy of it, as [rules] take it.
+  void seedDeliveredLast(String workspaceId, DemoDocumentHandover rules) {
     final o = _of(workspaceId).last;
     final rev = o.revisions.last;
     final header = {...rev.header, DocumentHandover.modeKey: DeliveryMode.delivered.wire};
-    _freeze(rev
-      ..header = handover?.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover) ?? header);
+    _freeze(rev..header = rules.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover));
   }
 
   /// The last order of [workspaceId], seeded and then stated in [currency]: its revision is frozen again in it, as
