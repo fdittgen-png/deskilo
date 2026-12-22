@@ -1,0 +1,7 @@
+# restates match_invoice_part (0797, patched by 0861 and 0901) and settle_credit_invoice (0436, patched by 0742) from their
+# snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those patches (a waiting
+# part that covers the invoice, the workspace's day, the allocation mode, the refusal codes); against them the change is the
+# amount due of a first payment and what a payout pays back, both from their one function, and codes on the refusals that
+# had the general one. pgTAP 960 runs both; 199, 388, 389, 398, 858 and 943 run what the earlier patches brought.
+match_invoice_part@1299
+settle_credit_invoice@1299

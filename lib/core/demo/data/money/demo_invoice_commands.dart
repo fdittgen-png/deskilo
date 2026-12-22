@@ -210,6 +210,13 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (_m.invoiceMatchesStore.containsKey(invoiceId)) {
       throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
     }
+    final cents = demoRefundDue(_m, invoice);
+    if (cents <= 0) {
+      throw const PostgrestException(
+        message: 'nothing is to be paid back on this credit note',
+        code: DkCode.dki11,
+      );
+    }
     final trimmed = note.trim();
     _m.ledger.add(
       LedgerEntry(
@@ -217,7 +224,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         memberId: invoice.memberId,
         kind: LedgerKind.charge,
         category: LedgerCategory.refund,
-        amountCents: -invoice.totalCents,
+        amountCents: cents,
         description:
             'Refund ${invoice.number}'
             '${trimmed.isEmpty ? '' : ' — $trimmed'}',
@@ -227,7 +234,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     );
     _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
       invoiceId: invoiceId,
-      paidCents: -invoice.totalCents,
+      paidCents: cents,
       resolution: MatchResolution.refunded.wire,
       note: trimmed,
       status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
@@ -376,7 +383,14 @@ class DemoInvoiceCommands implements InvoiceCommands {
       amountCents: amountCents,
     );
     // #506 — every amount rule compares against what is STILL DUE.
-    final dueCents = invoice.totalCents - (additional ? existing.paidCents : 0);
+    final dueCents = demoStillDue(_m, invoice);
+    if (dueCents <= 0) throw StateError('nothing is due on this invoice');
+    // A page that leaves the credit notes out calls the payment that settles a credited invoice a part of it.
+    if (resolution == MatchResolution.underAccepted &&
+        paidCents == dueCents &&
+        _m.invoices.any((c) => c.creditOfInvoiceId == invoice.id && !c.isVoided)) {
+      resolution = MatchResolution.exact;
+    }
     final trimmed = note.trim();
     if (resolution == MatchResolution.exact && paidCents != dueCents) {
       throw StateError('amount does not match the invoice');

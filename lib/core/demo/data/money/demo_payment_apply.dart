@@ -5,6 +5,8 @@
 // its invoice and against what is left of the payment; each part is one
 // match (exact when it equals what is due, else under_accepted); all of it or
 // none of it is kept.
+import 'dart:math';
+
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
@@ -115,18 +117,62 @@ Future<void> demoAllOrNone(DemoMoney m, Future<void> Function() write) async {
   }
 }
 
-/// What is still due on [invoice] in the demo, as `invoice_still_due_cents`
-/// (0718): the total, less what its match paid, less the further parts that
-/// await approval (a pending match's first part is already its paid amount).
+/// The live credit notes of [invoice]: not cancelled, in its currency, and not carried by a settlement.
+Iterable<Invoice> _creditNotesOf(DemoMoney m, Invoice invoice) => m.invoices.where(
+  (c) =>
+      c.creditOfInvoiceId == invoice.id &&
+      c.totalCents < 0 &&
+      c.currency == invoice.currency &&
+      !c.isVoided &&
+      c.settledByInvoiceId == null,
+);
+
+/// What of credit note [note] is not paid back yet; a payout that awaits its approval counts as paid back.
+int _notPaidBack(DemoMoney m, Invoice note) {
+  final match = m.invoiceMatchesStore[note.id];
+  final paidBack = match?.settles == MatchResolution.refunded ? match!.paidCents.abs() : 0;
+  return -note.totalCents - paidBack;
+}
+
+/// What is settled of [invoice] in the demo, as `invoice_settled_cents`: its live credit notes less what was paid back
+/// on them, and what its match paid less what of it was kept as a credit on the account.
+int _settled(DemoMoney m, Invoice invoice) {
+  final match = m.invoiceMatchesStore[invoice.id];
+  final credited = _creditNotesOf(m, invoice).fold(0, (sum, c) => sum + _notPaidBack(m, c));
+  final paid = match == null || match.pending ? 0 : match.paidCents;
+  final kept = m.ledger
+      .where((e) => m.creditsMade[e.id]?.invoiceId == invoice.id)
+      .fold(0, (sum, e) => sum + e.amountCents);
+  return credited + paid - kept;
+}
+
+/// What is still due on [invoice] in the demo, as `invoice_still_due_cents`: the total less what is settled, less the
+/// payments that await approval, never below zero.
 int demoStillDue(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
-  final held = match?.pending ?? false;
-  final waiting = held
-      ? 0
+  final waiting = match != null && match.pending
+      ? match.paidCents
       : (m.invoiceMatchPaymentsStore[invoice.id] ?? const <InvoiceMatch>[])
             .where((p) => p.pending)
             .fold(0, (sum, p) => sum + p.paidCents);
-  return invoice.totalCents - (match?.paidCents ?? 0) - waiting;
+  return max(0, invoice.totalCents - _settled(m, invoice) - waiting);
+}
+
+/// What is to be paid back on credit note [note] in the demo, as `credit_note_refund_due_cents`: what its invoice has
+/// beyond its total, the newest credit note first, at most its own amount. One that names no invoice, or whose invoice a
+/// settlement carries, is to be paid back whole.
+int demoRefundDue(DemoMoney m, Invoice note) {
+  if (note.totalCents >= 0 || note.isVoided || note.settledByInvoiceId != null) return 0;
+  final own = _notPaidBack(m, note);
+  final credited = m.invoices.where((i) => i.id == note.creditOfInvoiceId).firstOrNull;
+  if (credited == null || credited.settledByInvoiceId != null) return max(0, own);
+  final newer = _creditNotesOf(m, credited)
+      .where((c) => switch (c.issuedAt.compareTo(note.issuedAt)) {
+        0 => c.id.compareTo(note.id) > 0,
+        final later => later > 0,
+      })
+      .fold(0, (sum, c) => sum + _notPaidBack(m, c));
+  return max(0, min(own, _settled(m, credited) - credited.totalCents - newer));
 }
 
 /// The open invoices of [paymentLedgerId]'s payer and what each can take of

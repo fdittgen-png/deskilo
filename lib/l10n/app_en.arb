@@ -50919,6 +50919,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "Nothing is to be paid back on this credit note: it lowers what its invoice still owes.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Open the stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"

@@ -8,7 +8,7 @@
 --   the match   F history
 -- Two sessions racing the last of a claim: scripts/reimbursement_offset_race.sh (#4203).
 begin;
-select plan(29);
+select plan(31);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -216,6 +216,16 @@ select is((select (ledger = (select count(*) from public.ledger_entries) and all
                    and matches = (select count(*) from public.invoice_matches))::text from c_counts), 'true',
   'E: readback: the claim did not fall and no payment stands without its invoice');
 delete from public.validation_policies where workspace_id = current_setting('t.a')::uuid;
+
+-- ── F: an invoice with a credit note ───────────────────────────────────
+-- June 35.00, credited 20.00: a claim is offset against the 15.00 left.
+insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, source, credit_of_invoice_id)
+select i.workspace_id, i.member_id, i.issuer_member_id, 'CN-214', 'Credit', '[]'::jsonb, -2000, i.currency, i.member_name,
+       i.workspace_name, i.issuer_name, 'sig', 'standalone', i.id
+  from public.invoices i where i.id = current_setting('t.ijun')::uuid;
+select ok((pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1501, 1, 50)::text) like '%exceeds what the invoice still owes%', 'F: more than what the credit note leaves due is refused');
+select is(pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1500, 1, 51) ->> 'resolution', 'exact', 'F: what it leaves due settles the invoice');
 
 -- ── D: the claim applied to an invoice ─────────────────────────────────
 select pg_temp.act_as(pg_temp.u(1));

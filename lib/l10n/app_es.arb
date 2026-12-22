@@ -21458,6 +21458,10 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalNothingToRefund": "No hay nada que devolver por esta nota de crédito: reduce lo que aún se debe de su factura.",
+  "@refusalNothingToRefund": {
+    "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
+  },
   "refusalOpenStock": "Abrir las existencias",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"

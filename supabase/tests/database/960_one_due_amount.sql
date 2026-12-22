@@ -1,0 +1,329 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+--
+-- An invoice has one amount due and a credit note one amount to pay back. An invoice of 3,736.80 with 177.60 paid and a
+-- credit note of 2,000.00 is due 1,559.20 to every reader: the bank's split, a payment link, a declared payment, the till,
+-- the reminders and the receivables. Nothing is to be paid back on its credit note, a payout is refused (DKI11) and
+-- 1,559.20 settles it. The older figure is refused everywhere, and an app of the last release that calls the right amount
+-- a part of it settles the invoice all the same. Then: an unpaid, a partly paid and a paid invoice, two credit notes (the
+-- newest is paid back first), a cancelled one, one without an invoice, a payout already made in full, a payment whose
+-- excess was kept as a credit, and payments and payouts that await their approval. Rolled back.
+begin;
+select plan(59);
+
+create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
+  select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
+$f$;
+create or replace function pg_temp.run_as(p_user uuid, p_sql text)
+returns text language plpgsql as $f$
+declare v text; d text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  set local role authenticated;
+  begin
+    execute p_sql into v;
+  exception when others then
+    get stacked diagnostics d = pg_exception_detail;
+    v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '');
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end
+$f$;
+-- one key of a command's answer, or the refusal itself
+create or replace function pg_temp.key(p text, k text) returns text language sql immutable as $f$
+  select case when p like '{%' then p::jsonb ->> k else p end
+$f$;
+create or replace function pg_temp.pay(p_user int, p_ws int, p_req int, p_session uuid, p_invoice uuid, p_amount bigint, p_tenders text default null)
+returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_invoice_payment_v1(%L, %L, %L, %L, %s, %L::jsonb)::text',
+    pg_temp.u(p_ws), pg_temp.u(p_req), p_session, p_invoice, p_amount,
+    coalesce(p_tenders, format('[{"kind": "cash", "amount_minor": %s}]', p_amount))))
+$f$;
+create or replace function pg_temp.till(p_req int, p_name text) returns text language sql as $f$
+  select pg_temp.key(pg_temp.run_as(pg_temp.u(1), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text',
+    pg_temp.u(101), pg_temp.u(p_req), p_name)), 'till_id')
+$f$;
+create or replace function pg_temp.sopen(p_req int, p_till uuid, p_float bigint) returns text language sql as $f$
+  select pg_temp.key(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_open_v1(%L, %L, %L, %s, null::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(p_req), p_till, p_float)), 'session_id')
+$f$;
+-- invoice p_n of the payer; a credit note is negative and names what it credits; p_days sets the later one later
+create or replace function pg_temp.inv(p_n int, p_cents int, p_credits int default null, p_days int default 0, p_void boolean default false)
+returns void language sql as $f$
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                               workspace_name, issuer_name, signature, period, kind, source, service_date, due_on, issued_at,
+                               credit_of_invoice_id, voided_at)
+  select pg_temp.u(p_n), w.id, pg_temp.u(203), pg_temp.u(201), 'N-' || p_n, 'Course', '[]'::jsonb, p_cents, 'EUR', 'Payer', 'One amount',
+         'Owner', 'sig', null, 'full', 'standalone', public.workspace_today(w.id) - 20, public.workspace_today(w.id) + 10,
+         now() - make_interval(days => 20 - p_days), case when p_credits is not null then pg_temp.u(p_credits) end,
+         case when p_void then now() end
+    from public.workspaces w where w.id = pg_temp.u(101)
+$f$;
+-- the owner matches a new payment of p_cents to invoice p_n: what was recorded, or the refusal
+create or replace function pg_temp.paid(p_n int, p_cents int, p_resolution text default 'exact') returns text language plpgsql as $f$
+declare v_ledger uuid; v text;
+begin
+  insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
+  select w.id, pg_temp.u(203), 'credit', 'payment', p_cents, 'Transfer', to_char(public.workspace_today(w.id), 'YYYY-MM'), public.workspace_today(w.id)
+    from public.workspaces w where w.id = pg_temp.u(101)
+  returning id into v_ledger;
+  v := pg_temp.run_as(pg_temp.u(1), format('select public.match_invoice(%L, %L, %L, %L)::text', pg_temp.u(p_n), v_ledger, p_resolution, 'note'));
+  if v like 'ERR%' then return v; end if;
+  return (select m.paid_cents || ' ' || m.resolution || ' ' || m.status from public.invoice_matches m where m.invoice_id = pg_temp.u(p_n));
+end
+$f$;
+-- the owner pays credit note p_n out: what was recorded, or the refusal
+create or replace function pg_temp.payout(p_n int) returns text language plpgsql as $f$
+declare v text := pg_temp.run_as(pg_temp.u(1), format('select public.settle_credit_invoice(%L, %L)::text', pg_temp.u(p_n), 'back'));
+begin
+  if v like 'ERR%' then return v; end if;
+  return (select m.paid_cents || ' ' || m.resolution || ' ' || m.status || ', booked ' || le.amount_cents || ' ' || le.category
+            from public.invoice_matches m join public.ledger_entries le on le.id = m.credit_ledger_id where m.invoice_id = pg_temp.u(p_n));
+end
+$f$;
+-- due on invoice p_n / to pay back on each credit note named
+create or replace function pg_temp.says(p_n int, variadic p_notes int[]) returns text language sql as $f$
+  select public.invoice_still_due_cents(pg_temp.u(p_n)) || ' / '
+         || (select string_agg(public.credit_note_refund_due_cents(pg_temp.u(x))::text, ' ' order by o) from unnest(p_notes) with ordinality t(x, o))
+$f$;
+-- what the receivables list of the documents named: number, amount and list, or nothing
+create or replace function pg_temp.listed(variadic p_ns int[]) returns text language sql as $f$
+  select coalesce(string_agg(r.number || ' ' || r.still_due_cents || ' ' || r.bucket, ', ' order by r.number), 'nothing')
+    from public.business_receivable_rows(pg_temp.u(101)) r where r.id in (select pg_temp.u(x) from unnest(p_ns) x)
+$f$;
+-- what the reminders would ask for
+create or replace function pg_temp.collectible(p_n int) returns text language sql as $f$
+  select public.invoice_dunning_state_core(pg_temp.u(p_n), now()) ->> 'collectible_cents'
+$f$;
+-- invoice 300 + p_n of 3,736.80 with 177.60 paid and credit note 400 + p_n of 2,000.00
+create or replace function pg_temp.order_with_advance(p_n int) returns void language plpgsql as $f$
+begin
+  perform pg_temp.inv(300 + p_n, 373680);
+  if pg_temp.paid(300 + p_n, 17760, 'under_accepted') is distinct from '17760 under_accepted confirmed' then
+    raise exception 'fixture: the advance of % is not recorded', p_n;
+  end if;
+  perform pg_temp.inv(400 + p_n, -200000, 300 + p_n, 5);
+end
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'one-due-' || n || '@deskilo.test', '', now(), now(), now()
+  from generate_series(1, 3) n;
+-- Spain: a receipt is issued without a fiscal chain, so the till takes an invoice's payment
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags) values
+  (pg_temp.u(101), 'One amount', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'vat_registered',
+   '{"moneyTab": true, "services": true, "invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "bankImport": true,
+     "dunning": true, "paymentReminders": true, "counterReceipts": true, "counterTillSessions": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
+  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
+  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active');
+insert into public.setting_values (scope, workspace_id, key, value) values
+  ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
+-- no rule holds a payment, until the last part adds one
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
+
+-- ── 3,736.80 less 177.60 less 2,000.00 ──
+select pg_temp.order_with_advance(n) from generate_series(1, 6) n;
+select is(pg_temp.says(301, 401),
+          '155920 / 0', '1,559.20 is due, and nothing is to be paid back');
+select is(pg_temp.listed(301, 401),
+          'N-301 155920 to_collect', 'the receivables list the invoice with what is due and leave the credit note out');
+select is(pg_temp.collectible(301),
+          '155920', 'the reminders ask for it');
+select is(pg_temp.payout(401),
+          'ERR DKI11', 'a payout of the credit note is refused');
+select is(pg_temp.run_as(pg_temp.u(1), format('select public.request_refund(%L)::text', pg_temp.u(401))),
+          'ERR DKI11', 'and so is asking for one');
+select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101) and category = 'refund')
+          + (select count(*)::int from public.events where workspace_id = pg_temp.u(101) and type = 'refund'),
+          0, 'neither writes anything');
+select is(pg_temp.paid(301, 173680),
+          'ERR DK409', '1,736.80, what a reading without the credit note asks for, does not match');
+select is(pg_temp.paid(301, 155920),
+          '173680 exact confirmed', '1,559.20 settles the invoice');
+select is(pg_temp.says(301, 401) || ', ' || pg_temp.listed(301, 401) || ', ' || pg_temp.collectible(301),
+          '0 / 0, nothing, 0', 'then nothing is due, to be paid back, listed or asked for');
+select is(pg_temp.payout(401),
+          'ERR DKI11', 'and the credit note is still not paid out');
+
+-- ── an app of the last release leaves the credit note out of what it shows ──
+select is(pg_temp.paid(302, 155920, 'under_accepted'),
+          '173680 exact confirmed', 'what it sends as a part is recorded as the payment that settles the invoice');
+select pg_temp.inv(330, 5000);
+select is(pg_temp.paid(330, 5000, 'under_accepted'),
+          'ERR DK409', 'without a credit note the whole amount is no part');
+
+-- ── a payment link, as the payer ──
+create or replace function pg_temp.link(p_req int, p_cents int) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(3), format('select status from public.open_standalone_payment_intent_v1(%L, %L, %L, %s, %L, %L, array[%L]::uuid[])',
+    pg_temp.u(101), pg_temp.u(203), 'stripe', p_cents, 'EUR', pg_temp.u(p_req), pg_temp.u(303)))
+$f$;
+select is(pg_temp.link(9001, 173680),
+          'ERR DKC07', 'a payment of the older amount is not opened');
+select is(pg_temp.link(9002, 155920),
+          'created', 'one of 1,559.20 is');
+select is((select public.payment_claim_charge_state(p) from public.payment_intents p where p.request_id = pg_temp.u(9002)),
+          'ready', 'and can be charged');
+select public.settle_online_payment('stripe', (select order_id from public.payment_intents where request_id = pg_temp.u(9002)), 'cap-one-due', 155920);
+select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matches m where m.invoice_id = pg_temp.u(303)),
+          '173680 exact', 'its capture settles the invoice');
+
+-- ── a declared payment, as the payer ──
+create or replace function pg_temp.declared(p_req int, p_cents int) returns text language sql as $f$
+  select left(pg_temp.run_as(pg_temp.u(3), format('select public.record_standalone_payment_v1(%L, %L, %s, %L, %L, public.workspace_today(%L), array[%L]::uuid[], %L)::text',
+    pg_temp.u(101), pg_temp.u(203), p_cents, 'transfer', 'bank_transfer', pg_temp.u(101), pg_temp.u(304), pg_temp.u(p_req))), 9)
+$f$;
+select is(pg_temp.declared(9003, 173680),
+          'ERR DKC07', 'the older amount is not declared');
+select pg_temp.declared(9004, 155920);
+select is((select e.payload ->> 'amount_cents' from public.events e where e.workspace_id = pg_temp.u(101) and e.type = 'payment'
+            and e.payload ->> 'request_id' = pg_temp.u(9004)::text),
+          '155920', '1,559.20 is');
+
+-- ── at the till ──
+select set_config('t.till', pg_temp.till(9005, 'Till 1'), false);
+select set_config('t.s', pg_temp.sopen(9006, current_setting('t.till')::uuid, 10000), false);
+select is(pg_temp.pay(1, 101, 9007, current_setting('t.s')::uuid, pg_temp.u(305), 155921),
+          'ERR DKL19 {"due_minor": 155920}', 'one cent more is above what is due');
+select is(pg_temp.key(pg_temp.pay(1, 101, 9008, current_setting('t.s')::uuid, pg_temp.u(305), 155920), 'due_after_minor'),
+          '0', '1,559.20 leaves nothing due');
+
+-- ── a bank receipt ──
+insert into public.bank_statements (id, workspace_id, format, account, currency, source_sha256, period_from, period_to)
+values (pg_temp.u(601), pg_temp.u(101), 'camt053', 'ES9121000418450200051332', 'EUR', repeat('d', 64), '2026-10-01', '2026-10-31');
+insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency,
+                                         transaction_id, reference, line_hash)
+values (pg_temp.u(602), pg_temp.u(601), pg_temp.u(101), 'ES9121000418450200051332', 1, '2026-10-21', '2026-10-21', 155920, 'EUR', 'OD1', 'RF1', repeat('6', 64));
+create or replace function pg_temp.split(p_req int, p_seen int) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(1), format('select public.allocate_bank_line_v1(%L, %L::jsonb, %L, %L)::text', pg_temp.u(602),
+    jsonb_build_array(jsonb_build_object('invoice_id', pg_temp.u(306), 'amount_cents', 155920, 'due_cents', p_seen)), '', pg_temp.u(p_req)))
+$f$;
+select is((select left(x.v, 9) || ' ' || (substr(x.v, 11)::jsonb ->> 'due_cents') from (select pg_temp.split(9009, 173680) as v) x),
+          'ERR DK409 155920', 'a split that saw the older amount is refused with the amount due now');
+select is(pg_temp.key(pg_temp.split(9010, 155920), 'status'),
+          'matched', 'the receipt is given to the invoice');
+select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matches m where m.invoice_id = pg_temp.u(306)),
+          '173680 exact', 'and settles it');
+select is(pg_temp.says(306, 406),
+          '0 / 0', 'nothing is due or to be paid back after it');
+
+-- ── unpaid ──
+select pg_temp.inv(310, 10000), pg_temp.inv(410, -3000, 310, 1);
+select is(pg_temp.says(310, 410),
+          '7000 / 0', 'the credit note lowers what is due and is not paid out');
+select is(pg_temp.paid(310, 7000),
+          '7000 exact confirmed', 'a first payment is measured against what is due');
+select pg_temp.inv(311, 10000), pg_temp.inv(411, -10000, 311, 1);
+select is(pg_temp.says(311, 411) || ', ' || pg_temp.listed(311, 411),
+          '0 / 0, nothing', 'an unpaid invoice credited in full and its credit note are both closed');
+select is(pg_temp.paid(311, 100),
+          'ERR DKI06', 'and it takes no payment');
+
+-- ── partly paid, the credit note above what is left ──
+select pg_temp.inv(312, 10000);
+select is(pg_temp.paid(312, 9000, 'under_accepted'),
+          '9000 under_accepted confirmed', '90.00 of 100.00 are paid');
+select pg_temp.inv(412, -3000, 312, 1);
+select is(pg_temp.says(312, 412),
+          '0 / 2000', 'a credit note of 30.00 closes the 10.00 left and gives 20.00 back');
+select is(pg_temp.listed(312, 412),
+          'N-412 2000 refund_due', 'the receivables say 20.00, not 30.00');
+select is(pg_temp.payout(412),
+          '2000 refunded confirmed, booked 2000 refund', 'the payout pays 20.00');
+select is(pg_temp.says(312, 412) || ', ' || pg_temp.listed(312, 412) || ', ' || pg_temp.collectible(312),
+          '0 / 0, nothing, 0', 'what was paid back is due on neither side again');
+select is(pg_temp.payout(412),
+          'ERR DKI06', 'a second payout is refused');
+
+-- ── paid, and two credit notes ──
+select pg_temp.inv(313, 10000);
+select is(pg_temp.paid(313, 10000),
+          '10000 exact confirmed', '100.00 are paid');
+select pg_temp.inv(413, -3000, 313, 1);
+select is(pg_temp.says(313, 413),
+          '0 / 3000', 'a credit note of a paid invoice is paid back whole');
+select pg_temp.inv(314, 10000), pg_temp.paid(314, 9000, 'under_accepted'), pg_temp.inv(414, -2000, 314, 1), pg_temp.inv(415, -2500, 314, 2);
+select is(pg_temp.says(314, 414, 415),
+          '0 / 1000 2500', 'of 35.00 to pay back the newest credit note takes its 25.00 first, the older one the rest');
+select is(pg_temp.payout(414),
+          '1000 refunded confirmed, booked 1000 refund', 'the older one is paid out');
+select is(pg_temp.says(314, 414, 415),
+          '0 / 0 2500', 'which leaves the newest its 25.00');
+select is(pg_temp.payout(415),
+          '2500 refunded confirmed, booked 2500 refund', 'and it is paid out');
+select is(pg_temp.says(314, 414, 415),
+          '0 / 0 0', 'then nothing is left');
+
+-- ── cancelled, without an invoice, and paid out in full before ──
+select pg_temp.inv(316, 10000), pg_temp.inv(416, -3000, 316, 1, true);
+select is(pg_temp.says(316, 416) || ', ' || pg_temp.payout(416),
+          '10000 / 0, ERR DKI03', 'a cancelled credit note lowers nothing and is not paid out');
+select pg_temp.inv(417, -1500);
+select is(public.credit_note_refund_due_cents(pg_temp.u(417))::int,
+          1500, 'a credit note that names no invoice is paid back whole');
+select is(pg_temp.payout(417),
+          '1500 refunded confirmed, booked 1500 refund', 'and its payout says so');
+select is(public.credit_note_refund_due_cents(pg_temp.u(316)) || ', ' || pg_temp.payout(316),
+          '0, ERR DKB02', 'an invoice is no credit note');
+select pg_temp.inv(318, 10000), pg_temp.inv(418, -3000, 318, 1);
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status, note, by_name)
+values (pg_temp.u(101), pg_temp.u(418), 3000, 'refunded', 'confirmed', '', 'Owner');
+select is(pg_temp.says(318, 418) || ', ' || pg_temp.collectible(318),
+          '10000 / 0, 10000', 'a credit note paid out while its invoice was unpaid leaves the invoice due whole');
+select is(pg_temp.paid(318, 10000),
+          '10000 exact confirmed', 'the invoice is then paid');
+select is(pg_temp.says(318, 418),
+          '0 / 0', 'and the payout is not made twice');
+
+-- ── a payment above what is due, the excess kept as a credit ──
+select pg_temp.inv(319, 10000), pg_temp.inv(419, -3000, 319, 1);
+select is(pg_temp.paid(319, 9000, 'over_credit_note'),
+          '9000 over_credit_note confirmed', '90.00 are paid on 70.00 due');
+select is(pg_temp.says(319, 419) || ', ' || pg_temp.payout(419),
+          '0 / 0, ERR DKI11', 'the 20.00 kept as a credit are not paid back too');
+select pg_temp.inv(320, 2000);
+select pg_temp.run_as(pg_temp.u(1), format('select public.match_invoice(%L, %L, %L)::text', pg_temp.u(320),
+  (select credit_ledger_id from public.invoice_matches where invoice_id = pg_temp.u(319)), 'exact'));
+select is((select m.paid_cents || ' ' || m.resolution from public.invoice_matches m where m.invoice_id = pg_temp.u(320)),
+          '2000 exact', 'the credit pays another invoice');
+select set_config('t.recorded', pg_temp.run_as(pg_temp.u(1), format('select public.workspace_recorded_payments_v1(%L, %L, %L)::text',
+  pg_temp.u(101), public.workspace_today(pg_temp.u(101)), public.workspace_today(pg_temp.u(101)))), false);
+select is((select string_agg((x ->> 'invoice_number') || ' ' || (x ->> 'amount_minor'), ', ' order by x ->> 'invoice_number')
+             from jsonb_array_elements(current_setting('t.recorded')::jsonb -> 'items') x
+            where x ->> 'invoice_id' in (pg_temp.u(319)::text, pg_temp.u(320)::text)),
+          'N-319 9000', 'the recorded payments name the 90.00 that came in and not the credit made from it');
+
+-- ── what awaits its approval ──
+insert into public.validation_policies (workspace_id, event_type, required_count)
+values (pg_temp.u(101), 'invoice_payment', 1), (pg_temp.u(101), 'refund', 1);
+select pg_temp.inv(321, 10000), pg_temp.inv(421, -3000, 321, 1);
+select is(pg_temp.paid(321, 6000, 'under_accepted'),
+          '6000 under_accepted pending', 'a first payment awaits its approval');
+select is(pg_temp.says(321, 421) || ', ' || pg_temp.collectible(321),
+          '1000 / 0, 7000', 'it is no longer due, not yet collected, and nothing is paid back for it');
+select pg_temp.inv(422, -4000, 313, 2);
+select is(pg_temp.says(313, 413, 422),
+          '0 / 3000 4000', 'a paid invoice has a second credit note');
+select is(pg_temp.payout(422),
+          '4000 refunded pending, booked 4000 refund', 'whose payout awaits its approval');
+select is(pg_temp.says(313, 413, 422),
+          '0 / 3000 0', 'and is counted as paid back meanwhile');
+select pg_temp.inv(324, 10000);
+select pg_temp.paid(324, 9000, 'under_accepted');
+update public.invoice_matches set status = 'confirmed' where invoice_id = pg_temp.u(324);
+select pg_temp.inv(424, -3000, 324, 1);
+select set_config('t.asked', pg_temp.run_as(pg_temp.u(1), format('select public.request_refund(%L)::text', pg_temp.u(424))), false);
+select is((select e.status || ' ' || (e.payload ->> 'amount_cents') from public.events e
+            where e.id = pg_temp.key(current_setting('t.asked'), 'event_id')::uuid),
+          'pending 2000', 'whoever approves a payout reads what will be paid back, not the whole credit note');
+
+-- ── nobody asks for these figures from outside ──
+select is((select count(*)::int from unnest(array['public.invoice_settled_cents(uuid)', 'public.invoice_still_due_cents(uuid)',
+                                             'public.credit_note_refund_due_cents(uuid)']) f
+            cross join unnest(array['anon', 'authenticated']) r where has_function_privilege(r, f, 'execute')),
+          0, 'the three figures are for the server alone');
+
+select * from finish();
+rollback;
