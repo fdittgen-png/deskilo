@@ -11,6 +11,7 @@ declare
   v_own boolean;
   v_actor public.members;
 begin
+  -- the decision locks the request before the booking; so does this
   perform 1 from public.events e
     where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation')
     order by e.id for update;
@@ -34,6 +35,7 @@ begin
     raise exception 'not cancellable' using errcode = 'DKK30';
   end if;
   update public.reservations set status = 'cancelled' where id = p_reservation_id;
+  -- nothing is left to decide
   update public.events e
      set status = 'withdrawn', decided_at = now(), payload = e.payload || jsonb_build_object('withdrawn_by', coalesce(
            (select m.id from public.members m

@@ -13,9 +13,9 @@
 --     charge and the removal of a usage record; cancelling a booking takes back the request that waits for it.
 
 -- ── 1. who decides alone ────────────────────────────────────────────────────────────────────────────────────────────
--- restates 1301
 -- Whether [p_member_id], the owner who asked for [p_event], is the only one who can decide it under a rule that asks for
 -- one person. The say of a person with a login is never replaced, also while they cannot give it.
+-- restates 1301
 create or replace function public.request_decided_alone(p_event public.events, p_member_id uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select not public.mcp_is_delegated()
@@ -30,9 +30,9 @@ $fn$;
 revoke execute on function public.request_decided_alone(public.events, uuid) from public, anon, authenticated;
 
 -- ── 2. for whom it waits ────────────────────────────────────────────────────────────────────────────────────────────
--- restates 1301
 -- The people [p_members] as {who, more}: at most five names, and how many more there are (a person without a name counts
 -- among those). Whether somebody can answer now is the caller's to ask: a request may wait for a person who is paused.
+-- restates 1301
 create or replace function public.decision_people_json(p_members uuid[])
 returns jsonb language sql stable security definer set search_path = public as $fn$
   with held as (
@@ -47,12 +47,12 @@ returns jsonb language sql stable security definer set search_path = public as $
 $fn$;
 revoke execute on function public.decision_people_json(uuid[]) from public, anon, authenticated;
 
--- restates 1301
 -- What the member [p_me] reads of the waiting request [p_event]: for whom it waits (who and more, the names only with
 -- [p_names]), whether whoever asked decides it alone, how many yes the rule asks for (required) and how many people could
 -- give one (able), whether it is short of them, and whether the reader can take it back. The person it is about counts
 -- among them also while they are not active: the request waits for them, and away says why nothing happens. Away is only
 -- there when it is true, and only for a reader who may see the members.
+-- restates 1301
 create or replace function public.request_waits_json(p_event public.events, p_me uuid, p_names boolean)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -112,11 +112,11 @@ $fn$;
 revoke execute on function public.request_waits_json(public.events, uuid, boolean) from public, anon, authenticated;
 
 -- ── 3. taking a request back ────────────────────────────────────────────────────────────────────────────────────────
--- restates 1301
 -- Whether a request of the kind [p_type] is taken back with withdraw_event_v1. The kinds left out have their own way:
 -- a booking is cancelled, a room given back, a recurring expense ended, a planned pause or change of a share cancelled; a
 -- claimed expense and a payment matched to an invoice are undone on their document; a request to join is the person's
 -- admission, decided there. A payment is also taken back with withdraw_payment_declaration, to the same end.
+-- restates 1301
 create or replace function public.request_withdrawable(p_type text, p_payload jsonb)
 returns boolean language sql immutable set search_path = public as $fn$
   select p_type in ('commitment_variance', 'expense_repartition', 'invoice_issue', 'invoice_void', 'invoice_writeoff',
@@ -127,38 +127,68 @@ returns boolean language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.request_withdrawable(text, jsonb) from public, anon, authenticated;
 
--- [p_def] with the one place [p_pattern] finds replaced by [p_new]; null when it is not found exactly once. The pattern
--- reads any space between the words, because an installed function can be laid out differently.
-create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
-returns text language plpgsql as $f$
-begin
-  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
-  return regexp_replace(p_def, p_pattern, p_new, 'i');
-end;
-$f$;
-revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
-
--- A cancelled booking leaves nothing to decide: the request that waits for it is taken back with it. The request is
--- locked before the booking, in the order a decision locks them, so the two never wait for each other.
-do $patch$
+-- Cancels a booking: its holder's own, or anybody's with the right to manage reservations. A cancelled booking leaves
+-- nothing to decide: the request that waits for it is taken back with it. The request is locked before the booking, in the
+-- order a decision locks them, so the two never wait for each other.
+-- restates 0813
+CREATE OR REPLACE FUNCTION public.cancel_reservation(p_reservation_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text := pg_get_functiondef('public.cancel_reservation(uuid)'::regprocedure);
+  v_res public.reservations;
+  v_own boolean;
+  v_actor public.members;
 begin
-  v_def := pg_temp.place_replace(v_def, 'select\s+r\.\*\s+into\s+v_res\s+from\s+public\.reservations\s+r\s', $n$perform 1 from public.events e
+  -- the decision locks the request before the booking; so does this
+  perform 1 from public.events e
     where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation')
     order by e.id for update;
   select r.* into v_res from public.reservations r
-$n$);
-  v_def := pg_temp.place_replace(v_def, $p$update\s+public\.reservations\s+set\s+status\s*=\s*'cancelled'\s+where\s+id\s*=\s*p_reservation_id\s*;$p$, $n$update public.reservations set status = 'cancelled' where id = p_reservation_id;
+    where r.id = p_reservation_id for update;
+  if v_res.id is null or not public.reservation_place_visible(
+       v_res.workspace_id, v_res.member_id, v_res.seat_id, v_res.desk_id, v_res.office_id, v_res.level_id, v_res.removed_place_hidden) then
+    raise exception 'not your reservation' using errcode = 'DKK29';
+  end if;
+
+  select exists (
+    select 1 from public.members m
+    where m.id = v_res.member_id and m.user_id = auth.uid()
+  ) into v_own;
+
+  if not v_own and not public.has_permission(v_res.workspace_id, 'manageReservations') then
+    raise exception 'not your reservation' using errcode = 'DKK29';
+  end if;
+
+  if v_res.status not in ('reserved','checked_in') then
+    raise exception 'not cancellable' using errcode = 'DKK30';
+  end if;
+  update public.reservations set status = 'cancelled' where id = p_reservation_id;
+  -- nothing is left to decide
   update public.events e
      set status = 'withdrawn', decided_at = now(), payload = e.payload || jsonb_build_object('withdrawn_by', coalesce(
            (select m.id from public.members m
              where m.workspace_id = v_res.workspace_id and m.user_id = auth.uid() and m.status = 'active'), v_res.member_id))
-   where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation');$n$);
-  if v_def is null then raise exception 'cancel_reservation: a place to change is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
+   where e.reservation_id = p_reservation_id and e.status = 'pending' and e.type in ('reservation', 'space_reservation');
+
+  -- Overrule (#424): the log trigger just stamped the event with the
+  -- displaced member as actor; attribute it to the admin who acted so
+  -- the push fanout (below) and the feed tell the truth.
+  if not v_own then
+    select m.* into v_actor from public.members m
+      where m.workspace_id = v_res.workspace_id
+        and m.user_id = auth.uid() and m.status = 'active';
+    if v_actor.id is not null then
+      update public.events
+        set actor_member_id = v_actor.id
+        where reservation_id = p_reservation_id
+          and type = 'reservation' and action = 'cancelled';
+    end if;
+  end if;
 end;
-$patch$;
+$function$;
 revoke execute on function public.cancel_reservation(uuid) from public, anon;
 grant execute on function public.cancel_reservation(uuid) to authenticated;
 
