@@ -52,11 +52,8 @@ async function credit(seller, t, { text, quantity, credited, owed }) {
   await seller.expectAmount(settled, owed);
 }
 
-/** The goods, their customer and what lies on the shelves before the first sale. */
-async function openShop(seller, t) {
-  await switchOn(seller, t, ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
-    'featureStockCountsTitle', 'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle']);
-  await registerForVat(seller, t);
+/** The customer of both sales, a business with an address and a VAT number. */
+async function addCustomer(seller, t) {
   await seller.step('adds the customer', async (app) => {
     await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
     await app.tap(t('billingCustomersAdd'));
@@ -70,6 +67,14 @@ async function openShop(seller, t) {
     await app.tap(t('commonSave'));
     await app.see(CUSTOMER);
   });
+}
+
+/** The goods, their customer and what lies on the shelves before the first sale. */
+async function openShop(seller, t) {
+  await switchOn(seller, t, ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
+    'featureStockCountsTitle', 'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle']);
+  await registerForVat(seller, t);
+  await addCustomer(seller, t);
   for (const item of GOODS) {
     await seller.step('adds the item "' + item.name + '"', async (app) => {
       await open(app, [t('permModuleStock')], t('stockItemsTitle'));
