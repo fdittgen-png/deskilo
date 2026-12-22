@@ -1251,8 +1251,9 @@ Somebody asked you to confirm something, and you want to answer.
 
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
-- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.
+- Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
+- A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
 - After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
@@ -2435,7 +2436,7 @@ You want to know which figure to trust once the workspace has sent you an invoic
 **Good to know**
 
 - Once a month is invoiced, the invoice decides whether it is settled. The payment that clears it usually arrives in a later month, so the month's own balance is no longer the reference.
-- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side.
+- A credit note reads "The workspace owes you this amount": there is nothing to pay on your side. One that only lowered an invoice you had not fully paid says there is nothing to pay back.
 
 **See also:** [Your invoices](help:user.money.invoices)
 
@@ -3316,6 +3317,9 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 - A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
+- Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
 - If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
@@ -5879,7 +5883,7 @@ You run more than one address, and want each level and member to belong to the r
 
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
-3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. Only the name is required, and the country starts with your own.
+3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. The form starts with the address of your business: change it to the site's own. Only the name is required.
 4. Save, then choose the levels that belong to it.
 
 **Good to know**
@@ -7430,7 +7434,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 1. Open [Invoicing](app:/invoices).
 2. Read **Owed to you**: what is **Overdue**, what is **Not yet due**, and what was **Invoiced in** and **Received in** this month.
 3. Work down **To do**: each entry says what to do, for how many, and opens it with **Review**. When nothing is left it reads **You are all caught up.**
-4. Below, choose **Open**, **Overdue**, **To confirm** or **Paid**, and read the list by **Customers** or by **Invoices**. **Search** finds a customer or a number.
+4. Below, choose **Open**, **Overdue**, **To confirm**, **Paid** or **Credit notes**, and read the list by **Customers** or by **Invoices**. **Search** finds a customer or a number.
 5. Tap **New** for a single invoice, and **More** for **Paid and closed invoices**, **My own invoices**, **Invoice register**, **Invoice PDF template** and **How invoicing works**.
 
 **Good to know**

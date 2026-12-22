@@ -272,6 +272,20 @@ class FakeEventRepository implements EventRepository {
     onWithdrawn?.call(events[i]);
   }
 
+  /// As cancel_reservation: the request that waits for the booking [reservationId] is taken back with it.
+  void endBookingRequest(String reservationId) {
+    for (var i = 0; i < events.length; i++) {
+      final e = events[i];
+      if (e.reservationId != reservationId || !e.isPending) continue;
+      if (e.type != EventType.reservation && e.type != EventType.spaceReservation) continue;
+      events[i] = e.copyWith(
+        status: EventStatus.withdrawn,
+        decidedAt: _clock(),
+        payload: {...e.payload, 'withdrawn_by': respondingMemberId},
+      );
+    }
+  }
+
   static PostgrestException _refused(String code, String message, [Map<String, Object?>? details]) =>
       PostgrestException(message: message, code: code, details: details == null ? null : jsonEncode(details));
 
@@ -492,6 +506,7 @@ const _withdrawableTypes = {
   EventType.invoiceWriteoff,
   EventType.leaseChange,
   EventType.matrixChange,
+  EventType.payment,
   EventType.paymentTermsChange,
   EventType.priceNegotiation,
   EventType.quota,
@@ -526,6 +541,17 @@ class _RequestRules {
   /// Whether the person [e] is about has the say on it. A payment for somebody without a login is the rule's to decide.
   bool _subjectDecides(WorkspaceEvent e) =>
       e.subjectDecides && !(e.type == EventType.payment && (_member(e.subjectMemberId)?.isManaged ?? false));
+
+  /// Whether [e] waits for the person it is about although they are not active: they have the say and a login, and have
+  /// not answered.
+  bool _away(WorkspaceEvent e) {
+    final subject = _member(e.subjectMemberId);
+    return _subjectDecides(e) &&
+        subject != null &&
+        !subject.isManaged &&
+        subject.status != MemberStatus.active &&
+        !decisions.any((d) => d.eventId == e.id && d.memberId == subject.id);
+  }
 
   /// Whether [rule] names [m], with or without a login. The owner always is.
   static bool _names(ValidationPolicy rule, Member m) =>
@@ -590,7 +616,8 @@ class _RequestRules {
     };
   }
 
-  /// Whether [memberId], the owner who asked for [e], is the only one who can decide it under a rule for one person.
+  /// Whether [memberId], the owner who asked for [e], is the only one who can decide it under a rule for one person. The
+  /// say of a person with a login is never replaced, also while they cannot give it.
   bool alone(WorkspaceEvent e, String memberId) {
     final me = _member(memberId);
     return e.actorMemberId == memberId &&
@@ -598,7 +625,8 @@ class _RequestRules {
         me.isOwner &&
         me.status == MemberStatus.active &&
         _rule(e).requiredCount <= 1 &&
-        deciders(e).isEmpty;
+        deciders(e).isEmpty &&
+        !(_subjectDecides(e) && !(_member(e.subjectMemberId)?.isManaged ?? true));
   }
 
   /// What [me] reads of the waiting request [e].
@@ -608,7 +636,8 @@ class _RequestRules {
     final isAlone = alone(e, e.actorMemberId);
     // the owner's own yes counts where the rule lets the owner decide their own, or where nobody else can
     final ownYes = rule.ownerMaySelfValidate && (asked?.isOwner ?? false) && asked!.status == MemberStatus.active;
-    final able = {...deciders(e), if (isAlone || ownYes) e.actorMemberId};
+    final away = _away(e);
+    final able = {...deciders(e), if (away) e.subjectMemberId, if (isAlone || ownYes) e.actorMemberId};
     final yes = {
       ...able,
       for (final d in decisions)
@@ -621,6 +650,7 @@ class _RequestRules {
       required: rule.requiredCount,
       able: yes.length,
       canWithdraw: e.actorMemberId == me.member.id && _withdrawable(e),
+      away: away && _mayName(me),
       waits: _said(_missing(e, able, me.member.id, isAlone: isAlone), me),
     );
   }
@@ -637,12 +667,14 @@ class _RequestRules {
     }, me);
   }
 
+  /// Whether [me] may see the members, and so read their names.
+  static bool _mayName(DemoSpacePerson me) =>
+      me.rights.contains(WorkspacePermission.viewDirectory) || me.rights.contains(WorkspacePermission.manageMembers);
+
   /// The people [ids] as [me] may know them: at most five names and how many more, or a number only.
   ({List<String> who, int more}) _said(Set<String> ids, DemoSpacePerson me) {
-    final mayName =
-        me.rights.contains(WorkspacePermission.viewDirectory) || me.rights.contains(WorkspacePermission.manageMembers);
     final names = [
-      if (mayName)
+      if (_mayName(me))
         for (final p in people)
           if (ids.contains(p.member.id) && p.name.isNotEmpty) p.name,
     ]..sort();

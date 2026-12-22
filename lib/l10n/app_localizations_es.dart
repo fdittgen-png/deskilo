@@ -11417,6 +11417,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditMoveTitle => 'Mover este pago';
 
   @override
+  String creditStoryCredited(String number, String amount) {
+    return 'Rectificativa $number: $amount';
+  }
+
+  @override
+  String creditStoryInvoice(String number) {
+    return 'Para la factura $number';
+  }
+
+  @override
+  String creditStoryPaidBack(String amount) {
+    return '$amount devueltos';
+  }
+
+  @override
+  String creditStoryPayBackWaits(String amount) {
+    return '$amount por devolver, a la espera de la segunda aprobación';
+  }
+
+  @override
+  String creditStoryToPayBack(String amount) {
+    return '$amount por devolver';
+  }
+
+  @override
   String get customerAddressAdd => 'Nueva dirección';
 
   @override
@@ -11659,6 +11684,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get customerPageStory => 'Historial';
+
+  @override
+  String get customerPageYouOwe => 'Usted debe';
 
   @override
   String customerStatementAsOf(String date) {
@@ -24766,6 +24794,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Parcialmente pagada · saldo anulado';
 
   @override
+  String get invoiceStatusSettledWithCredit =>
+      'Saldada con pago y rectificativa';
+
+  @override
   String get invoiceStatusUnverified => 'Pendiente de verificación';
 
   @override
@@ -24981,6 +25013,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoicingCreditNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rectificativas',
+      one: '1 rectificativa',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String invoicingCustomerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25030,6 +25073,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoicingEveryReminderSent => 'todos los recordatorios enviados';
+
+  @override
+  String get invoicingFilterCreditNotes => 'Facturas rectificativas';
 
   @override
   String get invoicingFilterOpen => 'Abiertas';
@@ -25265,6 +25311,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingStatusSecondApproval => 'Espera una segunda aprobación';
 
   @override
+  String invoicingStatusSettled(String paid, String credited) {
+    return 'Saldada: $paid pagados, $credited acreditados';
+  }
+
+  @override
+  String get invoicingStatusTakenOff => 'Descontada de la factura';
+
+  @override
   String get invoicingStatusToMatch => 'Pago recibido · por conciliar';
 
   @override
@@ -25350,6 +25404,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoicingViewCustomers => 'Clientes';
+
+  @override
+  String invoicingYouOwe(String amount) {
+    return 'Usted debe $amount';
+  }
 
   @override
   String get itemGroupAssignNone => 'Sin grupo';
@@ -25745,6 +25804,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get journeyClosedCredited =>
+      'Acreditada por completo — nada que pagar';
+
+  @override
   String journeyClosedPaid(String date) {
     return 'Pagada el $date — cerrada';
   }
@@ -25767,6 +25830,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get journeyClosedSettled =>
       'Reagrupada en otra factura — esa es la que se debe y se reclama';
+
+  @override
+  String get journeyClosedTakenOff =>
+      'Descontada de la factura — nada que devolver';
+
+  @override
+  String get journeyClosedWithCredit =>
+      'Saldada con pago y rectificativa — cerrada';
 
   @override
   String get journeyHowButton => 'Cómo funciona';
@@ -41638,6 +41709,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get requestIgnore => 'Ignorar';
+
+  @override
+  String get requestPersonAway =>
+      'La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.';
 
   @override
   String get requestRuleStuck =>

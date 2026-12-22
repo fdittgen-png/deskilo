@@ -73,7 +73,8 @@ typedef ReceivedPayment = ({String currency, int minor, DateTime on});
 
 /// [today]'s calendar month: invoiced = every invoice issued in it, at its
 /// total (not a draft, a cancelled invoice, a source regrouped into a
-/// settlement — the settlement carries it — or a credit note); received = every
+/// settlement — the settlement carries it), a credit note below zero, so what
+/// was given back is not counted as invoiced; received = every
 /// payment of [received] dated in it, partial payments included. Per
 /// currency, never summed across currencies.
 MonthFigures monthOf(
@@ -88,8 +89,11 @@ MonthFigures monthOf(
       ReceivableStage.open ||
       ReceivableStage.partlyPaid ||
       ReceivableStage.paid ||
-      ReceivableStage.credited => true,
-      _ => false,
+      ReceivableStage.credited ||
+      ReceivableStage.refundOwed ||
+      ReceivableStage.takenOff ||
+      ReceivableStage.refunded => true,
+      ReceivableStage.draft || ReceivableStage.cancelled || ReceivableStage.regrouped => false,
     };
     if (counts && inMonth(r.issuedOn)) {
       invoiced = invoiced.plus(r.currency, r.totalMinor);
@@ -139,7 +143,8 @@ TodoKind? todoKindOf(
     case ReceivableStage.draft:
       return TodoKind.issueDrafts;
     case ReceivableStage.refundOwed:
-      return TodoKind.payOutRefunds;
+      // A refund that waits for its approval is recorded: it is not paid out a second time.
+      return r.openMinor > 0 && !r.awaitingSecondApproval ? TodoKind.payOutRefunds : null;
     case ReceivableStage.open || ReceivableStage.partlyPaid:
       break;
     case _:
@@ -217,7 +222,8 @@ class CustomerLine {
   /// The customer's invoices in the list, oldest due first.
   final List<Receivable> invoices;
 
-  /// What they owe, per currency; never summed across currencies.
+  /// What they owe, per currency, below zero where the business owes them;
+  /// never summed across currencies.
   final Tally owes;
 
   /// Days the most late invoice is late (the due day counts as day 0);
@@ -296,7 +302,7 @@ CustomerLine _rowOf(
   var owes = Tally.empty;
   int? daysLate;
   for (final r in rs) {
-    owes = owes.plus(r.currency, r.openMinor);
+    owes = owes.plus(r.currency, r.signedOpenMinor);
     if (owedBucketOf(r, today) == OwedBucket.overdue) {
       final days = -r.daysToDue(today)!;
       if (daysLate == null || days > daysLate) daysLate = days;

@@ -1304,8 +1304,9 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
-- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.
+- Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
+- Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
 - Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
@@ -2541,7 +2542,7 @@ Quiere saber qué cifra debe tener en cuenta cuando el espacio le ha enviado la 
 **Conviene saber**
 
 - Una vez facturado el mes, es la factura la que decide si está saldado. El pago que lo cierra suele llegar en un mes posterior, de modo que el saldo del propio mes ya no es la referencia.
-- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar.
+- Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar. Si solo redujo una factura que usted no había pagado del todo, dice que no hay nada que devolver.
 
 **Véase también:** [Sus facturas](#sus-facturas)
 
@@ -3467,6 +3468,9 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 - Una rectificativa o marcar como errónea. **Marcar como errónea** dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y **Anular esta factura, emitida por error** deja de ofrecerse.
 - Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
+- Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
+- Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
+- Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
 - Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
 - La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
 - Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
@@ -6174,7 +6178,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 1. Active **Sedes** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features).
 2. Abra [Sedes](https://fdittgen-png.github.io/deskilo/#/settings/sites) y toque **Añadir una sede**.
-3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. Solo el nombre es obligatorio, y el país empieza con el suyo.
+3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
 4. Guarde y elija después las plantas que le pertenecen.
 
 **Conviene saber**
@@ -7821,7 +7825,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 1. Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido**, lo que está **Aún no vencido**, y las cifras **Facturado en** y **Cobrado en** de este mes.
 3. Avance por **Pendiente**: cada entrada dice qué hacer y para cuántos, y se abre con **Ver**. Cuando no queda nada, dice **Todo está al día.**
-4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar** o **Pagadas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
+4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar**, **Pagadas** o **Facturas rectificativas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
 5. Pulse **Nueva** para una sola factura, y **Más** para **Facturas pagadas y cerradas**, **Mis propias facturas**, **Registro de facturas**, **Plantilla PDF de factura** y **Cómo funciona la facturación**.
 
 **Conviene saber**

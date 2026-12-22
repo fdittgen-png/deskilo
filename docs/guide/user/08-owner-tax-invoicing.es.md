@@ -952,7 +952,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 1. Abra [Facturación](app:/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido**, lo que está **Aún no vencido**, y las cifras **Facturado en** y **Cobrado en** de este mes.
 3. Avance por **Pendiente**: cada entrada dice qué hacer y para cuántos, y se abre con **Ver**. Cuando no queda nada, dice **Todo está al día.**
-4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar** o **Pagadas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
+4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar**, **Pagadas** o **Facturas rectificativas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
 5. Pulse **Nueva** para una sola factura, y **Más** para **Facturas pagadas y cerradas**, **Mis propias facturas**, **Registro de facturas**, **Plantilla PDF de factura** y **Cómo funciona la facturación**.
 
 **Conviene saber**

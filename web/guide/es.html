@@ -1068,8 +1068,9 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.</li>
 <li>Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide (<a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">reglas de validación</a>).</li>
-<li>Su propia solicitud en espera dice qué se propuso y <strong>A la espera de:</strong> con los nombres. Si muestra <strong>Retirar</strong>, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva, un gasto o un pago se recupera donde usted lo hizo.</li>
+<li>Su propia solicitud en espera dice qué se propuso y <strong>A la espera de:</strong> con los nombres. Si muestra <strong>Retirar</strong>, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.</li>
 <li>Si usted es el propietario y nadie más puede decidir, la solicitud ofrece <strong>Decidirlo usted mismo</strong>, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.</li>
+<li>Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.</li>
 <li>Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.</li>
 <li>Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.</li>
 </ul>
@@ -1882,7 +1883,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Una vez facturado el mes, es la factura la que decide si está saldado. El pago que lo cierra suele llegar en un mes posterior, de modo que el saldo del propio mes ya no es la referencia.</li>
-<li>Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar.</li>
+<li>Una factura rectificativa dice «El espacio le debe este importe»: usted no tiene nada que pagar. Si solo redujo una factura que usted no había pagado del todo, dice que no hay nada que devolver.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.invoices">Sus facturas</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-statement-invoiced--card.es.b8fa17aa9.jpg" alt="Cuando un mes ya está facturado"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Cuando un mes ya está facturado">⤢</button></figure></div></article><article class="section" id="user.money.payments" data-roles="member"><header><h3>Pague lo que debe <a class="permalink" href="#user.money.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Miembro</span></div></header><div class="body"><p>Quiere saldar su saldo y saber cómo espera el espacio recibir el dinero.</p>
@@ -2511,6 +2512,9 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Una rectificativa o marcar como errónea. <strong>Marcar como errónea</strong> dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y <strong>Anular esta factura, emitida por error</strong> deja de ofrecerse.</li>
 <li>Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.</li>
+<li>Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, <strong>Saldada: 3559,20 € pagados, 177,60 € acreditados</strong>, y su rectificativa <strong>Descontada de la factura</strong>.</li>
+<li>Solo se devuelve lo que el cliente pagó de más. <strong>Pagar reembolsos</strong> en <strong>Pendiente</strong> cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces <strong>Usted debe</strong> con el importe.</li>
+<li>Dónde encontrarla. El filtro <strong>Facturas rectificativas</strong> sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra <strong>Facturado</strong> de su mes. En <strong>Lo que pasó</strong>, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.</li>
 <li>Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.</li>
 <li>La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.</li>
 <li>Si la respuesta a <strong>Emitir la rectificativa</strong> no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.</li>
@@ -4280,7 +4284,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>Active <strong>Sedes</strong> en <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Funciones</a>.</li>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/sites">Sedes</a> y toque <strong>Añadir una sede</strong>.</li>
-<li>Rellene <strong>Nombre de la sede</strong>, <strong>Calle y número</strong>, <strong>Código postal</strong>, <strong>Ciudad</strong> y <strong>País</strong>. Solo el nombre es obligatorio, y el país empieza con el suyo.</li>
+<li>Rellene <strong>Nombre de la sede</strong>, <strong>Calle y número</strong>, <strong>Código postal</strong>, <strong>Ciudad</strong> y <strong>País</strong>. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.</li>
 <li>Guarde y elija después las plantas que le pertenecen.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
@@ -5377,7 +5381,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>.</li>
 <li>Lea <strong>Por cobrar</strong>: lo que está <strong>Vencido</strong>, lo que está <strong>Aún no vencido</strong>, y las cifras <strong>Facturado en</strong> y <strong>Cobrado en</strong> de este mes.</li>
 <li>Avance por <strong>Pendiente</strong>: cada entrada dice qué hacer y para cuántos, y se abre con <strong>Ver</strong>. Cuando no queda nada, dice <strong>Todo está al día.</strong></li>
-<li>Debajo, elija <strong>Abiertas</strong>, <strong>Vencidas</strong>, <strong>Por confirmar</strong> o <strong>Pagadas</strong>, y lea la lista por <strong>Clientes</strong> o por <strong>Facturas</strong>. <strong>Buscar</strong> encuentra un cliente o un número.</li>
+<li>Debajo, elija <strong>Abiertas</strong>, <strong>Vencidas</strong>, <strong>Por confirmar</strong>, <strong>Pagadas</strong> o <strong>Facturas rectificativas</strong>, y lea la lista por <strong>Clientes</strong> o por <strong>Facturas</strong>. <strong>Buscar</strong> encuentra un cliente o un número.</li>
 <li>Pulse <strong>Nueva</strong> para una sola factura, y <strong>Más</strong> para <strong>Facturas pagadas y cerradas</strong>, <strong>Mis propias facturas</strong>, <strong>Registro de facturas</strong>, <strong>Plantilla PDF de factura</strong> y <strong>Cómo funciona la facturación</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>

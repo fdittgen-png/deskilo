@@ -63,14 +63,14 @@ class InvoiceExposure {
     final open = <Invoice>[];
     final unverified = <Invoice>[];
     int owed(Invoice i) =>
-        invoiceBalanceOf(i, matches[i.id], all: invoices).remainingCents;
+        invoiceBalanceOf(i, matches[i.id], all: invoices, matches: matches).remainingCents;
     for (final i in invoices) {
       if (i.totalCents <= 0) continue;
       // #831 — a settled source is owed through its settlement, once.
       if (i.isFolded) continue;
       // #4892 — a partly paid invoice is still open for its remainder; one
       // its credit notes settled owes nothing and is not.
-      final lifecycle = invoiceLifecycleOf(i, matches[i.id]);
+      final lifecycle = invoiceLifecycleOf(i, matches[i.id], all: invoices, matches: matches);
       if (lifecycle == InvoiceLifecycle.unverified) {
         unverified.add(i);
         continue;

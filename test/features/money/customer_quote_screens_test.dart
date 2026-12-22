@@ -169,8 +169,10 @@ Future<_Setup> _openConversion(
   WidgetTester tester, {
   List<Override> extra = const [],
   PaymentTermProfileRepository? paymentTermProfiles,
+  Size size = const Size(900, 1600),
 }) async {
-  final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'), extra: extra, paymentTermProfiles: paymentTermProfiles);
+  final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'),
+      extra: extra, paymentTermProfiles: paymentTermProfiles, size: size);
   await setup.quotes.recordDecision(
     setup.workspaceId,
     'quote-1',
@@ -708,6 +710,45 @@ void main() {
     await _openConversion(tester, extra: _dayOverrides);
     expect(tester.widget<AppDateField>(find.byKey(const ValueKey('quote-convert-service-date'))).value, _businessDay);
     expect(_dueProposed(tester), addCalendarDays(_businessDay, 21));
+  });
+
+  for (final (size, frame) in const [
+    (Size(390, 844), 'task-sheet'),
+    (Size(768, 1024), 'task-dialog'),
+    (Size(1440, 900), 'task-side-panel'),
+  ]) {
+    testWidgets('an accepted quote is invoiced in a $frame at ${size.width.toInt()} px, left untouched without a question',
+        (tester) async {
+      await _openConversion(tester, size: size);
+      // the frame of showInvoiceFromDocument, which an order opens too
+      expect(find.byKey(ValueKey(frame)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('sheet-close')));
+      await _settle(tester);
+      expect(find.byKey(ValueKey(frame)), findsNothing);
+    });
+  }
+
+  testWidgets('a date set for the invoice is asked about before the form is left, and no longer once it is issued', (tester) async {
+    await _openConversion(tester);
+    final due = find.descendant(of: find.byKey(const ValueKey('quote-convert-due-date')), matching: find.byType(EditableText));
+    await tester.showKeyboard(due);
+    await tester.enterText(due, '24/12/2026');
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('sheet-close')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('quote-convert-check')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('quote-convert-issue')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('quote-convert-done')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('sheet-close')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsNothing);
+    expect(find.byKey(const ValueKey('quote-convert-done')), findsNothing);
   });
 
   testWidgets('#4405 what the server finds missing is worded, never shown as its raw keys, and no total is invented', (tester) async {

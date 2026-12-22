@@ -33,7 +33,7 @@ void main() {
   setUpAll(() => loadSheetFonts(always: true));
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  // the site's dialog opens from a row of a table, which the arrow keys reach; the desk guards hold that
+  // the site's form opens from a row of a table, which the arrow keys reach; the desk guards hold that
   for (final surface in [leaseForm, supplierForm, serviceForm]) {
     testWidgets('${surface.name}: Tab order, Escape, Back and the way back of the focus', (tester) async {
       final app = await RoleApp.start(tester, nestedWalker, const Size(1366, 768));

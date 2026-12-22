@@ -3,6 +3,8 @@
 // #4892 — where an invoice stands and what it still owes, as pure domain
 // code: the screens (through invoice_status.dart, which re-exports it), the
 // printed documents and the reminders read this one definition.
+import 'dart:math' as math;
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 /// Where an invoice stands in the 0067 lifecycle. Derived from the
@@ -40,24 +42,134 @@ enum InvoiceLifecycle {
   /// #4959 -- matched under a resolution this app does not know (a newer server): neither paid nor owing a figure it
   /// could only invent. Its remainder is unknown, nothing is collected or reminded, until it is verified.
   unverified,
+
+  /// An invoice its payments and its credit notes settle together: neither covers it alone, nothing is owed any more.
+  settledWithCredit,
+
+  /// An invoice its credit notes took back whole: nothing is owed on it, whatever was paid before.
+  credited,
+
+  /// A credit note that lowered what its invoice owes: nothing is to be paid back on it.
+  takenOffInvoice,
 }
 
-InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
+/// The lifecycle of [invoice] under [match]. [all] holds the documents its credit notes (for a credit note: the invoice
+/// it credits) are read from, [matches] their matches by document: without them an invoice reads as if nothing was
+/// credited, a credit note as if all of it was to be paid back.
+InvoiceLifecycle invoiceLifecycleOf(
+  Invoice invoice,
+  InvoiceMatch? match, {
+  Iterable<Invoice> all = const [],
+  Map<String, InvoiceMatch> matches = const {},
+}) {
   if (invoice.isVoided) return InvoiceLifecycle.erroneous;
+  if (match != null && match.pending) return InvoiceLifecycle.awaitingValidation;
+  if (match != null) {
+    switch (match.settles) {
+      case MatchResolution.refunded:
+        return InvoiceLifecycle.refunded;
+      case MatchResolution.unknown:
+        // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
+        return InvoiceLifecycle.unverified;
+      case MatchResolution.underAccepted ||
+          MatchResolution.exact ||
+          MatchResolution.overCreditNote ||
+          MatchResolution.overForced:
+        break;
+    }
+    if (match.writeoffAt != null) return InvoiceLifecycle.remainderCancelled;
+  }
+  if (invoice.totalCents < 0) {
+    return creditNoteRefundDueCents(invoice, all: all, matches: matches) > 0
+        ? InvoiceLifecycle.open
+        : InvoiceLifecycle.takenOffInvoice;
+  }
+  final credited = liveCreditNotesOf(invoice, all).fold(0, (sum, c) => sum - c.totalCents);
+  if (credited > 0 && credited >= invoice.totalCents) return InvoiceLifecycle.credited;
   if (match == null) return InvoiceLifecycle.open;
-  if (match.pending) return InvoiceLifecycle.awaitingValidation;
-  return switch (match.settles) {
-    MatchResolution.refunded => InvoiceLifecycle.refunded,
-    MatchResolution.underAccepted =>
-      match.writeoffAt == null
-          ? InvoiceLifecycle.partiallyPaid
-          : InvoiceLifecycle.remainderCancelled,
-    MatchResolution.exact ||
-    MatchResolution.overCreditNote ||
-    MatchResolution.overForced => InvoiceLifecycle.paid,
-    // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
-    MatchResolution.unknown => InvoiceLifecycle.unverified,
-  };
+  // The figures decide, not the word of the match: a credit note cancelled after its invoice was settled leaves the
+  // invoice partly paid again, and one issued after a part was paid can settle it.
+  if (_settledCents(invoice, match, all, matches) < invoice.totalCents) return InvoiceLifecycle.partiallyPaid;
+  return match.paidCents >= invoice.totalCents ? InvoiceLifecycle.paid : InvoiceLifecycle.settledWithCredit;
+}
+
+/// The live credit notes of [invoice] among [all], the ones the server counts: not cancelled, in the invoice's currency,
+/// and not carried by a settlement.
+Iterable<Invoice> liveCreditNotesOf(Invoice invoice, Iterable<Invoice> all) => all.where(
+  (c) =>
+      c.creditOfInvoiceId == invoice.id &&
+      c.totalCents < 0 &&
+      c.currency == invoice.currency &&
+      !c.isVoided &&
+      c.settledByInvoiceId == null,
+);
+
+/// What of credit note [note] is not paid back; a payout that awaits its approval counts as paid back.
+int _notPaidBack(Invoice note, Map<String, InvoiceMatch> matches) {
+  final match = matches[note.id];
+  return -note.totalCents - (match?.settles == MatchResolution.refunded ? match!.paidCents.abs() : 0);
+}
+
+/// What the live credit notes of [invoice] take off it, less what was paid back on them.
+int _creditedCents(Invoice invoice, Iterable<Invoice> all, Map<String, InvoiceMatch> matches) =>
+    liveCreditNotesOf(invoice, all).fold(0, (sum, c) => sum + _notPaidBack(c, matches));
+
+/// What of the payment of [invoice] was kept as a credit on the customer's account: what it paid above the amount due
+/// when it was matched. The app does not read the credit itself, so the amount due on that day is worked out again from
+/// the credit notes that stood then.
+int _keptCents(Invoice invoice, InvoiceMatch match, Iterable<Invoice> all, Map<String, InvoiceMatch> matches) {
+  if (match.settles != MatchResolution.overCreditNote) return 0;
+  bool stood(DateTime at) => !at.isAfter(match.matchedAt);
+  var due = invoice.totalCents;
+  for (final c in all) {
+    final voided = c.voidedAt;
+    if (c.creditOfInvoiceId != invoice.id ||
+        c.totalCents >= 0 ||
+        c.currency != invoice.currency ||
+        !stood(c.issuedAt) ||
+        (voided != null && stood(voided))) {
+      continue;
+    }
+    final back = matches[c.id];
+    due += c.totalCents;
+    if (back != null && back.settles == MatchResolution.refunded && stood(back.matchedAt)) due += back.paidCents.abs();
+  }
+  return math.max(0, match.paidCents - math.max(0, due));
+}
+
+/// What is settled of [invoice], as the server's `invoice_settled_cents`: what its credit notes took off and what its
+/// standing match paid, less what of that was kept as a credit.
+int _settledCents(
+  Invoice invoice,
+  InvoiceMatch? match,
+  Iterable<Invoice> all,
+  Map<String, InvoiceMatch> matches,
+) {
+  final credited = _creditedCents(invoice, all, matches);
+  if (match == null || match.pending) return credited;
+  return credited + match.paidCents - _keptCents(invoice, match, all, matches);
+}
+
+/// What is to be paid back on credit note [note], as the server's `credit_note_refund_due_cents`: what its invoice has
+/// beyond its total, the newest credit note first, at most its own amount. One that names no invoice, or whose invoice a
+/// settlement carries, is to be paid back whole.
+int creditNoteRefundDueCents(
+  Invoice note, {
+  required Iterable<Invoice> all,
+  required Map<String, InvoiceMatch> matches,
+}) {
+  if (note.totalCents >= 0 || note.isVoided || note.settledByInvoiceId != null) return 0;
+  final own = _notPaidBack(note, matches);
+  final credited = all.where((i) => i.id == note.creditOfInvoiceId).firstOrNull;
+  if (credited == null || credited.settledByInvoiceId != null) return math.max(0, own);
+  final newer = liveCreditNotesOf(credited, all)
+      .where((c) => switch (c.issuedAt.compareTo(note.issuedAt)) {
+        0 => c.id.compareTo(note.id) > 0,
+        final later => later > 0,
+      })
+      .fold(0, (sum, c) => sum + _notPaidBack(c, matches));
+  final beyond = _settledCents(credited, matches[credited.id], all, matches) - credited.totalCents - newer;
+  return math.max(0, math.min(own, beyond));
 }
 
 /// #4854 — what an invoice still owes, the ONE definition every surface
@@ -71,6 +183,7 @@ class InvoiceBalance {
     required this.paidCents,
     required this.creditedCents,
     required this.remainingCents,
+    this.pendingCents = 0,
     this.remainingUnknown = false,
   });
 
@@ -79,9 +192,15 @@ class InvoiceBalance {
   /// What a STANDING match paid; a payment awaiting validation pays nothing yet.
   final int paidCents;
 
-  /// What the live credit notes citing the invoice gave back, as a positive amount.
+  /// What the live credit notes citing the invoice took off it, less what was paid back on them, as a positive amount.
   final int creditedCents;
   final int remainingCents;
+
+  /// What a payment awaiting its approval would pay: still in [remainingCents], no longer in [stillDueCents].
+  final int pendingCents;
+
+  /// What a further payment may still settle, as the server's `invoice_still_due_cents`; never below zero.
+  int get stillDueCents => math.max(0, remainingCents - pendingCents);
 
   /// #4959 -- matched under a resolution this app does not know: what remains is not known (never 0, never invented);
   /// [remainingCents] is 0 so nothing is collected or reminded until it is verified.
@@ -101,35 +220,35 @@ class InvoiceBalance {
 }
 
 /// The balance of [invoice] under [match]; [all] holds its credit notes
-/// (#4558, `creditOfInvoiceId`). Open or awaiting validation: the total less
-/// what was credited (a pending payment does not make the balance disappear);
-/// partly paid: less the confirmed part too; paid, written off, refunded or
-/// erroneous: nothing. An invoice never owes less than nothing because of a
-/// credit — a credit beyond what is owed is the credit note's own refund.
+/// (#4558, `creditOfInvoiceId`) and [matches] what was paid back on them. An
+/// invoice: its total less what is settled of it; a payment that awaits its
+/// approval does not make the balance disappear. A credit note: what is to be
+/// paid back, below zero. Written off, refunded or erroneous: nothing. An
+/// invoice never owes less than nothing because of a credit: a credit beyond
+/// what is owed is the credit note's own refund.
 InvoiceBalance invoiceBalanceOf(
   Invoice invoice,
   InvoiceMatch? match, {
   Iterable<Invoice> all = const [],
+  Map<String, InvoiceMatch> matches = const {},
 }) {
-  final lifecycle = invoiceLifecycleOf(invoice, match);
-  final paid = match == null || match.pending ? 0 : match.paidCents;
-  final credited = invoice.totalCents <= 0
-      ? 0
-      : -all
-          .where((c) => c.creditOfInvoiceId == invoice.id && !c.isVoided)
-          .fold<int>(0, (sum, c) => sum + c.totalCents);
+  final lifecycle = invoiceLifecycleOf(invoice, match, all: all, matches: matches);
+  final isCredit = invoice.totalCents < 0;
   final owed = switch (lifecycle) {
+    // A payout that awaits its approval keeps the amount in sight until it is decided.
+    InvoiceLifecycle.awaitingValidation when isCredit => -match!.paidCents.abs(),
+    InvoiceLifecycle.open when isCredit => -creditNoteRefundDueCents(invoice, all: all, matches: matches),
     InvoiceLifecycle.open ||
-    InvoiceLifecycle.awaitingValidation =>
-      invoice.totalCents - credited,
-    InvoiceLifecycle.partiallyPaid => invoice.totalCents - paid - credited,
+    InvoiceLifecycle.awaitingValidation ||
+    InvoiceLifecycle.partiallyPaid => math.max(0, invoice.totalCents - _settledCents(invoice, match, all, matches)),
     _ => 0,
   };
   return InvoiceBalance(
     totalCents: invoice.totalCents,
-    paidCents: paid,
-    creditedCents: credited,
-    remainingCents: invoice.totalCents > 0 && owed < 0 ? 0 : owed,
+    paidCents: match == null || match.pending ? 0 : match.paidCents,
+    creditedCents: isCredit ? 0 : _creditedCents(invoice, all, matches),
+    remainingCents: owed,
+    pendingCents: match != null && match.pending && !isCredit ? match.paidCents : 0,
     remainingUnknown: lifecycle == InvoiceLifecycle.unverified,
   );
 }
@@ -200,9 +319,14 @@ PeriodSettlement? settlementOfPeriod(
     }
     // A credit note linked to an invoice is already subtracted from it (invoiceBalanceOf): counted once.
     if (invoice.creditOfInvoiceId == null) {
-      final balance = invoiceBalanceOf(invoice, matches[invoice.id], all: invoices);
+      final match = matches[invoice.id];
+      final balance = invoiceBalanceOf(invoice, match, all: invoices, matches: matches);
       remaining += balance.remainingCents;
-      documents.add((invoice: invoice, lifecycle: invoiceLifecycleOf(invoice, matches[invoice.id]), balance: balance));
+      documents.add((
+        invoice: invoice,
+        lifecycle: invoiceLifecycleOf(invoice, match, all: invoices, matches: matches),
+        balance: balance,
+      ));
     }
   }
   if (covering == null) return null;
@@ -210,8 +334,8 @@ PeriodSettlement? settlementOfPeriod(
   return (
     invoice: covering,
     match: match,
-    lifecycle: invoiceLifecycleOf(covering, match),
-    balance: invoiceBalanceOf(covering, match, all: invoices),
+    lifecycle: invoiceLifecycleOf(covering, match, all: invoices, matches: matches),
+    balance: invoiceBalanceOf(covering, match, all: invoices, matches: matches),
     monthRemainingCents: remaining,
     documents: documents..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt)),
   );

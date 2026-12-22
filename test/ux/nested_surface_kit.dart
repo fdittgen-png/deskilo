@@ -57,16 +57,16 @@ const supplierForm = NestedSurface('the form of a supplier', '/money/suppliers',
 /// The form of a service.
 const serviceForm = NestedSurface('the form of a service', '/services', ['services-new'], last: 'services-save');
 
-/// The dialog of a site.
-const siteDialog = NestedSurface('the dialog of a site', '/settings/sites', ['records-row-demo-site-studio|site-demo-site-studio'],
-    last: 'site-save', form: SurfaceForm.dialog);
+/// The form of a site.
+const siteForm = NestedSurface('the form of a site', '/settings/sites', ['records-row-demo-site-studio|site-demo-site-studio'],
+    last: 'site-save');
 
 /// The sheet of the leases.
 const leaseSheet = NestedSurface('the sheet of the leases', '/money/purchases', ['premises-lease-button'],
     last: 'lease-commitments-demo-lease-premises', form: SurfaceForm.sheet);
 
 /// Every surface of the set.
-const nestedSurfaces = [leaseForm, supplierForm, serviceForm, siteDialog, leaseSheet];
+const nestedSurfaces = [leaseForm, supplierForm, serviceForm, siteForm, leaseSheet];
 
 /// What the tests ask of the running app beyond a walk.
 extension NestedSurfaceApp on RoleApp {

@@ -125,12 +125,14 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     if (done) widget.onDone?.call();
   }
 
-  /// The sentences about who decides: alone, for whom it waits, and a rule that asks for more than there are.
+  /// The sentences about who decides: alone, for whom it waits, that this person is not active, and a rule that asks for
+  /// more than there are.
   List<String> _who(AppLocalizations l10n, RequestWaits waits, {required bool ownAlone}) => [
     if (ownAlone)
       l10n.requestDecideYourselfHint
     else if (!widget.decidedHere)
       decisionWaitingText(l10n, waits.waits, filming: ref.watch(recordingPrivacyProvider)),
+    if (waits.away) l10n.requestPersonAway,
     if (waits.short)
       // enough people and still stuck: the yes the rule names (the owner's, the person's own) cannot be given
       if (waits.able < waits.required)

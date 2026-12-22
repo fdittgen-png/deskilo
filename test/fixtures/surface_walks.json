@@ -29,6 +29,6 @@
     "lib/features/sessions/presentation/session_timetable_editor.dart::TimetableEditor.open::showScopedFormSheet>TimetableBookedNote": {"status":"walked","walks":[{"role":"practitioner","walk":"a class of the week"}]},
     "lib/features/sessions/presentation/session_timetable_editor.dart::TimetableEditor.openWeeks::showScopedFormSheet>-": {"status":"walked","walks":[{"role":"practitioner","walk":"how far ahead classes are planned"}]},
     "lib/features/workspace/presentation/screens/questions_screen.dart::_QuestionsScreenState._edit::showTask>QuestionEditorSheet": {"status":"walked","walks":[{"role":"owner","walk":"a question asked today"}]},
-    "lib/features/workspace/presentation/screens/sites_screen.dart::SitesScreen._editSite::showAppDialog>SiteEditDialog": {"status":"walked","walks":[{"role":"owner","walk":"a site with its address"}]}
+    "lib/features/workspace/presentation/widgets/site_edit_dialog.dart::showSiteForm::showAppFormSheet>-": {"status":"walked","walks":[{"role":"owner","walk":"a site with its address"}]}
   }
 }

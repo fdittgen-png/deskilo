@@ -12,6 +12,7 @@ declare
   v_self boolean := false;
   v_by_subject boolean := public.request_subject_decides(p_event);
   v_alone boolean := public.request_decided_alone(p_event, p_event.actor_member_id);
+  v_away boolean;
   v_able uuid[];
   v_waits uuid[];
   v_short boolean;
@@ -24,6 +25,15 @@ begin
   v_required := coalesce(v_required, 1);
   v_owner_required := coalesce(v_owner_required, false);
   v_waits := array(select d.member_id from public.request_deciders(p_event) d);
+  -- the person it is about has the say and a login, but is not active: the request waits for them all the same
+  v_away := v_by_subject
+    and exists (select 1 from public.members m
+                 where m.id = p_event.subject_member_id and m.user_id is not null and m.status <> 'active')
+    and not exists (select 1 from public.event_decisions d
+                     where d.event_id = p_event.id and d.member_id = p_event.subject_member_id);
+  if v_away then
+    v_waits := v_waits || p_event.subject_member_id;
+  end if;
   -- the owner's own yes counts where the rule lets the owner decide their own, or where nobody else can
   if v_alone or coalesce(v_self, false) then
     v_waits := v_waits || p_event.actor_member_id;
@@ -45,6 +55,7 @@ begin
   return jsonb_build_object('event_id', p_event.id, 'alone', v_alone, 'required', v_required,
       'able', cardinality(v_able), 'short', v_short,
       'can_withdraw', p_event.actor_member_id = p_me and public.request_withdrawable(p_event.type, p_event.payload))
+    || case when v_away and p_names then '{"away": true}'::jsonb else '{}'::jsonb end
     || case when p_names then public.decision_people_json(v_waits)
             else jsonb_build_object('who', '[]'::jsonb, 'more', cardinality(v_waits)) end;
 end;
