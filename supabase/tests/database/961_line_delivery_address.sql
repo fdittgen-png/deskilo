@@ -217,9 +217,8 @@ select is(pg_temp.told(pg_temp.deliver('order', current_setting('o.sent'), '{"80
   'ok|delivered|9 quai Vieux', 'a delivery keeps the address of its line');
 do $s$
 begin
-  perform pg_temp.must(1, format('select public.save_customer_address_v1(%L, %L, %L, %L::jsonb, %L, 1)::text', pg_temp.u(101),
-    pg_temp.u(705), current_setting('c.depot'), '{"label": "Shed", "recipient": "Shed", "street": "10 quai Neuf",
-    "postal_code": "34200", "city": "Sete", "country_code": "FR"}'::jsonb, current_setting('a.shed')));
+  perform pg_temp.must(1, format('select public.save_customer_address_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(705),
+    current_setting('c.depot'), jsonb_build_object('id', current_setting('a.shed'), 'revision', '1', 'street', '10 quai Neuf')));
 end $s$;
 select is(pg_temp.told(pg_temp.deliver('order', current_setting('o.sent'), '{"801": "2"}', 503)) || '|' || pg_temp.went(503)
             || '|' || pg_temp.went(502), 'ok|delivered|9 quai Vieux|delivered|9 quai Vieux',
