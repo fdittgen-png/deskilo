@@ -242,10 +242,10 @@ begin
   select ws, md5('invoice ' || i)::uuid, md5('payment ' || i)::uuid, 10000, 'exact', '', 'Scale'
     from generate_series(1, 4998) i;
   insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date,
-                                           amount_cents, currency, transaction_id, reference, line_hash,
+                                           amount_cents, currency, transaction_id, reference, line_hash, movement_hash,
                                            payment_ledger_id, invoice_id)
   select md5('line ' || i)::uuid, st, ws, 'FR7630006000011234567890189', i, '2026-10-21', '2026-10-21',
-         case when i > 4998 then 20000 else 10000 end, 'EUR', 'SC' || i, 'RF' || i, lpad(i::text, 64, '0'),
+         case when i > 4998 then 20000 else 10000 end, 'EUR', 'SC' || i, 'RF' || i, lpad(i::text, 64, '0'), lpad(i::text, 64, '0'),
          case when i > 4998 then null else md5('payment ' || i)::uuid end,
          case when i > 4998 then null else md5('invoice ' || i)::uuid end
     from generate_series(1, 5000) i;
