@@ -2814,6 +2814,9 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
+- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
+- Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
 

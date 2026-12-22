@@ -2814,6 +2814,9 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
+- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
+- Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
 
