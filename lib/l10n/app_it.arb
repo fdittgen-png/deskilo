@@ -6105,7 +6105,6 @@
   "creditStoryInvoice": "Per la fattura {number}",
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
-  "creditStoryReason": "Motivo: {reason}",
   "creditStoryToPayBack": "{amount} da rimborsare",
   "customerAddressAdd": "Nuovo indirizzo",
   "customerAddressArchivedRefused": "Un indirizzo archiviato non può essere quello predefinito. Ripristinarlo prima.",

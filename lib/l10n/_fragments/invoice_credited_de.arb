@@ -10,7 +10,6 @@
   "customerPageYouOwe": "Sie schulden",
   "creditStoryCredited": "Gutschrift {number}: {amount}",
   "creditStoryInvoice": "Zur Rechnung {number}",
-  "creditStoryReason": "Grund: {reason}",
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",

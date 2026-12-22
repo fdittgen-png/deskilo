@@ -15,7 +15,7 @@ import '../../domain/invoice_balance.dart';
 /// The documents [InvoiceCreditStory] tells of, seen from one of them: the
 /// invoice a credit note credits, or the live credit notes of an invoice,
 /// the first issued first.
-List<Invoice> creditStoryDocuments(Invoice invoice, Iterable<Invoice> all) =>
+List<Invoice> _documentsOf(Invoice invoice, Iterable<Invoice> all) =>
     invoice.totalCents < 0
     ? [
         for (final i in all)
@@ -55,7 +55,7 @@ class InvoiceCreditStory extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final other in creditStoryDocuments(invoice, all)) ...[
+        for (final other in _documentsOf(invoice, all)) ...[
           _link(context, other),
           if (!isCredit) ..._facts(context, other),
         ],
@@ -114,7 +114,7 @@ class InvoiceCreditStory extends StatelessWidget {
   List<Widget> _facts(BuildContext context, Invoice note) {
     final reason = note.correctionReason.trim();
     return [
-      if (reason.isNotEmpty) Text(context.l10n.creditStoryReason(reason)),
+      if (reason.isNotEmpty) Text(context.l10n.tillDaySessionReason(reason)),
       if (_refund(context, note) case final refund?) Text(refund),
     ];
   }
@@ -124,16 +124,16 @@ class InvoiceCreditStory extends StatelessWidget {
   String? _refund(BuildContext context, Invoice note) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    String money(int cents) => format.moneyIn(note.currency).formatMinor(cents);
+    final currency = format.moneyIn(note.currency);
     final match = matches[note.id];
     if (match != null && match.settles == MatchResolution.refunded) {
-      final amount = money(match.paidCents.abs());
+      final amount = currency.formatMinor(match.paidCents.abs());
       return match.pending
           ? l.creditStoryPayBackWaits(amount)
           : '${l.creditStoryPaidBack(amount)} · '
                 '${format.dates(DateShape.monthDay).format(dayOf(match.matchedAt))}';
     }
     final due = creditNoteRefundDueCents(note, all: all, matches: matches);
-    return due > 0 ? l.creditStoryToPayBack(money(due)) : null;
+    return due > 0 ? l.creditStoryToPayBack(currency.formatMinor(due)) : null;
   }
 }

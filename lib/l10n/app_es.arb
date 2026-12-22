@@ -6105,7 +6105,6 @@
   "creditStoryInvoice": "Para la factura {number}",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
-  "creditStoryReason": "Motivo: {reason}",
   "creditStoryToPayBack": "{amount} por devolver",
   "customerAddressAdd": "Nueva dirección",
   "customerAddressArchivedRefused": "Una dirección archivada no puede ser la predeterminada. Recupérela primero.",

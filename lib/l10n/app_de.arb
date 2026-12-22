@@ -6105,7 +6105,6 @@
   "creditStoryInvoice": "Zur Rechnung {number}",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
-  "creditStoryReason": "Grund: {reason}",
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
   "customerAddressAdd": "Neue Adresse",
   "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",

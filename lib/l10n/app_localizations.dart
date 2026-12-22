@@ -17203,12 +17203,6 @@ abstract class AppLocalizations {
   /// **'{amount} to pay back, waiting for a second approval'**
   String creditStoryPayBackWaits(String amount);
 
-  /// Why the credit note was issued, in the words of the person who issued it
-  ///
-  /// In en, this message translates to:
-  /// **'Reason: {reason}'**
-  String creditStoryReason(String reason);
-
   /// What is still to be paid back on a credit note
   ///
   /// In en, this message translates to:

@@ -14949,10 +14949,12 @@
     "description": "The invoice's story: a credit note was issued for it",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the reference of the document, a text"
       },
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },
@@ -14961,7 +14963,8 @@
     "description": "The credit note's story: the invoice it credits",
     "placeholders": {
       "number": {
-        "type": "String"
+        "type": "String",
+        "description": "the reference of the document, a text"
       }
     }
   },
@@ -14970,7 +14973,8 @@
     "description": "What was paid back on a credit note",
     "placeholders": {
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },
@@ -14979,16 +14983,8 @@
     "description": "A refund recorded that awaits its second approval",
     "placeholders": {
       "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "creditStoryReason": "Reason: {reason}",
-  "@creditStoryReason": {
-    "description": "Why the credit note was issued, in the words of the person who issued it",
-    "placeholders": {
-      "reason": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },
@@ -14997,7 +14993,8 @@
     "description": "What is still to be paid back on a credit note",
     "placeholders": {
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },
@@ -33074,10 +33071,12 @@
     "description": "The status of an invoice settled by payment and credit",
     "placeholders": {
       "paid": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       },
       "credited": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },
@@ -33191,7 +33190,8 @@
     "description": "A customer the business owes money to, in the list of customers",
     "placeholders": {
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the amount, arrives formatted"
       }
     }
   },

@@ -54,9 +54,8 @@ Future<void> settleCreditInvoiceDialog(
   final currency = appFormatOf(context).moneyIn(invoice.currency);
   final due = creditNoteRefundDueCents(
     invoice,
-    // empty-ok: unread, the whole credit note is named; the server decides what is paid
-    all: ref.read(invoicesProvider).value ?? const [],
-    matches: ref.read(invoiceMatchesProvider).value ?? const {},
+    all: ref.read(invoicesProvider).value ?? const [], // empty-ok: unread, the whole credit note is named; the server decides what is paid
+    matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: as the documents
   );
   final noteController = TextEditingController();
   final confirmed = await showAppDialog<bool>(

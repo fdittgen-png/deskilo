@@ -11339,11 +11339,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String creditStoryReason(String reason) {
-    return 'Reason: $reason';
-  }
-
-  @override
   String creditStoryToPayBack(String amount) {
     return '$amount to pay back';
   }

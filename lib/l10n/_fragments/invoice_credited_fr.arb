@@ -10,7 +10,6 @@
   "customerPageYouOwe": "Vous devez",
   "creditStoryCredited": "Avoir {number} : {amount}",
   "creditStoryInvoice": "Pour la facture {number}",
-  "creditStoryReason": "Motif : {reason}",
   "creditStoryToPayBack": "{amount} à rembourser",
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",

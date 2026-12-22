@@ -10,7 +10,6 @@
   "customerPageYouOwe": "Usted debe",
   "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
-  "creditStoryReason": "Motivo: {reason}",
   "creditStoryToPayBack": "{amount} por devolver",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
