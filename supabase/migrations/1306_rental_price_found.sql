@@ -166,4 +166,4 @@ end;
 $function$;
 revoke execute on function public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1305);
+select public.set_deskilo_schema_version(1306);
