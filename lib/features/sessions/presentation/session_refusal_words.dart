@@ -106,7 +106,7 @@ String? _reassignWords(AppLocalizations l10n, SessionBookingRefusal reason) => s
 };
 
 /// A class place bought refused: the person's unpaid places, this class held already, a held place let go a moment ago,
-/// or a business selling to its clients only; null for any other reason.
+/// a business selling to its clients only, or a buyer the invoice cannot name; null for any other reason.
 String? _purchaseWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {
   SessionBookingRefusal.tooManyUnpaid => l10n.refusalSessionTooManyUnpaid(
     _detailNumber(details, 'max') ?? SettingDefaults.sessionsClassMaxUnpaidPurchases,
@@ -116,8 +116,23 @@ String? _purchaseWords(AppLocalizations l10n, SessionBookingRefusal reason, Stri
     _detailNumber(details, 'minutes') ?? SettingDefaults.sessionsClassReholdCooldownMinutes,
   ),
   SessionBookingRefusal.guestPurchaseOff => l10n.refusalSessionGuestPurchaseOff,
+  SessionBookingRefusal.buyerIncomplete => classBuyerMissingText(l10n, [
+    for (final field in ClassBuyerField.values)
+      if ((details ?? '').contains('"${field.name}"')) field,
+  ]),
   _ => null,
 };
+
+/// What the invoice of a class pass still needs, naming each of [missing] as its field is labelled.
+String classBuyerMissingText(AppLocalizations l10n, List<ClassBuyerField> missing) => l10n.classBuyBuyerMissing([
+  for (final field in missing)
+    switch (field) {
+      ClassBuyerField.name => l10n.classBuyBuyerName,
+      ClassBuyerField.street => l10n.personalInfoStreet,
+      ClassBuyerField.city => l10n.personalInfoCity,
+      ClassBuyerField.country => l10n.workspaceCountryLabel,
+    },
+].join(', '));
 
 /// A place refused for any other reason the detail names.
 String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {

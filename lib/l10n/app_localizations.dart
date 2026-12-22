@@ -14570,6 +14570,18 @@ abstract class AppLocalizations {
   /// **'Buy for this class'**
   String get classBuyAction;
 
+  /// Under that form, and as a refusal: what the invoice still needs before the place is held.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice still needs: {fields}.'**
+  String classBuyBuyerMissing(String fields);
+
+  /// One of the things the invoice may still need, in a list of field names.
+  ///
+  /// In en, this message translates to:
+  /// **'name or company'**
+  String get classBuyBuyerName;
+
   /// The cancellation policy of the class, in hours before it starts.
   ///
   /// In en, this message translates to:
@@ -14587,6 +14599,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A pass you hold already pays for this class.'**
   String get classBuyCovered;
+
+  /// Above that form: whose invoice it is and what the person becomes.
+  ///
+  /// In en, this message translates to:
+  /// **'The business invoices you with these details. You become its customer, not a member.'**
+  String get classBuyDetailsIntro;
+
+  /// Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details for the invoice'**
+  String get classBuyDetailsTitle;
 
   /// Until when a bought place is held and how many minutes are left; 0 once the hold has ended.
   ///
@@ -14629,6 +14653,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pass that pays for this class is on sale here.'**
   String get classBuyNoPass;
+
+  /// A purchase refused: the business cannot issue an invoice to this person with these details.
+  ///
+  /// In en, this message translates to:
+  /// **'This business cannot invoice you with these details. Check your address and tax number, or ask the business.'**
+  String get classBuyNotInvoiceable;
 
   /// Label over the choice of the pass to buy.
   ///
@@ -68756,6 +68786,12 @@ abstract class AppLocalizations {
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
 
+  /// The hint of that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.'**
+  String get settingHintSessionsGuestPurchases;
+
   /// hint of the setting sessions.join_mode
   ///
   /// In en, this message translates to:
@@ -69805,6 +69841,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// The setting: whether people who are no members may buy a pass for a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: sell passes to people who are not members'**
+  String get settingLabelSessionsGuestPurchases;
 
   /// label of the setting sessions.join_mode
   ///

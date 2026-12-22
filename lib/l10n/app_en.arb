@@ -12573,6 +12573,20 @@
   "@classBuyAction": {
     "description": "On a priced class in the class directory: opens the purchase of a pass that pays for it."
   },
+  "classBuyBuyerMissing": "The invoice still needs: {fields}.",
+  "@classBuyBuyerMissing": {
+    "description": "Under that form, and as a refusal: what the invoice still needs before the place is held.",
+    "placeholders": {
+      "fields": {
+        "type": "String",
+        "example": "City, Country"
+      }
+    }
+  },
+  "classBuyBuyerName": "name or company",
+  "@classBuyBuyerName": {
+    "description": "One of the things the invoice may still need, in a list of field names."
+  },
   "classBuyCancelPolicy": "{hours, plural, one{Free cancellation until {hours} hour before the class} other{Free cancellation until {hours} hours before the class}}",
   "@classBuyCancelPolicy": {
     "description": "The cancellation policy of the class, in hours before it starts.",
@@ -12589,6 +12603,14 @@
   "classBuyCovered": "A pass you hold already pays for this class.",
   "@classBuyCovered": {
     "description": "In the purchase dialog: nothing needs buying, the class is booked with what the person holds."
+  },
+  "classBuyDetailsIntro": "The business invoices you with these details. You become its customer, not a member.",
+  "@classBuyDetailsIntro": {
+    "description": "Above that form: whose invoice it is and what the person becomes."
+  },
+  "classBuyDetailsTitle": "Your details for the invoice",
+  "@classBuyDetailsTitle": {
+    "description": "Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names."
   },
   "classBuyHeldUntil": "{minutes, plural, =0{Your hold has ended} one{Place held until {time} ({minutes} minute left)} other{Place held until {time} ({minutes} minutes left)}}",
   "@classBuyHeldUntil": {
@@ -12638,6 +12660,10 @@
   "classBuyNoPass": "No pass that pays for this class is on sale here.",
   "@classBuyNoPass": {
     "description": "In the purchase dialog: the business sells no pass that pays for the class."
+  },
+  "classBuyNotInvoiceable": "This business cannot invoice you with these details. Check your address and tax number, or ask the business.",
+  "@classBuyNotInvoiceable": {
+    "description": "A purchase refused: the business cannot issue an invoice to this person with these details."
   },
   "classBuyPass": "Pass",
   "@classBuyPass": {
@@ -57202,6 +57228,10 @@
   "@settingHintSessionsClassReholdCooldownMinutes": {
     "description": "The hint of the wait before the same class is held again."
   },
+  "settingHintSessionsGuestPurchases": "Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.",
+  "@settingHintSessionsGuestPurchases": {
+    "description": "The hint of that setting."
+  },
   "settingHintSessionsJoinMode": "How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.",
   "@settingHintSessionsJoinMode": {
     "description": "hint of the setting sessions.join_mode"
@@ -57906,6 +57936,10 @@
   "settingLabelSessionsClassReholdCooldownMinutes": "Classes: wait before holding a class again",
   "@settingLabelSessionsClassReholdCooldownMinutes": {
     "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
+  },
+  "settingLabelSessionsGuestPurchases": "Classes: sell passes to people who are not members",
+  "@settingLabelSessionsGuestPurchases": {
+    "description": "The setting: whether people who are no members may buy a pass for a class."
   },
   "settingLabelSessionsJoinMode": "Classes: way to join",
   "@settingLabelSessionsJoinMode": {

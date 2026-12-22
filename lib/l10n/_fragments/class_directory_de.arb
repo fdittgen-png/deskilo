@@ -41,5 +41,12 @@
   "refusalSessionTooManyUnpaid": "Sie halten bereits {n, plural, one{{n} Kursplatz} other{{n} Kursplätze}} mit unbezahlter Karte. Bezahlen Sie einen oder warten Sie, bis seine Reservierung abläuft, um einen weiteren zu kaufen.",
   "refusalSessionPurchasePending": "Dieser Kurs wird bereits für Sie gehalten, während seine Karte bezahlt wird. Setzen Sie diesen Kauf fort.",
   "refusalSessionPurchaseCooldown": "Sie haben gerade einen gehaltenen Platz freigegeben. Bitte warten Sie {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}}, bevor Sie erneut einen Kurs halten.",
-  "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden."
+  "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
+  "classBuyDetailsTitle": "Ihre Angaben für die Rechnung",
+  "classBuyDetailsIntro": "Das Unternehmen stellt die Rechnung auf diese Angaben aus. Sie werden sein Kunde, kein Mitglied.",
+  "classBuyBuyerMissing": "Für die Rechnung fehlt noch: {fields}.",
+  "classBuyBuyerName": "Name oder Firma",
+  "classBuyNotInvoiceable": "Dieses Unternehmen kann Ihnen mit diesen Angaben keine Rechnung ausstellen. Prüfen Sie Ihre Adresse und Ihre USt-IdNr. oder fragen Sie das Unternehmen.",
+  "settingLabelSessionsGuestPurchases": "Kurse: Karten an Personen verkaufen, die keine Mitglieder sind",
+  "settingHintSessionsGuestPurchases": "Jede angemeldete Person kann eine Karte für einen Kurs kaufen, der allen Konten offensteht. Sie bestätigt ihre Angaben für die Rechnung und wird Kunde des Unternehmens, nie Mitglied. Aus: nur Mitglieder."
 }

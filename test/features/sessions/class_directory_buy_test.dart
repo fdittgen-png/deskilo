@@ -5,11 +5,13 @@
 // place is held and the dialog shows the invoice, the total and the time left, with Pay and Release. A held place is
 // shown as awaiting payment after the page is read again, and its purchase resumes from the server. A refused purchase
 // says why and stays open, and the next try is a new request that can succeed. A class the person's pass pays for is
-// booked from the dialog and confirmed as any booking. The seller, the total and the time left are each read by a
+// booked from the dialog and confirmed as any booking. A person who is no member confirms who the invoice names first:
+// a missing address is named and nothing is bought until it is there. The seller, the total and the time left are each read by a
 // screen reader, and the purchase is made from the keyboard.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/late_deposits.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_buy_dialog.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -28,13 +30,17 @@ final _now = DateTime.utc(2026, 12, 10, 9);
 /// A directory selling one pass: each read answers the page as the purchase left it; each purchase answers the next
 /// of [answers] (an [Exception] is thrown). Records what it was asked.
 class _Shop implements ClassDirectory {
-  _Shop({this.answers = const [], this.covered = false, this.offerFails = false});
+  _Shop({this.answers = const [], this.covered = false, this.offerFails = false, this.guest});
 
   final List<Object> answers;
   final bool covered;
   final bool offerFails;
   final calls = <String>[];
   final requests = <String>[];
+  final buyers = <PersonalInfo?>[];
+
+  /// What the server knows of a buyer who is no member; null when the buyer is a member.
+  final PersonalInfo? guest;
   SessionBookingState state = SessionBookingState.unknown;
   ClassPurchase? pending;
 
@@ -59,6 +65,8 @@ class _Shop implements ClassDirectory {
       covered: covered,
       products: const [ClassPassOption(id: 'p5', name: 'Cinq cours', priceMinor: 6000, currency: 'EUR')],
       pending: pending,
+      guest: guest != null,
+      buyer: guest ?? PersonalInfo.empty,
       late: [
         ClassPurchase(id: 'old', state: ClassPurchaseState.lapsed, holdUntil: _now, totalMinor: 6000, currency: 'EUR',
             lateMinor: 6000, lateState: LateDepositState.keptAsCredit),
@@ -67,7 +75,9 @@ class _Shop implements ClassDirectory {
   }
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) async {
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
+      {required String requestId, PersonalInfo? buyer}) async {
+    buyers.add(buyer);
     calls.add('buy $session $product');
     requests.add(requestId);
     final next = answers.removeAt(0);
@@ -120,7 +130,7 @@ ClassBuyOutcome _held() => ClassBuyOutcome(
       totalMinor: 6000, currency: 'EUR', invoiceId: 'inv1', number: 'F-2026-0042', product: 'Cinq cours'),
 );
 
-Future<void> _open(WidgetTester tester, _Shop shop) async {
+Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(1200, 900)}) async {
   await pumpApp(
     tester,
     const Scaffold(body: ClassDirectoryButton()),
@@ -129,7 +139,7 @@ Future<void> _open(WidgetTester tester, _Shop shop) async {
       classDirectoryProvider.overrideWith((ref, _) => shop),
       clockProvider.overrideWithValue(FixedClock(_now)),
     ],
-    size: const Size(1200, 900),
+    size: size,
   );
   await tester.tap(_key('discover-classes'));
   await _frames(tester);
@@ -163,6 +173,7 @@ void main() {
     await _frames(tester);
 
     expect(shop.calls, ['offer c1', 'buy c1 p5']);
+    expect(shop.buyers, [null], reason: 'a member is asked for no details');
     expect(find.text('Invoice F-2026-0042'), findsOneWidget);
     expect(find.textContaining('25 minutes left'), findsOneWidget);
     expect(_key('class-buy-pay'), findsOneWidget);
@@ -173,6 +184,72 @@ void main() {
     expect(find.byType(ClassBuyDialog), findsNothing);
     expect(find.text('Awaiting payment'), findsOneWidget, reason: 'the page read again shows the held place');
     expect(_key('class-buy-resume-c1'), findsOneWidget);
+  });
+
+  // a guest whose profile holds a name and a country, and no address
+  const gaston = PersonalInfo(firstName: 'Gaston', lastName: 'Roux', countryCode: 'FR');
+  Future<void> confirmBuyer(WidgetTester tester) async {
+    await tester.ensureVisible(_key('personal-info-save'));
+    await tester.tap(_key('personal-info-save'));
+    await _frames(tester);
+  }
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('at ${size.width.toInt()}: a guest confirms who the invoice names; a missing address is named and buys '
+        'nothing, then the place is held and shown to pay', (tester) async {
+      final shop = _Shop(guest: gaston, answers: [_held()]);
+      await _open(tester, shop, size: size);
+      await tester.tap(_key('class-buy-c1'));
+      await _frames(tester);
+      await tester.tap(_key('class-buy-confirm'));
+      await _frames(tester);
+      expect(_key('class-buyer'), findsOneWidget);
+      expect(find.textContaining('not a member'), findsOneWidget);
+
+      await confirmBuyer(tester);
+      expect(tester.widget<Text>(_key('class-buyer-missing')).data, 'The invoice still needs: Street and number, City.');
+      expect(shop.calls, ['offer c1'], reason: 'nothing is bought while the invoice cannot name its buyer');
+
+      await tester.enterText(_key('personal-info-street'), '2 rue Y');
+      await tester.enterText(_key('personal-info-city'), 'Lyon');
+      await confirmBuyer(tester);
+
+      expect(_key('class-buyer'), findsNothing);
+      expect(shop.calls, ['offer c1', 'buy c1 p5']);
+      expect((shop.buyers.single?.fullName, shop.buyers.single?.street, shop.buyers.single?.city, shop.buyers.single?.countryCode),
+          ('Gaston ROUX', '2 rue Y', 'Lyon', 'FR'));
+      expect(_key('class-buy-pay'), findsOneWidget);
+      expect(find.textContaining('25 minutes left'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a guest who closes the form buys nothing; details the business cannot invoice are said, and kept',
+      (tester) async {
+    final shop = _Shop(
+      guest: gaston.copyWith(street: '2 rue Y', city: 'Mons', countryCode: 'BE'),
+      answers: [const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'buyer_capacity_unknown'), _held()],
+    );
+    await _open(tester, shop);
+    await tester.tap(_key('class-buy-c1'));
+    await _frames(tester);
+    await tester.tap(_key('class-buy-confirm'));
+    await _frames(tester);
+    await tester.tap(_key('class-buyer-close'));
+    await _frames(tester);
+    expect(shop.calls, ['offer c1']);
+
+    await tester.tap(_key('class-buy-confirm'));
+    await _frames(tester);
+    await tester.enterText(_key('personal-info-city'), 'Namur');
+    await confirmBuyer(tester);
+    expect(tester.widget<Text>(_key('class-buy-problem')).data, startsWith('This business cannot invoice you'));
+
+    await tester.tap(_key('class-buy-confirm'));
+    await _frames(tester);
+    await confirmBuyer(tester);
+    expect(shop.buyers.map((b) => b?.city), ['Namur', 'Namur'], reason: 'what was typed is asked once');
+    expect(_key('class-buy-pay'), findsOneWidget);
   });
 
   testWidgets('a held place resumes from the server after a reload and can be released', (tester) async {
