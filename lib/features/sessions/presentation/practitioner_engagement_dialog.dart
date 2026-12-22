@@ -21,16 +21,22 @@ import '../domain/practitioner_engagements.dart';
 import 'practitioner_engagement_words.dart';
 
 /// Asks for one engagement of the business [workspaceId], starting [today] unless the person picks another day; [check]
-/// says what is wrong with it against what the sheet holds. Null when the person closes the dialog.
+/// says what is wrong with it against what the sheet holds. [services] are those the practitioner gives, as (id, name):
+/// the engagement may name some of them, or none to cover them all. Null when the person closes the dialog.
 Future<EngagementDraft?> showEngagementDialog(
   BuildContext context, {
   required String workspaceId,
   required DateTime today,
   required EngagementProblem? Function(EngagementDraft draft) check,
+  List<(String, String)> services = const [],
 }) => showAppDialog<EngagementDraft>(
   context: context,
-  builder: (_) =>
-      _EngagementDialog(workspaceId: workspaceId, today: today, check: check),
+  builder: (_) => _EngagementDialog(
+    workspaceId: workspaceId,
+    today: today,
+    check: check,
+    services: services,
+  ),
 );
 
 class _EngagementDialog extends ConsumerStatefulWidget {
@@ -38,11 +44,13 @@ class _EngagementDialog extends ConsumerStatefulWidget {
     required this.workspaceId,
     required this.today,
     required this.check,
+    required this.services,
   });
 
   final String workspaceId;
   final DateTime today;
   final EngagementProblem? Function(EngagementDraft draft) check;
+  final List<(String, String)> services;
 
   @override
   ConsumerState<_EngagementDialog> createState() => _EngagementDialogState();
@@ -53,6 +61,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
   late DateTime? _from = widget.today;
   String? _member;
   String? _supplier;
+  final Set<String> _services = {};
   EngagementProblem? _problem;
 
   EngagementDraft? get _draft => switch (_from) {
@@ -61,9 +70,16 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
       validFrom: from,
       memberId: _member,
       supplierId: _supplier,
+      serviceIds: {..._services},
     ),
     null => null,
   };
+
+  /// Applies a change the person made and clears the problem said about the previous state.
+  void _change(void Function() change) => setState(() {
+    change();
+    _problem = null;
+  });
 
   void _add() {
     final draft = _draft;
@@ -111,10 +127,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
                   ),
               ],
               selected: _kind,
-              onSelected: (k) => setState(() {
-                _kind = k;
-                _problem = null;
-              }),
+              onSelected: (k) => _change(() => _kind = k),
             ),
             if (blocked.isNotEmpty)
               Text(
@@ -128,15 +141,41 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
               label: l10n.sessionEngagementFrom,
               value: _from,
               isRequired: true,
-              onChanged: (read) => setState(() {
-                _from = read.date;
-                _problem = null;
-              }),
+              onChanged: (read) => _change(() => _from = read.date),
             ),
             if (_kind.namesMember) ...[const FormGap(), _memberField(context)],
             if (_kind.namesSupplier) ...[
               const FormGap(),
               _supplierField(context),
+            ],
+            if (widget.services.isNotEmpty) ...[
+              const FormGap(),
+              Text(
+                l10n.sessionEngagementServices,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const FormGap.small(),
+              AppFilterChips<String>(
+                key: const ValueKey('practitioner-engagement-services'),
+                choices: [
+                  for (final (id, name) in widget.services)
+                    AppChoice(
+                      value: id,
+                      label: name,
+                      key: ValueKey('practitioner-engagement-service-$id'),
+                    ),
+                ],
+                selected: _services,
+                onToggled: (id) => _change(
+                  () => _services.contains(id)
+                      ? _services.remove(id)
+                      : _services.add(id),
+                ),
+              ),
+              Text(
+                l10n.sessionEngagementServicesHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ],
             if (_problem == EngagementProblem.overlap) ...[
               const FormGap.small(),
@@ -180,10 +219,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
       error: _linkError,
       items: [for (final m in members) (m.key, m.value)],
       itemKey: (id) => ValueKey('practitioner-engagement-member-$id'),
-      onChanged: (id) => setState(() {
-        _member = id;
-        _problem = null;
-      }),
+      onChanged: (id) => _change(() => _member = id),
     );
   }
 
@@ -201,10 +237,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
       error: _linkError,
       items: [for (final s in active) (s.id, s.name)],
       itemKey: (id) => ValueKey('practitioner-engagement-supplier-$id'),
-      onChanged: (id) => setState(() {
-        _supplier = id;
-        _problem = null;
-      }),
+      onChanged: (id) => _change(() => _supplier = id),
     );
   }
 }

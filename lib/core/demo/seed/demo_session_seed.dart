@@ -108,7 +108,9 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
   ],
 };
 
-/// #4352 -- Studio Brighton's engagements: Dalia an employee since January, Emil a contractor since March; nothing billed.
+/// #4352 -- Studio Brighton's engagements: Dalia an employee for the classes since January and an independent
+/// contractor for the private lessons since February, Emil a contractor for everything he gives since March; nothing
+/// billed.
 final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
   demoStudioSpaceId: [
     PractitionerEngagement(
@@ -118,6 +120,16 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       validFrom: DateTime(2026),
       memberId: demoStudioDaliaMemberId,
       employed: true,
+      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId},
+    ),
+    PractitionerEngagement(
+      id: 'demo-studio-engagement-dalia-lessons',
+      practitionerId: 'demo-studio-dalia',
+      kind: EngagementKind.contractor,
+      validFrom: DateTime(2026, 2),
+      supplierId: demoStudioDaliaSupplier.id,
+      supplierName: demoStudioDaliaSupplier.name,
+      serviceIds: const {demoBrightonPrivateLessonId},
     ),
     PractitionerEngagement(
       id: 'demo-studio-engagement-emil',
@@ -129,6 +141,29 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
     ),
   ],
 };
+
+/// Studio Brighton's appointments of next Wednesday as the desk leaves them (Emil's 10:00 lesson handed to Dalia), each
+/// given under the engagement its practitioner holds for its service: Dalia's lessons under her contract, Emil's
+/// massage under his. The list of sessions waiting for an engagement starts empty, and fills when an engagement is ended.
+Map<String, List<HeldSession>> demoEngagementSessions(DateTime today) {
+  final wednesday = DateTime(today.year, today.month, today.day + 1 + (DateTime.wednesday - today.weekday - 1) % 7);
+  const names = {demoBrightonPrivateLessonId: 'Private lesson', demoBrightonDeepTissueId: 'Deep-tissue massage'};
+  const practitioners = {'demo-studio-dalia': 'Dalia Okafor', 'demo-studio-emil': 'Emil Brandt'};
+  return {
+    demoStudioSpaceId: [
+      for (final (id, serviceId, practitionerId, hour) in demoBrightonAppointmentsBooked)
+        HeldSession(
+          id: id,
+          // the desk hands Emil's lesson to Dalia (#5348)
+          practitionerId: id == 'brighton-emil-lesson' ? 'demo-studio-dalia' : practitionerId,
+          practitionerName: practitioners[id == 'brighton-emil-lesson' ? 'demo-studio-dalia' : practitionerId]!,
+          serviceId: serviceId,
+          serviceName: names[serviceId]!,
+          startsAt: demoAt(wednesday.year, wednesday.month, wednesday.day, hour),
+        ),
+    ],
+  };
+}
 
 /// The reference business's timetable from the first of [today]'s month: Yoga with Inès in the studio on Tuesdays at 9:30
 /// and on Thursdays at 18:30, both within her hours. #3636 -- and one more class on the Tuesday of [today]'s week at 11:00,

@@ -78,6 +78,16 @@ begin
       raise exception 'an employee is linked to a member, a contractor or a supplied practitioner to a supplier'
         using errcode = 'DKO01', detail = 'engagement_link';
     end if;
+    -- the services it covers, among those the practitioner gives (written above); none named covers them all
+    if jsonb_typeof(v_item -> 'service_ids') = 'array' then
+      if exists (select 1 from jsonb_array_elements_text(v_item -> 'service_ids') as s
+                  where not exists (select 1 from public.session_practitioner_services ps
+                                     where ps.practitioner_id = v_id and ps.service_id = s::uuid)) then
+        raise exception 'the practitioner gives this service' using errcode = 'DKO01', detail = 'practitioner_service';
+      end if;
+      insert into public.session_practitioner_engagement_services (engagement_id, workspace_id, service_id)
+      select distinct v_engagement, p_workspace_id, s::uuid from jsonb_array_elements_text(v_item -> 'service_ids') as s;
+    end if;
   end loop;
   return v_id;
 end;
