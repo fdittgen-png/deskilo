@@ -1,0 +1,202 @@
+{
+  "featureSessionRequestsTitle": "Classes on request",
+  "@featureSessionRequestsTitle": {
+    "description": "name of the feature: classes and courses joined on request"
+  },
+  "featureSessionRequestsDesc": "A class or a course one joins on request: the person sends a request with an optional message, and you accept or decline it. An accepted request books the place, with its rules and what pays for it checked again. A request holds no place while it waits. Off: every class is booked directly.",
+  "@featureSessionRequestsDesc": {
+    "description": "description of the feature: classes and courses joined on request"
+  },
+  "settingLabelSessionsJoinMode": "Classes: way to join",
+  "@settingLabelSessionsJoinMode": {
+    "description": "label of the setting sessions.join_mode"
+  },
+  "settingHintSessionsJoinMode": "How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.",
+  "@settingHintSessionsJoinMode": {
+    "description": "hint of the setting sessions.join_mode"
+  },
+  "settingChoiceSessionsJoinModeDirect": "Book a place",
+  "@settingChoiceSessionsJoinModeDirect": {
+    "description": "choice of sessions.join_mode: a place is booked"
+  },
+  "settingChoiceSessionsJoinModeRequest": "On request",
+  "@settingChoiceSessionsJoinModeRequest": {
+    "description": "choice of sessions.join_mode: a request is sent and decided"
+  },
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "@settingLabelSessionsRequestCloseHours": {
+    "description": "label of the setting sessions.request_close_hours"
+  },
+  "settingHintSessionsRequestCloseHours": "How many hours before the start no request is sent any more; a request still waiting then lapses.",
+  "@settingHintSessionsRequestCloseHours": {
+    "description": "hint of the setting sessions.request_close_hours"
+  },
+  "settingLabelSessionsRequestMessageMax": "Classes: length of a request’s message",
+  "@settingLabelSessionsRequestMessageMax": {
+    "description": "label of the setting sessions.request_message_max"
+  },
+  "settingHintSessionsRequestMessageMax": "How many characters the message sent with a request may hold. 0 sends no message.",
+  "@settingHintSessionsRequestMessageMax": {
+    "description": "hint of the setting sessions.request_message_max"
+  },
+  "settingLabelSessionsRequestDeciders": "Classes: who decides a request",
+  "@settingLabelSessionsRequestDeciders": {
+    "description": "label of the setting sessions.request_deciders"
+  },
+  "settingHintSessionsRequestDeciders": "Who accepts or declines a request: whoever books for anyone, and if you wish also the practitioner of the session, for their own sessions only. Nobody decides their own request.",
+  "@settingHintSessionsRequestDeciders": {
+    "description": "hint of the setting sessions.request_deciders"
+  },
+  "settingChoiceSessionsRequestDecidersStaff": "Staff who book for anyone",
+  "@settingChoiceSessionsRequestDecidersStaff": {
+    "description": "choice of sessions.request_deciders: staff only"
+  },
+  "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "Staff, and the practitioner for their own sessions",
+  "@settingChoiceSessionsRequestDecidersStaffAndPractitioner": {
+    "description": "choice of sessions.request_deciders: staff and the session practitioner"
+  },
+  "settingLabelSessionsRequestWhenFull": "Classes: accepting a request when full",
+  "@settingLabelSessionsRequestWhenFull": {
+    "description": "label of the setting sessions.request_when_full"
+  },
+  "settingHintSessionsRequestWhenFull": "What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.",
+  "@settingHintSessionsRequestWhenFull": {
+    "description": "hint of the setting sessions.request_when_full"
+  },
+  "settingChoiceSessionsRequestWhenFullRefuse": "Refuse the acceptance",
+  "@settingChoiceSessionsRequestWhenFullRefuse": {
+    "description": "choice of sessions.request_when_full: the acceptance is refused"
+  },
+  "settingChoiceSessionsRequestWhenFullWaiting": "Put the person on the waiting list",
+  "@settingChoiceSessionsRequestWhenFullWaiting": {
+    "description": "choice of sessions.request_when_full: the person goes on the waiting list"
+  },
+  "servicesJoinMode": "Way to join",
+  "@servicesJoinMode": {
+    "description": "label of the service field: how a class or course of the service is joined"
+  },
+  "servicesJoinModeBusiness": "As the business sets it",
+  "@servicesJoinModeBusiness": {
+    "description": "choice of the service field: follow the business setting"
+  },
+  "refusalSessionRequestNeeded": "This class takes requests — send a request",
+  "@refusalSessionRequestNeeded": {
+    "description": "a booking refused: the class takes requests"
+  },
+  "refusalSessionRequestDirect": "This class is booked directly — book a place",
+  "@refusalSessionRequestDirect": {
+    "description": "a request refused: the class is booked directly"
+  },
+  "refusalSessionRequestsClosed": "{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}",
+  "@refusalSessionRequestsClosed": {
+    "description": "a request refused: requests close some hours before the start",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "refusalSessionRequestWaiting": "Your request is already waiting",
+  "@refusalSessionRequestWaiting": {
+    "description": "a request refused: one is already waiting"
+  },
+  "refusalSessionRequestFull": "The class is full — your request was not accepted",
+  "@refusalSessionRequestFull": {
+    "description": "an acceptance refused: the class is full"
+  },
+  "refusalSessionRequestBooked": "This person already has a place in this class.",
+  "@refusalSessionRequestBooked": {
+    "description": "a request refused: the person already has a place"
+  },
+  "refusalSessionRequestMessageLong": "{max, plural, one{The message may hold at most {max} character.} other{The message may hold at most {max} characters.}}",
+  "@refusalSessionRequestMessageLong": {
+    "description": "a request refused: the message is too long",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "280"
+      }
+    }
+  },
+  "refusalSessionRequestOwn": "Nobody decides their own request: another person of the team decides it.",
+  "@refusalSessionRequestOwn": {
+    "description": "a decision refused: nobody decides their own request"
+  },
+  "refusalSessionRequestDecided": "This request was already answered or withdrawn.",
+  "@refusalSessionRequestDecided": {
+    "description": "a decision or withdrawal refused: the request was already answered"
+  },
+  "eventTypeSessionRequestAccepted": "Request accepted",
+  "@eventTypeSessionRequestAccepted": {
+    "description": "the type of an account entry: a request to join a class was accepted"
+  },
+  "eventTypeSessionRequestDeclined": "Request declined",
+  "@eventTypeSessionRequestDeclined": {
+    "description": "the type of an account entry: a request to join a class was declined"
+  },
+  "eventTypeSessionJoinRequest": "Request to join a class",
+  "@eventTypeSessionJoinRequest": {
+    "description": "the type of an account entry: the decision on a request to join a class"
+  },
+  "eventSessionRequestAccepted": "Your request was accepted: your place is booked",
+  "@eventSessionRequestAccepted": {
+    "description": "account entry: the request was accepted and the place booked"
+  },
+  "eventSessionRequestAcceptedWaiting": "Your request was accepted: you are on the waiting list",
+  "@eventSessionRequestAcceptedWaiting": {
+    "description": "account entry: the request was accepted onto the waiting list"
+  },
+  "eventSessionRequestDeclined": "Your request was not accepted",
+  "@eventSessionRequestDeclined": {
+    "description": "account entry: the request was declined without a reason"
+  },
+  "eventSessionRequestDeclinedReason": "Your request was not accepted: {reason}",
+  "@eventSessionRequestDeclinedReason": {
+    "description": "account entry: the request was declined, with the reason given",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "The class is for advanced students"
+      }
+    }
+  },
+  "eventSessionJoinRequestAccepted": "{actor} accepted a request to join {service}",
+  "@eventSessionJoinRequestAccepted": {
+    "description": "audit entry: who accepted a request to join which class",
+    "placeholders": {
+      "actor": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "eventSessionJoinRequestDeclined": "{actor} declined a request to join {service}",
+  "@eventSessionJoinRequestDeclined": {
+    "description": "audit entry: who declined a request to join which class",
+    "placeholders": {
+      "actor": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "eventSessionJoinRequestLapsed": "A request to join {service} lapsed unanswered",
+  "@eventSessionJoinRequestLapsed": {
+    "description": "audit entry: a request to join a class lapsed unanswered",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  }
+}
