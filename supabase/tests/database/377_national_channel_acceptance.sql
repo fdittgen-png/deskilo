@@ -1,13 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3159 (0701, 0702): the IT and ES issuing gates lift per workspace once the
--- national channel's acceptance is recorded. Before it an Italian or Spanish
--- seller is refused (`seller_country_unsupported`); after a synthetic
--- accepted receipt of the SdI it is not, a second Italian workspace still is,
--- and Spain still is until Verifactu accepts. No client may write the receipt:
+-- #3159 (0701, 0702, 1272): what the national channel accepts is recorded, and
+-- opens nothing by itself: an Italian or Spanish seller stays refused
+-- (`seller_country_unsupported`) after an accepted test, until the operator
+-- records the production authorisation. No client may write the receipt:
 -- the table takes no insert from authenticated and the recorder is the
 -- service role's only. Rolled back.
 begin;
-select plan(34);
+select plan(38);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000003159'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -28,12 +27,19 @@ returns boolean language sql as $$
   select 'seller_country_unsupported' = any(public.invoice_essentials_missing(
     ('00000000-0000-4000-8000-0000003159'||p_ws)::uuid,
     ('00000000-0000-4000-8000-0000003159'||p_member)::uuid,
-    jsonb_build_object('seller', jsonb_build_object('street','s','city','c','postal_code','00100',
+    jsonb_build_object('seller', jsonb_build_object('vat_id',(select vat_id from public.workspaces where id = ('00000000-0000-4000-8000-0000003159'||p_ws)::uuid),
+                                                    'legal_id',(select legal_id from public.workspaces where id = ('00000000-0000-4000-8000-0000003159'||p_ws)::uuid),
+                                                    'street','s','city','c','postal_code','00100',
                                                     'country',p_country,'vat_regime','vat_registered'),
                        'buyer', jsonb_build_object('name','Buyer','street','s','city','c',
                                                    'country',p_country)),
     jsonb_build_array(jsonb_build_object('category','S','percent',22,'gross_cents',12200,
                                          'net_cents',10000,'vat_cents',2200))))
+$$;
+
+-- Whether the test the channel accepted is the present configuration's.
+create or replace function pg_temp.tested(p_ws text) returns boolean language sql as $$
+  select (public.national_channel_states(('00000000-0000-4000-8000-0000003159'||p_ws)::uuid) #>> '{0,tested}')::boolean
 $$;
 
 -- before
@@ -70,8 +76,8 @@ select is(public.record_national_channel_acceptance_v1('00000000-0000-4000-8000-
             'it_sdi', 'sandbox',
             '{"identificativo_sdi":"123456789","esito":"RC","ricevuta":"consegna"}', now() - interval '1 minute')
             ->> 'gate_open',
-          'true', 'the acceptance is recorded and opens the gate');
-select ok(not pg_temp.refused('b1','c1','IT'), 'that Italian seller issues once the SdI accepted');
+          'false', 'the test acceptance is recorded and opens nothing');
+select ok(pg_temp.refused('b1','c1','IT'), 'a test acceptance alone leaves that Italian seller refused');
 select ok(pg_temp.refused('b2','c2','IT'), 'another Italian workspace stays refused: the gate lifts per workspace');
 select ok(pg_temp.refused('b3','c3','ES'), 'Spain stays refused until Verifactu accepts');
 
@@ -121,7 +127,7 @@ select ok(pg_temp.refused('b2','c2','IT'), 'an accepted upload with a rejected d
 select is(pg_temp.acceptances(), 0, 'and records no acceptance');
 select set_config('ch.t2', pg_temp.sdi('d4', 'h4')::text, false);
 select is(pg_temp.verdict(current_setting('ch.t2')::uuid, 'accepted'), 'true', 'the SdI accepts the document');
-select ok(not pg_temp.refused('b2','c2','IT'), 'an accepted document opens the gate, through the real writer');
+select ok(pg_temp.tested('b2'), 'an accepted document is a passed test, through the real writer');
 select is((select environment || '|' || (receipt ->> 'transmission_id')
              from public.national_channel_acceptances
             where workspace_id = '00000000-0000-4000-8000-0000003159b2'),
@@ -135,22 +141,22 @@ select is((select count(*)::int || '|' || max(accepted_at)::text from public.nat
           '1|' || current_setting('ch.at'), 'a replay changes nothing');
 -- the binding: a sandbox acceptance holds for the issuer and configuration it tested
 update public.workspaces set vat_id = 'IT99999999999' where id = '00000000-0000-4000-8000-0000003159b2';
-select ok(pg_temp.refused('b2','c2','IT'), 'another issuer identity does not inherit the sandbox acceptance');
+select ok(not pg_temp.tested('b2'), 'another issuer identity does not inherit the sandbox acceptance');
 update public.workspaces set vat_id = '' where id = '00000000-0000-4000-8000-0000003159b2';
-select ok(not pg_temp.refused('b2','c2','IT'), 'the tested identity does');
+select ok(pg_temp.tested('b2'), 'the tested identity does');
 insert into public.einvoice_credentials (workspace_id, provider, config)
 values ('00000000-0000-4000-8000-0000003159b2', 'it_sdi', '{"endpoint":"https://other.example"}');
-select ok(pg_temp.refused('b2','c2','IT'), 'a replaced channel configuration does not inherit it either');
+select ok(not pg_temp.tested('b2'), 'a replaced channel configuration does not inherit it either');
 -- The new configuration earns its own acceptance (the earlier one dated an
 -- hour back, as a later test would be), and that acceptance does not
 -- depend on the session that reads it.
 update public.national_channel_acceptances set accepted_at = accepted_at - interval '1 hour'
  where workspace_id = '00000000-0000-4000-8000-0000003159b2';
 select is(pg_temp.verdict(pg_temp.sdi('d7', 'h7'), 'accepted'), 'true', 'the new configuration sends and is accepted');
-select ok(not pg_temp.refused('b2','c2','IT'), 'and its acceptance opens the gate');
+select ok(pg_temp.tested('b2'), 'and its acceptance is a passed test');
 set local timezone = 'Pacific/Kiritimati';
 set local datestyle = 'SQL, DMY';
-select ok(not pg_temp.refused('b2','c2','IT'), 'another session time zone and date style leave the gate open');
+select ok(pg_temp.tested('b2'), 'another session time zone and date style leave the test passed');
 reset timezone;
 reset datestyle;
 
@@ -187,10 +193,24 @@ update public.verifactu_records set submission_status = 'rejected'
 select ok(pg_temp.refused('b3','c3','ES'), 'a rejected Verifactu record keeps the gate shut');
 update public.verifactu_records set submission_status = 'accepted'
  where id = '00000000-0000-4000-8000-0000003159f3';
-select ok(not pg_temp.refused('b3','c3','ES'), 'an accepted Verifactu record opens the gate');
+select ok(pg_temp.tested('b3'), 'an accepted Verifactu record is a passed test');
 select is((select channel from public.national_channel_acceptances
             where workspace_id = '00000000-0000-4000-8000-0000003159b3'),
           'es_verifactu', 'it is recorded as Verifactu''s');
+
+select ok(pg_temp.refused('b2','c2','IT') and pg_temp.refused('b3','c3','ES'), 'and no passed test opens live issuing');
+
+-- the operator's evidence opens it: no live invoice was needed first
+insert into public.platform_admins (user_id) values ('00000000-0000-4000-8000-0000003159a4') on conflict do nothing;
+update public.workspaces set vat_id = 'IT01234567890' where id = '00000000-0000-4000-8000-0000003159b1';
+insert into public.einvoice_credentials (workspace_id, provider, config)
+values ('00000000-0000-4000-8000-0000003159b1', 'it_sdi', '{"endpoint":"https://live.example"}');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000003159a4","role":"authenticated","aal":"aal2"}', true);
+select ok(pg_temp.refused('b1','c1','IT'), 'a tested seller with a live connection is refused without the evidence');
+select lives_ok($$select public.instance_national_channel_authorise_v1('00000000-0000-4000-8000-0000003159b1', 'IT',
+    'IT01234567890', '', public.national_channel_connection('00000000-0000-4000-8000-0000003159b1', 'it_sdi'),
+    'SDI-ACCREDITAMENTO-1', current_date - 2)$$, 'the operator records the production authorisation');
+select ok(not pg_temp.refused('b1','c1','IT'), 'it opens the first live invoice');
 
 select * from finish();
 rollback;
