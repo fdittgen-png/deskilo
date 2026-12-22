@@ -182,6 +182,7 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
       ].where((s) => s.isNotEmpty).join(' · '),
       McpTargetKind.member => '${target['name'] ?? ''}',
       McpTargetKind.event => '${target['type'] ?? ''}',
+      McpTargetKind.roomReservation => '${target['room'] ?? ''}',
       _ => setup.subject(target) ?? _setupSubject(l10n, target),
     };
     final change = switch (McpOperationId.of(c.operation)) {
@@ -209,6 +210,7 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
             : l10n.mcpConfirmRefuse,
       McpOperationId.requestInvoiceIssue =>
         l10n.mcpConfirmPeriod('${args['period']}'),
+      McpOperationId.reserveRoom => _roomReservation(l10n, format, target),
       _ => setup.change(target) ?? _setupChange(l10n, c.operation, target),
     };
     ListTile row(Key key, IconData icon, String title, String subtitle) =>
@@ -298,6 +300,25 @@ String _featureChanges(AppLocalizations l10n, Map<String, Object?> target) {
     if (off.isNotEmpty) l10n.mcpConfirmSwitchOff(off),
   ].join('\n');
 }
+
+/// When a room is asked for and what for. The server names the times as the business's wall clock shows them, so the
+/// person reads the same hours as in the planner, wherever their phone is.
+String _roomReservation(AppLocalizations l10n, AppFormat format, Map<String, Object?> target) {
+  final starts = DateTime.tryParse('${target['starts_local'] ?? ''}');
+  final ends = DateTime.tryParse('${target['ends_local'] ?? ''}');
+  String at(DateTime wall) => '${format.calendarDay(wall)} ${format.wallTime(wall)}';
+  return [
+    if (starts != null && ends != null)
+      DateUtils.isSameDay(starts, ends) ? '${at(starts)}–${format.wallTime(ends)}' : '${at(starts)} – ${at(ends)}',
+    if (target['purpose'] == _purposeBusiness) l10n.mcpConfirmRoomForBusiness,
+    if (target['purpose'] == _purposeOwnWork) l10n.mcpConfirmRoomOwnWork,
+    if ('${target['note'] ?? ''}'.isNotEmpty) '${target['note']}',
+  ].join('\n');
+}
+
+/// The purposes a room is reserved for, as the server writes them.
+const _purposeBusiness = 'business';
+const _purposeOwnWork = 'own_work';
 
 /// A share the assistant asks for (a JSON number), as a rate in the member's format; anything else as it came.
 String _share(AppFormat format, Object? raw) => raw is num ? format.ratePercent(raw) : '$raw';

@@ -127,5 +127,7 @@ String mcpOperationLabel(AppLocalizations l10n, String op) =>
         l10n.mcpOpRequestToJoinSession,
       McpOperationId.withdrawJoinRequest =>
         l10n.mcpOpWithdrawJoinRequest,
+      McpOperationId.reserveRoom =>
+        l10n.mcpOpReserveRoom,
       null => op,
     };

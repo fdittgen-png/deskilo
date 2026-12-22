@@ -808,6 +808,34 @@
   "hours": {
    "class": "operational",
    "purpose": "a request to join a class: its reference, when it lapses, or how long before the start requests close"
+  },
+  "purpose": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "pending": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "until": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "by": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "minutes": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "people": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
+  },
+  "max": {
+   "class": "operational",
+   "purpose": "a room reservation: what a refusal names (when the room is taken, by what kind of thing, or the value of the rule), or whether it waits for an approval"
   }
  },
  "operations": [
@@ -5313,6 +5341,112 @@
     "de": "Ihre Anfrage f\u00fcr die Teilnahme an einem Kurs zur\u00fcckziehen",
     "es": "Retirar su solicitud para participar en una clase",
     "it": "Ritirare la sua richiesta di partecipare a un corso"
+   },
+   "destructive": false
+  },
+  {
+   "id": "reserve_room",
+   "dispatch": true,
+   "handler": true,
+   "title": "Reserve a room",
+   "description": "Reserves a room of a business that gives classes, for the person and only for them, as one of its practitioners. Ask the person for the room, the times and the purpose; never guess the purpose: business holds the room for the sessions they give for the business, own_work for work of their own. The person confirms it in the DesKilo app before anything is reserved: the answer is requires_confirmation, then call again with the same request_id and arguments. pending_validation means the room is held while the business decides. The same rules as in the app apply; a refusal names its reason: room_taken with from, until and by (class, appointment, reservation or booking), own_work_closed, hours with from and until, too_late or too_short or too_long with minutes, too_early with days, not_own when the person is not a practitioner here. Needs the right to reserve rooms.",
+   "rpc": null,
+   "authority": {
+    "kind": "member"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionRoomReservations"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "native",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "room": {
+     "type": "text",
+     "required": true,
+     "maxLength": 120,
+     "description": "The room's name as the business calls it, as the person said it or as deskilo_list_roster_sessions names it. A name no room carries is answered with not_found.",
+     "examples": [
+      "Studio A"
+     ]
+    },
+    "purpose": {
+     "type": "enum",
+     "required": true,
+     "values": [
+      "business",
+      "own_work"
+     ],
+     "description": "What the person needs the room for: business (the sessions they give for the business) or own_work (work of their own). Ask when they did not say.",
+     "examples": [
+      "own_work"
+     ]
+    },
+    "starts_at": {
+     "type": "datetime",
+     "required": true,
+     "description": "When the reservation starts, ISO 8601 with an explicit offset.",
+     "examples": [
+      "2026-10-05T10:00:00+02:00"
+     ]
+    },
+    "ends_at": {
+     "type": "datetime",
+     "required": true,
+     "description": "When it ends, ISO 8601 with an explicit offset.",
+     "examples": [
+      "2026-10-05T10:00:00+02:00"
+     ]
+    },
+    "note": {
+     "type": "text",
+     "maxLength": 200,
+     "description": "A short note for whoever plans the rooms, in the person's own words. Omit when they gave none."
+    }
+   },
+   "output": [
+    "reservation_id",
+    "state",
+    "pending",
+    "room",
+    "purpose",
+    "starts_at",
+    "ends_at",
+    "replayed",
+    "by",
+    "from",
+    "until",
+    "minutes",
+    "days",
+    "max"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpReserveRoom",
+    "en": "Reserve a room for you, after your confirmation",
+    "fr": "R\u00e9server une salle pour vous, apr\u00e8s votre confirmation",
+    "de": "Einen Raum f\u00fcr Sie reservieren, nach Ihrer Best\u00e4tigung",
+    "es": "Reservar una sala para usted, tras su confirmaci\u00f3n",
+    "it": "Prenotare una sala per lei, dopo la sua conferma"
    },
    "destructive": false
   }

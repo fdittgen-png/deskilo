@@ -23761,6 +23761,12 @@ abstract class AppLocalizations {
   /// **'Your request was not accepted: {reason}'**
   String eventSessionRequestDeclinedReason(String reason);
 
+  /// a practitioner asks for a room reservation to be approved
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asks to reserve {room}'**
+  String eventSessionRoomReservationLine(String actor, String room);
+
   /// #5255 events feed: which practitioner asks for a substitute for which class
   ///
   /// In en, this message translates to:
@@ -24120,6 +24126,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request declined'**
   String get eventTypeSessionRequestDeclined;
+
+  /// name of the request: a room reservation to approve
+  ///
+  /// In en, this message translates to:
+  /// **'Room reservation'**
+  String get eventTypeSessionRoomReservation;
 
   /// #5255 validation domain: a practitioner asks for a substitute for a session of their own
   ///
@@ -28128,6 +28140,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes on request'**
   String get featureSessionRequestsTitle;
+
+  /// description of the feature: a practitioner reserves a room
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner reserves a room for a time: for the business’s sessions, or for their own work where you open the room to it. The room is then taken for everyone else. You set the hours, how far ahead, the shortest and longest time and whether you approve it, for the business and per room. Off: only you decide what takes a room, on the timetable.'**
+  String get featureSessionRoomReservationsDesc;
+
+  /// name of the feature: a practitioner reserves a room
+  ///
+  /// In en, this message translates to:
+  /// **'Room reservations'**
+  String get featureSessionRoomReservationsTitle;
 
   /// #3630 what the feature does, on the features screen.
   ///
@@ -42434,6 +42458,18 @@ abstract class AppLocalizations {
   /// **'Your answer: refuse'**
   String get mcpConfirmRefuse;
 
+  /// The purpose of a room reservation an assistant asks for, on the page where the person confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'For the sessions of the business'**
+  String get mcpConfirmRoomForBusiness;
+
+  /// The purpose of a room reservation an assistant asks for, on the page where the person confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'For your own work'**
+  String get mcpConfirmRoomOwnWork;
+
   /// #3937 mcp_confirmation: the share and the day it applies from
   ///
   /// In en, this message translates to:
@@ -43561,6 +43597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask to delete a booking that has started'**
   String get mcpOpReservationDeletion;
+
+  /// #2394 generated from contracts/mcp/operations.json (reserve_room)
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a room for you, after your confirmation'**
+  String get mcpOpReserveRoom;
 
   /// #2394 generated from contracts/mcp/operations.json (respond_to_validation)
   ///
@@ -52056,6 +52098,12 @@ abstract class AppLocalizations {
   /// **'Record and reverse the cash paid out to a member for an approved claim.'**
   String get permAllowsRecordOutgoingPayments;
 
+  /// what the permission reserveRooms allows
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.'**
+  String get permAllowsReserveRooms;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -52391,6 +52439,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record payments to members'**
   String get permRecordOutgoingPayments;
+
+  /// name of the permission reserveRooms
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve rooms'**
+  String get permReserveRooms;
 
   /// everyday permission
   ///
@@ -60070,6 +60124,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A session on site needs its room.'**
   String get refusalSessionRoomRequired;
+
+  /// cancelling a room reservation refused: too late
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{A reservation is cancelled at least {hours} hour before it starts} other{A reservation is cancelled at least {hours} hours before it starts}}'**
+  String refusalSessionRoomReserveCancelClosed(int hours);
+
+  /// a room reservation refused: outside the times the room is open to own work
+  ///
+  /// In en, this message translates to:
+  /// **'This room may be reserved for one’s own work from {from} to {until}'**
+  String refusalSessionRoomReserveHours(String from, String until);
+
+  /// cancelling a room reservation refused: it no longer holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation no longer holds the room'**
+  String get refusalSessionRoomReserveNotLive;
+
+  /// a room reservation refused: made for somebody else, or by nobody who practises here
+  ///
+  /// In en, this message translates to:
+  /// **'You reserve a room only for yourself, as a practitioner of this business'**
+  String get refusalSessionRoomReserveNotOwn;
+
+  /// a room reservation refused: its note is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The note holds at most {max} character} other{The note holds at most {max} characters}}'**
+  String refusalSessionRoomReserveNoteLong(int max);
+
+  /// cancelling a room reservation refused: it is over
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is over'**
+  String get refusalSessionRoomReserveOver;
+
+  /// a room reservation refused: the room is not open to own work
+  ///
+  /// In en, this message translates to:
+  /// **'This room is not open to practitioners’ own work'**
+  String get refusalSessionRoomReserveOwnWorkClosed;
+
+  /// a room reservation refused: the time has passed
+  ///
+  /// In en, this message translates to:
+  /// **'This time has passed'**
+  String get refusalSessionRoomReservePast;
+
+  /// cancelling a room reservation refused: people are booked in its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'{people, plural, one{{people} person is booked — move or call off the sessions first} other{{people} people are booked — move or call off the sessions first}}'**
+  String refusalSessionRoomReservePeopleBooked(int people);
+
+  /// a room reservation refused for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'This room cannot be reserved like this'**
+  String get refusalSessionRoomReserveRefused;
+
+  /// a room reservation refused: an appointment holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by an appointment'**
+  String refusalSessionRoomReserveTakenAppointment(String from, String until);
+
+  /// a room reservation refused: the place the room stands on is booked
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a booking of its place'**
+  String refusalSessionRoomReserveTakenBooking(String from, String until);
+
+  /// a room reservation refused: a class holds the room, its times as HH:MM
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a class'**
+  String refusalSessionRoomReserveTakenClass(String from, String until);
+
+  /// a room reservation refused: another reservation holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a reservation'**
+  String refusalSessionRoomReserveTakenReservation(String from, String until);
+
+  /// a room reservation refused: it does not end after it starts, or is longer than a day
+  ///
+  /// In en, this message translates to:
+  /// **'A reservation ends after it starts, within 24 hours'**
+  String get refusalSessionRoomReserveTimes;
+
+  /// a room reservation refused: too far ahead
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Reserve at most {days} day ahead} other{Reserve at most {days} days ahead}}'**
+  String refusalSessionRoomReserveTooEarly(int days);
+
+  /// a room reservation refused: too short notice, in whole hours
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{Reserve at least {hours} hour ahead} other{Reserve at least {hours} hours ahead}}'**
+  String refusalSessionRoomReserveTooLateHours(int hours);
+
+  /// a room reservation refused: too short notice, in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve at least {minutes} minute ahead} other{Reserve at least {minutes} minutes ahead}}'**
+  String refusalSessionRoomReserveTooLateMinutes(int minutes);
+
+  /// a room reservation refused: too long a time
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve this room for at most {minutes} minute} other{Reserve this room for at most {minutes} minutes}}'**
+  String refusalSessionRoomReserveTooLong(int minutes);
+
+  /// a room reservation refused: too short a time
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve this room for at least {minutes} minute} other{Reserve this room for at least {minutes} minutes}}'**
+  String refusalSessionRoomReserveTooShort(int minutes);
+
+  /// a room reservation refused: the room, the practitioner or the reservation is not there
+  ///
+  /// In en, this message translates to:
+  /// **'This room or reservation is no longer there'**
+  String get refusalSessionRoomReserveUnknown;
+
+  /// a class refused: the room is reserved then
+  ///
+  /// In en, this message translates to:
+  /// **'The room is reserved then'**
+  String get refusalSessionRoomReserved;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
   ///
@@ -68090,6 +68276,24 @@ abstract class AppLocalizations {
   /// **'Put the person on the waiting list'**
   String get settingChoiceSessionsRequestWhenFullWaiting;
 
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'All of them'**
+  String get settingChoiceSessionsRoomReserveApprovalAlways;
+
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get settingChoiceSessionsRoomReserveApprovalNone;
+
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Those for their own work'**
+  String get settingChoiceSessionsRoomReserveApprovalOwnWork;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -69091,6 +69295,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.'**
   String get settingHintSessionsRequestWhenFull;
+
+  /// hint of the setting sessions.room_reserve_ahead_days
+  ///
+  /// In en, this message translates to:
+  /// **'How many days ahead a practitioner may reserve a room. A room may set its own.'**
+  String get settingHintSessionsRoomReserveAheadDays;
+
+  /// hint of the setting sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Which reservations made by practitioners wait for your approval. The room is kept while one waits. A room may set its own.'**
+  String get settingHintSessionsRoomReserveApproval;
+
+  /// hint of the setting sessions.room_reserve_cancel_hours
+  ///
+  /// In en, this message translates to:
+  /// **'Until how many hours before the start a practitioner may cancel their reservation. You can always cancel it. A room may set its own.'**
+  String get settingHintSessionsRoomReserveCancelHours;
+
+  /// hint of the setting sessions.room_reserve_from_minute
+  ///
+  /// In en, this message translates to:
+  /// **'From when a practitioner may reserve a room for their own work, in minutes after midnight: 480 is 08:00. A room may set its own.'**
+  String get settingHintSessionsRoomReserveFromMinute;
+
+  /// hint of the setting sessions.room_reserve_max_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The longest time a practitioner may reserve a room for. A room may set its own.'**
+  String get settingHintSessionsRoomReserveMaxMinutes;
+
+  /// hint of the setting sessions.room_reserve_min_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The shortest time a practitioner may reserve a room for. A room may set its own.'**
+  String get settingHintSessionsRoomReserveMinMinutes;
+
+  /// hint of the setting sessions.room_reserve_notice_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How long before it starts a practitioner reserves a room at the latest. A room may set its own.'**
+  String get settingHintSessionsRoomReserveNoticeMinutes;
+
+  /// hint of the setting sessions.room_reserve_own_work
+  ///
+  /// In en, this message translates to:
+  /// **'Whether practitioners may reserve rooms for their own work. A room may set its own.'**
+  String get settingHintSessionsRoomReserveOwnWork;
+
+  /// hint of the setting sessions.room_reserve_until_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Until when a practitioner may reserve a room for their own work, in minutes after midnight: 1200 is 20:00. A room may set its own.'**
+  String get settingHintSessionsRoomReserveUntilMinute;
 
   /// #3635 settings: hint of sessions.self_check_in_minutes
   ///
@@ -70141,6 +70399,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: accepting a request when full'**
   String get settingLabelSessionsRequestWhenFull;
+
+  /// label of the setting sessions.room_reserve_ahead_days
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: how far ahead'**
+  String get settingLabelSessionsRoomReserveAheadDays;
+
+  /// label of the setting sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: approval'**
+  String get settingLabelSessionsRoomReserveApproval;
+
+  /// label of the setting sessions.room_reserve_cancel_hours
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: cancelling'**
+  String get settingLabelSessionsRoomReserveCancelHours;
+
+  /// label of the setting sessions.room_reserve_from_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: own work from'**
+  String get settingLabelSessionsRoomReserveFromMinute;
+
+  /// label of the setting sessions.room_reserve_max_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: longest reservation'**
+  String get settingLabelSessionsRoomReserveMaxMinutes;
+
+  /// label of the setting sessions.room_reserve_min_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: shortest reservation'**
+  String get settingLabelSessionsRoomReserveMinMinutes;
+
+  /// label of the setting sessions.room_reserve_notice_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: notice'**
+  String get settingLabelSessionsRoomReserveNoticeMinutes;
+
+  /// label of the setting sessions.room_reserve_own_work
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: open to a practitioner’s own work'**
+  String get settingLabelSessionsRoomReserveOwnWork;
+
+  /// label of the setting sessions.room_reserve_until_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: own work until'**
+  String get settingLabelSessionsRoomReserveUntilMinute;
 
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///

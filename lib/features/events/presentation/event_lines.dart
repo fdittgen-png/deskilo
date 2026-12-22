@@ -313,6 +313,8 @@ String _otherLine(
   EventType.sessionLateCheckIn => l10n.eventSessionLateCheckInLine(actor, lateCheckInServiceOf(event)),
   // #5255 -- planners decide on which practitioner asks, for which class; its time is the entry's when.
   EventType.sessionSubstitute => l10n.eventSessionSubstituteLine(actor, lateCheckInServiceOf(event)),
+  // validators decide on which practitioner asks, for which room; its time is the entry's when
+  EventType.sessionRoomReservation => l10n.eventSessionRoomReservationLine(actor, reservedRoomOf(event)),
   EventType.paymentAttemptUnreadable =>
     _paymentAttemptUnreadableLine(l10n, event, names, currency),
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),
