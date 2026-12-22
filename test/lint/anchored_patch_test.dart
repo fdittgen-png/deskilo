@@ -29,12 +29,6 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1264 restates join_workspace (whole in 0200, patched by 0201, 0221, 0781 and 0782, past the ceiling) from its
-  // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
-  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it, and
-  // its refusals keep their words and gain codes (11 lines, migration_share). pgTAP 890 claims managed profiles
-  // through it; 441 and 438 keep their answers.
-  'join_workspace@1264',
   // 1258 restates customer_order_json (1243, patched by 1248 and 1256) from its snapshot (supabase/schema/functions,
   // pg_get_functiondef of the replayed schema), which carries both patches (the payment, the line origins); against it
   // the change is the line days of each revision (1 line) and the order's ship day, its version and whether it is late
@@ -562,6 +556,12 @@ const _reviewed = {
   // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
   // pgTAP 475 and 640 prove the body.
   'who_can_access_me@1034',
+  // 1264 restates join_workspace (whole in 0200, patched by 0201, 0221, 0781 and 0782, past the ceiling) from its
+  // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
+  // patches; against it the change is the claimed identity's country, copied only when the postal list holds it, and
+  // its refusals keep their words and gain codes (11 lines, migration_share). pgTAP 890 claims managed profiles
+  // through it; 441 and 438 keep their answers.
+  'join_workspace@1264',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`
