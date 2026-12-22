@@ -35,6 +35,7 @@ class PersonalInfoForm extends StatefulWidget {
     this.intro,
     this.managed = false,
     this.extraSection,
+    this.saveLabel,
   });
 
   final PersonalInfo initial;
@@ -54,6 +55,10 @@ class PersonalInfoForm extends StatefulWidget {
   /// and sends them; this form only makes room for it, which is what
   /// keeps PersonalInfoForm the ONE identity form.
   final Widget? extraSection;
+
+  /// What the button says when confirming does more than save (a purchase);
+  /// null says "Save".
+  final String? saveLabel;
 
   /// #1177 — the form is editing SOMEBODY ELSE. The subject decides the
   /// person the hints are written in: "your name" is right on your own
@@ -474,7 +479,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
         FilledButton(
           key: const ValueKey('personal-info-save'),
           onPressed: widget.saving ? null : _save,
-          child: Text(l10n.commonSave),
+          child: Text(widget.saveLabel ?? l10n.commonSave),
         ),
       ],
     );

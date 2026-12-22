@@ -5,16 +5,17 @@
 //
 // A changed path selects:
 //
-//   full      the CI machinery first (ciMachinery: tool/quality_*,
+//   full      the CI machinery (ciMachinery: tool/quality_*,
 //             scripts/test_shard_run.sh, scripts/quality_report.sh,
 //             .github/**), whose change could narrow its own scope; the
 //             workflow's scope job refuses the same paths before it runs
-//             this map, so an older base map cannot miss them. Then
-//             lib/core/**, lib/l10n/**, any non-Dart file under lib/,
-//             pubspec.*, analysis_options*, tool/**, scripts/**, .github/**,
+//             this map, so an older base map cannot miss them
+//   every     lib/core/**, lib/l10n/**, any non-Dart file under lib/,
+//   shard     pubspec.*, analysis_options*, tool/**, scripts/**,
 //             packages/**, assets/**, l10n.yaml, build.yaml, dart_test.yaml,
 //             .flutter-version and test/flutter_test_config.dart: a change
-//             that can reach every test, or the CI machinery itself
+//             that can reach every test. That says nothing about the database
+//             jobs: they join by the classifier's verdict, as on a pull request
 //   a test    test/**/*_test.dart: the shard that runs it (shardOf, the
 //             plan's own rule)
 //   importers lib/**.dart and test/**.dart helpers: the shards of every test
@@ -44,7 +45,12 @@ const ciMachinery = [
   '.github/',
 ];
 
-/// Why [path] alone makes the run full, or null.
+/// Whether [path] is the CI machinery itself: its change runs everything, the
+/// database jobs included, whatever any verdict says.
+bool isCiMachinery(String path) => ciMachinery.any(path.startsWith);
+
+/// Why [path] alone runs every test shard, or null. CI machinery is named
+/// first: for it the whole run is full (see [scopeFor]).
 String? fullReason(String path) {
   for (final m in ciMachinery) {
     if (path.startsWith(m)) return '$path is CI machinery ($m)';
@@ -183,12 +189,28 @@ String? resolveUri(String from, String uri, {String package = 'deskilo'}) {
       reasons: ['no changed path: nothing proves less'],
     );
   }
+  // The machinery first: no other path of the change may decide for it.
+  for (final path in changed.where(isCiMachinery)) {
+    return (scope: QualityScope.full, reasons: [fullReason(path)!]);
+  }
+  // One path that can reach every test is enough for every shard. Whether the
+  // change can reach the database jobs is a different question, which the
+  // classifier answers from their import closure: an item that touches a demo
+  // file and no SQL ran 33 minutes of database work for nothing.
+  for (final path in changed) {
+    final reason = fullReason(path);
+    if (reason == null) continue;
+    return (
+      scope: QualityScope.parse(
+        [...scopeShardIds, if (databaseRequired) databaseScope].join(','),
+      ),
+      reasons: [reason],
+    );
+  }
   final shards = <String>{...alwaysInScope};
   final reasons = <String>[];
   final reached = <String>{};
   for (final path in changed) {
-    final full = fullReason(path);
-    if (full != null) return (scope: QualityScope.full, reasons: [full]);
     if (path.startsWith('test/') && path.endsWith('_test.dart')) {
       shards.add(shardOf(path));
       reached.add(path);

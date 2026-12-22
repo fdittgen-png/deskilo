@@ -9762,6 +9762,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classBuyAction => 'Für diesen Kurs kaufen';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'Für die Rechnung fehlt noch: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'Name oder Firma';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9778,6 +9786,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get classBuyCovered =>
       'Eine Karte, die Sie besitzen, bezahlt diesen Kurs bereits.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'Das Unternehmen stellt die Rechnung auf diese Angaben aus. Sie werden sein Kunde, kein Mitglied.';
+
+  @override
+  String get classBuyDetailsTitle => 'Ihre Angaben für die Rechnung';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9822,6 +9837,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Hier ist keine Karte im Verkauf, die diesen Kurs bezahlt.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Dieses Unternehmen kann Ihnen mit diesen Angaben keine Rechnung ausstellen. Prüfen Sie Ihre Adresse und Ihre USt-IdNr. oder fragen Sie das Unternehmen.';
 
   @override
   String get classBuyPass => 'Karte';
@@ -27111,6 +27130,84 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lineOriginKept =>
       'die Angebotsposition, aus der sie stammt und die sich nicht ändern kann';
+
+  @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (Listenpreis $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'Position $line: $saved, nicht mehr hinterlegt';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (Listenpreis $list, abzüglich $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Listenpreis';
+
+  @override
+  String get linePriceManual => 'Preis von Hand eingegeben';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'Position $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Verhandelter Preis';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Verhandelter Rabatt';
+
+  @override
+  String get linePriceNone => 'Kein Preis hinterlegt';
+
+  @override
+  String get linePriceNothingToTake =>
+      'Für diesen Artikel ist in dieser Einheit und Währung kein Preis hinterlegt.';
+
+  @override
+  String get linePricePromo => 'Aktionspreis';
+
+  @override
+  String get linePriceReset => 'Hinterlegten Preis übernehmen';
+
+  @override
+  String get linePriceUnread =>
+      'Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Ersetzter Listenpreis: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Mit dem Kunden vereinbart seit $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Verwendeter Preis: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Hinterlegte Preise haben sich seit dem Speichern des Entwurfs geändert ($lines). Öffnen Sie den Entwurf und speichern Sie ihn, um die neuen Preise zu übernehmen, und versuchen Sie es dann erneut.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Entwurf mit den hinterlegten Preisen gespeichert, die sich geändert haben: $lines. Prüfen Sie sie, bevor Sie fortfahren.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
 
   @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
@@ -44714,6 +44811,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Jede angemeldete Person kann eine Karte für einen Kurs kaufen, der allen Konten offensteht. Sie bestätigt ihre Angaben für die Rechnung und wird Kunde des Unternehmens, nie Mitglied. Aus: nur Mitglieder.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Wie eine Person an einem Kurs oder einer Kursreihe teilnimmt, deren Leistung keine eigene Art festlegt: durch Buchen eines Platzes oder durch eine Anfrage, die Sie annehmen oder ablehnen. Eine Einheit kann ihre eigene festlegen.';
 
@@ -45406,6 +45507,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Kurse: Karten an Personen verkaufen, die keine Mitglieder sind';
 
   @override
   String get settingLabelSessionsJoinMode => 'Kurse: Art der Teilnahme';

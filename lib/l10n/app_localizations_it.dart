@@ -9741,6 +9741,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classBuyAction => 'Acquista per questa lezione';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'Alla fattura manca ancora: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'nome o azienda';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9757,6 +9765,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get classBuyCovered =>
       'Un abbonamento che Lei possiede paga già questa lezione.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'L’attività Le emette la fattura con questi dati. Lei diventa un suo cliente, non un membro.';
+
+  @override
+  String get classBuyDetailsTitle => 'I Suoi dati per la fattura';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9799,6 +9814,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Qui non è in vendita alcun abbonamento che paghi questa lezione.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Questa attività non può emetterLe fattura con questi dati. Controlli l’indirizzo e la partita IVA, oppure chieda all’attività.';
 
   @override
   String get classBuyPass => 'Abbonamento';
@@ -27068,6 +27087,84 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get lineOriginKept =>
       'la riga del preventivo da cui proviene, che non può cambiare';
+
+  @override
+  String linePriceBesideList(String source, String list) {
+    return '$source (prezzo di listino $list)';
+  }
+
+  @override
+  String linePriceGone(String line, String saved) {
+    return 'riga $line: $saved, non più configurato';
+  }
+
+  @override
+  String linePriceLessPercent(String source, String list, String percent) {
+    return '$source (prezzo di listino $list, meno $percent)';
+  }
+
+  @override
+  String get linePriceList => 'Prezzo di listino';
+
+  @override
+  String get linePriceManual => 'Prezzo inserito a mano';
+
+  @override
+  String linePriceMoved(String line, String saved, String now) {
+    return 'riga $line: $saved → $now';
+  }
+
+  @override
+  String get linePriceNegotiated => 'Prezzo negoziato';
+
+  @override
+  String get linePriceNegotiatedDiscount => 'Sconto negoziato';
+
+  @override
+  String get linePriceNone => 'Nessun prezzo configurato';
+
+  @override
+  String get linePriceNothingToTake =>
+      'Nessun prezzo è configurato per questo articolo in questa unità e valuta.';
+
+  @override
+  String get linePricePromo => 'Prezzo promozionale';
+
+  @override
+  String get linePriceReset => 'Usa il prezzo configurato';
+
+  @override
+  String get linePriceUnread =>
+      'Impossibile leggere il prezzo configurato. Riprovare.';
+
+  @override
+  String linePriceWhyList(String list) {
+    return 'Prezzo di listino sostituito: $list';
+  }
+
+  @override
+  String linePriceWhySince(String date) {
+    return 'Concordato con il cliente dal $date';
+  }
+
+  @override
+  String linePriceWhyUsed(String price) {
+    return 'Prezzo applicato: $price';
+  }
+
+  @override
+  String linePricesChangedRefusal(String lines) {
+    return 'Alcuni prezzi configurati sono cambiati da quando la bozza è stata salvata ($lines). Aprire la bozza e salvarla per riprendere i nuovi prezzi, poi riprovare.';
+  }
+
+  @override
+  String linePricesTaken(String lines) {
+    return 'Bozza salvata con i prezzi configurati, che sono cambiati: $lines. Controllarli prima di continuare.';
+  }
+
+  @override
+  String get linePricesUnchecked =>
+      'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
 
   @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
@@ -44645,6 +44742,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Consente a chiunque abbia effettuato l’accesso di acquistare un abbonamento per una lezione aperta a tutti gli account. La persona conferma i propri dati per la fattura e diventa cliente dell’attività, mai membro. Disattivato: solo membri.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Come una persona partecipa a un corso o a un percorso il cui servizio non fissa un proprio modo: prenotando un posto oppure inviando una richiesta che lei accetta o rifiuta. Una sessione può fissare il proprio.';
 
@@ -45352,6 +45453,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Lezioni: attesa prima di tenere di nuovo una lezione';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Lezioni: vendere abbonamenti a chi non è membro';
 
   @override
   String get settingLabelSessionsJoinMode => 'Corsi: modo di partecipare';

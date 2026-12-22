@@ -297,6 +297,88 @@ jobs:
             'dart run build_runner build --delete-conflicting-outputs' \
             -- '*.g.dart' '*.freezed.dart'
 
+      # The package suites have a job of their own (`packages`). The root analysis reads the packages' sources and
+      # tests too: resolve them all first, or a package fails on its imports.
+      - name: Resolve every package
+        run: |
+          for d in packages/*/; do
+            [ -f "$d/pubspec.yaml" ] || continue
+            (cd "$d" && flutter pub get >/dev/null) || { echo "::error::pub get failed in $d"; exit 1; }
+          done
+
+      - name: Analyze (lib + test)
+        # Direct Dart analysis waits for analyzer plugins to finish.
+        run: dart analyze --fatal-infos
+
+      # #3415 -- the code-health summary is derived from this tree and the
+      # committed baseline and shown on every run; nothing of it is committed.
+      - name: Code health summary
+        run: dart run tool/code_health.dart --summary="$GITHUB_STEP_SUMMARY"
+
+      # #2600 — this shard's files come from tool/quality_shard.dart, the
+      # same walk of test/ the aggregate job proves the plan against; the
+      # list is never typed in this file. The exit code is captured as the
+      # verdict and written beside the stream; the envelope records it with
+      # hashes of what this run produced, and nothing in between may
+      # replace it.
+      # The selected file also runs in the VM shard; this separate, required
+      # browser execution proves the real deployment-base/startup behavior.
+      # 21 Dec 2026 -- the browser hung once for 21 minutes, until the job's own limit ended a run that was green
+      # everywhere else (three items waited for a new one). A run without an answer is tried once more; a failing test is not.
+      - name: Browser startup regression
+        id: browser_startup
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          mkdir -p shard
+          browser() {
+            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
+          }
+          code=0; browser || code=$?
+          if [ "$code" = 124 ] || [ "$code" = 137 ]; then
+            echo "::warning title=Browser startup::no answer within 3 minutes; tried once more"
+            pkill -f chrome || true
+            code=0; browser || code=$?
+          fi
+          [ "$code" = 0 ] || exit "$code"
+          dart run tool/quality_browser_evidence.dart shard/browser-startup.jsonl
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staticgate-attempt-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: shard/browser-startup.jsonl
+
+      - name: Gate
+        if: always()
+        run: |
+          bash scripts/job_gate.sh \
+            "Browser startup=${{ steps.browser_startup.outcome }}"
+
+  # 21 Dec 2026 -- the package suites run beside the static gates, not inside them: they need nothing of that job, and
+  # its 13 minutes were the longest of a run without database work. Same steps, same order, each still fails its job.
+  packages:
+    name: quality · packages
+    runs-on: ubuntu-latest
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - run: flutter pub get
+
       # #1558 — the push transport's own suite. It cannot live in the
       # app's test/ because the F-Droid job swaps this package for the
       # Google-free twin before running that suite (#716), so a root
@@ -377,45 +459,6 @@ jobs:
               && dart test --coverage=coverage) || exit 1
             echo "::endgroup::"
           done
-
-      - name: Analyze (lib + test)
-        # Direct Dart analysis waits for analyzer plugins to finish.
-        run: dart analyze --fatal-infos
-
-      # #3415 -- the code-health summary is derived from this tree and the
-      # committed baseline and shown on every run; nothing of it is committed.
-      - name: Code health summary
-        run: dart run tool/code_health.dart --summary="$GITHUB_STEP_SUMMARY"
-
-      # #2600 — this shard's files come from tool/quality_shard.dart, the
-      # same walk of test/ the aggregate job proves the plan against; the
-      # list is never typed in this file. The exit code is captured as the
-      # verdict and written beside the stream; the envelope records it with
-      # hashes of what this run produced, and nothing in between may
-      # replace it.
-      # The selected file also runs in the VM shard; this separate, required
-      # browser execution proves the real deployment-base/startup behavior.
-      - name: Browser startup regression
-        id: browser_startup
-        continue-on-error: true
-        run: |
-          mkdir -p shard
-          flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
-          dart run tool/quality_browser_evidence.dart shard/browser-startup.jsonl
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: staticgate-attempt-${{ github.run_attempt }}
-          retention-days: 14
-          if-no-files-found: warn
-          path: shard/browser-startup.jsonl
-
-      - name: Gate
-        if: always()
-        run: |
-          bash scripts/job_gate.sh \
-            "Browser startup=${{ steps.browser_startup.outcome }}"
 
   # #2600 — the quality suite runs as six shards (#3166) on six runners, and
   # the required context below is the AGGREGATE of them. This is the fast
@@ -1148,7 +1191,7 @@ jobs:
     name: analyze · l10n gate · test · coverage
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [tested, scope, gate, gate2, static, money, reservations, money2, workspace, rest, core]
+    needs: [tested, scope, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -1447,6 +1490,7 @@ jobs:
             "Fast gate and its tests=${{ needs.gate.result }}" \
             "UX tests=${{ needs.gate2.result }}" \
             "Static gates=${{ needs.static.result }}" \
+            "Packages=${{ needs.packages.result }}" \
             "Money a-m tests=${{ needs.money.result }}" \
             "Reservation tests=${{ needs.reservations.result }}" \
             "Money n-z, me and auth tests=${{ needs.money2.result }}" \
@@ -2070,6 +2114,109 @@ jobs:
           # unit migrations.
           STOCK_AT=0747 bash scripts/populated_upgrade_check.sh
 
+      - name: Rows
+        if: always()
+        run: |
+          mkdir -p report
+          if [ "$DB_REQUIRED" != "true" ]; then
+            # The classifier stood this job down: every row says so, with
+            # its reason, and the report cross-checks the classification.
+            reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-lifecycle" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-lifecycle.psv
+            cat report/database-lifecycle.psv
+            exit 0
+          fi
+          {
+            printf 'Instance lifecycle|%s|empty install, interrupted resume, upgrade from N, foreign table blocks, marker per migration, doctor probe isolation\n' \
+              "${{ steps.lifecycle.outcome }}"
+            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
+              "${{ steps.archive.outcome }}"
+          } > report/database-lifecycle.psv
+          cat report/database-lifecycle.psv
+
+      - name: What the database looked like when it failed
+        if: failure() || steps.migrations.outcome == 'failure' || steps.lifecycle.outcome == 'failure'
+        run: supabase logs db || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
+          path: report/
+
+      # The job fails when any step did not SUCCEED -- skipped included, so a
+      # replay that failed here is red although the rows that wait on it are
+      # conditional. Stood down, the only success that counts is the verdict
+      # read back from the artifact.
+      - name: Gate
+        if: always()
+        run: |
+          if [ "$DB_REQUIRED" != "true" ]; then
+            exec bash scripts/job_gate.sh \
+              "The verdict artifact=${{ steps.verdict_file.outcome }}" \
+              "Stand down only with the verdict on record=${{ steps.standdown.outcome }}"
+          fi
+          bash scripts/job_gate.sh \
+            "Migration safety=${{ steps.migrations.outcome }}" \
+            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}" \
+            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}"
+
+  # 21 Dec 2026 -- the physical topology on a replayed stack of its own, beside the lifecycle drills: it reads nothing
+  # they leave, and together they were the longest job of every run (15 to 17 minutes).
+  database_topology:
+    name: quality · database topology
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: read
+    needs: [tested, classify]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    env:
+      # The same verdict as `quality · database`, read the same way: only an
+      # explicit `not_applicable` stands the job down.
+      DB_VERDICT: ${{ needs.classify.outputs.database }}
+      DB_REQUIRED: ${{ needs.classify.outputs.database != 'not_applicable' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The verdict
+        run: |
+          echo "classify: ${{ needs.classify.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
+          if [ "$DB_VERDICT" != "required" ] && [ "$DB_VERDICT" != "not_applicable" ]; then
+            echo "::warning::the classifier delivered no verdict — running everything; the report job fails on the classify result"
+          fi
+      - name: The verdict artifact
+        id: verdict_file
+        if: env.DB_REQUIRED != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: quality-classification-attempt-${{ github.run_attempt }}
+          path: report
+      - name: Stand down only with the verdict on record
+        id: standdown
+        if: env.DB_REQUIRED != 'true'
+        run: grep -E '^database\|not_applicable\|' report/classification.txt
+      # #3473 -- the toolchains come from the cache first, and every binary is
+      # checked against a pinned SHA-256 (the composites say how).
+      - uses: ./.github/actions/supabase-cli
+        if: env.DB_REQUIRED == 'true'
+      - uses: ./.github/actions/deno
+        if: env.DB_REQUIRED == 'true'
+
+      - name: Migration safety
+        id: migrations
+        if: env.DB_REQUIRED == 'true'
+        continue-on-error: true
+        uses: ./.github/actions/local-stack
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
       # #2561 C2 — the physical topology, in this job and not beside it:
       # the job's replayed stack is W-A; P and W-B are two more stacks of
       # their own (own Postgres, Auth and Storage containers, project id,
@@ -2113,6 +2260,7 @@ jobs:
             && [ "${{ steps.topology_p.outcome }}" = success ] \
             && [ "${{ steps.topology_wb.outcome }}" = success ] \
             || { echo "::error::the topology stacks did not all start"; exit 1; }
+          flutter pub get
           bash scripts/topology_stacks.sh seed
           flutter test --no-pub test/topology/three_stacks_test.dart test/topology/invoice_preview_http_test.dart test/topology/invoice_receipt_http_test.dart test/topology/booking_http_test.dart --reporter expanded | tee report-topology.log
           grep -q 'All tests passed!' report-topology.log
@@ -2142,28 +2290,24 @@ jobs:
             # The classifier stood this job down: every row says so, with
             # its reason, and the report cross-checks the classification.
             reason=$(sed -n 's/^database|not_applicable|\([^|]*\)|.*/\1/p' report/classification.txt 2>/dev/null | head -1)
-            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-lifecycle" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-lifecycle.psv
-            cat report/database-lifecycle.psv
+            awk -F'|' '!/^[[:space:]]*(#|$)/ && $2 == "database-topology" {print $1"|not_applicable|"r}' r="${reason:-classifier stood the database job down}" .github/quality-manifest.psv > report/database-topology.psv
+            cat report/database-topology.psv
             exit 0
           fi
           {
-            printf 'Instance lifecycle|%s|empty install, interrupted resume, upgrade from N, foreign table blocks, marker per migration, doctor probe isolation\n' \
-              "${{ steps.lifecycle.outcome }}"
             printf 'Physical topology|%s|three separate stacks (P, W-A, W-B; own Postgres, Auth, Storage, keys and ports): the production P profile read and write and the W reservation read over signed requests with database readback, a wrong target refused, a stranger denied beside the member admitted, zero operational rows at P; SEP-06: P seeded personal_home-only through the operator function refuses a workspace creation with no row written while W-A accepts the same request and stamps its birth record, a role change over the rows of W-A is refused, the descriptor of each stack advertises its roles; the real preview_invoice answer (4500, -1500, 0, a stranger refused) decoded by the app adapter over signed HTTP; SEP-R3, R4 and R11 as physical faults on the gateways (block refuses, stall hangs, restore): with every W blocked P refreshes, reads and writes its profile while W answers stale-marked or unavailable, never an empty success, and nobody is signed out; with W-A stalled W-B answers and the late W-A answer stays its own; a personal account switch or a changed installation identity during a stalled read moves the personal epoch or the target, and the late answer populates nothing of the new context; SEP-01 to SEP-05 named per case: zero operational rows at P, workspace conversations included, around a personal sign-in, a profile edit and a W read; switching W-A to W-B keeps the P client, subject, epoch and session; with W-A blocked W-B reads live and P answers; a restored process serves its persisted window only to the account that read it; #2472 C2: my_personal_message_directory_v1 at P lists the co-members of W-A and not at W-B, hides a blocked person both ways, and with W-B offline answers partial with its people unavailable while W-A and the groups stay; #4159: the production booking adapter and recovery over signed HTTP as an ordinary member: a booking read back, the same request id replayed to one reservation, a booking committed with its answer lost unknown then recovered once, a taken seat and a non-member refused as typed refusals, a hidden seat answered as an unknown one beside its audience admitted, the request outcome kept to its creator, W-B and P holding nothing of W-A\n' \
               "${{ steps.topology.outcome }}"
-            printf 'Archive preservation|%s|a populated 0226 instance upgraded to the tip: signed fields, hashes and postings byte-equal, legacy stays unverifiable, a destructive control is caught; and again staged at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight: both read as seeded after 0690..tip, a destructive control over them is caught\n' \
-              "${{ steps.archive.outcome }}"
-          } > report/database-lifecycle.psv
-          cat report/database-lifecycle.psv
+          } > report/database-topology.psv
+          cat report/database-topology.psv
 
       - name: What the database looked like when it failed
-        if: failure() || steps.migrations.outcome == 'failure' || steps.lifecycle.outcome == 'failure'
+        if: failure() || steps.migrations.outcome == 'failure' || steps.topology.outcome == 'failure'
         run: supabase logs db || true
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
+          name: quality-database-topology-attempt-${{ github.run_attempt }}
           path: report/
 
       # The job fails when any step did not SUCCEED -- skipped included, so a
@@ -2180,8 +2324,6 @@ jobs:
           fi
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
-            "Install, resume and upgrade a real schema=${{ steps.lifecycle.outcome }}" \
-            "A populated instance upgrades and keeps its archives=${{ steps.archive.outcome }}" \
             "Topology stacks, prepared=${{ steps.topology_prepare.outcome }}" \
             "Topology stack P=${{ steps.topology_p.outcome }}" \
             "Topology stack W-B=${{ steps.topology_wb.outcome }}" \
@@ -2191,18 +2333,18 @@ jobs:
   # row is green or independently stood down by the classifier's own
   # artifact, AND every job it waits on actually succeeded: a classifier
   # that died, a cancelled code job, a database job that never reported —
-  # each is red here, whatever the table says. The three database jobs count
+  # each is red here, whatever the table says. The four database jobs count
   # alike: each is needed, each has its rows input, each must be `success`.
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, classify, gate, gate2, static, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle]
+    needs: [tested, scope, classify, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_topology]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
-      # #2639 — this attempt's five row inputs by exact name, into the
+      # #2639 — this attempt's six row inputs by exact name, into the
       # flat layout quality_report.sh reads. Never a wildcard: another
       # attempt's rows must not sit beside the current ones. A missing
       # input is a red gate line below, and the report still renders.
@@ -2241,6 +2383,13 @@ jobs:
         with:
           name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
           path: report
+      - name: Download the database topology rows
+        id: dl_database_topology
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: quality-database-topology-attempt-${{ github.run_attempt }}
+          path: report
 
       # #3663 -- a re-run of only the failed jobs does not run the jobs that
       # passed again: their rows exist only under the earlier attempt's number.
@@ -2258,6 +2407,7 @@ jobs:
           [ "${{ steps.dl_database.outcome }}" = "success" ] || missing+=("dl_database:quality-database")
           [ "${{ steps.dl_database_races.outcome }}" = "success" ] || missing+=("dl_database_races:quality-database-races")
           [ "${{ steps.dl_database_lifecycle.outcome }}" = "success" ] || missing+=("dl_database_lifecycle:quality-database-lifecycle")
+          [ "${{ steps.dl_database_topology.outcome }}" = "success" ] || missing+=("dl_database_topology:quality-database-topology")
           bash scripts/fallback_attempt_rows.sh report "${missing[@]}"
 
       - name: DESKILO QUALITY REPORT
@@ -2278,6 +2428,7 @@ jobs:
             "quality · test · gates=${{ needs.gate.result }}" \
             "quality · test · UX=${{ needs.gate2.result }}" \
             "quality · static gates=${{ needs.static.result }}" \
+            "quality · packages=${{ needs.packages.result }}" \
             "quality · test · money a-m=${{ needs.money.result }}" \
             "quality · test · reservations=${{ needs.reservations.result }}" \
             "quality · test · money n-z, me and auth=${{ needs.money2.result }}" \
@@ -2288,8 +2439,10 @@ jobs:
             "quality · database=${{ needs.database.result }}" \
             "quality · database races=${{ needs.database_races.result }}" \
             "quality · database lifecycle=${{ needs.database_lifecycle.result }}" \
+            "quality · database topology=${{ needs.database_topology.result }}" \
             "Classification input=${{ steps.dl_classification.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_classification == 'recovered' && 'success' || steps.dl_classification.outcome) }}" \
             "Code rows input=${{ steps.dl_code.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_code == 'recovered' && 'success' || steps.dl_code.outcome) }}" \
             "Database rows input=${{ steps.dl_database.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database == 'recovered' && 'success' || steps.dl_database.outcome) }}" \
             "Database race rows input=${{ steps.dl_database_races.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_races == 'recovered' && 'success' || steps.dl_database_races.outcome) }}" \
-            "Database lifecycle rows input=${{ steps.dl_database_lifecycle.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_lifecycle == 'recovered' && 'success' || steps.dl_database_lifecycle.outcome) }}"
+            "Database lifecycle rows input=${{ steps.dl_database_lifecycle.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_lifecycle == 'recovered' && 'success' || steps.dl_database_lifecycle.outcome) }}" \
+            "Database topology rows input=${{ steps.dl_database_topology.outcome == 'success' && 'success' || (steps.earlier.outputs.dl_database_topology == 'recovered' && 'success' || steps.dl_database_topology.outcome) }}"

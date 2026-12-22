@@ -24,4 +24,7 @@ abstract final class AppDurations {
 
   /// #4849 -- a notice with a follow-up, read by a screen reader: long enough to reach its action.
   static const Duration assistedNotice = Duration(seconds: 10);
+
+  /// How long the explanation of a fact, opened by a tap, stays: long enough to read a sentence or two.
+  static const Duration explanation = Duration(seconds: 10);
 }

@@ -202,7 +202,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
 
   /// The server's refusals of 0828 by code: DKQ02 stale, DKQ03 state, DKQ06 and
   /// DKI01 an incomplete quote (the detail names the facts), DKQ10 switched off,
-  /// DKN01 and DKQ07 not allowed.
+  /// DKQ13 a configured price that moved since the save, with both prices, DKN01 and DKQ07 not allowed.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
       return await body();
@@ -216,6 +216,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
         DkCode.dkq08 => QuoteRefusalKind.needsReview,
         DkCode.dkq06 || DkCode.dki01 => QuoteRefusalKind.incomplete,
         DkCode.dkq10 => QuoteRefusalKind.featureOff,
+        DkCode.dkq13 => QuoteRefusalKind.pricesChanged,
         DkCode.dkn01 || DkCode.dkq07 || PgCode.invalidAuthorization => QuoteRefusalKind.notAllowed,
         _ => null,
       };

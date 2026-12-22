@@ -5,6 +5,7 @@
 import '../../demo_names.dart';
 import '../demo_stock_registry.dart';
 import 'demo_till_domain.dart';
+import 'demo_till_finalize.dart';
 import 'demo_till_rules.dart';
 import 'demo_till_setup.dart';
 import 'demo_till_store.dart';
@@ -47,10 +48,8 @@ class DemoTillSeed {
     );
     final sale =
         DemoTillReceipt(id: id, kind: 'sale', lines: lines, totals: totals)
-          ..state = 'finalized'
-          ..number = _s.number()
-          ..tillId = tillId
-          ..finalizedAt = at;
+          ..tillId = tillId;
+    _s.finalize(_t, sale, at: at);
     final tender = 'demo-tender-${++_s.tenderSeq}';
     sale.tenders.add(
       card
@@ -117,11 +116,9 @@ class DemoTillSeed {
               line(sold, 2, demoTillBeansName, '1', 'kg', beans),
             ],
             totals: totals(2 * milk + beans),
-          )
-          ..state = 'finalized'
-          ..number = _s.number()
-          // #4873: before the Demo's 10:00, so a sale made now is the newest
-          ..finalizedAt = demoTillStamp(_t.clock, 8);
+          );
+    // before the Demo's 10:00, so a sale made now is the newest
+    _s.finalize(_t, cash, at: demoTillStamp(_t.clock, 8));
     cash.tenders.add(
       CounterBookTender(
         id: 'demo-tender-${++_s.tenderSeq}',
@@ -207,10 +204,8 @@ class DemoTillSeed {
                 pieces: demoTillGiftBasketTags.take(2).toList(),
               ),
             ],
-          )
-          ..state = 'finalized'
-          ..number = _s.number()
-          ..finalizedAt = demoTillStamp(_t.clock, 9);
+          );
+    _s.finalize(_t, sale, at: demoTillStamp(_t.clock, 9));
     final tender = ++_s.tenderSeq;
     sale.tenders.add(
       CounterBookTender(
@@ -231,10 +226,8 @@ class DemoTillSeed {
             reason: 'Gift basket brought back',
             totals: totals(each),
             lines: [line('$back-line-1', '1', each, corrects: '$sold-line-1')],
-          )
-          ..state = 'finalized'
-          ..number = _s.number()
-          ..finalizedAt = demoTillStamp(_t.clock, 9, 30);
+          );
+    _s.finalize(_t, correction, at: demoTillStamp(_t.clock, 9, 30), corrects: sale);
     correction.returned['$back-line-1'] = counterQuantityUnits('1');
     _s.book[back] = correction;
     _s.piecesBack.add(demoTillGiftBasketTags.first);

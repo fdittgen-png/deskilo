@@ -9,6 +9,7 @@ import '../demo_promotions.dart' show demoTillPrice;
 import '../demo_stock_registry.dart';
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
+import 'demo_till_finalize.dart';
 import 'demo_till_goods.dart';
 import 'demo_till_passes.dart';
 import 'demo_till_rules.dart';
@@ -246,42 +247,16 @@ class DemoTillSale {
       }
     }
     _s.lines.remove(receiptId);
-    final row = demoTillRowFor(_t.country)!;
-    final t = draft.totals;
     final lines = _s.frozenLines.remove(receiptId);
     final rates = demoTillRatesOf(lines ?? const []); // #4819 the tax by rate, as the lines carry it
-    _s.frozen[receiptId] = {
-      'version': 1,
-      'number': sold.number,
-      'currency': _t.currency,
-      'price_basis': 'gross',
-      'lines': lines,
-      'totals': {
-        'net_minor': '${t.netMinor}',
-        'tax_minor': '${t.taxMinor}',
-        'gross_minor': '${t.grossMinor}',
-        'currency': _t.currency,
-      },
-      'tax_breakdown': demoTillBreakdown(rates),
-      'source': {'kind': 'counter', 'ref': ''},
-      'financial_subject_id': _s.book[receiptId]?.subjectId,
-      'operation': {
-        'country': _t.country,
-        'operation': 'issue_receipt',
-        'regime': 'none',
-        'specification': row.specification,
-        'specification_version': row.version,
-        'effective_from': row.from,
-        'adapter': 'counter_receipt_v1',
-        'confirmed': false,
-      },
-      'corrects': null,
-      'tse': _signedAtTse(sold.number, at, t.grossMinor),
-    };
-    rec
-      ..state = 'finalized'
-      ..number = sold.number
-      ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
+    rec.number = sold.number;
+    _s.finalize(
+      _t,
+      rec,
+      at: demoTillStamp(_t.clock, 10, _s.sales), // the newest sale of the Demo's day
+      lines: lines,
+      signedAt: at,
+    );
     _s.drafts.remove(receiptId);
     final till = _s.tillOf.remove(receiptId);
     if (till != null) {
@@ -335,18 +310,6 @@ class DemoTillSale {
     );
     return d.receiptId;
   }
-
-  /// What the till's TSE signed for a sale (#4369): null when the till has none, its outage when it is out of reach.
-  Map<String, Object?>? _signedAtTse(
-    String number,
-    DateTime? at,
-    int grossMinor,
-  ) => _t.tse?.sign(
-    number: number,
-    at: at ?? demoTillStamp(_t.clock, 10, _s.sales),
-    grossMinor: grossMinor,
-    currency: _t.currency,
-  );
 
   Future<int> copy(
     String workspaceId, {

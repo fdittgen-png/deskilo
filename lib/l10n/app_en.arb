@@ -12573,6 +12573,20 @@
   "@classBuyAction": {
     "description": "On a priced class in the class directory: opens the purchase of a pass that pays for it."
   },
+  "classBuyBuyerMissing": "The invoice still needs: {fields}.",
+  "@classBuyBuyerMissing": {
+    "description": "Under that form, and as a refusal: what the invoice still needs before the place is held.",
+    "placeholders": {
+      "fields": {
+        "type": "String",
+        "example": "City, Country"
+      }
+    }
+  },
+  "classBuyBuyerName": "name or company",
+  "@classBuyBuyerName": {
+    "description": "One of the things the invoice may still need, in a list of field names."
+  },
   "classBuyCancelPolicy": "{hours, plural, one{Free cancellation until {hours} hour before the class} other{Free cancellation until {hours} hours before the class}}",
   "@classBuyCancelPolicy": {
     "description": "The cancellation policy of the class, in hours before it starts.",
@@ -12589,6 +12603,14 @@
   "classBuyCovered": "A pass you hold already pays for this class.",
   "@classBuyCovered": {
     "description": "In the purchase dialog: nothing needs buying, the class is booked with what the person holds."
+  },
+  "classBuyDetailsIntro": "The business invoices you with these details. You become its customer, not a member.",
+  "@classBuyDetailsIntro": {
+    "description": "Above that form: whose invoice it is and what the person becomes."
+  },
+  "classBuyDetailsTitle": "Your details for the invoice",
+  "@classBuyDetailsTitle": {
+    "description": "Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names."
   },
   "classBuyHeldUntil": "{minutes, plural, =0{Your hold has ended} one{Place held until {time} ({minutes} minute left)} other{Place held until {time} ({minutes} minutes left)}}",
   "@classBuyHeldUntil": {
@@ -12638,6 +12660,10 @@
   "classBuyNoPass": "No pass that pays for this class is on sale here.",
   "@classBuyNoPass": {
     "description": "In the purchase dialog: the business sells no pass that pays for the class."
+  },
+  "classBuyNotInvoiceable": "This business cannot invoice you with these details. Check your address and tax number, or ask the business.",
+  "@classBuyNotInvoiceable": {
+    "description": "A purchase refused: the business cannot issue an invoice to this person with these details."
   },
   "classBuyPass": "Pass",
   "@classBuyPass": {
@@ -35473,6 +35499,145 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (list price {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "line {line}: {saved}, no longer configured",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (list price {list}, less {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceList": "List price",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Price entered by hand",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceMoved": "line {line}: {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceNegotiated": "Negotiated price",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Negotiated discount",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePriceNone": "No configured price",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceNothingToTake": "No price is configured for this item in this unit and currency.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePricePromo": "Promotion price",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceReset": "Use the configured price",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "The configured price could not be read. Try again.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceWhyList": "List price it replaced: {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Agreed with the customer since {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyUsed": "Price used: {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Configured prices changed since the draft was saved ({lines}). Open the draft and save it to take the new prices, then try again.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Draft saved with the configured prices, which changed: {lines}. Check them before you go on.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -57752,6 +57917,10 @@
   "@settingHintSessionsClassReholdCooldownMinutes": {
     "description": "The hint of the wait before the same class is held again."
   },
+  "settingHintSessionsGuestPurchases": "Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.",
+  "@settingHintSessionsGuestPurchases": {
+    "description": "The hint of that setting."
+  },
   "settingHintSessionsJoinMode": "How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.",
   "@settingHintSessionsJoinMode": {
     "description": "hint of the setting sessions.join_mode"
@@ -58492,6 +58661,10 @@
   "settingLabelSessionsClassReholdCooldownMinutes": "Classes: wait before holding a class again",
   "@settingLabelSessionsClassReholdCooldownMinutes": {
     "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
+  },
+  "settingLabelSessionsGuestPurchases": "Classes: sell passes to people who are not members",
+  "@settingLabelSessionsGuestPurchases": {
+    "description": "The setting: whether people who are no members may buy a pass for a class."
   },
   "settingLabelSessionsJoinMode": "Classes: way to join",
   "@settingLabelSessionsJoinMode": {

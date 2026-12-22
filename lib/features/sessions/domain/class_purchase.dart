@@ -7,7 +7,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../profile/domain/personal_info.dart';
 import 'session_booking.dart';
+import 'session_booking_refusal.dart' show ClassBuyerField;
 
 const _context = 'class_buy';
 
@@ -96,6 +98,8 @@ final class ClassBuyOffer {
     this.products = const [],
     this.pending,
     this.late = const [],
+    this.guest = false,
+    this.buyer = PersonalInfo.empty,
   });
 
   final String seller;
@@ -107,6 +111,24 @@ final class ClassBuyOffer {
   final List<ClassPassOption> products;
   final ClassPurchase? pending;
   final List<ClassPurchase> late;
+
+  /// Whether the person is no member of the business: they confirm [buyer] before they buy.
+  final bool guest;
+
+  /// Who the invoice would name, as the server knows a [guest]: their last confirmed details, else their own profile.
+  final PersonalInfo buyer;
+}
+
+/// What the invoice of a class pass still needs from [buyer], in the order the form asks it; empty when it can be
+/// issued. The server refuses the same (buyer_incomplete), so no place is held for a sale that cannot be invoiced.
+List<ClassBuyerField> classBuyerMissing(PersonalInfo buyer) {
+  final info = buyer.normalized();
+  return [
+    if (info.fullName.isEmpty) ClassBuyerField.name,
+    if (info.street.isEmpty) ClassBuyerField.street,
+    if (info.city.isEmpty) ClassBuyerField.city,
+    if (info.countryCode.isEmpty) ClassBuyerField.country,
+  ];
 }
 
 /// What a purchase answered: the class booked directly ([purchase] null, [booking] its state), or a place held with
@@ -131,6 +153,8 @@ ClassBuyOffer classBuyOfferFromJson(Object? raw) {
     products: r.objects('products', _pass),
     pending: pending == null ? null : _purchase(pending),
     late: r.objects('late', _purchase),
+    guest: r.boolOr('guest', fallback: false),
+    buyer: PersonalInfo.fromDb(r.objectOrEmpty('buyer')),
   );
 }
 

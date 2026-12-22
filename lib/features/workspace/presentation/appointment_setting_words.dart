@@ -23,6 +23,7 @@ String appointmentSettingLabel(
   'sessions.kept_deposit_treatment' => l10n.settingLabelSessionsKeptDepositTreatment,
   'sessions.class_max_unpaid_purchases' => l10n.settingLabelSessionsClassMaxUnpaidPurchases,
   'sessions.class_rehold_cooldown_minutes' => l10n.settingLabelSessionsClassReholdCooldownMinutes,
+  'sessions.guest_purchases' => l10n.settingLabelSessionsGuestPurchases,
   _ => sessionRequestSettingLabel(l10n, key, rest),
 };
 
@@ -41,5 +42,6 @@ String? appointmentSettingHint(
   'sessions.kept_deposit_treatment' => l10n.settingHintSessionsKeptDepositTreatment,
   'sessions.class_max_unpaid_purchases' => l10n.settingHintSessionsClassMaxUnpaidPurchases,
   'sessions.class_rehold_cooldown_minutes' => l10n.settingHintSessionsClassReholdCooldownMinutes,
+  'sessions.guest_purchases' => l10n.settingHintSessionsGuestPurchases,
   _ => sessionRequestSettingHint(l10n, key, rest),
 };

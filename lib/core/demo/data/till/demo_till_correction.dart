@@ -6,6 +6,7 @@
 import '../../../codes/dk_code.dart';
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
+import 'demo_till_finalize.dart';
 import 'demo_till_passes.dart';
 import 'demo_till_rules.dart' show demoTillTax;
 import 'demo_till_setup.dart';
@@ -109,69 +110,20 @@ class DemoTillCorrection {
             ),
             correctsId: orig.id,
             reason: reason,
-          )
-          ..state = 'finalized'
-          ..number = _s.number()
-          ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
+          );
+    _s.finalize(
+      _t,
+      rec,
+      at: demoTillStamp(_t.clock, 10, _s.sales),
+      corrects: orig,
+    );
     _s.book[rec.id] = rec;
     // #4867 -- the correction is in the day of the till the sale was made on
     if (_s.soldOn[orig.id] case final till?) {
       _s.soldOn[rec.id] = till;
       _t.drawer?.recordCorrection(till, gross, number: rec.number);
     }
-    final sold = _s.frozen[orig.id];
-    if (_t.tse != null && sold != null) {
-      _s.frozen[rec.id] = _correctionFrozen(sold, orig, rec); // #4611
-    }
     return _s.replayed[requestId] = rec.number;
-  }
-
-  /// #4611 -- a German till's correction is frozen with what its TSE signed, the amounts it credits negative, as the
-  /// server's correction is: the sale's document with the correction's lines, totals and the original it cites.
-  Map<String, Object?> _correctionFrozen(
-    Map<String, Object?> sold,
-    DemoTillReceipt orig,
-    DemoTillReceipt rec,
-  ) {
-    final t = rec.totals;
-    final amounts = {
-      'net_minor': '${t.netMinor}',
-      'tax_minor': '${t.taxMinor}',
-      'gross_minor': '${t.grossMinor}',
-    };
-    final lines = [
-      for (final l in rec.lines)
-        demoTillFrozenLine(
-          TillLine(
-            itemId: '',
-            name: l.label,
-            quantity: l.quantity,
-            unit: l.unit,
-          ),
-          l.grossMinor,
-          demoTillTax(l.grossMinor, _s.lineRates[l.id] ?? _t.vatPercent),
-          vatPercent: _s.lineRates[l.id] ?? _t.vatPercent,
-          currency: _t.currency,
-        ),
-    ];
-    return {
-      ...sold,
-      'number': rec.number,
-      'lines': lines,
-      'totals': {...amounts, 'currency': _t.currency},
-      'tax_breakdown': demoTillBreakdown(demoTillRatesOf(lines)), // #4819 by the rates the lines were sold at
-      'corrects': {
-        'receipt_id': orig.id,
-        'number': orig.number,
-        'reason': rec.reason,
-      },
-      'tse': _t.tse!.sign(
-        number: rec.number,
-        at: demoTillStamp(_t.clock, 10, _s.sales),
-        grossMinor: -t.grossMinor,
-        currency: _t.currency,
-      ),
-    };
   }
 
   Future<void> refund(

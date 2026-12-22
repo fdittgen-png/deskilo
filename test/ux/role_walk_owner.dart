@@ -44,9 +44,8 @@ final ownerWalks = [
     taps: const ['records-row-service-locker|services-tile-service-locker'],
     facts: (app) async {
       final s = app.fixture.money.services.firstWhere((s) => s.id == 'service-locker');
-      return [s.name, 'line:${typed(s.priceCents)}'];
+      return [s.name, 'line:${typed(s.priceCents)}', 'line:${app.workspace.currencyCode}'];
     },
-    missing: 'the price names no currency, while the package form on the billing page does',
     last: 'services-save',
     leave: 'back',
     type: const {'services-price': '1'},

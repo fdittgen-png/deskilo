@@ -83,7 +83,8 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       _busy = false;
       _said = switch (outcome) {
         CommandDone() => null,
-        CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)) => quoteRefusalText(l10n, refusal),
+        CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)) =>
+          quoteRefusalText(l10n, refusal, format: appFormatOf(context)),
         _ => l10n.quoteUnreached,
       };
     });

@@ -14570,6 +14570,18 @@ abstract class AppLocalizations {
   /// **'Buy for this class'**
   String get classBuyAction;
 
+  /// Under that form, and as a refusal: what the invoice still needs before the place is held.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice still needs: {fields}.'**
+  String classBuyBuyerMissing(String fields);
+
+  /// One of the things the invoice may still need, in a list of field names.
+  ///
+  /// In en, this message translates to:
+  /// **'name or company'**
+  String get classBuyBuyerName;
+
   /// The cancellation policy of the class, in hours before it starts.
   ///
   /// In en, this message translates to:
@@ -14587,6 +14599,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A pass you hold already pays for this class.'**
   String get classBuyCovered;
+
+  /// Above that form: whose invoice it is and what the person becomes.
+  ///
+  /// In en, this message translates to:
+  /// **'The business invoices you with these details. You become its customer, not a member.'**
+  String get classBuyDetailsIntro;
+
+  /// Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details for the invoice'**
+  String get classBuyDetailsTitle;
 
   /// Until when a bought place is held and how many minutes are left; 0 once the hold has ended.
   ///
@@ -14629,6 +14653,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pass that pays for this class is on sale here.'**
   String get classBuyNoPass;
+
+  /// A purchase refused: the business cannot issue an invoice to this person with these details.
+  ///
+  /// In en, this message translates to:
+  /// **'This business cannot invoice you with these details. Check your address and tax number, or ask the business.'**
+  String get classBuyNotInvoiceable;
 
   /// Label over the choice of the pass to buy.
   ///
@@ -41809,6 +41839,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the quotation line it came from, which cannot change'**
   String get lineOriginKept;
+
+  /// #5077 quotations and orders: where a line price comes from, with the list price it differs from
+  ///
+  /// In en, this message translates to:
+  /// **'{source} (list price {list})'**
+  String linePriceBesideList(String source, String list);
+
+  /// #5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved
+  ///
+  /// In en, this message translates to:
+  /// **'line {line}: {saved}, no longer configured'**
+  String linePriceGone(String line, String saved);
+
+  /// #5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it
+  ///
+  /// In en, this message translates to:
+  /// **'{source} (list price {list}, less {percent})'**
+  String linePriceLessPercent(String source, String list, String percent);
+
+  /// #5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'List price'**
+  String get linePriceList;
+
+  /// #5077 quotations and orders: a line price typed by hand, which is never replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Price entered by hand'**
+  String get linePriceManual;
+
+  /// #5077 quotations and orders: one line whose configured price moved, by its position, with both prices
+  ///
+  /// In en, this message translates to:
+  /// **'line {line}: {saved} → {now}'**
+  String linePriceMoved(String line, String saved, String now);
+
+  /// #5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated price'**
+  String get linePriceNegotiated;
+
+  /// #5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated discount'**
+  String get linePriceNegotiatedDiscount;
+
+  /// #5077 quotations and orders: nothing is configured for the item of the line
+  ///
+  /// In en, this message translates to:
+  /// **'No configured price'**
+  String get linePriceNone;
+
+  /// #5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line
+  ///
+  /// In en, this message translates to:
+  /// **'No price is configured for this item in this unit and currency.'**
+  String get linePriceNothingToTake;
+
+  /// #5077 quotations and orders: where a line price comes from: the promotion of the item
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion price'**
+  String get linePricePromo;
+
+  /// #5077 quotations and orders: the button of a line whose price was typed that takes the configured price again
+  ///
+  /// In en, this message translates to:
+  /// **'Use the configured price'**
+  String get linePriceReset;
+
+  /// #5077 quotations and orders: the configured price of a line could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The configured price could not be read. Try again.'**
+  String get linePriceUnread;
+
+  /// #5077 quotations and orders: the list price that the price of the line replaced, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'List price it replaced: {list}'**
+  String linePriceWhyList(String list);
+
+  /// #5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed with the customer since {date}'**
+  String linePriceWhySince(String date);
+
+  /// #5077 quotations and orders: the price of the line, in the explanation of where it comes from
+  ///
+  /// In en, this message translates to:
+  /// **'Price used: {price}'**
+  String linePriceWhyUsed(String price);
+
+  /// #5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Configured prices changed since the draft was saved ({lines}). Open the draft and save it to take the new prices, then try again.'**
+  String linePricesChangedRefusal(String lines);
+
+  /// #5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved with the configured prices, which changed: {lines}. Check them before you go on.'**
+  String linePricesTaken(String lines);
+
+  /// #5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
+  String get linePricesUnchecked;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
@@ -69266,6 +69410,12 @@ abstract class AppLocalizations {
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
 
+  /// The hint of that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.'**
+  String get settingHintSessionsGuestPurchases;
+
   /// hint of the setting sessions.join_mode
   ///
   /// In en, this message translates to:
@@ -70369,6 +70519,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// The setting: whether people who are no members may buy a pass for a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: sell passes to people who are not members'**
+  String get settingLabelSessionsGuestPurchases;
 
   /// label of the setting sessions.join_mode
   ///

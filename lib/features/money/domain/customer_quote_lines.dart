@@ -32,11 +32,20 @@ InvoiceLine requireFrozenLine(InvoiceLine line, int index) {
   );
 }
 
-/// A line of a sent revision as the server froze it: its words are `label`,
-/// and its quantity, unit and price are the exact facts of its `commercial`
-/// member (see [requireFrozenLine]); a text line reads as its label alone.
+/// The lines of a quote's or an order's revision [r]: read from their [frozen] snapshots, or, with none (null), the
+/// working draft's as entered. What the snapshots do not hold (the number of each line and where its price comes from)
+/// the server gives beside the lines, by each line's identity.
+List<StandaloneLine> revisionLinesOf(JsonReader r, List<InvoiceLine>? frozen) {
+  final numbers = _lineNumbersOf(r);
+  final prices = linePricesOf(r);
+  final lines = frozen == null
+      ? r.objects('lines', StandaloneLine.fromJson)
+      : [for (final l in frozen) frozenQuoteLine(l, numbers: numbers)];
+  return [for (final l in lines) l.withPrice(prices[l.lineId])];
+}
+
 /// #4996 -- each line's number by its identity, as the reader answers it beside the frozen lines (`line_numbers`).
-Map<String, String> lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers')) {
+Map<String, String> _lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers')) {
   final Map<String, Object?> m => {
     for (final e in m.entries)
       if (e.value is String) e.key: e.value! as String,
@@ -44,7 +53,11 @@ Map<String, String> lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers')
   _ => const {},
 };
 
+/// A line of a sent revision as the server froze it: its words are `label`,
+/// and its quantity, unit and price are the exact facts of its `commercial`
+/// member (see [requireFrozenLine]); a text line reads as its label alone.
 /// [numbers] gives the line its number by its identity (#4996); a line not named there carries none.
+@visibleForTesting
 StandaloneLine frozenQuoteLine(InvoiceLine line, {Map<String, String> numbers = const {}}) {
   final facts = line.commercial;
   if (facts is! CommercialLineV1) {

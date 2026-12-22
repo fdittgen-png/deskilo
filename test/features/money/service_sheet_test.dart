@@ -68,7 +68,17 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+/// The currency written beside the amount in the field of key [k].
+String? _currencyOf(WidgetTester tester, String k) =>
+    tester.widget<TextField>(find.descendant(of: _key(k), matching: find.byType(TextField))).decoration!.suffixText;
+
 void main() {
+  testWidgets('the price names the currency of the business', (tester) async {
+    await _pump(tester);
+    await _openNew(tester);
+    expect(_currencyOf(tester, 'services-price'), 'EUR');
+  });
+
   testWidgets('each problem is said under its field, and nothing is stored', (
     tester,
   ) async {
