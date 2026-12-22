@@ -2539,6 +2539,18 @@ abstract class AppLocalizations {
   /// **'Amount for invoice {number}'**
   String assignPaymentAmountLabel(String number);
 
+  /// The day the account credit being allocated was made.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit of {day}'**
+  String assignPaymentCreditOn(String day);
+
+  /// Below the day of a credit: the day of the payment it came from.
+  ///
+  /// In en, this message translates to:
+  /// **'From the payment received on {day}'**
+  String assignPaymentCreditReceipt(String day);
+
   /// #3671: assign a payment to invoices (assignPaymentFull)
   ///
   /// In en, this message translates to:
@@ -2599,6 +2611,12 @@ abstract class AppLocalizations {
   /// **'Received {amount}'**
   String assignPaymentReceived(String amount);
 
+  /// The day the payment being allocated was received.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on {day}'**
+  String assignPaymentReceivedOn(String day);
+
   /// #3671: assign a payment to invoices (assignPaymentRowCaption)
   ///
   /// In en, this message translates to:
@@ -2640,6 +2658,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay invoice {number}'**
   String assignPaymentTickLabel(String number);
+
+  /// Title of the sheet that allocates a payment already recorded, or a credit, to invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate existing payment'**
+  String get assignPaymentTitle;
 
   /// #3671: assign a payment to invoices (assignPaymentUsedHead)
   ///
@@ -4806,6 +4830,24 @@ abstract class AppLocalizations {
   /// **'Bank accounts'**
   String get bankAccountsTitle;
 
+  /// Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.'**
+  String bankAllocationsElsewhere(String amount);
+
+  /// First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received on {day}'**
+  String bankAllocationsReceived(String amount, String day);
+
+  /// Title of the dialog that lists the invoices money in paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money went'**
+  String get bankAllocationsTitle;
+
   /// #2380 Why suggested: same amount, same payer, recent.
   ///
   /// In en, this message translates to:
@@ -5213,6 +5255,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
+
+  /// Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit'**
+  String bankLineAllocated(int count, String allocated, String credit);
+
+  /// Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'{allocation}: awaiting approval'**
+  String bankLineAllocatedPending(String allocation);
 
   /// #5201 Movement status: the bill recorded from this debit is approved and is paid from it.
   ///

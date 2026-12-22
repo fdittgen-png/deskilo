@@ -73,6 +73,28 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
   }
 
   @override
+  Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async {
+    final seen = <String>{};
+    var id = creditLedgerId;
+    // Up to the payment no match made: each step reads the one part that made this credit. A repeated id ends it.
+    while (seen.add(id)) {
+      final made = await _client
+          .from('invoice_match_payments')
+          .select('payment_ledger_id')
+          .eq('workspace_id', workspaceId)
+          .eq('credit_ledger_id', id)
+          .limit(1);
+      if (made.isEmpty) break;
+      id = made.first['payment_ledger_id'] as String;
+    }
+    if (id == creditLedgerId) return null;
+    final row = await _client.from('ledger_entries').select('occurred_on, created_at').eq('id', id).maybeSingle();
+    if (row == null) return null;
+    final entry = JsonReader(row, context: 'ledger_entries');
+    return (occurredOn: entry.dateTimeOrNull('occurred_on'), createdAt: entry.dateTime('created_at'));
+  }
+
+  @override
   Future<List<String>> invoiceIssueReadiness({
     required String workspaceId,
     required String memberId,

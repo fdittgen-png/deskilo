@@ -2095,6 +2095,24 @@
       }
     }
   },
+  "assignPaymentCreditOn": "Credit of {day}",
+  "@assignPaymentCreditOn": {
+    "description": "The day the account credit being allocated was made.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentCreditReceipt": "From the payment received on {day}",
+  "@assignPaymentCreditReceipt": {
+    "description": "Below the day of a credit: the day of the payment it came from.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "assignPaymentFull": "{count, plural, one{1 invoice paid in full} other{{count} invoices paid in full}}",
   "@assignPaymentFull": {
     "description": "#3671: assign a payment to invoices (assignPaymentFull)",
@@ -2146,6 +2164,15 @@
     "description": "#3671: assign a payment to invoices (assignPaymentReceived)",
     "placeholders": {
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentReceivedOn": "Received on {day}",
+  "@assignPaymentReceivedOn": {
+    "description": "The day the payment being allocated was received.",
+    "placeholders": {
+      "day": {
         "type": "String"
       }
     }
@@ -2205,6 +2232,10 @@
         "type": "String"
       }
     }
+  },
+  "assignPaymentTitle": "Allocate existing payment",
+  "@assignPaymentTitle": {
+    "description": "Title of the sheet that allocates a payment already recorded, or a credit, to invoices."
   },
   "assignPaymentUsedHead": "Received {received} · already assigned {assigned} · left {left}",
   "@assignPaymentUsedHead": {
@@ -4010,6 +4041,31 @@
   "@bankAccountsTitle": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
   },
+  "bankAllocationsElsewhere": "{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.",
+  "@bankAllocationsElsewhere": {
+    "description": "Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsReceived": "{amount} received on {day}",
+  "@bankAllocationsReceived": {
+    "description": "First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsTitle": "Where the money went",
+  "@bankAllocationsTitle": {
+    "description": "Title of the dialog that lists the invoices money in paid."
+  },
   "bankBasisAmount": "same amount and payer",
   "@bankBasisAmount": {
     "description": "#2380 Why suggested: same amount, same payer, recent."
@@ -4372,6 +4428,30 @@
     "description": "#5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.",
     "placeholders": {
       "imported": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
+  "@bankLineAllocated": {
+    "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocatedPending": "{allocation}: awaiting approval",
+  "@bankLineAllocatedPending": {
+    "description": "Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.",
+    "placeholders": {
+      "allocation": {
         "type": "String"
       }
     }

@@ -11,6 +11,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_allocation.dart';
 import 'bank_expected.dart';
 import 'bank_line_pair.dart';
 import 'bank_line_parts.dart';
@@ -18,10 +19,12 @@ import 'bank_line_targets.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
+export 'bank_allocation.dart';
 export 'bank_expected.dart';
 export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
+export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';
 
 /// The private original could not be found or accessed. Storage intentionally
@@ -158,6 +161,8 @@ class StoredBankLine implements StoredBankLineFacts {
     this.pairCandidates = const [],
     this.returnCandidates = const [],
     this.expectedCandidates = const [],
+    this.allocations = const [],
+    this.creditLeftCents,
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -227,6 +232,8 @@ class StoredBankLine implements StoredBankLineFacts {
       pairCandidates: [for (final c in r.list('pair_candidates')) BankPairLine.fromJson(c)],
       returnCandidates: [for (final c in r.list('return_candidates')) BankPairLine.fromJson(c)],
       expectedCandidates: [for (final c in r.list('expected_candidates')) ?ExpectedOccurrence.fromJson(c)],
+      allocations: [for (final a in r.list('allocations')) BankAllocation.fromJson(a)],
+      creditLeftCents: r.intOrNull('credit_left_cents'),
     );
   }
 
@@ -317,7 +324,23 @@ class StoredBankLine implements StoredBankLineFacts {
   /// it); empty from a server before 1227.
   final List<ExpectedOccurrence> expectedCandidates;
 
+  /// The invoices money in paid, in the order it paid them; empty from a server before 1279.
+  final List<BankAllocation> allocations;
+
+  /// What of money in is still credit; null for money out and from a server before 1279.
+  final int? creditLeftCents;
+
   bool get isMoneyIn => amountCents > 0;
+
+  /// What the invoices took of money in, together.
+  int get allocatedCents => allocations.fold(0, (sum, a) => sum + a.amountCents);
+
+  /// How many invoices money in paid: one paid twice, by the payment and by its credit, counts once.
+  int get allocatedInvoices => {for (final a in allocations) a.invoiceId}.length;
+
+  /// What of money in is neither on an invoice listed nor credit any more: deducted on a later monthly invoice, or
+  /// moved to another customer.
+  int get spentElsewhereCents => creditLeftCents == null ? 0 : amountCents - allocatedCents - creditLeftCents!;
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
   /// open and nothing once reconciled, unless the server says otherwise.
@@ -356,6 +379,7 @@ class StoredBankLine implements StoredBankLineFacts {
     List<BankPairLine>? pairCandidates,
     List<BankPairLine>? returnCandidates,
     List<ExpectedOccurrence>? expectedCandidates,
+    ({List<BankAllocation> parts, int? creditLeft})? allocated,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -391,106 +415,14 @@ class StoredBankLine implements StoredBankLineFacts {
     pairCandidates: pairCandidates ?? this.pairCandidates,
     returnCandidates: returnCandidates ?? this.returnCandidates,
     expectedCandidates: expectedCandidates ?? this.expectedCandidates,
+    allocations: allocated == null ? allocations : allocated.parts,
+    creditLeftCents: allocated == null ? creditLeftCents : allocated.creditLeft,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in
   /// /invoices "To do".
   bool get isCustomerPayment =>
       status == BankLineStatus.recorded && invoiceId == null && paymentMemberId != null;
-}
-
-/// One imported file.
-@immutable
-class StoredBankStatement {
-  const StoredBankStatement({
-    required this.id,
-    required this.format,
-    required this.account,
-    required this.currency,
-    required this.from,
-    required this.to,
-    required this.lineCount,
-    required this.openCount,
-    this.statementRef = '',
-    this.fileName = '',
-    this.sourceSha256 = '',
-    this.openingCents,
-    this.closingCents,
-  });
-
-  /// A row of `bank_statements_v1`; null when its file format is one this
-  /// build does not know (#3913).
-  static StoredBankStatement? fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'bank');
-    final format = r.string('format');
-    final known = BankFileFormat.values.where((f) => f.name == format);
-    if (known.isEmpty) return null;
-    return StoredBankStatement(
-      id: r.string('id'),
-      format: known.first,
-      account: r.string('account'),
-      currency: r.string('currency'),
-      from: _day(r, 'period_from'),
-      to: _day(r, 'period_to'),
-      lineCount: r.integer('lines'),
-      openCount: r.integer('open'),
-      statementRef: r.stringOr('statement_ref'),
-      fileName: r.stringOr('file_name'),
-      sourceSha256: r.stringOr('source_sha256'),
-      openingCents: r.intOrNull('opening_cents'),
-      closingCents: r.intOrNull('closing_cents'),
-    );
-  }
-
-  final String id;
-  final BankFileFormat format;
-  final String account;
-  final String currency;
-  final DateTime from;
-  final DateTime to;
-  final int lineCount;
-
-  /// Movements still waiting for a person.
-  final int openCount;
-  final String statementRef;
-  final String fileName;
-
-  /// #2380 — the digest of the file it was read from, which names the
-  /// original kept beside it; empty from a server before 0621.
-  final String sourceSha256;
-  final int? openingCents;
-  final int? closingCents;
-}
-
-/// What an import did: the statement, whether the very same file had been
-/// imported before (then nothing was added), and the movements created,
-/// already known by their bank id, and kept for a review.
-@immutable
-class BankImportResult {
-  const BankImportResult({
-    required this.statementId,
-    required this.repeated,
-    required this.created,
-    required this.known,
-    required this.review,
-  });
-
-  factory BankImportResult.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'bank');
-    return BankImportResult(
-      statementId: r.string('statement_id'),
-      repeated: r.boolOr('repeated', fallback: false),
-      created: r.integer('created'),
-      known: r.integer('known'),
-      review: r.integer('review'),
-    );
-  }
-
-  final String statementId;
-  final bool repeated;
-  final int created;
-  final int known;
-  final int review;
 }
 
 /// A calendar day of the wire (`YYYY-MM-DD`) at UTC midnight.
