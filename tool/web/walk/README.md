@@ -16,9 +16,11 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
   A journey is told (`live`): what another person does then shows after a reload. To see it arrive by itself, start the
   stack with `enabled = true` under `[realtime]`, and leave that change out of the commit.
-- A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, and the words each page showed
-  at that moment, without what stood in its fields) and per person a picture, the
+- A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, the words each page showed
+  at that moment, without what stood in its fields, and the buttons and fields it held out of view) and per person a picture, the
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
+- `--go-on` takes the next steps after one that failed and reports each (`failure-2.txt`, ...). It is for journeys that no
+  longer fit the app: one run then shows more than the first difference. The verdict stays that of the first failure.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.
 
 ## Add a journey

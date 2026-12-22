@@ -125,8 +125,19 @@ export function fieldsOf(all, label) {
 
 /** The words of [all] from the top down, one line for each node and once each, never what stands in a field. */
 export function wordsOf(all) {
-  const lines = all
-    .filter((n) => n.shown && n.whole && !n.typed)
+  return linesOf(all.filter((n) => n.shown));
+}
+
+/** The controls and fields of [all] that are there but not in view, in the same lines. */
+export function unseenOf(all) {
+  const seen = new Set(wordsOf(all));
+  return linesOf(all.filter((n) => !n.shown && (CONTROLS.has(n.role) || n.role === 'field'))).filter((line) => !seen.has(line));
+}
+
+/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used. */
+function linesOf(nodes) {
+  const lines = nodes
+    .filter((n) => n.whole && !n.typed)
     .sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x - b.x)
     .map((n) => (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : ''));
   return [...new Set(lines)];
@@ -165,8 +176,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     return boxes[Math.min(nth, boxes.length - 1)];
   }
 
-  // every node that can hold words, in the order of the page
-  const NODES = 'flt-semantics, flt-semantics input, flt-semantics textarea';
+  // Every node that can hold words, in the order of the page. A heading and a link are elements of their own kind, so
+  // what all nodes share is how their id begins.
+  const NODE = '[id^="flt-semantic-node-"]';
+  const NODES = [NODE, NODE + ' input', NODE + ' textarea'].join();
 
   /** Clicks in the middle of what [locate] finds. */
   async function click(label, nth = 0) {
@@ -210,13 +223,13 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    * outside the window, outside the list it scrolls in or under something else.
    */
   function nodes() {
-    return current().evaluate((every) => {
+    return current().evaluate(([every, node]) => {
       const scrolls = (e) => /scroll|auto/.test(e.style.overflowX + e.style.overflowY);
       const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const shown = (e, x, y) => {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
         // another part of the page may lie over it: the notice that something was saved covers the foot for a while
-        const top = document.elementFromPoint(x, y)?.closest('flt-semantics');
+        const top = document.elementFromPoint(x, y)?.closest(node);
         if (top && !top.contains(e) && !e.contains(top) && (top.ariaLabel || top.textContent).trim()) return false;
         for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
           if (scrolls(p) && !inside(p.getBoundingClientRect(), x, y)) return false;
@@ -239,8 +252,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
         return {
           text: name || (e.value || e.textContent || '').trim(),
           typed: !name && Boolean(e.value),
-          whole: Boolean(name) || !e.querySelector('flt-semantics'),
-          role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : ''),
+          whole: Boolean(name) || !e.querySelector(node),
+          role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : e.matches('a') ? 'link' : ''),
           taps: e.hasAttribute('flt-tappable'),
           // the app makes one button of a whole page, named after the way back; nobody means it by words on the page
           wide: r.width * r.height > innerWidth * innerHeight / 2,
@@ -252,7 +265,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
           x: r.x, y: r.y, width: r.width, height: r.height,
         };
       }).filter((n) => n.text && n.width > 0 && n.height > 0);
-    }, NODES);
+    }, [NODES, NODE]);
   }
 
   /** Asks [look] until it answers something, for [timeout] ms; then fails with [otherwise]. */
@@ -401,6 +414,12 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
+  /** What the page offers and does not show: under something else, or further down a list. For the same report. */
+  const unseen = async () => unseenOf(await nodes());
+
+  /** What stands in the field that has the cursor; the page does not say it of any other field. */
+  const held = () => current().locator('input:focus, textarea:focus').inputValue({ timeout: 5000 });
+
   /** Presses the key named [key], such as "Tab". */
   const press = async (key) => { await current().keyboard.press(key); await sleep(500); };
 
@@ -413,5 +432,5 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, press, reload };
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload };
 }

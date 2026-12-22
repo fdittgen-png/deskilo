@@ -15,10 +15,14 @@ export class StepFailure extends Error {
 }
 
 export class Person {
-  /** [app] is the driver of this person's page (tool/web/app_driver.mjs). */
-  constructor({ who, email, password, app }) {
-    Object.assign(this, { who, email, password, app });
+  /**
+   * [app] is the driver of this person's page (tool/web/app_driver.mjs). With [goOn] a failed step does not end the
+   * journey: goOn(failure, again) decides how it goes on and may take the step once more.
+   */
+  constructor({ who, email, password, app, goOn }) {
+    Object.assign(this, { who, email, password, app, goOn });
     this.step_ = null;
+    this.taken = 0; // how many steps so far
     this.errors = [];
     this.traces = []; // each error whole, for the report of a failed journey
     this.calls = [];
@@ -67,7 +71,18 @@ export class Person {
    * Takes one step, named in the words of the person ("signs in"). [announce] lists refusals the step is about, such
    * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step.
    */
-  async step(words, act, { announce = [] } = {}) {
+  async step(words, act, options) {
+    this.taken++;
+    try {
+      return await this.take(words, act, options);
+    } catch (failure) {
+      if (!this.goOn) throw failure;
+      return this.goOn(failure, () => this.take(words, act, options));
+    }
+  }
+
+  /** Takes the step once; what goes wrong in it is a StepFailure. */
+  async take(words, act, { announce = [] } = {}) {
     this.step_ = words;
     const met = { errors: this.errors.length, calls: this.calls.length };
     try {

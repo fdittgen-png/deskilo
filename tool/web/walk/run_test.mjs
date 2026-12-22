@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, wordsOf } from '../app_driver.mjs';
+import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
 import { assertLocal, failureReport, faultsOf, fixedWords, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
 
@@ -108,6 +108,15 @@ await test('an error of the page fails the step it came in, and only that one', 
   await owner.step('goes on', async () => {});
 });
 
+await test('with goOn a failed step does not end the journey and can be taken once more', async () => {
+  const owner = someone({});
+  const met = [];
+  owner.goOn = (failure, again) => { met.push(failure.step); return again(); };
+  let tries = 0;
+  assert.equal(await owner.step('books', async () => { if (tries++ === 0) throw new Error('no'); return 'booked'; }), 'booked');
+  assert.deepEqual([met, owner.taken], [['books'], 1]);
+});
+
 await test('the amount before a label is the last one before it', () => {
   assert.equal(centsBefore('€177.60 already settled, €3,559.20 still owed', 'already settled'), 17760);
   assert.equal(centsBefore('already settled, €3,559.20', 'already settled'), null);
@@ -146,6 +155,14 @@ await test('a failed journey reports the words on each page, not what stands in 
   assert.equal(failureReport('supply', 'no control "Send"', [{ who: 'seller', words }, { who: 'buyer', words: [] }]),
     'supply: no control "Send"\n\nThe page of seller says:\n  Total 120.00\n  button: Save (switched off)\n'
     + '\nThe page of buyer says:\n  (nothing)\n');
+});
+
+await test('the report also names the buttons and fields that are not in view', () => {
+  const page = [node('Save', 0), node('Save', 950, { shown: false }), node('Send', 990, { shown: false, off: true }),
+    node('Note', 960, { role: 'field', shown: false }), node('Total 5', 970, { role: '', shown: false })];
+  assert.deepEqual(unseenOf(page), ['field: Note', 'button: Send (switched off)']);
+  assert.equal(failureReport('supply', 'no', [{ who: 'seller', words: ['button: Save'], unseen: ['field: Note'] }]),
+    'supply: no\n\nThe page of seller says:\n  button: Save\nand holds, not in view:\n  field: Note\n');
 });
 
 await test('a journey marked with an open issue is red when it passes, or fails at another step', () => {

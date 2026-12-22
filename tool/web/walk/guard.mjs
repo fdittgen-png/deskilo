@@ -52,10 +52,14 @@ export function verdictOf({ expectedToFail, failsAt }, failure) {
   return { red: false, word: 'open', note: mark + ': ' + failure.text };
 }
 
-/** The report of a failed journey: the reason, then for each person the words their page showed at that moment. */
+/**
+ * The report of a failed journey: the reason, then for each person the words their page showed at that moment and the
+ * [unseen] buttons and fields it held besides, covered or further down.
+ */
 export function failureReport(journey, reason, pages) {
-  const said = pages.map(({ who, words }) =>
-    '\nThe page of ' + who + ' says:\n' + (words.length ? words.map((line) => '  ' + line).join('\n') : '  (nothing)') + '\n');
+  const list = (lines) => lines.map((line) => '  ' + line + '\n').join('');
+  const said = pages.map(({ who, words, unseen = [] }) =>
+    '\nThe page of ' + who + ' says:\n' + (list(words) || '  (nothing)\n') + (unseen.length ? 'and holds, not in view:\n' + list(unseen) : ''));
   return journey + ': ' + reason + '\n' + said.join('');
 }
 
