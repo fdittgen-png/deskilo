@@ -148,7 +148,8 @@ On the shared development machine one command runs all of it, bundled, and names
 once (`tool/factory/lane`; what each does: the wiki page CI and automation):
 
 - an item with a migration, or one with more than 500 picked test files: `check.sh`, about
-  six minutes. Its merge run repeats everything, so it needs no lint preview. When the machine's
+  six minutes, the whole pgTAP suite included. Its merge run repeats everything, so it needs no
+  preview, neither lint nor database (`db.py` answers while you write). When the machine's
   long test slot is taken, it sends the tests to CI instead of waiting and names the run;
 - every other item: `preview.sh`, one run in CI.
 

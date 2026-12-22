@@ -36,7 +36,7 @@ before=$(snapshot)
 log=$(mktemp)
 while read -r gen; do
   [[ -n "$gen" ]] || continue
-  # shellcheck disable=SC2086 # the command comes from the project's own list
+  # shellcheck disable=SC2086 -- the command comes from the project's own list
   $gen >"$log" 2>&1 </dev/null || { echo "regen: '$gen' failed:" >&2; tail -8 "$log" >&2; rm -f "$log"; exit 2; }
 done <<<"$gens"
 after=$(snapshot)

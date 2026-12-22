@@ -11,9 +11,9 @@ under "Testing rules".
 **Essentials**
 1. The number is claimed only at READY: one `git push --atomic` of `refs/mig/N`, `refs/migby/N/<branch>` and
    `refs/ready/<branch>`, N the lowest free number (§1).
-2. No SQL on the hosted dev project, ever. Run `~/.claude/lane-tools/sql_check.sh`, then prove the item with a lane
-   db-preview using `-f files=true` (§3).
-3. Copy `contract.txt`, `policies.txt` and `report/functions/` byte-exact from that run's artifact (§4).
+2. No SQL on the hosted dev project, ever. While writing, run `python3 ~/.claude/lane-tools/db.py 961 341` (your pgTAP
+   numbers): a database of this machine answers in seconds (§3).
+3. It writes `contract.txt`, `policies.txt` and the function snapshots into the worktree: commit them, never edit them (§4).
 4. `dart run tool/build_instance.dart`; check `bundle.json` names every migration. `after_merge.sh` applies merged
    migrations; an agent never applies one.
 
@@ -66,26 +66,26 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - LAST statement: `select public.set_deskilo_schema_version(NNNN);` (lint
   `migration_version_marker_test`).
 
-## 3. Prove — in CI, never on dev
-1. Desk-check the file, then `~/.claude/lane-tools/sql_check.sh`; a finding means no preview yet.
-2. Push the branch to the lane's db branch and dispatch
-   `gh workflow run db-preview.yml --ref <lane db branch> -f files=true`: the replay from empty, the policies, the
-   contract, the function snapshots and `supabase test db` in one job. One run queued per branch at a time.
-3. Red first: the new pgTAP file fails without the migration; with it, the run is green.
+## 3. Prove — on this machine's database, never on dev
+1. `python3 ~/.claude/lane-tools/db.py 961 341` in the worktree, committed or not: the replay, the policies, the contract,
+   the function snapshots and these pgTAP files, in 10 to 40 seconds. Without numbers: the whole suite.
+2. Red first: the new pgTAP file fails without the migration; with it, the run is green.
+3. Done and committed: `~/.claude/lane-tools/check.sh`, which runs the whole suite beside the other checks. `CHECK GREEN
+   <sha>` with `database green here` is the evidence for READY; no database preview is needed.
+4. Only CI has two sessions. A race script needs `gh workflow run db-preview.yml --ref <lane db branch> -f race=<script>`,
+   and so does an item for which the check says `NO DATABASE VERDICT` (`-f files=true`, files copied byte-exact).
 
 ## 4. Contract digest and generated files
 - `quality · database` fails on a stale `assets/instance/contract.txt`, `assets/instance/policies.txt` or a function
-  snapshot. Take them from the green `-f files=true` preview: `gh run download <run> -n database-preview`, then copy
-  `contract.txt`, `policies.txt` and `report/functions/` (over `supabase/schema/functions/`) byte-exact, in one commit.
+  snapshot (`supabase/schema/functions/`). `db.py` writes all three from the replay; commit them with the migration.
   The replay's text, never the hosted project's.
 - **Share line**: a whole restatement longer than 80 lines carries `-- restates NNNN: K of N lines change` directly
   above it; `dart run tool/migration_share.dart` prints it, counted as `migration_review_classes_test` counts it.
-- The preview is also the only place before READY where `pg_prove` reads
-  a pgTAP file: it counts the plan, and a top-level `select` that prints `ok` (a
+- `db.py` reads a pgTAP file as `pg_prove` does: it counts the plan, and a top-level `select` that prints `ok` (a
   setup call returning text) is read as a test. Run setup calls in a `do` block.
 - **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public
-  function a migration creates or restates; the database job fails without it. The preview's `report/functions/` has
-  them; a dropped function's file is removed.
+  function a migration creates or restates; the database job fails without it. `db.py` writes them and removes the
+  file of a dropped function.
 - `docs/database/dictionary.json` drift only WARNS on a train (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
 - After a rebase onto the int tip, run `dart run tool/build_instance.dart`
