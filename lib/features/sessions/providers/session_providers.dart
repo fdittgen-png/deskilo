@@ -7,15 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../application/session_engagement_commands.dart';
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
 import '../data/supabase_practitioner_engagements.dart';
 import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
+import '../data/supabase_session_engagements.dart';
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
+import '../domain/session_engagement_choice.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
@@ -26,6 +29,7 @@ export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractition
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
+export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
@@ -99,6 +103,24 @@ final practitionerEngagementsProvider = FutureProvider.autoDispose
   await ref.watch(sessionPractitionersProvider(key.workspaceId).future);
   return ref.watch(practitionerEngagementReaderProvider).engagements(key.workspaceId, key.practitionerId);
 });
+
+/// Where the sessions waiting for their engagement are read, and one is chosen. The Demo overrides it.
+final sessionEngagementPortProvider = Provider<SessionEngagementPort>(
+  (ref) => SupabaseSessionEngagements(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The sessions of a business waiting for their engagement, read again whenever the practitioners are (ending an
+/// engagement in a practitioner's sheet lists its sessions).
+final sessionEngagementsWaitingProvider =
+    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) async {
+  await ref.watch(sessionPractitionersProvider(workspaceId).future);
+  return ref.watch(sessionEngagementPortProvider).waiting(workspaceId);
+});
+
+/// What the list of waiting sessions does: chooses an engagement.
+final sessionEngagementCommandsProvider = Provider<SessionEngagementCommands>(
+  (ref) => SessionEngagementCommands(ref.watch(sessionEngagementPortProvider)),
+);
 
 /// What the editors of rooms and practitioners do.
 final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(

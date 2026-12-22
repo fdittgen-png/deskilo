@@ -38261,8 +38261,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un vínculo termina después de empezar';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'Una sesión completada conserva el vínculo bajo el que se impartió';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un empleado se vincula a un miembro; un autónomo o una persona cedida, a un proveedor';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'Este vínculo ha terminado o no es de este profesional';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -42314,6 +42322,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'También proveedor';
 
   @override
+  String get sessionEngagementChoice => 'Impartida como';
+
+  @override
+  String get sessionEngagementChosen => 'Vínculo guardado';
+
+  @override
   String get sessionEngagementEnd => 'Terminar';
 
   @override
@@ -42365,9 +42379,40 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se solapa con otro vínculo del mismo tipo';
 
   @override
+  String get sessionEngagementServices => 'Servicios de este vínculo';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'Ninguno elegido: todos los servicios que imparte el profesional.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'desde el $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose => 'Varios vínculos sirven';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Su vínculo ($kind) habrá terminado para entonces';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'Una sesión se imparte bajo el vínculo de su profesional vigente ese día que cubre su servicio. Elija uno aquí cuando varios sirvan, o cuando haya terminado.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'Ninguna sesión espera un vínculo.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'Ningún vínculo cubre este servicio ese día: cambie los vínculos del profesional';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sesiones a la espera de un vínculo';
 
   @override
   String get sessionEngagementsHint =>

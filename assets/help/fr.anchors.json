@@ -234,6 +234,7 @@
   "user.sessions.practitioners": "Intervenants",
   "user.sessions.practitioners.hours": "Horaires et exceptions",
   "user.sessions.practitioners.engagements": "Engagements",
+  "user.sessions.practitioners.waiting": "Séances en attente d’un engagement",
   "user.sessions.timetable": "Emploi du temps",
   "user.sessions.products": "Cartes et abonnements",
   "user.sessions.booking": "Cours",

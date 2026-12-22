@@ -1677,7 +1677,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // of another business's member.
   WorkspaceFeature.sessions: _action(
     _owner,
-    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session; Ana is an independent contractor linked to the mats supplier, and making her an employee of a member of Studio Brighton is refused',
+    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session; Ana is an independent contractor linked to the mats supplier, and making her an employee of a member of Studio Brighton is refused; her Monday class is given under that contract by itself, and naming an engagement of nobody for it is refused',
     (w) async {
       const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
       final engagements = InMemoryPractitionerEngagements(
@@ -1735,9 +1735,28 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         elsewhereRefused = e.details == 'member_not_employee';
       }
       final engaged = await engagements.engagements(demoFirstSpaceId, ana.id);
+      // her class takes the one engagement in force by itself; a choice must name one in force for it
+      final sessions = InMemorySessionEngagements(
+        engagements: engagements,
+        now: () => DateTime(2026, 12, 2),
+        sessions: {
+          demoFirstSpaceId: [
+            HeldSession(id: 'ana-yoga', practitionerId: ana.id, practitionerName: 'Ana', serviceId: 'demo-yoga',
+                serviceName: 'Yoga', startsAt: DateTime(2026, 12, 7, 9)),
+          ],
+        },
+      );
+      final givenUnder = await sessions.engagementOf(demoFirstSpaceId, 'ana-yoga');
+      var nobodysRefused = false;
+      try {
+        await sessions.choose(demoFirstSpaceId, 'ana-yoga', 'no-such-engagement', expectedRevision: 1);
+      } on PostgrestException catch (e) {
+        nobodysRefused = e.details == 'engagement_not_in_force';
+      }
       return yoga.toRow()['offered_as'] == 'class' && room.capacity == 12 && roomTaken && coffeeRefused &&
           kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1 && elsewhereRefused &&
-          engaged.single.kind == EngagementKind.contractor && engaged.single.supplierName == 'Bruno Kessler';
+          engaged.single.kind == EngagementKind.contractor && engaged.single.supplierName == 'Bruno Kessler' &&
+          givenUnder == engaged.single.id && nobodysRefused && (await sessions.waiting(demoFirstSpaceId)).isEmpty;
     },
   ),
   // #3633 — passes and memberships: the studio's products; a change raises the revision, a change over another's is refused,
