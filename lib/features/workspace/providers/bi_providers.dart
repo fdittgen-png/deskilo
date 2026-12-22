@@ -24,6 +24,7 @@ import '../domain/bi_query.dart';
 import '../domain/bi_report_snapshot.dart' show biPeriodMonths;
 import '../domain/bi_result.dart';
 import '../domain/bi_saved_view.dart';
+import '../domain/bi_windowed_figure.dart';
 import '../domain/kpi_contract.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
@@ -34,6 +35,7 @@ import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
 import 'bi_vendor_reader.dart';
 import 'bi_view_actions.dart';
+import 'bi_windowed_reader.dart';
 import 'kpi_providers.dart';
 import 'operation_context_providers.dart';
 
@@ -196,10 +198,10 @@ int biSeriesLength(BiGrain grain, SettingsSet? settings) {
 }
 
 /// The module's own figure for each of the [count] periods ending at
-/// [end], oldest first. Each is the same read the page makes for one
-/// period; a period the data does not know (before the history, or a read
-/// that failed) is a gap in the series, never a zero, and never fails the
-/// others.
+/// [end], oldest first, in one read however many periods there are. A period
+/// the data does not know (before the history, one the server could not
+/// answer or did not reach in time) is a gap in the series, never a zero, and
+/// never fails the others.
 @Riverpod(retry: biRetry)
 Future<BiSeries> biModuleSeries(
   Ref ref,
@@ -211,128 +213,92 @@ Future<BiSeries> biModuleSeries(
 ) async {
   final module = _readable(ref, moduleId);
   final now = ref.read(clockProvider).now();
-  final periods = [for (var i = count - 1; i >= 0; i--) end.shift(-i)];
-  if (moduleId == 'capacity.seat_utilisation') {
-    return _capacitySeries(ref, workspaceId, module, periods, now);
-  }
-  if (moduleId == 'finance.invoiced' || moduleId == 'finance.collected') {
-    return _financeSeries(ref, workspaceId, module, periods, now);
-  }
-  // All watched before the first await (provider_watch_before_await).
-  final reads = [
-    for (final p in periods)
-      ref
-          .watch(
-            biModuleResultProvider(
-              workspaceId,
-              moduleId,
-              BiQueryContext(grain: grain, period: BiPeriodRef.fixed(p)),
-            ).future,
-          )
-          .then<BiResult?>((r) => r, onError: (Object _) => null),
-  ];
-  final results = await Future.wait(reads);
-  BiSeriesPoint point(BiPeriod p, BiResult? r) {
-    if (r == null) return BiSeriesPoint(period: p);
-    final measure = r.total.current;
-    final value = measure.value(module.aggregation);
-    final over = !biInterval(p).to.isAfter(now);
-    final partial =
-        !over ||
-        measure.quality.contains(KpiQuality.partial) ||
-        measure.quality.contains(KpiQuality.stale);
-    return BiSeriesPoint(period: p, value: value, partial: partial);
-  }
-
-  return BiSeries([
-    for (final (i, p) in periods.indexed) point(p, results[i]),
-  ]);
-}
-
-/// The capacity evolution in one read: every period's total together, a
-/// period the server could not answer is a gap and never fails the others.
-Future<BiSeries> _capacitySeries(
-  Ref ref,
-  String workspaceId,
-  BiModule module,
-  List<BiPeriod> periods,
-  DateTime now,
-) async {
-  final entries = await ref.watch(biBatchReaderProvider).read(workspaceId, [
-    for (final (i, p) in periods.indexed)
-      BiBatchRequest.capacity(
-        key: '$i',
-        from: biInterval(p).from,
-        to: biInterval(p).to,
-      ),
-  ]);
-  BiSeriesPoint point(BiPeriod p, BiBatchEntry e) {
-    final k = e.seatCapacity;
-    if (k == null) return BiSeriesPoint(period: p);
-    final measure = _seatMeasure(k);
-    final over = !biInterval(p).to.isAfter(now);
-    final partial =
-        !over ||
-        measure.quality.contains(KpiQuality.partial) ||
-        measure.quality.contains(KpiQuality.stale);
-    return BiSeriesPoint(
-      period: p,
-      value: measure.value(module.aggregation),
-      partial: partial,
-    );
-  }
-
-  return BiSeries([
-    for (final (i, p) in periods.indexed) point(p, entries[i]),
-  ]);
-}
-
-/// The finance evolution in one read, the same way: a period the server
-/// could not answer is a gap, never a zero. A period in another currency than
-/// the newest one does not join the series (no amount, not a converted one).
-Future<BiSeries> _financeSeries(
-  Ref ref,
-  String workspaceId,
-  BiModule module,
-  List<BiPeriod> periods,
-  DateTime now,
-) async {
-  final entries = await ref.watch(biBatchReaderProvider).read(workspaceId, [
-    for (final (i, p) in periods.indexed)
-      BiBatchRequest.finance(
-        key: '$i',
-        metricId: module.id,
-        fromMonth: biMonths(p).from,
-        toMonth: biMonths(p).to,
-      ),
-  ]);
+  final figure = BiWindowedFigure.ofModule(moduleId);
+  final entries = await (figure == null
+      ? _readSeries(
+          ref,
+          workspaceId,
+          end,
+          count,
+          (key, p) => BiBatchRequest.capacity(key: key, from: biInterval(p).from, to: biInterval(p).to),
+        )
+      : ref
+            .watch(biWindowedSeriesProvider(workspaceId, figure, end, count).future)
+            // A read that failed as a whole is a gap in every period: the
+            // page keeps the figure it already shows, with its details.
+            .then(
+              (answered) => answered,
+              onError: (Object _) => [for (var i = 0; i < count; i++) BiBatchEntry.failed('$i')],
+            ));
+  // The newest answer's currency is the series': a month booked in another
+  // one is a gap, not a converted amount.
   final currency = entries
-      .map((e) => e.financeSummary?.currency ?? '')
+      .map((e) => _financeOf(e)?.currency ?? '')
       .lastWhere((c) => c.isNotEmpty, orElse: () => '');
-  BiSeriesPoint point(BiPeriod p, BiBatchEntry e) {
-    final k = e.financeSummary;
-    if (k == null) return BiSeriesPoint(period: p);
-    final measure = financeMeasure(
-      k,
-      module.id,
-      currencyCompatible: k.currency == currency,
-    );
-    final over = !biInterval(p).to.isAfter(now);
-    final partial =
-        !over ||
-        measure.quality.contains(KpiQuality.partial) ||
-        measure.quality.contains(KpiQuality.stale);
+  BiSeriesPoint point(int i, BiBatchEntry e) {
+    final p = end.shift(i - count + 1);
+    final measure = switch (e.seatCapacity) {
+      final seats? => _seatMeasure(seats),
+      null => windowedMeasure(_financeOf(e) ?? e.figure, moduleId, currency: currency),
+    };
+    if (measure == null) return BiSeriesPoint(period: p);
     return BiSeriesPoint(
       period: p,
       value: measure.value(module.aggregation),
-      partial: partial,
+      partial:
+          biInterval(p).to.isAfter(now) ||
+          measure.quality.contains(KpiQuality.partial) ||
+          measure.quality.contains(KpiQuality.stale),
     );
   }
 
-  return BiSeries([
-    for (final (i, p) in periods.indexed) point(p, entries[i]),
-  ]);
+  return BiSeries([for (final (i, e) in entries.indexed) point(i, e)]);
 }
+
+/// The whole answers of [figure]'s function for the [count] periods ending at
+/// [end], oldest first: one read, shared by every module drawn from them.
+@Riverpod(retry: biRetry)
+Future<List<BiBatchEntry>> biWindowedSeries(
+  Ref ref,
+  String workspaceId,
+  BiWindowedFigure figure,
+  BiPeriod end,
+  int count,
+) {
+  watchReaderRights(ref);
+  return _readSeries(
+    ref,
+    workspaceId,
+    end,
+    count,
+    (key, p) =>
+        BiBatchRequest.windowed(key: key, figure: figure, fromMonth: biMonths(p).from, toMonth: biMonths(p).to),
+  );
+}
+
+/// One batch asking [request] for each of the [count] periods ending at
+/// [end]. The newest is asked first, because the server answers in order until
+/// its time is spent: what it does not reach is the oldest. Each is keyed by
+/// its place in the series, and answered oldest first, as a series is drawn.
+Future<List<BiBatchEntry>> _readSeries(
+  Ref ref,
+  String workspaceId,
+  BiPeriod end,
+  int count,
+  BiBatchRequest Function(String key, BiPeriod period) request,
+) async {
+  final entries = await ref.watch(biBatchReaderProvider).read(workspaceId, [
+    for (var i = 0; i < count; i++) request('${count - 1 - i}', end.shift(-i)),
+  ]);
+  return entries.reversed.toList();
+}
+
+/// The finance summary [e] answers, asked alone or as the function's whole
+/// answer.
+FinanceSummaryKpi? _financeOf(BiBatchEntry e) => switch (e.figure) {
+  final FinanceSummaryKpi k => k,
+  _ => e.financeSummary,
+};
 
 /// The whole months of [p], `YYYY-MM` first and last (#1924).
 ({String from, String to}) biMonths(BiPeriod p) => biPeriodMonths(p);

@@ -83,6 +83,13 @@ class OrderSummaryCard extends StatelessWidget {
                 key: const ValueKey('order-payment-method'),
                 style: quiet,
               ),
+            // the discount on the whole order, which its lines' prices already carry
+            if (shown.header.discountRate case final percent?)
+              Text(
+                l10n.orderDiscountLine(appFormatOf(context).ratePercent(percent)),
+                key: const ValueKey('order-discount'),
+                style: quiet,
+              ),
             // the person to talk to at the customer, as the revision shown copied them
             if (shown.header.contact case final contact?)
               Text(

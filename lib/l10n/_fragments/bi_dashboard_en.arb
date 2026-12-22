@@ -210,6 +210,33 @@
       }
     }
   },
+  "biPaceVsPrevious": "At this pace {change} vs previous period",
+  "@biPaceVsPrevious": {
+    "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceVsYearAgo": "At this pace {change} vs last year",
+  "@biPaceVsYearAgo": {
+    "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biChangeAtPace": "{change} at this pace",
+  "@biChangeAtPace": {
+    "description": "An estimated change beside the period it is compared with, or in brackets inside a sentence: \"+12 % at this pace\". The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "biChangeVsYearAgo": "{change} vs last year",
   "@biChangeVsYearAgo": {
     "description": "#3767 A chip on a dashboard figure: the change against the same period last year, e.g. \"+12 % vs last year\". The change arrives already formatted.",

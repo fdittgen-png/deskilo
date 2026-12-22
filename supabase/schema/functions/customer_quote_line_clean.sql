@@ -60,7 +60,7 @@ begin
   end if;
   -- where the price comes from, as the client says it: document_lines_priced takes only the word manual from it
   if coalesce(p_line ->> 'price_source', '') not in
-       ('', 'negotiated_price', 'negotiated_discount', 'promo', 'list', 'manual', 'none') then
+       ('', 'negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none') then
     v_missing := v_missing || (v_pre || 'price_source');
   end if;
   if cardinality(v_missing) > 0 then

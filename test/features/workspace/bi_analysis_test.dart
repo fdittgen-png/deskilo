@@ -344,8 +344,18 @@ void main() {
     const april = BiPeriod(BiGrain.month, 2026, 4);
     final from = DateTime.utc(2026, 5);
     final to = DateTime.utc(2026, 6);
-    ({BiChange change, bool provisional})? compare(List<BiSeriesPoint> points, DateTime now) =>
-        biChangeVsPrevious(BiSeries(points), from: from, to: to, now: now, aggregation: KpiAggregation.sum);
+    ({BiChange change, bool provisional})? compare(
+      List<BiSeriesPoint> points,
+      DateTime now, {
+      KpiDateBasis dateBasis = KpiDateBasis.invoiceMonth,
+    }) => biChangeVsPrevious(
+      BiSeries(points),
+      from: from,
+      to: to,
+      now: now,
+      aggregation: KpiAggregation.sum,
+      dateBasis: dateBasis,
+    );
 
     test('a finished month is compared as it is', () {
       final c = compare(const [
@@ -364,6 +374,20 @@ void main() {
       ], DateTime.utc(2026, 5, 16, 12));
       expect(c?.provisional, isTrue);
       expect(c?.change.relative, closeTo(0.2, 0.01));
+    });
+
+    test('what falls due in the month is known from its first day: 500 against 500 is unchanged', () {
+      const months = [
+        BiSeriesPoint(period: april, value: 500),
+        BiSeriesPoint(period: may, value: 500, partial: true),
+      ];
+      final now = DateTime.utc(2026, 5, 16, 12);
+      final c = compare(months, now, dateBasis: KpiDateBasis.occurrenceDue)!;
+      expect(directionOf(c.change), BiDirection.flat);
+      expect(c.change.absolute, 0);
+      expect(c.provisional, isFalse);
+      expect(kpiDefinitionOf('purchases.unbilled_commitments')!.dateBasis, KpiDateBasis.occurrenceDue);
+      expect(compare(months, now)!.provisional, isTrue, reason: 'an amount that accumulates is still projected');
     });
 
     test('a month without a figure before it compares nothing: a gap is never a zero', () {

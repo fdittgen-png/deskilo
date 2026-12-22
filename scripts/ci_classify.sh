@@ -64,7 +64,7 @@ if [ ! -s "$OUT/classification.txt" ]; then
   echo "::error::the classifier exited 0 but wrote no $OUT/classification.txt"
   exit 1
 fi
-for discipline in database web; do
+for discipline in database topology web; do
   n=$(grep -cE "^$discipline\|(required|not_applicable)\|" "$OUT/classification.txt" || true)
   if [ "${n:-0}" -ne 1 ]; then
     echo "::error::classification.txt carries $n verdict lines for '$discipline', expected exactly one"

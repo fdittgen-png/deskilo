@@ -64,6 +64,7 @@ ProviderContainer _container(KpiBatchReader reader) => ProviderContainer(
   ],
 );
 
+/// What the evolution asked, oldest period first (it asks the newest first).
 Future<List<BiBatchRequest>> _askedBySeries(
   BiPeriod end,
   int count,
@@ -81,7 +82,7 @@ Future<List<BiBatchRequest>> _askedBySeries(
       count,
     ).future,
   );
-  return reader.calls.single;
+  return reader.calls.single.reversed.toList();
 }
 
 void main() {

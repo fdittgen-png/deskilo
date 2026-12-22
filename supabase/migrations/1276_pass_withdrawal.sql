@@ -738,4 +738,4 @@ grant execute on function public.session_withdrawal_settle_v1(uuid, uuid, text, 
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1268);
+select public.set_deskilo_schema_version(1276);

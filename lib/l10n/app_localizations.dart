@@ -6708,6 +6708,12 @@ abstract class AppLocalizations {
   /// **'Paid out (recorded)'**
   String get biCashOutflowsTitle;
 
+  /// An estimated change beside the period it is compared with, or in brackets inside a sentence: "+12 % at this pace". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} at this pace'**
+  String biChangeAtPace(String change);
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -8504,6 +8510,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the source'**
   String get biOpenSource;
+
+  /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs previous period'**
+  String biPaceVsPrevious(String change);
+
+  /// A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs last year'**
+  String biPaceVsYearAgo(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -41894,6 +41912,12 @@ abstract class AppLocalizations {
   /// **'Negotiated discount'**
   String get linePriceNegotiatedDiscount;
 
+  /// beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated price would be {price}'**
+  String linePriceNegotiatedWouldBe(String price);
+
   /// #5077 quotations and orders: nothing is configured for the item of the line
   ///
   /// In en, this message translates to:
@@ -41905,6 +41929,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No price is configured for this item in this unit and currency.'**
   String get linePriceNothingToTake;
+
+  /// where an order line's price comes from: the discount on the whole order taken off the list price
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get linePriceOrderDiscount;
 
   /// #5077 quotations and orders: where a line price comes from: the promotion of the item
   ///
@@ -49772,6 +49802,48 @@ abstract class AppLocalizations {
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
 
+  /// under the order discount field: the percentage typed is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'At most {percent} is allowed on an order.'**
+  String orderDiscountAboveMost(String percent);
+
+  /// what an order refused for its discount lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the discount on the order, a percentage from 0 to 100 with at most two decimals'**
+  String get orderDiscountFact;
+
+  /// the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get orderDiscountField;
+
+  /// under the order discount field: what the discount replaces and what it leaves alone
+  ///
+  /// In en, this message translates to:
+  /// **'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.'**
+  String get orderDiscountHelper;
+
+  /// on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount: {percent}'**
+  String orderDiscountLine(String percent);
+
+  /// under the order discount field: what was typed is no such percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100 with at most two decimals.'**
+  String get orderDiscountShape;
+
+  /// an order is not saved or confirmed because its discount is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'The discount on this order is too high: at most {percent} is allowed.'**
+  String orderDiscountTooHigh(String percent);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -50767,10 +50839,10 @@ abstract class AppLocalizations {
   /// **'The requests the space\'s validators have not decided yet and the people asking to join, today.'**
   String get overviewPendingActionsDefinition;
 
-  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person
+  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Nothing waits on a decision in the space.} one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
+  /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
   String overviewPendingInSpace(int count);
 
   /// #2583 C2 overview layout
@@ -69302,6 +69374,12 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// what the setting sales.max_order_discount_percent does
+  ///
+  /// In en, this message translates to:
+  /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
+  String get settingHintSalesMaxOrderDiscount;
+
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
@@ -70411,6 +70489,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
+
+  /// the name of the setting sales.max_order_discount_percent
+  ///
+  /// In en, this message translates to:
+  /// **'Largest discount on an order (%)'**
+  String get settingLabelSalesMaxOrderDiscount;
 
   /// Shown as a text in settings labels (workspace).
   ///

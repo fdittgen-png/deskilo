@@ -208,8 +208,8 @@ void main() {
       ).future,
     );
     expect(reader.calls, hasLength(1));
-    expect(reader.calls.single.first.fromMonth, '2025-03');
-    expect(reader.calls.single.last.toMonth, '2026-03');
+    expect(reader.calls.single.first.toMonth, '2026-03', reason: 'the newest is asked first');
+    expect(reader.calls.single.last.fromMonth, '2025-03');
     expect(series.points[2].value, isNotNull);
     expect(
       series.points[3].value,

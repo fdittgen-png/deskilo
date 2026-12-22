@@ -80,6 +80,9 @@ class DemoQuoteDrafting {
     currency: null,
     acceptedOf: (_) => null,
     inForce: const [],
+    // a quote has no discount of its own
+    discount: null,
+    discountWas: null,
   );
 
   QuoteSaved amend(String workspaceId, String quoteId) {

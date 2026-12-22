@@ -4524,6 +4524,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biCashOutflowsTitle => 'Payé (enregistré)';
 
   @override
+  String biChangeAtPace(String change) {
+    return '$change à ce rythme';
+  }
+
+  @override
   String biChangePoints(String value) {
     return '$value pts';
   }
@@ -5718,6 +5723,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biOpenSource => 'Ouvrir la source';
+
+  @override
+  String biPaceVsPrevious(String change) {
+    return 'À ce rythme $change vs période précédente';
+  }
+
+  @override
+  String biPaceVsYearAgo(String change) {
+    return 'À ce rythme $change vs l\'an dernier';
+  }
 
   @override
   String get biPastBasis =>
@@ -27205,11 +27220,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Remise négociée';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Le prix négocié serait $price';
+  }
+
+  @override
   String get linePriceNone => 'Aucun prix configuré';
 
   @override
   String get linePriceNothingToTake =>
       'Aucun prix n\'est configuré pour cet article dans cette unité et cette devise.';
+
+  @override
+  String get linePriceOrderDiscount => 'Remise sur la commande';
 
   @override
   String get linePricePromo => 'Prix promotionnel';
@@ -32086,6 +32109,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'Une commande admet au plus $percent.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'la remise sur la commande, un pourcentage de 0 à 100 avec deux décimales au plus';
+
+  @override
+  String get orderDiscountField => 'Remise sur la commande';
+
+  @override
+  String get orderDiscountHelper =>
+      'À la place des prix convenus avec le client. Elle est déduite de chaque prix catalogue ; les prix saisis à la main restent.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Remise sur la commande : $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Saisissez un pourcentage de 0 à 100 avec deux décimales au plus.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'La remise sur cette commande est trop élevée : au plus $percent est autorisé.';
+  }
+
+  @override
   String get orderDocName => 'Commande client';
 
   @override
@@ -32723,8 +32776,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count demandes attendent une décision dans l\'espace.',
-      one: '1 demande attend une décision dans l\'espace.',
-      zero: 'Rien n\'attend de décision dans l\'espace.',
+      one: '$count demande attend une décision dans l\'espace.',
     );
     return '$_temp0';
   }
@@ -44792,6 +44844,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Années pendant lesquelles un espace américain conserve ses pièces quand son État demande plus que la règle fédérale. Une durée plus longue s\'applique à toutes les pièces ; une durée plus courte ne change rien. 0 signifie que la règle de conservation s\'applique. Pas un conseil juridique : vérifiez le délai de votre État.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n\'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.';
 
@@ -45499,6 +45555,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Conservation aux États-Unis, État (années)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Remise maximale sur une commande (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>
