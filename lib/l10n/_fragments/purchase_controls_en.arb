@@ -1,13 +1,4 @@
 {
-  "purchaseOrderLineRejected": "{rejected} rejected",
-  "@purchaseOrderLineRejected": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "rejected": {
-        "type": "String"
-      }
-    }
-  },
   "purchaseOrderReceiveRejectionReason": "Why rejected",
   "@purchaseOrderReceiveRejectionReason": {
     "description": "#4968 purchase controls"

@@ -36855,7 +36855,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderCancelReason => 'Why is it cancelled?';
 
   @override
+  String get purchaseOrderColumnInStock => 'In stock';
+
+  @override
+  String get purchaseOrderColumnOrdered => 'Ordered';
+
+  @override
+  String get purchaseOrderColumnPrice => 'Price before VAT';
+
+  @override
+  String get purchaseOrderColumnReceived => 'Received';
+
+  @override
+  String get purchaseOrderColumnTotal => 'Total before VAT';
+
+  @override
   String get purchaseOrderDescription => 'What is ordered';
+
+  @override
+  String purchaseOrderDraftOf(String day, int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Draft of $day · $_temp0 · $total';
+  }
+
+  @override
+  String purchaseOrderDraftUndated(int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '$lines line',
+    );
+    return 'Draft · $_temp0 · $total';
+  }
 
   @override
   String get purchaseOrderEdit => 'Edit the order';
@@ -36884,11 +36921,6 @@ class AppLocalizationsEn extends AppLocalizations {
     String ordered,
   ) {
     return '$description: $received of $ordered received';
-  }
-
-  @override
-  String purchaseOrderLineRejected(String rejected) {
-    return '$rejected rejected';
   }
 
   @override
@@ -36944,6 +36976,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderNew => 'New order';
+
+  @override
+  String get purchaseOrderNoDay => 'no day given';
 
   @override
   String get purchaseOrderNote => 'Note to the supplier';
@@ -50601,8 +50636,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockGoodsMore => 'Show more';
 
   @override
-  String get stockGoodsNone =>
-      'No goods are linked to it (nothing is recorded, which is not the same as none).';
+  String get stockGoodsNone => 'No goods put away are recorded for it.';
 
   @override
   String stockGoodsRow(String item, String entered, String stored) {
@@ -50614,6 +50648,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockGoodsUnavailable => 'The goods are not shown to you.';
+
+  @override
+  String stockInStockAs(String entered, String stored) {
+    return '$entered ($stored)';
+  }
 
   @override
   String get stockItemAddButton => 'Add an item';
@@ -50920,6 +50959,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockNoLot => 'No lot';
 
   @override
+  String get stockOrderNothingInStock => 'Nothing of this order is in stock.';
+
+  @override
   String get stockPlaceActive => 'In use';
 
   @override
@@ -51101,7 +51143,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayRemaining => 'Put away what remains';
+  String stockPutAwayRemainingOf(String day) {
+    return 'Put away what remains of $day';
+  }
 
   @override
   String stockPutAwayTagAllRead(int needed) {

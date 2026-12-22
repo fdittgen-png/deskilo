@@ -48663,9 +48663,56 @@
   "@purchaseOrderCancelReason": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderColumnInStock": "In stock",
+  "@purchaseOrderColumnInStock": {
+    "description": "Column of an order's lines: the quantity put away into stock"
+  },
+  "purchaseOrderColumnOrdered": "Ordered",
+  "@purchaseOrderColumnOrdered": {
+    "description": "Column of an order's lines: the quantity ordered"
+  },
+  "purchaseOrderColumnPrice": "Price before VAT",
+  "@purchaseOrderColumnPrice": {
+    "description": "Column of an order's lines: the price of one unit before VAT"
+  },
+  "purchaseOrderColumnReceived": "Received",
+  "@purchaseOrderColumnReceived": {
+    "description": "Column of an order's lines: the quantity accepted so far"
+  },
+  "purchaseOrderColumnTotal": "Total before VAT",
+  "@purchaseOrderColumnTotal": {
+    "description": "Column of an order's lines: the total of the line before VAT"
+  },
   "purchaseOrderDescription": "What is ordered",
   "@purchaseOrderDescription": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderDraftOf": "Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftOf": {
+    "description": "What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderDraftUndated": "Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftUndated": {
+    "description": "The same for a draft whose day is not known",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderEdit": "Edit the order",
   "@purchaseOrderEdit": {
@@ -48707,15 +48754,6 @@
         "type": "String"
       },
       "ordered": {
-        "type": "String"
-      }
-    }
-  },
-  "purchaseOrderLineRejected": "{rejected} rejected",
-  "@purchaseOrderLineRejected": {
-    "description": "#4968 purchase controls",
-    "placeholders": {
-      "rejected": {
         "type": "String"
       }
     }
@@ -48794,6 +48832,10 @@
   "purchaseOrderNew": "New order",
   "@purchaseOrderNew": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderNoDay": "no day given",
+  "@purchaseOrderNoDay": {
+    "description": "Stands after Expected delivery when the order names no day"
   },
   "purchaseOrderNote": "Note to the supplier",
   "@purchaseOrderNote": {
@@ -65914,7 +65956,7 @@
   "@stockGoodsMore": {
     "description": "#4173 the goods put away against a document"
   },
-  "stockGoodsNone": "No goods are linked to it (nothing is recorded, which is not the same as none).",
+  "stockGoodsNone": "No goods put away are recorded for it.",
   "@stockGoodsNone": {
     "description": "#4173 the goods put away against a document"
   },
@@ -65940,6 +65982,18 @@
   "stockGoodsUnavailable": "The goods are not shown to you.",
   "@stockGoodsUnavailable": {
     "description": "#4173 the goods put away against a document"
+  },
+  "stockInStockAs": "{entered} ({stored})",
+  "@stockInStockAs": {
+    "description": "A quantity in the unit of the order, then the same goods in the unit the stock keeps them in; both formatted with their unit",
+    "placeholders": {
+      "entered": {
+        "type": "String"
+      },
+      "stored": {
+        "type": "String"
+      }
+    }
   },
   "stockItemAddButton": "Add an item",
   "@stockItemAddButton": {
@@ -66346,6 +66400,10 @@
   "@stockNoLot": {
     "description": "#4161 an on-hand row with no lot"
   },
+  "stockOrderNothingInStock": "Nothing of this order is in stock.",
+  "@stockOrderNothingInStock": {
+    "description": "On a purchase order none of whose goods were put away"
+  },
   "stockPlaceActive": "In use",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -66608,9 +66666,14 @@
       }
     }
   },
-  "stockPutAwayRemaining": "Put away what remains",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
+  "stockPutAwayRemainingOf": "Put away what remains of {day}",
+  "@stockPutAwayRemainingOf": {
+    "description": "Button for one delivery of an order, not all of whose goods are put away; day is the day it arrived",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "stockPutAwayTagAllRead": "{needed, plural, one{The {needed} piece of this line already has a tag.} other{All {needed} pieces of this line already have a tag.}}",
   "@stockPutAwayTagAllRead": {
