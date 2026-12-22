@@ -12081,6 +12081,54 @@ class AppLocalizationsDe extends AppLocalizations {
       'Rechnungs-PDFs beilegen und aus jeder Buchung verlinken (Beleglink)';
 
   @override
+  String get decideAllowLimit => 'Sich selbst bis zu einem Betrag erlauben';
+
+  @override
+  String decideAloneAction(String action) {
+    return '$action (nur Sie können das)';
+  }
+
+  @override
+  String decideHistoryLine(String what, String amount) {
+    return '$what · $amount';
+  }
+
+  @override
+  String get decideHistoryTitle =>
+      'Entschieden von der einzigen Person, die es konnte';
+
+  @override
+  String get decideNobody =>
+      'Im Moment kann niemand darüber entscheiden. Der Inhaber vergibt das Recht unter Rollen.';
+
+  @override
+  String decidePeopleAnd(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Personen',
+      one: '1 weitere Person',
+    );
+    return '$names und $_temp0';
+  }
+
+  @override
+  String decidePeopleUnnamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andere Personen',
+      one: '1 andere Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String decideWaitingFor(String who) {
+    return 'Wartet auf: $who';
+  }
+
+  @override
   String get decisionSurfaceEmpty => 'Nichts wartet auf Sie';
 
   @override
@@ -16012,6 +16060,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventSoleDecision(String actor, String what, String amount) {
+    return '$actor hat als einzige dazu berechtigte Person entschieden: $what · $amount';
+  }
+
+  @override
   String get eventSourceNotFound =>
       'Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.';
 
@@ -16209,6 +16262,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSettlementReview => 'Zu prüfende Abrechnung';
+
+  @override
+  String get eventTypeSoleDecision => 'Allein entschieden';
 
   @override
   String get eventTypeSpaceReservation => 'Ganzraum-Reservierungen';
@@ -37229,7 +37285,44 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderCancelReason => 'Warum wird storniert?';
 
   @override
+  String get purchaseOrderColumnInStock => 'Im Lager';
+
+  @override
+  String get purchaseOrderColumnOrdered => 'Bestellt';
+
+  @override
+  String get purchaseOrderColumnPrice => 'Preis vor MwSt.';
+
+  @override
+  String get purchaseOrderColumnReceived => 'Erhalten';
+
+  @override
+  String get purchaseOrderColumnTotal => 'Summe vor MwSt.';
+
+  @override
   String get purchaseOrderDescription => 'Was bestellt wird';
+
+  @override
+  String purchaseOrderDraftOf(String day, int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Zeilen',
+      one: '$lines Zeile',
+    );
+    return 'Entwurf vom $day · $_temp0 · $total';
+  }
+
+  @override
+  String purchaseOrderDraftUndated(int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines Zeilen',
+      one: '$lines Zeile',
+    );
+    return 'Entwurf · $_temp0 · $total';
+  }
 
   @override
   String get purchaseOrderEdit => 'Bestellung bearbeiten';
@@ -37258,11 +37351,6 @@ class AppLocalizationsDe extends AppLocalizations {
     String ordered,
   ) {
     return '$description: $received von $ordered erhalten';
-  }
-
-  @override
-  String purchaseOrderLineRejected(String rejected) {
-    return '$rejected abgelehnt';
   }
 
   @override
@@ -37318,6 +37406,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseOrderNew => 'Neue Bestellung';
+
+  @override
+  String get purchaseOrderNoDay => 'kein Tag angegeben';
 
   @override
   String get purchaseOrderNote => 'Hinweis an den Lieferanten';
@@ -37631,11 +37722,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesCreditRefused =>
-      'Nicht angewendet. Eine andere Person als die, die sie erfasst hat, muss sie auf eine genehmigte Rechnung desselben Lieferanten anwenden, die noch mindestens so viel schuldet.';
+      'Sie wurde nicht angewendet. Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auf der noch mindestens so viel offen ist, oder eine andere Person muss sie anwenden.';
 
   @override
   String get purchasesDecisionRefused =>
-      'Es wurde nicht erfasst. Eine andere Person als die einreichende muss entscheiden, und die Rechnung muss noch auf Genehmigung warten.';
+      'Es wurde nichts gespeichert. Die Rechnung hat sich inzwischen geändert, oder eine andere Person muss entscheiden.';
 
   @override
   String get purchasesDescription => 'Beschreibung';
@@ -39172,6 +39263,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.';
 
   @override
+  String get refusalDecideOwn =>
+      'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.';
+
+  @override
+  String refusalDecideOwnWho(String who) {
+    return 'Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: $who.';
+  }
+
+  @override
   String get refusalExpenseCategory =>
       'Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
@@ -39211,10 +39311,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalPayableRelease =>
       'Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.';
-
-  @override
-  String get refusalPayableReleaseSelf =>
-      'Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.';
 
   @override
   String get refusalPaymentTermProfile =>
@@ -45824,7 +45920,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Lieferantenrechnungen unter diesem Betrag darf die Person freigeben, die sie erfasst oder gesendet hat, wenn sie Ausgaben freigeben darf. 0 behält die Regel bei, dass jede Rechnung eine andere Person freigibt. Ablehnen erfordert immer eine andere Person.';
+      'Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
@@ -46552,7 +46648,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelPurchaseSingleApproval =>
-      'Rechnungen, die eine Person freigeben darf, unter (Währungseinheiten)';
+      'Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)';
 
   @override
   String get settingLabelPurchaseSupplierLookupPerMinute =>
@@ -49526,6 +49622,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String soleDecisionWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'billApproved': 'Rechnung genehmigt',
+      'billRejected': 'Rechnung abgelehnt',
+      'holdReleased': 'Gesperrte Rechnung freigegeben',
+      'creditApplied': 'Gutschrift angewendet',
+      'claimOffset': 'Eigene Erstattung verrechnet',
+      'claimPaid': 'Eigene Erstattung bezahlt',
+      'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
+      'billPaid': 'Rechnung bezahlt',
+      'other': 'Entschieden',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get spaceAlreadyCheckedInHere =>
       'Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.';
 
@@ -51124,8 +51236,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockGoodsMore => 'Mehr anzeigen';
 
   @override
-  String get stockGoodsNone =>
-      'Es ist keine Ware damit verknüpft (nichts erfasst heißt nicht „keine“).';
+  String get stockGoodsNone => 'Dazu ist keine eingelagerte Ware erfasst.';
 
   @override
   String stockGoodsRow(String item, String entered, String stored) {
@@ -51137,6 +51248,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockGoodsUnavailable => 'Die Ware wird Ihnen nicht angezeigt.';
+
+  @override
+  String stockInStockAs(String entered, String stored) {
+    return '$entered ($stored im Lager)';
+  }
 
   @override
   String get stockItemAddButton => 'Artikel hinzufügen';
@@ -51448,6 +51564,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockNoLot => 'Ohne Charge';
 
   @override
+  String get stockOrderNothingInStock =>
+      'Von dieser Bestellung ist nichts im Lager.';
+
+  @override
   String get stockPlaceActive => 'In Gebrauch';
 
   @override
@@ -51631,7 +51751,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayRemaining => 'Rest einlagern';
+  String stockPutAwayRemainingOf(String day) {
+    return 'Rest vom $day einlagern';
+  }
 
   @override
   String stockPutAwayTagAllRead(int needed) {

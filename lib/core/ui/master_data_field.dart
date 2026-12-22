@@ -409,6 +409,9 @@ class _MasterDataFieldState extends State<MasterDataField> {
       displayStringForOption: (o) => o.label,
       optionsBuilder: (value) => optionsMatching(widget.options, value.text),
       onSelected: _take,
+      // Above the field where that is the larger side: a country at the end
+      // of a form leaves the form's Save free, with the keyboard up as well.
+      optionsViewOpenDirection: OptionsViewOpenDirection.mostSpace,
       fieldViewBuilder: (context, textController, focusNode, onSubmit) => Focus(
         canRequestFocus: false,
         skipTraversal: true,
@@ -429,12 +432,18 @@ class _MasterDataFieldState extends State<MasterDataField> {
           onSaved: (_) => _settleTyped(),
         ),
       ),
-      optionsViewBuilder: (context, onSelected, options) => MasterDataOfferList(
-        key: _listKey,
-        options: options,
-        marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
-        onSelected: onSelected,
-      ),
+      optionsViewBuilder: (context, onSelected, options) {
+        final field = _focus.context;
+        // A list whose field is scrolled away would hang over what the person
+        // scrolled to, the form's Save among it; it is back with the field.
+        if (field != null && !isInSight(field)) return const SizedBox.shrink();
+        return MasterDataOfferList(
+          key: _listKey,
+          options: options,
+          marked: _marking ? AutocompleteHighlightedOption.of(context) : null,
+          onSelected: onSelected,
+        );
+      },
     );
   }
 }

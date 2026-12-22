@@ -70,6 +70,22 @@ class FakeEventRepository implements EventRepository {
     _responding = memberId;
   }
 
+  /// Files the entry of a decision [actorId] took alone on what is their own, decided when it is written, as the server
+  /// records it (record_sole_decision).
+  void recordSoleDecision(String actorId, Map<String, Object?> payload) => events.add(
+    WorkspaceEvent(
+      id: 'sole-${events.length + 1}',
+      workspaceId: workspaceId,
+      type: EventType.soleDecision,
+      action: EventAction.created,
+      actorMemberId: actorId,
+      subjectMemberId: actorId,
+      payload: payload,
+      status: EventStatus.applied,
+      createdAt: now(),
+    ),
+  );
+
   var _nextDecisionId = 1;
 
   /// #4017 — the Demo's failure switch for this read: while on, the events

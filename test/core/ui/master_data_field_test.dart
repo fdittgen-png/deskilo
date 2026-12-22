@@ -442,6 +442,83 @@ void main() {
     }
   });
 
+  for (final keyboard in [0.0, 300.0]) {
+    testWidgets('the list opens where there is more room and leaves Save under the field free '
+        '(${keyboard == 0 ? 'no keyboard' : 'above the keyboard'})', (tester) async {
+      tester.view
+        ..physicalSize = const Size(390, 844)
+        ..devicePixelRatio = 1
+        ..viewInsets = FakeViewPadding(bottom: keyboard);
+      addTearDown(tester.view.reset);
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      var saved = 0;
+      await tester.pumpWidget(
+        _host(
+          Column(
+            children: [
+              const Spacer(),
+              CountryField(textKey: _key, controller: controller),
+              TextButton(key: _next, onPressed: () => saved++, child: const Text('Save')),
+            ],
+          ),
+        ),
+      );
+      await _tap(tester, find.byKey(_key));
+      expect(tester.getRect(find.byType(ListTile).first).top, greaterThanOrEqualTo(0));
+      expect(tester.getRect(find.byType(ListView)).bottom, lessThanOrEqualTo(tester.getRect(find.byKey(_key)).top));
+      // one entry left: it stands right above the field, not at the top of the window
+      await _type(tester, 'Portug');
+      expect(
+        tester.getRect(find.byType(ListView)).bottom,
+        moreOrLessEquals(tester.getRect(find.byKey(_key)).top, epsilon: 1),
+      );
+      await _tap(tester, find.byKey(_next));
+      expect(saved, 1);
+    });
+  }
+
+  testWidgets('the open list goes with its field when it is scrolled away, and comes back with it', (tester) async {
+    final controller = TextEditingController();
+    final scroll = ScrollController();
+    addTearDown(controller.dispose);
+    addTearDown(scroll.dispose);
+    var saved = 0;
+    await tester.pumpWidget(
+      _host(
+        Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                controller: scroll,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 300),
+                    CountryField(textKey: _key, controller: controller),
+                    const SizedBox(height: 1200),
+                  ],
+                ),
+              ),
+            ),
+            TextButton(key: _next, onPressed: () => saved++, child: const Text('Save')),
+          ],
+        ),
+      ),
+    );
+    await _type(tester, 'Fr');
+    expect(find.byType(ListTile), findsWidgets);
+    scroll.jumpTo(900);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNothing);
+    scroll.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsWidgets);
+    scroll.jumpTo(900);
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(_next));
+    expect(saved, 1);
+  });
+
   testWidgets('no overflow at 320 px', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;

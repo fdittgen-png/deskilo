@@ -55,7 +55,7 @@ class DemoStockTrace implements StockTraceReader {
     final bills = <TraceBill>[];
     for (final e in _orders.billOrders.entries) {
       if (e.value != orderId) continue;
-      final d = await _purchases.fetchDetail(_workspaceId, e.key);
+      final d = _purchases.document(_workspaceId, e.key);
       bills.add(
         TraceBill(
           id: d.summary.id,

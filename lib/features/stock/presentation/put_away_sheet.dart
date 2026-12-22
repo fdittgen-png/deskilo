@@ -10,6 +10,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
+import '../../money/presentation/widgets/purchase_labels.dart' show purchaseOrderNumberText;
 import '../domain/put_away_progress.dart';
 import 'purchase_order_putaway.dart';
 import 'put_away_form.dart';
@@ -35,7 +36,7 @@ Future<bool> showPutAwaySheet(
   return showAppFormSheet(
     context,
     AppFormSheet(
-      title: l10n.stockPutAwayTitle(order.reference),
+      title: l10n.stockPutAwayTitle(purchaseOrderNumberText(l10n, order)),
       submitLabel: l10n.stockPutAwayAction,
       submitKey: const ValueKey('putaway-confirm'),
       onDispose: draft.dispose,

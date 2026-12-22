@@ -16,10 +16,11 @@ import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
+import '../own_decision_words.dart';
 
 /// What can be done to a supplier bill from its detail: send a captured
-/// draft for approval, or -- for another person holding approveExpenses --
-/// approve or reject it, or apply a credit note to its bill. The server decides again on every write.
+/// draft for approval, or, as far as the server says the reader may, approve or
+/// reject it, or apply a credit note to its bill. The server decides again on every write.
 class PurchaseDecisionBar extends ConsumerWidget {
   const PurchaseDecisionBar({
     required this.workspaceId,
@@ -27,6 +28,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
     required this.canCapture,
     required this.canDecide,
     this.canReject = true,
+    this.rule,
     this.closeOnDecision = false,
     super.key,
   });
@@ -36,12 +38,16 @@ class PurchaseDecisionBar extends ConsumerWidget {
   final bool canCapture;
   final bool canDecide;
   final bool canReject;
+
+  /// Why the reader decides their own document: the button says so when nobody else can.
+  final OwnDecisionRule? rule;
   final bool closeOnDecision;
 
   void _refresh(WidgetRef ref) {
     ref
       ..invalidate(purchaseApprovalPageProvider)
       ..invalidate(purchaseApprovalDetailProvider)
+      ..invalidate(purchaseDecisionProvider)
       ..invalidate(purchaseDetailProvider)
       ..invalidate(purchasesProvider(workspaceId))
       ..invalidate(payablesProvider(workspaceId));
@@ -96,9 +102,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
       return;
     }
     if (!context.mounted) return;
-    final reads = closeOnDecision
-        ? ref.read(purchaseApprovalReadsProvider)
-        : null;
+    final reads = ref.read(purchaseDecisionReadsProvider);
     final commands = ref.read(purchaseCommandProvider);
     final ok = await runGuarded(
       context,
@@ -106,13 +110,12 @@ class PurchaseDecisionBar extends ConsumerWidget {
       message: 'bill decision failed',
       errorText: context.l10n.purchasesDecisionRefused,
       action: () async {
-        if (reads != null) {
-          final current = await reads.detail(workspaceId, detail.summary.id);
-          if (!context.mounted ||
-              current.detail.revision != detail.revision ||
-              (approve ? !current.canApprove : !current.canReject)) {
-            throw StateError('purchase approval changed');
-          }
+        // asked again before it is sent: who may decide can have changed since the page was read
+        final current = await reads.decision(workspaceId, detail.summary.id);
+        if (!context.mounted ||
+            current.revision != detail.revision ||
+            (approve ? !current.canApprove : !current.canReject)) {
+          throw StateError('purchase approval changed');
         }
         await commands.decide(
           workspaceId,
@@ -198,7 +201,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
         child: FilledButton(
           key: const ValueKey('purchase-apply-credit'),
           onPressed: () => _applyCredit(context, ref),
-          child: Text(l10n.purchasesApplyCreditAction),
+          child: Text(ownActionLabel(l10n, l10n.purchasesApplyCreditAction, rule)),
         ),
       );
     }
@@ -218,7 +221,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
             FilledButton(
               key: const ValueKey('purchase-approve'),
               onPressed: () => _decide(context, ref, approve: true),
-              child: Text(l10n.purchasesApproveAction),
+              child: Text(ownActionLabel(l10n, l10n.purchasesApproveAction, rule)),
             ),
             if (canReject)
               OutlinedButton(

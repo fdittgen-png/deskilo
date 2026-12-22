@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/navigation/routes.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/session_notice_from_json.dart';
+import '../domain/sole_decision_from_json.dart';
 import '../domain/workspace_event.dart';
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
@@ -28,6 +29,9 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.memberRolesLeft, _) when RolesLeft.fromJson(event.payload).teachers.isNotEmpty =>
         '/sessions/practitioners',
       (EventType.memberRolesLeft, _) => '/money/suppliers',
+      // the document that was decided, which lists every decision taken alone on it
+      (EventType.soleDecision, _) when SoleDecisionNotice.fromJson(event.payload).purchaseId.isNotEmpty =>
+        '/money/purchases/doc/${Uri.encodeComponent(SoleDecisionNotice.fromJson(event.payload).purchaseId)}',
       // #3639 -- a session notice opens Classes on the session it speaks about.
       (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff ||
               EventType.sessionMoved || EventType.sessionRequestAccepted || EventType.sessionRequestDeclined,

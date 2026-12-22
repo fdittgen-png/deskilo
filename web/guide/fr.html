@@ -2126,14 +2126,16 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Dans <strong>Achats</strong>, touchez <strong>Ajouter une facture fournisseur</strong>, ou passez par <strong>Ajouter un achat / une dépense</strong>.</li>
 <li>Choisissez le <strong>Fournisseur</strong> et saisissez le <strong>Numéro de facture</strong>, les lignes et le <strong>Total</strong>. Une facture enregistrée incomplète reste un brouillon : « Un brouillon : envoyez-le pour approbation une fois complet. »</li>
 <li>Touchez <strong>Envoyer pour approbation</strong>.</li>
-<li>Une autre personne ouvre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Factures fournisseurs à approuver</a> et touche <strong>Approuver</strong>, ou <strong>Refuser</strong> en donnant la raison.</li>
+<li>Une autre personne ouvre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Factures fournisseurs à approuver</a> et touche <strong>Approuver</strong>, ou <strong>Refuser</strong> en donnant la raison. Vous travaillez seul ? Ouvrez-la vous-même.</li>
 <li>Une fois approuvée, la facture est due au fournisseur jusqu'à son paiement.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Une facture a besoin de son fournisseur et d'un montant avant d'être envoyée.</li>
 <li>Choisissez le <strong>Bon de commande</strong> de la facture et ses montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Sous <strong>Comparaison avec la commande</strong>, une ligne qui facture plus que l'accepté propose <strong>Reprendre la quantité acceptée</strong> pendant la saisie.</li>
-<li>La personne qui a envoyé une facture ne peut pas la décider. Dans les paramètres de l'espace, <strong>Factures qu'une seule personne peut approuver en dessous de (unités monétaires)</strong> lui permet d'approuver les petites factures, si elle peut approuver les dépenses. 0 garde la règle : une autre personne approuve chaque facture. Un refus demande toujours une autre personne.</li>
+<li>Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre <strong>En attente de :</strong> et les noms de celles qui le peuvent.</li>
+<li>Si personne d'autre ne peut décider, c'est vous : le bouton indique <strong>Approuver (vous êtes la seule personne à pouvoir le faire)</strong>. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous <strong>Décidé par la seule personne qui le pouvait</strong>, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.</li>
+<li><strong>Vous l'autoriser jusqu'à un montant</strong>, sur une facture en attente, ouvre le réglage <strong>Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)</strong>. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.</li>
 <li>Chaque pièce montre à part son approbation, son règlement (<strong>Non réglé</strong>, <strong>Réglé en partie</strong>, <strong>Réglé</strong>, <strong>Rien de dû</strong>) et son état comptable.</li>
 <li>Saisir une facture demande <strong>Saisir les factures fournisseur</strong>. La décider demande <strong>Approuver les dépenses</strong>.</li>
 </ul>
@@ -2153,6 +2155,9 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li><strong>Emplacement pour toute la livraison</strong> envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.</li>
 <li>Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.</li>
 <li>Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez <strong>Vérifier</strong> : la commande est relue.</li>
+<li>La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.</li>
+<li>Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.</li>
+<li>Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, <strong>Saisir la facture du fournisseur</strong> ouvre la facture avec le fournisseur et la commande choisis.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#une-facture-fournisseur-de-la-saisie-%C3%A0-lapprobation">Une facture fournisseur, de la saisie à l'approbation</a></p>
 </div></article><article class="section no-media" id="user.money.purchases.category" data-roles="admin owner"><header><h3>La catégorie d'une facture fournisseur <a class="permalink" href="#user.money.purchases.category" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous voulez classer chaque facture fournisseur selon ce qu'elle a payé, pour retrouver ensemble les achats d'un même genre.</p>
@@ -2184,8 +2189,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.</li>
 <li>Un paiement erroné n'est jamais supprimé. Touchez <strong>Annuler</strong> et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.</li>
 <li>Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.</li>
-<li>Un avoir est appliqué par une autre personne que celle qui l'a saisi, à une facture approuvée du même fournisseur qui doit encore au moins ce montant.</li>
-<li>Dans les paramètres de l'espace, <strong>Paiements enregistrés par une seconde personne à partir de (unités monétaires)</strong> signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle.</li>
+<li>Un avoir s'applique à une facture approuvée du même fournisseur qui doit encore au moins ce montant. Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à <strong>Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)</strong>. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.</li>
+<li>Dans les paramètres de l'espace, <strong>Paiements enregistrés par une seconde personne à partir de (unités monétaires)</strong> signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.</li>
 <li>Enregistrer un paiement demande <strong>Enregistrer les paiements aux membres</strong> ; une compensation demande <strong>Émettre les factures et rapprocher les paiements</strong>.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#la-page-tr%C3%A9sorerie">La page Trésorerie</a></p>

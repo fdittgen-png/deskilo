@@ -213,6 +213,10 @@ enum EventType {
   /// decided; read by the person it is about, who decided and whoever books for anyone.
   sessionJoinRequest('session_join_request'),
 
+  /// The only person who could decide on a bill or a claim of their own did: what, for how much, on which document.
+  /// Written decided, for those who read the finances or decide the expenses.
+  soleDecision('sole_decision'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

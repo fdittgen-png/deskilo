@@ -111,6 +111,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.pump(); // the scroll that brings it into view
   await tester.tap(find.byKey(ValueKey(key)));
   await _settle(tester);
 }

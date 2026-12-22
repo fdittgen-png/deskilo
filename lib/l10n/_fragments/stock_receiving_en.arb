@@ -17,10 +17,6 @@
   "@stockPutAwayAction": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayRemaining": "Put away what remains",
-  "@stockPutAwayRemaining": {
-    "description": "#4171 receiving into stock: a label or message"
-  },
   "stockPutAwayQuantity": "Quantity to put away ({unit})",
   "@stockPutAwayQuantity": {
     "description": "#4171 receiving into stock: a label or message",
