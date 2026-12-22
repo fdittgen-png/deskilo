@@ -321,11 +321,11 @@ $o$,
     $n$    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
 $n$);
-  if v_def is null then raise exception '1270: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1272: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1270);
+select public.set_deskilo_schema_version(1272);
