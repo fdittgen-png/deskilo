@@ -22,7 +22,7 @@ select plan(7);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
-  ('customer_order_history_v1(uuid,uuid)',
+  ('customer_order_history_v1(uuid,uuid,integer,jsonb)',
    'who moved one order of the business, under the right to issue or to read finances (customer_orders_readable): members are read only to name the member who acted, whose id the order''s own rows already carry'),
   ('class_feed_v1(uuid,integer,uuid)',
    'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),

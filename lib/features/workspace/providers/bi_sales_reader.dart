@@ -23,7 +23,6 @@ int? _figure(SalesQualityKpi k, String moduleId) => switch (moduleId) {
 /// #3294 — one sales figure of [k]. Unknown when the amount is (another
 /// currency, an inexact amount), or for the room margin while the space
 /// rents no rooms.
-@visibleForTesting
 BiMeasure salesMeasure(
   SalesQualityKpi k,
   String moduleId, {

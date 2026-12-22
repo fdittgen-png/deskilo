@@ -15,15 +15,18 @@ import 'package:meta/meta.dart';
 import 'customer_order.dart';
 import 'quote_report.dart';
 
+/// What an order's paper says of itself: the title of its kind, in the document's language, and who issued it.
+typedef OrderPaperHead = ({String kind, String issuedBy});
+
 /// The data of [revision] of [order] to its customer for the `order` kind, under [letterhead] (the space's name and
-/// address). The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
+/// address). [head] says the title of the order's kind, which heads the default layouts, and who issued it. The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
 /// revision names, else the customer's, over them.
 Map<String, Object?> orderReportData(
   CustomerOrder order,
   OrderRevision revision, {
   required QuoteCustomer customer,
   required QuoteFormats format,
-  required String issuedBy,
+  required OrderPaperHead head,
   Map<String, Object?> letterhead = const {},
 }) {
   final amounts = revision.amounts;
@@ -31,12 +34,13 @@ Map<String, Object?> orderReportData(
   final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
   return {
     ...letterhead,
+    'order_kind': head.kind,
     'number': order.reference ?? '',
     'ordered': format.date(revision.orderedOn),
     'wanted': _day(revision.requestedOn, format),
     // the ship day the seller promised for the whole order; set without a revision, so read from the order
     'shipped': _day(order.ship.shipOn, format),
-    'issued_by': issuedBy,
+    'issued_by': head.issuedBy,
     'client_name': customer.name,
     'client_address': customer.address,
     'purchase_order': revision.buyerReference,

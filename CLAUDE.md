@@ -8,7 +8,7 @@ identity form, one-branch-at-a-time). This file indexes the skills and execution
 
 | Skill | Use it when |
 |---|---|
-| `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → push refs/ready (lint-preview run id in the READY note); the merge queue trains it and autopilot batches it |
+| `deskilo-ship-feature` | starting ANY issue: claim → worktree → flag ritual → local gates (suite lock) → docs → push refs/ready (the check's evidence in the READY note); the merge queue trains it and autopilot batches it |
 | `deskilo-supabase-migration` | a migration, RPC, policy or pgTAP file: number at the atomic READY push, sql_check, lane db-preview with files=true, copy contract, policies and functions byte-exact |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not the code |
 | `deskilo-reports` | anything printed: kinds, placeholders, layouts, the CLI, the letter standard |
@@ -67,6 +67,6 @@ optional commands supplement the execution loop; they do not replace its gates.
 
 Push every few commits, never leave work unpushed (`docs/AGENT_RULES.md` hard rule 0). One registry-touching branch at a time. Harness a migration before you apply it.
 Every user-facing string in ARB ×5. Every functionality behind a `WorkspaceFeature`. No hardcoded business value — configuration with a UI point (`docs/AGENT_RULES.md`).
-Every parameter has its point in the configurator, in the same PR. Before a push: `dart analyze --fatal-infos`,
-`flutter test test/lint` and the affected test folders — the full suite runs in CI only. Never format whole directories. Never use the `alpha1`
+Every parameter has its point in the configurator, in the same PR. Before READY one check on the committed work: `check.sh` with a
+migration, `preview.sh` otherwise (`docs/AGENT_RULES.md`, "Before a push") — the full suite runs in CI only. Never format whole directories. Never use the `alpha1`
 track — `alpha` is the closed test the testers are enrolled in, and the train ships to it.

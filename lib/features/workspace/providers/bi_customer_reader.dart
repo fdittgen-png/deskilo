@@ -38,7 +38,6 @@ const _countModules = {'customers.payment_behaviour', 'customers.dunning_load'};
 /// #3294 — one customer figure of [k]. Unknown when the amount is (another
 /// currency, an inexact amount), when dunning is off for the dunning load,
 /// or when a share has nothing to share.
-@visibleForTesting
 BiMeasure customerMeasure(
   CustomerQualityKpi k,
   String moduleId, {

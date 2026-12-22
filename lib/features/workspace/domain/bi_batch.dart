@@ -9,6 +9,7 @@
 library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'bi_windowed_figure.dart';
 import 'kpi_contract.dart';
 
 /// One figure asked for. A capacity figure has a window `[from, to)` and an
@@ -20,6 +21,7 @@ class BiBatchRequest {
     required DateTime this.to,
     this.levelId,
   }) : metricId = 'capacity.seat_utilisation',
+       figure = null,
        fromMonth = null,
        toMonth = null;
 
@@ -28,13 +30,40 @@ class BiBatchRequest {
     required this.metricId,
     required String this.fromMonth,
     required String this.toMonth,
-  }) : from = null,
+  }) : figure = null,
+       from = null,
        to = null,
        levelId = null;
+
+  /// The whole answer of one server function over whole months, for every
+  /// module drawn from it.
+  BiBatchRequest.windowed({
+    required this.key,
+    required BiWindowedFigure this.figure,
+    required String this.fromMonth,
+    required String this.toMonth,
+  }) : metricId = figure.metricId,
+       from = null,
+       to = null,
+       levelId = null;
+
+  const BiBatchRequest._(
+    this.key,
+    this.metricId,
+    this.figure,
+    this.from,
+    this.to,
+    this.levelId,
+    this.fromMonth,
+    this.toMonth,
+  );
 
   /// The caller's own handle, echoed in the answer.
   final String key;
   final String metricId;
+
+  /// The function asked for its whole answer; null for one metric's figure.
+  final BiWindowedFigure? figure;
   final DateTime? from;
   final DateTime? to;
   final String? levelId;
@@ -50,11 +79,29 @@ class BiBatchRequest {
     levelId,
     fromMonth,
     toMonth,
+    // The whole answer of a function is not the answer of one of its metrics.
+    ?figure?.function,
   ].join('|');
+
+  /// The same question under another handle.
+  BiBatchRequest withKey(String other) => BiBatchRequest._(
+    other,
+    metricId,
+    figure,
+    from,
+    to,
+    levelId,
+    fromMonth,
+    toMonth,
+  );
 
   Map<String, Object?> toJson() => {
     'request_key': key,
     'metric_id': metricId,
+    // Naming the function says this client can read its whole answer. The
+    // server answers a metric without it as it always did, so an older app
+    // is never handed an answer it would misread.
+    if (figure case final f?) 'function': f.function,
     // The version this client reads; the server answers its own beside it.
     if (kpiDefinitionOf(metricId) case final d?) 'metric_version': d.version,
     if (from != null) 'from': from!.toUtc().toIso8601String(),
@@ -69,22 +116,33 @@ class BiBatchRequest {
 class BiBatchEntry {
   const BiBatchEntry.seat(this.key, SeatCapacityKpi this.seatCapacity)
     : financeSummary = null,
+      figure = null,
       code = null,
       message = null;
 
   const BiBatchEntry.finance(this.key, FinanceSummaryKpi this.financeSummary)
     : seatCapacity = null,
+      figure = null,
+      code = null,
+      message = null;
+
+  /// The whole answer of a windowed figure, typed as its single read is.
+  const BiBatchEntry.windowed(this.key, Object this.figure)
+    : seatCapacity = null,
+      financeSummary = null,
       code = null,
       message = null;
 
   const BiBatchEntry.failed(this.key, {this.code, this.message})
     : seatCapacity = null,
-      financeSummary = null;
+      financeSummary = null,
+      figure = null;
 
   const BiBatchEntry._(
     this.key,
     this.seatCapacity,
     this.financeSummary,
+    this.figure,
     this.code,
     this.message,
   );
@@ -93,17 +151,21 @@ class BiBatchEntry {
   final SeatCapacityKpi? seatCapacity;
   final FinanceSummaryKpi? financeSummary;
 
+  /// What a [BiBatchRequest.windowed] was answered with.
+  final Object? figure;
+
   /// The SQLSTATE of the failure (`22023` bad request, `0A000` unsupported).
   final String? code;
   final String? message;
 
-  bool get ok => seatCapacity != null || financeSummary != null;
+  bool get ok => seatCapacity != null || financeSummary != null || figure != null;
 
   /// The same answer under another caller's handle.
   BiBatchEntry withKey(String other) => BiBatchEntry._(
     other,
     seatCapacity,
     financeSummary,
+    figure,
     code,
     message,
   );
@@ -157,6 +219,9 @@ BiBatchEntry biBatchEntryFromJson(
       code: reader.stringOrNull('code'),
       message: reader.stringOrNull('message'),
     );
+  }
+  if (request.figure case final figure?) {
+    return BiBatchEntry.windowed(request.key, figure.parse(result.json));
   }
   return request.metricId == 'capacity.seat_utilisation'
       ? BiBatchEntry.seat(request.key, seatCapacityFromJson(result.json))

@@ -6708,6 +6708,12 @@ abstract class AppLocalizations {
   /// **'Paid out (recorded)'**
   String get biCashOutflowsTitle;
 
+  /// An estimated change beside the period it is compared with, or in brackets inside a sentence: "+12 % at this pace". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} at this pace'**
+  String biChangeAtPace(String change);
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -8504,6 +8510,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the source'**
   String get biOpenSource;
+
+  /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs previous period'**
+  String biPaceVsPrevious(String change);
+
+  /// A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs last year'**
+  String biPaceVsYearAgo(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -50072,6 +50090,12 @@ abstract class AppLocalizations {
   /// **'From quote {reference}'**
   String orderFromQuote(String reference);
 
+  /// sales orders: the button under the history of an order that shows its earlier events
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier'**
+  String get orderHistoryEarlier;
+
   /// sales orders: the card of an order listing who moved it and when
   ///
   /// In en, this message translates to:
@@ -50227,6 +50251,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**
   String orderPaymentUnpaid(String amount);
+
+  /// the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice cancelled'**
+  String get orderPaymentVoid;
 
   /// on a project order's page: the project it is for
   ///
@@ -50977,10 +51007,10 @@ abstract class AppLocalizations {
   /// **'The requests the space\'s validators have not decided yet and the people asking to join, today.'**
   String get overviewPendingActionsDefinition;
 
-  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person
+  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Nothing waits on a decision in the space.} one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
+  /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
   String overviewPendingInSpace(int count);
 
   /// #2583 C2 overview layout

@@ -2021,6 +2021,7 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
+  "biChangeAtPace": "{change} a questo ritmo",
   "biChangePoints": "{value} p.p.",
   "biChangeVsPrevious": "{change} vs periodo precedente",
   "biChangeVsYearAgo": "{change} vs anno scorso",
@@ -3043,6 +3044,8 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Apri la fonte",
+  "biPaceVsPrevious": "A questo ritmo {change} vs periodo precedente",
+  "biPaceVsYearAgo": "A questo ritmo {change} vs anno scorso",
   "biPastBasis": "Ricalcolato dai dati disponibili oggi, non da quelli conosciuti allora.",
   "biPdfEstimateNote": "Le linee tratteggiate e le fasce ombreggiate sono stime basate su periodi passati, non misurazioni.",
   "@biPdfEstimateNote": {
@@ -18048,6 +18051,7 @@
       }
     }
   },
+  "orderHistoryEarlier": "Mostra precedenti",
   "orderHistoryTitle": "Cronologia",
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
   "orderInvoice": "Fatturare questo ordine",
@@ -18100,6 +18104,7 @@
   "orderPaymentMethodLine": "Metodo di pagamento: {method}",
   "orderPaymentMethodNone": "Nessuno",
   "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
+  "orderPaymentVoid": "Fattura annullata",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",
@@ -18323,7 +18328,7 @@
   "overviewOverdueTitle": "Crediti scaduti",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",
-  "overviewPendingInSpace": "{count, plural, =0{Nulla attende una decisione nello spazio.} one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
+  "overviewPendingInSpace": "{count, plural, one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
   "overviewPinned": "I Suoi riquadri fissati",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"

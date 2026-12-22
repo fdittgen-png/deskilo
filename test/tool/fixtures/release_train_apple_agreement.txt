@@ -1,0 +1,47 @@
+2026-11-29T10:07:45.0204120Z Analyzing dependencies
+2026-11-29T10:07:45.1301740Z 
+2026-11-29T10:07:45.1302390Z Downloading dependencies
+2026-11-29T10:07:45.1305710Z [!] CocoaPods did not set the base configuration of your project because your project already has a custom config set. In order for CocoaPods integration to work at all, please either set the base configurations of the target `Runner` to `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` or include the `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` in your build configuration (`Flutter/Release.xcconfig`).
+2026-11-29T10:07:45.1307260Z Installing Flutter (1.0.0)
+2026-11-29T10:07:45.1307780Z Generating Pods project
+2026-11-29T10:07:45.1308230Z Integrating client project
+2026-11-29T10:20:07.6605790Z [10:20:07]: ```
+2026-11-29T10:20:07.6606660Z [10:20:07]:     308:	
+2026-11-29T10:20:07.6607570Z [10:20:07]:     309:	    begin
+2026-11-29T10:20:07.6608570Z [10:20:07]:  => 310:	      pilot(**pilot_args)
+2026-11-29T10:20:07.6609310Z [10:20:07]:     311:	    rescue => ex
+2026-11-29T10:20:07.6610710Z [10:20:07]:     312:	      # The upload itself has already succeeded by the time Beta App
+2026-11-29T10:20:07.6611920Z [10:20:07]: ```
+2026-11-29T10:20:07.6614510Z [10:20:07]: A required agreement is missing or has expired. - This request requires an in-effect agreement that has not been signed or has expired.
+2026-11-29T10:20:07.6955450Z 
+2026-11-29T10:20:07.6968000Z +------------------------------------------------------------------------------------+
+2026-11-29T10:20:07.6969800Z |                                  fastlane summary                                  |
+2026-11-29T10:20:07.6970740Z 
+2026-11-29T10:20:07.6971590Z [!] The request could not be completed because:
+2026-11-29T10:20:07.6974250Z 	A required agreement is missing or has expired. - This request requires an in-effect agreement that has not been signed or has expired.
+2026-11-29T10:20:07.6976850Z +------+---------------------------------------------------------------+-------------+
+2026-11-29T10:20:07.6977980Z | Step | Action                                                        | Time (in s) |
+2026-11-29T10:20:07.6979980Z +------+---------------------------------------------------------------+-------------+
+2026-11-29T10:20:07.6981650Z | 1    | default_platform                                              | 0           |
+2026-11-29T10:20:07.6982240Z | 2    | setup_ci                                                      | 0           |
+2026-11-29T10:20:07.6982990Z | 3    | app_store_connect_api_key                                     | 0           |
+2026-11-29T10:20:07.6983820Z | 4    | match                                                         | 2           |
+2026-11-29T10:20:07.6984520Z | 5    | Switch to ios build_appstore lane                             | 0           |
+2026-11-29T10:20:07.6985080Z | 6    | update_code_signing_settings                                  | 0           |
+2026-11-29T10:20:07.6985910Z | 7    | flutter build ios --release --no-codesign --build-number=1736 | 317         |
+2026-11-29T10:20:07.6986480Z | 8    | build_app                                                     | 420         |
+2026-11-29T10:20:07.6987570Z | 9    | Switch to ios upload_testflight lane                          | 0           |
+2026-11-29T10:20:07.6988220Z | 10   | app_store_connect_api_key                                     | 0           |
+2026-11-29T10:20:07.6989010Z | 💥   | pilot                                                         | 0           |
+2026-11-29T10:20:07.6989590Z +------+---------------------------------------------------------------+-------------+
+2026-11-29T10:20:07.6991060Z 
+2026-11-29T10:20:07.6991280Z [10:20:07]: fastlane finished with errors
+2026-11-29T10:20:07.6991540Z 
+2026-11-29T10:20:07.6991740Z #######################################################################
+2026-11-29T10:20:07.6992410Z # fastlane 2.242.0 is available. You are on 2.233.1.
+2026-11-29T10:20:07.6992850Z # You should use the latest version.
+2026-11-29T10:20:07.6993440Z # Please update using `bundle update fastlane`.
+2026-11-29T10:20:07.6994100Z # To see what's new, open https://github.com/fastlane/fastlane/releases.
+2026-11-29T10:20:07.6994690Z #######################################################################
+2026-11-29T10:20:08.2067820Z ##[error]Process completed with exit code 1.
+2026-11-29T10:20:08.2285280Z ##[group]Run rm -f "$ASC_API_KEY_FILEPATH"

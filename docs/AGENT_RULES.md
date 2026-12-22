@@ -144,7 +144,16 @@ unregistered keys, nested double gates, gates living only in screens another fea
 
 ## Before a push: the fast gates; the full suite runs in CI (#1447, #2121)
 
-Before every push run, and see green:
+On the shared development machine one command runs all of it, bundled, and names every red at
+once (`tool/factory/lane`; what each does: the wiki page CI and automation):
+
+- an item with a migration, or one with more than 500 picked test files: `check.sh`, about
+  six minutes. Its merge run repeats everything, so it needs no lint preview. When the machine's
+  long test slot is taken, it sends the tests to CI instead of waiting and names the run;
+- every other item: `preview.sh`, one run in CI.
+
+Run it once, on the committed work, before READY; not before every push of unfinished work.
+While working, run only the touched tests. Anywhere else, run by hand and see green:
 
 ```bash
 dart analyze --fatal-infos            # exactly what CI runs (flutter analyze misses the riverpod_lint plugin)

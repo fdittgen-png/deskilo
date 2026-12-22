@@ -45,7 +45,7 @@ The earlier `strict: false` observation is historical, not the current enforceme
 
 A green code aggregate includes the shard verdicts. Additional native and format checks remain useful evidence. If platform protection is configured to require these results, changes to their names must be coordinated with those settings.
 
-[Protection verification script](https://github.com/fdittgen-png/deskilo/blob/master/scripts/branch_protection.sh) distinguishes `verified-match`, `verified-drift`, and `unverified-access`. Its advisory CI invocation can be green without having permission to inspect settings. Use a successful authenticated settings read to establish the actual requirements.
+[Protection verification script](https://github.com/fdittgen-png/deskilo/blob/master/scripts/branch_protection.sh) distinguishes `verified-match`, `verified-drift`, and `unverified-access`. It compares the [committed rules](https://github.com/fdittgen-png/deskilo/blob/master/docs/ci/master-ruleset.json) with the ones GitHub enforces on `master`. The daily instance doctor runs it and ends red on any difference; only `verified-match` proves enforcement.
 
 ## Quality workflow and test shards
 
@@ -70,10 +70,12 @@ Each shard box groups independent jobs; the table below names all eight. They ru
 
 ### Change classification
 
-[The shared classifier](https://github.com/fdittgen-png/deskilo/blob/master/tool/ci_classify/classify.dart) selects expensive **database** and **browser** work. It reads the complete pull-request diff from full Git history, uses NUL-delimited paths, and counts both names of a renamed file.
+[The shared classifier](https://github.com/fdittgen-png/deskilo/blob/master/tool/ci_classify/classify.dart) selects expensive **database**, **topology** and **browser** work. It reads the complete pull-request diff from full Git history, uses NUL-delimited paths, and counts both names of a renamed file.
 
-- A known independent change can mark the database or web discipline `not_applicable`, with a reason and classifier version in an artifact.
-- SQL, backend contracts, relevant adapters, and the production sources used by physical-topology tests select database verification. A file's extension alone is insufficient to establish independence.
+- A known independent change can mark the database, topology or web discipline `not_applicable`, with a reason and classifier version in an artifact.
+- SQL, backend contracts and the programs the SQL jobs start select **database**: the disciplines, the races and the lifecycle. The physical topology also runs the app's own code, so the production sources its tests import select **topology** alone. Both lists are read from the workflow, the scripts and the import graph on every run, not kept by hand.
+- Fixtures and baselines under `test/` select neither: no database job opens one, and a test holds that. A Dart file under `tool/` selects a job only when that job starts it or imports it.
+- A file's extension alone is insufficient to establish independence.
 - Browser inputs include `lib/`, `web/`, `assets/`, path-dependent `packages/`, and dependency manifests.
 - Workflows, scripts, generators, dependency changes, an unknown base, an incomplete or empty diff, or a failed classifier select full validation. Pushes, schedules, and dispatches also select everything, except a merge run (a dispatch on `train/*` or `check/*`): its scope comes from the same classifier and from the import graph, and a change that can reach every test but not the database runs every shard without the database jobs.
 - Code analysis and the Flutter suite still run for documentation changes. Documentation participates in generated help and parity checks.
@@ -88,16 +90,18 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | --- | --- | --- | --- |
 | `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the secret scan, the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
-| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, and the demo files from `demo_h` to `demo_l` | 30 min |
-| `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the desk page guards that run in the two shards below | 30 min |
-| `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, and `test/ux/desk_guard_money_pages*` | 30 min |
+| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
+| `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
+| `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, `test/ux/desk_guard_money_pages*` and `test/ux/role_walk_*` | 30 min |
 | `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
-| `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/` | 30 min |
+| `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 30 min |
 | `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` on | 30 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/` | 30 min |
 | `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 30 min |
 
-The split follows measured file times. On 21 December 2026 one full run carried 11,600 test-seconds in eight shards, from 700 (reservations) to 2,720 (UX); the desk page guards moved by path prefix, so the three shards concerned carry 1,330 to 1,590 each. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
+The split follows measured file times. On 22 December 2026 one full run carried 9,350 test-seconds in eight shards, from 800 (core) to 2,270 (UX); the role walks, the demo walks, the nested pages and the invoicing walks moved by path prefix, so the shards carry 800 to 1,340 each. Core keeps the fewest, because its bundles need the most memory. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
+
+Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 
@@ -140,7 +144,7 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
-The work runs as four parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle with the populated upgrade (`quality · database lifecycle`) and the physical topology (`quality · database topology`).
+The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions (`quality · database races`: Concurrency, Conditional writes and MCP races), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
 | --- | --- |
@@ -194,11 +198,11 @@ Path filters are literal YAML rules, not transitive dependency analysis. An appa
 
 ## Previews of a branch
 
-Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate.
+Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one with more than 500 picked test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before. Only when the development machine is busy does that check hand its tests to a lint preview.
 
 | Workflow | What it runs |
 | --- | --- |
-| [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | `test/lint` and `test/i18n` in two parts, the static gates and the codegen gate. With `-f crosscut=true` also the cross-cutting folders in ten legs, for a change of presentation, the app shell or a route that merges without a merge run; every merge run has those folders. Each part takes every n-th file of the sorted list, so every file lands in exactly one part. With `-f paths="..."` it runs those paths and nothing else |
+| [Tools · Lint preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/lint-preview.yml) | One job runs `test/lint`, `test/i18n` and the test files or folders given with `-f picks="..."`, bundled into a few test processes as the merge run bundles them. Beside it a second job runs every static gate, each to its end. One run answers for all of it, and a red one ends with a summary that names each failing test and its reason. `-f crosscut=true` adds the cross-cutting folders, for a change of presentation, the app shell or a route that merges without a merge run; `-f parts=1` to `6` says on how many runners the tests run: two by default, about 170 files each. With `-f paths="..."` it runs those paths and nothing else |
 | [Tools · Database preview](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/db-preview.yml) | The migration replay, the policies, the effective contract and pgTAP, as `quality · database` runs them, and race scripts on request |
 
 pgTAP runs four files at a time. A file that takes a lock, shares a fixture key, or reads or moves a sequence runs alone afterwards; `scripts/pgtap_run.sh` reads that rule from the files on every run.
@@ -228,6 +232,15 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 21 December 2026 | After the lighter checkout, the secret scan of a batch took 8 minutes instead of 1: it fetched file contents commit by commit | The scan asks for all contents of the range at once |
 | 21 December 2026 | A migration item waited 10 to 16 minutes for a database check before its merge run started, and that run repeats the check | Both start together; a red database check still stops the merge run |
 | 21 December 2026 | A change that reaches every test but no database work ran all database jobs | Its merge run stands them down on the classifier's verdict |
+| 21 December 2026 | Of 51 merged items without a migration, 39 ran all four database jobs, most of them only because the topology tests import app code | The topology has a verdict of its own: 11 of the 51 run all four, 20 the topology alone, 20 none |
+| 21 December 2026 | A browser that never answered held a job for 21 minutes, until the job's limit ended a merge run that was green everywhere else | The browser start has 3 minutes and one more try; a job that only reached its limit runs once more |
+| 21 December 2026 | 27 of 44 red previews were a generated file nobody had rebuilt (20) or the code-health baseline (7) | The commands that start a check rebuild what the change makes stale and read the code health first, in about a minute |
+| 22 December 2026 | On the development machine 59 of 724 test runs named 100 files or more; they took 1,037 of the day's 1,728 test minutes, and the sessions waited 709 minutes for the test slot | One command runs the analyzer, the lint folder and every picked test bundled: under 6 minutes instead of 18 to 25. The test guard refuses more than 40 separately started files |
+| 22 December 2026 | A branch with a migration was checked three times: on the development machine, in a lint preview and in its merge run | The local check stands in for the lint preview wherever a merge run follows |
+| 22 December 2026 | A trigger function that called a helper only the server may call cost an item two database previews | The SQL check, which needs no database and takes seconds, names it |
+| 22 December 2026 | A lint preview started one job per shard and compiled every picked test file on its own | The picked tests run bundled in one or a few jobs: the same 325 files took 11.7 job-minutes instead of 20.6 |
+| 22 December 2026 | The longest jobs of a merge run ended minutes after the others: the test files were divided by their number, and one database job restored every old archive after its installation tests | The files are divided by their measured seconds, and the archives have a job of their own |
+| 22 December 2026 | Three checks waited for the one long test slot of the development machine, a single test file for ten minutes; a run that the memory guard had stopped began again with every file alone, 30 minutes instead of 6 | Smaller bundles, no lone second start, short runs first, and a check that finds the slot taken sends its tests to CI |
 
 ## Scheduled health and maintenance
 
@@ -236,7 +249,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | [Nightly · Journey latency benchmark](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/perf-bench.yml) | **03:20 UTC daily**, or manual | Runs `flutter test tool/bench`; `scripts/perf_gate.sh` gates shape budgets such as round trips, elements, frames, retry budget, and complete evidence. Wall time is reported, not gated. Headless runner measurements do not establish device cold-start, frame timing, transition latency, or API p95. Timeout 25 min. |
 | [CI · Quality report](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/quality.yml) | **04:30 UTC daily**, plus its PR/master/manual triggers | Full validation, including database replay, detects platform-image or dependency-environment failures between code changes. The nightly code aggregate also publishes the test inventory; PRs test the inventory tool but do not generate that inventory artifact. |
 | [CI · Dictionary refresh](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/dictionary-refresh.yml) | **04:40 UTC daily**, every `master` push, or manual | Replays migrations, regenerates `docs/database/dictionary.json` and its renderings, and maintains one `ci/dictionary-refresh` PR. It attempts auto-merge and explicitly dispatches quality checks, because a workflow-token push/PR does not itself start those checks. Missing repository permission to create the PR is explained in the summary. Timeout 30 min. |
-| [Status · Instance doctor](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/instance-doctor.yml) | **07:10 UTC daily**, or manual with an optional project ref | Reads the configured live project's auth health and policy state. Public output uses sanitized levels/titles/counts. Findings open or update one issue; an unhealthy project can be reported via that issue while the workflow itself remains green. Failure to execute the doctor is a separate error. Missing credentials produce a not-configured summary, not a health verdict. |
+| [Status · Instance doctor](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/instance-doctor.yml) | **07:10 UTC daily**, or manual with an optional project ref or for the rules alone | A job of its own compares the rules GitHub enforces on `master` with the committed ones: a difference ends red and keeps one issue open. The other job reads the configured live project's auth health and policy state. Public output uses sanitized levels/titles/counts. Findings open or update one issue; an unhealthy project can be reported via that issue while the workflow itself remains green. Failure to execute the doctor is a separate error. Missing credentials produce a not-configured summary, not a health verdict. |
 | [Status · Edge function drift](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/edge-drift.yml) | manual only, with an optional dev project ref | Compares the functions deployed on the dev project (and each one's `verify_jwt`) with `supabase/functions`; the comparison is compiled in a step without the token. The token is the same Supabase access token the deploy workflow uses; a separate token used only for this check is an owner option. Three results: verified (green), drift (red; a deployed function the repository does not hold is only counted in the public output, never named), not verified (red: no token or ref, a ref that is not the repository variable `EDGE_DRIFT_EXPECTED_REF`, a refused token, an unreadable answer). A missing credential is never a pass. Read-only. |
 | [Release · Play track upload](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/play-internal.yml) | **16:00 UTC daily**, manual, or reusable release call | Builds and uploads the scheduled internal-track candidate when configured. This is delivery automation, not merely a nightly test. |
 
@@ -289,7 +302,7 @@ For quality artifacts, `N` below means the **current `github.run_attempt`**. Alw
 
 | Artifact | Contents / use | Explicit retention |
 | --- | --- | --- |
-| `quality-classification-attempt-N` | Database/web verdicts, reasons, classifier version | Workflow/action default unless specified |
+| `quality-classification-attempt-N` | Database, topology and web verdicts, reasons, classifier version | Workflow/action default unless specified |
 | `testshard-{gate,money,workspace,rest}-attempt-N` | `envelope.json`, `tests.jsonl`, `lcov.info`; exact evidence consumed by the aggregate | 14 days |
 | `quality-code-attempt-N` | Test discipline rows and coverage result rows | Repository default |
 | `quality-database-attempt-N` | Database rows and diagnostic reports emitted under `report/` | Repository default |
@@ -355,7 +368,18 @@ gh workflow run web.yml --repo fdittgen-png/deskilo \
 
 ## Local preparation and maintenance
 
-Use the repository's pinned Flutter version and an isolated branch. Start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. Documentation changes need the applicable documentation/help checks. The complete suite belongs in CI; avoid launching several full local suites while other sessions share the machine. Use the shared guarded Flutter runner where configured by the local collaboration setup.
+Use the repository's pinned Flutter version and an isolated branch. On the shared development machine these commands, kept in [`tool/factory`](https://github.com/fdittgen-png/deskilo/tree/master/tool/factory), run from the branch's worktree:
+
+| When | Command | What it does | Takes |
+| --- | --- | --- | --- |
+| While working | `guarded-flutter-test.sh` with up to five touched test files, `tests.sh` with more files or a folder | Runs only those tests; `tests.sh` bundles them into a few processes, and a file that fails in a bundle is judged by a run of its own | seconds to minutes |
+| A migration, before each database preview | `sql_check.sh` | Parses every changed statement and compares the snapshots, digests and migrations with each other, without a database | seconds |
+| Done, with a migration or more than 500 picked test files | `check.sh` | Rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the secret scan and the suites of touched packages, all to their end. When the machine's long test slot is taken, or the list is longer than 450 files, the analyzer and the tests run as a lint preview instead, and the command names that run | about 6 minutes, or 2 here and then the run |
+| Done, any other branch | `preview.sh` | Rebuilds stale generated files, then starts one lint preview with the tests of the touched areas | about 2 minutes here, then the run |
+
+A red answer names everything it found: fix all of it, then ask once more. Without these commands, start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. The complete suite belongs in CI.
+
+The test guard lets one long and one short run work at a time, ends a run that grows past its memory limits, and refuses more than 40 separately started files. A run of up to five files takes the short slot, and goes to the head of the line when that slot has no room. `tests.sh` puts about forty files into a bundle; a run the guard has stopped starts once more in smaller bundles and never file by file.
 
 For database changes, prove the actual RLS/RPC/trigger behavior with pgTAP or the relevant real-database harness. A mocked adapter does not prove a database authorization rule. Live-project health inspection and deployments are separate from ephemeral CI verification.
 

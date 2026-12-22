@@ -6,6 +6,7 @@
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",
   "orderPaymentUnpaid": "Non payée · {amount} restant",
+  "orderPaymentVoid": "Facture annulée",
   "billingCustomerPaymentMethod": "Moyen de paiement habituel",
   "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
   "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez."
