@@ -22,6 +22,7 @@ import '../order_print.dart';
 import '../payment_method_labels.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
+import 'order_dates_parts.dart';
 import 'order_text.dart';
 
 /// Who ordered, how much it comes to once confirmed, and where it stands: the
@@ -156,8 +157,8 @@ class OrderLinesCard extends StatelessWidget {
                   style: quiet,
                 ),
                 // where the line came from, by its identity: the quote's own line number, whatever the order's is
-                if (shown.lineOrigins[line.lineId] case final origin?)
-                  LineFactsArea(facts: [orderLineOriginFact(l10n, origin, key: 'order-line-$i-from-quote')]),
+                // and its days: wanted by, and ships on (said late when after the day wanted)
+                LineFactsArea(facts: _lineFacts(context, line, i)),
               ],
             ),
           if (shown.totals == null)
@@ -167,6 +168,13 @@ class OrderLinesCard extends StatelessWidget {
       ),
     );
   }
+
+  /// What line [i] of [line]s shows under its text: the quote line it came from, by its identity, and its days.
+  List<LineFact> _lineFacts(BuildContext context, StandaloneLine line, int i) => [
+    if (shown.lineOrigins[line.lineId] case final origin?)
+      orderLineOriginFact(context.l10n, origin, key: 'order-line-$i-from-quote'),
+    ...orderLineDateFacts(context, shown.lineDates[line.lineId], keyPrefix: 'order-line-$i'),
+  ];
 }
 
 /// The revisions of an order that has more than one: a confirmed one never

@@ -17756,6 +17756,10 @@
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
   "orderFieldOrderedOn": "Ordinato il",
   "orderFieldRequestedOn": "Desiderato entro il",
+  "orderFieldShipsOn": "Spedizione il",
+  "@orderFieldShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship, as a field label and a column of the orders list"
+  },
   "orderFromQuote": "Dal preventivo {reference}",
   "@orderFromQuote": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
@@ -17792,6 +17796,14 @@
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
   },
+  "orderLateLine": "In ritardo: restano merci da consegnare oltre la loro data",
+  "@orderLateLine": {
+    "description": "#5077 sales orders: an order with goods left to deliver past their day (the ship day promised, else the day wanted)"
+  },
+  "orderLineDateSetByOrder": "Fissato dalla data dell'ordine: cancellala per dare a ogni riga la sua",
+  "@orderLineDateSetByOrder": {
+    "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
+  },
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",
@@ -17816,6 +17828,49 @@
   "orderReturnsField": "Ordine reso",
   "orderReturnsLine": "Reso di {reference}",
   "orderReturnsNone": "Questo cliente non ha alcun ordine confermato da cui riprendere merce.",
+  "orderShipDayLine": "{line}: spedizione il",
+  "@orderShipDayLine": {
+    "description": "#5077 sales orders: the field of one line's ship day, named by the line's description",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipDayWholeOrder": "Spedizione il (tutto l'ordine)",
+  "@orderShipDayWholeOrder": {
+    "description": "#5077 sales orders: the field of the ship day of the whole order; while it is set every line takes it"
+  },
+  "orderShipDaysNone": "Nessuna data di spedizione ancora promessa",
+  "@orderShipDaysNone": {
+    "description": "#5077 sales orders: no ship day was promised yet for the order or any of its lines"
+  },
+  "orderShipDaysSet": "Fissa le date di spedizione",
+  "@orderShipDaysSet": {
+    "description": "#5077 sales orders: the button that opens the ship days, and the sheet's save button"
+  },
+  "orderShipDaysTitle": "Date di spedizione",
+  "@orderShipDaysTitle": {
+    "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
+  },
+  "orderShipsAfterWanted": "Spedizione il {date}, dopo la data richiesta",
+  "@orderShipsAfterWanted": {
+    "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipsOn": "Spedizione il {date}",
+  "@orderShipsOn": {
+    "description": "#5077 sales orders: the day the seller promised to ship an order or one of its lines",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderStale": "Questa bozza è cambiata da quando l'ha aperta. La apra di nuovo per vedere quella attuale.",
   "orderStateRefused": "L'ordine non è più in uno stato che lo consenta. Apritelo di nuovo.",
   "orderStatusCancelled": "Annullato",
@@ -17838,6 +17893,10 @@
   "orderWantedBy": "Desiderato entro il {date}",
   "ordersEmpty": "Ancora nessun ordine. Prenda il primo da un cliente fatturato.",
   "ordersIntro": "Ciò che i Suoi clienti fatturati hanno ordinato, tra l'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fattura.",
+  "ordersLate": "In ritardo",
+  "@ordersLate": {
+    "description": "#5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)"
+  },
   "ordersNew": "Nuovo ordine",
   "ordersTitle": "Ordini clienti",
   "ordersToDeliver": "Da consegnare",

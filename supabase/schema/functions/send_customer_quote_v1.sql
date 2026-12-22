@@ -50,6 +50,7 @@ begin
     'issued_on', v_rev.issued_on, 'valid_until', v_rev.valid_until,
     'buyer_reference', v_rev.buyer_reference, 'purchase_order', v_rev.purchase_order, 'notes', v_rev.notes,
     'lines_input', v_rev.lines,
+    'header', v_rev.header,
     'lines', v_dry #> '{result,lines}',
     'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
                                  'currency', v_dry #> '{result,currency}',

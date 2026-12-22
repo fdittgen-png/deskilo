@@ -31597,6 +31597,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderFieldRequestedOn => 'Wanted by';
 
   @override
+  String get orderFieldShipsOn => 'Ships on';
+
+  @override
   String orderFromQuote(String reference) {
     return 'From quote $reference';
   }
@@ -31628,6 +31631,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.';
+
+  @override
+  String get orderLateLine => 'Late: goods are left to deliver past their day';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Set by the order\'s day: clear that day to give each line its own';
 
   @override
   String get orderNoCustomers =>
@@ -31725,6 +31735,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer has no confirmed order to take goods back from.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: ships on';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Ships on (the whole order)';
+
+  @override
+  String get orderShipDaysNone => 'No ship day promised yet';
+
+  @override
+  String get orderShipDaysSet => 'Set ship days';
+
+  @override
+  String get orderShipDaysTitle => 'Ship days';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Ships on $date, after the day wanted';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Ships on $date';
+  }
+
+  @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
 
@@ -31798,6 +31835,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ordersIntro =>
       'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.';
+
+  @override
+  String get ordersLate => 'Late';
 
   @override
   String get ordersNew => 'New order';

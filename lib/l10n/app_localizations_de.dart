@@ -31922,6 +31922,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderFieldRequestedOn => 'Gewünscht bis';
 
   @override
+  String get orderFieldShipsOn => 'Versand am';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
@@ -31953,6 +31956,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.';
+
+  @override
+  String get orderLateLine =>
+      'Verspätet: Ware ist nach ihrem Termin noch zu liefern';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
   String get orderNoCustomers =>
@@ -32050,6 +32061,33 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: Versand am';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Versand am (ganzer Auftrag)';
+
+  @override
+  String get orderShipDaysNone => 'Noch kein Versandtermin zugesagt';
+
+  @override
+  String get orderShipDaysSet => 'Versandtermine festlegen';
+
+  @override
+  String get orderShipDaysTitle => 'Versandtermine';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Versand am $date, nach dem Wunschtermin';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Versand am $date';
+  }
+
+  @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
 
@@ -32124,6 +32162,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.';
+
+  @override
+  String get ordersLate => 'Verspätet';
 
   @override
   String get ordersNew => 'Neuer Auftrag';

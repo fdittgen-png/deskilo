@@ -34,6 +34,8 @@ AS $function$
         'line_numbers', public.document_line_numbers(r.lines),
         -- where each line came from: its quote and the quote's own line, whatever the order's number
         'line_origins', public.customer_order_line_origins(o, r.lines),
+        -- each line's day wanted and ship day, and where each comes from
+        'line_dates', public.customer_order_line_dates(o, r),
         'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
         order by r.revision)
@@ -42,6 +44,11 @@ AS $function$
       from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
     -- the payment of the order's invoice, read from it: none while there is no invoice
     'payment', public.customer_order_payment(o),
+    -- the seller's ship day, moved without a revision, at the version a change names
+    'ship_confirmed_on', (select s.ship_confirmed_on from public.customer_order_ship_dates s
+                           where s.order_id = o.id and s.line_id = ''),
+    'ship_dates_version', o.ship_dates_version,
+    'late', public.customer_order_late(o),
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.customer_order_revisions r
        cross join lateral jsonb_array_elements(r.lines) e

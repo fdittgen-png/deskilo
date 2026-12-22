@@ -17,6 +17,7 @@ import 'customer_order_status.dart';
 import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
+import 'order_dates.dart';
 import 'order_line_origin.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
@@ -30,7 +31,8 @@ export 'customer_order_payment.dart';
 export 'customer_order_status.dart';
 // what kind an order is
 export 'customer_order_type.dart';
-// the quote line each order line came from
+// the quote line each order line came from, and the days of an order and its lines
+export 'order_dates.dart';
 export 'order_line_origin.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
@@ -77,6 +79,7 @@ class OrderRevision {
     this.header = const CustomerOrderHeader(),
     this.currency,
     this.lineOrigins = const {},
+    this.lineDates = const {},
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -110,6 +113,7 @@ class OrderRevision {
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
       lineOrigins: lineOriginsOf(r),
+      lineDates: lineDatesOf(r),
     );
   }
 
@@ -153,6 +157,9 @@ class OrderRevision {
   /// The quote line each line came from, by the line's identity (a confirmed revision's too); empty for an order not
   /// made from a quote.
   final Map<String, OrderLineOrigin> lineOrigins;
+
+  /// The day wanted and the ship day of each line, by the line's identity; empty from a server before them.
+  final Map<String, OrderLineDates> lineDates;
 }
 
 /// An order with its revisions.
@@ -176,6 +183,7 @@ class CustomerOrder {
     this.projectId,
     this.projectTitle,
     this.payment = OrderPayment.none,
+    this.ship = OrderShipDates.none,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -201,6 +209,7 @@ class CustomerOrder {
       projectId: r.stringOrNull(OrderTypeKeys.project),
       projectTitle: r.stringOrNull('project_title'),
       payment: OrderPayment.fromJson(r.objectOrNull('payment')),
+      ship: OrderShipDates.fromJson(r),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -251,6 +260,9 @@ class CustomerOrder {
   /// Whether the order's invoice was paid, as the server reads it from the invoice; none while there is no invoice
   /// (and from a server before the payment state).
   final OrderPayment payment;
+
+  /// The order's own ship day, the version a change of it names, and whether the order is late.
+  final OrderShipDates ship;
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.
@@ -425,11 +437,11 @@ class OrderRefusal implements TypedRefusal {
 }
 
 /// The server's reads and writes of sales orders.
-abstract interface class CustomerOrderRepository {
+abstract interface class CustomerOrderRepository implements OrderShipDatesWriter {
   /// The orders of the business, newest first, only those in [status] and of
-  /// the kind [type] when they are given, with the count of every state over
+  /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type});
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false});
 
   /// Who moved [orderId] and when, oldest first, as the server reads it from
   /// the order's own rows.

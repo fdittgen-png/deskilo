@@ -76,6 +76,8 @@ begin
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);
     -- a new order's lines come from no quote line
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, '[]'::jsonb);
+    -- the order's day wanted replaces its lines' days
+    v_lines := public.document_lines_dated(p_lines, v_lines, '[]'::jsonb, p_requested_on, v_on);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
@@ -115,6 +117,8 @@ begin
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
     -- each line keeps the quote line it came from, by its identity, whatever its number or place
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, v_rev.lines);
+    -- the order's day wanted replaces its lines' days; a line that sends none keeps the one stored for it
+    v_lines := public.document_lines_dated(p_lines, v_lines, v_rev.lines, p_requested_on, v_on);
     if cardinality(v_chk) > 0 then
       raise exception 'the order is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
     end if;
