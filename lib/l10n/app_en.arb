@@ -10707,9 +10707,17 @@
   "@bookRolePrepayments": {
     "description": "#2573 posting role of a purchase line that is not an operating cost"
   },
+  "bookRolePurchasesGoods": "Purchase of goods for resale",
+  "@bookRolePurchasesGoods": {
+    "description": "Kind of entry of the books: a purchase line bought for resale, apart from running costs"
+  },
   "bookRoleRevenue": "Revenue",
   "@bookRoleRevenue": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookRoleRevenueGoods": "Sale of goods",
+  "@bookRoleRevenueGoods": {
+    "description": "Kind of entry of the books: an invoice line that sells goods, apart from services"
   },
   "bookRoleStock": "Stock (goods for resale)",
   "@bookRoleStock": {

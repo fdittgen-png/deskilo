@@ -8227,7 +8227,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookRolePrepayments => 'Charges constatées d\'avance';
 
   @override
+  String get bookRolePurchasesGoods => 'Achats de marchandises à revendre';
+
+  @override
   String get bookRoleRevenue => 'Produits';
+
+  @override
+  String get bookRoleRevenueGoods => 'Ventes de marchandises';
 
   @override
   String get bookRoleStock => 'Stocks (marchandises)';

@@ -1,0 +1,3 @@
+comment = 'stand-in for pg_cron: the job table and its functions, nothing runs'
+default_version = '1.6'
+relocatable = false

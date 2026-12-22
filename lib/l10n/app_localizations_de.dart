@@ -8222,7 +8222,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
 
   @override
+  String get bookRolePurchasesGoods => 'Wareneinkauf zum Weiterverkauf';
+
+  @override
   String get bookRoleRevenue => 'Erlöse';
+
+  @override
+  String get bookRoleRevenueGoods => 'Warenverkauf';
 
   @override
   String get bookRoleStock => 'Vorräte (Handelswaren)';

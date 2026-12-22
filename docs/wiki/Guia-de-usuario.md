@@ -8334,6 +8334,7 @@ Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos
 **Conviene saber**
 
 - Las cuentas se aplican desde el inicio del año de su primer documento. Si empiezan más tarde, la página cuenta los documentos omitidos y ofrece aplicarlas desde ese día. Un periodo cerrado nunca cambia.
+- Las mercancías y los servicios pueden tener cuentas propias. Cuando **Venta de mercancías** y **Compra de mercancías para reventa** tienen una cuenta, las líneas de factura que venden mercancías y las compras marcadas **Mercancías para reventa** van a ella; sin cuenta, quedan en ingresos y existencias.
 - No se escribe ningún diario mientras las cuentas no contengan ningún documento del año: la página dice cuántos faltan.
 - Cuando un tipo de asiento usa una cuenta, su código, tipo y asientos no cambian. Una cuenta sin tipo de asiento se puede eliminar.
 - Un cambio vale desde su día y no reescribe nada anterior.

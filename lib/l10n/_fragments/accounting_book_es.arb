@@ -48,6 +48,8 @@
   "bookRoleCashDiscount": "Descuentos concedidos",
   "bookRoleClearing": "Proveedor de pagos (en tránsito)",
   "bookRoleFees": "Comisiones del proveedor de pagos",
+  "bookRoleRevenueGoods": "Venta de mercancías",
+  "bookRolePurchasesGoods": "Compra de mercancías para reventa",
   "bookRoleFixedAssets": "Inmovilizado (equipos)",
   "bookRoleStock": "Existencias (mercaderías)",
   "bookRolePrepayments": "Gastos anticipados",

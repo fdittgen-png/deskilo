@@ -9,6 +9,7 @@ import 'package:xml/xml.dart';
 import 'saf_t_financial.dart';
 import 'saf_t_financial_facts.dart';
 import 'saf_t_ledger.dart';
+import 'tax_base.dart';
 
 /// The share of the base a rate applies to (Norway's `BaseRate`): all of it.
 const String _fullBase = '100';
@@ -440,6 +441,7 @@ class SafTFinancialXml extends SafTFinancialFacts {
   /// The base a tax line taxes: the posting's lines of the same rate group
   /// that are neither tax nor a settlement.
   int baseOf(Posting p, PostingLine tax) {
+    if (ownTaxBaseOf(p, tax) case final own?) return (own.debit.minor - own.credit.minor).abs();
     var base = 0;
     for (final l in p.lines) {
       if (identical(l, tax) || l.qualifier != tax.qualifier) continue;
