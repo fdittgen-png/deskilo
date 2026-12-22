@@ -94,6 +94,42 @@ class PurchaseClaimsSection extends ConsumerWidget {
     ];
   }
 
+  /// What the allocation [a] of the claim [o] was: a credit note, an offset, a reversal or a payment, with its amount.
+  String _allocationText(BuildContext context, PurchaseObligation o, SettlementAllocation a) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    String amount(int cents) => format.moneyIn(o.currency).formatMinor(cents);
+    if (a.isCredit) return l10n.purchasesCreditLine(amount(a.amountCents), a.reference);
+    if (a.isOffset) return l10n.purchasesOffsetLine(amount(a.amountCents), a.reference);
+    if (a.isReversal) return l10n.purchasesReversalLine(amount(a.amountCents.abs()));
+    final paidOn = a.paidOn;
+    return l10n.purchasesPaymentLine(
+      amount(a.amountCents),
+      paidOn == null ? '' : format.dates(DateShape.date).format(paidOn),
+      paymentMethodLabel(l10n, a.method),
+    );
+  }
+
+  /// One allocation of the claim [o], with its reversal for whoever may take it back.
+  Widget _allocationTile(BuildContext context, WidgetRef ref, PurchaseObligation o, SettlementAllocation a) {
+    final l10n = context.l10n;
+    final reversible = canPay && a.reversible && o.reversalAllowed && o.appliedInvoice == null;
+    return ListTile(
+      key: ValueKey('allocation-${a.id}'),
+      contentPadding: const EdgeInsets.only(left: AppSpacing.md),
+      dense: true,
+      title: Text(_allocationText(context, o, a)),
+      subtitle: a.reversed ? Text(l10n.purchasesPaymentReversed) : null,
+      trailing: reversible
+          ? TextButton(
+              key: ValueKey('allocation-reverse-${a.id}'),
+              onPressed: () => _reverse(context, ref, o, a),
+              child: Text(ownActionLabel(l10n, l10n.purchasesReverseAction, o.mine ? o.own?.rule : null)),
+            )
+          : null,
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -109,44 +145,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
         for (final o in claims) ...[
           ..._claimHead(context, ref, o),
           for (final a in o.allocations)
-            ListTile(
-              key: ValueKey('allocation-${a.id}'),
-              contentPadding: const EdgeInsets.only(left: AppSpacing.md),
-              dense: true,
-              title: Text(
-                a.isCredit
-                    ? l10n.purchasesCreditLine(
-                        appFormatOf(context).moneyIn(o.currency).formatMinor(a.amountCents),
-                        a.reference,
-                      )
-                    : a.isOffset
-                    ? l10n.purchasesOffsetLine(
-                        appFormatOf(context).moneyIn(o.currency).formatMinor(a.amountCents),
-                        a.reference,
-                      )
-                    : a.isReversal
-                    ? l10n.purchasesReversalLine(
-                        appFormatOf(context).moneyIn(o.currency)
-                            .formatMinor(a.amountCents.abs()),
-                      )
-                    : l10n.purchasesPaymentLine(
-                        appFormatOf(context).moneyIn(o.currency).formatMinor(a.amountCents),
-                        a.paidOn == null
-                            ? ''
-                            : appFormatOf(context).dates(DateShape.date).format(a.paidOn!),
-                        paymentMethodLabel(l10n, a.method),
-                      ),
-              ),
-              subtitle: a.reversed ? Text(l10n.purchasesPaymentReversed) : null,
-              trailing:
-                  canPay && a.reversible && o.reversalAllowed && o.appliedInvoice == null
-                  ? TextButton(
-                      key: ValueKey('allocation-reverse-${a.id}'),
-                      onPressed: () => _reverse(context, ref, o, a),
-                      child: Text(ownActionLabel(l10n, l10n.purchasesReverseAction, o.mine ? o.own?.rule : null)),
-                    )
-                  : null,
-            ),
+            _allocationTile(context, ref, o, a),
         ],
       ],
     );

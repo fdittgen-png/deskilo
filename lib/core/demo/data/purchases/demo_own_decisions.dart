@@ -173,6 +173,11 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
         _rule(facts, (right: _approve, also: null, amountCents: null, currency: null)) == OwnDecisionRule.sole;
   }
 
+  /// Whether the amount below which one person decides their own can be offered: to who may change it, while the
+  /// settings are used, and only where it would help, so not for a document in another [currency].
+  bool _maySetLimit(DemoDecisionFacts facts, Set<String> rights, String currency) =>
+      facts.settingsOn && rights.contains('manageBilling') && (currency.isEmpty || currency == functionalCurrency);
+
   @override
   Future<PurchaseDecisionState> decision(String workspaceId, String purchaseId) async {
     final i = doc(purchaseId);
@@ -195,12 +200,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       rule: rule,
       canApprove: can,
       canReject: !credit && decides && (own == null || rule == OwnDecisionRule.sole),
-      maySetLimit:
-          own != null &&
-          decides &&
-          facts!.settingsOn &&
-          rights!.contains('manageBilling') &&
-          (!credit || s.currency.isEmpty || s.currency == functionalCurrency),
+      maySetLimit: own != null && decides && _maySetLimit(facts!, rights!, credit ? s.currency : ''),
       waits: can || facts == null
           ? noDecisionWaits
           : _waits(facts, (right: _approve, also: null, amountCents: null, currency: null)),

@@ -183,9 +183,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
     String obligationId,
     String requestId, {
     required FutureOr<DemoOwnStep?> Function(PurchaseObligation claim) step,
-    required String message,
-    required SoleDecisionKind what,
-    required int? cents,
+    required ({SoleDecisionKind what, int? cents, String refusal}) decision,
     required PurchaseObligation Function() act,
   }) async {
     final i = row(obligationId);
@@ -194,10 +192,10 @@ class FakePurchaseRepository extends DemoPurchaseBook
     return decideOwn(
       workspaceId,
       await step(o),
-      message: message,
+      message: decision.refusal,
       record: () => (
-        what: what,
-        amountCents: cents ?? o.amountCents,
+        what: decision.what,
+        amountCents: decision.cents ?? o.amountCents,
         currency: o.currency,
         purchaseId: o.purchaseId,
         reference: payables[i].purchase.reference,
@@ -215,9 +213,11 @@ class FakePurchaseRepository extends DemoPurchaseBook
     command.obligationId,
     command.requestId,
     step: (o) async => claimStep(o) ?? await supplierPaymentStep(workspaceId, o),
-    message: 'another person must record this payment',
-    what: _isClaim(command.obligationId) ? SoleDecisionKind.claimPaid : SoleDecisionKind.billPaid,
-    cents: command.amountCents,
+    decision: (
+      what: _isClaim(command.obligationId) ? SoleDecisionKind.claimPaid : SoleDecisionKind.billPaid,
+      cents: command.amountCents,
+      refusal: 'another person must record this payment',
+    ),
     act: () => _settlements.reimburse(command),
   );
 
@@ -235,9 +235,11 @@ class FakePurchaseRepository extends DemoPurchaseBook
     offset.obligationId,
     offset.requestId,
     step: (o) => claimStep(o, offset: true),
-    message: 'another person must offset your own claim',
-    what: SoleDecisionKind.claimOffset,
-    cents: offset.amountCents,
+    decision: (
+      what: SoleDecisionKind.claimOffset,
+      cents: offset.amountCents,
+      refusal: 'another person must offset your own claim',
+    ),
     act: () => _settlements.offset(offset),
   );
 
@@ -361,9 +363,11 @@ class FakePurchaseRepository extends DemoPurchaseBook
       payment?.claim ?? '',
       requestId,
       step: claimStep,
-      message: 'another person must reverse the payment of your own claim',
-      what: SoleDecisionKind.paymentReversed,
-      cents: payment?.cents,
+      decision: (
+        what: SoleDecisionKind.paymentReversed,
+        cents: payment?.cents,
+        refusal: 'another person must reverse the payment of your own claim',
+      ),
       act: () => _settlements.reverse(
         allocationId: allocationId,
         revision: revision,
@@ -387,9 +391,11 @@ class FakePurchaseRepository extends DemoPurchaseBook
       obligationId,
       requestId,
       step: releaseStep,
-      message: 'another person releases a bill you submitted',
-      what: SoleDecisionKind.holdReleased,
-      cents: null,
+      decision: (
+        what: SoleDecisionKind.holdReleased,
+        cents: null,
+        refusal: 'another person releases a bill you submitted',
+      ),
       act: () => _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId),
     );
   }

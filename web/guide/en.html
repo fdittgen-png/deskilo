@@ -2126,14 +2126,16 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>In <strong>Purchases</strong>, tap <strong>Add supplier bill</strong>, or use <strong>Add purchase / expense</strong>.</li>
 <li>Choose the <strong>Supplier</strong> and enter the <strong>Invoice number</strong>, the lines and the <strong>Total</strong>. A bill saved incomplete stays a draft: &quot;A draft: send it for approval when it is complete.&quot;</li>
 <li>Tap <strong>Send for approval</strong>.</li>
-<li>Another person opens <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Supplier bills to approve</a> and taps <strong>Approve</strong>, or <strong>Reject</strong> with the reason.</li>
+<li>Another person opens <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases/approvals">Supplier bills to approve</a> and taps <strong>Approve</strong>, or <strong>Reject</strong> with the reason. Working alone? Open it yourself.</li>
 <li>Once approved, the bill is owed to the supplier until it is paid.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A bill needs its supplier and an amount before it can be sent.</li>
 <li>Choose the <strong>Purchase order</strong> the bill is for and its amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Under <strong>Compared with the order</strong>, a line that charges more than was accepted offers <strong>Take the accepted quantity</strong> while you enter the bill.</li>
-<li>The person who sent a bill cannot decide it. In the workspace settings, <strong>Bills one person may approve below (currency units)</strong> lets that person approve small bills, if they may approve expenses. 0 keeps the rule that another person approves every bill. Rejecting always takes another person.</li>
+<li>Somebody else decides a bill you captured or sent: its page shows <strong>Waiting for:</strong> and the names of those who can.</li>
+<li>If nobody else can decide, you do: the button says <strong>Approve (you are the only one who can)</strong>. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under <strong>Decided by the only person who could</strong>, and under <strong>Events</strong>. As soon as a second person can decide, the next bill of yours waits for them.</li>
+<li><strong>Allow yourself up to an amount</strong> on a waiting bill opens the setting <strong>Amount below which one person may decide their own bills and reimbursements (currency units)</strong>. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.</li>
 <li>Each document shows its approval, its settlement (<strong>Unpaid</strong>, <strong>Partly settled</strong>, <strong>Settled</strong>, <strong>Nothing owed</strong>) and its accounting state apart.</li>
 <li>Capturing a bill needs <strong>Capture supplier bills</strong>. Deciding one needs <strong>Approve expenses</strong>.</li>
 </ul>
@@ -2167,8 +2169,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.</li>
 <li>A wrong payment is never deleted. Tap <strong>Reverse</strong> and state the reason. A payment already applied to an invoice cannot be reversed.</li>
 <li>An offset keeps the invoice's sales and VAT; only its payment is explained.</li>
-<li>A credit note is applied by another person than the one who captured it, to an approved bill of the same supplier that still owes at least that much.</li>
-<li>In the workspace settings, <strong>Payments a second person records from (currency units)</strong> means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.</li>
+<li>A credit note goes to an approved bill of the same supplier that still owes at least that much. Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below <strong>Amount below which one person may decide their own bills and reimbursements (currency units)</strong>. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.</li>
+<li>In the workspace settings, <strong>Payments a second person records from (currency units)</strong> means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under <strong>Events</strong>.</li>
 <li>Recording a payment needs <strong>Record payments to members</strong>; an offset needs <strong>Issue invoices &amp; match payments</strong>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.cash">The Cash page</a></p>
