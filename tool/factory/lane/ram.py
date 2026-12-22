@@ -16,7 +16,7 @@ Exit: the command's own; 75 no room in time or stopped for the others (no verdic
 Take the room LAST, after every other lock: a job that holds memory must not wait for anything.
 EDIT RULE: never rewrite this file in place while sessions run; write a copy, try it, and mv it over this file.
 """
-import fcntl, json, os, re, signal, subprocess, sys, time
+import fcntl, json, os, re, signal, stat, subprocess, sys, time
 
 DIR = os.environ.get('RAM_DIR', '/tmp/deskilo-ram')
 BUDGET = int(os.environ.get('RAM_BUDGET_MB', 7000))    # all heavy jobs together; the rest is macOS, the apps, the sessions
@@ -94,7 +94,7 @@ def room(mb, pid):
 
 
 def take(name, mb, pid, seconds):
-    os.makedirs(DIR, exist_ok=True)
+    own_dir()
     me = {'name': name, 'mb': mb, 'pid': pid, 'since': time.time(), 'cwd': os.getcwd()}
     save('wait', me); told = 0
     try:
@@ -154,12 +154,21 @@ def check():
 
 
 def status():
-    os.makedirs(DIR, exist_ok=True); jobs = entries('job')
+    own_dir(); jobs = entries('job')
     print(f"free {free_mb()} MB, level {level()} %, booked {sum(j['mb'] for j in jobs)} of {BUDGET} MB")
     for kind in ('job', 'wait'):
         for e in entries(kind): print(f"  {'runs ' if kind == 'job' else 'waits'} {e['name']} {e['mb']} MB (now {tree_mb(e['pid'])}), {time.time() - e['since']:.0f} s, pid {e['pid']}, {os.path.basename(e['cwd'])}")
     return 0
 
+
+def own_dir():
+    """The folder of the bookings, only if it is this user's own: /tmp is shared, and a folder or link somebody else put
+    there first could point the lock and the bookings at other files. Refused = 75, no verdict."""
+    os.makedirs(DIR, mode=0o700, exist_ok=True)
+    s = os.lstat(DIR)
+    if not stat.S_ISDIR(s.st_mode) or s.st_uid != os.getuid() or s.st_mode & 0o022:
+        print(f'ram: {DIR} is not a folder that only you can write; remove it and try again', file=sys.stderr)
+        sys.exit(75)
 
 def main(a):
     if a[:1] == ['take'] and len(a) in (4, 5): return 0 if take(a[1], int(a[2]), int(a[3]), int(a[4]) if len(a) == 5 else 1200) else 75
