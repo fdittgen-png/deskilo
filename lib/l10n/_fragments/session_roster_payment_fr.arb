@@ -22,6 +22,5 @@
   "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
   "refusalRosterPlaceSettled": "Cette place a été réglée autrement entre-temps. Rien n'a été facturé.",
   "refusalRosterNothingOpen": "Rien n'est dû pour cette place.",
-  "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.",
-  "_en": "\n"
+  "refusalRosterPurchaseRunning": "Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement."
 }

@@ -21,10 +21,11 @@ import '../../../core/ui/kit/row_menu.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/application/issue_standalone_invoice.dart' show standaloneRefusalKeys;
 import '../../money/presentation/widgets/invoice_missing_sales_tax.dart' show invoiceMissingLabel;
+import '../../money/providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, myPermissionsProvider;
+    show enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../application/place_settle_commands.dart';
 import '../domain/roster_payment.dart';
 import '../domain/session_desk_customers.dart';
@@ -35,7 +36,7 @@ import '../providers/session_roster_providers.dart';
 import 'session_desk_task_sheets.dart';
 
 /// What paid for a place, in words.
-String placePaidWords(AppLocalizations l10n, PlacePaidBy paid) => switch (paid.kind) {
+String _paidWords(AppLocalizations l10n, PlacePaidBy paid) => switch (paid.kind) {
   PlacePaidKind.pass => switch (paid.left) {
     final left? => l10n.rosterPaidPassLeft(left),
     null => l10n.rosterPaidPass,
@@ -87,11 +88,12 @@ class RosterPlacePayment extends ConsumerWidget {
       final paid = payment.paidBy;
       return paid == null
           ? const SizedBox.shrink()
-          : Text(placePaidWords(l10n, paid), key: ValueKey('roster-payment-$id'));
+          : Text(_paidWords(l10n, paid), key: ValueKey('roster-payment-$id'));
     }
     final passesOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses);
+    // a business that charges VAT says that the amount includes it
     final words = Text(
-      _openWords(l10n, businessClockFormatOf(context), payment, passesOn: passesOn, vat: _vatIncluded(ref)),
+      _openWords(l10n, businessClockFormatOf(context), payment, passesOn: passesOn, vat: ref.watch(businessChargesVatProvider)),
       key: ValueKey('roster-payment-$id'),
       style: TextStyle(color: Theme.of(context).colorScheme.error),
     );
@@ -125,9 +127,6 @@ class RosterPlacePayment extends ConsumerWidget {
     );
   }
 
-  /// A business that charges VAT says that the amount includes it.
-  bool _vatIncluded(WidgetRef ref) => ref.watch(currentWorkspaceProvider).value?.vatRegime == 'vat_registered';
-
   /// "No pass" only of a person who holds none, in a business that sells passes; else the place is just not paid.
   static String _openWords(AppLocalizations l10n, AppFormat format, PlacePayment p, {required bool passesOn, required bool vat}) {
     final amount = format.money(p.openMinor!, currency: p.currency);
@@ -146,6 +145,7 @@ class RosterPlacePayment extends ConsumerWidget {
           id: 'pass',
           label: l10n.rosterUsePass,
           icon: Icons.confirmation_number_outlined,
+          // recorder-key-exempt: the RowMenu, or the button beside, keys this entry <prefix>-<id>
           onSelected: () => _settle(context, ref, SettleHow.pass),
         ),
       if (deskTasksFor(passesOn: passesOn, held: held).contains(DeskTask.sell))
@@ -153,6 +153,7 @@ class RosterPlacePayment extends ConsumerWidget {
           id: 'sell',
           label: deskTaskLabel(l10n, DeskTask.sell),
           icon: Icons.add_card_outlined,
+          // recorder-key-exempt: the RowMenu, or the button beside, keys this entry <prefix>-<id>
           onSelected: () => _sell(context, ref),
         ),
       if (invoices && held.contains(WorkspacePermission.issueInvoices))
@@ -160,6 +161,7 @@ class RosterPlacePayment extends ConsumerWidget {
           id: 'invoice',
           label: l10n.rosterCharge,
           icon: Icons.receipt_long_outlined,
+          // recorder-key-exempt: the RowMenu, or the button beside, keys this entry <prefix>-<id>
           onSelected: () => _settle(context, ref, SettleHow.invoice),
         ),
     ];

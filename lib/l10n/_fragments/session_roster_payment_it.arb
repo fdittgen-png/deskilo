@@ -22,9 +22,5 @@
   "rosterCannotInvoice": "Questa lezione non può ancora essere fatturata. Manca: {what}.",
   "refusalRosterPlaceSettled": "Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.",
   "refusalRosterNothingOpen": "Per questo posto non è dovuto nulla.",
-  "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento.",
-  "_en": "\"",
-  "_fr": "\"",
-  "_de": "\"",
-  "_es": "\""
+  "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento."
 }

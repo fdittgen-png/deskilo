@@ -3,7 +3,6 @@
 // #3635 -- the Demo's reference business has a class under way today whose roster holds one person checked in, one
 // marked as not come and one still booked; the instructor's day lists it, and "All" adds the other practitioner's,
 // among them a class whose attendance is closed with a no-show whose late check-in can be reported.
-import 'package:deskilo/core/demo/seed/demo_roster_payments.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/data/in_memory_place_settlement.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';

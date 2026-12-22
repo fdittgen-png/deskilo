@@ -22,8 +22,5 @@
   "rosterCannotInvoice": "Esta clase aún no se puede facturar. Falta: {what}.",
   "refusalRosterPlaceSettled": "Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.",
   "refusalRosterNothingOpen": "Esta plaza no debe nada.",
-  "refusalRosterPurchaseRunning": "Esta plaza se está pagando en línea. Espere a que termine ese pago.",
-  "_en": " ",
-  "_fr": " ",
-  "_de": " "
+  "refusalRosterPurchaseRunning": "Esta plaza se está pagando en línea. Espere a que termine ese pago."
 }

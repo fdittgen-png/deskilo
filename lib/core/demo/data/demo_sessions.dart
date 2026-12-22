@@ -34,7 +34,6 @@ import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
     show WorkspacePermission, memberNamesProvider, myMemberProvider, myPermissionsProvider;
-import '../seed/demo_roster_payments.dart' show demoRosterPayments;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
