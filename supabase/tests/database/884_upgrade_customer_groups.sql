@@ -5,7 +5,7 @@
 -- and a member in none.
 -- The blocks between the UPGRADE markers are 1274's own text. Rolled back.
 --
--- The rows from before are written with the ordinary triggers off, their company set by hand, as a restore writes them:
+-- The rows from before are written with the ordinary triggers off, their company and their person set by hand, as a restore writes them:
 -- this file writes them, changes the table's shape and updates them in one transaction, which no installation does.
 begin;
 select plan(8);
@@ -25,15 +25,18 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
   (pg_temp.u(101), 'Groups upgrade', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1)),
   (pg_temp.u(102), 'Groups elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4));
 set local session_replication_role = replica;
-insert into public.members (id, workspace_id, company_id, user_id, is_owner, is_admin, status, joined_at) values
-  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
-  (pg_temp.u(202), pg_temp.u(101), pg_temp.u(101), pg_temp.u(2), false, false, 'paused', '2026-01-02'),
-  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(101), pg_temp.u(3), false, false, 'exited', '2026-01-03'),
-  (pg_temp.u(204), pg_temp.u(102), pg_temp.u(102), pg_temp.u(4), true, true, 'active', '2026-01-04');
-insert into public.members (id, workspace_id, company_id, status, customer_capacity, one_time, joined_at) values
-  (pg_temp.u(211), pg_temp.u(101), pg_temp.u(101), 'customer', 'business', false, '2026-01-05'),
-  (pg_temp.u(212), pg_temp.u(101), pg_temp.u(101), 'customer', null, true, '2026-01-06'),
-  (pg_temp.u(213), pg_temp.u(102), pg_temp.u(102), 'customer', 'consumer', false, '2026-01-07');
+insert into public.members (id, workspace_id, company_id, person_id, user_id, is_owner, is_admin, status, joined_at)
+select v.id, v.ws, v.ws, p.person_id, v.account, v.owner, v.owner, v.status, v.joined from (values
+  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, 'active', '2026-01-01'::timestamptz),
+  (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, 'paused', '2026-01-02'),
+  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, 'exited', '2026-01-03'),
+  (pg_temp.u(204), pg_temp.u(102), pg_temp.u(4), true, 'active', '2026-01-04')) v(id, ws, account, owner, status, joined)
+  join public.profiles p on p.id = v.account;
+insert into public.directory_people (id) select pg_temp.u(n) from generate_series(401, 403) n;
+insert into public.members (id, workspace_id, company_id, person_id, status, customer_capacity, one_time, joined_at) values
+  (pg_temp.u(211), pg_temp.u(101), pg_temp.u(101), pg_temp.u(401), 'customer', 'business', false, '2026-01-05'),
+  (pg_temp.u(212), pg_temp.u(101), pg_temp.u(101), pg_temp.u(402), 'customer', null, true, '2026-01-06'),
+  (pg_temp.u(213), pg_temp.u(102), pg_temp.u(102), pg_temp.u(403), 'customer', 'consumer', false, '2026-01-07');
 set local session_replication_role = origin;
 create temp table before_upgrade as
   select m.id, to_jsonb(m) as said from public.members m where m.workspace_id in (pg_temp.u(101), pg_temp.u(102));
